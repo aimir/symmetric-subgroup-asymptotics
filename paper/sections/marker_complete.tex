@@ -133,9 +133,9 @@ collapsed profile at most once for the fixed value of $q$.
 
 \begin{theorem}[Complete noncanonical $S_3$ orbit row]
 \label{thm:complete-marker-row}
-Write $n=2N+\eps$. For even $m=2M<n$, define
+Write $N=\lfloor n/2\rfloor$. For even $m=2M<n$, define
 \begin{equation}\label{eq:complete-marker-kernel}
- K_{\rm mark}(n,m)=\frac{c_MG_M}{p_nG_N}
+ K_{\rm mark}(n,m)=\frac{n!\,c_MG_M}{L_n}
  \sum_{g,f,q}\frac{2^qH_{g,q}}{6^gf!}\binom Mq,
 \end{equation}
 where the sum is over nonnegative integers satisfying
@@ -143,7 +143,7 @@ where the sum is over nonnegative integers satisfying
  n=m+3g+f-2q,\quad
  \begin{cases}q=0,&g=0,\\1\leq q\leq\min(g,M),&g>0,
  \end{cases}\qquad
- D=\frac{g+f-\eps}{2}\geq1.
+ D=\frac{g+f-(n-2N)}{2}\geq1.
 \]
 For all sufficiently large $N$, at both parities,
 \begin{equation}\label{eq:complete-marker-row}
