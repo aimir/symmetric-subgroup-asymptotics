@@ -1,4 +1,4 @@
-\section{The two zero-ternary frame exceptions}
+\section{Eight or sixteen blocks of size four}
 \label{sec:zero-ternary-frames}
 Put
 \[
@@ -7,10 +7,10 @@ Put
  \mu_T(M)=\max_{B\leq M\ {\mathrm{invariant}}}\dim_{\F_2}B/[B,T].
 \]
 The second quantity is the maximum dimension of a trivial homogeneous
-section of the one actual module $M$.
+section of the one module $M$.
 
 \begin{lemma}[A fixed-frame bound]\label{lem:frame-rank}
-If $1\to E\to U\to T\to1$ has elementary binary kernel
+If $1\to E\to U\to T\to1$ has elementary $2$-group kernel
 $E\leq M$ as a $T$-module, then
 $z_2(U)\leq\mu_T(M)+z_2(T)$. Moreover
 \[
@@ -25,10 +25,10 @@ $[L,T]L^2$, so there is an exact sequence
  0\longrightarrow I/(I\cap N)\longrightarrow K/N
        \longrightarrow L/[L,T]L^2\longrightarrow0.
 \]
-Its first term is a trivial quotient of the actual submodule $I$
+Its first term is a trivial quotient of the submodule $I$
 of $M$, proving the bound. Each $K/[K,U]K^2$ is central elementary
 binary in its corresponding quotient of $U$. Conversely the preimage
-of any central elementary binary subgroup in $U/N$ has relative
+of any central elementary $2$-subgroup in $U/N$ has relative
 head surjecting onto that subgroup. Taking maxima proves the identity.
 \end{proof}
 
@@ -36,16 +36,16 @@ head surjecting onto that subgroup. Taking maxima proves the identity.
 \label{lem:small-power-socle}
 Suppose $U$ has exact local $A_4$ or $S_4$ on $s\in\{8,16\}$
 blocks and zero ternary linear kernel. Let $M=(\F_2^2)^s$,
-$E=U\cap M$ and $T=U/E$, its actual faithful block top.
-Every nontrivial binary simple type in the socle of every quotient
+$E=U\cap M$ and $T=U/E$, its faithful block top.
+Every nontrivial simple $\F_2$-modules in the socle of every quotient
 has Schur demand at most $5s/8$, and every odd-primary type has
 demand at most $\lfloor s/3\rfloor$. Thus every quotient has a
 faithful tuple of at most $5s/8$ characters if $z_2(U)\leq5s/8$.
 \end{lemma}
 \begin{proof}
-In $Q=U/N$, the whole binary socle $A$ is a semisimple $T$-module:
+In $Q=U/N$, the whole $\F_2$-socle $A$ is a semisimple $T$-module:
 the normal binary $\bar E$ acts trivially on each simple type.
-Filter $A$ by $A\cap\bar E$. For a type $X$ of binary dimension
+Filter $A$ by $A\cap\bar E$. For a type $X$ of $\F_2$-dimension
 $d$ and Schur dimension $e$, its multiplicities satisfy
 \[
  m_E\leq\lfloor2s/d\rfloor,\qquad
@@ -82,7 +82,7 @@ $m_E\leq3s/8$, and again $m_E+m_T\leq5s/8$.
 
 For odd $p$, the entire $p$-socle meets $\bar E$ trivially and
 embeds in a quotient of $T$, so its rank is at most $\lfloor s/p\rfloor$.
-The only remaining binary type is the trivial type, whose maximum
+The only remaining simple $\F_2$-module is the trivial type, whose maximum
 rank over the normal quotients is exactly $z_2(U)$ by
 Lemma~\ref{lem:frame-rank}. Apply the whole-socle criterion.
 \end{proof}
@@ -90,11 +90,11 @@ Lemma~\ref{lem:frame-rank}. Apply the whole-socle criterion.
 The following bounds concern tops and induced linear frames,
 and do not enumerate all extensions $U$ above a frame. The
 four-by-four case has a structural proof; the remaining finite
-inputs have literal permutation and module witnesses.
+inputs have permutation and module witnesses.
 \begin{lemma}[Small frame bounds]\label{lem:finite-zero-frames}
 The zero-ternary frames have the following properties.
 \begin{enumerate}[label=(\roman*)]
-\item Every nonbinary transitive top $T$ of degree eight satisfies
+\item Every non-$2$-group transitive top $T$ of degree eight satisfies
 $z_2(T)\leq2$. Every frame induced from an onto map of a point
 stabilizer to $C_3$ or $S_3$ satisfies $\mu_T(M)\leq2$.
 \item For each degree-sixteen top having four four-point blocks,
@@ -115,7 +115,7 @@ Their normal subgroup orders are respectively
  (1,168,336),\ (1,20160),\ (1,20160,40320).
 \]
 Except for the first group, a Sylow $3$-subgroup has orbit lengths
-$1,1,3,3$ in each actual action.
+$1,1,3,3$ in each action.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
@@ -126,11 +126,10 @@ primitive classification. All normal subgroups are retained for the
 relative-rank check; equivalently, their checked quotient-socle bounds
 imply $z_2(T)\leq2$. Four point stabilizers admit no quotient $C_3$
 or $S_3$, as follows from their exact affine or natural stabilizer
-structures. For each of the twenty remaining literal actions, a Sylow
+structures. For each of the twenty remaining actions, a Sylow
 $3$-subgroup $P$ and one $g\in N_T(P)$ have the following point property:
 every point is fixed by $P$ or belongs to one displayed
-$\langle P,g\rangle$-orbit. Short words on the original eight physical
-points check this property. Only the selected Sylow subgroup, of order
+$\langle P,g\rangle$-orbit. Short words on the original eight points check this property. Only the selected Sylow subgroup, of order
 three or nine, needs a Cayley certificate.
 
 This single witness covers every original local epimorphism and its twist.
@@ -147,9 +146,9 @@ $g$ give
 This proves the complete local-frame bound without an invariant-submodule
 list or a classification of the point-stabilizer kernels.
 
-For (ii), write $E$ for the actual binary translation kernel and
+For (ii), write $E$ for the binary translation kernel and
 $J=T/E\in\{A_4,S_4\}$ for the faithful four-point top. We first
-bound the whole binary socle of every original quotient $T/N$ by
+bound the whole $\F_2$-socle of every original quotient $T/N$ by
 two ambient generators, including its central trivial constituents.
 Here is the common-envelope calculation used for this step.
 Put $k=\F_2$, and let $W$ be the irreducible binary plane for $C_3$.
@@ -161,7 +160,7 @@ The two envelopes are
 The $A_4$ action on $M_6$ factors through $C_3$; the $S_4$ action
 on $M_7$ factors through $S_3$. Here $P_2$ is the two-point
 permutation module for the reflection, while $W_m,W_t$ are
-isomorphic natural binary $S_3$-planes. The reflection on $P_2$
+isomorphic natural $2$-group $S_3$-planes. The reflection on $P_2$
 is retained. Every submodule of either envelope is two-generated:
 the trace $1+c+c^2$ for a cubic generator projects onto the fixed
 part and its complement projects onto $W_m\oplus W_t$. The latter
@@ -172,7 +171,7 @@ span of a moved vector and needs at most one more generator.
 Adding the two pairs of generators componentwise and applying the
 trace projections gives two generators for their common submodule.
 
-To apply this to the actual binary socle $A$ of $T/N$, put
+To apply this to the $\F_2$-socle $A$ of $T/N$, put
 $A_0=A\cap EN/N$. The binary preimage of the Klein group acts
 trivially on $A$. The four-point translation coordinates lie in
 $k[V_4]\otimes W$, of dimension eight. Filtering the regular factor
@@ -193,7 +192,7 @@ two-generated. The other prime-primary socle parts have bound two
 and combine by a maximum, so every original quotient has whole-socle
 bound two. Lemma~\ref{lem:frame-rank} gives $z_2(T)\leq2$.
 
-Choose an actual Sylow three subgroup $S=\langle s\rangle$.
+Choose an Sylow three subgroup $S=\langle s\rangle$.
 Its point action has one fixed point and five moving triples.
 Every fibre at an $S$-fixed point contributes zero to $M^S$:
 the original local epimorphism maps $S$ onto the local $C_3$.
@@ -211,9 +210,8 @@ is also zero. Thus $z_2(T)=0$, and the five moving triples give
 $\mu_T(M)\leq10$.
 If instead $J=S_4$, Sylow conjugacy in its preimage lifts a
 reflection through $N_T(S)$.
-Its square belongs to $E\cap N_T(S)=C_E(S)$, so the actual lift
-is an involution. On a moving block which it stabilizes, the actual
-block stabilizer $S_3$ maps isomorphically onto its local linear
+Its square belongs to $E\cap N_T(S)=C_E(S)$, so the lift
+is an involution. On a moving block which it stabilizes, the block stabilizer $S_3$ maps isomorphically onto its local linear
 quotient, so its local action is nontrivial modulo translations.
 A fixed-point-free
 involution on four points is a translation, so this local
@@ -239,9 +237,9 @@ The primitive completeness premise is
 \cite{RoneyDougal2005Primitive,PrimGrp344}; part (i) uses the
 separate constructive eight-point completeness argument above,
 whereas part (ii) requires no four-by-four catalogue. The normal
-orders and actual Sylow orbits in (iv) are direct checks on the
+orders and Sylow orbits in (iv) are direct checks on the
 same seven primitive representatives. The finite completeness
-certificates identify actual actions, rather than inferring
+certificates identify actions, rather than inferring
 coverage from their cardinalities.
 \end{proof}
 
@@ -250,7 +248,7 @@ coverage from their cardinalities.
 Every exact-local $A_4/S_4$ action with zero ternary kernel and
 eight or sixteen blocks has a faithful character cover on every
 normal quotient of length five or ten, respectively. Their entire
-original-normal menus satisfy Corollary~\ref{cor:character-forward}.
+original-normal lists satisfy Corollary~\ref{cor:character-forward}.
 \end{theorem}
 \begin{proof}
 By Lemmas~\ref{lem:frame-rank} and \ref{lem:small-power-socle},
@@ -260,7 +258,7 @@ At degree eight Lemma~\ref{lem:finite-zero-frames}(i) gives four.
 We record two tools for degree sixteen. Odd-order invariants are
 exact, so for an odd subgroup $P$,
 $\mu_T(M)\leq\mu_{N_T(P)}(M^P)$. If $g$ is a $2$-element
-normalizing $P$, the binary cyclic module $M^P\downarrow_{\langle g\rangle}$
+normalizing $P$, the cyclic $\F_2$-module $M^P\downarrow_{\langle g\rangle}$
 is a sum of modules over a chain ring. The head and socle have
 equal dimension, and submodules cannot have larger socle. Hence
 \[
@@ -293,7 +291,7 @@ or $T$ is primitive. For size four let $F$ be its internal binary
 translation kernel, let $D$ be its internal ternary kernel and let
 $S\leq S_4$ be the top. If $D\ne1$, retained-$F$ quotients
 have character cover two by Theorem~\ref{thm:four-nonzero-core}.
-For quotients killing $F$, the central elementary binary socle
+For quotients killing $F$, the central elementary $\F_2$-socle
 injects after removing the odd $D$ into a quotient of
 $C_2\wr S\leq S_8$. Therefore $z_2(T)\leq4$.
 If $S=A_4$ or $S_4$, a Sylow three has at most three nonfixed
@@ -301,10 +299,10 @@ orbits on the sixteen points: over its three cycled four-blocks
 the moving local triples give one orbit of length nine and their
 fixed points one orbit of length three; the fourth block contributes
 at most one further orbit. Thus $\mu_T(M)\leq6$.
-If $S$ is binary, let $P$ be Sylow three of the full block kernel.
+If $S$ is a $2$-group, let $P$ be Sylow three of the full block kernel.
 It is also Sylow in $T$, and Frattini gives a normalizer transitive
 on the four blocks. Each block contributes the same dimension
-$d\leq2$ to $M^P$. The normalizer modulo $P$ is binary, so the
+$d\leq2$ to $M^P$. The normalizer modulo $P$ is a $2$-group, so the
 local $d$-space has a series of trivial factors. Induction gives
 $d$ copies of the four-point permutation module in a filtration
 of $M^P$. Their scalar capacity is two, giving
@@ -331,14 +329,13 @@ vector. Thus only moving $P$-orbits contribute. Every normalizer
 orbit meeting them has at least three points in each block, hence
 at least six points. There are at most two on sixteen points;
 the two-dimensional fibres give $\mu_T(M)\leq4$. Consequently
-$z_2(T)+\mu_T(M)\leq7$. This argument retains both actual
-projections and their common kernel; the bound is uniform in the
+$z_2(T)+\mu_T(M)\leq7$. This argument retains both projections and their common kernel; the bound is uniform in the
 Goursat twists and the local frame maps. The primitive degree-sixteen case is Lemma~\ref{lem:finite-zero-frames}(iii).
 
-These cases exhaust the top: a primitive binary group has prime
+These cases exhaust the top: a primitive $2$-group has prime
 degree, so no omitted binary primitive local occurs at sizes four
 or eight. The original extension $U$ is arbitrary throughout.
 Finally $5^{64\cdot5}<2^{24\cdot32-3}$ and
 $5^{64\cdot10}<2^{24\cdot64-3}$ give the character-forward
-margin at the two physical widths.
+margin at the two widths.
 \end{proof}

@@ -1,11 +1,11 @@
-\section{Faithful character tuples on a common source}\label{sec:characters}
+\section{Faithful tuples of characters}\label{sec:characters}
 All characters in this section are complex irreducible characters. A
 faithful tuple means that the intersection of its kernels is trivial.
 Slots may contain the trivial character; this permits harmless padding.
 Binary-primary linear means every power-of-two order, rather than only
 order two.
 
-\subsection{Whole-socle feasibility}
+\subsection{Faithful tuples from the socle}
 Write the abelian part of $\Soc(Q)$ as a direct sum of simple
 $\F_pQ$-modules over its various primes. For a nontrivial simple type
 $X$ let $m_X$ be its multiplicity and
@@ -94,10 +94,10 @@ binary-primary linear slot by either type also increases its coefficient.
 For fixed $t$ choose the least feasible $l$ and then the least $r$;
 increasing $t$ cannot improve that cost.
 
-\subsection{Joint kernel counting}
+\subsection{Counting kernels}
 \begin{proposition}\label{prop:character-count}
 If $Q$ has a specified faithful tuple with profile $(r,l,t)$, then
-for every actual $J\leq S_b$,
+for every $J\leq S_b$,
 \begin{equation}\label{eq:character-count}
  |\Epi(J,Q)|\leq|\Aut Q|\,2^{rb/2}3^{lb/3}5^{tb/3}.
 \end{equation}
@@ -137,7 +137,7 @@ single subgroup $F=\varphi^{-1}(O_p(Q))$ as the preimage of the
 characteristic $p$-core of $J/M$.
 Each remaining general character, restricted to $F$, has constituents
 with $p$-group image. All such constituents factor through the canonical
-maximal $p$-quotient of $F$. An actual Sylow $p$-subgroup $P\leq F$
+maximal $p$-quotient of $F$. An Sylow $p$-subgroup $P\leq F$
 maps onto that quotient, so its irreducible list has size at most
 $k(P)\leq(38/25)^b$ by the nilpotent class bound
 \cite[Theorem 1.5]{Maroti2005Classes}. No faithful degree is assigned
@@ -153,19 +153,18 @@ For a $p$-group target $F=J$ is already known and no anchor is needed.
 \end{proof}
 
 \begin{corollary}[Complete finite character entries]\label{cor:character-forward}
-Fix a finite menu of actual actions $U$. For each literal $N\lhd U$
+Fix a finite list of actions $U$. For each $N\lhd U$
 choose one tuple or anchor certificate whose coefficient of $b$ in
 \eqref{eq:character-count} or \eqref{eq:anchor-count} is at most
 $h(w)/8-\delta$, where $w=\deg U$ and $\delta>0$ is common to the
-menu. The complete accepted-orbit union has zero scalar and a
-forward kernel with exponentially small row, in original weights.
+list. The subgroups with an accepted orbit satisfy a transfer estimate with zero error term.
 \end{corollary}
 \begin{proof}
-Sum the chosen bounds over the actual normal axes of each $U$,
+Sum the chosen bounds over the Goursat kernels of each $U$,
 always on the same complete $J$. Their fixed target constants have
 a finite sum $D_U$, so $Z_J(U)\leq D_U2^{(h(w)/8-\delta)b}$.
-The pointed cold row is
-$\Delta(n,b)\sum_{\deg U=n-b}D_U2^{(h(w)/8-\delta)b}/a(U)$.
+The pointed typical row is
+$\Delta(n,b)\sum_{\deg U=n-b}D_U2^{(h(w)/8-\delta)b}/|N(U)|$.
 By Lemma~\ref{M-lem:uniform-delta} its logarithm is at most
 $-\delta b+O_W(\log(n+2))$, and $b\geq n-W$ for a fixed width cap
 $W$. The complete finite sum is exponentially small.

@@ -1,20 +1,19 @@
-\subsection{The three exceptional five-point block counts}
+\subsection{Two, three or four blocks of size five}
 
 \begin{theorem}[Exact affine-five exceptions]\label{thm:five-affine-exceptions}
 Every action with exact primitive affine local degree five and
-$s\in\{2,3,4\}$ has a complete exponentially small forward row
-and a quadratic-exponentially small scalar.
+$s\in\{2,3,4\}$ gives a transfer estimate.
 \end{theorem}
 \begin{proof}
 Write $M=\F_5^s$, $E=U\cap M$, $R=U/E\leq C_4\wr T$.
 Since $s\leq4$, the latter group has order prime to five.
 Transitivity forces $E\ne1$, since otherwise $5\nmid|U|$.
 Schur--Zassenhaus first splits $U=E:R$, then conjugates its
-complement into the actual monomial complement in $M:R$.
+complement into the monomial complement in $M:R$.
 This does not split $R\to T$. The semisimple monomial modules
 $M,M^*$ are cyclic: the orbit of one coordinate vector spans the
 module. Every section $W=E/I$ and its dual are therefore cyclic
-and can be realized as actual submodules of $M$.
+and can be realized as submodules of $M$.
 
 Let $D=\ker(R\to T)$ and $K=\ker(R\to\mathrm{GL}(W))$ for
 $W\ne0$. Every coordinate projection of this realized $W$ is
@@ -49,7 +48,7 @@ top map from each identification. Thus this bounds all top maps
 and restrictions jointly by $|\mathrm{GL}_d(5)||A^*|$.
 The remaining lift fibre is empty or a torsor for $Z^1(B,W)$;
 coprime averaging gives $|Z^1(B,W)|\leq|W|$. Finally
-$d_5(F)\leq b/5$ in its actual permutation action, proving
+$d_5(F)\leq b/5$ in its permutation action, proving
 \eqref{eq:five-cyclic-onto}.
 A central $C_2$ lift has at most $|\Hom(J,C_2)|\leq2^{b/2}$
 choices over a fixed map, whether split or not. The two central
@@ -68,7 +67,7 @@ $N/I=K_0\lhd R$. Apply \eqref{eq:five-cyclic-onto} if $K=1$,
 or apply it after the at most two central binary steps otherwise.
 
 This proves, with a fixed list $\mathcal Q_U$ consisting of $R$
-and all literal line quotients $U/I$, that
+and all line quotients $U/I$, that
 \[
  Z_J(U)\leq\sum_{Q\in\mathcal Q_U}Z_J(Q)+C_U2^{\eta_sb},
  \qquad C_U=\nu(U)5^s|\mathrm{GL}_s(5)|,
@@ -91,6 +90,5 @@ this moment inequality and positivity, so applies with statistic
 $S_U$ and multiplier $m$. Here $h(5s)=10,14,20$ and
 $v=8,12,16$, respectively; $v<h(5s)$ and
 $\eta_s<h(5s)/8$, since $\log5/5<7/15$.
-The finite union therefore has the claimed bounds with its original
-physical weights and one complete residual terminal.
+The finite union therefore has the claimed bounds with its weights and one complete residual terminal.
 \end{proof}

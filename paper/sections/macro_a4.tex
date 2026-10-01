@@ -1,4 +1,4 @@
-\section{The complete macroscopic alternating packet}
+\section{Many orbits with action \texorpdfstring{$A_4$}{A4}}
 \label{sec:macro-a4}
 Write $A_4=(\F_4,+)\rtimes C_3$ in its natural action on four
 points. Let $Z_{b,c,t}$ count subgroups in the fixed container
@@ -19,7 +19,7 @@ has normalized mass at most
 $2^{-43n^2/(900\cdot10^6)}$ eventually.
 \end{theorem}
 \begin{proof}
-Fix the literal residual group $J\leq S_b$. Put
+Fix the residual group $J\leq S_b$. Put
 $F=J'J^3$, $E=J/F=\F_3^r$, $r=d_3(J)$, and
 $T=\F_3^t$. Conjugation makes $M=H_1(F,\F_2)$ a
 semisimple $\F_2E$-module. Since $\F_4$ contains all third
@@ -65,7 +65,7 @@ $\ker\Gamma\leq C_T$, and hence put both in $C_T$.
 We spell out the binary fibre above this same image. If
 $W\leq V^t$, $V=(\F_4,+)$, is its intersection with the packet
 kernel, write $Q=V^t/W$. Subgroups above $L$ with intersection $W$
-are the graphs of literal cocycles in $Z^1(L,Q)$. For
+are the graphs of cocycles in $Z^1(L,Q)$. For
 $K=L\cap J$, the odd quotient $L/K\leq T$ gives
 \[
  H^1(L,Q)\cong\Hom_{L/K}(H_1(K,\F_2),Q),
@@ -80,19 +80,19 @@ multiplicity $\alpha$ consequently contributes at most
           \leq2^{2\alpha m+m^2/2+4m}.
 \]
 Indeed $\gauss mx4<2\cdot4^{x(m-x)}$ and there are $m+1$
-summands. The term $+1$ counts the literal coboundaries; it is not
+summands. The term $+1$ counts the coboundaries; it is not
 another source-module choice.
 
-Fix $C_T$ and extend its $s$ coordinate axes to a basis. Values of
+Fix $C_T$ and extend its $s$ coordinate Goursat kernels to a basis. Values of
 $\Gamma$ on the other $a$ basis vectors contribute $3^{ra}$.
-If the projective multiplicities of the nonzero axis values are
+If the projective multiplicities of the nonzero Goursat kernel values are
 $m_h$, the eligible fibre is at most
-$2^{2\sum_h a_hm_h+s^2/2+4s}$. Summing all its oriented axis
+$2^{2\sum_h a_hm_h+s^2/2+4s}$. Summing all its oriented Goursat kernel
 values gives
 \[
  2^{s^2/2+4s}\Bigl(2\sum_h4^{a_h}\Bigr)^s.
 \]
-Integer convexity and the two physical rank bounds show
+Integer convexity and the two rank bounds show
 \[
  2\sum_h4^{a_h}
  \leq 2\left(\frac{3^r-1}{2}+4^A-1\right)
@@ -103,9 +103,9 @@ at most $2^{u^2/2+4u}$. Thus the whole fixed-$C_T$ sum is at most
 \[
  2^{bs/2+(s^2+u^2)/2+(\log_2 3)ra+O(t)}.
 \]
-For each exact axis set $S$, the number of possible $C_T$ of
+For each exact Goursat kernel set $S$, the number of possible $C_T$ of
 dimension $s+a$ is at most $\gauss ua3$: quotient by the contained
-coordinate space, and omit the requirement of no additional axes.
+coordinate space, and omit the requirement of no additional Goursat kernels.
 There are $\binom ts$ choices of $S$. Defining
 \[
  J_*(x,y)=\max_{0\leq z\leq y}z(x+y-z)
@@ -135,7 +135,7 @@ quadratic whose minimum on $[0,1]$ is $\delta_0$.
 Adjoin the $c$ external regular ternary coordinates. The binary
 packet extension does not change $d_3(L)$, and
 $d_3(L)\leq P=2b/9+t$. Its one exact graph fibre is at most
-$2^{\lambda J_*(P,c)+O(\log(c+2))}$. Its physical increment
+$2^{\lambda J_*(P,c)+O(\log(c+2))}$. Its increment
 in $n^2/16$ is $3bc/8+3tc/2+9c^2/16$. If $c\leq P$, the
 difference is
 \[
@@ -148,12 +148,12 @@ Summing $J$ uses the independent coarse bound
 $s_b\leq2^{b^2/16+O(b^{3/2})}$ exactly once. Since
 $\delta_0-1/225>43/450$, this proves \eqref{eq:macro-a4}.
 
-Every actual group recovers the sets of its natural $C_3$ and
+Every group recovers the sets of its natural $C_3$ and
 $A_4$ orbits. Choosing these supports and actions contributes exactly
 $n!/(b!6^cc!24^tt!)$. The residual $J$ excludes those orbit types,
 so they are not selected a second time. Normalization by $L_n$
 costs only $O(n\log(n+2))$ beyond the $n^2/16$ term.
 For $t\geq n/1000$ the main loss dominates this and the
 $O(n^{3/2})$ error uniformly; the $O(n^2)$ possible $(c,t)$
-values are absorbed as well. This proves the complete scalar claim.
+values are absorbed as well. This proves the scalar claim.
 \end{proof}

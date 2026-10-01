@@ -1,6 +1,6 @@
-\section{Complete primitive-action consumers}\label{sec:primitive-consumers}
+\section{Affine primitive actions}\label{sec:primitive-consumers}
 Throughout this section $Z_J(U)=\sum_{N\lhd U}|\Epi(J,U/N)|$.
-Every quotient is literal, and $J$ is the same complete source throughout.
+Every quotient is literal, and $J$ is the same source throughout.
 
 \begin{lemma}[One derived source for soluble affine targets]
 \label{lem:derived-affine}
@@ -30,7 +30,7 @@ give $H^i(Q,V_\theta)=0$ for all $i\geq0$.
 Restriction identifies
 $H^1(J,V_\theta)$ with
 $\Hom_Q(H_1(F,\F_p),V_\theta)$, and each restriction has
-exactly $|V|$ literal cocycles. A nonzero restriction is onto
+exactly $|V|$ cocycles. A nonzero restriction is onto
 $V$ by irreducibility, and is exactly the condition that the
 lift to $U$ is onto: $U^{(t)}=V$.
 
@@ -40,20 +40,20 @@ Each such orbit has $c_R$ members, proving
 \eqref{eq:derived-affine}. All types lie in one head, so
 $d\sum_Xa_X\leq d_p(F)\leq b/p$ and
 $\sum_X(p^{fa_X}-1)\leq p^{f\sum_Xa_X}-1$.
-Finally, an original normal subgroup of $U$ either contains $V$
+Finally, a normal subgroup of $U$ either contains $V$
 or intersects it trivially. In the latter case it centralizes
 $V$; since $C_U(V)=V$, it is trivial. This proves the exact
-full-menu identity and the bound.
+full-list identity and the bound.
 \end{proof}
 
-\begin{theorem}[All sufficiently small-order actual actions]
+\begin{theorem}[All sufficiently small-order actions]
 \label{thm:small-order-consumer}
-All transitive nonbinary actions of degree $w\geq64$ with
-$\log|U|\leq w/8$ have one complete ordinary forward kernel
+All transitive non-$2$-group actions of degree $w\geq64$ with
+$\log|U|\leq w/8$ give a transfer estimate with coefficients
 \[
  K_{\rm so}(n,b)=\Delta(n,b)
  \sum_{\substack{[U]:\deg U=n-b\geq64\\\log|U|\leq(n-b)/8}}
- \frac{2^{(\log|U|)^2+(\log|U|)(b/2+1)}}{a(U)},
+ \frac{2^{(\log|U|)^2+(\log|U|)(b/2+1)}}{|N(U)|},
 \]
 with row at most $2\cdot2^{-n}$ eventually and zero scalar.
 In particular this covers every primitive affine action of
@@ -84,19 +84,18 @@ For affine degree $w=p^d$, $\log|U|<(d+1)\log w
 \leq(\log w)^2+\log w\leq w/8$ when $w\geq1024$.
 The last inequality follows at $\log w=10$ and thereafter
 by differentiating twice. A primitive affine group of that
-degree cannot be binary: in characteristic two an irreducible
-binary linear group has only the trivial simple module.
+degree cannot be a $2$-group: in characteristic two an irreducible
+$\F_2$-linear group has only the trivial simple module.
 \end{proof}
 
 \begin{theorem}[The soluble primitive affine range]
 \label{thm:soluble-primitive-consumer}
 All soluble primitive affine actions of degrees $5\leq w<1024$,
 except the natural action $C_5\rtimes C_4$ of degree five,
-have a complete ordinary forward row $O(2^{-an})$ and a
-complete scalar $O(2^{-a'n^2})$, for fixed $a,a'>0$.
+give transfer estimates.
 \end{theorem}
 \begin{proof}
-For each actual $U=\F_p^d\rtimes R$, use
+For each $U=\F_p^d\rtimes R$, use
 Lemma~\ref{lem:derived-affine}. A regular prime action has
 $Z_J(C_p)=|\Hom(J,C_p)|\leq p^{b/p}$; for $p\geq5$,
 $\log(p)/p<(p-1)/8$. Suppose $R\ne1$.
@@ -115,7 +114,7 @@ the specified exception.
 
 At degree nine let $Z=R\cap\{\pm I\}$ and $P=R/Z$,
 acting faithfully on the four projective points. For each
-original normal subgroup of $R$, a fixed top map has at
+normal subgroup of $R$, a fixed top map has at
 most $|\Hom(J,C_2)|$ lifts through its central kernel.
 If $h_2(J)=|\Hom(J,C_2)|$ and $e=d_2(P)$, then
 \[
@@ -168,20 +167,18 @@ proved large-degree capacity estimates handle the infinite range.
 The fixed-target ordinary generator envelope applies as before.
 
 These cases exhaust the finite set of action classes. Every
-pointwise exponent has a strict physical gap; every comparator
+pointwise exponent has a strict gap; every comparator
 has $0<v<h(w)$ and $\eta<h(w)/8$. Their original kernels
 are $\Delta(n,n-w)$ times their respective fibre envelopes
-divided by $a(U)$. Apply Theorem~\ref{M-thm:finite-comparator}
+divided by $|N(U)|$. Apply Theorem~\ref{M-thm:finite-comparator}
 and take finite positive minima of these gaps. The pointwise
-classes have scalar zero. This proves complete row and scalar
+classes have scalar zero. This proves row and scalar
 rates without assuming any normalized count is bounded.
 \end{proof}
 
 \begin{proposition}[Natural symmetric-four and Frobenius-five actions]
 \label{prop:s4-f20-consumers}
-The natural $S_4$ and $C_5\rtimes C_4$ actions have complete
-ordinary forward rows $O(2^{-an})$ and complete scalars
-$O(2^{-a'n^2})$, for positive constants.
+The natural $S_4$ and $C_5\rtimes C_4$ actions give transfer estimates.
 \end{proposition}
 \begin{proof}
 For $S_4=\F_2^2\rtimes S_3$,
@@ -189,31 +186,31 @@ Lemma~\ref{lem:derived-affine} gives
 $Z_J(S_4)\leq Z_J(S_3)+24\cdot2^{b/4}$.
 The comparator $S_3$ has faithful degree three, less than
 the original width four, and $1/4<4/8$. The finite comparator
-theorem applies, using the original normalizer $24$.
+theorem applies, using the normalizer $24$.
 
 For the natural degree-five action put
 $z(J)=Z_J(C_4)=|\Hom(J,C_4)|$ and $\eta=\log(5)/5$.
 The same lemma gives $Z_J(U)\leq z(J)+5\cdot2^{\eta b}$.
-Declare $z(J)\leq2^{3b/8}$ cold. Its exact kernel is
+Declare $z(J)\leq2^{3b/8}$ typical. Its exact kernel is
 \[
  \frac{\Delta(n,n-5)}{20}
        \left(2^{3(n-5)/8}+5\cdot2^{\eta(n-5)}\right),
 \]
 whose gap is positive since $\eta<15/32<1/2$.
-On the hot event, the whole original fibre is at most
+On the exceptional event, the whole original fibre is at most
 $6\cdot2^{(\eta-3/8)b}z(J)$.
 Use Theorem~\ref{thm:C4-moment} with
 $r=\max(1,\lceil b/8\rceil)$. Its weighted first moment,
-including the hot cutoff, has quadratic exponent
+including the exceptional cutoff, has quadratic exponent
 \[
  b^2/16+br/4+r^2/2-(r-1)3b/8+(\eta-3/8)b-n^2/16
  =-b^2/128+(r-b/8)^2/2+(\eta-5/8)b-25/16.
 \]
-The actual scalar includes exactly the original factor
-$1/(20b!p_nG_{\lfloor n/2\rfloor})$ on the hot source sum.
+The scalar includes exactly the original factor
+$1/(20b!p_nG_{\lfloor n/2\rfloor})$ on the exceptional source sum.
 Its logarithmic normalization costs $O(n\log(n+2))$;
 the moment error is $o(n^2)$. Thus it is at most
-$2^{-n^2/512}$ eventually. The hot event is empty at $b=0$.
+$2^{-n^2/512}$ eventually. The exceptional event is empty at $b=0$.
 \end{proof}
 
 \begin{lemma}[A nonabelian order saving]
@@ -231,7 +228,7 @@ subgroup of $S$. In this second case $E$ is a subgroup of the target $S$;
 no uniqueness condition is required in $G$.
 \end{lemma}
 \begin{proof}
-Fix an actual chief series of $G$. In the first case, take the first
+Fix a chief series of $G$. In the first case, take the first
 term whose intersection with $E$ is nontrivial. Simplicity makes that
 intersection equal to $E$, so $E$ injects into the corresponding chief
 factor. In the second case, take the first term with nontrivial image
@@ -246,13 +243,11 @@ factor saves at least $\Omega(|E|)$.
 \begin{theorem}[The nonsoluble primitive affine range]
 \label{thm:nonsoluble-primitive-consumer}
 All primitive affine actions $U=\F_p^d\rtimes R$ of degrees
-$5\leq w=p^d\leq1024$ with nonsoluble $R$ have one complete
-pointwise ordinary forward row at most $2^{-n/8}$ eventually
-and scalar zero.
+$5\leq w=p^d\leq1024$ with nonsoluble $R$ give a transfer estimate with zero error term and coefficients summing to at most $2^{-n/8}$ eventually.
 \end{theorem}
 \begin{proof}
 By Theorem~\ref{thm:composition-fibre} and
-Proposition~\ref{prop:irreducible-affine}, the complete fibre
+Proposition~\ref{prop:irreducible-affine}, the fibre
 has the bound
 \[
  Z_J(U)\leq(1+A_U)C_R(1+b\log(b+1))^{D_R}
@@ -325,7 +320,7 @@ has at most two prime divisors, so Burnside's theorem
 Thus a nonsoluble projective image contains $A_5$ and is $A_5$ or $S_5$.
 Now $|R|$ divides $|\GL_2(5)|=480$, so
 $\Omega(|R|)\leq7$, while $\Omega(|A_5|)=4$.
-Lemma~\ref{lem:nonabelian-order-saving}, applied in the actual projective
+Lemma~\ref{lem:nonabelian-order-saving}, applied in the projective
 quotient, gives at most three abelian factors of $R$. Its exponent is
 therefore at most $3\gamma+17/64<119/64<3-1/4$.
 The argument also covers nonsplit scalar extensions.
@@ -334,7 +329,7 @@ The only remaining prime-power degrees below sixty-four are
 $8,16,27$: prime-degree stabilizers are cyclic, and
 $\GL_2(2),\GL_2(3)$ are soluble. The complete primitive
 action catalogue at these three degrees gives the following
-finite composition-factor data for the literal stabilizers:
+finite composition-factor data for the stabilizers:
 \begin{center}
 \begin{tabular}{cclc}
 \toprule
@@ -349,29 +344,23 @@ The affine classification is that of
 \cite{RoneyDougalUnger2003Affine}; the representative conventions and
 cross-catalogue indexing are those of
 \cite{PrimGrp344,RoneyDougal2005Primitive}. These counts also follow from Lemma~\ref{lem:nonabelian-order-saving}:
-the degree-sixteen complements have alternating simple cores or actual
-projective quotients with alternating cores, and their exact orders leave
+the degree-sixteen complements have alternating simple cores or projective quotients with alternating cores, and their exact orders leave
 at most two prime-factor charges. In particular the scalar $C_3$ in
 $\GL_2(4)$ is retained; no unique-minimal-normal claim is made there.
 At degree twenty-seven the determinant-one subgroup of $\GL_3(3)$ is
 simple of index two. The displayed bounds supply respectively exponent
-bounds $1/4,21/16,51/64$, all with physical gap greater than $1/4$.
-For the formal proof, degree eight is covered by checked subgroup and
-linear-intertwiner certificates in $\GL_3(2)$, degree sixteen keeps the original translation kernel and uses the proved
-$\operatorname{GL}_4(\mathbf F_2)\cong A_8$ geometry, and degree twenty-seven
-uses proved linear structure. The bounded classifiers in the displayed table are an alternative verification; the final source construction needs no primitive composition-length premise.
-These are sufficient actual-source consumers; the stronger small-affine
-carrier correspondence and the primitive-sixteen locator are unused. The other ranges
-were covered analytically.
+bounds $1/4,21/16,51/64$, all with gap greater than $1/4$.
+The catalogue completeness is used only at these three degrees;
+the other ranges were covered analytically.
 
 Finally use the original pointed kernel
 \[
  \Delta(n,b)\sum_{\substack{[U]\ \mathrm{in\ this\ family}\\w=n-b}}
  \frac{(1+A_U)C_R(1+b\log(b+1))^{D_R}
-                  2^{(\kappa(R)+\eta_U)b}}{a(U)}.
+                  2^{(\kappa(R)+\eta_U)b}}{|N(U)|}.
 \]
 The family is fixed and finite, so all target constants and
-polynomial exponents are fixed. Its complete row is
+polynomial exponents are fixed. Its row is
 $O(n^D)2^{-n/4}\leq2^{-n/8}$ eventually.
 The full cocycle factor $A_U$ remains in this argument; it
 is not set equal to $|\F_p^d|$ for nonsoluble stabilizers.

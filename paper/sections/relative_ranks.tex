@@ -1,4 +1,4 @@
-\section{Relative heads of actual transitive actions}\label{sec:relative-ranks}
+\section{Relative ranks of normal subgroups of transitive groups}\label{sec:relative-ranks}
 For $N\lhd A$ and a prime $p$, write
 \[
  h_{p,A}(N)=\dim_{\mathbb F_p}N/(N^p[N,A]),\qquad
@@ -11,7 +11,7 @@ its kernel is an image of the head of $B$. Consequently
 \begin{equation}\label{eq:relative-head-chain}
  h_{p,A}(C)\leq h_{p,A}(B)+h_{p,A/B}(C/B).
 \end{equation}
-If $G\leq\prod_{i=1}^t A_i$ is full on its actual orbit actions, filter
+If $G\leq\prod_{i=1}^t A_i$ is full on its orbit actions, filter
 $G$ by the kernels of projection onto coordinates $i+1,\ldots,t$.
 The image of the $i$th factor is a normal subgroup $N_i\lhd A_i$.
 Conjugation on that factor is exactly the action of $A_i$, since the
@@ -21,7 +21,7 @@ coordinate projection of $G$ is onto. Thus
 \end{equation}
 This assertion does not add the ranks of the full coordinate images.
 
-\begin{theorem}[Binary first head]\label{thm:first-head}
+\begin{theorem}[First relative $2$-rank]\label{thm:first-head}
 For a faithful transitive $U\leq S_w$, $w\geq2$, and $N\lhd U$,
 \[
  \rho_U(N)\leq3w/8,
@@ -32,7 +32,7 @@ in Table~\ref{M-tab:critical}. Their heads have dimensions $1,2,2,4$.
 \begin{proof}
 We use strong induction on $w$. Tracey's induced-module theorem
 \cite[Theorem~1.6]{Tracey2018} gives, for a submodule of an induced
-binary module with fibre dimension $a$ and index $q\geq2$, at most
+$\F_2$-module with fibre dimension $a$ and index $q\geq2$, at most
 $aE(q,2)\leq aq/2$ module generators. Indeed, if $q$ has odd part
 greater than one, the largest-prime-power branch is at most $q/3$;
 if $q=2^k$, the other branch is
@@ -51,16 +51,16 @@ If $H$ is not critical, induction suffices. In each critical action
 every proper normal subgroup has relative head at most $3m/8$:
 for $C_2,V_4$ this is immediate; in $D_8$, squares and commutators
 kill its central involution in each proper noncentral normal subgroup;
-in $E_8$, every noncentral normal subgroup has commutator with $E_8$
+in $2^{1+4}_+$, every noncentral normal subgroup has commutator with $2^{1+4}_+$
 equal to its centre and has image of dimension at most three modulo
 that centre. These observations also suffice if the common image of
 $N$ on an orbit is proper in $H$.
 
 The remaining case is a subdirect $N\leq H^q$ with $H$ critical.
-The block stabilizer induces the actual local automorphisms on every
+The block stabilizer induces the local automorphisms on every
 characteristic elementary section of $H$; the sum of its conjugate
 sections is its induced module of index $q$. For $C_2,V_4$ the preceding
-module bound gives $q/2,q$. For $D_8,E_8$, use both
+module bound gives $q/2,q$. For $D_8,2^{1+4}_+$, use both
 $N\cap Z(H)^q$ and its image in $(H/Z(H))^q$. Their fibre dimensions
 are respectively $(1,2)$ and $(1,4)$, so
 \eqref{eq:relative-head-chain} gives $3q/2,5q/2$, respectively.
@@ -85,10 +85,10 @@ classification is that of \cite{HoltRoyle2020,TransGrp365}; this slice
 has 7,259 action classes. A separate enumeration of all 233 transitive
 normal pairs in degrees $2,4,8$ shows that a critical transitive $N$
 has a head above $3w/8$ only when $U=N$ is the corresponding critical
-action. Thus the whole-head test is applied to the actual action of
+action. Thus the whole-head test is applied to the action of
 $N$, and the separate pair test handles its possible overgroups.
 The finite calculation constructs $N/(N^2[N,U])$ and verifies its
-elementary binary invariants; its precise bounded contract is recorded
+elementary invariants over $\F_2$; its precise bounded contract is recorded
 in Appendix~\ref{M-sec:certificates}. Together with the preceding
 induction this proves the assertion in all degrees.
 \end{proof}
@@ -100,7 +100,7 @@ $9T2,9T6,9T7,9T17$, of orders $9,27,27,81$.
 \begin{lemma}[Ordered-transversal head bound]\label{lem:ordered-transversal-head}
 Let $P$ be a finite $p$-group, $H\leq P$, $[P:H]=p^t$, and let
 $V$ be an $a$-dimensional representation of the original $H$ over a
-field $k$. For every actual submodule $M\leq\operatorname{Ind}_H^P V$,
+field $k$. For every submodule $M\leq\operatorname{Ind}_H^P V$,
 \[
  \dim_k\operatorname{Hom}_P(M,k)\leq
  a\,\operatorname{width}(\{0,\ldots,p-1\}^t).
@@ -113,7 +113,7 @@ most $W(t)$, where
 \]
 \end{lemma}
 \begin{proof}
-First choose an actual chain
+First choose a chain
 $H=H_0\lhd H_1\lhd\cdots\lhd H_t=P$ with each index $p$.
 For existence, a proper subgroup $L<P$ acts on $P/L$. The number of
 fixed cosets is positive and divisible by $p$, since $[P:L]$ is
@@ -295,7 +295,7 @@ integer arithmetic verifies
  20v_3(|R/E|)<3r
 \]
 outside degrees $3,4,18$. Hence no primitive normal-subgroup census is
-used. Classification completeness and the actual socle correspondence
+used. Classification completeness and the socle correspondence
 use \cite{RoneyDougal2005Primitive,PrimGrp344}.
 
 For the bounded composition-weight statement, a stronger reduction avoids
@@ -319,10 +319,10 @@ degree-nine cases handled separately below.
 
 Here is the common ternary head bound used in the block argument.
 Write $s_3=3^t$. Restrict to a Sylow $3$-subgroup and decompose the
-original induced module by its actual double cosets, retaining the
+original induced module by its double cosets, retaining the
 twisted fibre actions. Its orbit indices are $3^j$ with $j\geq t$,
 and their sum is $s$. Filter the given submodule by the kernels of
-these actual coordinate maps. Head subadditivity and
+these coordinate maps. Head subadditivity and
 Lemma~\ref{lem:ordered-transversal-head} bound each resulting head
 by $aW(j)$. For $t=1,2$, all $W(j)\leq3^j/3$; for $t\geq3$,
 all $W(j)=7\cdot3^j/27$. Summation therefore gives $aC(s)$,
@@ -333,7 +333,7 @@ For a prime $q\ne3$, restrict instead to a Sylow $q$-subgroup.
 Maschke's theorem makes every submodule of each induced component
 a direct summand. Its maps to the trivial line therefore extend to
 the component; Frobenius reciprocity bounds their dimension by $a$.
-Each actual orbit has size at least $s_q$, so there are at most
+Each orbit has size at least $s_q$, so there are at most
 $s/s_q$ components. Maximizing $s_q$ gives
 $as/\operatorname{lpp}(s/s_3)$; at $s/s_3=1$ use the ambient
 dimension $as$ instead.
@@ -343,7 +343,7 @@ are integers; no floor is moved through the original fibre dimension.
 For the block assertion, choose a chief series $R_i$ of $R$ and
 filter $N\cap K$ by the inverse images of $R_i$ under all original
 conjugate block evaluations. These maps separate the block kernel.
-Each elementary layer is a submodule of the actual module induced
+Each elementary layer is a submodule of the module induced
 from a block stabilizer. A ternary layer of fibre dimension $a_i$
 therefore contributes at most $a_iB(s)$; a layer at another prime
 has zero ternary head.
@@ -378,8 +378,8 @@ the whole natural $C_3$ pair and the two whole natural pairs.
 Positive equality in the former occurs only at natural $A_4$;
 equality in the latter occurs precisely at the four whole
 $\mathcal E_9$ pairs.
-For an arbitrary $G\leq S_m$ with $c$ actual regular $C_3$ orbits
-and $a$ actual natural $A_4$ orbits,
+For an arbitrary $G\leq S_m$ with $c$ regular $C_3$ orbits
+and $a$ natural $A_4$ orbits,
 \begin{equation}\label{eq:rank3-pattern}
  9d_3(G)\leq2m+3c+a.
 \end{equation}
@@ -424,7 +424,7 @@ residual has $d_3(G)\leq2m/9$; neither exclusion can be omitted.
 
 \begin{theorem}[Necessary high ternary actions]\label{thm:three-twentieths}
 If a transitive normal pair $(A,N)$ of degree $w$ satisfies
-$20\delta_A(N)>3w$, its actual action is one of the following:
+$20\delta_A(N)>3w$, its action is one of the following:
 \begin{enumerate}
 \item natural $C_3$ or natural $A_4$;
 \item $6T1,6T4,6T5,6T6$;
@@ -436,11 +436,11 @@ pairs have high relative head.
 \end{theorem}
 \begin{proof}
 Primitive actions are covered by Lemma~\ref{lem:ternary-block}.
-We retain the complete normal-pair catalogues in degrees $6,12,18$:
+We retain the normal-pair catalogues in degrees $6,12,18$:
 1,300 actions and 20,410 pairs. Their strict high-action list is
 exactly items two and three, with no degree-eighteen hit. In particular
 every degree-eighteen pair has head at most two. These remain bounded
-classification inputs for the actual actions and all their normal subgroups.
+classification inputs for the actions and all their normal subgroups.
 
 Use a minimal block system and put $v=a_3(R)$ in
 \eqref{eq:ternary-block-recurrence}. For a nonexceptional top with
@@ -459,7 +459,7 @@ case not below $9r/20$ is $r=4$, giving degree twelve. A natural
 $A_4$ top gives $v+1\leq3r/5$ for $r\geq4$.
 A whole $\mathcal E_9$ top gives
 $3v+2\leq27r/20$ for $r\geq6$, and $v\leq1$ deals with $r=4,5$.
-For binary blocks $v=0$, only the natural $C_3$ top can fail,
+For blocks of size two $v=0$, only the natural $C_3$ top can fail,
 giving degree six.
 
 It remains to treat ternary blocks, $r=3$. For a nonexceptional top,
@@ -472,19 +472,18 @@ If $m\notin\{1,2\}$, use $1/4+5/27<9/20$.
 If $m\in\{1,2\}$ and $t\geq3$, use
 $7/27+5/27=4/9<9/20$. For $t\leq2$ the only remaining
 indices $s\geq2$ are $2,3,6,9,18$; the sums at $s=3,9$ are
-$1,4$ and satisfy the displayed floors. At $s=18$, use the actual
-top bound two from the finite input, giving $B(18)+2=8<81/10$.
+$1,4$ and satisfy the displayed floors. At $s=18$, use the top bound two from the finite input, giving $B(18)+2=8<81/10$.
 No separate top-degree $27,54,81,162$ refinement is needed.
 
 The only child degrees still to inspect are $6,9,12,18,27$.
 Degrees $6,12,18$ use the retained finite catalogues.  Degree nine is
 structural.  Its minimal block system is $3\times3$, and equality in the
 head recurrence forces both the primitive-fibre contribution and the
-original normal top head to equal one.  A transitive three-point top is
+normal top head to equal one.  A transitive three-point top is
 $C_3$ or $S_3$.  In the second case every permutation is conjugate to its
 inverse, so invariance sends each ternary character value to its negative;
 the relative ternary head is zero.  The rank-one top is therefore $C_3$.
-For the literal block kernel, the simultaneous fibre-sign map now gives the
+For the block kernel, the simultaneous fibre-sign map now gives the
 same dichotomy used below: a nontrivial sign annihilates its relative
 ternary head and would give $\delta_A(N)\leq1$, while trivial signs make the
 kernel a $3$-group.  Thus the whole degree-nine action is a $3$-group,
@@ -492,7 +491,7 @@ without a finite order or action-list premise.
 
 At degree 27 the same recurrence removes an apparent choice of block
 orientation.  If $r$ is the primitive block size, $s$ the number of
-blocks, $d=\delta_A(N)$ and $t$ the relative head of the original normal
+blocks, $d=\delta_A(N)$ and $t$ the relative head of the normal
 top image, then the high inequality and the stability envelope give
 
 \[
@@ -503,25 +502,25 @@ Indeed $rs=27$ leaves $(r,s)=(3,9)$ or $(9,3)$.  In the second case
 $v\leq3$, $B(3)=1$ and $t\leq1$, so $d\leq4$, a contradiction.
 In the first case $v\leq1$, $B(9)=3$ and $t\leq2$; the high inequality
 forces equality throughout.  The structural degree-nine argument just
-proved therefore makes the actual top a $3$-group.
+proved therefore makes the top a $3$-group.
 
-Let $K$ be the literal block kernel and let
+Let $K$ be the block kernel and let
 $\epsilon:K\to C_2^9$ be the simultaneous vector of its nine fibre
 signs.  Put $K_0=\ker\epsilon$.  Restriction to the original fibres
 injects $K_0$ into $C_3^9$; this retains every diagonal or proper
 subdirect correlation.  If $\epsilon$ is nontrivial, top transitivity
 makes each coordinate sign nontrivial.  Conjugation through that sign
 acts by inversion on the corresponding ternary coordinate.  Consequently
-every original normal subgroup of $K_0$, including every proper
+every normal subgroup of $K_0$, including every proper
 nonabelian subdirect core, has zero relative ternary head.  The quotient
-$K/K_0$ is binary and has zero ternary head as well.  Restriction to the
-literal kernel followed by the original top map now gives
+$K/K_0$ is a $2$-group and has zero ternary head as well.  Restriction to the
+kernel followed by the original top map now gives
 $\delta_A(N)\leq t=2$, contradicting $20d>81$.
 
-If $\epsilon$ is trivial, $K=K_0$ is a $3$-group.  Since the actual top
+If $\epsilon$ is trivial, $K=K_0$ is a $3$-group.  Since the top
 is also a $3$-group, the original extension $A$ is a $3$-group, with no
 splitting assumption.  Thus degrees nine and twenty seven enter the same
-existing $3$-group owner.
+existing $3$-group case.
 
 The two smallest degrees are structural as well.  At degree three, a
 nonzero relative character forces a quotient of order three; transitivity
@@ -533,13 +532,13 @@ makes four divide it.  A subgroup of $S_4$ therefore has order twelve or
 twenty four.  The order-twelve subgroup has index two and is $A_4$; the
 order-twenty-four subgroup is $S_4$, where conjugacy to inverses again
 annihilates the relative ternary head.  Thus degree four is exactly the
-natural $A_4$ owner.  The only genuinely residual bounded degrees are now
+natural $A_4$ case.  The only genuinely residual bounded degrees are now
 $6$ and $12$.  This exhausts the final case and proves the theorem.
 \end{proof}
 
 For the separate bounded counting argument below, we retain the finite
 semiregular witnesses for all 91 nonsoluble degree-eighteen actions:
-each contains an actual fixed-point-free permutation of order three.
+each contains a fixed-point-free permutation of order three.
 Those witnesses are used for the stronger module-generator capacities
 in Theorem~\ref{thm:bounded-s3}; they are not needed for the relative-head
 classification just proved.

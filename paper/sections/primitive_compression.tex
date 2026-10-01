@@ -1,4 +1,4 @@
-\section{Nonaffine primitive components and compressed quotients}
+\section{Primitive blocks with nonabelian socle}
 \label{sec:primitive-compression}
 
 \begin{lemma}[Degree forms of a primitive socle]
@@ -29,7 +29,7 @@ to obtain $\ell^a\leq\ell^{2d}\leq|S|^d=r$.
 If $L\leq S_r$ is nonaffine primitive, its socle $E$ is semisimple
 and $L/E$ has a specified faithful action of positive degree $u$
 with $2u\leq h(r)$. Beyond the structural O'Nan--Scott theorem,
-the finite primitive catalogue is used only in actual degrees
+the finite primitive catalogue is used only in degrees
 $5\leq r\leq29$.
 \end{theorem}
 \begin{proof}
@@ -58,16 +58,16 @@ by at least five and the left side by at most $3/2$.
 For $a=1,\ell\geq30$, use $6\log\ell\leq\ell$ instead.
 
 In the remaining almost simple case, failure of the regular action
-of the actual quotient to have $2|L/E|\leq r$ would imply
+of the quotient to have $2|L/E|\leq r$ would imply
 $r<2|L/E|\leq6\log\ell<30$. The finite primitive certificate
 therefore checks precisely the required bounded range. Its complete
 degree-$5$--$29$ primitive alphabet has 116 simple nonabelian socles;
 each records the exact action and socle orders, checks their factorization
 $|L|=q|E|$, and verifies $2q\leq r$.  The published primitive-catalogue
-correspondence identifies the literal action and its actual socle with one
+correspondence identifies the action and its socle with one
 of these rows.  Lagrange's theorem then gives $q=|L/E|$ inside the formal
 proof.  The structural primitive profile has already retained
-the literal socle, its semisimple chart, and a faithful action of
+the socle, its semisimple chart, and a faithful action of
 $L/E$ of degree $q$, so the finite bounded step does not construct a
 second quotient map or reidentify its kernel.  Completeness is relative
 to the stated primitive classification
@@ -78,36 +78,30 @@ Thus $2u\leq r$, and parity gives $2u\leq h(r)$.
 
 \begin{theorem}[Complete semisimple compression]
 \label{thm:semisimple-compression}
-Suppose an actual transitive $U\leq S_w$, $w\geq5$, has a normal
+Suppose a transitive $U\leq S_w$, $w\geq5$, has a normal
 semisimple subgroup $E$, possibly trivial, such that $U/E$ has a
-faithful action of degree $v_0\leq h(w)/2$. The complete family of
+faithful action of degree $v_0\leq h(w)/2$. The family of
 these actions satisfies Theorem~\ref{M-thm:parametric}, with
 $\eta_U=0$ and $\rho=1/20$.
 Every action with a nonaffine primitive exact local component has
 such a certificate.
 \end{theorem}
 \begin{proof}
-Write $E=\prod_iS_i$. Each $S_i$ is a literal subgroup of $S_w$.
-The retained simple-index inequalities give
-$|\operatorname{Out}(S_i)|\leq|S_i|$: if $\ell_i\geq5$ is the least
-proper subgroup index, then
-$|\operatorname{Out}(S_i)|\leq3\log\ell_i<\ell_i^2<|S_i|$.
-Since a nonabelian simple group is centerless,
-\[
- |\operatorname{Aut}(S_i)|
-   =|S_i|\,|\operatorname{Out}(S_i)|\leq|S_i|^2.
-\]
-This supplies the required automorphism count without a simple-group
-generation theorem.
+Write $E=\prod_iS_i$. Each $S_i$ is a subgroup of $S_w$.
+A nontrivial orbit, followed by a maximal overgroup of its point
+stabilizer, supplies a faithful primitive action of $S_i$ of degree
+at most $w$. Hence $d(S_i)\leq\log w$ by
+\cite[Theorem~1.1]{HoltRoneyDougal2013}, and
+$|\operatorname{Aut}(S_i)|\leq|S_i|^{\log w}$.
 Since $\sum_i\log|S_i|\leq\log(w!)\leq w\log w$, the product in
 Lemma~\ref{lem:semisimple-fibre} has logarithm at most
 $Cw\log^2(w+b+1)$ for an absolute $C$. The reserve is
 $(h(w)-v_0)/8\geq h(w)/16\geq w/20$ for $w\geq5$.
 Theorem~\ref{M-thm:parametric} applies with $\beta=0$.
-Here Lemma~\ref{lem:semisimple-fibre} is applied to the complete sum over
-all literal normal axes before the physical transfer.  Its single
+Here Lemma~\ref{lem:semisimple-fibre} is applied to the sum over
+all Goursat kernels before the transfer.  Its single
 outer-factor product is therefore paid once.  Assigning that complete bound
-to every axis and summing again would introduce a spurious normal-subgroup
+to every Goursat kernel and summing again would introduce a spurious normal-subgroup
 multiplicity and is not part of the estimate.
 
 For a block system of size $r$ and count $s$, let $L$ be its exact

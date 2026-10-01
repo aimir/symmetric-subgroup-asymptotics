@@ -1,6 +1,6 @@
-\section{Markers, binary moments, and the one-triple audit}
+\section{Orbits with action \texorpdfstring{$S_3$}{S3}, and a moment bound for \texorpdfstring{$2$}{2}-groups}
 \label{sec:markers}
-\subsection{Exact natural-\texorpdfstring{$S_3$}{S3} transport}
+\subsection{One orbit with action \texorpdfstring{$S_3$}{S3}}
 \begin{proposition}\label{prop:marker-transport}
 Let $X\leq T\times S_3^g$ be full on $T$ and every marker. Put
 $K_X=X\cap C_3^g$, let $\overline X$ be its image in
@@ -17,35 +17,35 @@ respectively $1$ and $2^{d_2(T)}-1+|\Epi(T,S_3)|$.
 \begin{proof}
 The graph map $T\to C_2^g/L$ factors through $A_2(T)$ and has a
 linear lift, proving the first isomorphism. The kernel $K_X$ has odd
-order, so inflation is an isomorphism in binary cohomology. The maximal
-binary quotient is therefore that of $T\times L$. K\"unneth and the
+order, so inflation is an isomorphism in $\F_2$-cohomology. The maximal
+$2$-group quotient is therefore that of $T\times L$. K\"unneth and the
 identical elementary factor show that the kernel defining $\tau_2$
 is unchanged. For one marker Goursat's lemma gives: the full product;
-one common-$C_2$ graph for each nonzero binary character of $T$; and
-one literal graph for each epimorphism $T\to S_3$. These are disjoint.
+one common-$C_2$ graph for each nonzero character of order at most two of $T$; and
+one graph for each epimorphism $T\to S_3$. These are disjoint.
 \end{proof}
 
-If $p_{T,g,\ell}$ counts the actual marker subgroups with this value of
+If $p_{T,g,\ell}$ counts the marker subgroups with this value of
 $\ell$, their exact attachment to a critical product $D$, with $f$
 fixed points, has weight
 \begin{equation}\label{eq:marker-terminal}
  \frac{1}{6^gg!f!}\sum_\ell p_{T,g,\ell}
              N_D((T/O^2(T))\times C_2^\ell).
 \end{equation}
-This identity does not license replacing an arbitrary complete exterior
+This identity does not license replacing an arbitrary exterior
 projection by its unmarked count.
 
-\subsection{A character moment on the complete binary error}
+\subsection{Counting orbits of length two}
 Let $\mathcal E_N$ be all fixed-point-free $2$-subgroups of $S_{2N}$
-with at least one actual orbit outside Table~\ref{M-tab:critical}, and put
+with at least one orbit outside Table~\ref{M-tab:critical}, and put
 \[
  E_N=\frac{|\mathcal E_N|}{L_{2N}},\qquad
  pE_N=\frac1{L_{2N}}\sum_{Y\in\mathcal E_N}t(Y),
 \]
-where $t(Y)$ is the number of its actual two-point orbits.
+where $t(Y)$ is the number of its two-point orbits.
 Set $E_0=pE_0=0$.
 
-\begin{proposition}[Complete binary pair moment]\label{prop:binary-moment}
+\begin{proposition}[binary pair moment]\label{prop:binary-moment}
 For $N\geq2$,
 \begin{equation}\label{eq:binary-moment}
  pE_N\leq[7+(6N)^{1/4}]E_N+r_NE_{N-1},\qquad
@@ -70,7 +70,7 @@ choices has at least $q-7$ possibilities. Thus
 $J_4(Y)\geq(q-7)^4$ when $q\geq7$; the case $q<7$ is immediate.
 
 There is an injection from groups $Y$ with four ordered independent
-pair orbits to groups $H$ with one selected $E_8$ orbit and an ordering
+pair orbits to groups $H$ with one selected $2^{1+4}_+$ orbit and an ordering
 of its four center-pair orbits, at the same degree. For each ordered
 pair partition $\mathcal P$, fix a point chart once and use it to place
 an extraspecial group $E(\mathcal P)$ on the eight selected points.
@@ -79,12 +79,12 @@ the regular block $V_4$. Its centre has exactly these four pair orbits.
 Fix, once for each ordered partition,
 an isomorphism $E(\mathcal P)/Z(E(\mathcal P))\cong C_2^4$.
 Replace $Y\leq C_2^4\times J$ by its full preimage in
-$E(\mathcal P)\times J$. Independence gives the full $E_8$ projection.
+$E(\mathcal P)\times J$. Independence gives the full $2^{1+4}_+$ projection.
 The centre of this local projection, its retained pair order, and the
 fixed isomorphism recover $Y$.
-The complete exterior projection is unchanged, so its noncritical
+The exterior projection is unchanged, so its noncritical
 orbit is retained. There are at most $\lfloor N/4\rfloor$ possible
-selected $E_8$ orbits, each with $4!$ possible orders. Consequently
+selected $2^{1+4}_+$ orbits, each with $4!$ possible orders. Consequently
 \[
  \sum_{Y\in\mathcal E_N}J_4(Y)\leq 6N|\mathcal E_N|.
 \]
@@ -109,7 +109,7 @@ Divide by $c_NG_N$ and combine the two bounds.
 Proposition~\ref{M-prop:odd-binary} combines this moment bound with the
 exact weights of a fixed point and of an $S_3$ orbit in odd degree.
 
-\subsection{The split one-triple incidence}
+\subsection{Characters of order three}
 For a finite group $K$, a nonzero character $\chi:K\to C_3$ is split
 if it has a section. This is equivalent to being nonzero on an element
 of order three. The nonsplit characters, including zero, are therefore
@@ -165,7 +165,7 @@ onto-lift counts are
 \]
 respectively. Maschke's theorem gives $H^1(C_3,\F_4^m)=0$;
 $\Hom_{C_3}(\F_4^r,\F_4^m)$ has $4^{mr}$ elements, and the
-$4^m$ coboundaries are literal distinct graphs. A second mark on the
+$4^m$ coboundaries are distinct graphs. A second mark on the
 same $J$ produces a joint moment on that source. It cannot be replaced
 by two independently chosen source groups. These exact tests do not
 themselves prove that the high-incidence $c=1$ domain has been exhausted.

@@ -1,25 +1,24 @@
-\section{The exceptional small pair actions}
+\section{Actions with 12 or 16 blocks of size two}
 \label{sec:exceptional-pairs}
 Put $\beta=\log_2(38/25)$ and $\gamma_5=\frac13\log_2 5$.
-Throughout this section, a pair action means an actual transitive group
+Throughout this section, a pair action means a transitive group
 $U\leq C_2\wr S_s$ in its specified action on $2s$ points. Write
-$E=U\cap C_2^s$, $T=U/E$, and $M_s=\F_2^s$ with its actual $T$ action.
+$E=U\cap C_2^s$, $T=U/E$, and $M_s=\F_2^s$ with its $T$ action.
 Every normal subgroup mentioned below is a normal subgroup of this
 original $U$, unless another group is specified.
 
 \begin{lemma}[Relative socles and fixed prefixes]\label{lem:pair-relative}
-Let $F\lhd U$ be a binary group and $S=U/F$. Suppose that, for every
-$N\lhd U$, the multiplicity $m_X$ of each simple binary type $X$ in
+Let $F\lhd U$ be a $2$-group and $S=U/F$. Suppose that, for every
+$N\lhd U$, the multiplicity $m_X$ of each simple $\F_2$-modules $X$ in
 $\Soc(U/N)\cap FN/N$ satisfies $m_X\leq q e_X$, where
 $e_X=\dim_{\End_U X}X$. Suppose every quotient of $S$ has a faithful
 tuple of at most $k$ irreducible characters. Then every $Q=U/N$ has a
-faithful tuple consisting of a $k$-character prefix with joint binary
-kernel, followed by $q$ general characters. Consequently
+faithful tuple consisting of a $k$-character prefix with joint $2$-group kernel, followed by $q$ general characters. Consequently
 \[
  |\Epi(J,Q)|\leq |\Aut Q|[Q:O_2(Q)]^q
                    5^{kb/3}(38/25)^{qb}\qquad(J\leq S_b).
 \]
-If $Q$ is binary, the whole tuple can instead be counted in the known
+If $Q$ is a $2$-group, the whole tuple can instead be counted in the known
 binary-source mode. If a specified top quotient has a faithful tuple of
 $r$ binary-primary linear characters, one may use those $r$ positions
 and the same $q$ relative general positions.
@@ -29,7 +28,7 @@ section $X^m$ of $M_s$ satisfies $m\leq q e_X$.
 \begin{proof}
 Put $A=FN/N$. A minimal normal subgroup of $Q$ contained in $A$ is
 central in $A$ and elementary abelian. Thus $V=\Soc(Q)\cap A$ is a
-semisimple binary $Q/A$-module. The dual $V^*$ has $q$ module generators:
+semisimple $2$-group $Q/A$-module. The dual $V^*$ has $q$ module generators:
 for $X^m$ the required number is $\lceil m/e_X\rceil$, and distinct
 simple types share positions. Induce each corresponding linear
 character of $V$ to $Q$ and choose an irreducible constituent. Its
@@ -41,7 +40,7 @@ so it is trivial. This does not extend a character to a nonabelian
 $A$ or split the original extension. Apply
 Proposition~\ref{prop:anchor-count} to the fixed prefix. When $F=E$,
 $V$ is a section of the original $M_s$. All choices depend on $Q$,
-not on the later complete source $J$.
+not on the later source $J$.
 \end{proof}
 
 \begin{lemma}[A point-orbit generator bound]\label{lem:point-orbit-generators}
@@ -74,9 +73,9 @@ operator gives the required four-generator bound.
 \begin{lemma}[Sharing generators across a full pair kernel]
 \label{lem:full-pair-kernel-sharing}
 Suppose a group acts transitively on a set of pairs and contains every
-individual pair flip. If every invariant subspace of the binary module
+individual pair flip. If every invariant subspace of the $\F_2$-module
 on the pairs has at most $c$ module generators, the same bound holds for
-every invariant subspace of the binary module on the points.
+every invariant subspace of the $\F_2$-module on the points.
 \end{lemma}
 \begin{proof}
 Let $q$ sum the coordinates in each pair. Its kernel $K$ consists of
@@ -147,12 +146,12 @@ When the normal subgroups of a finite group form a chain, each is normally
 cyclic: a largest normal closure of one of its elements contains every
 other such closure. Thus the lemma also supplies a two-generator bound
 for products of two finite groups with normal chains. These structural
-arguments replace normal-subgroup enumeration whenever the literal top
+arguments replace normal-subgroup enumeration whenever the top
 has the displayed affine or product identification.
 
 \begin{lemma}[Diagonal binary block pairs]
 \label{lem:diagonal-binary-block-pairs}
-Let $V\ne0$ be a finite binary vector space and let
+Let $V\ne0$ be a finite vector space over $\F_2$ and let
 $R\leq\operatorname{GL}(V)$ act irreducibly. Let
 $W=(V\oplus V)\rtimes(R\times C_2)$, where $R$ acts diagonally
 and $C_2$ interchanges the two summands. If every normal subgroup of
@@ -190,7 +189,7 @@ $G/E$ cyclic of order prime to $p$. Suppose $t\geq1$ and every
 $G$-normal subgroup contained in $E$ has at most $t$ ambient normal
 generators. Then the socle of every quotient of $G$ has at most $t$
 ambient normal generators.
-If $E$ is elementary abelian, it suffices that its actual conjugation
+If $E$ is elementary abelian, it suffices that its conjugation
 module over $\mathbb F_p[G/E]$ has at most $t$ generators.
 \end{lemma}
 \begin{proof}
@@ -202,7 +201,7 @@ two parts commute and have coprime orders. Their generators can be
 combined in $t$ positions, recovering the two components by taking
 powers of coprime orders. This proves the bound for $G$.
 
-For a surjection $\pi:G\twoheadrightarrow Q$, retain the actual image
+For a surjection $\pi:G\twoheadrightarrow Q$, retain the image
 $\pi(E)$. It is a normal $p$-subgroup, and $Q/\pi(E)$ is a cyclic
 quotient of $G/E$. If $H\lhd Q$ lies in $\pi(E)$, then
 $E\cap\pi^{-1}(H)$ is normal in $G$ and maps onto $H$; its normal
@@ -221,8 +220,7 @@ $E$ has at most $t$ ambient normal generators, and every normal
 subgroup of $G/E$ has at most $a$ ambient normal generators.
 Then the socle of every quotient of $G$ has at most $\max(t,a)$
 ambient normal generators. In particular, for an elementary abelian
-kernel, the first hypothesis follows from a $t$-generator actual
-conjugation module. Neither cyclicity nor solubility of $G/E$ is needed.
+kernel, the first hypothesis follows from a $t$-generator conjugation module. Neither cyclicity nor solubility of $G/E$ is needed.
 \end{lemma}
 \begin{proof}
 Each minimal normal factor which is not a $p$-group intersects $E$
@@ -236,8 +234,7 @@ generators lift to at most $a$ generators in $G$. The $p$-primary
 socle part lies in $E$ and uses at most $t$ generators. Coprime
 orders let the two lists share $\max(t,a)$ positions.
 
-For each surjection $\pi:G\twoheadrightarrow Q$, use the actual
-kernel image $\pi(E)$. The kernel-contained bound descends as in
+For each surjection $\pi:G\twoheadrightarrow Q$, use the kernel image $\pi(E)$. The kernel-contained bound descends as in
 Lemma~\ref{lem:coprime-cyclic-quotient-socles}. The uniform normal
 bound on $G/E$ descends to its quotient $Q/\pi(E)$ by taking
 preimages and mapping normal generators. The argument therefore
@@ -280,7 +277,7 @@ of that subgroup. Apply this to the quotient socle.
 \begin{lemma}[Paired forms and a block swap]
 \label{lem:paired-form-swap-generators}
 Let $R\leq\operatorname{GL}(V)$ act irreducibly on a nonzero finite
-binary vector space, and suppose every normal subgroup of $R$ has
+vector space over $\F_2$, and suppose every normal subgroup of $R$ has
 at most one ambient normal generator. Let $K\leq R\times R$ be
 stable under interchanging its factors, with first projection
 $K\to R$ an isomorphism. Let $H=K\rtimes C_2$ act on $V\oplus V$
@@ -308,7 +305,7 @@ it centralizes them, and irreducibility gives the whole translation
 group. Lift generators of the normal image in $H$. When that image
 is nontrivial their normal closure already contains the translations;
 when it is trivial, one nonzero translation suffices. Finally descend
-the uniform bound through each original normal quotient.
+the uniform bound through each normal quotient.
 \end{proof}
 
 In the twisted two-block models, $K$ is the group preserving the
@@ -316,7 +313,7 @@ specified nondegenerate pairing between the blocks. The pairing gives
 injectivity of the first projection; the displayed generator partners
 give surjectivity. The two distinct cubic Singer actions give the
 projection polynomial above. Thus the same argument treats the three
-literal complements together.
+complements together.
 
 \begin{lemma}[Matrix units and uniform cyclicity]
 \label{lem:matrix-unit-uniform-cyclicity}
@@ -361,7 +358,7 @@ $1\times D\leq N$.
 The induced epimorphism $A\wr C_2\twoheadrightarrow Q\wr C_2$ has
 kernel exactly $D\times D$. Lift generators of a nontrivial normal
 image. Their normal closure contains this kernel by the first assertion,
-and therefore equals the original normal subgroup. The kernel itself
+and therefore equals the normal subgroup. The kernel itself
 is normally cyclic, since any of its nonidentity elements has a
 nontrivial normal closure contained in the kernel. This proves the
 positive bound $t$; taking preimages gives the quotient-socle assertion.
@@ -382,7 +379,7 @@ $\varphi(h)w=w$ for every $w\in V$. The projection of the centralizer
 is therefore $\ker\varphi$, and its kernel is $V$.
 \end{proof}
 
-For a literal affine identification, this reduces the centralizer-quotient
+For an affine identification, this reduces the centralizer-quotient
 certificate to the action kernel in the complement. The complement action
 on $V$ may have a nontrivial kernel; the permutation action on the original
 points is retained separately. In the four-ternary models the complement
@@ -391,7 +388,7 @@ has order at most $64$, even when the full top has order $5184$.
 \begin{lemma}[Two elementary module bounds]\label{lem:small-monomial}
 A transitive monomial module of dimension $r>1$ over a field has no
 homogeneous section $X^m$ with $m>\lfloor r/2\rfloor$.
-For the regular binary $V_4$ module
+For the regular $2$-group $V_4$ module
 $W=\F_2[x,y]/(x^2,y^2)$, every submodule has head dimension at most two;
 the unique submodule attaining two is the augmentation ideal
 $I=(x,y)$, of dimension three. These statements also hold after a
@@ -420,7 +417,7 @@ claim and its equality assertion over any field of characteristic two.
 Let $k$ have characteristic two. Every invariant subquotient of the
 natural permutation module $k^4$ for a group containing $A_4$ is cyclic.
 The conclusion is preserved by any simultaneous change of coordinates
-intertwining the actual operators used below.
+intertwining the operators used below.
 \end{lemma}
 \begin{proof}
 Index the coordinates by $0,1,2,3$, and put
@@ -447,8 +444,7 @@ group-cyclic generator because $M\in kA_4$.
 \subsection{The finite inputs and what they certify}
 \label{subsec:pair-finite-input}
 We use the following finite input on \emph{top actions}, separately
-from the universal lifting arguments that follow. For a simple binary
-$T$-module $X$, write $\delta_X=\dim_{\F_2}X$. Define
+from the universal lifting arguments that follow. For a simple $2$-group $T$-module $X$, write $\delta_X=\dim_{\F_2}X$. Define
 \[
  \tau(T)=\max_{B\leq M_s,\ X}
  \left\lceil\frac{\dim_{\F_2}\Hom_T(B,X)}{\delta_X}\right\rceil,
@@ -484,8 +480,8 @@ six-point tops as in Lemma~\ref{lem:paired-six}.
 all homogeneous sections of $M_6$ have Schur demand at most one.
 Their only simple types have dimensions one and four, with commuting
 field $\F_2$. Every nontrivial quotient has a faithful irreducible
-character except $C_2^2$, which has two faithful binary linear positions.
-\item For all $24$ nonbinary transitive degree-eight groups $S$, every
+character except $C_2^2$, which has two faithful $\F_2$-linear positions.
+\item For all $24$ non-$2$-group transitive degree-eight groups $S$, every
 nontrivial homogeneous type in $M_8$ has Schur demand at most one,
 every trivial section has dimension at most two, and $\kappa(S)\leq2$.
 If an invariant submodule has trivial head dimension two, it is a
@@ -504,7 +500,7 @@ occurs twice.
 \begin{proof}
 For the sixty-four sixteen-point module bounds in (iv), use
 Lemma~\ref{lem:point-orbit-generators} and its group-algebra variant.
-Sixty-three literal actions have a displayed element with at most four
+Sixty-three actions have a displayed element with at most four
 point orbits; the remaining action has the four-seed polynomial
 certificate described above. These give $\tau\leq4$ for every invariant
 subquotient directly.
@@ -537,7 +533,7 @@ Indeed, a nonzero map from the nontrivial simple module $X$ is injective,
 so its image cannot lie in a pointwise fixed kernel. Thus removing either
 kind of fixed layer does not decrease the bound on the nontrivial socle.
 A remaining quotient with cyclic dual has Schur demand at most one;
-the same holds for a binary quotient of dimension at most two when $X$
+the same holds for a $2$-group quotient of dimension at most two when $X$
 is nontrivial. These steps commute with surjective pullback of the acting
 group. This certificate allows several trivial generators in the whole
 dual while retaining the required nontrivial bound.
@@ -555,7 +551,7 @@ $A_8$ and $S_8$ actions.
 For normal subgroups start with kernels of all irreducible characters
 and close under intersections. Every normal subgroup occurs, since
 the regular representation of its quotient is faithful and decomposes
-into irreducibles. Literal kernels, not quotient isomorphism types,
+into irreducibles. kernels, not quotient isomorphism types,
 are retained. Searching these kernel intersections proves the asserted
 covers for all quotients.
 These quotient checks share one finite-table proof. For each normal kernel
@@ -596,7 +592,7 @@ field. For the first twelve-point top, the two retained generators are
 the third and fourth powers of the cycle $x\mapsto x+1\pmod {12}$;
 the cycle itself is their quotient. These two identities and its single
 point orbit therefore prove both one-position bounds directly.
-There is a useful shortcut when the complete normal registry is a chain.
+There is a useful shortcut when the normal registry is a chain.
 Every quotient again has a chain of normal subgroups, hence at most one
 minimal nontrivial normal subgroup. If present, that subgroup is the socle
 and any nonidentity element normally generates it; otherwise the socle is
@@ -606,7 +602,7 @@ For a faithful irreducible affine group $V\rtimes R$ with nontrivial simple
 complement $R$, this chain is $1<V<V\rtimes R$. Indeed, a normal subgroup
 meeting $V$ trivially centralizes $V$ and is therefore trivial; any other
 normal subgroup contains $V$, and projection to $R$ gives the two remaining
-possibilities. The literal degree-eight affine actions can thus be handled
+possibilities. The degree-eight affine actions can thus be handled
 by explicit binary coordinates and certificates for their complements of
 orders $7$ and $168$, without enumerating the full affine groups.
 
@@ -617,19 +613,19 @@ In fact, the chain hypothesis can be removed if every quotient socle of
 $R$ already has a $t$-position normal-generating tuple. Every quotient
 socle of $V\rtimes R$ then has a $\max\{1,t\}$-position tuple: the quotient
 by the trivial kernel has socle $V$, while every nontrivial kernel contains
-$V$ and hence gives an actual quotient of $R$.
+$V$ and hence gives a quotient of $R$.
 For the ternary augmentation module on four labels, the Klein four group
 splits the module into its three distinct nontrivial character spaces.
 The alternating group permutes these spaces transitively, so the module
 is irreducible under $A_4$ and $S_4$. Twisting the $S_4$ action by its sign
 leaves the $A_4$ restriction unchanged and remains faithful. The normal
 subgroups of both complements form chains. Consequently, all three
-affine models have one-position quotient-socle bounds. Literal generator
+affine models have one-position quotient-socle bounds. generator
 identities identify the original twelve-point actions with the full
-images of these models, so the bounds apply to their original normal
+images of these models, so the bounds apply to their normal
 quotients.
 
-The complement generators in a literal action may carry translation
+The complement generators in an action may carry translation
 offsets. These offsets must be retained. If $s:R\to\F_3^\times$ is the
 scalar character and $d:R\to\F_3$ satisfies
 $d(gh)=d(g)+s(g)d(h)$, the map
@@ -650,7 +646,7 @@ whose central involution negates the augmentation coordinates. Every normal
 subgroup of this complement either lies in the central $C_2$ or contains
 the Klein four kernel of its cyclic quotient $C_3\times C_2$. In the latter
 case, choose a lift of a generator of the normal subgroup's image and,
-if necessary, multiply it by a kernel element to leave the central axis.
+if necessary, multiply it by a kernel element to leave the central Goursat kernel.
 Its normal closure then contains the kernel and has the required image,
 so it is the whole normal subgroup. Thus every normal subgroup is normally
 cyclic, every quotient socle has a one-position tuple, and the affine
@@ -661,9 +657,9 @@ splitting $\F_3^4=V\oplus\F_3\mathbf{1}$, where $V$ is its augmentation
 module; the projection onto the constant coordinate is the coordinate
 sum, since $4=1$ in $\F_3$. Thus, for $R=A_4$ or $S_4$, the full affine
 model is $(V\rtimes R)\times C_3$. Every normal subgroup missing
-$V\times1$ lies in the central $C_3$ axis: its commutators with $V$ vanish,
+$V\times1$ lies in the central $C_3$ Goursat kernel: its commutators with $V$ vanish,
 and self-centralization of $V$ followed by $V^R=0$ removes its first
-coordinate. Such a subgroup is either trivial or the whole central axis.
+coordinate. Such a subgroup is either trivial or the whole central Goursat kernel.
 The original socle $V\times C_3$ has one normal generator, because the
 nontrivial $R$-module $V$ and the trivial central factor can share a
 position. A kernel containing $V$ instead leaves a quotient of
@@ -671,9 +667,9 @@ $R\times C_3$. Hence the all-quotient bound reduces to that smaller
 complement product. For $A_4\times C_3$, two positions suffice. For
 $S_4\times C_3$, one suffices: reducing successively through the Klein
 four and rotation kernels leaves the cyclic quotient $C_2\times C_3$,
-with the same central-axis argument at each step. This proves bounds
+with the same central-Goursat kernel argument at each step. This proves bounds
 two and one for the two full four-coordinate models and all their
-original normal quotients, without enumerating their normal subgroups.
+normal quotients, without enumerating their normal subgroups.
 
 If the block action also has a common scalar character with values in
 $\{1,-1\}$, projection from the full four-coordinate module onto its
@@ -684,7 +680,7 @@ product has a normal chain, the cyclic-kernel argument above therefore
 gives two normal generators for every normal subgroup of the full model,
 and hence a two-position bound for every original quotient socle.
 In particular, this applies to the sign-twisted $S_4$ model already
-identified above, with its actual scalar action retained.
+identified above, with its scalar action retained.
 
 An independent global sign gives a second common reduction. For
 $G=\F_3^4\rtimes(H\times C_2)$, with $H=A_4$ or $S_4$, let $V$ be
@@ -694,7 +690,7 @@ $G$ contains one of them: a normal subgroup disjoint from the translation
 group centralizes it and is trivial by faithfulness, while an invariant
 subgroup of $V\oplus L$ contains a simple summand. The two summands have
 different $H$ types, so their normal generators share one position.
-The two quotient maps are the actual augmentation projection
+The two quotient maps are the augmentation projection
 $G\twoheadrightarrow V\rtimes(H\times C_2)$ and the coordinate-sum map
 $G\twoheadrightarrow H\times D_6$. Thus every nontrivial quotient kernel
 reduces to one of these two smaller models, and the trivial kernel has
@@ -702,16 +698,16 @@ a normally cyclic socle. Their quotient-socle bounds are one when
 $H=A_4$ and two when $H=S_4$. For the complement products this follows
 by reducing through the Klein four and rotation kernels to
 $A_4\times C_2$ and $C_3\times D_6$, or to the corresponding symmetric
-products. The scalar action on $L$ and both literal quotient maps remain
+products. The scalar action on $L$ and both quotient maps remain
 part of this argument; no direct-product decomposition of $G$ is assumed.
 
 The same complement arguments cover the actions whose ternary
-translations are restricted to the constant line. Their literal groups are
+translations are restricted to the constant line. Their groups are
 $C_3\times A_4$, $A_4\times D_6$, $C_3\rtimes_{\mathrm{sgn}}S_4$,
 $C_3\times S_4$, and $S_4\times D_6$; the respective bounds for every
 quotient socle are $2,1,2,1,2$. In the sign-twisted case, the cyclic
 translation kernel and the normal chain of $S_4$ give the two-position
-bound. Each identification follows from the actual translation and block
+bound. Each identification follows from the translation and block
 generators, so it transfers to every normal quotient of the displayed action.
 
 More generally, a cover of the normal registry by $t$ chains gives a
@@ -735,7 +731,7 @@ kernel or adding a counting assumption.
 There is also a common reduction for coprime affine subgroups. Let
 $T=V\rtimes H$, where $V$ is a vector space in characteristic $p$ and
 $p\nmid |H|$. If $K\leq T$ contains the displayed complement $H$, then
-$K=W\rtimes H$ for the actual invariant subspace $W=K\cap V$.
+$K=W\rtimes H$ for the invariant subspace $W=K\cap V$.
 Maschke's theorem gives an $H$-equivariant projection $P:V\to W$
 whose restriction to $W$ is the identity. Hence
 \[
@@ -745,7 +741,7 @@ is a retraction. Composing with any original quotient map of $K$
 shows that every such quotient is a quotient of the full affine model.
 Thus a bound valid for the socles of all quotients of that model transfers
 to $K$ without listing $W$ or its normal subgroups. The complement
-inclusion must be checked in the literal action; an abstract subgroup
+inclusion must be checked in the action; an abstract subgroup
 inclusion alone does not supply this retraction.
 
 Completeness of the degree-twelve and primitive action lists is the
@@ -753,11 +749,11 @@ published classification input
 \cite{Hulpke2005,HoltRoyle2020,RoneyDougal2005Primitive,TransGrp365,PrimGrp344}.
 The imprimitive degree-eight and two-affine-block constructions use
 all normal quotients of the local group, all graph isomorphisms between
-these quotients, and all block-swap cosets in their actual normalizers;
+these quotients, and all block-swap cosets in their normalizers;
 Goursat's lemma and the order-two coset condition prove completeness.
 The four-pair constructions use the full invariant-kernel list and all
 lifts of fixed top generators. The zero-ternary list similarly uses
-all degree-four local subgroups, both induced binary linear frames,
+all degree-four local subgroups, both induced $\F_2$-linear frames,
 all invariant kernels, and every solution of the generator-relator
 cocycle equations. The computed cocycle-space dimension, modulo the
 coboundary-space dimension, verifies that every complement class occurs.
@@ -766,7 +762,7 @@ certify only the finite top data. In particular they make no assertion
 about unlisted normal subgroups of a subsequent pair lift.
 \end{proof}
 
-\begin{lemma}[Natural binary modules]\label{lem:natural-binary-cyclic}
+\begin{lemma}[Natural $\F_2$-modules]\label{lem:natural-binary-cyclic}
 Let $n\geq4$ be even and let $A_n\leq T\leq S_n$ act on
 $M=\F_2^n$ by permuting coordinates. Every $T$-invariant subspace
 of $M$ is generated by the orbit of one vector.
@@ -799,7 +795,7 @@ If $V$ is generated by at most $r$ elements over $k[X]$, with
 $X$ acting as $T$, every $R$-submodule of $M$ is cyclic.
 \end{lemma}
 \begin{proof}
-Let $W\leq M$ be an actual $R$-submodule and let $U\leq V$
+Let $W\leq M$ be an $R$-submodule and let $U\leq V$
 be its first-row image. The matrix units identify every row image
 with $U$ and place each element of $U$ in any single row, so
 $W=U^r$. The common operator makes $U$ a $k[X]$-submodule of $V$.
@@ -815,54 +811,53 @@ For the regular twelve-point action of $C_3\rtimes C_4$, with the
 order-four generator inverting $C_3$, the ternary average separates
 four block constants from an eight-dimensional augmentation module.
 The constants form a cyclic polynomial module. On the augmentation,
-actual group-algebra matrix units give two rows, and the square of
+group-algebra matrix units give two rows, and the square of
 the order-four generator gives two polynomial generators of the
 first-row fibre. Lemma~\ref{lem:matrix-polynomial-fibres} makes every
 augmentation submodule cyclic. The averaging projection then combines
-the constant and augmentation generators in one position. Literal
-embeddings transfer this bound to the larger signed dihedral actions;
+the constant and augmentation generators in one position. embeddings transfer this bound to the larger signed dihedral actions;
 no list of invariant subspaces is required.
 
 \subsection{A uniform source for six-pair actions}
 
 Write $s(b)=|\Sub(S_b)|$, $r_b=\lceil b/100\rceil$, and
 $\mathcal Z_U(J)=\sum_{N\lhd U}|\Epi(J,U/N)|$.
-The next estimates treat all original normal denominators at once.
+The next estimates treat all normal denominators at once.
 
 \begin{lemma}\label{lem:six-point-nonbinary-socles}
-Let $T\leq S_6$ be transitive and imprimitive. Every nonbinary
+Let $T\leq S_6$ be transitive and imprimitive. Every non-$2$-group
 quotient of $T$ has a socle with one ambient normal generator.
 Moreover, for every transitive $T\leq S_6$, every invariant subspace
 of its binary natural permutation module has two module generators.
 \end{lemma}
 \begin{proof}
 A minimal block system gives either three pairs or two triples.
-In the three-pair case the actual block kernel is a submodule of
+In the three-pair case the block kernel is a submodule of
 $\F_2^3$, and the transitive three-point top is $C_3$ or $S_3$.
-Restriction to the actual cubic rotation is semisimple; its three-point
+Restriction to the cubic rotation is semisimple; its three-point
 permutation module is cyclic, so every kernel submodule is cyclic.
 For the $C_3$ top, the coprime cyclic quotient argument applies to every
-original normal denominator. For the $S_3$ top, a nonbinary quotient
+normal denominator. For the $S_3$ top, a non-$2$-group quotient
 must retain the whole top: otherwise both its surviving kernel and its
-top are binary. Its binary socle lies in the cyclic kernel section,
-since $S_3$ has no nontrivial normal binary subgroup. Its odd socle
+top are $2$-groups. Its $\F_2$-socle lies in the cyclic kernel section,
+since $S_3$ has no nontrivial normal $2$-subgroup. Its odd socle
 uses one position, since the whole group has order $2^a3$.
 The two prime parts share that position.
 
-In the two-triple case retain the actual ternary kernel inside
-$\F_3^2$ and its actual binary signed-permutation top.
+In the two-triple case retain the ternary kernel inside
+$\F_3^2$ and its binary signed-permutation top.
 The latter exchanges the two coordinates. Its order is prime to three,
 and the monomial two-coordinate module, and every invariant section,
-is cyclic. In a nonbinary original quotient the retained ternary
-section is nonzero. The kernel of the actual binary top's action on
+is cyclic. In a non-$2$-group original quotient the retained ternary
+section is nonzero. The kernel of the $2$-group top's action on
 this section injects into the permutation group of the two coordinates:
 a nontrivial diagonal sign cannot act trivially on such a section,
 by semisimplicity and coordinate transitivity. Its order is therefore
-at most two. The binary socle lies in this action kernel, while the
+at most two. The $\F_2$-socle lies in this action kernel, while the
 ternary socle uses one module generator. Coprime sharing again gives
 one position for the whole socle.
 
-For the natural binary module, an actual Sylow-three subgroup has at
+For the natural $\F_2$-module, an Sylow-three subgroup has at
 most two point orbits. Indeed each orbit has size divisible by three,
 by the transitive stabilizer-index formula. Its order is invertible in
 $\F_2$, so every invariant subspace is a direct summand on restriction.
@@ -872,31 +867,31 @@ project them onto that summand. They also generate under $T$.
 
 \begin{proposition}\label{prop:uniform-six-pair-source}
 Let $U\leq S_{12}$ be transitive with a specified system of six pairs,
-and suppose its actual six-point top is imprimitive. Then
+and suppose its six-point top is imprimitive. Then
 \begin{align*}
  \sum_{J\leq S_b}\mathcal Z_U(J)
  &\leq 2^{490}2^{43b/30}s(b)\\
  &\quad+2^{256}(b!)^{736}2^{-51br_b/200}s(b+2r_b).
 \end{align*}
-No quotient map or original normal denominator is omitted.
+No quotient map or normal denominator is omitted.
 \end{proposition}
 \begin{proof}
-Let $K$ be the actual binary pair kernel and $T=U/K$.
+Let $K$ be the binary pair kernel and $T=U/K$.
 For each original $N\lhd U$ put $Q=U/N$, $V=KN/N$ and $R=U/KN$.
-A binary $Q$ has order at most $32$. To see this, an actual Sylow-three
+A $2$-group $Q$ has order at most $32$. To see this, an Sylow-three
 subgroup lies in $N$, so odd averaging bounds the dimension of $V$
 by its at most two point orbits, giving $|V|\leq4$.
-A binary quotient of a transitive six-point group has order at most
+A $2$-group quotient of a transitive six-point group has order at most
 eight. The only larger possibility allowed by $|T|\mid6!$ would have
 order sixteen and an odd normal kernel; that kernel has two three-point
 orbits, embedding $T$ in $S_3\wr S_2$, of order $72$, a contradiction.
 Thus $|Q|\leq4\cdot8$. The binary-target character-rank bound gives
-cold slope $5\cdot51/200<43/30$ and the usual binary rank tail.
+typical slope $5\cdot51/200<43/30$ and the usual $2$-rank tail.
 
-If $Q$ is nonbinary, so is its exact residual top $R$.
+If $Q$ is non-$2$-group, so is its exact residual top $R$.
 Lemma~\ref{lem:six-point-nonbinary-socles} gives socle capacity one for
 $R$ and dual-module capacity two for $V$; the latter follows by
-self-duality and passage to the actual invariant subquotient.
+self-duality and passage to the invariant subquotient.
 For each top epimorphism $\theta:J\twoheadrightarrow R$, with kernel
 $F$, the full lift fibre has at most
 \[
@@ -905,43 +900,43 @@ $F$, the full lift fibre has at most
 \]
 elements: $|Q|\leq2^{16}$, $|R|\leq720$ and
 $\lfloor\log_2|R|\rfloor\leq9$.
-On cold sources $d_2(F)\leq51b/200$ for every top map.
+On typical sources $d_2(F)\leq51b/200$ for every top map.
 The ordinary one-character bound contributes $\frac13\log_2 5$,
 and $\frac13\log_2 5+51/100<43/30$.
-The actual automorphism factor is at most $2^{90}$, giving coefficient
-$2^{234}$ per original axis.
+The automorphism factor is at most $2^{90}$, giving coefficient
+$2^{234}$ per original Goursat kernel.
 
-On hot sources retain all target maps and all coset representatives
+On exceptional sources retain all target maps and all coset representatives
 of $F$ in $J$. Their factorial cost is at most
 $(b!)^{16+|R|}\leq(b!)^{736}$, and the rank-tail moment gives
 $2^{-51br_b/200}s(b+2r_b)$.
-Finally $|U|\leq2^{16}$ bounds the number of original normal subgroups
-by $2^{256}$. Summing all axes gives the stated coefficients.
+Finally $|U|\leq2^{16}$ bounds the number of normal subgroups
+by $2^{256}$. Summing all Goursat kernels gives the stated coefficients.
 \end{proof}
 
-The cold coefficient fits the original width-twelve menu, and the hot
+The typical coefficient fits the original width-twelve list, and the exceptional
 term is paid by the proved rank-tail deficit. The primitive six-point
 top uses the earlier primitive source. Together these give the complete
-six-pair source for every actual representative, without a separate
+six-pair source for every representative, without a separate
 182-action source table or a normal-subgroup census.
 
 \subsection{A uniform source for eight-pair actions}
 
 \begin{proposition}\label{prop:uniform-eight-pair-source}
-Let $U\leq S_{16}$ be transitive and nonbinary, with a specified system
+Let $U\leq S_{16}$ be transitive and non-$2$-group, with a specified system
 of eight two-point blocks. Then
 \begin{align*}
  \sum_{J\leq S_b}\mathcal Z_U(J)
  &\leq 2^{1216}2^{31b/16}s(b)\\
  &\quad+2^{576}(b!)^{65560}2^{-51br_b/200}s(b+2r_b).
 \end{align*}
-The estimate retains every epimorphism to every original normal quotient.
+The estimate retains every epimorphism to every normal quotient.
 \end{proposition}
 \begin{proof}
-Let $K\lhd U$ be the actual binary block kernel and $T=U/K\leq S_8$.
-This top is transitive and nonbinary. The published degree-eight
+Let $K\lhd U$ be the binary block kernel and $T=U/K\leq S_8$.
+This top is transitive and non-$2$-group. The published degree-eight
 classification, together with the checked point conjugacies, identifies
-its actual permutation action with one of the twenty-four retained tops.
+its permutation action with one of the twenty-four retained tops.
 The checked natural dual-module bound is $H=1$ for eighteen of them and
 $H=2$ for the other six. The latter six have orders
 $24,24,48,24,96,192$, respectively, so their odd part is exactly three.
@@ -949,30 +944,29 @@ For every original $N\lhd U$, put
 \[
  Q=U/N,\qquad V=KN/N,\qquad R=U/(KN).
 \]
-The exact $R$-module $V$ is a subquotient of the original binary
-permutation module. Its dual therefore has at most $H$ generators.
+The exact $R$-module $V$ is a subquotient of the original permutation module over $\F_2$. Its dual therefore has at most $H$ generators.
 No condition $N\leq K$ is imposed.
 
 Fix an onto top map $\theta:J\twoheadrightarrow R$, with kernel $F$.
 A lift to $Q$ is determined by its restriction to $F$ and by its values
 on lifts of a generating set of $R$. Evaluation on the $H$ dual
 generators bounds the equivariant restrictions by $2^{H d_2(F)}$.
-Thus the complete fibre has at most
+Thus the fibre has at most
 \[
  |Q|^{\lfloor\log_2|R|\rfloor}\,2^{H d_2(F)}
  \leq 2^{384}2^{H d_2(F)}
 \]
 elements. This uses $|Q|\leq2^{24}$ and $|R|\leq2^{16}$.
-On cold sources every such $F$ has $d_2(F)\leq51b/200$.
+On typical sources every such $F$ has $d_2(F)\leq51b/200$.
 
 Every quotient of every retained top has socle capacity at most two.
 Put $\gamma=\frac13\log_2 5$ and $\beta=\log_2(38/25)$.
-For binary $R$, the known-binary-source character certificate costs
-$2\beta b$. For nonbinary $R$ among the six $H=2$ tops, its odd
+For $2$-group $R$, the known-binary-source character certificate costs
+$2\beta b$. For non-$2$-group $R$ among the six $H=2$ tops, its odd
 part is three, so two faithful positions give one ordinary anchor
-with binary kernel and one relative position, costing
+with $2$-group kernel and one relative position, costing
 $(\gamma+\beta)b$. The other eighteen tops use two ordinary positions.
-The three combined cold slopes are therefore
+The three combined typical slopes are therefore
 \[
  2\beta+\frac{51}{100},\qquad
  \gamma+\beta+\frac{51}{100},\qquad
@@ -980,21 +974,21 @@ The three combined cold slopes are therefore
 \]
 Each is at most $31/16$: it suffices to use
 $\gamma\leq7/9$ and $\beta\leq5/8$.
-The actual automorphism factor is at most $2^{256}$, giving cold
-coefficient $2^{640}$ on each original axis. There are at most
-$2^{576}$ original normal axes, since $|U|\leq2^{24}$.
+The automorphism factor is at most $2^{256}$, giving typical
+coefficient $2^{640}$ on each original Goursat kernel. There are at most
+$2^{576}$ Goursat kernels, since $|U|\leq2^{24}$.
 
-On a hot source retain a top map whose kernel $F$ has
+On an exceptional source retain a top map whose kernel $F$ has
 $d_2(F)>51b/200$. All its original coset representatives are counted.
 They cost at most $(b!)^{|R|}$, while the unrestricted target fibre
-costs at most $(b!)^{24}$. The binary rank-tail moment bounds the hot
+costs at most $(b!)^{24}$. The $2$-rank-tail moment bounds the exceptional
 kernels by $2^{-51br_b/200}s(b+2r_b)$. Since $|R|\leq2^{16}$,
-the factorial power is at most $65560$. Summing the original axes
-gives the displayed hot coefficient and completes the estimate.
+the factorial power is at most $65560$. Summing the original Goursat kernels
+gives the displayed exceptional coefficient and completes the estimate.
 \end{proof}
 
-The width-sixteen numerical consumer pays the cold coefficient inside
-the original menu envelope and the hot term through the proved rank-tail
+The width-sixteen numerical estimate pays the typical coefficient inside
+the original list envelope and the exceptional term through the proved rank-tail
 deficit, with the original pointing and normalizer divisor. This supplies
 the complete eight-pair source endpoint uniformly. A separate enumeration
 of degree-sixteen source certificates is unnecessary for this endpoint.
@@ -1002,7 +996,7 @@ of degree-sixteen source certificates is unnecessary for this endpoint.
 \subsection{A source-summed cubic central extension}
 
 The following bound treats a central extension before choosing any
-complete source. It applies to nonsplit extensions and retains every
+source. It applies to nonsplit extensions and retains every
 normal subgroup of the original target.
 \begin{proposition}\label{prop:cubic-central-source}
 Suppose that a finite group $U$ maps onto $C_3$ with kernel $K$, and
@@ -1022,10 +1016,10 @@ $O(2^{-b^2/50000})$.
 \begin{proof}
 Fix one original $N\lhd U$ and write $Q=U/N$. If $N\leq K$, the
 quotient retains its $C_3$ top. The image of $a(N)$ is an $\F_4$
-subspace, since it is invariant under the actual cubic scalar.
+subspace, since it is invariant under the cubic scalar.
 Taking its quotient gives an active rank at most $d$. The kernel
 of this descended active map is exactly the image of the original
-$Z$, so its binary rank is at most $c$; this statement does not
+$Z$, so its $2$-rank is at most $c$; this statement does not
 require the extension to split.
 
 If $N\not\leq K$, it contains an element whose image generates
@@ -1034,30 +1028,28 @@ an element of the original $Z$: on the active image the difference
 of the second and first cubic conjugates is the identity operator,
 because $\omega^2-\omega=1$ in $\F_4$. The same commutator difference
 has trivial image in $Q$. The whole $Q$ is therefore a quotient of
-$Z$, with binary rank at most $c$.
+$Z$, with $2$-rank at most $c$.
 
 For a retained top map $\theta:J\twoheadrightarrow C_3$, keep its
-actual kernel $F$. Invariant central restrictions and scalar-twisted
+kernel $F$. Invariant central restrictions and scalar-twisted
 active restrictions share their maximum, rather than their sum,
 against $|\Hom(F,C_2)|$. This bounds each fixed-top fibre, including
 nonsplit lift choices, by a fixed target coefficient times
-$2^{\max(c,d)d_2(F)}$. Count all top maps. On the cold sources
+$2^{\max(c,d)d_2(F)}$. Count all top maps. On the typical sources
 $d_2(F)\leq51b/200$ for every such $\theta$, the resulting slope is
 at most $153/200+(\log_2 5)/3<381/192$. The killed-top quotients
 have the unconditional slope $3/2$, which satisfies the same bound.
 
-On a hot source, retain every target epimorphism. Its original
-kernel $F\leq S_b$ and three actual coset representatives recover
+On an exceptional source, retain every target epimorphism. Its original
+kernel $F\leq S_b$ and three coset representatives recover
 $J$, so the finite-index multiplicity is at most $(b!)^3$.
-The binary marker moment at $r_b$ bounds the number of hot kernels
+The binary marker moment at $r_b$ bounds the number of exceptional kernels
 by $2^{-51br_b/200}s(b+2r_b)$. Since
 $|U|\leq3\cdot2^c4^d\leq2^{16}$, all epimorphisms to one target
-cost at most $(b!)^{16}$. There are at most $2^{256}$ original
-normal subgroups. The fixed cold coefficient per quotient is at
+cost at most $(b!)^{16}$. There are at most $2^{256}$ normal subgroups. The fixed typical coefficient per quotient is at
 most $2^{64}$, so summing the retained and killed alternatives is
 bounded by the displayed $2^{512}$. This proves the complete raw
-sum, without division by target automorphisms. Finally the binary
-rank-tail square completion and the ordinary coarse subgroup bound
+sum, without division by target automorphisms. Finally the $2$-rank-tail square completion and the ordinary coarse subgroup bound
 give the stated decay after the original width-sixteen pointing.
 \end{proof}
 
@@ -1068,23 +1060,22 @@ provided $(b!)^{19}$ is replaced by $(b!)^{22}$.
 \end{corollary}
 \begin{proof}
 Every nontrivial normal subgroup of $S_3$ contains its cubic subgroup.
-Thus an original quotient either retains the actual $S_3$ top, with
+Thus an original quotient either retains the $S_3$ top, with
 smaller central and active ranks, or kills a cubic lift. In the latter
 case the image of $K$ is again the image of the original $Z$, and its
-index is at most two. The quotient is a binary group of order at most
+index is at most two. The quotient is a $2$-group of order at most
 $2^{c+1}\leq16$; it need not be elementary abelian and may contain $C_4$.
 
-For each such binary target $H$, retain all its epimorphisms and apply
+For each such $2$-group target $H$, retain all its epimorphisms and apply
 the cutoff $d_2(J)\leq51b/200$ directly to the same source $J$.
-The binary target-order bound
-$|\Hom(J,H)|\leq2^{(\log_2|H|)d_2(J)}$ gives cold slope at most
+The $2$-group target-order bound
+$|\Hom(J,H)|\leq2^{(\log_2|H|)d_2(J)}$ gives typical slope at most
 $51/50$. Its complementary source sum costs at most $(b!)^4$ times
 the same binary marker tail. For retained tops, the original kernel
 and six coset representatives cost $(b!)^6$, so the full target
-factor is $(b!)^{22}$. The fixed cold coefficient per normal quotient
+factor is $(b!)^{22}$. The fixed typical coefficient per normal quotient
 is at most $2^{128}$, still absorbed by $2^{512}$ after summing all
-original normals. Apply the split separately for each original
-normal and commute the finite sums. The original pointing gives the
+normals. Apply the split separately for each normal and commute the finite sums. The original pointing gives the
 same quadratic decay.
 \end{proof}
 
@@ -1094,7 +1085,7 @@ same quadratic decay.
 Let the top in Proposition~\ref{prop:cubic-central-source} or
 Corollary~\ref{cor:symmetric-central-source} be $T=C_3$ or $S_3$.
 Replace the embedding $Z\hookrightarrow C_2^c$ by
-$Z\hookrightarrow C_4^c$, keeping $c,d\leq3$ and the actual cubic
+$Z\hookrightarrow C_4^c$, keeping $c,d\leq3$ and the cubic
 action. The group $K$ may be nonabelian. Put $t_b=\lceil b/200\rceil$.
 Then
 \begin{align*}
@@ -1109,10 +1100,10 @@ $O(2^{-b^2/100000})$ after the original pointing and normalizer divisor.
 \end{samepage}
 \begin{proof}
 For one retained top map $\theta:J\twoheadrightarrow T$, set
-$F=\ker\theta$ and retain the images of actual coset representatives.
+$F=\ker\theta$ and retain the images of coset representatives.
 The remaining restrictions map $F$ to $K$. Projecting to the active
 coordinates gives cubic-twisted characters $F\to\F_4$. Inside each
-literal projection fibre, two restrictions differ by invariant central
+projection fibre, two restrictions differ by invariant central
 characters $F\to Z$, since $Z$ is central. This argument works for
 nonabelian $K$ and does not split the extension.
 
@@ -1127,24 +1118,24 @@ is at most $|\Hom(F,C_4)|^{\max(c,d)}$. The complete fixed-top fibre
 has the additional factor $|U|^{|T|}$.
 
 Cut off the \emph{literal} count $|\Hom(F,C_4)|$ at $2^{51b/200}$,
-for every onto top map. The cold slope is again at most
-$153/200+(\log_2 5)/3<381/192$. Hot kernels are counted by the full
+for every onto top map. The typical slope is again at most
+$153/200+(\log_2 5)/3<381/192$. Exceptional kernels are counted by the full
 moment $M_4(b,t_b)$ and at most six original coset representatives;
 the target epimorphism count costs $(b!)^{16}$. This gives the last
 displayed term and keeps all top maps.
 
-Every original normal quotient either retains descended central and
+Every normal quotient either retains descended central and
 active coordinates or kills the selected cubic. In the retained case,
 the central image still embeds in at most $c$ copies of $C_4$.
 Indeed, a quotient of an abelian exponent-four group with at most $c$
 generators again has that property, so its decomposition has at most
 $c$ cyclic factors of orders two or four. In the killed case, the
 image of $K$ is the image of $Z$ and has index at most two; hence the
-whole target is a binary group of order at most $2^{2c+1}\leq128$.
+whole target is a $2$-group of order at most $2^{2c+1}\leq128$.
 It need not have exponent four. The direct binary-rank cutoff on $J$
-gives cold slope at most $357/200$ and the second displayed term.
-Since $|U|\leq6\cdot4^{c+d}\leq2^{16}$, summing every original normal
-subgroup costs at most $2^{256}$; the fixed cold coefficients are
+gives typical slope at most $357/200$ and the second displayed term.
+Since $|U|\leq6\cdot4^{c+d}\leq2^{16}$, summing every normal
+subgroup costs at most $2^{256}$; the fixed typical coefficients are
 absorbed in $2^{512}$. Finally Theorem~\ref{thm:C4-moment}, the binary
 marker bound, and the two respective square completions give the
 normalized deficits $b^2/100000$ and $b^2/50000$.
@@ -1161,11 +1152,11 @@ full product $D_8^3$ of the pair-preserving local groups. Then
        +2^{81}(b!)^{15}2^{-51br_b/200}s(b+2r_b).
 \]
 This hypothesis can equivalently be certified by order $512$ of the
-actual block kernel, using its faithful local-coordinate embedding.
+block kernel, using its faithful local-coordinate embedding.
 It does not assert coverage of proper or correlated block kernels.
 \end{proposition}
 \begin{proof}
-Let $K=D_8^3$ and $Z=Z(K)=C_2^3$. For every original normal subgroup
+Let $K=D_8^3$ and $Z=Z(K)=C_2^3$. For every normal subgroup
 $N$ of $U$, either $N\leq Z$ or $Z\leq N$. Indeed, if $N\cap K$
 contains a noncentral local coordinate, its commutator with that local
 $D_8$ contains the corresponding central involution. Transitivity on
@@ -1176,33 +1167,32 @@ $N\leq Z$.
 
 If $N\leq Z$ but $Z\not\leq N$, the socle of $U/N$ lies in the
 image of $Z$. A minimal normal subgroup centralizes the normal
-class-two subgroup $K/N$, and the actual local-coordinate centralizer
+class-two subgroup $K/N$, and the local-coordinate centralizer
 calculation leaves precisely that central image. The module $Z$ is
-the three-coordinate binary permutation module; a cubic cycle makes
+the three-coordinate permutation module over $\F_2$; a cubic cycle makes
 every invariant subquotient cyclic by the polynomial-module argument.
 Thus the socle of $U/N$ has one ambient normal generator. The bound
 $|U|\leq3072\leq2^{12}$ and the one-position character count give
-$2^{144}2^{43b/30}$ per quotient. There are at most $2^{144}$ original
-normal subgroups, giving the first contribution $2^{288}2^{43b/30}$.
+$2^{144}2^{43b/30}$ per quotient. There are at most $2^{144}$ normal subgroups, giving the first contribution $2^{288}2^{43b/30}$.
 
-For $Z\leq N$, the literal quotient correspondence injects these
-axes into the normal axes of $U/Z$, with identical epimorphism counts;
-there is no further normal-menu factor. Here $U/Z$ embeds in
+For $Z\leq N$, the quotient correspondence injects these
+Goursat kernels into the Goursat kernels of $U/Z$, with identical epimorphism counts;
+there is no further normal-list factor. Here $U/Z$ embeds in
 $(C_2^2)^3\rtimes S_3$. Its two constant coordinates are central,
 and each augmentation coordinate is the natural binary plane for
 the selected cubic. The rank-two versions of the complete cubic and
-symmetric source bounds therefore give cold coefficient $2^{256}$,
-slope $43/30$, and the displayed hot term. Their normal-menu factor
+symmetric source bounds therefore give typical coefficient $2^{256}$,
+slope $43/30$, and the displayed exceptional term. Their normal-list factor
 is $2^{81}$ because $|U/Z|\leq384\leq2^9$.
 Adding the proper-central contribution uses
-$2^{288}+2^{256}\leq2^{289}$. Every normal axis and every source
+$2^{288}+2^{256}\leq2^{289}$. Every Goursat kernel and every source
 epimorphism has thus been retained.
 \end{proof}
 
 \begin{proposition}[A small three-block kernel]
 \label{prop:small-three-block-kernel-source}
-In the same physical three-block setting, suppose instead that the
-actual block kernel has order at most eight. Then
+In the same three-block setting, suppose instead that the
+block kernel has order at most eight. Then
 \[
  \sum_{J\leq S_b}\mathcal Z_U(J)
  \leq 2^{100}2^{43b/30}s(b)
@@ -1211,8 +1201,8 @@ actual block kernel has order at most eight. Then
 The kernel need not be elementary abelian, and the extension need not split.
 \end{proposition}
 \begin{proof}
-The actual top $T$ is $C_3$ or $S_3$, so $|U|\leq48\leq2^6$
-and there are at most $2^{36}$ original normal subgroups. If
+The top $T$ is $C_3$ or $S_3$, so $|U|\leq48\leq2^6$
+and there are at most $2^{36}$ normal subgroups. If
 $N\leq K$, the quotient has the same top and its kernel is a quotient
 of the original $K$, of binary order at most eight. For each onto top
 map $\theta:J\twoheadrightarrow T$, retain $F=\ker\theta$ and all
@@ -1224,17 +1214,17 @@ follows from the abelianization bound. For $S_3$, the derived cyclic
 dual restricts each onto map to a separating character on $J'$;
 the same abelianization bound applies to its faithful degree-$b$
 action, with the fixed automorphism factor of $S_3$.
-The cold rank cutoff therefore gives slope at most
+The typical rank cutoff therefore gives slope at most
 $153/200+(\log_2 3)/3<43/30$.
-The hot sum costs at most $(b!)^{6+|T|}\leq(b!)^{12}$ times the
-binary kernel-marker tail.
+The exceptional sum costs at most $(b!)^{6+|T|}\leq(b!)^{12}$ times the
+$2$-group kernel-marker tail.
 
 If $N\not\leq K$, its nontrivial normal top image contains the
 cubic subgroup. The residual top has order at most two. The same
 original quotient $U/N$ is therefore binary of order at most sixteen.
-Its direct binary-rank cutoff has cold slope at most $204/200$ and
-hot factorial power at most four. Uniformly, the cold coefficient
-per quotient is at most $2^{64}$. Summing over all original normals
+Its direct binary-rank cutoff has typical slope at most $204/200$ and
+exceptional factorial power at most four. Uniformly, the typical coefficient
+per quotient is at most $2^{64}$. Summing over all normals
 gives the displayed coefficients $2^{100}$ and $2^{36}$.
 \end{proof}
 
@@ -1253,14 +1243,14 @@ subgroup of $G/Z$, this gives
  \mathcal Z_G(J)\leq |\operatorname{Epi}(J,G)|+
  |\operatorname{Epi}(J,G/Z)|+\mathcal Z_{(G/Z)/M}(J).
 \]
-In particular, no multiplicative normal-menu factor is needed at either step.
+In particular, no multiplicative normal-list factor is needed at either step.
 \end{proposition}
 \end{samepage}
 \begin{proof}
 Separate the original zero normal subgroup, whose contribution is
-$|\operatorname{Epi}(J,G)|$. Every remaining original normal contains
-$Z$. The quotient correspondence injects those axes into the normal
-subgroups of $G/Z$, preserving each actual quotient and its raw
+$|\operatorname{Epi}(J,G)|$. Every remaining normal contains
+$Z$. The quotient correspondence injects those Goursat kernels into the normal
+subgroups of $G/Z$, preserving each quotient and its raw
 epimorphism count. Their sum is therefore at most
 $\mathcal Z_{G/Z}(J)$. Apply the same argument to $G/Z$ for the
 second inequality. This reduction requires the stated normal-subgroup
@@ -1268,10 +1258,9 @@ containments; it does not infer them from a numerical quotient profile.
 \end{proof}
 
 \begin{samepage}
-\begin{corollary}[The literal correlated cubic carrier]
+\begin{corollary}[The correlated cubic carrier]
 \label{cor:literal-1542-source}
-For the literal degree-sixteen action $G=16T1542$, every original normal
-axis is included in the bound
+For the degree-sixteen action $G=16T1542$, every Goursat kernel is included in the bound
 \[
  \sum_{J\leq S_b}\mathcal Z_G(J)
  \leq 2^{322}2^{381b/192}s(b)
@@ -1281,27 +1270,26 @@ No normal-subgroup census is required for this estimate.
 \end{corollary}
 \end{samepage}
 \begin{proof}
-The original word certificates give a binary kernel $K\lhd G$ of
-index three, a central subgroup $Z$ of order two, and an original
-normal subgroup $N$ of order eight containing $Z$. They prove
+The original word certificates give a $2$-group kernel $K\lhd G$ of
+index three, a central subgroup $Z$ of order two, and a normal subgroup $N$ of order eight containing $Z$. They prove
 \[
  |G|=3072,\qquad C_G(K)=Z,\qquad
  Z(K/Z)=N/Z\cong C_2^2,
 \]
-and the actual cubic acts transitively on the three nonidentity
+and the cubic acts transitively on the three nonidentity
 elements of $N/Z$. The centralizer certificate tests the sixteen
-possible images of one point, using actual transitive words in $K$.
+possible images of one point, using transitive words in $K$.
 For the second center, the checked quotient graph and the original
 kernel of order $64$ cover $K$ by a fixed coset grid; each element
 outside $N$ has an explicit commutation witness modulo $Z$.
-These certificates establish containments for every actual group
+These certificates establish containments for every group
 element, rather than presupposing a complete list of normal subgroups.
 
 Every nontrivial normal subgroup of $G$ contains $Z$. Indeed, a
-nontrivial intersection with the binary group $K$ meets its center,
+nontrivial intersection with the $2$-group $K$ meets its center,
 while a trivial intersection would force that normal subgroup into
 $C_G(K)=Z$. In $G/Z$, the plane $N/Z$ is minimal normal. The center
-of its binary kernel lies in this plane, and an element outside that
+of its $2$-group kernel lies in this plane, and an element outside that
 kernel cannot centralize it: its nontrivial cubic image would force
 the whole group to centralize the plane. The same binary-center
 intersection argument therefore puts $N/Z$ inside every nontrivial
@@ -1309,10 +1297,10 @@ normal subgroup of $G/Z$. Both groups have socle capacity one.
 
 Proposition~\ref{prop:monolithic-quotient-reduction} now reduces the
 complete weight to the two faithful targets and the same original
-quotient $G/N$. The latter has actual central binary rank three and
+quotient $G/N$. The latter has central $2$-rank three and
 two synchronized $\mathbb F_4$ coordinates over $C_3$. Retaining
 the constant before the final enlargement in the cubic complete-source
-bound gives cold coefficient $2^{321}$ and hot coefficient $2^{256}$,
+bound gives typical coefficient $2^{321}$ and exceptional coefficient $2^{256}$,
 with factorial power $19$. Each faithful target has order at most
 $2^{12}$; the one-position character estimate bounds their combined
 contribution by $2^{145}2^{43b/30}s(b)$. Since
@@ -1327,8 +1315,8 @@ Let $Q$ be finite and put $V=\Omega_1(Z(Q))_2$. If
 $\dim V\leq r+1$ and $\dim(V\cap Q')\leq r$, there is a linear
 character $\chi$ of binary-power order with
 $\dim(V\cap\ker\chi)\leq r$.
-If $\psi$ is a linear character of odd order with binary kernel,
-then $\chi\psi$ has binary kernel and the same residual central
+If $\psi$ is a linear character of odd order with $2$-group kernel,
+then $\chi\psi$ has $2$-group kernel and the same residual central
 binary subspace as $\chi$.
 \end{lemma}
 \begin{proof}
@@ -1344,26 +1332,26 @@ Binary-power and odd-order roots of unity cannot cancel, so
 $\ker(\chi\psi)=\ker\chi\cap\ker\psi$. Moreover $\psi$ is
 trivial on every involution. This proves both assertions about
 the twist. For either prefix, the ambient-fixed part of the
-kernel's central binary socle injects into the corresponding
+kernel's central $\F_2$-socle injects into the corresponding
 residual subspace of $V$. Thus the same bound applies to its
 trivial simple type; the nontrivial simple types must still be
-bounded on that actual kernel.
+bounded on that kernel.
 \end{proof}
 
 \begin{lemma}[An anchor when the odd part is three]\label{lem:ternary-odd-part-anchor}
 Let $|Q|=2^a3$. Every jointly faithful tuple of irreducible characters
-of $Q$ contains a character with binary kernel. Thus a faithful tuple
+of $Q$ contains a character with $2$-group kernel. Thus a faithful tuple
 of $r+1$ characters supplies one ordinary prefix and $r$ relative
-positions on its binary kernel, using the same whole-group characters.
+positions on its $2$-group kernel, using the same whole-group characters.
 \end{lemma}
 \begin{proof}
-A nonbinary normal subgroup contains a Sylow three subgroup of $Q$,
+A non-$2$-group normal subgroup contains a Sylow three subgroup of $Q$,
 and normality makes it contain every conjugate. If every character
-kernel were nonbinary, their intersection would therefore contain a
+kernel were non-$2$-group, their intersection would therefore contain a
 fixed nontrivial Sylow three subgroup, contradicting faithfulness.
 Choose a binary-kernel member as the prefix and retain the other
 $r$ characters as the tail. For each tail character, Maschke supplies
-an irreducible constituent on the actual prefix kernel; the normal
+an irreducible constituent on the prefix kernel; the normal
 restriction argument in Lemma~\ref{lem:pair-relative} applies.
 \end{proof}
 
@@ -1372,17 +1360,17 @@ restriction argument in Lemma~\ref{lem:pair-relative} applies.
 Let $T$ be one of the eight binary-core actions in
 Lemma~\ref{lem:small-pair-data}(i). Put $P=O_2(T)$.
 For every pair lift $U$ and every $N\lhd U$, put $Q=U/N$.
-Every nonbinary $Q$ has a socle normally generated by at most four
+Every non-$2$-group $Q$ has a socle normally generated by at most four
 elements and admits four general faithful positions, one of which has
-binary kernel. Thus it has one ordinary anchor and three relative
-general positions. Every binary $Q$ admits one binary-primary linear
+$2$-group kernel. Thus it has one ordinary anchor and three relative
+general positions. Every $2$-group $Q$ admits one binary-primary linear
 and four relative general positions.
 \end{lemma}
 \end{samepage}
 \begin{proof}
 In all eight actions the original group $U\leq S_{24}$ has order
 $2^a3$, is solvable, and has only semiregular nonidentity elements
-of order three. The literal geometry supplies these facts directly.
+of order three. The geometry supplies these facts directly.
 The unique $C_3$ case has
 \[
  T=P\rtimes\langle h\rangle,\qquad
@@ -1390,39 +1378,38 @@ The unique $C_3$ case has
 \]
 where $P$ acts by translations on three four-point blocks and $h$
 cycles the blocks. In particular $|T|=48$. For the $S_3$ cases,
-the literal product chart or an equivariant tower
+the product chart or an equivariant tower
 $\Omega_{12}\twoheadrightarrow\Omega_6\twoheadrightarrow\Omega_3$
-with two-point fibres gives a full $S_3$ image with binary kernel.
+with two-point fibres gives a full $S_3$ image with $2$-group kernel.
 A nonidentity element of order three survives on the three blocks
-and fixes no point. The pair lift has binary kernel as well, so this
+and fixes no point. The pair lift has $2$-group kernel as well, so this
 semiregularity holds on the original twenty-four points. Generator
 identities and short covering words certify the displayed actions;
 no normal-subgroup list of the pair lift is used.
 
-First let $Q$ be nonbinary, and write $\pi:U\twoheadrightarrow Q$
-for the original quotient map. Then $N$ is binary and $|Q|=2^b3$.
+First let $Q$ be non-$2$-group, and write $\pi:U\twoheadrightarrow Q$
+for the original quotient map. Then $N$ is a $2$-group and $|Q|=2^b3$.
 Fix $h\in U$ of order three. For any central
-elementary binary subgroup $A\leq Q$, coprime centralizer lifting maps
+elementary $2$-subgroup $A\leq Q$, coprime centralizer lifting maps
 $C_U(h)\cap\pi^{-1}(A)$ onto $A$. The kernel of the action on the
 eight $h$-orbits lies in the odd group $C_3^8$, so it is killed by
-the map to $A$. Thus $A$ is a binary quotient of a subgroup of $S_8$,
+the map to $A$. Thus $A$ is a $2$-group quotient of a subgroup of $S_8$,
 and has rank at most four by the permutation prime-rank bound.
-Every elementary binary section of $Q$ has rank at most twelve,
+Every elementary $\F_2$-section of $Q$ has rank at most twelve,
 using the original faithful action of $U$ on twenty-four points.
 Put $V=\Soc(Q)_2$. The fixed type in $V$ therefore has multiplicity
-at most four. A nonfixed simple type $X$, with binary dimension
+at most four. A nonfixed simple type $X$, with $\F_2$-dimension
 $\delta_X$ and Schur dimension $e_X$, satisfies $\delta_Xm_X\leq12$.
 If its Schur product degree $\delta_Xe_X$ is at least three, then
 $m_X\leq4e_X$. Only product degree two needs further attention;
 then $\delta_X=2$, $\End_Q(X)=\F_4$, and $e_X=1$.
 
 When $T/P=S_3$, this last type cannot occur. Indeed, $U$, and hence
-$Q$, has no quotient of order three: such a map kills the binary
-kernel of $U\twoheadrightarrow S_3$ and would descend to $S_3$.
-A simple binary type of product degree two gives precisely such
+$Q$, has no quotient of order three: such a map kills the $2$-group kernel of $U\twoheadrightarrow S_3$ and would descend to $S_3$.
+A simple $\F_2$-modules of product degree two gives precisely such
 a scalar quotient of order three.
 
-For the $C_3$ action, we prove the needed bound on the actual module
+For the $C_3$ action, we prove the needed bound on the module
 $M_{12}$. Let $B\leq M_{12}$ be $T$-invariant and put
 $d=\dim B/[B,P]$. Each four-point coordinate is a regular $V_4$
 module. By Lemma~\ref{lem:small-monomial}, every local submodule $S$
@@ -1442,11 +1429,11 @@ weighted inequality gives $\dim B\geq9$. Thus the original numerator
 is exactly this augmentation sum. The $T$-orbits of two augmentation
 generators supported on one block span this sum.
 
-Now let $X$ be the actual simple target of product degree two.
-The normal binary subgroup $P$ fixes $X$, so every $T$-map $B\to X$
+Now let $X$ be the simple target of product degree two.
+The normal $2$-subgroup $P$ fixes $X$, so every $T$-map $B\to X$
 factors through the original coinvariant module $B/[B,P]$.
 This is a semisimple $C_3$-module. Its Hom space to $X$ has even
-binary dimension, by postcomposition with $\End_T(X)=\F_4$, and
+$\F_2$-dimension, by postcomposition with $\End_T(X)=\F_4$, and
 has dimension at most $d$. Thus $d\leq5$ gives
 $\dim\Hom_T(B,X)\leq4$. When $d=6$, the two generators just
 constructed give the same bound $2\dim X=4$.
@@ -1456,16 +1443,16 @@ $\Hom_T(X^m,X)$ into the Hom space of that numerator, so $2m\leq4$.
 This proves $m\leq2$ for every such section, with its original action.
 
 Filter $V$ by $V\cap EN/N$ and its image in $Q/(EN/N)$.
-The first term embeds in the actual pair section $E/(E\cap N)$
+The first term embeds in the pair section $E/(E\cap N)$
 of $M_{12}$. Pulling the same simple $Q$-type back to $U$ and
 descending along $U\twoheadrightarrow T$ gives multiplicity at most
 two there. The second term is elementary binary in a quotient of the
-literal top of order $48$, so has dimension at most four and contains
+top of order $48$, so has dimension at most four and contains
 at most two copies of that same type. Multiplicities add along this
 filtration, giving $m_X\leq4=4e_X$. No quotient is replaced by
 an abstract isomorphic group.
 
-In both top cases every binary socle type now has demand at most four.
+In both top cases every $\F_2$-socle type now has demand at most four.
 The odd socle has order at most three and shares the binary generator
 positions; solvability excludes nonabelian minimal normal subgroups.
 Thus the whole socle needs at most four ambient normal generators.
@@ -1475,25 +1462,25 @@ Lemma~\ref{lem:ternary-odd-part-anchor} selects a binary-kernel member
 of this same tuple. This is profile $(0,0,1,3)$ for both $C_3$ and
 $S_3$ tops.
 
-Finally let $Q$ be binary, for either top case. A Sylow three subgroup
+Finally let $Q$ be a $2$-group, for either top case. A Sylow three subgroup
 $\langle h\rangle\leq N$ has eight three-point orbits. Frattini gives
 $U=N N_U(\langle h\rangle)$. In the ambient normalizer
 $C_3^8:(C_2\times S_8)$, the common inversion factor $C_2$ must be
-retained. The odd base of the actual normalizer is killed by $N$;
-its actual joint image $H\leq C_2\times S_8$ surjects onto $Q$.
+retained. The odd base of the normalizer is killed by $N$;
+its joint image $H\leq C_2\times S_8$ surjects onto $Q$.
 Retaining this joint image preserves the correlations between inversion
 and orbit permutation. Its faithful ten-point action bounds every
-elementary binary section by five. Since the inversion factor is
+elementary $\F_2$-section by five. Since the inversion factor is
 abelian, $H'$ acts faithfully on the eight orbit points, so every
-elementary binary section of $H'$, and hence of $Q'$, has rank at most
-four. Thus the central binary rank of $Q$ is at most five and its
+elementary $\F_2$-section of $H'$, and hence of $Q'$, has rank at most
+four. Thus the central $2$-rank of $Q$ is at most five and its
 derived central rank at most four. Lemma~\ref{lem:binary-primary-prefix}
 gives a binary-primary linear character $\chi$ with
 $\dim(\Omega_1(Z(Q))\cap\ker\chi)\leq4$.
-Since all simple binary $Q$-types are trivial, the $Q$-socle of
+Since all simple $2$-group $Q$-types are trivial, the $Q$-socle of
 $\Omega_1(Z(\ker\chi))$ is precisely this ambient-fixed subspace.
 The relative-socle construction supplies four general positions on
-the actual kernel.
+the kernel.
 This is profile $(1,0,0,4)$ in the known binary-source mode.
 \end{proof}
 
@@ -1533,7 +1520,7 @@ Put $A=EN/N$. Since $A$ is abelian, there is an exact sequence
  \longrightarrow L/\pi(N)\longrightarrow1.
 \]
 Every minimal normal subgroup of $Q$ commutes with $S$, including
-$S$ itself. Thus the entire socle lies in this binary centralizer.
+$S$ itself. Thus the entire socle lies in this centralizer in the $2$-group.
 Its image modulo $A$ has dimension at most one and is trivial.
 The trivial part in $A$ is a section of $M_0$, the ordinary permutation
 module on four blocks, so has rank at most two by
@@ -1554,11 +1541,11 @@ systems consisting of pairs, and $S=S_{36}$ or $S_{72}$ from
 Lemma~\ref{lem:small-pair-data}. Every original quotient admits either
 one general anchor and three relative general positions, or two
 binary-primary linears and three relative general positions in the
-known binary-source mode. A binary quotient with no exceptional
+known binary-source mode. A $2$-group quotient with no exceptional
 $C_2^2$ top needs at most four general positions.
 \end{lemma}
 \begin{proof}
-In both literal six-point tops, the first cubic generator followed by
+In both six-point tops, the first cubic generator followed by
 the displayed block swap is a six-cycle. The polynomial-module argument
 above makes every invariant subquotient of $M_6$, and its dual, cyclic.
 Thus each such section has Schur demand at most one, without an
@@ -1581,16 +1568,15 @@ for the same original $S$ type. Their multiplicities add, and
 the preceding cyclic bound gives $m\leq3e_X$.
 Apply Lemma~\ref{lem:pair-relative}. Except for top $C_2^2$, a
 nontrivial top quotient has a one-character prefix with binary joint
-kernel. For top $C_2^2$, $Q$ itself is binary and the prefix consists
-of two full-order binary linear characters. A trivial top needs only
+kernel. For top $C_2^2$, $Q$ itself is a $2$-group and the prefix consists
+of two full-order $\F_2$-linear characters. A trivial top needs only
 the three relative positions. No part of this proof assumes that
 $F$ or $A$ is abelian.
 \end{proof}
 
 \begin{theorem}[Complete twelve-pair estimate]\label{thm:twelve-pairs}
-The family of all actual pair actions with twelve pairs and nonbinary
-top has a complete exponentially small forward row and a
-quadratic-exponentially small scalar, with its original action weights.
+The family of all pair actions with twelve pairs and non-$2$-group
+top gives a transfer estimate.
 \end{theorem}
 \begin{proof}
 For the $283$ generic tops, Lemma~\ref{lem:pair-relative} gives slope
@@ -1608,14 +1594,14 @@ by raising to the $192$nd power; the corresponding numerators are
 $2^{96}38^{768}$, $5^{64}38^{576}$,
 $2^{192}38^{576}$, and $38^{768}$, against $2^{573}$ times the
 matching power of $25$. Proposition~\ref{prop:anchor-count} and
-Corollary~\ref{cor:character-forward} sum every literal normal in these
+Corollary~\ref{cor:character-forward} sum every normal in these
 finite original width-twenty-four actions. Constants such as
 $[Q:O_2(Q)]^q|\Aut Q|$ are fixed before choosing $J$.
 For the other eight tops, Lemma~\ref{lem:four-triple-compression}
 and Theorem~\ref{M-thm:finite-comparator} apply with $v=20<24$ and
 $\eta=\log_2 5<3$. This last assertion includes the entire normal
 interval of the quotient, rather than only its faithful target.
-There are finitely many subgroups of $S_{24}$, so the complete union
+There are finitely many subgroups of $S_{24}$, so the union
 is covered by one fusion, retaining the factor
-$1/(b!a(U)p_nG_{\lfloor n/2\rfloor})$ in each original hot sum.
+$1/(b!|N(U)|p_nG_{\lfloor n/2\rfloor})$ in each original exceptional sum.
 \end{proof}

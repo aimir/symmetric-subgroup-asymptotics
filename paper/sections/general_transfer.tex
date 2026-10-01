@@ -5,17 +5,17 @@ Theorem~\ref{M-thm:nonbinary-alphabet}: the bound
 \eqref{M-eq:parametric-menu-mass} for the certificates of
 Theorem~\ref{M-thm:parametric}.
 
-\begin{lemma}[Concrete menu-mass certificate]
+\begin{lemma}[Concrete list-mass certificate]
 \label{lem:concrete-menu-mass}
 Suppose $w_0\geq1$ and that, for every $\epsilon>0$, there are
 $B_\epsilon\geq0$ and $p_\epsilon\in\mathbb N$ such that, uniformly for
 $w_0\leq w\leq n$,
 \[
  \sum_{\sigma\in\Sigma_w}
-       \frac{D_\sigma(n-w)}{a(U_\sigma)}
+       \frac{D_\sigma(n-w)}{|N(U_\sigma)|}
  \leq B_\epsilon(n+1)^{p_\epsilon}2^{\epsilon w^2}.
 \]
-Then the direct menu bound \eqref{M-eq:parametric-menu-mass} holds.
+Then the direct list bound \eqref{M-eq:parametric-menu-mass} holds.
 \end{lemma}
 \begin{proof}
 Given $\gamma>0$, take $\epsilon=\gamma/3$.  Eventually the fixed constant
@@ -28,7 +28,7 @@ The threshold depends on $\gamma$, but is uniform in $w$ on the indicated
 triangle.
 \end{proof}
 
-\begin{lemma}[Index--entry menu aggregation]
+\begin{lemma}[Index--entry list aggregation]
 \label{lem:index-entry-menu-mass}
 Suppose that, for every $\epsilon>0$, there are constants
 $B_{1,\epsilon},B_{2,\epsilon}\geq0$ and
@@ -38,7 +38,7 @@ $p_\epsilon\in\mathbb N$ such that
 \]
 and, uniformly for $w_0\leq w\leq n$ and $\sigma\in\Sigma_w$,
 \[
- \frac{D_\sigma(n-w)}{a(U_\sigma)}
+ \frac{D_\sigma(n-w)}{|N(U_\sigma)|}
  \leq B_{2,\epsilon}(n+1)^{p_\epsilon}2^{\epsilon w^2}.
 \]
 Then the hypothesis of Lemma~\ref{lem:concrete-menu-mass} holds.
@@ -50,7 +50,7 @@ and the two width exponents add to $\epsilon w^2$.
 \end{proof}
 
 \begin{lemma}[Retained-cell incidence]\label{lem:retained-cell-incidence}
-For a complete source $J$ and finite comparator $R$, put
+For a source $J$ and finite comparator $R$, put
 \[
  \mathcal Q_J(R)=\coprod_{N\lhd R}\Epi(J,R/N),
  \qquad |\mathcal Q_J(R)|=Z_J(R).
@@ -66,27 +66,26 @@ then
  |\mathcal E|\leq |A|LZ_J(R).
 \end{equation}
 Consequently $|A|L\leq D(b)2^{\eta b}$ proves
-\eqref{M-eq:parametric-fibre}.  The same conclusion holds on the original
-literal normal axis whenever the carrier transport reconstructs the original
+\eqref{M-eq:parametric-fibre}.  The same conclusion holds on the Goursat kernel whenever the carrier transport reconstructs the original
 subgroup and acceptance is tested after that inverse reconstruction.
 \end{lemma}
 \begin{proof}
 Partition $\mathcal E$ into the fibres of $\kappa$ and sum the bound $L$
 over the $Z_J(R)|A|$ possible cells.  Reversible transport is injective on
-the original axis, preserves the complete exterior source $J$, and tests the
+the original Goursat kernel, preserves the exterior source $J$, and tests the
 same original acceptance predicate, so the transported family is a subset
 of $\mathcal E$ with no additional multiplicity.
 
 For the capacity input attached to an epimorphism
-$\delta:J\twoheadrightarrow Q$, use the literal pullback
+$\delta:J\twoheadrightarrow Q$, use the pullback
 \[
  H_\delta=\{(u,j):\beta(u)=\delta(j)\}\leq U\times J.
 \]
-Both projections are full and its first axis is exactly $\ker\beta$.
+Both projections are full and its first Goursat kernel is exactly $\ker\beta$.
 Consequently the joint character, derived-normal, invariant-radical and
 restricted-transgression inequalities apply to this same $H_\delta$, even
 when it is a nonabelian proper subdirect product.  No direct-product
-replacement or separately maximized axis is introduced before forming the
+replacement or separately maximized Goursat kernel is introduced before forming the
 retained cell.
 
 The subgroup $H_\delta$ also recovers $\delta$: surjectivity of $\beta$
@@ -103,7 +102,7 @@ the fibres created by that coarsening; this bound is precisely the $L$ in
 
 For the comparator--abelian-layer families one may take $Q=U/N$ itself.
 Fix a top $Q\twoheadrightarrow R/M$ and factor it through a tower of abelian
-kernel modules $A_\ell$.  At layer $\ell$, retain the literal value in the
+kernel modules $A_\ell$.  At layer $\ell$, retain the value in the
 image of the restriction map.  Once the lower map and this value are fixed,
 the remaining lifts form a fibre of size at most
 $|B^1_\ell||H^1_\ell|$.  Thus the flags and fibres are charged jointly by
@@ -112,90 +111,87 @@ $|B^1_\ell||H^1_\ell|$.  Thus the flags and fibres are charged jointly by
  |A_\ell||H^1_\ell|,
 \]
 using $|B^1_\ell|\leq |A_\ell|$.  A single bound for this product gives the
-comparator envelope on the original literal quotient, without a carrier
-change or an owner-precedence hypothesis.
+comparator envelope on the original quotient, without a carrier
+change or a case-precedence hypothesis.
 \end{proof}
 
 The repeated action labels in Theorem~\ref{M-thm:parametric} implement the
-owner-or-capacity dichotomy.  Take a finite ordered list of predicates
-invariant under relabelling of the complete physical subgroup and assign each
-subgroup to its first eligible predicate.  Pair that owner with the single
+case-or-capacity dichotomy.  Take a finite ordered list of predicates
+invariant under relabelling of the complete subgroup and assign each
+subgroup to its first eligible predicate.  Pair that case with the single
 family orbit carrying its certificate whenever such an orbit exists; only
 the final catch-all branch uses an arbitrary selected bad orbit.  First
 ownership makes these pairs disjoint, while the local action check makes an
-owner paired with an unrelated orbit an empty cell.  Hence the catch-all
-branch holds precisely when no family orbit exists.  Earlier owners and the
+case paired with an unrelated orbit an empty cell.  Hence the catch-all
+branch holds precisely when no family orbit exists.  Earlier cases and the
 retained-annihilator branch may use different local certificates
-$\sigma=(\text{owner},U)$; only their combined original-weight mass in
+$\sigma=(\text{case},U)$; only their combined mass in
 \eqref{M-eq:parametric-menu-mass} is charged.  The
 complete one-triple family is the first required application of these same
-local bounds.  In its independent finite-owner audit, full projection onto
+local bounds.  In its independent finite-case audit, full projection onto
 the displayed outer $C_3$ and the retained one-$C_3$ source pattern remove the
-apparent degree-three ternary-owner label before the selected carrier is
+apparent degree-three ternary-case label before the selected carrier is
 forgotten into its canonical cell.
 
-\begin{proposition}[Pre-$E_7$ owner-or-cell transfer]
+\begin{proposition}[Pre-$E_7$ case-or-cell transfer]
 \label{prop:pre-e7-owner-cell-transfer}
-Restrict the first-owner action menu to the nonbinary orbit actions that admit
-no selected $E_7$ pair frame.  On a literal normal axis $N$, suppose either
-an earlier owner bounds the surviving epimorphisms by the common complete
-quotient-map weight (as a quotient comparator does), or there is a reversible
+Restrict the first-case action list to the non-$2$-group orbit actions that admit
+no selected $E_7$ pair frame.  On a Goursat kernel $N$, suppose either
+an earlier case bounds the surviving epimorphisms by the common quotient-map weight (as a quotient comparator does), or there is a reversible
 carrier and a retained-cell map as in
 Lemma~\ref{lem:retained-cell-incidence}, with flag set $A_N$, cell-fibre bound
 $L_N$, and
 \[
  |A_N|L_N\leq C_N(b)2^{\eta b}.
 \]
-Give an owned axis the extracted coefficient $2^{-\eta b}$ and an unowned
-axis the coefficient $C_N(b)$.  Suppose each resulting complete normal-axis
-sum, divided by its original action normalizer, satisfies the uniform
+Give a covered Goursat kernel the extracted coefficient $2^{-\eta b}$ and an unowned
+Goursat kernel the coefficient $C_N(b)$.  Suppose each resulting normal-Goursat kernel
+sum, divided by its action normalizer, satisfies the uniform
 one-entry hypothesis of Lemma~\ref{lem:index-entry-menu-mass}, and the
 aggregation parameters satisfy the hypotheses of
-Theorem~\ref{M-thm:parametric}.  Then the exact pre-$E_7$ physical family has
-the forward kernel and scalar bounds \eqref{M-eq:parametric-rates}.
+Theorem~\ref{M-thm:parametric}.  Then the exact pre-$E_7$ family has
+the bounds \eqref{M-eq:parametric-rates}.
 \end{proposition}
 \begin{proof}
-On an owned axis the direct owner envelope bounds the surviving epimorphisms
-by the complete quotient-map weight.  Multiplication by the extracted common
+On a covered Goursat kernel the direct case envelope bounds the surviving epimorphisms
+by the quotient-map weight.  Multiplication by the extracted common
 factor $2^{\eta b}$ cancels $2^{-\eta b}$, so this contribution has coefficient
-exactly one.  On every other axis reversibility returns the retained-cell
-bound to the same original source and normal axis, and
+exactly one.  On every other Goursat kernel reversibility returns the retained-cell
+bound to the same original source and Goursat kernel, and
 Lemma~\ref{lem:retained-cell-incidence} gives coefficient
-$C_N(b)2^{\eta b}$.  Sum over the literal normal axes before dividing by the
-original action normalizer.  The transitive-subgroup theorem gives
+$C_N(b)2^{\eta b}$.  Sum over the Goursat kernels before dividing by the
+action normalizer.  The transitive-subgroup theorem gives
 $2^{o(w^2)}$ labelled actions.  Passing to conjugacy classes and imposing the
 pre-$E_7$ restriction can only decrease their number, while the fixed
-first-owner menu adds only a constant factor.  Lemma~\ref{lem:index-entry-menu-mass}
+first-case list adds only a constant factor.  Lemma~\ref{lem:index-entry-menu-mass}
 therefore supplies Lemma~\ref{lem:concrete-menu-mass}, which gives
 \eqref{M-eq:parametric-menu-mass}.  Theorem~\ref{M-thm:parametric} now applies to
-the restricted physical cover.
+the restricted cover.
 \end{proof}
 
-The owner order in this proposition serves only to make the physical
-partition disjoint.  None of the local estimates needs the assertion that an
+The case order in this proposition serves only to make the partition disjoint.  None of the local estimates needs the assertion that an
 earlier predicate failed: one may choose any valid certificate for the
 retained action class.  Formally, the family predicate says that such a
-certificate exists on a literal orbit.  Transporting that orbit under an
+certificate exists on an orbit.  Transporting that orbit under an
 ambient relabelling proves degree naturality, and the cover displays it before
 forming the local fusion cell.  The residual catch-all may therefore infer
 the absence of every family orbit without a separate precedence theorem.
 
 \subsection{Application in the proof of Theorem~\ref{M-thm:nonbinary-alphabet}}
 For the final insertion one may sharpen the source before applying the
-numerical aggregate.  Partition the outside family according as every actual
-orbit is binary, natural $S_3$, or one of the selected pair-frame actions.
+numerical aggregate.  Partition the outside family according as every orbit is a $2$-group, natural $S_3$, or one of the selected pair-frame actions.
 In the complementary, pre-insertion family choose one orbit witnessing
 failure of this alphabet and transport its action to the fixed conjugacy
 representative.  That representative cannot admit a selected pair frame:
 transporting such a frame back to the chosen orbit would contradict its
-defining failure.  Hence the earlier-owner aggregate is required only on the
-restricted menu of nonbinary action classes with no selected pair frame.
-The post-alphabet family is charged to the selected pair owner separately,
-so the two forward rows have disjoint physical sources.  The numerical
+defining failure.  Hence the earlier-case aggregate is required only on the
+restricted list of non-$2$-group action classes with no selected pair frame.
+The post-alphabet family is charged to the selected pair case separately,
+so the two families are disjoint.  The numerical
 insertion of the restricted row is
-Proposition~\ref{prop:pre-e7-owner-cell-transfer}: earlier-owned axes keep
-coefficient one, while every rejected axis retains its radical/transgression
-flag together with its Yoneda fibre, and the complete original-weight sum is
+Proposition~\ref{prop:pre-e7-owner-cell-transfer}: earlier-covered Goursat kernels keep
+coefficient one, while every rejected Goursat kernel retains its radical/transgression
+flag together with its Yoneda fibre, and the sum is
 certified by Lemma~\ref{lem:concrete-menu-mass}.
 
 The complete degree-three packet of
@@ -204,7 +200,7 @@ this last aggregate.  Partition the exact pre-$E_7$ residual according as
 every violating orbit has degree three.  Relabelling is a bijection, so the
 covered piece has exactly the normalized ratio bounded by that theorem.  In
 the complementary piece choose the certified non-three violation; its degree
-is at least four.  Thus the terminal owner--cell aggregate begins at width
+is at least four.  Thus the terminal case--cell aggregate begins at width
 four, where the only retained actions are the natural $A_4$ and $S_4$ actions
 and their checked rows.  Width three never re-enters as an unused numerical
 cell.

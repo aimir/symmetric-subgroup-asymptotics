@@ -1,11 +1,11 @@
-\section{Reversible simultaneous quotient transport}\label{sec:transport}
+\section{Reconstructing a subgroup from its quotient images}\label{sec:transport}
 The construction below permits nonabelian common quotients and proper
-subdirect replacement groups. These are actual group maps, rather than
+subdirect replacement groups. These are group maps, rather than
 identifications of abstract quotient types.
 
 \begin{proposition}[Simultaneous reconstruction]\label{prop:transport}
 Let $H\leq\prod_iU_i$ be full subdirect. For selected coordinates let
-$N_i=H\cap U_i$ be the exact embedded coordinate axis, and specify maps
+$N_i=H\cap U_i$ be the exact embedded coordinate Goursat kernel, and specify maps
 \[
  \alpha_i:U_i\twoheadrightarrow Q_i=U_i/N_i,\qquad
  \beta_i:P_i\twoheadrightarrow Q_i,
@@ -37,19 +37,19 @@ No step replaces $P_i$ by the full product of its projections.
 
 \begin{proposition}[Bounded decoration fibre]\label{prop:decoration}
 Suppose the original actions, words, and maps range over fixed finite
-menus of bounded degree, each replacement has the same physical degree
+lists of bounded degree, each replacement has the same degree
 as its original coordinate, and original critical coordinates are
 untouched. If the original noncritical support has degree $b$, the
 number of decorated preimages of any target subgroup on $n$ points is
-at most $(n+2)^{K b}$ for a menu-dependent constant $K$.
+at most $(n+2)^{K b}$ for a list-dependent constant $K$.
 \end{proposition}
 \begin{proof}
 Realize each replacement on the same labelled points as its original
 orbit. To reconstruct the decorated block structure, select and group
 the target orbits into the changed bounded blocks, and record the
-finitely many local action types, coordinate bijections, normal axes,
+finitely many local action types, coordinate bijections, Goursat kernels,
 and map choices.  Once this complete decoration is fixed, the fixed-chart
-physical realization is injective and recovers the simultaneous carrier
+realization is injective and recovers the simultaneous carrier
 subgroup.  Equation~\eqref{eq:transport-inverse}, followed by the recorded
 complete point chart, then recovers the original labelled subgroup.
 
@@ -62,12 +62,12 @@ the original action-normalizer weights and occurrence factorials.
 
 For the degree-eight/degree-sixteen application, the local construction
 removes most of this generic decoration before counting.  Pulling a
-certificate to the canonical orbit axis preserves its underlying slot and
+certificate to the canonical orbit Goursat kernel preserves its underlying slot and
 therefore all of its numerical support data.  The retained route also gives
 an exact chart from that slot's displayed output points to the corresponding
 original local action.  These charts assemble along the canonical orbit
 chart to a single fusion-natural chart on the original ambient labels, and
-the resulting supplied-chart physical realization is injective.  Thus the
+the resulting supplied-chart realization is injective.  Thus the
 proposed mixed record needs only nineteen symbols per changed block: degree
 tag, least point, route tag, and labelled point representatives.  Since at
 most $b/2$ records occur, twenty available symbols per record would give
@@ -75,7 +75,7 @@ $K=10$.
 
 This numerical packing is separate from the variable-word reconstruction
 step.  Equality of the mixed table aligns all changed routes, and the retained
-route-output charts transport equality of the fusion-natural physical targets
+route-output charts transport equality of the fusion-natural targets
 back to the native point sets.  Indexed full-preimage reflection then recovers
 the complete correlated word, including quotient-identity slots, while the
 slot-preserving source reindex and faithfulness recover the two canonical
@@ -85,7 +85,7 @@ extra point chart.
 The original denominator can also be retained directly when only an
 upper bound is needed; uniqueness of the orbit presentation is unnecessary.
 
-\begin{lemma}[Upper assembly with original normalizers]\label{lem:upper-assembly}
+\begin{lemma}[Upper assembly with normalizers]\label{lem:upper-assembly}
 Fix nonempty finite sets $\Omega_i$, actions $U_i\leq S(\Omega_i)$,
 and multiplicities $m_i$, and let $X$ be the disjoint union of these
 occurrences, of total size $n$. Put
@@ -116,7 +116,7 @@ local subgroups is required for this upper bound. Invariance is a
 condition on the whole family; individual subgroups need not be fixed.
 
 Here is the quantitative form needed to use such a transport. Suppose
-a target binary word has critical rank $R$, $a$ regular $C_4$ factors,
+a target $2$-group word has critical rank $R$, $a$ regular $C_4$ factors,
 and noncritical carrier support of half-degree $4T$, so
 $N=R+2a+4T$. Put $C_{\rm new}=2a+4T$ and write the original
 noncritical support as $2C_{\rm old}$. Assume each replacement retains
@@ -126,7 +126,7 @@ at least a fixed proportion $\delta>0$ of noncritical points. Then
 \end{equation}
 
 \begin{proposition}[Absorbing decorations]\label{prop:absorb-decorations}
-Assume the complete normalized target mass at each profile satisfies
+Assume the normalized target mass at each profile satisfies
 the two uniform estimates
 \begin{align}\label{eq:mixture-envelopes}
  T\leq a/140,\quad a\geq1:\quad&
@@ -134,7 +134,7 @@ the two uniform estimates
  T>a/140:\quad&
  2^{-(29/656)TN+O(N\log(N+2))}.
 \end{align}
-With the finite-menu assumptions of Proposition~\ref{prop:decoration}
+With the finite-list assumptions of Proposition~\ref{prop:decoration}
 and \eqref{eq:support-transport}, the full original family with a
 noncritical orbit has normalized mass $2^{-\Omega(N)}$.
 \end{proposition}

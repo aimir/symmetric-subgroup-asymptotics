@@ -1,8 +1,7 @@
-\section{Binary sections and joint character incidence}
+\section{Sections of permutation modules of \texorpdfstring{$2$}{2}-groups}
 \label{sec:binary-capacity}
-The nonbinary hypothesis in Lemma~\ref{M-lem:unipotent} is essential.
-For binary tops it is replaced by a joint budget indexed by actual
-character kernels. Write $B_a=\binom a{\lfloor a/2\rfloor}$, including
+The non-$2$-group hypothesis in Lemma~\ref{M-lem:unipotent} is essential.
+For $2$-group tops it is replaced by a joint budget indexed by character kernels. Write $B_a=\binom a{\lfloor a/2\rfloor}$, including
 $B_0=1$.
 
 \begin{lemma}[Locally dependent maps over $\F_2$]\label{lem:locally-dependent}
@@ -59,7 +58,7 @@ permutation module whose action factors through $B$. Set
  \mathcal L=\ker(H^1(B,S)\to H^1(B,A)),\quad\ell=\dim\mathcal L.
 \]
 The soluble module bound gives $t,\ell\leq B_a$, by applying it
-to $A^B$ and the actual section $(A/S)^B\cong\mathcal L$.
+to $A^B$ and the section $(A/S)^B\cong\mathcal L$.
 
 \begin{lemma}[Joint character-kernel budget]\label{lem:joint-budget}
 Inflate $H$ into $\Hom(T,C_2)$ and fix a point $x$. Let
@@ -77,7 +76,7 @@ The preimage in $A$ of the connecting-map slice
 $\mathcal L\cap(W\otimes S)$ has dimension equal to the left side
 of \eqref{eq:joint-budget}. The group $K_W$ fixes it: the corresponding
 cocycles into the trivial module $S$ vanish on $K_W$.
-Filter this actual trivial section by the $K_W$-orbit modules and
+Filter this trivial section by the $K_W$-orbit modules and
 apply the soluble bound $B_{a-j}$ to each. This proves the inequality.
 \end{proof}
 
@@ -173,11 +172,11 @@ Equation~\eqref{M-eq:fixed-quotient} then gives
 $\dim(A/C)^B=10-5=5$, of cost $10+20=30$.
 \end{proof}
 
-Every simple binary module for a $2$-group is trivial. Hence these
-costs are precisely $2\dim C+4r(A/C)$. A binary transitive pair
+Every simple $\F_2$-module for a $2$-group is trivial. Hence these
+costs are precisely $2\dim C+4r(A/C)$. A transitive $2$-group pair
 action of width $2s\geq64$ therefore has an entry certificate for
-every normal axis, with $g\geq s/16$, by
+every Goursat kernel, with $g\geq s/16$, by
 Proposition~\ref{M-prop:prefix}. To sum over all widths one must also
-bound the number of actions, axes, pair systems, cuts, and constants
-$D_C$ uniformly. The finite-menu theorem alone does not perform that
+bound the number of actions, Goursat kernels, pair systems, cuts, and constants
+$D_C$ uniformly. The finite-list theorem alone does not perform that
 unbounded sum.

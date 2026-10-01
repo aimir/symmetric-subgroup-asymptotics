@@ -1,7 +1,7 @@
-\section{The first split one-triple application}\label{sec:first-c1}
-We consider subgroups with exactly one actual regular $C_3$ orbit and
-no actual natural $A_4$ orbit. On its complement of size $m=n-3$, an
-external graph is determined by a literal nonzero character
+\section{Subgroups with exactly one orbit with action \texorpdfstring{$C_3$}{C3}}\label{sec:first-c1}
+We consider subgroups with exactly one regular $C_3$ orbit and
+no natural $A_4$ orbit. On its complement of size $m=n-3$, an
+external graph is determined by a nonzero character
 $\chi:K\to C_3$. Fix a generator of the displayed $C_3$ to specify
 its orientation. For split characters, let $\Theta(K)$ be the set
 whose complete graphs survive any preceding disjoint exclusions.
@@ -19,8 +19,8 @@ On a fixed labelled complement the surviving mass is precisely
  \frac{n!}{6m!}\sum_{K\leq S_m}\sigma^{\mathrm{surv}}_3(K).
 \end{equation}
 The sum restricts to residuals without a regular $C_3$ or natural
-$A_4$ orbit. The factor six is the original action normalizer, and
-there is one selected triple because the actual orbit is unique.
+$A_4$ orbit. The factor six is the action normalizer, and
+there is one selected triple because the orbit is unique.
 
 \begin{proposition}[Low one-triple cone]\label{prop:c1-low}
 The split graphs with $20d_3(K)\leq3m$ have normalized mass at most
@@ -38,9 +38,9 @@ its number to $s_m$. The labelled factorials cancel exactly as in
 fixed deletion width $w$:
 \begin{equation}\label{eq:arbitrary-width-pointing}
  \Delta(b+w,b)\leq
- \phi^{-2}2^{(w+1)/4}(b+w+1)^{w+2}
+ \varphi^{-2}2^{(w+1)/4}(b+w+1)^{w+2}
  2^{-\lfloor w/2\rfloor b/4},
- \qquad \phi=\prod_{j\geq1}(1-2^{-j}).
+ \qquad \varphi=\prod_{j\geq1}(1-2^{-j}).
 \end{equation}
 Indeed, the two guarded parity coefficients at rank $k$ both lie
 between $A_k$ and $(k+1)A_k$, since $A_{k-1}\leq2kA_k$.
@@ -56,18 +56,17 @@ $O(2^{-m/200})$ after absorbing its fixed polynomial factor.
 \end{proof}
 
 We next prove the earlier orbit estimates actually needed for the high
-cone. Only finitely many physical degrees occur in this application;
-no growing action menu is needed. Put $\gamma=(\log_2 3)/3$ and
+cone. Only finitely many degrees occur in this application;
+no growing action list is needed. Put $\gamma=(\log_2 3)/3$ and
 \[
  Z_J(U)=\sum_{N\lhd U}|\operatorname{Epi}(J,U/N)|,
- \qquad a(U)=|N_{S_w}(U)|,\quad J\leq S_b.
+ \qquad |N(U)|=|N_{S_w}(U)|,\quad J\leq S_b.
 \]
 All target normal subgroups in this sum are literal. Fixing each target
 quotient map is the asymmetric Goursat convention, so there is no
 additional automorphism divisor.
 
-We use one fixed-source reduction throughout these rows.  Suppose an actual
-target extension has elementary $p$-kernel module $M$ and top $B$, and that
+We use one fixed-source reduction throughout these rows.  Suppose a target extension has elementary $p$-kernel module $M$ and top $B$, and that
 $M$ embeds equivariantly in one copy of $\mathbb F_p[B]$.  For an onto top map
 $\beta:J\twoheadrightarrow B$, evaluation at the identity coefficient injects
 the equivariant homomorphisms from $\ker\beta$ to $M$ into
@@ -79,14 +78,13 @@ coefficient.  Consequently every surviving lift fibre has size at most
  |\operatorname{Hom}(\ker\beta,\mathbb F_p)|.
 \]
 This remains valid for empty and nonsplit fibres.  We first sum these character
-masses over the actual top epimorphisms, and only then over every literal
-original normal axis.  The same complete source $J$ is retained in all terms;
+masses over the top epimorphisms, and only then over every Goursat kernel.  The same source $J$ is retained in all terms;
 the fixed module and cohomology factors are absorbed into $D_U$.  Thus the
 row-specific numerical work below concerns only the top maps and the character
-ranks of their actual kernels.
+ranks of their kernels.
 
 \begin{lemma}[Finite earlier orbit fibres]\label{lem:c1-earlier-fibres}
-For the following actual actions, $Z_J(U)/a(U)$ is at most
+For the following actions, $Z_J(U)/|N(U)|$ is at most
 $D_U(1+b)2^{\alpha_U b}$, with a fixed constant $D_U$:
 \[
 \begin{array}{c|c|c}
@@ -116,13 +114,13 @@ We use the internally proved bounds
 \[
  d_2(F)\leq b/2,\qquad d_3(F)\leq b/3
 \]
-for every literal permutation subgroup $F\leq S_b$.  They follow by
-restriction to an actual Sylow subgroup and degree induction on faithful
-$p$-group actions, and hence apply unchanged to literal kernels of the top
+for every permutation subgroup $F\leq S_b$.  They follow by
+restriction to an Sylow subgroup and degree induction on faithful
+$p$-group actions, and hence apply unchanged to kernels of the top
 maps below.  For the few whole abelian target terms we separately use the
 abelianization-order bound $|J/J'|\leq3^{b/3}$ from
 \cite{KovacsPraeger1989}.  Constants depending on a fixed target, including
-its finite normal menu, are absorbed only after its full quotient sum has
+its finite normal list, are absorbed only after its full quotient sum has
 been written.
 
 For $6T1=C_6$, the full fibre is $|\operatorname{Hom}(J,C_6)|$.
@@ -148,8 +146,7 @@ $C_2\times A_4$ in degree six. Their binary bases are cyclic
 $\mathbb F_2[C_3]$-modules. Likewise $12T20,12T85,12T164$ have
 cyclic binary bases and elementary tops $C_3^2$, with the top
 action on the base allowed to have a kernel. Here is the requisite
-general estimate for $M\rtimes C_3^r$, $r=1,2$, with cyclic binary
-$M$. Each quotient is $V\rtimes C_3^h$, $h\leq r$, with $V$
+general estimate for $M\rtimes C_3^r$, $r=1,2$, with cyclic $2$-group $M$. Each quotient is $V\rtimes C_3^h$, $h\leq r$, with $V$
 a multiplicity-one semisimple module. Use the same source
 $F=J'J^3$, $E=J/F$, $D=H_1(F;\mathbb F_2)$ for every top map.
 Write the trivial multiplicity of $D$ as $r_0$ and its nontrivial
@@ -194,7 +191,7 @@ $3^{d_3(F)}\leq3^{b/3}$. The compatible lift torsor has a fixed
 target-dependent size: after the restriction is fixed, differences
 descend to $S$.
 
-The quotient menu itself has a shorter structural proof.  If
+The quotient list itself has a shorter structural proof.  If
 $q:A_4\twoheadrightarrow S$ and $N=\ker q$, then $|N|$ divides $12$.
 A normal subgroup of order two is central, whereas $Z(A_4)=1$.
 For $|N|=3,4,6$, the quotient has order $4,3,2$, respectively, and is
@@ -206,12 +203,12 @@ The orders three and six are impossible, and order four forces $N=V_4$.
 Hence $S$ is $A_4$, $C_3$, or trivial.  For the latter two targets the
 internal ternary character-rank bound gives the required top count.  The
 full target has a shorter same-source argument.  Put $D=[J,J]$, identify
-$[A_4,A_4]$ with $V_4$, and fix one nonzero binary character
+$[A_4,A_4]$ with $V_4$, and fix one nonzero character of order at most two
 $\eta:V_4\to C_2$.  Label an epimorphism $f:J\twoheadrightarrow A_4$ by
 \[
  \chi_f=\eta\circ f|_D\in\operatorname{Hom}(D,C_2).
 \]
-This label determines the literal kernel of $f$.  Indeed, if
+This label determines the kernel of $f$.  Indeed, if
 $\chi_f=\chi_g$ and $x\in\ker f$, then surjectivity of $g$ gives, for
 every $a\in A_4$,
 \[
@@ -223,8 +220,7 @@ the three nonzero characters of $V_4$ freely.  Consequently
 $\eta([v,a])=0$ for every $a\in A_4$ forces $v=1$.  Thus
 $x\in\ker g$, and symmetry gives $\ker f=\ker g$.
 
-Every fixed kernel supports exactly $|\operatorname{Aut}(A_4)|$ literal
-epimorphisms.  Applying the internal binary half-rank theorem to the same
+Every fixed kernel supports exactly $|\operatorname{Aut}(A_4)|$ epimorphisms.  Applying the internal binary half-rank theorem to the same
 derived subgroup $D\leq S_b$ therefore gives
 \[
  |\operatorname{Epi}(J,A_4)|
@@ -233,44 +229,42 @@ derived subgroup $D\leq S_b$ therefore gives
 \]
 Since $1/2<8/15$, this embeds directly in the required quotient-top
 exponent, without a polynomial loss.
-For a fixed top map, the literal kernel contributes at most
-$3^{d_3(F)}\leq3^{b/3}\leq2^{8b/15}$.  Summing the three actual quotient
+For a fixed top map, the kernel contributes at most
+$3^{d_3(F)}\leq3^{b/3}\leq2^{8b/15}$.  Summing the three quotient
 targets therefore gives $D2^{16b/15}$, as recorded in the table.
 
 For degree-nine $3$-groups, the target chart has two forms: an elementary
 ternary group of rank at most two, or an extension of $C_3$ by a module
 embedding in $\mathbb F_3[C_3]$.  The source pattern is aggregated before
 any target is counted.  If $o_0$ is its unique regular $C_3$ orbit, then for
-every literal orbit image and every original normal axis the local bounds
+every orbit image and every Goursat kernel the local bounds
 have the form
 \[
  9\delta_o\leq 2|o|+3{\bf1}_{\{o=o_0\}}.
 \]
-The faithful orbit filtration sums these inequalities on the same complete
-source $J$.  In the present one-regular-$C_3$, no-natural-$A_4$ case,
+The faithful orbit filtration sums these inequalities on the same source $J$.  In the present one-regular-$C_3$, no-natural-$A_4$ case,
 \eqref{eq:rank3-pattern} reads
 \[
  9d_3(J)\leq 2b+3.
 \]
 The arbitrary-normal block-section theorem below applies to both target
-forms at once.  Specialised to degree nine, and retaining the same complete
-source $J$ on every normal axis, it gives a constant $D_U$ depending only on
+forms at once.  Specialised to degree nine, and retaining the same source $J$ on every Goursat kernel, it gives a constant $D_U$ depending only on
 the fixed retained action such that
 \begin{equation}\label{eq:degree-nine-joint}
  |\operatorname{Epi}(J,Q)|\leq D_U3^{d_3(J)+b/3}
 \end{equation}
-for every actual quotient target $Q$.
+for every quotient target $Q$.
 Combining this with \eqref{eq:rank3-pattern} gives the ternary exponent
-$5\log_2(3)/9$; when the descended extension has a binary kernel, the
+$5\log_2(3)/9$; when the descended extension has a $2$-group kernel, the
 internally proved literal-kernel bound $d_2(\ker\beta)\leq b/2$ gives the
 mixed exponent $1/2+5\log_2(3)/9$.
 
-For the three remaining degree-twelve actions, the actual action has
+For the three remaining degree-twelve actions, the action has
 three blocks of four points, binary translation base $W\leq V_4^3$,
 and a $3$-group top $P$ acting transitively on the nine nonzero local
-translations.  Let $c$ be the number of actual regular-$C_3$ orbits
-of the complete source $J\leq S_b$.  The relative orbit filtration and
-the binary rank bound after deleting those same $3c$ points give the
+translations.  Let $c$ be the number of regular-$C_3$ orbits
+of the source $J\leq S_b$.  The relative orbit filtration and
+the $2$-rank bound after deleting those same $3c$ points give the
 compatible inequalities
 \begin{equation}\label{eq:inv12-joint-support}
  4d_3(J)\leq b+c,
@@ -278,13 +272,13 @@ compatible inequalities
  2d_2(\ker\theta)+3c\leq b
 \end{equation}
 for every retained top epimorphism $\theta:J\twoheadrightarrow S$.
-The second inequality applies to the literal kernel of each $\theta$;
+The second inequality applies to the kernel of each $\theta$;
 it does not replace those kernels by $O^3(J)$.
 
 The full module $V_4^3$ is cyclic: a nonzero local translation generates
 its local plane under the block stabilizer, and its top translates generate
 all three planes.  Maschke's theorem makes every invariant submodule and
-quotient cyclic.  Consequently the binary kernel $M$ of every normal
+quotient cyclic.  Consequently the $2$-group kernel $M$ of every normal
 quotient embeds, as an $\mathbb F_2[S]$-module, in one regular module.
 For fixed $\theta$ the regular-module evaluation theorem and the coprime
 cocycle torsor therefore give
@@ -292,8 +286,7 @@ cocycle torsor therefore give
  \#\{\hbox{lifts over }\theta\}
  \leq 2^6 2^{d_2(\ker\theta)}.
 \]
-Apply \eqref{eq:degree-nine-joint} to the same $J$ and the actual
-nine-point action before enlarging the source class.  With
+Apply \eqref{eq:degree-nine-joint} to the same $J$ and the nine-point action before enlarging the source class.  With
 $L=\log_2 3$, the combined exponent is
 \[
  \frac{b-3c}{2}+L\left(\frac{b+c}{4}+\frac b3\right)
@@ -306,19 +299,19 @@ binary lift and ternary top are combined on one source before their common
 support parameter is discarded.
 
 Finally we prove the degree-27 row without classifying its $3$-groups.
-Let $U$ be transitive of degree $w=3s$, choose the literal three-point
+Let $U$ be transitive of degree $w=3s$, choose the three-point
 block cover, and write $K$ for its complete correlated block kernel.  For
-every original normal subgroup $N\triangleleft U$, put
+every normal subgroup $N\triangleleft U$, put
 $M_N=K/(K\cap N)$ and $T_N=U/(KN)$.  The reversible block chart retains
 this exact section, including proper diagonal and subdirect intersections.
 Its invariant dimension is at most $s/3$.  The Schur lift count and the
-one-third rank bound for the actual Sylow subgroup of each source kernel give
+one-third rank bound for the Sylow subgroup of each source kernel give
 \begin{equation}\label{eq:ternary-one-layer}
  |\operatorname{Epi}(J,U/N)|
  \leq |\operatorname{Epi}(J,T_N)|\,
        |M_N|\,|H^1(T_N,M_N)|\,3^{sb/9}.
 \end{equation}
-The module and cohomology factors are retained on each normal axis and are
+The module and cohomology factors are retained on each Goursat kernel and are
 absorbed only after the finite original-normal sum.
 
 It is useful to keep $d=d_3(J)$ visible.  If the quotient envelope in degree
@@ -336,12 +329,12 @@ $a_{3s}=a_s+s/9$, with $a_3=0$.  Thus the relevant coefficients are
 \]
 The unrestricted degree-nine line is the one used inside degree twenty
 seven; the marked improvement is not imported into that recursion.  For a
-fixed action all normal-axis module and cohomology factors are finite, and
-the original-weight physical sum gives the degree-27 row with exponent
+fixed action all normal-Goursat kernel module and cohomology factors are finite, and
+the sum gives the degree-27 row with exponent
 $8b/3$.
 \end{proof}
 
-\begin{lemma}[Actual action membership]\label{lem:c1-actual-membership}
+\begin{lemma}[action membership]\label{lem:c1-actual-membership}
 Every exceptional action in Theorem~\ref{thm:three-twentieths}, other
 than natural $C_3,A_4$, is accepted by
 Lemma~\ref{lem:c1-earlier-fibres}. The action descriptions used there
@@ -353,30 +346,30 @@ the degree-six action of $A_4$, $C_3\wr C_2$, and $C_2\times A_4$
 with its cyclic three-dimensional binary base. These witnesses also
 show that the first and third have normal Sylow $3$-subgroup of index
 two, the second is an irreducible coprime affine action outside
-degree four, and the fourth has cyclic binary module and elementary
-ternary top. Thus they belong to the earlier physical action domains.
+degree four, and the fourth has cyclic $\F_2$-module and elementary
+ternary top. Thus they belong to the earlier action domains.
 
 The degree-six ownership statement also has a structural proof.  Choose
-an actual minimal block system.  Highness
+a minimal block system.  Highness
 rules out primitivity, and the degree product leaves either fibres of
 size three over two blocks or fibres of size two over three blocks.  In
 the first case the faithful top has order two.  A nontrivial sign on a
 three-point fibre annihilates the complete relative ternary head by the
 signed-coordinate argument, contradicting highness.  Hence all fibre
-signs are trivial, the literal block kernel is a normal $3$-group, and
+signs are trivial, the block kernel is a normal $3$-group, and
 its index is two.  Thus the whole $3\times2$ branch enters the first
 earlier domain without finite action recognition.
 
 In the $2\times3$ branch, highness forces the faithful three-block top
-to have order three.  The literal block kernel is its actual invariant
-submodule of the binary permutation module $\mathbb F_2^3$.  Every
+to have order three.  The block kernel is its invariant
+submodule of the permutation module over $\F_2$ $\mathbb F_2^3$.  Every
 invariant submodule of this local $C_3$-module is generated by the orbit
-of one vector.  Schur--Zassenhaus supplies an actual complement to the
-binary kernel, and restriction identifies that complement with the
+of one vector.  Schur--Zassenhaus supplies a complement to the
+$2$-group kernel, and restriction identifies that complement with the
 three-block top.  The additive orbit words then translate through the
-faithful pair-coordinate chart into products of actual conjugates of
+faithful pair-coordinate chart into products of conjugates of
 the distinguished kernel element.  This is precisely the cyclic
-binary-module earlier-owner witness.  Consequently the entire
+binary-module earlier-case witness.  Consequently the entire
 degree-six high branch is accepted structurally.  The $6T4$ and $6T6$
 certificates remain independent audits of the two familiar actions,
 but the $c=1$ ownership implication no longer uses the degree-six
@@ -386,7 +379,7 @@ Degree twelve also admits a structural reduction before any finite
 recognition is used.  For an internally selected minimal block system,
 write $r$ for the fibre size, $s$ for the number of blocks, $v$ for the
 ternary weight of a chosen primitive-fibre chief series, and $t$ for the
-relative ternary head of the original normal top image.  The high pair has
+relative ternary head of the normal top image.  The high pair has
 relative rank two and
 \[
   2\leq vB(s)+t,
@@ -404,24 +397,24 @@ throughout:
 \]
 The rank-one four-block top is the natural $A_4$ action, while the
 faithful transitive rank-one three-block top has order three.  Hence these
-are literal prime-base and $V_4$-block top geometries, rather than names
+are prime-base and $V_4$-block top geometries, rather than names
 assigned from the finite catalogue.
 Accordingly the remaining bounded recognition problem concerns only the
 two saturated prime-base and $V_4$-block geometries.  The complete
 degree-twelve census below audits that structural fork and identifies the
-owner realized in each branch.
+case realized in each branch.
 
 The prime-base branch retains more than the numerical equality above.
 A nontrivial sign on any three-point fibre would bound the original
 relative head by the top relative head.  Since their dimensions are two
-and one, respectively, every fibre sign is trivial and the literal block
+and one, respectively, every fibre sign is trivial and the block
 kernel is a $3$-group.  Applying the exact normal-chain restriction formula
 to
 \[
   N\cap\ker(A\longrightarrow A_4)\leq N
 \]
-shows that the retained restriction image on this physical intersection
-has dimension exactly one.  In particular it contains an actual nonzero
+shows that the retained restriction image on this intersection
+has dimension exactly one.  In particular it contains a nonzero
 whole-ambient invariant character; this is the marking datum needed below,
 not merely a positive chief weight.
 
@@ -436,15 +429,15 @@ invariant submodules:
 The augmentation module in the third position has full projection on every
 coordinate, so coordinate-surjectivity alone does not remove it.  It has no
 nonzero $A_4$-invariant linear functional, whereas the diagonal and full
-modules do.  Thus, once the literal fibre-coordinate action is identified
+modules do.  Thus, once the fibre-coordinate action is identified
 with this natural module, the retained character forces the block kernel to
 be diagonal or full.  This identification is now intrinsic.  Choose one
-actual triple-fibre chart and transport it to the other fibres by ambient
+triple-fibre chart and transport it to the other fibres by ambient
 group elements.  The vanished fibre signs make every transition even, so
 the resulting coordinate map injects the original block kernel
 $A_4$-equivariantly into $\mathbb F_3^4$.  Its image and the image of every
-physical intersection with an original normal subgroup are invariant.  The
-retained character therefore applies to the actual coordinate image, rather
+intersection with a normal subgroup are invariant.  The
+retained character therefore applies to the coordinate image, rather
 than to a substituted product module.
 
 The same four-submodule classification removes a second, potentially
@@ -452,18 +445,18 @@ case-by-case step.  If $B,C\leq\mathbb F_3^4$ are $A_4$-invariant, the
 section $B/(B\cap C)$ embeds $A_4$-equivariantly back into
 $\mathbb F_3^4$: the required maps are the identity, the diagonal and
 augmentation projections, or zero.  Suppose its action factors through an
-actual quotient $A_4\twoheadrightarrow Q$.  Evaluating an embedded vector
+quotient $A_4\twoheadrightarrow Q$.  Evaluating an embedded vector
 at one coordinate and translating that functional through $Q$ gives an
 injective matrix-coefficient map
 \[
  B/(B\cap C)\lhook\joinrel\longrightarrow \mathbb F_3[Q].
 \]
 Thus every such descended section lies in one copy of the regular module of
-its actual quotient; no classification of the quotients of $A_4$ is needed.
+its quotient; no classification of the quotients of $A_4$ is needed.
 The arbitrary-normal quotient construction retains the other presentation
-of the same physical section.  From the checked original kernel chart
+of the same section.  From the checked original kernel chart
 $\pi:G\twoheadrightarrow A_4$ and any $N\triangleleft G$, it constructs
-the literal extension
+the extension
 \[
  G/N\longrightarrow G/(\ker\pi\,N)
 \]
@@ -471,36 +464,36 @@ with kernel $\ker\pi/(N\cap\ker\pi)$, its quotient module and the original
 conjugation action.  The same construction identifies its module with the
 invariant coordinate section above, constructs the onto top map
 $A_4\twoheadrightarrow G/(\ker\pi\,N)$, and proves that the coordinate action
-factors through this actual quotient.  The matrix-coefficient map therefore
-gives an injective equivariant map from the physical kernel of $G/N$ into
+factors through this quotient.  The matrix-coefficient map therefore
+gives an injective equivariant map from the kernel of $G/N$ into
 $\mathbb F_3[G/(\ker\pi\,N)]$.  This uses neither a splitting nor the
 assumption $N\leq\ker\pi$.  Thus the remaining obligation in this orientation
-is the fixed-source owner sum, rather than quotient-module identification.
+is the fixed-source case sum, rather than quotient-module identification.
 
 There is a parallel intrinsic reduction in the four-point-fibre branch.
-The physical intersection $N\cap\ker(A\to C_3)$ has relative ternary head
+The intersection $N\cap\ker(A\to C_3)$ has relative ternary head
 one.  An odd local image would propagate to every fibre by original ambient
 conjugation.  Every normal subgroup of such an odd transitive four-point
 image has zero relative ternary head; the subdirect relative-head inequality
 would therefore force the displayed intersection head to vanish.  Hence all
-literal fibre images are even.  Set
+fibre images are even.  Set
 \[
   W=\{g\in\ker(A\to C_3):g^2=1\}.
 \]
-Then $W\triangleleft A$ is an elementary binary group which embeds in the
-three actual Klein-four coordinates, so $|W|\leq64$.  The quotient $A/W$
-is a $3$-group, and Schur--Zassenhaus gives an actual ternary complement.
+Then $W\triangleleft A$ is an elementary $2$-group which embeds in the
+three Klein-four coordinates, so $|W|\leq64$.  The quotient $A/W$
+is a $3$-group, and Schur--Zassenhaus gives a ternary complement.
 Moreover each block-kernel image is all of $A_4$: the positive intersection
 head supplies one full local image, and ambient conjugation transports
 fullness to the other fibres.  Cubing an arbitrary lift of a local Klein
 translation kills every ternary coordinate and leaves the prescribed
-translation, so each literal map $W\to V_4$ is onto.
+translation, so each map $W\to V_4$ is onto.
 This statement deliberately allows the proper submodules occurring in the
 degree-twelve rows: it does not replace $W$ by all of $V_4^3$.  Put
 \[
  \mathcal T=X\times(V_4\setminus\{1\}),
 \]
-where $X$ is the set of three actual four-point fibres.  Ambient conjugation,
+where $X$ is the set of three four-point fibres.  Ambient conjugation,
 written in arbitrary local point charts, defines an action on the nine
 elements of $\mathcal T$.  Its kernel is exactly $W$: fixing all local
 translations forces the local permutation into the Klein group, and then
@@ -509,7 +502,7 @@ local $A_4$ images make this action transitive.  Hence the whole $3$-group
 quotient $A/W$, rather than only the three-block top, has a faithful
 transitive degree-nine action.  The elementary group $W$ also supplies its
 intrinsic binary conjugation module.  For every original $N\triangleleft A$,
-the arbitrary-normal construction retains the literal extension
+the arbitrary-normal construction retains the extension
 \[
  A/N\longrightarrow A/(WN),
  \qquad \ker=W/(W\cap N),
@@ -521,8 +514,8 @@ its fixed-source top-character estimate.
 
 The bounded degree-twelve certificate constructs $W=O_2(U)$ and a
 Sylow $3$-complement for $12T20,85,164,228,229,265$. It verifies
-that $W$ has three actual orbits of size four and local image $V_4$.
-Restricting translations to the blocks constructs a literal ambient
+that $W$ has three orbits of size four and local image $V_4$.
+Restricting translations to the blocks constructs an ambient
 $V_4^3$ normalized by $U$. The complement acts faithfully and
 transitively on its nine nonidentity local translations, and
 transitively on the three blocks. Its order, and the base order, are
@@ -536,9 +529,9 @@ transitively on the three blocks. Its order, and the base order, are
 In the first three rows the complement is $C_3^2$, and an exhibited
 base vector has orbit spanning $W$; these are exactly the cyclic
 module witnesses used in the proof. In the last three rows the
-actual nine-point complement is, respectively, $9T6,9T7,9T17$;
+nine-point complement is, respectively, $9T6,9T7,9T17$;
 the proper/full binary-base domain applies. In $12T20,12T194$,
-the normal ternary subgroup instead has four actual orbits of size
+the normal ternary subgroup instead has four orbits of size
 three, local image $C_3$, and full natural $A_4$ block action.
 The standard transversal embedding puts the original group inside
 $C_3\wr A_4$; the base is diagonal in the first case and full in
@@ -546,99 +539,92 @@ the second. Thus $12T20$ also belongs to the earlier prime-base
 domain, and $12T194$ belongs to it directly.
 
 These finite statements are part of the bounded action certificate:
-they verify actual blocks, local images, full projection and cyclic
+they verify blocks, local images, full projection and cyclic
 generators, rather than deciding membership from order or a catalogue
 label. They are separate from the exhaustive normal-pair computation
 which produced the high list.  The structural three-by-three block argument
 in Theorem~\ref{thm:three-twentieths} places every degree-nine rank-two pair
-in the transitive $3$-group owner, and its iterated reversible block-sign
-dichotomy places the degree-27 row in that same owner.  The arbitrary-normal
-one-layer theorem applies uniformly to every actual transitive $3$-group in
-those degrees and every literal quotient target.  At degree nine the $8/9$
-row is used only after the surviving complete source is proved to satisfy
+in the transitive $3$-group case, and its iterated reversible block-sign
+dichotomy places the degree-27 row in that same case.  The arbitrary-normal
+one-layer theorem applies uniformly to every transitive $3$-group in
+those degrees and every quotient target.  At degree nine the $8/9$
+row is used only after the surviving source is proved to satisfy
 $9d_3(J)\leq2b+3$.  The one-regular-$C_3$, no-natural-$A_4$ pattern proves
 this inequality uniformly; the numerical row itself depends only on the
 inequality.  Degree twenty seven uses the unrestricted internal degree-nine
 envelope.  No further finite action classification is introduced here.
 \end{proof}
 
-\begin{corollary}[Ternary owner or capacity]
+\begin{corollary}[Ternary case or capacity]
 \label{cor:c1-owner-or-capacity}
 Let $(A,N)$ be a transitive normal pair of degree $w$.  Then at least
 one of the following holds:
 \begin{enumerate}
 \item $A$ is the natural $C_3$ or natural $A_4$ action;
-\item the original action of $A$ is accepted by an earlier physical
-  family in Lemma~\ref{lem:c1-earlier-fibres};
+\item the original action of $A$ is accepted by an earlier family in Lemma~\ref{lem:c1-earlier-fibres};
 \item
 \[
   20\delta_A(N)\leq3w.
 \]
 \end{enumerate}
-The owner in the second alternative is attached to the original
-permutation action, so deleting that actual orbit retains the complete
-complementary subgroup.
+The case in the second alternative is attached to the original
+permutation action, so deleting that orbit retains the complementary subgroup.
 \end{corollary}
 \begin{proof}
 If the capacity inequality fails, Theorem~\ref{thm:three-twentieths}
-puts the actual action on its necessary high list.  The two natural
+puts the action on its necessary high list.  The two natural
 actions give the first alternative, and
 Lemma~\ref{lem:c1-actual-membership} gives the second for every other
 entry.  The structural degree-six and degree-twelve arguments in that
-lemma identify the owner intrinsically; the finite certificates only
+lemma identify the case intrinsically; the finite certificates only
 audit the resulting action charts.
 \end{proof}
 
 \begin{theorem}[First split one-triple estimate]\label{thm:c1-first}
-The family of split one-triple graphs with exactly one actual regular
+The family of split one-triple graphs with exactly one regular
 $C_3$ orbit and no natural $A_4$ orbit admits a positive forward bound
 against complete lower-degree subgroup counts whose row tends to zero
-exponentially. After its low cone and the actual orbit families in
+exponentially. After its low cone and the orbit families in
 Lemma~\ref{lem:c1-earlier-fibres} have been removed, its high cone
 is empty.
 \end{theorem}
 \begin{proof}
 For the global assembly there is a shorter dependency route.  Full projection
-onto the displayed regular $C_3$ action makes its three-point block an actual
-orbit after every relabelling of the complete physical subgroup.  Its orbit
+onto the displayed regular $C_3$ action makes its three-point block an orbit after every relabelling of the complete subgroup.  Its orbit
 image has order three, so it is neither a $2$-group nor the full $S_3$ marker
-action.  Thus the entire noncritical family in this theorem is a literal
-subfamily of the outside-\textup{Fits} frontier of
+action.  Thus the entire noncritical family in this theorem is a subfamily of the outside-\textup{Fits} frontier of
 Theorem~\ref{M-thm:parametric}.  The general non-$2$ forward estimate therefore
-implies the present estimate directly.  We retain the following finite-owner
-proof as the first required audit of its local certificates and original
-weights.
+implies the present estimate directly.  We retain the following finite-case
+proof as the first required audit of its local certificates and weights.
 
-There is no separate high-rank split estimate at width three.  The physical
-owner witness retains full projection onto the displayed outer regular
-$C_3$, so its displayed triple is an actual orbit.  On the actual selected
+There is no separate high-rank split estimate at width three.  The case witness retains full projection onto the displayed outer regular
+$C_3$, so its displayed triple is an orbit.  On the selected
 nested carrier, before passage to the enlarged canonical cell, the retained
 one-regular-$C_3$ pattern therefore forbids a second width-three ternary
 orbit.  We remove that ternary-p-group label from the aligned index at this
 stage; we do not assert that the enlarged canonical width-three cell is
 empty.  A transitive $3$-group has odd degree, and hence the surviving
-ternary-p-group labels in the six-width menu have degrees nine and twenty
+ternary-p-group labels in the six-width list have degrees nine and twenty
 seven.  Their checked rows, together with the natural-$A_4$, degree-six,
 prime-base and binary-nine rows, exhaust the refined aligned index.  Thus the
-finite-owner continuation closes without a shared-$C_3$ moment estimate for
+finite-case continuation closes without a shared-$C_3$ moment estimate for
 the discarded split cell.
 
 Apply Proposition~\ref{prop:c1-low}. For every remaining graph
-with an eligible actual orbit, point one such orbit of degree $w$.
-Its complete complement $J\leq S_b$, $b=n-w$, includes the external
+with an eligible orbit, point one such orbit of degree $w$.
+Its complement $J\leq S_b$, $b=n-w$, includes the external
 triple and every other orbit and relation. The exact pointed
 comparison is
 \[
- \sum_H k(H)=\sum_U\frac{n!}{b!a(U)}
+ \sum_H k(H)=\sum_U\frac{n!}{b!|N(U)|}
                     \sum_J Z^{\mathrm{surv}}_J(U),
  \qquad 0\leq Z^{\mathrm{surv}}_J(U)\leq Z_J(U).
 \]
-Here the surviving fibre retains the preceding exclusions on the complete
-pointed graph. The unrestricted fibre is used only for the upper bound.
-For each deletion, the second projection of the actual deleted fusion model
-is exactly the literal permutation image on the complementary points.  The
+Here the surviving fibre retains the preceding exclusions on the pointed graph. The unrestricted fibre is used only for the upper bound.
+For each deletion, the second projection of the deleted fusion model
+is exactly the permutation image on the complementary points.  The
 complement orbits correspond injectively to the undeleted original orbits,
-and their complete induced actions are conjugate through the literal point
+and their complete induced actions are conjugate through the point
 charts.  Deleting any indicated nonmarker action therefore preserves the
 unique-$C_3$, no-natural-$A_4$ pattern on this exact source, which yields
 $9d_3(J)\leq2b+3$.  The degree-nine row then consumes that numerical budget
@@ -656,20 +642,20 @@ $8/15,16/15,25/18,8/9,8/3$, respectively. Each resulting gap is at
 least $1/9$. Equation~\eqref{eq:arbitrary-width-pointing} bounds the
 coefficient cost for each fixed deletion by a polynomial in $n$.
 There are only finitely
-many actions in degrees $6,9,12,27$, so the whole forward row is
+many actions in degrees $6,9,12,27$, so the sum of the coefficients is
 $O(2^{-\varepsilon n})$ for some $\varepsilon>0$. To form a
-disjoint physical partition, assign a graph to the first eligible
+disjoint partition, assign a graph to the first eligible
 family in a fixed order. Summing its intersections before applying
 the full pointed upper bound charges each family once. Multiple
 eligible orbits give only the positive pointing multiplicity.
 
 Suppose now that a high graph survives. Its residual $K$ has
 $20d_3(K)>3m$. Because projection of the complete graph onto $K$
-is an isomorphism, the actual nonexternal orbit actions of the graph
+is an isomorphism, the nonexternal orbit actions of the graph
 are exactly those of $K$. Apply
 Corollary~\ref{cor:c1-owner-or-capacity} to each original orbit pair.
 The retained pattern excludes its first alternative, and the preceding
-physical removals exclude its second.  Thus every orbit pair satisfies
+removals exclude its second.  Thus every orbit pair satisfies
 the capacity inequality.  Equation~\eqref{eq:orbit-relative-head} now
 gives
 \[
@@ -693,7 +679,7 @@ Its complement in the exact residual has a violating orbit of degree at
 least four.
 \end{theorem}
 \begin{proof}
-Every violating three-point orbit is the literal regular $C_3$ action:
+Every violating three-point orbit is the regular $C_3$ action:
 the alternative $S_3$ action conjugates its ternary characters to their
 inverses.  Extract all $c>0$ such orbits simultaneously and let $m$ be
 the degree of the retained tail, so $3c+m=n$.
@@ -705,7 +691,7 @@ would be one of the already extracted regular $C_3$ orbits, while every
 larger alternative would be another post-$E_7$ violation, contrary to
 the definition of $\mathcal P_n$.  The simultaneous product-graph
 count, with the original occurrence factorials and normalizers retained,
-therefore gives the forward row at the literal smaller degree $m$.
+therefore gives the forward row at the smaller degree $m$.
 After exact benchmark cancellation its aggregate exponent is
 $11-c(m+3c)/100$; the polynomial profile count is absorbed uniformly,
 giving $O(2^{-n/500})$ and hence the stated $O(2^{-n/1000})$ row.
