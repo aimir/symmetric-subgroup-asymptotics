@@ -1,36 +1,7 @@
 \documentclass[11pt]{article}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
-\usepackage[margin=1.05in]{geometry}
-\usepackage{booktabs,longtable,array,enumitem}
-\usepackage[hidelinks]{hyperref}
+\input{preamble}
 \hypersetup{pdftitle={The number of subgroups of the symmetric group}}
-\numberwithin{equation}{section}
-\newtheorem{theorem}{Theorem}[section]
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
-\newtheorem{hypothesis}[theorem]{Hypothesis}
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
-\newcommand{\F}{\mathbb F}
-\newcommand{\N}{\mathbb N}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\Epi}{\operatorname{Epi}}
-\newcommand{\Hom}{\operatorname{Hom}}
-\newcommand{\Aut}{\operatorname{Aut}}
-\newcommand{\End}{\operatorname{End}}
-\newcommand{\Soc}{\operatorname{Soc}}
-\newcommand{\Ann}{\operatorname{Ann}}
-\newcommand{\GL}{\operatorname{GL}}
-\newcommand{\Sub}{\operatorname{Sub}}
-\newcommand{\codim}{\operatorname{codim}}
-\newcommand{\eps}{\varepsilon}
-\newcommand{\gauss}[3]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{#3}}
-\newcommand{\crit}{\mathrm{crit}}
-\DeclareMathOperator{\lpp}{lpp}
+\externaldocument[S-]{supplement}
 \title{The number of subgroups of the symmetric group}
 \author{}
 \date{}
@@ -69,38 +40,16 @@ for $s_n$ with relative error $O(n^{-1/4})$.
 \input{sections/capacity}
 \input{sections/fusion}
 \input{sections/general_transfer}
-\input{sections/characters}
-\input{sections/relative_ranks}
-\input{sections/chief_fibres}
-\input{sections/affine_capacity}
-\input{sections/block_capacities}
-\input{sections/primitive_compression}
-\input{sections/primitive_consumers}
-\input{sections/bounded_ternary}
-\input{sections/finite_affine_frames}
-\input{sections/exceptional_pair_lifts}
-\input{sections/sixteen_pair_lifts}
-\input{sections/small_pair_heads}
-\input{sections/local_five}
-\input{sections/small_pair_actions}
-\input{sections/zero_ternary_frames}
 \input{sections/nonbinary_alphabet}
-\input{sections/binary_capacity}
-\input{sections/transport}
-\input{sections/carrier_mixture}
 \input{sections/binary_complete}
-\input{sections/binary_original_fusion}
-\input{sections/cyclic_moment}
 \input{sections/markers}
 \input{sections/marker_complete}
-\input{sections/first_c1}
 \input{sections/macro_a4}
 \input{sections/packet_transfer}
 \input{sections/assembly}
 \input{sections/analysis}
 \appendix
 \input{sections/certificates}
-\input{sections/carrier_cones}
 \begingroup
 \small
 \bibliographystyle{alpha}

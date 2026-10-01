@@ -19,12 +19,12 @@ permutation cover of $B$ of degree $v_0\in\{8,16\}$ such that
 \end{theorem}
 \begin{proof}
 Use $S,t,H,\mathcal L,\ell,H_0$ from
-Lemma~\ref{lem:joint-budget}. Put $d_0=\dim H_0\leq4$.
+Lemma~\ref{S-lem:joint-budget}. Put $d_0=\dim H_0\leq4$.
 For $a=4$ the joint budgets $2^jB_{4-j}$, for $0\leq j\leq4$,
 are $(6,6,8,8,16)$. In particular $t,\ell\leq6$.
 If $d_0\leq3$, taking $W=H$ gives $t+\ell\leq8$; taking a
 character line gives $j_0\leq6-t$. The separator in
-Lemma~\ref{lem:separator} supplies $q$ evaluations with kernel
+Lemma~\ref{S-lem:separator} supplies $q$ evaluations with kernel
 $C\leq S$, and \eqref{eq:fixed-quotient} gives
 $\dim C=t-q$, $\dim(A/C)^B=q$.
 If $t\leq5$, their cost is
@@ -170,9 +170,9 @@ pair kernel $K$, put
 \[
  Q=U/N,\qquad A=KN/N,\qquad B=U/(KN),\qquad S=A^B.
 \]
-For $s=32$ use Theorem~\ref{thm:binary32-capacity}; the remaining
+For $s=32$ use Theorem~\ref{S-thm:binary32-capacity}; the remaining
 finite widths $64\leq s<2048$ are covered by
-Theorem~\ref{thm:binary-large-capacity}. For $s\geq2048$ the zero
+Theorem~\ref{S-thm:binary-large-capacity}. For $s\geq2048$ the zero
 cut in Lemma~\ref{lem:binary-zero-cut} already suffices.
 Retain all cuts $C\leq S$ satisfying
 $2c+4r(A/C)\leq15s/16$, where $c=\dim C$.
@@ -184,7 +184,7 @@ $B$. Proposition~\ref{prop:prefix} gives
  \Phi_C(J)=e_B(J)2^{c d_2(J)},\quad
  D_C=|A/C||H^1(B,A/C)|,\quad\lambda=r(A/C)/2.
 \]
-The module bound in Lemma~\ref{lem:joint-budget} gives
+The module bound in Lemma~\ref{S-lem:joint-budget} gives
 $t=\dim S\leq B_{\log s}\leq5s/16$. Therefore
 \begin{equation}\label{eq:binary-wide-parameters}
  w/2\leq v=s+2c\leq13w/16,\qquad
@@ -285,7 +285,7 @@ on $F$ has been assumed.
 
 \subsection{Finite witness coverage and its universal interpretation}
 Let $\mathcal A$ be the seventeen-action alphabet in
-Theorem~\ref{thm:binary-mixture}.
+Theorem~\ref{S-thm:binary-mixture}.
 
 \begin{lemma}[Finite coverage principles]\label{lem:binary-coverage}
 Fix a power-of-two degree $w$. A list of literal transitive $2$-groups
@@ -565,7 +565,7 @@ uses the identical row.
 In the remaining family every nonbase orbit has a transport witness
 for its exact axis. Apply all these maps simultaneously, leaving
 $\mathcal A$ factors as quotient-identity slots. The product of the embedded axes lies
-in $H$, so Proposition~\ref{prop:transport} recovers $H$ as the full
+in $H$, so Proposition~\ref{S-prop:transport} recovers $H$ as the full
 preimage of the joint quotient image. Every replacement has the same
 physical degree, and retains at least one quarter of its noncritical
 support.  The route is retained as Type-valued data until its local output
@@ -661,7 +661,7 @@ stored in a fixed nineteen-symbol record (degree tag, least point, route tag,
 and point representatives).  At most one record is charged per unit of old
 half-support, so the common twenty-slot packing gives the explicit decoration
 factor $(2N+2)^{20C_{\rm old}}$, namely the $K=10$ instance of
-Proposition~\ref{prop:decoration}.  The retained route-output charts show that
+Proposition~\ref{S-prop:decoration}.  The retained route-output charts show that
 no further point-chart field is needed in this record: the local charts
 assemble directly to the fusion-natural original-label target.
 
@@ -678,7 +678,7 @@ just proved gives the exact table-cardinality times target-cardinality bound.
 The outer aggregation is only the displayed sum over $C_{\rm old}$; it
 contains no factor counting orbit profiles or presentations.
 
-The stronger profile envelopes \eqref{eq:proved-mixture-envelopes} absorb the
+The stronger profile envelopes \eqref{S-eq:proved-mixture-envelopes} absorb the
 decoration before any of them is weakened.  If the retained noncritical
 half-support is at most $\sqrt N/4$, the small-support estimate pays a
 subexponential decoration.  Otherwise the Hall range pays it from the

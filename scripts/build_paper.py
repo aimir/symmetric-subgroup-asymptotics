@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Build the manuscript locally, keeping TeX intermediates outside the tree."""
+"""Build the manuscript and its supplement, keeping TeX intermediates outside the tree.
+
+The two documents cross-reference each other through xr-hyper, so each is
+typeset once, then both are typeset again with the other's labels available.
+"""
 
 from __future__ import annotations
 
@@ -16,6 +20,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=root / "paper" / "main.pdf")
     parser.add_argument(
+        "--supplement-output", type=Path, default=None,
+        help="Supplement PDF (default: supplement.pdf next to --output).",
+    )
+    parser.add_argument(
         "--build-dir", type=Path,
         help="Keep intermediates in this directory (default: a temporary directory).",
     )
@@ -28,38 +36,45 @@ def main() -> None:
     for variable in ("TEXINPUTS", "BIBINPUTS"):
         env[variable] = str(paper) + os.pathsep + env.get(variable, "")
 
+    supplement_output = args.supplement_output or args.output.with_name("supplement.pdf")
+
     def build(directory: Path) -> None:
         directory.mkdir(parents=True, exist_ok=True)
         sources = directory / "sources"
         shutil.copytree(
             paper, sources, dirs_exist_ok=True,
             ignore=shutil.ignore_patterns(
-                "main.pdf", "*.aux", "*.bbl", "*.blg", "*.log", "*.out",
-                "*.toc", "*.fls", "*.fdb_latexmk", "*.synctex.gz",
+                "main.pdf", "supplement.pdf", "*.aux", "*.bbl", "*.blg", "*.log",
+                "*.out", "*.toc", "*.fls", "*.fdb_latexmk", "*.synctex.gz",
             ),
         )
-        main_source = directory / "main.tex"
-        if main_source.resolve() != (paper / "main.tex").resolve():
-            shutil.copy2(paper / "main.tex", main_source)
+        for document in ("main", "supplement"):
+            source = directory / f"{document}.tex"
+            if source.resolve() != (paper / f"{document}.tex").resolve():
+                shutil.copy2(paper / f"{document}.tex", source)
         build_env = env.copy()
         # Stale auxiliaries beside the original sources must not shadow
         # the bibliography and references generated in this build directory.
+        # xr-hyper reads the other document's .aux file from the build directory.
         build_env["TEXINPUTS"] = os.pathsep.join(
             (str(directory), str(sources), os.environ.get("TEXINPUTS", ""))
         )
         build_env["BIBINPUTS"] = str(sources) + os.pathsep + os.environ.get("BIBINPUTS", "")
-        subprocess.run(
-            [latexmk, "-pdf", "-interaction=nonstopmode", "-halt-on-error",
-             "-file-line-error", f"-outdir={directory}", "main.tex"],
-            cwd=directory, env=build_env, check=True,
-        )
-        result = directory / "main.pdf"
-        if not result.is_file():
-            raise RuntimeError("TeX completed without producing main.pdf")
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        if result.resolve() != args.output.resolve():
-            shutil.copy2(result, args.output)
-        print(f"Manuscript: {args.output.resolve()}")
+        for force in (False, True):
+            for document in ("supplement", "main"):
+                command = [latexmk, "-pdf", "-interaction=nonstopmode", "-halt-on-error",
+                           "-file-line-error", f"-outdir={directory}", f"{document}.tex"]
+                if force:
+                    command.insert(1, "-g")
+                subprocess.run(command, cwd=directory, env=build_env, check=True)
+        for document, output in (("main", args.output), ("supplement", supplement_output)):
+            result = directory / f"{document}.pdf"
+            if not result.is_file():
+                raise RuntimeError(f"TeX completed without producing {document}.pdf")
+            output.parent.mkdir(parents=True, exist_ok=True)
+            if result.resolve() != output.resolve():
+                shutil.copy2(result, output)
+            print(f"{document.capitalize()}: {output.resolve()}")
 
     if args.build_dir is not None:
         directory = args.build_dir.resolve()
