@@ -1,72 +1,47 @@
-# Reading the manuscript
+# Reading guide
 
-The main theorem counts actual subgroups of `S_n`, with exponential relative
-error against the exact coefficient benchmark in [SPEC.md](../../SPEC.md).
-The [LaTeX manuscript](../../paper/main.tex) supplies the proofs. Its external
-mathematical and computational inputs are listed in
-[ASSUMPTIONS.md](../../ASSUMPTIONS.md).
+The manuscript has two parts: the [paper](../../paper/main.tex), about 30
+pages, and a [supplement](../../paper/supplement.tex) with the case analyses.
+The [proof map](README.md) summarizes how they fit together.
 
-## Proof structure
+## A first reading
 
-1. **Critical family and exact fibres.** The critical actions determine the
-   exponential generating function. The central-lift argument counts every
-   subgroup with those projections, including noncanonical lifts. The terminal
-   and small-support lemmas bound the remaining complete fibres.
-2. **Reusable counting estimates.** Section capacity retains the restriction
-   annihilator. Quotient moments use the same complete complementary group.
-   Fixed and growing quotient covers preserve the original action normalizer,
-   the occurrence factorial and the one terminal attachment. Character and
-   chief-layer estimates supply the concrete fibre bounds.
-3. **Nonbinary action exhaustion.** Primitive and minimal-block reductions,
-   followed by the bounded affine, ternary and pair-count arguments, prove
-   that every action outside the binary/natural-C3/A4/S3/fixed alphabet has
-   a complete negligible scalar or a contractive forward row. This is the
-   theorem in [nonbinary_alphabet.tex](../../paper/sections/nonbinary_alphabet.tex).
-   The bounded zero-ternary cases use the
-   [literal induced-frame package](../../computations/frames/README.md).
-4. **Ordinary-target binary recurrence.** The degree-32 boundary, unbounded
-   widths, complete finite entry menu, normalizer-saturated degree-16 direct
-   entries, and critical/C4/carrier mixture are combined in
-   [binary_complete.tex](../../paper/sections/binary_complete.tex). The result
-   bounds the complete binary error `E_N` by an exponentially small scalar
-   plus an exponentially small row of complete ordinary counts `A_m`, with
-   `m<2N`. No bounded ordinary subgroup ratio is used to prove the row.
-   The [original-orbit recurrence](../../paper/sections/binary_original_fusion.tex)
-   records a parallel generic width-at-least-32 statement, using a central cut
-   or the original quotient character bound. Its row has the same complete
-   ordinary targets and can be inserted directly into the ordinary master
-   when used. Neither route creates a separate induction that first closes
-   the complete binary count.
-5. **First c=1 application and audits.** The exact surviving-character formula,
-   earlier complete source estimates and relative ternary ranks prove the
-   split c=1 application. The shared-C3 moment and inverse-complement chart
-   check the same-source and multiplicity requirements. This application
-   is separately proved, rather than inferred from a final asymptotic.
-6. **Remaining packets and markers.** In the residual alphabet, the relative
-   ternary predicate needed by the small natural C3/A4 packet theorem holds
-   intrinsically. The small and macroscopic packet estimates remove every
-   positive packet. Marker collapse then has only complete binary-error
-   sources, with one even term and the exact two odd terms. The binary
-   recurrence is applied to those terms immediately, producing a strictly
-   forward ordinary row before the global induction.
-7. **Boundedness and asymptotics.**
-   [assembly.tex](../../paper/sections/assembly.tex) proves the exhaustive
-   ordinary counting inequality. Its one ordinary-target recurrence first
-   establishes boundedness and then obtains exponential convergence. The
-   analytic section evaluates the exact
-   benchmark by a positive saddle and gives the elementary four-periodic
-   expansion and its first correction.
+1. **Sections 1–2.** The result, the critical subgroups, and the strategy:
+   distinguish one orbit, bound the ways to attach it, and close the
+   resulting recurrence by induction (Lemma 2.1).
+2. **Section 3.** Notation, the count of labelled orbit data, and the
+   estimate for $\Delta(n,b)$ that makes long orbits expensive.
+3. **Section 4.** The count of critical subgroups. It is self-contained and
+   gives the lower bound.
+4. **Section 5.** The transfer theorems. Theorem 5.6 is the model argument:
+   split the groups $J$ on the remaining points into typical ones, which
+   contribute an exponentially small multiple of $A_b$, and exceptional ones,
+   which are rare by a moment bound.
+5. **Section 10.** How the estimates combine into the recurrence for the
+   noncritical subgroups.
 
-## Finite inputs
+## The three classes of orbits
 
-The [certificate inventory](../../certificates/README.md) states each finite
-scope and its coverage argument. Group classifications, literal witness
-acceptance, module-lattice completeness and the infinite counting implications
-are distinct inputs. The manuscript proves the implications explicitly.
-The extra affine-nine and narrow socket datasets give independent local
-checks; the main proof uses general frame and mixture bounds on those domains.
+Each class has a section in the paper, which states the result and explains
+the method, and a part of the supplement with the details.
 
-The earlier component blueprint pages provide reusable mathematical interfaces.
-The ordered argument above is the route used by the manuscript. In particular,
-the final partition does not require an additional regular-orbit or endpoint
-case split after the complete nonbinary action theorem.
+| Orbits | Paper | Supplement |
+|---|---|---|
+| Not a 2-group, and not $C_3$, $A_4$ or $S_3$ | Sections 6–7 | Part I: tools (S2–S4), primitive actions (S5, S6), affine blocks (S7, S8, S10), blocks of size three (S9), small numbers of blocks (S11–S13), subgroups with one $C_3$ orbit (S14), the $C_4$ moment (S15) |
+| 2-groups | Section 8 | Part II: attachments to critical products (S16, S17), section bounds for 2-groups (S18), proof of the recurrence (S19), reconstruction from quotients (S20), the joint count with the exceptional actions (S21, S22) |
+| $C_3$, $A_4$, $S_3$ and fixed points | Section 9 | Part III: $S_3$ orbits (S23, S24), $A_4$ orbits (S25, S26) |
+
+Section S1 explains how the estimates for actions of growing degree are
+summed. Appendix A of the paper describes the finite computations; the
+[certificate inventory](../../certificates/README.md) lists the data and the
+commands that check them.
+
+## External inputs
+
+The proof uses published results listed in
+[provenance/LITERATURE.md](../../provenance/LITERATURE.md), most importantly
+the bound $s_n \le 2^{n^2/16 + O(n^{3/2})}$ of Roney-Dougal and Tracey, the
+Kovács–Praeger bound for abelian quotients of permutation groups, and Tracey's
+bounds for generators of submodules of permutation modules.
+[ASSUMPTIONS.md](../../ASSUMPTIONS.md) states which parts are proved, computed
+or assumed.

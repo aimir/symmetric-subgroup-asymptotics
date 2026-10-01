@@ -1,223 +1,160 @@
-# Mathematical statements and notation
+# Statements
 
-This document specifies the counting theorem, analytic corollaries and reusable
-mathematical interfaces. The accompanying [blueprint](docs/blueprint/README.md)
-describes their dependencies; the statements here are not self-contained proofs.
+This document states the main theorem, its corollaries, and the main
+intermediate results, with the exact normalizations. The
+[proof map](docs/blueprint/README.md) explains how they are proved. The
+[Lean statement module](formal/SymmetricSubgroupAsymptotics/Statements.lean)
+formalizes the definitions and the three targets T1–T3.
 
-## 1. Objects and exact normalization
+## 1. Objects
 
-Let s_n be the number of actual subgroups of the symmetric group on a fixed
-labelled n-element set. This counts subgroups, not conjugacy classes, abstract
-isomorphism types, or only transitive subgroups.
+$s_n$ is the number of subgroups of the symmetric group on a fixed set of $n$
+labelled points. Subgroups are counted individually, not up to conjugacy or
+isomorphism.
 
-Put R = floor(n/2), epsilon = n mod 2, and
+For $k \ge 0$ let
 
-    P(y) = y/2 + y^2/6 + y^4/384,
-    G_R = sum_(k=0)^R product_(i=0)^(k-1) (2^R - 2^i)/(2^k - 2^i),
-    L_n = n! G_R [y^R] (1+y/6)^epsilon exp(P(y)).
+$$G_k = \sum_{j=0}^{k} \prod_{i=0}^{j-1} \frac{2^k - 2^i}{2^j - 2^i},$$
 
-The finite sum defining G_R is evaluated in the rationals, with the empty
-product at k=0 equal to one. Every denominator is positive because i<k;
-subtraction and division here are rational operations. In particular G_0=1.
-A separate counting theorem identifies this expression with the number of
-all vector subspaces of F_2^R. That identity is a required proof bridge, not
-the definition of the factor in L_n or Q_n.
+evaluated in the rationals, with the empty product equal to $1$. A separate
+counting argument identifies $G_k$ with the number of subspaces of
+$\mathbb F_2^k$; this identity is a proof obligation, not the definition.
 
-All exponential functions written exp or e use base e. Powers of 2 are literal
-powers of 2. All factorials and occurrence multiplicities are retained.
-The coefficient c_R has the finite rational expression
+Define rational numbers $c_k$, with $c_k = 0$ for $k < 0$, by
 
-    c_R = sum_(a+2b+4d=R) 1/(2^a a! 6^b b! 384^d d!).
+$$c_k = \sum_{a + 2b + 4d = k} \frac{1}{2^a a!\; 6^b b!\; 384^d d!},$$
 
-Then the coefficient in L_n is c_R when epsilon=0, and
-c_R + c_(R-1)/6 when epsilon=1, with the second summand zero at R=0.
-This agrees with the displayed generating function and gives L_n>0. The
-coefficient recurrence is
+so that $\sum_k c_k x^k = \exp(x/2 + x^2/6 + x^4/384)$. Equivalently, $c_0 = 1$
+and $k\,c_k = c_{k-1}/2 + c_{k-2}/3 + c_{k-4}/96$ for $k \ge 1$. With
+$m = \lfloor n/2 \rfloor$, the main term is
 
-    R c_R = c_(R-1)/2 + c_(R-2)/3 + c_(R-4)/96
+$$L_n = \begin{cases} n!\, G_m\, c_m, & n = 2m,\\ n!\, G_m\,(c_m + c_{m-1}/6), & n = 2m+1. \end{cases}$$
 
-for R>=1, with negative indices contributing zero. These definitions avoid
-requiring an analytic exponential merely to state the main counting theorem.
+In particular $L_0 = L_1 = 1$ and $L_n > 0$ for all $n$. These definitions do
+not need an analytic exponential function.
 
-## 2. Primary theorem T1: exponential relative accuracy
+## 2. Main theorem (T1)
 
-The principal counting statement is:
+There are real constants $c > 0$ and $K > 0$ and an integer $N_0$ such that,
+for every $n \ge N_0$,
 
-    There exist real c>0 and C>0 and a natural N0 such that, for every
-    natural n>=N0,
+$$\left| \frac{s_n}{L_n} - 1 \right| \le K\, 2^{-cn}.$$
 
-        abs(s_n/L_n - 1) <= C * 2^(-c*n).
+The same constants work for both parities. The statement makes no assumption
+on the subgroups (for instance that they are 2-groups, soluble or
+transitive), and it does not assume that $s_n/L_n$ is bounded. No explicit
+value of $c$ or $N_0$ is claimed.
 
-Here s_n and L_n are coerced to real numbers. The SAME constants must work for
-both parities. There is no hypothesis that n is even, that a residual profile is
-generic, or that a subgroup is split, binary, soluble or transitive. There is no
-assumption that one of the normalized subgroup-counting sequences is bounded.
+## 3. Corollaries (T2, T3)
 
-This statement specifies neither an optimized numerical c nor an effective
-N0, and does not assert an error O(2^(-c*n^2)).
+**Saddle point (T2).** For $m \ge 1$ let $\rho_m$ be the unique positive
+solution of $m = \rho/2 + \rho^2/3 + \rho^4/96$, and put
+$\sigma^2 = \rho/2 + 2\rho^2/3 + \rho^4/24$ at $\rho = \rho_m$. Let
 
-## 3. Analytic corollaries T2 and T3
+$$Q_n = n!\, G_m\, \frac{\exp(\rho/2 + \rho^2/6 + \rho^4/384)}{\rho^m \sqrt{2\pi\sigma^2}} \times
+\begin{cases} 1, & n = 2m,\\ 1 + \rho/6, & n = 2m+1, \end{cases}$$
 
-For R>0 let rho be the unique positive solution of
+for $n \ge 2$. Then $|s_n/Q_n - 1| \le K/n$ for $n \ge N_0$. The estimate
+for $L_n/Q_n$ is proved independently of T1, and T1 transfers it to $s_n$.
 
-    R = rho/2 + rho^2/3 + rho^4/96,
-    b(rho) = rho/2 + 2rho^2/3 + rho^4/24.
+**Elementary formula (T3).** Let $\varphi = \prod_{k \ge 1}(1 - 2^{-k})$,
 
-T2 gives the exact-saddle approximation
+$$\kappa_0 = \varphi^{-1} \sum_{j \in \mathbb Z} 2^{-j^2}, \qquad
+\kappa_1 = \varphi^{-1} \sum_{j \in \mathbb Z} 2^{-j(j-1)},$$
 
-    Q_n = n! G_R (1+rho/6)^epsilon exp(P(rho))
-          / (rho^R sqrt(2*pi*b(rho))),
-    abs(s_n/Q_n - 1) <= C/n                  (n>=N0)
+$$C_0 = \frac{\kappa_0}{e^{4/3}\sqrt2},\quad
+C_1 = \frac{48^{3/8}\kappa_0}{6e^{4/3}2^{7/16}},\quad
+C_2 = \frac{\kappa_1}{e^{4/3}2^{3/4}},\quad
+C_3 = \frac{48^{3/8}\kappa_1}{6e^{4/3}2^{11/16}},$$
 
-for suitable fixed C,N0. The saddle statement for L_n is independent of
-the group-counting theorem; its transfer to s_n uses T1.
-The symbol Q_n denotes only this saddle benchmark. The manuscript's A_n
-continues to mean the normalized count s_n/L_n.
+and, for $n \ge 1$ with $j = n \bmod 4$,
 
-For the fully elementary expression, put
+$$M_n = \begin{cases}
+C_j\, 2^{n^2/16} \left(\dfrac{n^7}{48 e^7}\right)^{n/8} e^{2\sqrt{n/3} + (48n)^{1/4}/2}, & n \text{ even},\\[8pt]
+C_j\, n^{3/8}\, 2^{n^2/16} \left(\dfrac{n^7}{96 e^7}\right)^{n/8} e^{2\sqrt{n/3} + (48n)^{1/4}/2}, & n \text{ odd}.
+\end{cases}$$
 
-    phi = product_(k>=1) (1-2^(-k)),
-    kappa0 = phi^(-1) sum_(j in Z) 2^(-j^2),
-    kappa1 = phi^(-1) sum_(j in Z) 2^(-j*(j-1)),
+Then, for $n \ge N_0$,
 
-    C0 = exp(-4/3) kappa0 / 2^(1/2),
-    C2 = exp(-4/3) kappa1 / 2^(3/4),
-    C1 = exp(-4/3) kappa0 48^(3/8) / (6*2^(7/16)),
-    C3 = exp(-4/3) kappa1 48^(3/8) / (6*2^(11/16)).
+$$\left| \frac{s_n}{M_n} - 1 - \delta_n \right| \le \frac{K}{\sqrt n},
+\qquad \delta_n = \begin{cases} -4/(48n)^{1/4}, & n \text{ even},\\ 2/(48n)^{1/4}, & n \text{ odd}. \end{cases}$$
 
-These products and sums converge to positive constants. For j=n mod 4 define
+So $M_n$ alone has relative error $O(n^{-1/4})$, and adding the correction
+$\delta_n$ improves this to $O(n^{-1/2})$. Decimal values of the $C_j$ are
+illustrations, not part of the statement.
 
-    M_n = Cj n^(3*epsilon/8) 2^(n^2/16)
-          * (n^7/(48*2^epsilon*e^7))^(n/8)
-          * exp(2*sqrt(n/3) + (48*n)^(1/4)/2).
+## 4. Intermediate results
 
-T3 is the precise bound
+The proof of T1 goes through the following results; the paper proves each
+of them.
 
-    abs(s_n/M_n - 1 - (6*epsilon-4)/(48*n)^(1/4))
-        <= C*n^(-1/2)                       (n>=N0).
+**Critical subgroups.** The subgroups of $S_n$ whose orbit actions are $C_2$,
+regular $V_4$, natural $D_8$ or $2^{1+4}_+$ (degree 8), with one extra fixed
+point or $S_3$ orbit when $n$ is odd, number $L_n(1 + O(2^{-an}))$.
 
-Thus the uncorrected M_n has relative error O(n^(-1/4)); retaining the
-displayed correction improves this to O(n^(-1/2)). Neither algebraic error is
-the exponential error of T1. Decimal evaluations of Cj are illustrations,
-not definitions or necessary inputs to the theorem.
+**Section bound (T4).** Let $T \le S_s$ be transitive and not a 2-group, with
+$s \ge 24$ even. Let $A$ be a section of the permutation module
+$\mathbb F_2^s$ on which $T$ acts through a quotient $B$. Then there is a
+subspace $C \le A^B$ with
 
-## 4. Reusable mathematical interfaces
+$$2 \dim C + 4\, r(A/C) \le \tfrac{47}{48} s,
+\qquad r(M) = \max_X \frac{m_X(\operatorname{Soc} M)}{\dim_{\operatorname{End}_B X} X},$$
 
-T4 is the retained-annihilator capacity and original-weight fusion package.
-Its structural statement is:
-for any faithful transitive non-2 group T of even degree s>=24, any actual
-section A=K/D of its binary permutation module, and a specified quotient B of
-T through which the T-action on A factors, there exists an actual central
-submodule C<=A^B with
+the maximum over simple $\mathbb F_2 B$-modules $X$, with $r(0) = 0$.
 
-    2 dim(C) + 4 r(A/C) <= 47*s/48,
+**2-group error (T5).** Let $E_k$ be the number of 2-subgroups of $S_{2k}$
+without fixed points and with an orbit whose action is not one of the four
+critical actions, divided by $L_{2k}$. Then
+$E_k \le \eta(k) + \sum_{b < 2k} K(k,b)\, s_b/L_b$, with
+$\eta(k) + \sum_b K(k,b) = O(2^{-ak})$. Together with T1 this gives
+$E_k = O(2^{-ak})$.
 
-where r(M)=max_X m_X(M)/dim_(End_B X)(X), with actual simple socle
-multiplicities and r(0)=0. The invariant annihilator used to construct C and
-the quotient A/C belong to the same original section.
+**Closing the recurrence (T6).** Suppose $A_n = C_n + R_n$ with $C_n$ bounded,
+$R_n \ge 0$, and for large $n$
 
-The companion counting theorem retains concrete same-prime columns,
-restricted transgression annihilators, full quotient and
-extension maps, original action normalizers and occurrence factorials, later
-continuation, and a single terminal attachment. Its complete aggregate must be
-negligible or give a positive forward recurrence of the appropriate typed form.
-Rows multiplying COMPLETE normalized counts must tend to zero, and the rows
-and scalars used for T1 must have proved exponential bounds. A fixed row norm
-below one alone does not preserve the main-term constant. The separately typed
-H_E interface can have a bounded, nonvanishing row because its targets are the
-already controlled binary ERROR sequence, not complete counts; its shifted
-targets and marking row must still give the exponential bound needed for T1.
-The universal structural inequality alone is not the whole counting theorem.
-Its fixed-alphabet aggregation scope must not be silently promoted to a
-uniform theorem for arbitrary growing menus.
+$$R_n \le \eta(n) + \sum_{b < n} K(n,b) A_b, \qquad K \ge 0, \quad
+\eta(n) + \sum_b K(n,b) \le C\, 2^{-an}.$$
 
-The first application is the high-incidence split c=1 case, retaining the
-exact surviving-character moment, shared-C3 double moment and the
-inverse-complement chart when applicable. Their compatibility with the
-general theorem is part of its mathematical scope.
-The specialization may be an earlier-owner-or-capacity result for the complete
-fusion package, rather than a direct application of the isolated inequality.
-They do not provide a second copy of an already consumed reserve.
+Then $A_n$ is bounded and $R_n = O(2^{-an})$. In the proof, the bound on
+$A_n$ is a consequence of the recurrence and is not assumed while
+establishing it.
 
-T5 is the complete binary noncritical bound. Define E_N as the number of
-fixed-point-free 2-subgroups of S_(2N) with at least one actual orbit outside
-the four specified critical actions C2[2], V4_regular[4], D8[4] and the
-degree-eight extraspecial plus-type action 2_+^(1+4)[8], divided by
-(2N)! c_N G_N. T5 asserts that there exist a,C>0 and N0 such that
+## 5. Formal statement conventions
 
-    E_N <= C*2^(-a*N) for all N>=N0.
+The Lean module defines T1, T2 and T3 and the definition obligations listed
+in [formal/README.md](formal/README.md). Their joint form is: there are real
+$c, K_1, K_2, K_3 > 0$ and a natural $N_0 \ge 2$ such that, for every
+$n \ge N_0$, all three inequalities above hold. The correspondence with the
+Lean names is as follows.
 
-This includes unbounded orbit widths,
-the entire small-width menu, arbitrary mixed words, nonsplit proper subdirect
-relations, and simultaneous reversible quotient transport. Its scope is the
-complete binary error family E. It supplies the binary input to the
-nonbinary residual reduction and the full both-parity master.
+| Mathematics | Lean |
+|---|---|
+| $s_n$ | `subgroupCount n`, the cardinality of the subgroups of the permutation group on `Fin n` |
+| $G_k$ | `binaryGaussianSum k`, the rational sum above |
+| number of subspaces of $\mathbb F_2^k$ | `binarySubspaceCount k`; the obligation `DefinitionChecks.subspace_formula` states that it equals `binaryGaussianSum k` |
+| $m$, $n \bmod 2$ | `halfDegree n`, `parity n` |
+| $c_k$ | `criticalCoefficient k` |
+| $c_m$ or $c_m + c_{m-1}/6$ | `parityCoefficient n` |
+| $L_n$ | `exactBenchmark n` |
+| $\rho_m$, $Q_n$ | `saddleRadius m`, `saddleBenchmark n` |
+| $\varphi$, $\kappa_0$, $\kappa_1$, $C_j$ | `eulerProduct`, `kappaEven`, `kappaOdd`, `residueConstant j` |
+| $M_n$, $\delta_n$ | `elementaryBenchmark n`, `firstCorrection n` |
 
-T6 is a reusable forward-recurrence package. For nonnegative kernels on
-strictly smaller indices, bounded nonnegative forcing, finite initial values
-and eventual row norm at most a fixed q<1, prove boundedness first. Then a
-vanishing scalar and vanishing row against a bounded complete sequence imply
-vanishing error; exponential scalar and row imply exponential error. For a
-recurrence directly on errors, a strictly contractive row can suffice together
-with vanishing forcing and escape from each finite target set, but a rate
-needs additional quantitative hypotheses. Keep this alternative distinct from
-the complete-count recurrence actually used in T1. No bootstrap may assume T1
-in order to establish a premise of T1.
+Conventions:
 
-## 5. Exact formal statement conventions
+* Indices are natural numbers. Shifted coefficients with negative index are
+  zero, so an implementation must guard $c_{m-1}$ at $m = 0$; truncated
+  natural subtraction is not a substitute.
+* $s_n$, the factorials, $G_k$ and the $c_k$ are cast to real numbers
+  before analytic arithmetic. Fractional and negative exponents are real
+  exponents.
+* $\rho_m$ is defined for $m \ge 1$; existence and uniqueness are proof
+  obligations. For total definitions, $Q_0 = Q_1 = 1$ and $M_0 = 1$; these
+  values lie outside the asserted range.
+* Convergence and positivity of $\varphi$ and of both theta sums, and
+  positivity of $L_n$, $Q_n$ and $M_n$, are proof obligations.
+* T2 and T3 are first proved with $L_n$ in place of $s_n$, without using T1,
+  and then transferred to $s_n$ by T1.
 
-The [Lean statement module](formal/SymmetricSubgroupAsymptotics/Statements.lean)
-defines the three final targets T1, T2 and T3 above, together with their
-[definition obligations](formal/README.md). Their fully
-quantified joint form is: there exist real c,K1,K2,K3>0 and a natural N0>=2
-such that, for every natural n>=N0, all three inequalities hold:
-
-    abs(s_n/L_n - 1) <= K1 * 2^(-c*n),
-    abs(s_n/Q_n - 1) <= K2 / n,
-    abs(s_n/M_n - 1 - (6*epsilon-4)/(48*n)^(1/4))
-        <= K3 / sqrt(n).
-
-Taking the maximum of three thresholds gives this common N0. Every constant
-is independent of n, its parity and its residue class modulo four. The
-residue-class constants C0,...,C3 in M_n are fixed by the exact products and
-sums in Section 3; they are distinct from the error bounds K1,K2,K3.
-
-The definitions and bridges required by these statements are:
-
-* s_n is the finite cardinality of the subgroups of the permutation group on
-  the labelled n-element set. It is not a sum over representatives up to
-  conjugacy.
-* G_R is the explicit finite rational expression
-  `sum_(k=0)^R product_(i=0)^(k-1) (((2:ℚ)^R - (2:ℚ)^i) / ((2:ℚ)^k - (2:ℚ)^i))`,
-  with empty product one and positive denominators on every included factor.
-  It is `binaryGaussianSum R` in Lean. The separate obligation
-  `DefinitionChecks.subspace_formula` requires a proof of
-  `(binarySubspaceCount R : ℚ) = binaryGaussianSum R`, where
-  `binarySubspaceCount R` counts all subspaces of F_2^R. The benchmarks use
-  the rational expression, not the cardinality definition.
-* R=floor(n/2), epsilon=n mod 2 and j=n mod 4 are natural indices. Factorials,
-  s_n, the rational G_R and c_R's finite rational sum are coerced to real
-  numbers before analytic arithmetic. In particular the exact benchmark is
-  `(n! : ℝ) * (binaryGaussianSum R : ℝ) * (parityCoefficient n : ℝ)`;
-  the saddle benchmark uses the same cast `(binaryGaussianSum R : ℝ)`.
-  Every fractional or negative exponent in the asymptotic formulas is a real
-  exponent; divisions such as n/8, n^2/16 and
-  1/4 in such expressions are real divisions.
-* Negative coefficient indices contribute zero. An implementation using
-  natural indices must guard c_(R-1) when R=0 and every analogous shifted
-  coefficient; truncated natural subtraction cannot replace this convention.
-  In particular L_0=L_1=1. Positivity of every L_n is a proof obligation.
-* rho_R is the unique positive saddle only for R>=1. Prove its existence and
-  uniqueness, and positivity of Q_n for n>=2. For total sequence definitions,
-  set Q_0=Q_1=1; these harmless values lie outside the asserted range.
-* Prove convergence and positivity of phi and both theta sums, hence of all
-  four Cj. Define M_n by the displayed formula for n>=1 and set M_0=1 to avoid
-  a convention about zero to the zeroth power. Prove M_n>0.
-* First prove the T2 and T3 analytic bounds with L_n in place of s_n, without
-  assuming T1. Their final versions for s_n then follow from T1. Every
-  O-term in the exposition must yield a quantified eventual inequality of
-  the form above.
-
-No optimized exponent c, effective onset N0, or stronger remainder is included
-in these targets. Their formal trust boundary is specified in
-[ASSUMPTIONS.md](ASSUMPTIONS.md).
+No optimized exponent, effective onset or stronger remainder is part of
+these targets. [ASSUMPTIONS.md](ASSUMPTIONS.md) describes the trust boundary.
