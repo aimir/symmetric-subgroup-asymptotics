@@ -218,6 +218,31 @@ times $A_b$. By Lemma~\ref{lem:uniform-delta}, $\log K(n,b)\leq
 -gb/16+O(\log(n+2))$. Summing over the finite list proves the theorem.
 \end{proof}
 
+When only the first moment is available, the same argument gives a
+transfer estimate with zero error term, provided the degree drops.
+
+\begin{proposition}\label{prop:direct-first-moment-fusion}
+In Theorem~\ref{thm:fusion}, replace the moment hypothesis by
+$\sum_{J\leq S_b}\Phi(J)\leq s_{b+v}$ with $v$ even and $v<w$, and keep
+$g=w-v-8\lambda>0$. Then the family satisfies a transfer estimate with
+$\eta=0$ and with coefficients $K(n,m)$ supported on $m=n-w+v$. The same
+holds for every subfamily.
+\end{proposition}
+
+\begin{proof}
+By~\eqref{eq:pointing} and the first moment, the normalized number of
+subgroups with an orbit of type $U$ and Goursat kernel $N$ is at most
+\[
+ \frac{n!}{b!\,|N(U)|\,L_n}\,D\,2^{\lambda b}\,s_m
+ =\frac{D}{|N(U)|}\,\frac{m!}{b!}\,2^{\lambda b}\,\Delta(n,m)\,A_m,
+ \qquad b=n-w,\ m=b+v.
+\]
+Write $w-v=2k$. By Lemma~\ref{lem:uniform-delta},
+$\log\Delta(n,m)\leq-km/4-k^2/4+O(\log n)$, and $m!/b!\leq m^v$. Since
+$\lambda-k/4=-g/8$ and $m\geq b$, the coefficient is at most
+$C(n+1)^{O(1)}2^{-gb/8}$. Summing over the finite list proves the claim.
+\end{proof}
+
 For a group $R$ with a faithful action, the following variant compares
 $Z_J(U)$ with $Z_J(R)$ instead of a single quotient.
 

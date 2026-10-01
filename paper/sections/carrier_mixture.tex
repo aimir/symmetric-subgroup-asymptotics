@@ -10,8 +10,8 @@ subgroups full on every displayed coordinate, and put
  \end{aligned}
 \]
 The names specify the permutation actions in the finite data.
-A carrier of degree eight has weight one, and one of degree sixteen
-has weight two. A carrier word of weight $T$ has degree $8T$.
+An exceptional action of degree eight has weight one, and one of degree sixteen
+has weight two. A product of exceptional actions of weight $T$ has degree $8T$.
 Let $D$ be a critical word of elementary quotient rank $R$.
 
 \subsection{Three parameters of a subdirect product}
@@ -506,7 +506,7 @@ first mark, with a nonnegative terminal multiplier.
 
 For $Q=G/N$ take $(c,g)=(\log|Q|,0)$ if $Q$ is abelian, and
 $(c,g)=(\log|Z(Q)|,\log|Q'|)$ otherwise. For a full subdirect
-product $L$ of the bounded carrier factors,
+product $L$ of the bounded exceptional factor,
 \begin{equation}\label{eq:carrier-epi}
  |\Epi(L,Q)|\leq C(d(L)+2)^C2^{c d(L)+g\rho(L)}.
 \end{equation}
@@ -573,7 +573,7 @@ $(d+1)^q\leq(d+2)^{C_Q}$ and $|Q|^{|Q'|^q}\leq C_Q$.
 
 \subsection{The recurrence}
 Use the masters $X=8T26$, $J=8T27$, $P=8T35$ and the five degree-sixteen
-carriers. The finite normal-kernel certificate supplies their rows and their multiplicities. It includes every normal kernel,
+exceptional actions. The finite normal-kernel certificate supplies their rows and their multiplicities. It includes every normal kernel,
 by the central-involution closure argument in
 Lemma~\ref{lem:binary-coverage} below. The numerical reduction stated
 and certified in Appendix~\ref{sec:carrier-cones} gives the matrix
@@ -651,14 +651,14 @@ $0\leq\ell\leq R/2$ and its row masses, of
 plus $O((R+T)\log(R+T+2))$.
 \end{lemma}
 \begin{proof}
-Project first onto the complete carrier subgroup $H$. For this same
+Project first onto the complete subgroup $H$. For this same
 $H$, Proposition~\ref{prop:terminal-bound} gives the sum of the marks
 $2^{(j-\ell)d(H)+\ell\tau(H)}$, with coefficient
 \[
  \varphi^{-2}\gauss c\ell2\,72^\ell2^{(j-\ell)(R-j)},
  \qquad c\leq R/2.
 \]
-For one carrier peel the lower projection $L$, Goursat kernel $N$ and
+For one removal of an exceptional factor the lower projection $L$, Goursat kernel $N$ and
 epimorphism $L\to G/N$ recover the subgroup uniquely. Thus
 \eqref{eq:carrier-epi} is used once, with no automorphism divisor.
 Lemma~\ref{lem:carrier-transition} shows that an arbitrary current
@@ -687,8 +687,8 @@ recovered intrinsically, so the argument attaches its critical factors
 exactly once.
 \end{proof}
 
-\begin{theorem}[Critical--carrier reserve]\label{thm:carrier-cross}
-Uniformly over all original carrier colour words of weight $T\geq1$,
+\begin{theorem}[Critical--reserve from the exceptional actions]\label{thm:carrier-cross}
+Uniformly over all original exceptional actions words of weight $T\geq1$,
 \begin{equation}\label{eq:carrier-cross}
  \log\operatorname{SD}(D,\boldsymbol G)
  \leq\frac{(R+4T)^2}{4}-\frac{25}{82}RT-\frac{29}{164}T^2
@@ -729,7 +729,7 @@ profiles causes no identification of the original colours.
 \end{proof}
 
 \subsection{Adding the \texorpdfstring{$C_4$}{C4} orbits}
-Let $a$ be the number of regular $C_4$ orbits, let $T$ be the carrier
+Let $a$ be the number of regular $C_4$ orbits, let $T$ be the exceptional action
 weight and put $N=R+2a+4T$. The exact original profile weight is
 \begin{equation}\label{eq:mixture-weight}
  \frac{c_R}{8^an a!}A_T,
@@ -760,10 +760,10 @@ After dropping fullness only on these coordinates, the comparison
 group is $C_2^{2a}$. Its uniquely determined set of nonzero coordinate
 projections has size $k$, giving \eqref{eq:C4-comparison}.
 For the terminal upper bound, this support decomposition is unnecessary:
-the terminal family already permits every image in its binary abelian
-coordinates. Regroup the new $2a$ binary coordinates with the original
-binary abelian part, retaining fullness on each nonabelian critical
-coordinate and each carrier factor. The resulting terminal family has
+the terminal family already permits every image in its elementary abelian $2$-group
+coordinates. Regroup the new $2a$ coordinates of order two with the original
+elementary abelian $2$-group part, retaining fullness on each nonabelian critical
+coordinate and each exceptional factor. The resulting terminal family has
 critical rank $R+2a$, with no binomial prefactor. This regrouping concerns
 the comparison family; the original orbit profile and its weight remain
 unchanged.
@@ -812,7 +812,7 @@ with the stated constants.
 \begin{theorem}[Complete mixture]\label{thm:binary-mixture}
 The normalized mass, relative to $L_{2N}$, of all fixed-point-free
 $2$-subgroups whose orbit actions belong to the critical actions,
-regular $C_4$, and the twelve carriers, with some noncritical orbit,
+regular $C_4$, and the twelve exceptional actions, with some noncritical orbit,
 is $2^{-\Omega(N)}$. At a fixed profile the following stronger
 bounds hold uniformly:
 \begin{align}\label{eq:proved-mixture-envelopes}
@@ -823,9 +823,9 @@ bounds hold uniformly:
 \end{align}
 \end{theorem}
 \begin{proof}
-The carrier product $B$ has $u=\log|B|\leq7T$. Use the
+The exceptional action product $B$ has $u=\log|B|\leq7T$. Use the
 exterior-preserving central comparison in Lemma~\ref{lem:mixture-Hall},
-and regroup its unrestricted binary abelian coordinates as above.
+and regroup its unrestricted elementary abelian $2$-group coordinates as above.
 The terminal reserve from Theorem~\ref{thm:carrier-cross}, applied
 directly at critical rank $R+2a$, gives
 \[
@@ -875,7 +875,7 @@ This proves the first envelope, including $T=0$.
 
 Let $C=2a+4T$ be the noncritical half-support. For this finite alphabet,
 the entire range $0<C\leq\sqrt N/4$ has a direct estimate. Each original
-carrier action has character of order at most two rank at most three times its scale: apply the certified head bound to the top normal subgroup and
+exceptional action action has character of order at most two rank at most three times its scale: apply the certified head bound to the top normal subgroup and
 inflate characters along its fixed master epimorphism. This is strictly
 less than half its original degree. The regular $C_4$ has rank one.
 For a full noncritical tail $J$, restrict to one of its original
@@ -941,7 +941,7 @@ normalizers and occurrence factorials, then
  =\frac{p_{C_2}+1}{3}\,
        \omega(\mathbf p+\mathbf e_{C_2},\mathbf q).
 \]
-The factor includes both the marker normalizer six and the new C2
+The factor includes both the normalizer of order six of $S_3$ and the new C2
 occurrence factorial. The map $\mathbf p\mapsto\mathbf p+\mathbf e_{C_2}$
 is injective into the critical profiles of rank $R+1$, so positivity
 bounds the original weighted sum by $(R+1)/3$ times the complete
@@ -955,7 +955,7 @@ weight correction is at most $(N+1)/3$. Their cubic polynomial cost
 is absorbed by the exponential decay. This bounds the union
 of subgroups, allowing overlapping profile presentations.
 It is a specialization to this finite alphabet and leaves the general
-complete-family marker transfer of Section~\ref{sec:marker-complete}
+complete-family $S_3$ orbit transfer of Section~\ref{sec:marker-complete}
 unchanged.
 
 Combining \eqref{eq:proved-mixture-envelopes} with

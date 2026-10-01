@@ -49,8 +49,7 @@ orbit. To reconstruct the decorated block structure, select and group
 the target orbits into the changed bounded blocks, and record the
 finitely many local action types, coordinate bijections, Goursat kernels,
 and map choices.  Once this complete decoration is fixed, the fixed-chart
-realization is injective and recovers the simultaneous carrier
-subgroup.  Equation~\eqref{eq:transport-inverse}, followed by the recorded
+realization is injective and recovers the subgroup obtained by the simultaneous replacement.  Equation~\eqref{eq:transport-inverse}, followed by the recorded
 complete point chart, then recovers the original labelled subgroup.
 
 There are $O(b)$ selected orbits, grouping slots, and finite labels.
@@ -60,27 +59,10 @@ This counts labelled groups directly, so division by $n!$ retains
 the original action-normalizer weights and occurrence factorials.
 \end{proof}
 
-For the degree-eight/degree-sixteen application, the local construction
-removes most of this generic decoration before counting.  Pulling a
-certificate to the canonical orbit Goursat kernel preserves its underlying slot and
-therefore all of its numerical support data.  The retained route also gives
-an exact chart from that slot's displayed output points to the corresponding
-original local action.  These charts assemble along the canonical orbit
-chart to a single fusion-natural chart on the original ambient labels, and
-the resulting supplied-chart realization is injective.  Thus the
-proposed mixed record needs only nineteen symbols per changed block: degree
-tag, least point, route tag, and labelled point representatives.  Since at
-most $b/2$ records occur, twenty available symbols per record would give
-$K=10$.
-
-This numerical packing is separate from the variable-word reconstruction
-step.  Equality of the mixed table aligns all changed routes, and the retained
-route-output charts transport equality of the fusion-natural targets
-back to the native point sets.  Indexed full-preimage reflection then recovers
-the complete correlated word, including quotient-identity slots, while the
-slot-preserving source reindex and faithfulness recover the two canonical
-sources.  Thus the application below has fibre one without recording an
-extra point chart.
+In the application in the proof of Theorem~\ref{M-thm:binary-recurrence},
+each replaced block is recorded by its degree, its least point, the
+certificate used, and representatives for its points: nineteen symbols in
+all. Since there are at most $b/2$ records, one may take $K=10$.
 
 The original denominator can also be retained directly when only an
 upper bound is needed; uniqueness of the orbit presentation is unnecessary.
@@ -117,7 +99,7 @@ condition on the whole family; individual subgroups need not be fixed.
 
 Here is the quantitative form needed to use such a transport. Suppose
 a target $2$-group word has critical rank $R$, $a$ regular $C_4$ factors,
-and noncritical carrier support of half-degree $4T$, so
+and noncritical exceptional support of half-degree $4T$, so
 $N=R+2a+4T$. Put $C_{\rm new}=2a+4T$ and write the original
 noncritical support as $2C_{\rm old}$. Assume each replacement retains
 at least a fixed proportion $\delta>0$ of noncritical points. Then
@@ -161,7 +143,7 @@ many profiles and support sizes. Their sum retains the exponential gain.
 \end{proof}
 
 The inequalities \eqref{eq:mixture-envelopes} are the stronger profile
-bounds proved for the full twelve-carrier mixture in
+bounds proved for the full mixture with the twelve exceptional actions in
 Theorem~\ref{thm:binary-mixture}.
 Multiplying only a final $2^{-\gamma N}$ mixture bound by the decoration
 factor would be insufficient. An all-critical replacement also fails

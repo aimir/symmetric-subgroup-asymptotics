@@ -55,7 +55,7 @@ For a source $J$ and finite comparator $R$, put
  \mathcal Q_J(R)=\coprod_{N\lhd R}\Epi(J,R/N),
  \qquad |\mathcal Q_J(R)|=Z_J(R).
 \]
-Let $\mathcal E$ be an accepted intrinsic carrier-epimorphism family and
+Let $\mathcal E$ be a family of epimorphisms and
 let $A$ be a finite set of retained invariant flags.  If
 \[
  \kappa:\mathcal E\longrightarrow\mathcal Q_J(R)\times A
@@ -66,7 +66,7 @@ then
  |\mathcal E|\leq |A|LZ_J(R).
 \end{equation}
 Consequently $|A|L\leq D(b)2^{\eta b}$ proves
-\eqref{M-eq:parametric-fibre}.  The same conclusion holds on the Goursat kernel whenever the carrier transport reconstructs the original
+\eqref{M-eq:parametric-fibre}.  The same conclusion holds on the Goursat kernel whenever the transport reconstructs the original
 subgroup and acceptance is tested after that inverse reconstruction.
 \end{lemma}
 \begin{proof}
@@ -111,34 +111,23 @@ $|B^1_\ell||H^1_\ell|$.  Thus the flags and fibres are charged jointly by
  |A_\ell||H^1_\ell|,
 \]
 using $|B^1_\ell|\leq |A_\ell|$.  A single bound for this product gives the
-comparator envelope on the original quotient, without a carrier
-change or a case-precedence hypothesis.
+comparator envelope on the original quotient, without a change of group or a case-precedence hypothesis.
 \end{proof}
 
-The repeated action labels in Theorem~\ref{M-thm:parametric} implement the
-case-or-capacity dichotomy.  Take a finite ordered list of predicates
-invariant under relabelling of the complete subgroup and assign each
-subgroup to its first eligible predicate.  Pair that case with the single
-family orbit carrying its certificate whenever such an orbit exists; only
-the final catch-all branch uses an arbitrary selected bad orbit.  First
-ownership makes these pairs disjoint, while the local action check makes an
-case paired with an unrelated orbit an empty cell.  Hence the catch-all
-branch holds precisely when no family orbit exists.  Earlier cases and the
-retained-annihilator branch may use different local certificates
-$\sigma=(\text{case},U)$; only their combined mass in
-\eqref{M-eq:parametric-menu-mass} is charged.  The
-complete one-triple family is the first required application of these same
-local bounds.  In its independent finite-case audit, full projection onto
-the displayed outer $C_3$ and the retained one-$C_3$ source pattern remove the
-apparent degree-three ternary-case label before the selected carrier is
-forgotten into its canonical cell.
+The index sets $\Sigma_w$ in Theorem~\ref{M-thm:parametric} may contain
+the same action several times, with different certificates. This is used
+to make the families disjoint: fix a finite ordered list of conditions on
+subgroups, each invariant under conjugation, and assign each subgroup to
+the first condition it satisfies, together with an orbit carrying the
+corresponding certificate. Different conditions may use different
+certificates for the same action; only their combined weight
+in~\eqref{M-eq:parametric-menu-mass} matters.
 
 \begin{proposition}[Pre-$E_7$ case-or-cell transfer]
 \label{prop:pre-e7-owner-cell-transfer}
 Restrict the first-case action list to the non-$2$-group orbit actions that admit
 no selected $E_7$ pair frame.  On a Goursat kernel $N$, suppose either
-an earlier case bounds the surviving epimorphisms by the common quotient-map weight (as a quotient comparator does), or there is a reversible
-carrier and a retained-cell map as in
+an earlier case bounds the surviving epimorphisms by the common quotient-map weight (as a quotient comparator does), or there is a reversible replacement and a retained-cell map as in
 Lemma~\ref{lem:retained-cell-incidence}, with flag set $A_N$, cell-fibre bound
 $L_N$, and
 \[

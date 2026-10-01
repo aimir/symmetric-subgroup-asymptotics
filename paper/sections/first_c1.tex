@@ -22,7 +22,7 @@ The sum restricts to residuals without a regular $C_3$ or natural
 $A_4$ orbit. The factor six is the action normalizer, and
 there is one selected triple because the orbit is unique.
 
-\begin{proposition}[Low one-triple cone]\label{prop:c1-low}
+\begin{proposition}[Low one-$C_3$ cone]\label{prop:c1-low}
 The split graphs with $20d_3(K)\leq3m$ have normalized mass at most
 \[
  K_{\mathrm{lo}}(n,m)\frac{s_m}{L_m},\qquad
@@ -142,9 +142,9 @@ nontrivial quotient. Since $\sum(3^{a_\theta}-1)\leq
 The central and twisted characters have used one module budget.
 
 The actions $6T4,6T6$ are respectively $A_4$ in degree six and
-$C_2\times A_4$ in degree six. Their binary bases are cyclic
+$C_2\times A_4$ in degree six. Their $\F_2$-bases are cyclic
 $\mathbb F_2[C_3]$-modules. Likewise $12T20,12T85,12T164$ have
-cyclic binary bases and elementary tops $C_3^2$, with the top
+cyclic $\F_2$-bases and elementary tops $C_3^2$, with the top
 action on the base allowed to have a kernel. Here is the requisite
 general estimate for $M\rtimes C_3^r$, $r=1,2$, with cyclic $2$-group $M$. Each quotient is $V\rtimes C_3^h$, $h\leq r$, with $V$
 a multiplicity-one semisimple module. Use the same source
@@ -260,7 +260,7 @@ internally proved literal-kernel bound $d_2(\ker\beta)\leq b/2$ gives the
 mixed exponent $1/2+5\log_2(3)/9$.
 
 For the three remaining degree-twelve actions, the action has
-three blocks of four points, binary translation base $W\leq V_4^3$,
+three blocks of four points, $\F_2$-translation base $W\leq V_4^3$,
 and a $3$-group top $P$ acting transitively on the nine nonzero local
 translations.  Let $c$ be the number of regular-$C_3$ orbits
 of the source $J\leq S_b$.  The relative orbit filtration and
@@ -320,7 +320,7 @@ $a_{3s}=a_s+s/9$, with $a_3=0$.  Thus the relevant coefficients are
 \[
 \begin{array}{c|c|c|c}
  w&\text{source class}&d+a_wb\text{ after the source bound}
-   &\text{binary exponent}\\ \hline
+   &\text{$2$-power exponent}\\ \hline
  3&\text{unrestricted base}&b/3&8b/15\\
  9&\text{marked }c=1&5b/9+O(1)&8b/9\\
  9&\text{unrestricted internal}&2b/3&16b/15\\
@@ -580,8 +580,8 @@ lemma identify the case intrinsically; the finite certificates only
 audit the resulting action charts.
 \end{proof}
 
-\begin{theorem}[First split one-triple estimate]\label{thm:c1-first}
-The family of split one-triple graphs with exactly one regular
+\begin{theorem}[First split one-$C_3$ estimate]\label{thm:c1-first}
+The family of split one-$C_3$ graphs with exactly one regular
 $C_3$ orbit and no natural $A_4$ orbit admits a positive forward bound
 against complete lower-degree subgroup counts whose row tends to zero
 exponentially. After its low cone and the orbit families in
@@ -589,17 +589,11 @@ Lemma~\ref{lem:c1-earlier-fibres} have been removed, its high cone
 is empty.
 \end{theorem}
 \begin{proof}
-For the global assembly there is a shorter dependency route.  Full projection
-onto the displayed regular $C_3$ action makes its three-point block an orbit after every relabelling of the complete subgroup.  Its orbit
-image has order three, so it is neither a $2$-group nor the full $S_3$ marker
-action.  Thus the entire noncritical family in this theorem is a subfamily of the outside-\textup{Fits} frontier of
-Theorem~\ref{M-thm:parametric}.  The general non-$2$ forward estimate therefore
-implies the present estimate directly.  We retain the following finite-case
-proof as the first required audit of its local certificates and weights.
+
 
 There is no separate high-rank split estimate at width three.  The case witness retains full projection onto the displayed outer regular
 $C_3$, so its displayed triple is an orbit.  On the selected
-nested carrier, before passage to the enlarged canonical cell, the retained
+nested exceptional action, before passage to the enlarged canonical cell, the retained
 one-regular-$C_3$ pattern therefore forbids a second width-three ternary
 orbit.  We remove that ternary-p-group label from the aligned index at this
 stage; we do not assert that the enlarged canonical width-three cell is

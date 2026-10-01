@@ -7,7 +7,7 @@ respectively with a noncritical orbit, and $A_m=s_m/L_m$.
 
 \subsection{Orbits of length 32}
 \begin{theorem}[Adaptive cover at degree sixteen]\label{thm:binary16-cover}
-Let $T\leq S_{16}$ be transitive and binary, and let $A$ be a section
+Let $T\leq S_{16}$ be a transitive $2$-group, and let $A$ be a section
 of its original permutation module whose action factors through a
 specified quotient $B$ of $T$. There are $C\leq A^B$ and a specified
 permutation cover of $B$ of degree $v_0\in\{8,16\}$ such that
@@ -71,7 +71,7 @@ its logarithm is at most $-g(2N-32)/16+O(\log(N+2))$.
 
 \subsection{Orbits of length at least 64}
 Put $A_k=\sum_{j<k}B_j$, with $A_0=0$. These cumulative Boolean
-widths give the binary normal-count input directly.
+widths give the count of normal subgroups of $2$-groups directly.
 \begin{lemma}[normal heads]\label{lem:binary-normal-heads}
 For a transitive $2$-group $U\leq S_{2^k}$ and every normal subgroup $N\lhd U$,
 \[
@@ -107,8 +107,8 @@ $(\lfloor j/2\rfloor+1)B_j^2\leq4^j$. Splitting the cumulative
 sum at $k/2$ proves the stated estimate for $A_k$.
 \end{proof}
 
-\begin{lemma}[Zero cuts at large binary widths]\label{lem:binary-zero-cut}
-Let $U$ be transitive and binary of degree $w=2s$, where $s=2^j$,
+\begin{lemma}[Zero cuts at large degree]\label{lem:binary-zero-cut}
+Let $U$ be a transitive $2$-group of degree $w=2s$, where $s=2^j$,
 and fix an original pair kernel $K$ and $N\lhd U$.
 For $A=KN/N$ and $B=U/(KN)$, the cut $C=0$ has
 \[
@@ -122,7 +122,7 @@ the same-source moment weight is exactly $\Phi(J)=e_B(J)$.
 \begin{proof}
 The invariant bound follows by taking the full preimage of $A^B$
 in the original pair kernel and applying the $\F_2$-module bound
-to that trivial quotient. Since $B$ is binary, its simple modules
+to that trivial quotient. Since $B$ is a $2$-group, its simple modules
 over $\F_2$ are trivial, so this invariant dimension is the Schur
 capacity. The original top $T\leq S_s$ maps onto this same $B$;
 Proposition~\ref{M-prop:prefix} applies to that faithful cover, without
@@ -173,7 +173,7 @@ Theorem~\ref{thm:binary-large-capacity}. For $s\geq2048$ the zero
 cut in Lemma~\ref{lem:binary-zero-cut} already suffices.
 Retain all cuts $C\leq S$ satisfying
 $2c+4r(A/C)\leq15s/16$, where $c=\dim C$.
-This list is nonempty and invariant under the original action
+This list is nonempty and invariant under the action
 normalizer. The original pair top is a specified degree-$s$ cover of
 $B$. Proposition~\ref{M-prop:prefix} gives
 \[
@@ -224,7 +224,7 @@ These estimates give
 Every normal and every cut is included before taking this bound.
 
 The graph proof of Proposition~\ref{M-prop:prefix} uses the same source
-$J$ for all maps. For binary $J$ and $2$-group covers its graph is binary,
+$J$ for all maps. For $2$-group $J$ and $2$-group covers its graph is a $2$-group,
 but may have fixed points; in particular
 $\sum_{J\leq S_b,\ J\text{ binary}}\Phi_C(J)^q\leq s_{b+qv}$.
 Put $e=g/16$, $a_0=v/8+e$, and declare the entry exceptional if
@@ -293,7 +293,7 @@ containing $1$ and closed under all inverse images of order-two
 subgroups of $Z(U/N)$ contains every normal subgroup of $U$.
 \end{lemma}
 \begin{proof}
-The iterated binary wreath group on $w$ points has order $2^{w-1}$,
+The iterated wreath product of copies of $C_2$ on $w$ points has order $2^{w-1}$,
 which is the full $2$-part of $w!$. Hence every $2$-group action is
 conjugate into this explicit Sylow group. In a finite $2$-group any
 subgroup lies at the bottom of a chain of index-two subgroups: choose
@@ -353,7 +353,7 @@ since $8z\leq8(k-1)\leq w$. The case $z=0$ is immediate.
 
 For the order condition, Proposition~\ref{M-prop:target-order-fusion}
 supplies $D=1$, $v=2a$, $\lambda=0$, and
-$\Phi(J)=2^{a d_2(J)}$. These are graph-moment marker coordinates;
+$\Phi(J)=2^{a d_2(J)}$. These are graph-moment $S_3$ coordinates;
 they do not assert that $Q$ has a faithful action on $2a$ points.
 For the character condition, the actual-source estimate
 \eqref{eq:binary-character-entry} below, with its stated nilpotent
@@ -372,7 +372,7 @@ $|\Aut Q|$. No quotient normalizer or smaller faithful action is
 substituted for the original action.
 \end{proof}
 
-\begin{lemma}[Finite binary entry theorem]\label{lem:binary-finite-menu}
+\begin{lemma}[Finite certificates for $2$-groups]\label{lem:binary-finite-menu}
 For every transitive $2$-group action $U$ of width $w\in\{2,4,8,16\}$
 outside $\mathcal A$, and every normal $N\lhd U$, at least
 one of the following witnesses exists for $Q=U/N$:
@@ -400,13 +400,13 @@ The last branch needs only the following four entries:
 In the last row the cover is a proper full-subdirect subgroup of order
 $256$ in the displayed product, not that whole product.  Its four restriction images are, under explicit point relabellings, the original
 regular $C_4$ action and three copies of the critical $D_8$ action.  Thus
-the carrier itself is the full profile with critical half-rank
+the replacement itself is the full profile with critical half-rank
 $R=6$ and noncritical half-support $C=2$.  Reversible transport preserves
 fullness on all four blocks while retaining arbitrary correlations with
 the exterior coordinate.
 \end{lemma}
 \begin{proof}
-This is the finite computer-assisted lemma recorded by the binary entry certificate. We describe its mathematical coverage and
+This is the finite computer-assisted lemma recorded by the certificates for $2$-groups. We describe its mathematical coverage and
 the statements checked at each vertex; these are essential to its use.
 There are explicit iterated wreath roots in each of the four degrees.
 Each action record gives every transitive index-two child, a conjugator to its destination, and a checked basis of its Frattini
@@ -437,33 +437,18 @@ and each displayed projection of the cover group equals its
 assigned action. The degree and noncritical fraction are then checked
 on the orbit partition. The four exceptional charts satisfy
 these conditions, including the retained proper cover in degree sixteen.
-For $16T1086$, generator intertwiners identify the first restriction with
-the original regular $C_4$ and each of the other three restrictions with
-the canonical critical $D_8$.  Surjectivity of the transported subgroup
-onto the carrier then gives fullness on every one of these four
-blocks.  This argument never enlarges the proper subdirect carrier
-to the displayed product, and it leaves the exterior coordinate of every
-lift unchanged.  Consequently this branch enters the same original-action profile family used in the carrier-mixture estimate, with
-the local increment $(R,C)=(6,2)$, equivalently the parameter-bin
-coordinates $(R,a,T)=(6,1,0)$.
-
-The other surviving split catalogue endpoint, $16T1332$, needs no
-replacement action.  Its degree-sixteen action is already one of
-the original carrier colours, with the one-occurrence coordinates
-$(R,a,T)=(0,0,2)$.  The explicit point chart puts that same subgroup in
-the complete carrier-mixture family, and conjugating the catalogue model
-changes only its labels.  Simultaneously, every transported
-Goursat kernel retains its effective bound by the fixed master-envelope list.
-For global transport, use the quotient map by that transported normal on
-both sides of the same one-cell colour.  This is a quotient-identity slot:
-its kernel is exactly the original Goursat kernel, and its source equivalence is the
-same catalogue conjugacy.  Thus this endpoint composes with the proper
-$16T1086$ slot and all degree-eight slots while preserving every exterior
-correlation.  The physical-family witness and master-envelope row remain
-the upstream audit receipts; local membership in the mixture is not used as
-a substitute for the reversible slot.
-The committed finite records and checker in
-Appendix~\ref{M-sec:certificates} supply these finite identities.
+For $16T1086$, the replacement $P$ is a proper subdirect subgroup of
+$C_4\times D_8^3$ of order $256$; explicit intertwiners identify its four
+projections with the regular action of $C_4$ and three copies of the
+critical action of $D_8$. Since $P$ maps onto the quotient, the subgroup
+obtained by the replacement projects onto all four blocks; $P$ is never
+replaced by the full product. The replacement has three critical blocks,
+of total half-degree $6$, and one noncritical block, of half-degree $2$.
+The action $16T1332$ needs no replacement, because it is itself one of
+the twelve exceptional actions; in the simultaneous replacement its orbits
+are left unchanged, with the identity map on the quotient. The finite
+records and checker described in Appendix~\ref{M-sec:certificates} verify
+these identities.
 
 There is also a uniform proof for regular actions of width $w\geq8$:
 choose a central involution and its coset pairs. Then $K=C_2$,
@@ -479,7 +464,7 @@ slope strictly below $w/8$. Indeed a $2$-group $Q$ has a faithful
 tuple of $z$ irreducible complex characters: choose constituents whose
 central characters span the dual of $\Omega_1Z(Q)$. A nontrivial
 normal subgroup meets $\Omega_1Z(Q)$, so their common kernel is trivial.
-For a binary $J\leq S_b$, inflation along an epimorphism yields a
+For a $2$-group $J\leq S_b$, inflation along an epimorphism yields a
 tuple from $\operatorname{Irr}(J)^z$. Every tuple determines at most
 one kernel, and each kernel has exactly $|\Aut Q|$ epimorphisms to $Q$.
 The nilpotent conjugacy-class bound
@@ -493,193 +478,76 @@ For $Q=1$ use $e_Q(J)=1$. These assertions concern the source
 $J$; no faithful action of an abstract quotient on its points is assumed.
 
 \subsection{Proof of Theorem~\ref{M-thm:binary-recurrence}}
-We now prove Theorem~\ref{M-thm:binary-recurrence}, which states that
-$E_k\leq\eta_B(k)+\sum_{b<2k}K_B(k,b)A_b$ with exponentially small
-$\eta_B$ and $K_B$.
+Call a pair $(U,N)$, with $U$ a transitive $2$-group of degree $8$ or
+$16$ and $N\lhd U$, \emph{direct} if it has one of the first three
+certificates of Lemma~\ref{lem:binary-finite-menu}. Certificates are
+transported by isomorphisms of quotients, so for fixed $U$ the set of
+direct $N$ is invariant under $N(U)$. By
+Lemma~\ref{lem:binary-sixteen-order-stop}, every pair with $\deg U=16$ and
+$|U|\leq256$ is direct.
 
 \begin{proof}[Proof of Theorem~\ref{M-thm:binary-recurrence}]
-Assign each noncritical $2$-subgroup to its first applicable case: an
-orbit of width at least thirty-two, a direct degree-eight Goursat kernel, a
-direct degree-sixteen Goursat kernel, or the residual family in which every orbit has
-width at most sixteen and neither direct case applies. Power-of-two orbit
-sizes prove that these cases cover the whole error family. In the residual
-case, zero old support is exactly the critical family, so the
-noncritical source has positive old support. This gives an injection into
-the sum of the four unmarked case families. The first family is bounded by
-\eqref{eq:binary-unbounded} and \eqref{eq:binary32-fusion}.
+Let $H\leq S_{2N}$ be a $2$-group without fixed points and with a
+noncritical orbit. The orbits of $H$ have lengths that are powers of two.
+We assign $H$ to the first of the following cases that applies.
+\begin{enumerate}
+\item[(a)] $H$ has an orbit of length at least $32$.
+\item[(b)] $H$ has an orbit of length $8$ whose action and Goursat kernel
+form a direct pair.
+\item[(c)] $H$ has an orbit of length $16$ whose action and Goursat kernel
+form a direct pair.
+\item[(d)] None of the above.
+\end{enumerate}
 
-Make the degree-sixteen split on the original unmarked subgroup: the direct
-family consists of those subgroups for which some sixteen-point orbit
-and its Goursat Goursat kernel has a direct witness.  In the complementary
-family every such orbit-Goursat kernel witness has a carrier witness; no distinguished
-orbit, point, chart, or Goursat kernel is charged.  This complement is
-automatically disjoint from the order-at-most-$256$ sector.  Indeed the
-complete order/seven-character selection of
-Lemma~\ref{lem:binary-sixteen-order-stop} would make any such Goursat kernel direct.
-Thus every surviving carrier witness has original restriction-image order
-greater than $256$.
+\emph{Case (a).} Theorem~\ref{thm:binary-unbounded} and~\eqref{eq:binary32-fusion}
+give a transfer estimate whose targets are the numbers $F_M\leq A_{2M}$
+with $M<N$.
 
-For the direct part of $S_{16}$, fix a transitive $2$-group action
-$U\leq S_{16}$ and call a raw Goursat kernel accepted when a direct
-entry exists on it.  Entry existence transports through every equivalence of
-action groups, by the induced equivalence of the quotient.  It is
-therefore invariant under the full normalizer of $U$.  Consequently the
-predicate
-\[
- K\longmapsto \{\text{the Goursat Goursat kernel of }K\text{ is accepted}\}
-\]
-is natural for pointing.  Choose one entry on each accepted normal
-Goursat kernel and assign the coefficient zero to every other Goursat kernel.  The latter
-coefficient is exact: its retained Goursat fibre is empty because decoding an
-epimorphism recovers that same rejected Goursat kernel.
+\emph{Cases (b) and (c).} A direct pair $(U,N)$ of degree $w$ satisfies
+$|\Epi(J,U/N)|\leq D2^{\lambda b}\Phi(J)$ with
+$\sum_{J\leq S_b}\Phi(J)\leq s_{b+v}$, where $v<w$ is even and
+$g=w-v-8\lambda>0$. For the first two certificates this follows from
+Proposition~\ref{M-prop:prefix}, Lemma~\ref{M-lem:quotient-moment} and
+Proposition~\ref{M-prop:target-order-fusion}; the degree $v$ is even because
+a faithful action of a $2$-group without fixed points has orbits of even
+length. For the third certificate $v=0$ and $\Phi=1$,
+by~\eqref{eq:binary-character-entry}.
+Proposition~\ref{M-prop:direct-first-moment-fusion} applies to the finite list
+of direct pairs, and gives a transfer estimate with zero error term. Its
+coefficients are supported on degrees $2N-w+v$, that is, on the numbers
+$A_{2M}$ with $N-8\leq M\leq N-1$. Restricting to the subgroups not covered
+by an earlier case only decreases the count.
 
-The original-normalizer count may now be applied before the Goursat kernel
-sum.  The first same-source moment of each selected entry gives its shifted
-count directly; no exceptional/typical split is needed.  There are only finitely
-many subgroups of $S_{16}$ and finitely many normals in each, while
-every active entry has a strict positive gap.  Thus their row is
-$2^{-\Omega(N)}$.  An entry of even prefix degree $2r<16$ points to ambient
-degree $2N-16+2r$, so its half-degree lies between $N-8$ and $N-1$.
-The hypotheses only give $0\leq r\leq7$, so the aggregate support must allow
-the entire interval $N-8,N-7,\ldots,N-1$; no argument reduces it to two
-special shifts. Only nonnegative targets are included. Zero-prefix character
-entries give the $N-8$ endpoint and are covered by the same first-moment row.
-The orbit chart proves coverage of the original unmarked direct
-family, so no orbit, point, chart, action representative, or normalizer element
-is counted.  Any preceding first-case filter only decreases this family and
-uses the identical row.
+\emph{Case (d).} Every orbit of $H$ has length at most $16$. By
+Lemma~\ref{lem:binary-finite-menu}, every orbit whose action is not in the
+list $\mathcal A$ has length $8$ or $16$, and its action $U$ and Goursat
+kernel $N$ have the fourth certificate: a subdirect product $P$ of actions
+in $\mathcal A$ of the same total degree, together with an epimorphism
+$P\to U/N$, such that at least a quarter of the points of $P$ lie in
+noncritical factors. Replace all these orbits simultaneously by the
+corresponding products $P$. By Proposition~\ref{prop:transport} this gives a
+subgroup $H'\leq S_{2N}$ whose orbit actions all lie in $\mathcal A$, and
+$H$ is determined by $H'$ together with a record, for each replaced orbit,
+of its degree, its least point, the certificate used, and the
+identification of its points with those of $P$. Let $C$ be half the number
+of points of $H$ in noncritical orbits; a noncritical orbit of length $4$,
+$8$ or $16$ contributes $2$, $4$ or $8$ to $C$, so $1\leq C\leq N$. There
+are at most $C/2$ replaced orbits, and each record takes at most $(2N+2)^{19}$
+values, so the number of possible records is at most $(2N+2)^{20C}$
+(Proposition~\ref{prop:decoration}). The noncritical half-support of $H'$ is
+at least $C/4$, so $H'$ has a noncritical orbit.
 
-In the remaining family every nonbase orbit has a transport witness
-for its exact Goursat kernel. Apply all these maps simultaneously, leaving
-$\mathcal A$ factors as quotient-identity slots. The product of the embedded Goursat kernels lies
-in $H$, so Proposition~\ref{prop:transport} recovers $H$ as the full
-preimage of the joint quotient image. Every replacement has the same
-degree, and retains at least one quarter of its noncritical
-support.  The route is retained as Type-valued data until its local output
-chart has been formed.  On a regular-$C_4$ route this chart removes the
-unique cell coordinate and applies the retained four-point chart.  A
-degree-eight base route then applies its fixed base-action chart and the
-inverse catalogue conjugacy; each exceptional degree-eight route has one
-$8T27$ cell and applies only that inverse conjugacy.  The $16T1332$
-route is the analogous one-cell construction.  For $16T1086$, the four
-displayed cells are first identified with the exact one-$C_4$/three-$D_8$
-model, then carried through its checked sixteen-point chart and
-the inverse catalogue conjugacy.  Thus each routed slot supplies an exact
-equivalence from its displayed output points to the points of the same
-original local action.
+The normalized number of such $H'$ with a given profile of orbit actions is
+bounded by~\eqref{eq:proved-mixture-envelopes}. When the noncritical
+half-support of $H'$ is at least $\sqrt N/4$, these bounds decay
+exponentially in $N$ times this half-support, which absorbs the factor
+$(2N+2)^{20C}$; when it is smaller, Theorem~\ref{thm:small-support} gives a
+bound that absorbs the factor, which is then subexponential. Summing over
+the at most $(N+1)^3$ values of the profile parameters, the normalized
+number of subgroups in case~(d) is at most $2^{-(29/2980864)N}$ for large
+$N$. This is part of the error term.
 
-To identify the profile, enumerate the displayed cells of all replacement
-carriers by their original-action colours.  More explicitly, if $X$ is the
-finite set of displayed cells and $\chi:X\to\mathcal A$ is the colour map,
-put $m(A)=|\chi^{-1}(A)|$.  Enumerating each colour fibre gives the canonical
-equivalence
-\[
- X\simeq\coprod_{A\in\mathcal A}\{1,\ldots,m(A)\}.
-\]
-Reindexing the dependent product along this equivalence turns cellwise
-fullness into full projection on every occurrence of the exact profile
-$m$.  Pullback along the resulting type equalities restores the original colour on every cell, so no independently chosen occurrence
-matching remains in the data.  The pullback from a witness action and Goursat kernel
-to the canonical orbit Goursat kernel leaves the underlying slot literally unchanged.
-Consequently its half-degree, retained support, old-support charge,
-and the two retention inequalities are reused verbatim; no numerical
-recalculation or profile comparison is hidden in this reindexing.
-
-Finally assemble the local route-output charts along the canonical complete
-orbit chart of the original subgroup.  This gives one fusion-natural
-equivalence from the completed-mixture point set directly to the original
-labels $\{1,\ldots,2N\}$.  Simultaneous carrier transport may therefore be
-realized on those labels before insertion into the retained parameter bin.
-For a fixed supplied chart this original-label realization is
-injective, and it uses exactly the same critical-rank identity and the same
-retained bin as the canonical-label word target.  The point chart is a
-deterministic composite of the retained routes and the original orbit chart,
-not a separately counted mark.
-
-This gives a single whole-word closure statement.  For arbitrary source
-groups $U_i$, arbitrary full proper subdirect carriers
-$C_i\leq\prod_j A_{\chi(i,j)}$, and surjections
-$U_i\twoheadrightarrow Q_i$ and $C_i\twoheadrightarrow Q_i$ onto the same quotients,
-the simultaneous full-preimage construction is injective on source
-subgroups with their exact kernel Goursat kernels.  If one displayed cell is
-noncritical, the fibre counts themselves make the completed-mixture
-support positive.  Hence the whole decorated source family injects into
-the one parameter bin determined by $m$, and then into the
-completed mixture.  This applies without commutativity to a proper
-nonabelian subdirect carrier such as the $16T1086$ cover.  No carrier,
-orbit, chart, quotient, Goursat kernel, or occurrence choice is counted as an
-additional marking.  In the three degree-eight exceptional rows the checked
-full block is the original $8T27$ action, so it is a one-cell
-carrier; the $16T1086$ row remains its proper four-cell subdirect carrier.
-An original factor that is left in place is handled by the same one-cell
-construction, using its epimorphism to $Q$ on both sides.  Thus its
-Goursat kernel is retained rather than forced to be trivial.  These identity
-slots and the four exceptional slots may be interleaved in one heterogeneous
-word, and one noncritical slot makes its completed-mixture support positive.
-The partition before this construction is intrinsic.  A full source
-subgroup determines its complete tuple of embedded Goursat kernels.  Excluding
-the first direct case therefore partitions the carrier residual by this
-canonical Goursat kernel profile, without choosing or counting an Goursat kernel.  On each
-profile, the finite local theorem chooses a routed slot in every coordinate
-and the preceding whole-word injection applies.  Retain the image of
-every fixed-profile transport until all route, block, and changed-Goursat kernel data
-are forgotten together.  Enlarging each fixed-profile image to the whole
-completed mixture before this step would charge arbitrary Goursat kernels on untouched
-critical coordinates and is not used.  The only routed word with no
-noncritical cell is the pure critical $2^{1+4}_+$ word, which belongs to the already
-counted critical family rather than to $S_{16}$.
-
-It remains to identify the fibres after the auxiliary data are forgotten.
-Equality of the mixed table first aligns every changed route.  The retained
-route-output charts identify the two native point sets with the same fixed
-original labels.  Naturality of the displayed carrier action then transports
-equality of the fixed-label targets back to equality of the native
-targets.  The indexed full-preimage reflection theorem recovers the complete
-correlated word source, including every quotient-identity slot and its exact
-kernel Goursat kernel.  Finally the slot-preserving $2$-group source reindex recovers the
-canonical flat source, and faithfulness of its orbit action recovers
-the original subgroup.  Thus every fixed mixed-table/physical-target fibre
-has size one, also for the proper nonabelian $16T1086$ carrier and for
-unchanged critical coordinates.
-
-For the simultaneous degree-eight/degree-sixteen word, each changed block is
-stored in a fixed nineteen-symbol record (degree tag, least point, route tag,
-and point representatives).  At most one record is charged per unit of old
-half-support, so the common twenty-slot packing gives the explicit decoration
-factor $(2N+2)^{20C_{\rm old}}$, namely the $K=10$ instance of
-Proposition~\ref{prop:decoration}.  The retained route-output charts show that
-no further point-chart field is needed in this record: the local charts
-assemble directly to the fusion-natural original-label target.
-
-This construction is applied after disintegrating the unmarked positive
-family by its canonical old half-support.  A positive regular-$C_4$,
-degree-eight, or degree-sixteen orbit contributes respectively $2,4,8$;
-twice this contribution is its orbit size, while a critical orbit
-contributes zero.  Therefore every positive source has a unique integer
-$1\leq C_{\rm old}\leq N$, and the positive family is exactly the disjoint
-sum of these fixed-support fibres.  On each fibre the coordinate index,
-action types, and carrier products may depend on the already counted pair
-consisting of the mixed table and the target.  The fibre-one result
-just proved gives the exact table-cardinality times target-cardinality bound.
-The outer aggregation is only the displayed sum over $C_{\rm old}$; it
-contains no factor counting orbit profiles or presentations.
-
-The stronger profile envelopes \eqref{eq:proved-mixture-envelopes} absorb the
-decoration before any of them is weakened.  If the retained noncritical
-half-support is at most $\sqrt N/4$, the small-support estimate pays a
-subexponential decoration.  Otherwise the Hall range pays it from the
-$aN$ reserve, and the complementary range pays it from the $TN$ carrier
-reserve.  The remaining support and bin indices have cardinality at most
-$(N+1)^3$.  Absorbing this polynomial leaves, in the explicit formal
-normalization, the rate $29/2980864$ in $N$.  Hence the positive
-residual has normalized mass at most
-$2^{-(29/2980864)N}$ eventually.  This includes unchanged cells by identity
-transport and uses the exact factor $(2N+2)^{20C_{\rm old}}$ above.
-
-Consequently the residual $S_{16}$ family supplies the exponentially small
-scalar.  The degree-eight and degree-sixteen direct cases supply their coefficients, and the case of orbits of length at least $32$ supplies the remaining ones.  Every target is an ordinary subgroup
-count of degree $M<2N$.  Adding these four intrinsic case families gives
-\eqref{M-eq:proved-binary-recurrence}, with exponentially small scalar and
-aggregate row.  No boundedness estimate for $A_M$ has been used to construct
-the recurrence; it is substituted directly into the ordinary master.
+The four cases cover all subgroups counted by $E_N$. Adding the four
+estimates gives~\eqref{M-eq:proved-binary-recurrence}. No bound on the
+numbers $A_M$ was used.
 \end{proof}
