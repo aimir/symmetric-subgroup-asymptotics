@@ -4,8 +4,7 @@
 \usepackage[margin=1.05in]{geometry}
 \usepackage{booktabs,longtable,array,enumitem}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Precise asymptotics for subgroups of the symmetric group},
- pdfsubject={Precise subgroup asymptotics, complete weighted counting, and finite certificates}}
+\hypersetup{pdftitle={The number of subgroups of the symmetric group}}
 \numberwithin{equation}{section}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -32,29 +31,35 @@
 \newcommand{\gauss}[3]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{#3}}
 \newcommand{\crit}{\mathrm{crit}}
 \DeclareMathOperator{\lpp}{lpp}
-\title{Precise asymptotics for subgroups of the symmetric group\\
-\large The critical model, section capacity, and global reduction}
+\title{The number of subgroups of the symmetric group}
 \author{}
 \date{}
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $s_n$ be the number of actual subgroups of $S_n$, and let
-$G_r$ count the subspaces of $\F_2^r$. We prove
+Let $s_n$ be the number of subgroups of the symmetric group $S_n$.
+Pyber conjectured that $\log_2 s_n=n^2/16+o(n^2)$, and Roney-Dougal
+and Tracey proved this with an error term $O(n^{3/2})$. We determine
+$s_n$ up to a factor $1+O(2^{-cn})$. Let $m=\lfloor n/2\rfloor$, let
+$G_m=\sum_k\gauss mk2$ be the number of subspaces of $\F_2^m$, and
+define rational numbers $c_j$ by
+$\sum_{j\geq0}c_jx^j=\exp(x/2+x^2/6+x^4/384)$, with $c_{-1}=0$.
+We prove that
 \[
- s_n=n!G_{\lfloor n/2\rfloor}[y^{\lfloor n/2\rfloor}]
- (1+y/6)^{n\bmod2}\exp(y/2+y^2/6+y^4/384)
+ s_n=n!\,G_m\Bigl(c_m+\frac{n-2m}{6}\,c_{m-1}\Bigr)
  \bigl(1+O(2^{-cn})\bigr)
 \]
-for a constant $c>0$, common to both parities. The critical family includes
-all central lifts and the two odd-degree markers. The upper bound uses an
-annihilator-aware section capacity theorem, joint-source quotient moments,
-and complete weighted recurrences that establish boundedness before using
-it. We prove the necessary orbit-action exhaustion and give explicit
-finite certificates for its bounded cases. The split $c=1$ case is a
-separate application and a check on the retained joint data. A saddle-point
-formula has relative error $O(n^{-1})$; an elementary expression has four
-residue-class constants and a first correction of order $n^{-1/4}$.
+for an absolute constant $c>0$. The main term counts the subgroups
+whose orbits all carry one of four actions of $2$-groups, of degrees
+$2$, $4$, $4$ and $8$; when $n$ is odd there is one further orbit,
+a fixed point or an orbit on which the group acts as $S_3$. We bound
+the number of all other subgroups by an exponentially small
+combination of the corresponding normalized counts for smaller $n$,
+and conclude by induction on $n$. The main inputs are bounds for sections
+of permutation modules, moment bounds for homomorphisms into small
+groups, and computer-checked certificates for finitely many small
+actions. As a corollary we obtain an elementary asymptotic formula
+for $s_n$ with relative error $O(n^{-1/4})$.
 \end{abstract}
 \tableofcontents
 \input{sections/introduction}

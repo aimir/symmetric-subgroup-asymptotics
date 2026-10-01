@@ -1,58 +1,111 @@
-# Precise asymptotics for subgroups of the symmetric group
+# The number of subgroups of the symmetric group
 
-Mathematical statements, proof exposition, finite certificates and reproducible
-computations for the number of subgroups of the symmetric group.
+This repository contains a proof, checked in Lean, of an asymptotic formula
+for $s_n$, the number of subgroups of the symmetric group $S_n$. The formula
+is accurate up to a relative error that decays exponentially in $n$.
+Conjugate subgroups count separately, so $s_n$ is [OEIS A005432](https://oeis.org/A005432):
+$1, 2, 6, 30, 156, 1455, \dots$
 
-Read the [statement and normalization](SPEC.md),
-[manuscript and local build instructions](paper/README.md),
-[mathematical blueprint](docs/blueprint/README.md),
-[external mathematical inputs](provenance/LITERATURE.md) and
-[assumptions and evidence boundary](ASSUMPTIONS.md).
+## Main result
 
-The [Lean proof](formal/README.md) establishes T1 and its T2/T3 consequences
-relative to seven explicitly named published mathematical inputs. The coarse
-all-subgroup count is derived from soluble generation through proved bounded
-nilpotent counts. The primitive relative-head and simple automorphism bounds
-are proved internally, so neither primitive normal generation nor simple
-two-generation is an input. The final
-target axiom audit uses only `propext`, `Classical.choice`, and `Quot.sound`;
-the public import closure passed recursive source/object verification on
-22 October 2026. Project-specific capacity, source, marked-moment, affine
-consumer, and asymptotic statements are proved internally.
+Let $m=\lfloor n/2\rfloor$. Let
 
-## Contents
+$$G_m=\sum_{k=0}^{m}\binom{m}{k}_{2}$$
 
-| Path | Content |
+be the number of subspaces of $\mathbb F_2^m$, where $\binom{m}{k}_2$ is a
+Gaussian binomial coefficient (the Galois numbers,
+[OEIS A006116](https://oeis.org/A006116)). Define rational numbers $c_j$ by
+
+$$\sum_{j\ge 0}c_j x^j=\exp\Bigl(\frac{x}{2}+\frac{x^2}{6}+\frac{x^4}{384}\Bigr),
+\qquad c_{-1}=0.$$
+
+**Theorem.** There is a constant $c>0$ such that
+
+$$s_n=n!\,G_m\Bigl(c_m+\frac{n-2m}{6}\,c_{m-1}\Bigr)\bigl(1+O(2^{-cn})\bigr).$$
+
+The main term counts a specific family of subgroups. Each of its orbits is
+one of four transitive actions of a 2-group:
+
+| Action | Degree | Number of copies on a fixed set of that size |
+|---|---|---|
+| $C_2$ | 2 | 1 |
+| $V_4$, regular | 4 | 1 |
+| $D_8$, natural | 4 | 3 |
+| extraspecial $2^{1+4}_+$ | 8 | 105 |
+
+When $n$ is odd there is also one fixed point or one orbit on which the group
+acts as $S_3$.
+
+Dividing each copy count by the factorial of its degree gives the
+coefficients $\tfrac12$, $\tfrac{4}{24}=\tfrac16$ and $\tfrac{105}{8!}=\tfrac1{384}$.
+These are the coefficients in the exponent, so $n!\,c_m$ counts the ways to
+cover $n$ points by orbits of these types.
+
+Each such action has an elementary abelian quotient. Together the orbits
+contribute a quotient of rank $m$, and the subgroups that project onto every
+orbit correspond, up to an exponentially small error, to the subspaces of
+$\mathbb F_2^m$. This gives the factor $G_m$. Every other subgroup of $S_n$
+contributes a proportion $O(2^{-cn})$ of the total.
+
+**Elementary form.** Let $\varepsilon=n-2m$ and $\varphi=\prod_{k\ge1}(1-2^{-k})$. Set
+
+$$\kappa_0=\varphi^{-1}\sum_{j\in\mathbb Z}2^{-j^2},\qquad
+\kappa_1=\varphi^{-1}\sum_{j\in\mathbb Z}2^{-j(j-1)}.$$
+
+Then
+
+$$s_n=C_{n\bmod 4}\;n^{3\varepsilon/8}\;2^{n^2/16}
+\Bigl(\frac{n^7}{48\cdot2^{\varepsilon}e^7}\Bigr)^{n/8}
+\exp\Bigl(2\sqrt{n/3}+\tfrac12(48n)^{1/4}\Bigr)\bigl(1+O(n^{-1/4})\bigr),$$
+
+where the four constants are
+
+$$C_0=\frac{\kappa_0}{e^{4/3}\sqrt2},\qquad
+C_2=\frac{\kappa_1}{e^{4/3}2^{3/4}},\qquad
+C_1=\frac{48^{3/8}\kappa_0}{6e^{4/3}2^{7/16}},\qquad
+C_3=\frac{48^{3/8}\kappa_1}{6e^{4/3}2^{11/16}}.$$
+
+The manuscript also gives the first correction term and a saddle-point
+formula with relative error $O(1/n)$. [SPEC.md](SPEC.md) states all three
+results precisely.
+
+**Background.** Pyber (1993) conjectured that $\log_2 s_n=n^2/16+o(n^2)$.
+Roney-Dougal and Tracey (2025) proved that
+$2^{n^2/16+\alpha n\log n}\le s_n\le 2^{n^2/16+\beta n^{3/2}}$. The theorem
+above determines $s_n$ itself, not only its logarithm.
+
+The convergence is slow at small $n$: $s_n$ is about twice the main term at
+$n=14$, the largest value in OEIS A005432.
+
+## Status
+
+The proof is written up in [paper/](paper/README.md) as a paper and a
+supplement.
+
+The Lean 4 project in [formal/](formal/README.md) proves the theorem, the
+elementary formula and the saddle-point formula (the three statements in
+[SPEC.md](SPEC.md)). It assumes 50 published results, which the final Lean
+theorem takes as explicit hypotheses instead of proving them. They include
+the bounds of Roney-Dougal and Tracey, Tracey's bounds for generators of
+permutation modules, and the classifications of primitive and transitive
+groups of small degree;
+[formal/README.md](formal/README.md#explicit-input-boundary) lists each with
+its source. Apart from these hypotheses the final theorem uses only Lean's
+standard axioms (`propext`, `Classical.choice` and `Quot.sound`). All 5,872
+modules it imports were checked against their sources on 20 October 2026.
+
+[ASSUMPTIONS.md](ASSUMPTIONS.md) records what is proved, computed or
+assumed, and [provenance/LITERATURE.md](provenance/LITERATURE.md) gives the
+exact statements and page references of the published results.
+
+## Repository layout
+
+| Path | Contents |
 |---|---|
-| paper/ | Manuscript sources, appendices, bibliography and figures. |
-| formal/ | Pinned Lean project, [formal theorems and explicit mathematical inputs](formal/README.md). |
-| certificates/ | Literal finite witnesses and data contracts. |
-| computations/ | GAP/Python witness producers, independent checks and exact arithmetic. |
-| scripts/ | Local build and reproduction commands. |
-| docs/blueprint/ | Mathematical interfaces and their dependency structure. |
-| provenance/ | Mathematical sources and certificate provenance. |
-
-The [manuscript reading guide](docs/blueprint/MANUSCRIPT_ROUTE.md) follows the
-complete argument through its local estimates, exhaustive partition and final
-ordinary-target boundedness induction. The blueprint describes exact counting, the critical model, capacity and fusion,
-the c=1 application, binary control, global assembly and analytic corollaries.
-It supplies mathematical interfaces rather than a self-contained proof of the
-main theorem.
-
-The [finite package](certificates/README.md) contains the small-width binary
-menu, carrier profiles, nonbinary degree-16 witnesses, primitive/rank inputs,
-count-twelve and count-sixteen pair-top certificates, constructive four- and
-six-block classifications, two-affine-nine-block witnesses, and zero-ternary
-induced-frame certificates. It retains
-literal actions, normal kernels, original weights and actual quotient maps.
-Other computations check
-shared-C3 moments, inverse-complement incidence, proper-subdirect transport
-and exact critical coefficients. Run the [documented local commands](computations/README.md)
-from this tree with the stated dependencies; no research-workspace files are
-runtime inputs.
-
-The binary menu couples literal witness checks to two mathematical closure
-arguments establishing coverage at degrees 2, 4, 8 and 16. The local chart
-fixtures have a narrower scope. These computations do not establish the
-general asymptotic theorem or formal verification. A benchmark value produced
-by the coefficient program is not an actual subgroup count.
+| [paper/](paper/README.md) | LaTeX manuscript, bibliography and build instructions. |
+| [docs/blueprint/](docs/blueprint/README.md) | Outline of the proof and its dependencies. |
+| [certificates/](certificates/README.md) | Data for the finite computations, with a description of what each dataset covers. |
+| [computations/](computations/README.md) | GAP and Python programs that generate and check the certificates. |
+| [formal/](formal/README.md) | Lean 4 proof, and the list of published results it assumes. |
+| [provenance/](provenance/LITERATURE.md) | Published results used in the proof, with exact statements and page references. |
+| [scripts/](scripts/) | Build and reproduction commands. |
