@@ -37,7 +37,7 @@ projection by its unmarked count.
 
 \subsection{A character moment on the complete binary error}
 Let $\mathcal E_N$ be all fixed-point-free $2$-subgroups of $S_{2N}$
-with at least one actual orbit outside Table~\ref{tab:critical}, and put
+with at least one actual orbit outside Table~\ref{M-tab:critical}, and put
 \[
  E_N=\frac{|\mathcal E_N|}{L_{2N}},\qquad
  pE_N=\frac1{L_{2N}}\sum_{Y\in\mathcal E_N}t(Y),
@@ -106,31 +106,8 @@ Thus
 Divide by $c_NG_N$ and combine the two bounds.
 \end{proof}
 
-For $n=2j+1$, put $p_{2j+1}=c_j+c_{j-1}/6$ and
-\begin{equation}\label{eq:uv}
- \alpha_j=\frac{c_j}{p_{2j+1}},\quad
- \beta_j=\frac{c_j}{3p_{2j+1}},\quad
- u_j=\alpha_j+\beta_j[7+(6j)^{1/4}],\quad v_j=\beta_jr_j.
-\end{equation}
-A single fixed point contributes $\alpha_jE_j$.
-Replacing a pointed pair by a natural $S_3$ orbit has weight ratio
-$(1/6)/(1/2)=1/3$ and contributes $\beta_jpE_j$.
-Thus their combined binary-error contribution is at most
-$u_jE_j+v_jE_{j-1}$. Section~\ref{sec:analysis} gives
-$c_{j-1}/c_j\sim(96j)^{1/4}$, so $u_j\to1$ and $v_j\to0$.
-For the recurrence closure one can avoid this sharper asymptotic input:
-the elementary coefficient and Gaussian-ratio bounds give, uniformly,
-\[
- 0\leq u_j\leq4(j+1),\qquad
- 0\leq v_j\leq2\Phi^{-2}(j+1)^3.
-\]
-Either fixed polynomial is absorbed by half of any positive exponential
-rate.  Thus the odd transfer introduces no additional analytic frontier.
-In particular this is not a strict contraction on unrestricted complete
-counts. In the final assembly, the ordinary-target binary recurrence is
-applied at $j$ and $j-1$ before induction; the two target rows are padded to
-the ambient degree and these polynomial factors are absorbed into their
-exponential rates.
+Proposition~\ref{M-prop:odd-binary} combines this moment bound with the
+exact weights of a fixed point and of an $S_3$ orbit in odd degree.
 
 \subsection{The split one-triple incidence}
 For a finite group $K$, a nonzero character $\chi:K\to C_3$ is split

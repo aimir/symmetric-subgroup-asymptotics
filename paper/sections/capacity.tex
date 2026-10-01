@@ -1,266 +1,243 @@
-\section{Annihilator-aware section capacity}\label{sec:capacity}
-All sections in this section are sections of one specified permutation
-module. This restriction supplies the capacity bound; odd order alone
-does not supply it.
-
-\subsection{Permutation-module bounds}
-For a transitive group of degree $u$, write $u_2$ for the binary part
-of $u$, and set $\lpp(1)=1$. The induced-module theorem of
-\cite{Tracey2018} bounds the number of generators of any submodule of
-the binary permutation module by
+\section{Sections of permutation modules}\label{sec:capacity}
+Let $T\leq S_s$ be transitive. The permutation module $\F_2^s$ is an
+$\F_2T$-module. For a group $B$ and a finite $\F_2B$-module $M$ put
 \[
- E(u,2)=\min\left\{
- \left\lfloor\sqrt{2/\pi}\frac{u}{\sqrt{\log u_2}}\right\rfloor,
+ r(M)=\max_X\frac{m_X(M)}{\dim_{\End_BX}X},\qquad r(0)=0,
+\]
+where $X$ runs over the simple $\F_2B$-modules and $m_X(M)$ is the
+multiplicity of $X$ in the socle of $M$. In this section we prove the
+following theorem.
+
+\begin{theorem}\label{thm:capacity-intro}
+Let $T\leq S_s$ be transitive and not a $2$-group, where $s\geq24$ is
+even. Let $A$ be a section of the permutation module $\F_2^s$ on which
+$T$ acts through a quotient $B$. Then there is a subspace $C\leq A^B$
+such that
+\begin{equation}\label{eq:capacity-intro}
+ 2\dim C+4r(A/C)\leq\frac{47s}{48}.
+\end{equation}
+\end{theorem}
+
+Here $r(A/C)$ is computed for the quotient module $A/C$, so it includes
+simple submodules of $A/C$ that are not submodules of $A$; the same
+subspace $C$ controls both terms.
+
+\subsection{Generators of submodules of permutation modules}
+For a positive integer $u$ write $u_2$ for the largest power of $2$
+dividing $u$, and $\lpp(u)$ for the largest prime power dividing $u$,
+with $\lpp(1)=1$. Let $T$ be transitive of degree $u$ and $L$ a
+submodule of $\F_2^u$; we write $d_T(L)$ for the minimal number of
+generators of $L$ as an $\F_2T$-module. Tracey's induced-module
+theorem~\cite{Tracey2018} gives $d_T(L)\leq E(u)$, where
+\[
+ E(u)=\min\left\{
+ \left\lfloor\sqrt{\frac2\pi}\frac{u}{\sqrt{\log u_2}}\right\rfloor,
  \frac{u}{\lpp(u/u_2)}\right\}
 \]
-when no soluble transitive subgroup exists. The first entry is infinite
-if $u_2=1$. When such a subgroup exists the applicable bound is
+if $T$ has no soluble transitive subgroup (the first entry is omitted if
+$u_2=1$), and
 \[
- E_{\rm sol}(u,2)=\min\left\{
- \frac{u}{2^{K(u)}}\binom{K(u)}{\lfloor K(u)/2\rfloor},u_2\right\},
- \qquad K(u)=\sum_{p^a\parallel u}a(p-1).
+ d_T(L)\leq E_{\rm sol}(u)=\min\left\{
+ \frac{u}{2^{\kappa(u)}}\binom{\kappa(u)}{\lfloor\kappa(u)/2\rfloor},\,u_2\right\},
+ \qquad \kappa(u)=\sum_{p^a\parallel u}a(p-1),
 \]
-Both formulas imply the common integer bound $d_T(L)\leq E(u,2)$:
-use $K(u)\geq\log u_2$, the central-binomial estimate,
-$u_2\leq u/\lpp(u/u_2)$, and integrality of generator number.
-The sharper soluble formula will be needed as well.
-
-Directly from these formulas,
+if it has one. Since $\kappa(u)\geq\log u_2$, the central binomial
+estimate and $u_2\leq u/\lpp(u/u_2)$ show that $E(u)$ bounds $d_T(L)$ in
+both cases. From these formulas one checks
 \begin{equation}\label{eq:E-consequences}
- E(u,2)\leq u/2\ (u\geq2),\qquad
- E(u,2)\leq3u/8\ (u\geq8),\qquad
- E(u,2)\leq11u/32\ (u\geq24\text{ even}).
+ E(u)\leq u/2\ (u\geq2),\qquad E(u)\leq3u/8\ (u\geq8),\qquad
+ E(u)\leq11u/32\ (u\geq24,\ u\text{ even}).
 \end{equation}
-For a nontrivial odd part use $E\leq u/3$. For powers of two the
-degrees $2,4,8,16,32$ give respectively $1,2,3,6,11$; from $64$
-onward the square-root expression is less than $u/3$.
-The last bound in \eqref{eq:E-consequences} also has a direct
-formula-level proof. If the odd part is nontrivial, the nonsoluble
-alternative has largest prime-power divisor at least three, while the
-soluble alternative has binary part at most $u/3$. If the odd part is
-one, a Sylow $2$-subgroup is transitive; writing $u=2^a$, one has
-$a\geq5$, and Pascal's recurrence propagates
+Indeed, if $u$ is not a power of $2$, both alternatives give at most
+$u/3$. For $u=2,4,8,16,32$ the values are $1,2,3,6,11$, and from $64$ on
+the square-root expression is below $u/3$. The last bound also follows
+from Pascal's recurrence, which propagates
 $32\binom a{\lfloor a/2\rfloor}\leq11\cdot2^a$ from $a=5$.
 
-\begin{lemma}[Orbit filtration]\label{lem:orbit-filtration}
-Let $H\lhd T$ have $k$ orbits of length $u\geq2$ in a transitive
-action of degree $s=ku$. Every trivial $H$-section of $\F_2^s$ has
-dimension at most $kE(u,2)$.
+\begin{lemma}\label{lem:orbit-filtration}
+Let $H\lhd T$ have $k$ orbits of length $u\geq2$, where $T$ is
+transitive of degree $s=ku$. Every section of $\F_2^s$ on which $H$ acts
+trivially has dimension at most $kE(u)$.
 \end{lemma}
+
 \begin{proof}
-Filter a submodule by its intersections with successive sums of the
-actual orbit modules. Each successive section embeds in one orbit
-module. Right exactness of coinvariants bounds the dimension of the
-coinvariants of the original submodule by the sum of the corresponding
-dimensions of these sections. Each is bounded by its module-generator
-number and hence by $E(u,2)$. A trivial quotient factors through
-coinvariants. This filtration does not require independent orbit images.
+A trivial quotient of an $\F_2H$-module factors through its
+$H$-coinvariants. Filter a submodule of $\F_2^s$ by its intersections
+with the sums of the permutation modules of the first $i$ orbits of $H$.
+Each layer embeds in the permutation module of one orbit, so its
+coinvariants have dimension at most its number of generators, which is at
+most $E(u)$. Coinvariants are right exact, so the dimension of the
+coinvariants of the submodule is at most the sum over the $k$ layers.
 \end{proof}
 
-\begin{lemma}[A sharper fixed-section bound]\label{lem:five-sixteenths}
+\begin{lemma}\label{lem:five-sixteenths}
 If $T$ is transitive of even degree $s\geq24$, every submodule $L$ of
-$\F_2^s$ satisfies $d_T(L)\leq5s/16$. Consequently every section $A$
-satisfies $\dim A^T\leq\lfloor5s/16\rfloor$.
+$\F_2^s$ satisfies $d_T(L)\leq5s/16$. Consequently every section $A$ of
+$\F_2^s$ satisfies $\dim A^T\leq\lfloor5s/16\rfloor$.
 \end{lemma}
-\begin{proof}
-Write $s=2^ao$ with $o$ odd. If $o\notin\{1,3\}$, then
-$\lpp(o)\geq5$, and the two appropriate bounds are respectively
-$E\leq s/5$ and $E_{\rm sol}\leq s/o\leq s/5$.
-If $o=1$, a Sylow $2$-subgroup is transitive: for a point $x$ its
-stabilizer in a Sylow subgroup has order at most $|T_x|_2=|T|_2/s$.
-Here $a\geq5$. If $o=3$ and a soluble transitive subgroup exists, then
-$a\geq3$ and $K(s)=a+2\geq5$. In both cases the central-binomial
-proportion is at most $\binom52/2^5=5/16$; it is nonincreasing.
 
-It remains to consider $s=3\cdot2^a$ without a soluble transitive
-subgroup. Apply \cite[Corollary 3.12]{Tracey2018} to an actual minimally
-transitive subgroup. It supplies a soluble subgroup with, for
-$0\leq j\leq e$, exactly $\binom ej2^{u_1}$ orbits of length
-$3p^j2^{u-u_1}$, where $p=2^h-1$ is a Mersenne prime,
-$h\geq3$, $e\geq1$, $a=eh+u$, and $u\geq u_1\geq0$.
-Filter by these actual orbit modules. The soluble bound on each is at
-most its binary part, giving
-\[
- d_T(L)\leq2^{e+u_1}2^{u-u_1}=2^{e+u}\leq s/12.
-\]
-Restriction can only increase the required generator number, and
-generator number is subadditive on the filtration. Finally lift $A^T$
-to a submodule of $\F_2^s$; its trivial quotient requires
-$\dim A^T$ generators.
+\begin{proof}
+Write $s=2^ao$ with $o$ odd. If $o\notin\{1,3\}$ then $\lpp(o)\geq5$, and
+both alternatives give $d_T(L)\leq s/5$. If $o=1$, a Sylow $2$-subgroup of
+$T$ is transitive and $a\geq5$. If $o=3$ and $T$ has a soluble transitive
+subgroup, then $a\geq3$ and $\kappa(s)=a+2\geq5$. In these two cases
+$d_T(L)\leq s\binom\kappa{\lfloor\kappa/2\rfloor}2^{-\kappa}\leq
+s\binom52/2^5=5s/16$, since the central binomial proportion is
+nonincreasing.
+
+It remains to consider $s=3\cdot2^a$ when $T$ has no soluble transitive
+subgroup. By~\cite[Corollary 3.12]{Tracey2018}, applied to a minimal
+transitive subgroup, there are a Mersenne prime $p=2^h-1$ with $h\geq3$
+and integers $e\geq1$ and $u\geq u_1\geq0$ with $a=eh+u$, and a soluble
+subgroup having, for $0\leq j\leq e$, exactly $\binom ej2^{u_1}$ orbits of
+length $3p^j2^{u-u_1}$. Filtering by the permutation modules of these
+orbits and bounding each layer by the $2$-part of its length gives
+$d_T(L)\leq2^{e+u_1}2^{u-u_1}=2^{e+u}\leq s/12$, because the number of
+generators can only increase under restriction and is subadditive on
+filtrations. Finally, a section $A$ with $\dim A^T=d$ lifts to a
+submodule of $\F_2^s$ with a trivial quotient of dimension $d$, which
+needs at least $d$ generators.
 \end{proof}
 
-\begin{lemma}[The exact two-step preimage]\label{lem:unipotent}
-Suppose that $T\leq S_s$ is faithful and transitive and is not a
-$2$-group.  Let $A$ be a section of $\F_2^s$, put $S=A^T$, and set
+\begin{lemma}\label{lem:unipotent}
+Let $T\leq S_s$ be transitive and not a $2$-group. Let $A$ be a section
+of $\F_2^s$, put $S=A^T$, and let
 \[
- U=\{a\in A:(g-1)a\in S\text{ for every }g\in T\}.
+ U=\{a\in A:(g-1)a\in S\text{ for all }g\in T\}.
 \]
 Then $\dim U\leq3s/8$.
 \end{lemma}
+
 \begin{proof}
-For $a\in U$ one has $(g-1)a\in S$ and $(g-1)S=0$.  Thus
-$(g-1)^2a=0$, or equivalently $g^2a=a$ in characteristic two.  The
-image of $T$ on $U$ is therefore an elementary abelian $2$-group, so
-$H=O^2(T)$ fixes $U$ pointwise.
+For $a\in U$ and $g\in T$ we have $(g-1)^2a=0$, that is, $g^2a=a$.
+So $T$ acts on $U$ through an elementary abelian $2$-group, and
+$H=O^2(T)$ acts trivially on $U$. The orbits of the normal subgroup $H$
+all have the same length $u$. We have $u\geq3$: if $u\leq2$ then $H$
+embeds in a product of $2$-groups, and $T$ would be a $2$-group. As in
+the proof of Lemma~\ref{lem:orbit-filtration}, it suffices to show that
+every submodule of the permutation module of one $H$-orbit has trivial
+quotients of dimension at most $3u/8$. A trivial quotient of dimension
+$d$ needs $d$ generators, so for $u\geq8$ this follows
+from~\eqref{eq:E-consequences}, and for $u\in\{3,5,6,7\}$ the odd part of
+$u$ is nontrivial and the bound is $u/3$.
 
-Pull the quotient onto $U$ back to the original permutation submodule
-and restrict it to the actual $H$-orbits.  Since $H\lhd T$ and $T$ is
-transitive, all these orbits have the same length, say $u$.  We have
-$u\geq3$: for $u\leq2$ every orbit image is a $2$-group, faithfulness
-embeds $H$ in their product, and then the extension of $H$ by the
-$2$-group $T/H$ would make $T$ a $2$-group.
-For $u\geq8$, the exact induced-module formula gives the local
-$3u/8$ head bound.  For $u=3,5,6,7$, the odd part is nontrivial;
-in both formula alternatives the local head is at most $u/3$, which is
-even stronger.  Thus only the genuine formula exception $u=4$ remains.
-
-For $u=4$, every orbit image is nonbinary.  Indeed, the orbit images
-are conjugate, so if one were binary then faithfulness would again
-embed $H$ in a product of $2$-groups.  Suppose a submodule of the
-four-point permutation module had a trivial quotient of dimension at
-least two.  It then has dimension three.  Its one-dimensional quotient
-is trivial because $\F_2^\times=1$, so the submodule contains the full
-permutation-displacement kernel and is exactly the augmentation
-hyperplane.  A nonbinary transitive subgroup of $S_4$ contains an
-element of order three; since $4<2\cdot3$, that element is a single
-$3$-cycle.  Evaluation at its unique fixed point is injective on the
-fixed vectors in the augmentation hyperplane, so this fixed space has
-dimension at most one.  The trivial quotient head embeds into that
-element-fixed space, a contradiction.  Hence the local head is at most
-one and in particular at most $3u/8$.  Sum these local bounds over the
-actual orbit filtration as in Lemma~\ref{lem:orbit-filtration}.
+Let $u=4$. The action of $H$ on an orbit is not a $2$-group, since
+otherwise $H$, and then $T$, would be a $2$-group; so it contains a
+$3$-cycle. Suppose a submodule $V$ of the four-point permutation module
+has a trivial quotient of dimension two. The fixed vectors and the
+coinvariants of the whole permutation module are one-dimensional, so
+$\dim V=3$. The quotient $\F_2^4/V$ is one-dimensional, hence trivial,
+so $V$ contains every vector $(g-1)x$. These span the augmentation
+submodule, which has dimension three, so $V$ is the augmentation
+submodule. The fixed vectors of the
+$3$-cycle in the augmentation submodule are determined by their value at
+the fixed point of the $3$-cycle, so they form a space of dimension at
+most one. A trivial quotient of an $\F_2\langle g\rangle$-module, for $g$
+of odd order, embeds into its fixed vectors, so the trivial quotient has
+dimension at most one, which is at most $3u/8$.
 \end{proof}
 
-\subsection{A coupled socle estimate}
+\subsection{Simple modules and fixed vectors together}
 \begin{proposition}\label{prop:coupled}
-For every section $M$ of the binary permutation module of a faithful
-transitive group $T$ of even degree $s\geq24$, put
-$t=\dim M^T$ and
-$r_{\rm nt}(M)=\max_{X\ne1}m_X(\Soc M)/\dim_{\End_TX}X$.
-Then
+Let $T\leq S_s$ be transitive of even degree $s\geq24$, and let $M$ be a
+section of $\F_2^s$. Put $t=\dim M^T$ and
+$r'(M)=\max_{X\ne1}m_X(M)/\dim_{\End_TX}X$, the maximum over nontrivial
+simple modules. Then
 \begin{equation}\label{eq:coupled}
- 2t+4r_{\rm nt}(M)\leq47s/48.
+ 2t+4r'(M)\leq\frac{47s}{48}.
 \end{equation}
-No splitting condition on $M^T$ is required.
 \end{proposition}
-\begin{proof}
-We have $t\leq11s/32$ by \eqref{eq:E-consequences}. If there is a
-nontrivial simple type, choose $X$ attaining the maximum and write
-$h=\dim_{\F_2}X$, $\End_TX=\F_{2^f}$, $d=h/f$, $m=m_X$,
-and $H=\ker(T\to\GL(X))$. The mixed section $1^t\oplus X^m$
-is the literal sum in $M$ of $M^T$ and the full $X$-isotypic socle
-component.  The sum is direct: a nonzero fixed vector in the latter
-would generate a trivial simple submodule and hence force $X=1$.
-Thus it has dimension $L=t+hm$; no complement to $M^T$ is being chosen.
 
-If $H\ne1$, it has orbit length at least two, and
-Lemma~\ref{lem:orbit-filtration} gives $L\leq s/2$.
-For $hd\geq3$,
+\begin{proof}
+By~\eqref{eq:E-consequences} we have $t\leq11s/32$, which proves the
+claim if there is no nontrivial simple submodule. Otherwise choose $X$
+attaining the maximum, and write $h=\dim_{\F_2}X$,
+$\End_TX=\F_{2^f}$, $d=h/f$, $m=m_X(M)$ and $H=\ker(T\to\GL(X))$. The
+fixed vectors and the $X$-isotypic part of the socle intersect trivially,
+so $M$ contains a submodule of dimension $\ell=t+hm$ on which $H$ acts
+trivially.
+
+If $H\ne1$, its orbits have length at least two and
+Lemma~\ref{lem:orbit-filtration} gives $\ell\leq s/2$. If $hd\geq3$, then
 \[
- 2t+4m/d=\frac4{hd}L+\left(2-\frac4{hd}\right)t
+ 2t+\frac{4m}{d}=\frac4{hd}\ell+\Bigl(2-\frac4{hd}\Bigr)t
  \leq\frac{11s}{16}+\frac{5s}{8hd}\leq\frac{43s}{48}.
 \]
-The only remaining nontrivial possibility is $h=2,d=1$.
-The degree identity makes $X$ one-dimensional over its four-element
-Schur ring.  The original action commutes with that ring, so its image
-lies in $\GL_1(\F_4)=C_3$; simplicity and nontriviality rule out the
-trivial image.  The image is therefore exactly $C_3$.
-There are one or three $H$-orbits, each of length at least eight.
-Thus $L\leq3s/8$, and the required cost is $2L\leq3s/4$.
+Otherwise $h=2$ and $d=1$, so $X$ is one-dimensional over $\F_4$ and $T$
+acts on it through a nontrivial subgroup of $\F_4^\times$, that is,
+through $C_3$. Then $H$ has one or three orbits, each of length at least
+eight, so $\ell\leq3s/8$ by~\eqref{eq:E-consequences}, and
+$2t+4m\leq2\ell\leq3s/4$.
 
-If $H=1$, the group embeds in $\GL_d(2^f)$. Since its degree is
-even, $d\ne1$. The values $hd=fd^2<9$ are $4$ and $8$.
-The first would give $|T|\leq6$, impossible. In the second case
-$T\leq\GL_2(4)$, of order $180$. Since $s\mid |T|$ and $s\geq24$,
-the even possibilities are $s\in\{30,36,60,90,180\}$, so the odd part
-of $s$ has largest prime-power divisor at least five.
-Thus $t\leq s/5$, and $L\leq s$ gives
-$2t+4m/d\leq s/2+3t/2\leq4s/5$.
-For $hd\geq9$, the same dimension bound gives
+If $H=1$, then $T$ embeds in $\GL_d(\F_{2^f})$. Since $s$ is even,
+$d\ne1$. If $hd=fd^2<9$, then $hd\in\{4,8\}$. The value $4$ gives
+$|T|\leq6<s$, which is impossible. The value $8$ gives
+$T\leq\GL_2(\F_4)$, of order $180$, so $s\in\{30,36,60,90,180\}$; then
+$\lpp$ of the odd part of $s$ is at least five, $t\leq s/5$, and with
+$\ell\leq s$ we get $2t+4m/d\leq s/2+3t/2\leq4s/5$. Finally, if
+$hd\geq9$, the computation above with $\ell\leq s$ gives
 \[
- 2t+4m/d\leq\frac{11s}{16}+\frac{21s}{8hd}
- \leq\frac{47s}{48}.
+ 2t+\frac{4m}d\leq\frac{11s}{16}+\frac{21s}{8hd}\leq\frac{47s}{48}.\qedhere
 \]
-If there is no nontrivial type, the initial bound on $t$ suffices.
 \end{proof}
 
-\subsection{The retained annihilator and the central cut}
-For a finite $\F_2B$-module $A$, put $S=A^B$ and, for each simple
-$X$, define the actual module-extension annihilator
+\subsection{Proof of Theorem~\ref{thm:capacity-intro}}
+Let $A$ be an $\F_2B$-module, $S=A^B$, and $C\leq S$. Every subspace of
+$S$ has a complement in $S$ as a module, so
+$\operatorname{Ext}^1_B(X,C)$ is a subspace of
+$\operatorname{Ext}^1_B(X,S)$. Put
 \[
- \mathcal L_X=\ker\bigl(\operatorname{Ext}^1_B(X,S)
-                  \longrightarrow\operatorname{Ext}^1_B(X,A)\bigr).
+ \mathcal L_X=\ker\bigl(\operatorname{Ext}^1_B(X,S)\to
+ \operatorname{Ext}^1_B(X,A)\bigr).
 \]
-Every $C\leq S$ has a module complement in $S$, so
-$\operatorname{Ext}^1_B(X,C)$ embeds as a specified subspace of
-$\operatorname{Ext}^1_B(X,S)$. The long exact sequence gives
+The long exact sequence for $\Hom_B(X,-)$ gives
 \begin{equation}\label{eq:exact-socle}
- m_X(A/C)=m_X(A)-\mathbf1_{X=1}\dim C+
- \dim_{\End_BX}\bigl(\mathcal L_X\cap\operatorname{Ext}^1_B(X,C)\bigr).
+ m_X(A/C)=m_X(A)-[X=1]\dim C+
+ \dim_{\End_BX}\bigl(\mathcal L_X\cap\operatorname{Ext}^1_B(X,C)\bigr),
 \end{equation}
-Here multiplicity always means socle multiplicity. In particular
+where $[X=1]$ is $1$ for the trivial module and $0$ otherwise. For the
+trivial module this reads
 \begin{equation}\label{eq:fixed-quotient}
  \dim(A/C)^B=\dim A^B-\dim C+
  \dim\ker\bigl(H^1(B,C)\to H^1(B,A)\bigr).
 \end{equation}
-These identities explicitly account for newly exposed simple constituents.
 
 \begin{proof}[Proof of Theorem~\ref{thm:capacity-intro}]
-Let $t=\dim S$, $\mathcal L_1=\ker(H^1(B,S)\to H^1(B,A))$,
-and $\ell=\dim\mathcal L_1$. The invariants sequence identifies
-$\mathcal L_1$ with $(A/S)^B$. Its full preimage in $A$ is exactly the
-space $U$ in Lemma~\ref{lem:unipotent}, and therefore has dimension
-$t+\ell$. Hence
+Let $t=\dim S$, $\mathcal L_1=\ker(H^1(B,S)\to H^1(B,A))$ and
+$\ell=\dim\mathcal L_1$. The long exact sequence identifies
+$\mathcal L_1$ with $(A/S)^B$, whose preimage in $A$ is the space $U$ of
+Lemma~\ref{lem:unipotent}; it has dimension $t+\ell$. By
+Lemmas~\ref{lem:five-sixteenths} and~\ref{lem:unipotent},
 \begin{equation}\label{eq:two-budgets}
- t\leq\lfloor5s/16\rfloor,\qquad t+\ell\leq3s/8
+ t\leq\lfloor5s/16\rfloor,\qquad t+\ell\leq3s/8.
 \end{equation}
-by Lemmas~\ref{lem:five-sixteenths} and~\ref{lem:unipotent}.
 
-Use the natural identification
-$H^1(B,\F_2)\otimes S\cong
-\Hom(S^*,H^1(B,\F_2))$ and regard $\mathcal L_1$ as an
-$\ell$-dimensional space of maps out of $S^*$.  The elementary
-evaluation-separator lemma gives a subspace $W\leq S^*$ with
-$\dim W\leq\ell$ such that restriction to $W$ is injective on
-$\mathcal L_1$: starting with the whole map space, choose an input on
-which a nonzero remaining map does not vanish and iterate on the kernel
-of that evaluation.  Put $Z=W^\perp\leq S$. Then
-\[
- \dim Z\geq\max(t-\ell,0),\qquad
- \mathcal L_1\cap H^1(B,Z)=0.
-\]
-Indeed, a tensor in $H^1(B,Z)$, viewed as a map on $S^*$, vanishes on
-$Z^\perp=W$, so injectivity forces every element of the displayed
-intersection to be zero. Choose $C\leq Z$ of dimension
+Identify $H^1(B,S)=H^1(B,\F_2)\otimes S$ with $\Hom(S^*,H^1(B,\F_2))$,
+so that $\mathcal L_1$ is an $\ell$-dimensional space of linear maps
+defined on $S^*$. There is a subspace $W\leq S^*$ of dimension at most
+$\ell$ such that restriction to $W$ is injective on $\mathcal L_1$: choose
+a vector on which some nonzero map in $\mathcal L_1$ does not vanish, and
+repeat with the maps vanishing on the vectors chosen so far. Put
+$Z=W^\perp\leq S$. Then $\dim Z\geq\max(t-\ell,0)$ and
+$\mathcal L_1\cap H^1(B,Z)=0$, since an element of $H^1(B,Z)$, viewed as
+a map on $S^*$, vanishes on $W$. Choose $C\leq Z$ of dimension
 \[
  c=\min\{\lfloor t/2\rfloor,\max(t-\ell,0)\}.
 \]
-Equation~\eqref{eq:fixed-quotient} gives $\dim(A/C)^B=t-c$.
-Apply Proposition~\ref{prop:coupled} to this actual quotient:
+By~\eqref{eq:fixed-quotient}, $\dim(A/C)^B=t-c$.
+Proposition~\ref{prop:coupled}, applied to $A/C$, bounds the nontrivial
+simple modules:
 \[
- 2c+4r_{\rm nt}(A/C)\leq47s/48-2t+4c\leq47s/48.
+ 2c+4r'(A/C)\leq\frac{47s}{48}-2(t-c)+2c\leq\frac{47s}{48}.
 \]
-For its trivial type the cost is
-\[
- 2c+4(t-c)=4t-2c\leq\max\{3t+1,2(t+\ell)\}.
-\]
-The inequality follows by considering which entry attains the minimum
-defining $c$, including $\ell\geq t$. By \eqref{eq:two-budgets},
-\[
- 3t+1\leq15s/16+1\leq47s/48,\qquad
- 2(t+\ell)\leq3s/4.
-\]
-The first inequality uses $s\geq24$. Taking the maximum over the
-trivial and nontrivial types proves \eqref{eq:capacity-intro} with one
-and the same $C$.
+For the trivial module the cost is
+$2c+4(t-c)=4t-2c\leq\max\{3t+1,2(t+\ell)\}$, as one checks according to
+which term attains the minimum defining $c$. By~\eqref{eq:two-budgets},
+$3t+1\leq15s/16+1\leq47s/48$ (using $s\geq24$) and
+$2(t+\ell)\leq3s/4$. This proves~\eqref{eq:capacity-intro}.
 \end{proof}
 
-\begin{remark}[Why the permutation section matters]
-On $\F_2^t\oplus\F_2^t$ with trivial $C_3$ action, every linear graph
-from one summand to the other is invariant, giving $2^{t^2}$ graphs.
-Thus odd order supplies no strict quadratic deficit in an arbitrary
-trivial representation. The proof above instead uses
-\eqref{eq:two-budgets}, the actual annihilator, and a quotient cut.
-It does not assert a strict deficit for the ranks of the uncut trivial
-axes.
-\end{remark}
+The theorem uses that $A$ is a section of a permutation module. For an
+arbitrary module no such bound holds: if $C_3$ acts trivially on
+$\F_2^t\oplus\F_2^t$, every linear map from one summand to the other has
+an invariant graph, so there are $2^{t^2}$ invariant subspaces.

@@ -1,11 +1,9 @@
-\section{Complete binary counting}
+\section{Orbits that are \texorpdfstring{$2$}{2}-groups: proofs}
 \label{sec:binary-complete}
-Let $F_N$ be the number of all fixed-point-free $2$-subgroups of
-$S_{2N}$ divided by $L_{2N}=(2N)!c_NG_N$, and let $E_N$ be the
-same normalized count restricted to groups with a noncritical orbit.
-Write also $A_m=s_m/L_m$ for the complete normalized ordinary count.
-Thus $F_N=C_{2N}^{\crit}+E_N$ exactly. We prove the strictly forward
-ordinary-target recurrence needed in Section~\ref{sec:assembly}.
+This section proves Theorem~\ref{M-thm:binary-recurrence}. We use the
+notation of Section~\ref{M-sec:binary}: $F_N$ and $E_N$ are the
+normalized numbers of $2$-subgroups of $S_{2N}$ without fixed points,
+respectively with a noncritical orbit, and $A_m=s_m/L_m$.
 
 \subsection{The original degree-thirty-two boundary}
 \begin{theorem}[Adaptive cover at degree sixteen]\label{thm:binary16-cover}
@@ -19,13 +17,13 @@ permutation cover of $B$ of degree $v_0\in\{8,16\}$ such that
 \end{theorem}
 \begin{proof}
 Use $S,t,H,\mathcal L,\ell,H_0$ from
-Lemma~\ref{S-lem:joint-budget}. Put $d_0=\dim H_0\leq4$.
+Lemma~\ref{lem:joint-budget}. Put $d_0=\dim H_0\leq4$.
 For $a=4$ the joint budgets $2^jB_{4-j}$, for $0\leq j\leq4$,
 are $(6,6,8,8,16)$. In particular $t,\ell\leq6$.
 If $d_0\leq3$, taking $W=H$ gives $t+\ell\leq8$; taking a
 character line gives $j_0\leq6-t$. The separator in
-Lemma~\ref{S-lem:separator} supplies $q$ evaluations with kernel
-$C\leq S$, and \eqref{eq:fixed-quotient} gives
+Lemma~\ref{lem:separator} supplies $q$ evaluations with kernel
+$C\leq S$, and \eqref{M-eq:fixed-quotient} gives
 $\dim C=t-q$, $\dim(A/C)^B=q$.
 If $t\leq5$, their cost is
 $2t+2q\leq t+\ell+6\leq14$.
@@ -51,10 +49,10 @@ $N\lhd U$, choose an invariant pair system with kernel $K$ and top
 $T\leq S_{16}$. The groups
 $Q=U/N$, $A=KN/N$ and $B=U/(KN)$ meet the theorem's hypotheses.
 Since every simple binary module of a $2$-group is trivial,
-$r(A/C)=\dim(A/C)^B$. Proposition~\ref{prop:prefix} gives the
+$r(A/C)=\dim(A/C)^B$. Proposition~\ref{M-prop:prefix} gives the
 same-source envelope with $v=v_0+2\dim C$, $\lambda=r(A/C)/2$ and
 $g=32-v-8\lambda\geq2$.
-The finite-menu proof of Theorem~\ref{thm:fusion}, restricted on its
+The finite-menu proof of Theorem~\ref{M-thm:fusion}, restricted on its
 physical side to fixed-point-free binary sources, consequently gives
 \begin{equation}\label{eq:binary32-fusion}
  T_{32}(N)\leq\eta_{32}(N)+K_{32}(N,N-16)F_{N-16},\qquad
@@ -64,7 +62,7 @@ physical side to fixed-point-free binary sources, consequently gives
 Here $T_{32}$ denotes the family with a degree-$32$ orbit and none
 larger. The auxiliary graph may have fixed points, so its moment is
 bounded by the complete count $s_{b+qv}$ as in
-Proposition~\ref{prop:prefix}. Only the physical cold complement is
+Proposition~\ref{M-prop:prefix}. Only the physical cold complement is
 fixed-point-free. At this fixed width all action, normal, frame and
 cut choices form a finite menu, and may all be retained at a fixed
 constant cost. The coefficient is the sum of
@@ -128,7 +126,7 @@ in the original pair kernel and applying the binary module bound
 to that trivial quotient. Since $B$ is binary, its simple modules
 over $\F_2$ are trivial, so this invariant dimension is the Schur
 capacity. The original top $T\leq S_s$ maps onto this same $B$;
-Proposition~\ref{prop:prefix} applies to that faithful cover, without
+Proposition~\ref{M-prop:prefix} applies to that faithful cover, without
 assuming a faithful degree-$s$ action of $B$ or a split extension.
 With $C=0$ it gives the stated $D$ and $\Phi$.
 
@@ -170,21 +168,21 @@ pair kernel $K$, put
 \[
  Q=U/N,\qquad A=KN/N,\qquad B=U/(KN),\qquad S=A^B.
 \]
-For $s=32$ use Theorem~\ref{S-thm:binary32-capacity}; the remaining
+For $s=32$ use Theorem~\ref{thm:binary32-capacity}; the remaining
 finite widths $64\leq s<2048$ are covered by
-Theorem~\ref{S-thm:binary-large-capacity}. For $s\geq2048$ the zero
+Theorem~\ref{thm:binary-large-capacity}. For $s\geq2048$ the zero
 cut in Lemma~\ref{lem:binary-zero-cut} already suffices.
 Retain all cuts $C\leq S$ satisfying
 $2c+4r(A/C)\leq15s/16$, where $c=\dim C$.
 This menu is nonempty and invariant under the original action
 normalizer. The original pair top is a specified degree-$s$ cover of
-$B$. Proposition~\ref{prop:prefix} gives
+$B$. Proposition~\ref{M-prop:prefix} gives
 \[
  e_Q(J)\leq D_C2^{\lambda b}\Phi_C(J),\qquad
  \Phi_C(J)=e_B(J)2^{c d_2(J)},\quad
  D_C=|A/C||H^1(B,A/C)|,\quad\lambda=r(A/C)/2.
 \]
-The module bound in Lemma~\ref{S-lem:joint-budget} gives
+The module bound in Lemma~\ref{lem:joint-budget} gives
 $t=\dim S\leq B_{\log s}\leq5s/16$. Therefore
 \begin{equation}\label{eq:binary-wide-parameters}
  w/2\leq v=s+2c\leq13w/16,\qquad
@@ -227,13 +225,13 @@ These estimates give
 \end{equation}
 Every normal and every cut is included before taking this bound.
 
-The graph proof of Proposition~\ref{prop:prefix} uses the same source
+The graph proof of Proposition~\ref{M-prop:prefix} uses the same source
 $J$ for all maps. For binary $J$ and binary covers its graph is binary,
 but may have fixed points; in particular
 $\sum_{J\leq S_b,\ J\text{ binary}}\Phi_C(J)^q\leq s_{b+qv}$.
 Put $e=g/16$, $a_0=v/8+e$, and declare the entry hot if
 $\Phi_C(J)>2^{a_0b}$. Use
-$q=\max(1,\lceil8eb/v^2\rceil)$ in \eqref{eq:hot-square}.
+$q=\max(1,\lceil8eb/v^2\rceil)$ in \eqref{M-eq:hot-square}.
 For $b>0$ its rounding square is at most $v^2/16$, while
 \eqref{eq:binary-wide-parameters} gives
 \[
@@ -285,7 +283,7 @@ on $F$ has been assumed.
 
 \subsection{Finite witness coverage and its universal interpretation}
 Let $\mathcal A$ be the seventeen-action alphabet in
-Theorem~\ref{S-thm:binary-mixture}.
+Theorem~\ref{thm:binary-mixture}.
 
 \begin{lemma}[Finite coverage principles]\label{lem:binary-coverage}
 Fix a power-of-two degree $w$. A list of literal transitive $2$-groups
@@ -325,7 +323,7 @@ one of the sufficient fusion conditions
 \]
 holds. Consequently, for any fixed finite collection of such original
 actions, all their normal axes admit the original-weight fusion
-estimate of Theorem~\ref{thm:fusion}, with constants that may depend
+estimate of Theorem~\ref{M-thm:fusion}, with constants that may depend
 on that collection. In particular this applies at degree sixteen
 to every transitive binary action of order at most $256$.
 \end{lemma}
@@ -355,7 +353,7 @@ If $z>0$, use $38<50$ to obtain
 \]
 since $8z\leq8(k-1)\leq w$. The case $z=0$ is immediate.
 
-For the order condition, Proposition~\ref{prop:target-order-fusion}
+For the order condition, Proposition~\ref{M-prop:target-order-fusion}
 supplies $D=1$, $v=2a$, $\lambda=0$, and
 $\Phi(J)=2^{a d_2(J)}$. These are graph-moment marker coordinates;
 they do not assert that $Q$ has a faithful action on $2a$ points.
@@ -370,7 +368,7 @@ maps onto the joint binary image of any two maps in $Q\times Q$.
 In both cases
 $w-v-8\lambda>0$, and all moments concern the same original $J$.
 Sum over the complete fixed finite collection of these original
-pairs $(U,N)$ and apply Theorem~\ref{thm:fusion}. Its pointing
+pairs $(U,N)$ and apply Theorem~\ref{M-thm:fusion}. Its pointing
 weights retain $|N_{S_w}(U)|$, while the character branch retains
 $|\Aut Q|$. No quotient normalizer or smaller faithful action is
 substituted for the original action.
@@ -471,7 +469,7 @@ correlation.  The physical-family witness and master-envelope row remain
 the upstream audit receipts; local membership in the mixture is not used as
 a substitute for the reversible slot.
 The committed finite records and checker in
-Appendix~\ref{sec:certificates} supply these finite identities.
+Appendix~\ref{M-sec:certificates} supply these finite identities.
 
 There is also a uniform proof for regular actions of width $w\geq8$:
 choose a central involution and its coset pairs. Then $K=C_2$,
@@ -482,7 +480,7 @@ already in $\mathcal A$.
 \end{proof}
 
 The first two witness types have the graph envelopes of
-Proposition~\ref{prop:prefix}, with $g>0$. The third has a direct
+Proposition~\ref{M-prop:prefix}, with $g>0$. The third has a direct
 slope strictly below $w/8$. Indeed a $2$-group $Q$ has a faithful
 tuple of $z$ irreducible complex characters: choose constituents whose
 central characters span the dual of $\Omega_1Z(Q)$. A nontrivial
@@ -501,16 +499,11 @@ For $Q=1$ use $e_Q(J)=1$. These assertions concern the actual source
 $J$; no faithful action of an abstract quotient on its points is assumed.
 
 \subsection{Small widths and the complete recurrence}
-\begin{theorem}[Binary recurrence from the native S16 fibre]
-\label{thm:binary-recurrence}
-There are nonnegative $\eta_B(N)$ and $K_B(N,M)$, supported on
-$0\leq M<2N$, and constants $a_B,C_B>0$, such that eventually
-\begin{equation}\label{eq:proved-binary-recurrence}
- E_N\leq\eta_B(N)+\sum_{M<2N}K_B(N,M)A_M,\qquad
- \eta_B(N)+\sum_{M<2N}K_B(N,M)\leq C_B2^{-a_BN}.
-\end{equation}
-\end{theorem}
-\begin{proof}
+We now prove Theorem~\ref{M-thm:binary-recurrence}, which states that
+$E_k\leq\eta_B(k)+\sum_{b<2k}K_B(k,b)A_b$ with exponentially small
+$\eta_B$ and $K_B$.
+
+\begin{proof}[Proof of Theorem~\ref{M-thm:binary-recurrence}]
 Assign each noncritical binary subgroup to its first applicable owner: an
 actual orbit of width at least thirty-two, a direct degree-eight axis, a
 direct degree-sixteen axis, or the residual family in which every orbit has
@@ -565,7 +558,7 @@ uses the identical row.
 In the remaining family every nonbase orbit has a transport witness
 for its exact axis. Apply all these maps simultaneously, leaving
 $\mathcal A$ factors as quotient-identity slots. The product of the embedded axes lies
-in $H$, so Proposition~\ref{S-prop:transport} recovers $H$ as the full
+in $H$, so Proposition~\ref{prop:transport} recovers $H$ as the full
 preimage of the joint quotient image. Every replacement has the same
 physical degree, and retains at least one quarter of its noncritical
 support.  The route is retained as Type-valued data until its local output
@@ -661,7 +654,7 @@ stored in a fixed nineteen-symbol record (degree tag, least point, route tag,
 and point representatives).  At most one record is charged per unit of old
 half-support, so the common twenty-slot packing gives the explicit decoration
 factor $(2N+2)^{20C_{\rm old}}$, namely the $K=10$ instance of
-Proposition~\ref{S-prop:decoration}.  The retained route-output charts show that
+Proposition~\ref{prop:decoration}.  The retained route-output charts show that
 no further point-chart field is needed in this record: the local charts
 assemble directly to the fusion-natural original-label target.
 
@@ -678,7 +671,7 @@ just proved gives the exact table-cardinality times target-cardinality bound.
 The outer aggregation is only the displayed sum over $C_{\rm old}$; it
 contains no factor counting orbit profiles or presentations.
 
-The stronger profile envelopes \eqref{S-eq:proved-mixture-envelopes} absorb the
+The stronger profile envelopes \eqref{eq:proved-mixture-envelopes} absorb the
 decoration before any of them is weakened.  If the retained noncritical
 half-support is at most $\sqrt N/4$, the small-support estimate pays a
 subexponential decoration.  Otherwise the Hall range pays it from the
@@ -695,7 +688,7 @@ scalar.  The degree-eight and degree-sixteen direct owners supply their
 strictly forward original-weight rows, and the width-at-least-thirty-two owner
 supplies the remaining direct row.  Every target is an ordinary subgroup
 count of degree $M<2N$.  Adding these four intrinsic owner families gives
-\eqref{eq:proved-binary-recurrence}, with exponentially small scalar and
+\eqref{M-eq:proved-binary-recurrence}, with exponentially small scalar and
 aggregate row.  No boundedness estimate for $A_M$ has been used to construct
 the recurrence; it is substituted directly into the ordinary master.
 \end{proof}

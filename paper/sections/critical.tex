@@ -1,182 +1,172 @@
-\section{The complete critical family}\label{sec:critical}
-The four even actions used in the model are listed below. The indicated
-kernel is trivial in the first two cases and is the centre in the last
-two. The resulting quotient is elementary abelian of the indicated rank.
-The extraspecial action is the faithful transitive action of plus type
-on eight points, denoted $E_8$.
-\begin{table}[ht]
-\centering
-\begin{tabular}{lrrr}
-\toprule
-Action & Degree & Quotient rank & $a(U)$\\
-\midrule
-$C_2$ & 2 & 1 & 2\\
-regular $V_4$ & 4 & 2 & 24\\
-natural $D_8$ & 4 & 2 & 8\\
-$E_8\cong 2_+^{1+4}$ & 8 & 4 & 384\\
-\bottomrule
-\end{tabular}
-\caption{The critical even actions.}\label{tab:critical}
-\end{table}
-The normalizer and quadratic-form calculations are literal finite
-calculations; Appendix~\ref{sec:certificates} describes their witnesses.
-The theorem about this family does not require the additional assertion
-that these exhaust equality in a permutation-rank bound.
+\section{The critical subgroups}\label{sec:critical}
+In this section we prove Theorem~\ref{thm:critical-intro}. The
+normalizer orders in Table~\ref{tab:critical} and the quadratic forms
+below are finite calculations, recorded in Appendix~\ref{sec:certificates}.
 
-For a fixed word $D$ in these actions, let $K$ be the product of the
-specified kernels and put $V=D/K=\F_2^R$. If $t=\dim K$, the squaring
-map is a vector-valued quadratic map $q:V\longrightarrow K$.
-Its polarization is the commutator map. Write
-\[
- \phi=\prod_{i\geq1}(1-2^{-i})>0.
-\]
-The Gaussian product formula implies
-\begin{equation}\label{eq:gaussian-bounds}
- 2^{k(R-k)}\leq\gauss Rk2\leq\phi^{-1}2^{k(R-k)},
- \qquad G_R\asymp2^{\lfloor R^2/4\rfloor}.
-\end{equation}
-All constants in this section are absolute.
+Fix a product $D=U_1\times\cdots\times U_r$ of critical actions on
+disjoint sets of points, and let $K\leq D$ be the product of the kernels
+listed in Table~\ref{tab:critical}. Then $V=D/K\cong\F_2^m$, where $2m$
+is the degree of $D$, and $K$ is elementary abelian of rank $t$, the
+number of factors $D_8$ and $2^{1+4}_+$. The squaring map
+$D\to K$, $x\mapsto x^2$, induces a quadratic map $q:V\to K$, whose
+polarization is the commutator map. A subspace $U\leq V$ is
+\emph{full} if it projects onto each of the quotients $U_i/(U_i\cap K)$.
+A critical subgroup of $S_{2m}$ whose orbit actions are $U_1,\ldots,U_r$
+is a subdirect product of $D$; we call it \emph{canonical} if it
+contains $K$.
 
-\begin{lemma}[The canonical subgroups]\label{lem:canonical}
-Uniformly in the critical word, the number of full-projecting subspaces
-$U\leq V$ is $G_R(1+O(R2^{-R/2}))$.
+\begin{lemma}\label{lem:canonical}
+The canonical subdirect products of $D$ are the preimages of the full
+subspaces of $V$. Their number is $G_m\bigl(1+O(m2^{-m/2})\bigr)$,
+uniformly in $D$.
 \end{lemma}
+
 \begin{proof}
-Failure to project onto a quotient coordinate of dimension at most four
-places $U$ in one of its at most $15$ pullback hyperplanes. There are at
-most $R$ coordinates. Each hyperplane contains $G_{R-1}$ subspaces, and
-\eqref{eq:gaussian-bounds} gives $G_{R-1}/G_R=O(2^{-R/2})$.
-The full preimage of a full-projecting $U$ contains $K$. Its projection
-to each factor therefore contains the specified kernel and surjects
-onto the quotient, so equals that factor. Different $U$ give different
-full preimages.
+If $H\geq K$ is a subdirect product, its image $U\leq V$ is full, and
+$H$ is the preimage of $U$. Conversely, let $U$ be full and let $H$ be
+its preimage. The projection of $H$ to $U_i$ contains the kernel
+$U_i\cap K$ and maps onto $U_i/(U_i\cap K)$, so it is $U_i$. A subspace
+that is not full lies in the preimage of a hyperplane of one of the
+$r\leq m$ quotients $U_i/(U_i\cap K)$, each of dimension at most four.
+There are at most $15r$ such preimages, each a hyperplane of $V$
+containing $G_{m-1}$ subspaces, and $G_{m-1}/G_m=O(2^{-m/2})$.
 \end{proof}
 
-\begin{lemma}[All lifts of a subspace]\label{lem:critical-lifts}
-Let $U\leq V$ have dimension $k$, and set
-$Q(U)=\langle q(u):u\in U\rangle\leq K$. Put
-$\mathcal A(U)=Q(U)^\perp\leq K^*$. The number of subgroups of $D$
-whose image is exactly $U$ is
+\begin{lemma}\label{lem:critical-lifts}
+Let $U\leq V$ have dimension $k$, let $Q(U)\leq K$ be the subspace
+spanned by $q(U)$, and let $\mathcal A(U)=Q(U)^\perp\leq K^*$. The
+number of subgroups of $D$ with image $U$ in $V$ is
 \begin{equation}\label{eq:critical-lifts}
  \sum_{B\leq\mathcal A(U)}2^{k\dim B}
- =\sum_{j=0}^{\dim\mathcal A(U)}
-       \gauss{\dim\mathcal A(U)}j2\,2^{kj}.
+ =\sum_{j=0}^{\dim\mathcal A(U)}\gauss{\dim\mathcal A(U)}j2\,2^{kj}.
 \end{equation}
-If $U$ is full-projecting, all these subgroups project onto the factors.
+If $U$ is full, all of these subgroups are subdirect products of $D$.
 \end{lemma}
+
 \begin{proof}
-For such a subgroup $H$, put $W=H\cap K$. Necessarily $q(U)\subseteq W$.
-Conversely every element of $\pi^{-1}(U)/W$ then has square one.
-Such a group is abelian, since $(xy)^{-1}=y^{-1}x^{-1}$ and every
-element is its own inverse; hence the quotient is elementary abelian.
-The subgroups with intersection $W$ are the complements to $K/W$ in
-this elementary abelian extension. They form a torsor under
-$\Hom(U,K/W)$ and number $2^{k\codim_K W}$. Annihilator duality
-$B=W^\perp$ gives \eqref{eq:critical-lifts}.
-Fullness follows again from Burnside's basis theorem on each factor.
+Let $H$ be such a subgroup, $\pi:D\to V$ the quotient map, and
+$W=H\cap K$. Then $q(U)\subseteq W$, since every square of an element of
+$H$ lies in $H\cap K$. Conversely, if $W\geq Q(U)$, every element of
+$\pi^{-1}(U)/W$ has order at most two, so $\pi^{-1}(U)/W$ is elementary
+abelian. The subgroups $H$ with $H\cap K=W$ and image $U$ are the
+complements of $K/W$ in $\pi^{-1}(U)/W$. They form a torsor under
+$\Hom(U,K/W)$, so there are $2^{k\codim_KW}$ of them. Writing
+$B=W^\perp$ gives~\eqref{eq:critical-lifts}. If $U$ is full, then $H$
+maps onto each $U_i/\Phi(U_i)$, so $H$ projects onto each $U_i$ by
+Burnside's basis theorem.
 \end{proof}
 
-\begin{lemma}[Quadratic realization]\label{lem:quadratic}
-Fix a quadratic form $Q$ on a binary vector space. If $q_0$ is a
-nonsingular plus-type form of dimension $h\in\{2,4\}$, the surjections
-$f$ satisfying $q_0\circ f=Q$ form either the empty set or a torsor for
-$O^+(h,2)$. In particular there are at most $72$ such maps.
+\begin{lemma}\label{lem:quadratic}
+Let $Q$ be a quadratic form on a vector space over $\F_2$, and let
+$q_0$ be a nonsingular quadratic form of plus type on $\F_2^h$, where
+$h\in\{2,4\}$. The surjective linear maps $f$ with $q_0\circ f=Q$ are
+either none or a single orbit under the orthogonal group $O^+(h,2)$,
+acting freely. In particular there are at most $72$ such maps.
 \end{lemma}
+
 \begin{proof}
-If a map exists, the radical of the polar form of $Q$ is exactly
-$\ker f$, since the target polar form is nonsingular and $f$ is onto.
-Thus every such map has the same kernel and induces an isometry from
-the same quotient to the target. Any two differ by a unique target
-isometry. The elementary orders are $|O^+(2,2)|=2$ and
-$|O^+(4,2)|=72$.
+If such an $f$ exists, then $\ker f$ is the radical of the polar form of
+$Q$, because the polar form of $q_0$ is nonsingular and $f$ is onto. So
+all such maps have the same kernel and induce isometries from the same
+quotient onto $(\F_2^h,q_0)$, and two of them differ by a unique element
+of $O^+(h,2)$. Finally $|O^+(2,2)|=2$ and $|O^+(4,2)|=72$.
 \end{proof}
 
-\begin{proposition}[Uniform exceptional-lift estimate]\label{prop:extra-lifts}
-Set $d=R/2-t\geq0$. For the fixed critical word, the total number of
-noncanonical full subgroups is $O(G_R2^{-d})$.
+\begin{proposition}\label{prop:extra-lifts}
+Let $\delta=m/2-t\geq0$. The number of subdirect products of $D$ that
+are not canonical is $O(G_m2^{-\delta})$, uniformly in $D$.
 \end{proposition}
-\begin{proof}
-Fix an $\ell$-space $B\leq K^*$, where $\ell\geq1$. The restrictions
-to $B$ of the nonabelian coordinate functionals span $B^*$; choose
-$\ell$ of them as a basis. These are the pivot coordinates. Count ordered maps $\F_2^k\to V$ which are injective
-and full on each coordinate and which satisfy $B\leq\mathcal A(U)$.
-Relations dual to the chosen basis isolate the pivot coordinates.
-Thus fixing the nonpivot maps fixes every pivot quadratic form jointly. Lemma~\ref{lem:quadratic} allows at most
-$72$ choices for its surjective coordinate map. Each pivot has target
-dimension at least two. Thus the ordered-map count is at most
-$72^\ell2^{(R-2\ell)k}$.
 
-Division by $|\GL(k,2)|$, compared with the unrestricted ordered
-injection count at least $\phi2^{Rk}$, gives
+\begin{proof}
+By Lemma~\ref{lem:critical-lifts}, a noncanonical subdirect product
+corresponds to a full subspace $U$ together with a subspace
+$B\leq\mathcal A(U)$ of dimension $\ell\geq1$. Fix $B\leq K^*$. The
+restrictions to $B$ of the coordinate functionals of the factors $D_8$
+and $2^{1+4}_+$ span $B^*$; choose $\ell$ of them forming a basis, and
+call the corresponding factors the pivots. We count ordered bases
+$(u_1,\ldots,u_k)$ of full subspaces $U$ with $B\leq\mathcal A(U)$, that is,
+injective linear maps $\F_2^k\to V$ that are full on every coordinate.
+The condition $B\leq\mathcal A(U)$ says that the quadratic forms on
+$\F_2^k$ obtained by composing with $q$ satisfy $\ell$ independent
+linear relations. Solving these relations for the pivots shows that,
+once the coordinates of the maps at the non-pivot factors are fixed, the
+quadratic form at each pivot is determined. Lemma~\ref{lem:quadratic}
+then leaves at most $72$ choices for the surjective coordinate map at each
+pivot. Each pivot has a quotient of dimension at least two, so the number
+of ordered maps is at most $72^\ell2^{(m-2\ell)k}$.
+
+Dividing by $|\GL_k(\F_2)|$ and comparing with the number of all
+injective linear maps $\F_2^k\to V$, which is at least $\varphi2^{mk}$,
+gives
 \[
- \#\{U:\dim U=k,\ B\leq\mathcal A(U),\ U\text{ full}\}
- \leq\phi^{-1}\gauss Rk2\,72^\ell2^{-2\ell k}.
+ \#\{U\text{ full}:\dim U=k,\ B\leq\mathcal A(U)\}
+ \leq\varphi^{-1}\gauss mk2\,72^\ell2^{-2\ell k}.
 \]
-There are at most $\phi^{-1}2^{\ell(t-\ell)}$ choices for $B$.
-Multiplying by its lift weight $2^{k\ell}$ in
-\eqref{eq:critical-lifts}, the exceptional mass at dimension $k$ is at
+There are at most $\varphi^{-1}2^{\ell(t-\ell)}$ choices of $B$, and each
+contributes the weight $2^{k\ell}$ of~\eqref{eq:critical-lifts}.
+Hence the number of noncanonical subdirect products with $\dim U=k$ is at
 most
-\begin{equation}\label{eq:exception-k}
- \phi^{-2}\gauss Rk2\sum_{\ell\geq1}
- 72^\ell2^{-\ell(k-t+\ell)}.
-\end{equation}
-Put $x=k-R/2$. Dividing by $G_R$ introduces a factor at most
-$C2^{-x^2}$ by \eqref{eq:gaussian-bounds}. The exponent depending on
-$x$ and $\ell$ becomes
 \[
- -x^2-\ell x-\ell d-\ell^2
- =-(x+\ell/2)^2-\ell d-3\ell^2/4.
+ \varphi^{-2}\gauss mk2\sum_{\ell\geq1}72^\ell2^{-\ell(k-t+\ell)}.
 \]
-The Gaussian sum over either lattice is uniformly bounded. Also,
+Put $x=k-m/2$. Dividing $\gauss mk2$ by $G_m$ introduces a factor at
+most $C2^{-x^2}$, by~\eqref{eq:gaussian-bounds}. The remaining exponent is
 \[
- \sum_{\ell\geq1}72^\ell2^{-3\ell^2/4}<\infty.
+ -x^2-\ell x-\ell\delta-\ell^2=-(x+\ell/2)^2-\ell\delta-3\ell^2/4.
 \]
-Since $d\geq0$, the result is $O(2^{-d})$.
+The sum of $2^{-(x+\ell/2)^2}$ over $x$ is bounded, and
+$\sum_{\ell\geq1}72^\ell2^{-3\ell^2/4}<\infty$. Since $\delta\geq0$, the
+total is $O(G_m2^{-\delta})$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:critical-intro}]
-Summing \eqref{eq:weights} over critical profiles of rank $R$ gives
-$n!c_R$ in even degree, because the two rank-two actions have combined
-weight $1/24+1/8=1/6$. The canonical count therefore supplies the main
-term, with the uniform error of Lemma~\ref{lem:canonical}.
-
-For multiplicities $(a,v,b,e)$ of the four actions,
+First let $n=2m$ be even. Let the product $D$ contain $k_1,k_2,k_3,k_4$
+factors $C_2$, $V_4$, $D_8$ and $2^{1+4}_+$, so that
+$m=k_1+2k_2+2k_3+4k_4$, $t=k_3+k_4$ and
+$\delta=m/2-t=k_1/2+k_2+k_4$. By~\eqref{eq:weights}, the number of
+ways to choose the orbits and their actions, summed over all
+$(k_1,\ldots,k_4)$, is
 \[
- R=a+2v+2b+4e,\quad t=b+e,\quad d=a/2+v+e.
+ n!\sum\frac{1}{2^{k_1}k_1!\;24^{k_2}k_2!\;8^{k_3}k_3!\;384^{k_4}k_4!}
+ =n!\,[x^m]\exp\Bigl(\frac x2+\frac{x^2}{24}+\frac{x^2}8+\frac{x^4}{384}\Bigr)
+ =n!\,c_m.
 \]
-Inserting the weight $2^{-d}$ of Proposition~\ref{prop:extra-lifts}
-changes the exponential generating polynomial to
-\begin{equation}\label{eq:tilde-P}
- \widetilde P(y)=\frac{y}{2\sqrt2}+\frac{7y^2}{48}
-                         +\frac{y^4}{768}.
-\end{equation}
-Write $\widetilde c_R=[y^R]e^{\widetilde P(y)}$ and use the original
-positive saddle $\rho=\rho_R$ from Section~\ref{sec:analysis}.
-Positivity and the independent saddle estimate of Theorem~\ref{thm:saddle}
-give
-\begin{equation}\label{eq:quartic-coefficient}
- \frac{\widetilde c_R}{c_R}
- \ll \sqrt R\exp\bigl(\widetilde P(\rho)-P(\rho)\bigr)
- \ll \sqrt R\,e^{-R/16}
- =O(2^{-R/32}).
-\end{equation}
-Indeed $\widetilde c_R\rho^R\leq e^{\widetilde P(\rho)}$,
-whereas $c_R\rho^R\gg e^{P(\rho)}/\sqrt R$.
-Also $\widetilde P(\rho)\leq P(\rho)-\rho^4/768$ and
-$\rho^4\geq48R$ for all sufficiently large $R$, by the saddle equation.
-The final bound absorbs the square-root factor. No second saddle estimate
-is needed; the rate is not optimized.
+By Lemma~\ref{lem:canonical}, the canonical subgroups number
+$n!\,c_m\,G_m(1+O(m2^{-m/2}))=L_n(1+O(m2^{-m/2}))$.
 
-In odd degree the fixed-point option contributes $c_R$. The natural
-$S_3$ option contributes $c_{R-1}/6$. Any subgroup full on its $S_3$
-coordinate and on the binary coordinates contains $A_3$ on the first
-coordinate alone: raise an element projecting to a $3$-cycle to a
-sufficiently large power of two. Quotienting this forced subgroup turns
-that coordinate into one elementary binary coordinate. Its full lift
-analysis is consequently the same one, with exceptional marker
-$y/(6\sqrt2)$. Apply \eqref{eq:quartic-coefficient} at ranks $R$ and
-$R-1$ and divide their positive weighted sum by $c_R+c_{R-1}/6$.
-The additional factor $1/\sqrt2$ only improves the bound, and the fixed
-shift changes the constant. This gives the same exponential conclusion.
-The two options have different actual orbit profiles and are disjoint.
+By Proposition~\ref{prop:extra-lifts}, the noncanonical subgroups number
+at most a constant times $n!\,G_m\widetilde c_m$, where
+$\widetilde c_m=[x^m]e^{\widetilde P(x)}$ is obtained by giving each
+factor the additional weight $2^{-\delta}$:
+\begin{equation}\label{eq:tilde-P}
+ \widetilde P(x)=\frac{x}{2\sqrt2}+\frac{x^2}{48}+\frac{x^2}{8}
+   +\frac{x^4}{768}
+ =\frac{x}{2\sqrt2}+\frac{7x^2}{48}+\frac{x^4}{768}.
+\end{equation}
+Let $\rho=\rho_m>0$ be the saddle point of Section~\ref{sec:analysis}.
+Since all coefficients are positive,
+$\widetilde c_m\rho^m\leq e^{\widetilde P(\rho)}$, while
+$c_m\rho^m\gg e^{P(\rho)}/\sqrt m$ by Theorem~\ref{thm:saddle}. Since
+$\widetilde P(\rho)\leq P(\rho)-\rho^4/768$ and $\rho^4\geq48m$ for large
+$m$, we obtain
+\begin{equation}\label{eq:quartic-coefficient}
+ \frac{\widetilde c_m}{c_m}\ll\sqrt m\,e^{\widetilde P(\rho)-P(\rho)}
+ \ll\sqrt m\,e^{-m/16}=O(2^{-m/32}).
+\end{equation}
+
+Now let $n=2m+1$ be odd. If the odd orbit is a fixed point, the
+argument above applies to the remaining $2m$ points and gives
+$n!\,c_mG_m(1+O(2^{-am}))$. Suppose the odd orbit has length three
+with action $S_3$, and let $H$ be a critical subgroup. An element of $H$
+whose projection to this orbit is a $3$-cycle has a power, of
+$2$-power exponent, that is a $3$-cycle on this orbit and the identity
+elsewhere. Hence $H$ contains the group $A_3$ on this orbit, and the
+subgroups $H$ correspond to the subdirect products of
+$C_2\times D$, where $C_2=S_3/A_3$ and $D$ is a product of critical
+actions on the other $2m-2$ points. This is the situation above with one
+additional factor $C_2$, of rank one, so the rank is again $m$. The number
+of choices of orbits and actions is $n!\,c_{m-1}/6$, and the same
+argument gives $n!\,G_m\,c_{m-1}(1+O(2^{-am}))/6$; the factor $2^{-\delta}$
+for the $S_3$ orbit is $2^{-1/2}$, which only helps. Adding the two
+cases gives $L_n(1+O(2^{-an}))$.
 \end{proof}

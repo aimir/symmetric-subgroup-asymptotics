@@ -1,0 +1,85 @@
+\section{Orbits that are \texorpdfstring{$2$}{2}-groups}\label{sec:binary}
+For $k\geq0$ let $F_k$ be the number of $2$-subgroups of $S_{2k}$ without
+fixed points, divided by $L_{2k}$, and let $E_k$ be the same normalized
+number restricted to subgroups with at least one noncritical orbit. Every
+critical subgroup of $S_{2k}$ is a $2$-group without fixed points, so
+\begin{equation}\label{eq:binary-partition}
+ F_k=C_{2k}+E_k.
+\end{equation}
+This section explains the proof of the following theorem; the proof
+itself is in Section~\ref{S-sec:binary-complete} of the supplement.
+
+\begin{theorem}\label{thm:binary-recurrence}
+There are nonnegative numbers $\eta_B(k)$ and $K_B(k,b)$, $0\leq b<2k$,
+and constants $a_B,C_B>0$, such that for all large $k$
+\begin{equation}\label{eq:proved-binary-recurrence}
+ E_k\leq\eta_B(k)+\sum_{b<2k}K_B(k,b)A_b,\qquad
+ \eta_B(k)+\sum_{b<2k}K_B(k,b)\leq C_B2^{-a_Bk}.
+\end{equation}
+\end{theorem}
+
+The difficulty is that a transitive $2$-group $U$ of degree $w$ has
+$d_2(U)\leq w/2$ (Lemma~\ref{lem:binary-permutation-rank}), and
+equality, which holds for the critical actions, is exactly the threshold
+at which the estimate~\eqref{eq:delta} stops being useful. So the margin
+by which a noncritical $2$-group action falls short of being critical
+must be extracted carefully. We distinguish orbits by their length.
+
+\paragraph{Orbits of length at least $64$.} Let $U$ be a transitive
+$2$-group of degree $w=2s$ and $N\lhd U$. Every transitive $2$-group
+preserves a system of blocks of size two, and as in
+Section~\ref{sec:nonbinary-alphabet} the quotient $U/N$ is an extension
+of a section $A$ of the permutation module $\F_2^s$ of the action $T$ on
+the blocks. For a $2$-group every simple module over $\F_2$ is trivial,
+so the relevant quantity is $\dim(A/C)^B$. The analogue of
+Theorem~\ref{thm:capacity-intro} for $2$-groups
+(Theorems~\ref{S-thm:binary32-capacity}
+and~\ref{S-thm:binary-large-capacity}, and
+Lemma~\ref{S-lem:binary-zero-cut} for $s\geq2048$) gives a subspace
+$C\leq A^B$ with
+\[
+ 2\dim C+4\dim(A/C)^B\leq\tfrac{15}{16}s\qquad(s\geq32),
+\]
+using Tracey's bound $B_a=\binom a{\lfloor a/2\rfloor}$ for the number of
+generators of submodules of the permutation module of a transitive
+$2$-group of degree $2^a$. By Proposition~\ref{prop:prefix} this gives
+the hypotheses of Theorem~\ref{thm:fusion} with $g\geq w/32$. To sum over
+all transitive $2$-groups of a given degree, we bound their number and the
+number of their normal subgroups by $2^{O(w^2/\sqrt{\log w})}$
+(Lemma~\ref{S-lem:binary-normal-heads}). Theorem~\ref{S-thm:binary-unbounded}
+then shows that the subgroups with an orbit of length at least $64$
+contribute an error term $2^{-\Omega(k^2)}$ and coefficients
+$2^{-\Omega(k)}$ on the numbers $F_j$, $j<k$, and hence on the $A_b$.
+
+\paragraph{Orbits of length $32$.} At $s=16$ the general bound is not
+strong enough. Theorem~\ref{S-thm:binary16-cover} replaces it by a joint
+choice of the subspace $C$ and of a permutation representation of $B$ of
+degree $8$ or $16$, which gives $g\geq2$.
+
+\paragraph{Orbits of length at most $16$.} There are finitely many
+transitive $2$-groups of degree at most $16$. For each of them and each
+of its normal subgroups $N$, a computer check
+(Lemma~\ref{S-lem:binary-finite-menu}) finds one of the following:
+a block system and subspace $C$ as above with $g>0$; a faithful
+permutation representation of $U/N$ of degree less than $w$; a bound
+for $|\Epi(J,U/N)|$ from the number of conjugacy classes of $J$; or an
+explicit identification of $U/N$ with a quotient of a product of
+actions in a fixed list $\mathcal A$. The completeness of the check is
+proved in Lemma~\ref{S-lem:binary-coverage}: every transitive $2$-group
+of degree $w$ is reached from a Sylow $2$-subgroup of $S_w$ by passing to
+transitive subgroups of index two, and every normal subgroup is reached
+from the trivial one by central extensions of order two. In the first
+three cases Theorem~\ref{thm:fusion} applies. The list $\mathcal A$
+consists of the four critical actions, the regular action of $C_4$, and
+twelve actions of degrees $8$ and $16$.
+
+\paragraph{The mixed family.} It remains to count the $2$-groups all of
+whose orbit actions lie in $\mathcal A$, with at least one noncritical
+orbit. These cannot be handled one orbit at a time, because $C_4$ and the
+twelve exceptional actions are too close to critical. Instead,
+Theorem~\ref{S-thm:binary-mixture} counts them together with the critical
+orbits, using joint estimates for subdirect products of critical groups
+with these actions (Theorem~\ref{S-thm:carrier-cross}). The result is that
+their normalized number is $2^{-\Omega(k)}$. Subgroups that were reduced to this family by
+the last case above are recovered from their images by the construction of
+Proposition~\ref{S-prop:transport}, so they are not overcounted.

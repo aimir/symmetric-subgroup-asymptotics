@@ -1,0 +1,168 @@
+\section{Outline of the proof}\label{sec:overview}
+This section explains the structure of the proof of
+Theorem~\ref{thm:main}. Precise statements are given in later sections.
+
+\subsection{Normalized counts}
+Put
+\[
+ A_n=\frac{s_n}{L_n},\qquad
+ C_n=\frac{\#\{\text{critical subgroups of }S_n\}}{L_n},\qquad
+ R_n=A_n-C_n\geq0.
+\]
+Theorem~\ref{thm:critical-intro} states that $C_n=1+O(2^{-an})$, so
+Theorem~\ref{thm:main} is equivalent to $R_n=O(2^{-cn})$: the
+noncritical subgroups are an exponentially small fraction of $L_n$.
+The main term grows like $2^{n^2/16}$, and the ratio of consecutive
+main terms behaves like a Gaussian. Lemma~\ref{lem:uniform-delta} shows
+that
+\begin{equation}\label{eq:overview-delta}
+ \Delta(n,b)=\frac{n!\,L_b}{b!\,L_n}
+ \leq2^{-wb/8-w^2/16+O(w\log n)}\qquad(n=b+w,\ w\text{ even}),
+\end{equation}
+with a similar bound for odd $w$.
+
+\subsection{Counting subgroups by one orbit}
+Every subgroup $H\leq S_n$ is a subdirect product of its actions on
+its orbits. Fix an orbit $O$ of $H$, of length $w$, let $U\leq\Sym(O)$
+be the action of $H$ on $O$, and let $J$ be the action of $H$ on the
+remaining $b=n-w$ points. By Goursat's lemma, $H$ is determined by $U$,
+$J$, the normal subgroup $N=H\cap U$ of $U$ and an epimorphism
+$J\to U/N$. So the number of possible $H$ with given $O$, $U$ and $J$
+is
+\[
+ Z_J(U)=\sum_{N\lhd U}|\Epi(J,U/N)|,
+\]
+the number of subdirect products of $U\times J$. There are
+$\binom nw\,w!/|N_{S_w}(U)|$ ways to choose an orbit of $w$ points
+together with a conjugate of $U$ on it. Hence the number of subgroups
+of $S_n$ with an orbit on which they act as a conjugate of $U$ is at most
+\[
+ \frac{n!}{b!\,|N_{S_w}(U)|}\sum_{J\leq S_b}Z_J(U).
+\]
+Divided by $L_n$, this is at most
+\begin{equation}\label{eq:overview-pointing}
+ \frac{\Delta(n,b)}{|N_{S_w}(U)|}\cdot
+ \frac{1}{L_b}\sum_{J\leq S_b}Z_J(U).
+\end{equation}
+If $Z_J(U)\leq z$ for every $J\leq S_b$, then~\eqref{eq:overview-pointing}
+is at most $\Delta(n,b)\,z\,A_b/|N_{S_w}(U)|$. By~\eqref{eq:overview-delta},
+this is exponentially small compared with $A_b$ as soon as
+$z\leq2^{(w/8-\delta)b}$ for some $\delta>0$. The question for each
+transitive action $U$ is therefore whether the number of ways to attach
+$U$ to a subgroup of $S_b$ grows more slowly than $2^{wb/8}$.
+
+For the critical actions it does not. For example $Z_J(C_2)=2^{d_2(J)}$,
+where $d_2(J)$ is the rank of the largest elementary abelian $2$-quotient
+of $J$; for a typical critical $J$ this is about $b/4=wb/8$. The same
+balance holds for the other three critical actions, and this is why
+they make up the main term.
+
+\subsection{Typical and exceptional complements}
+For most noncritical actions $U$ no uniform bound
+$Z_J(U)\leq2^{(w/8-\delta)b}$ holds, because a few groups $J$ have very
+many quotients. We handle these groups with moment bounds. Suppose that
+$Z_J(U)\leq D\,\Phi(J)\,2^{\lambda b}$ for some function $\Phi$ satisfying
+\[
+ \sum_{J\leq S_b}\Phi(J)^q\leq s_{b+qv}\qquad(q\geq1).
+\]
+Typically $\Phi(J)$ counts homomorphisms from $J$ to a fixed group $R$
+with a faithful action of degree $v$, and the moment bound holds because
+$q$ such homomorphisms can be encoded as a single subgroup of
+$S_{b+qv}$. We split the sum in~\eqref{eq:overview-pointing}
+according to whether $\Phi(J)\leq2^{\alpha b}$ for a suitable $\alpha$.
+The groups $J$ with $\Phi(J)\leq2^{\alpha b}$ give a term of the form
+$K(n,b)A_b$ with $K(n,b)$ exponentially small. The remaining groups are
+few: by the moment bound with $q$ proportional to $b$ and the coarse
+bound~\eqref{eq:coarse}, their contribution is $2^{-\Omega(n^2)}$.
+Theorems~\ref{thm:fusion} and~\ref{thm:finite-comparator} carry
+out this argument for a finite list of actions $U$, and
+Theorem~\ref{thm:parametric} for actions of growing degree.
+
+\subsection{The recurrence}
+Applying these estimates to every noncritical subgroup gives the
+following inequality (Theorem~\ref{thm:global-counting}): there are
+nonnegative numbers $\eta(n)$ and $K(n,b)$, for $b<n$, such that for all
+large $n$
+\begin{equation}\label{eq:overview-recurrence}
+ R_n\leq\eta(n)+\sum_{b<n}K(n,b)A_b,\qquad
+ \eta(n)+\sum_{b<n}K(n,b)\leq C2^{-an}.
+\end{equation}
+This is a recurrence for $A_n$, because $A_b=C_b+R_b$ with $b<n$. It
+implies Theorem~\ref{thm:main}.
+
+\begin{lemma}\label{lem:boundedness-first}
+Let $A_n=C_n+R_n$ with $C_n$ bounded and $R_n\geq0$, and suppose
+\eqref{eq:overview-recurrence} holds for $n\geq n_0$. Then $A_n$ is
+bounded, and $R_n=O(2^{-an})$.
+\end{lemma}
+
+\begin{proof}
+Choose $n_1\geq n_0$ such that $\sum_{b<n}K(n,b)\leq1/2$ and
+$\eta(n)\leq1$ for $n\geq n_1$, and let $M$ be at least $A_b$ for all
+$b<n_1$ and at least $2(1+\sup_nC_n)$. If $A_b\leq M$ for all $b<n$,
+where $n\geq n_1$, then $A_n\leq C_n+1+M/2\leq M$. By induction
+$A_n\leq M$ for all $n$. Substituting this bound
+into~\eqref{eq:overview-recurrence} gives $R_n\leq(1+M)C2^{-an}$.
+\end{proof}
+
+The recurrence is proved without assuming that $A_n$ is bounded; the
+bound is a consequence of the lemma. Combined with
+Theorem~\ref{thm:critical-intro}, the lemma gives
+$|A_n-1|\leq|C_n-1|+R_n=O(2^{-cn})$.
+
+\subsection{The three classes of orbits}
+To prove~\eqref{eq:overview-recurrence} we sort the noncritical
+subgroups by their orbit actions. Different classes of actions need
+different arguments.
+
+\paragraph{Actions that are not $2$-groups.}
+Consider the subgroups with an orbit on which they act neither as a
+$2$-group nor as one of the natural actions of $C_3$, $A_4$ and $S_3$ on
+three or four points. Theorem~\ref{thm:nonbinary-alphabet} shows that they
+contribute an exponentially small coefficient and a term $2^{-\Omega(n^2)}$
+to~\eqref{eq:overview-recurrence}. The proof goes through the primitive
+and imprimitive cases. The hardest actions are those with blocks of size
+two. If $U$ has such a block system with kernel $K$, then
+$K\leq C_2^{w/2}$ is a module for the action on the blocks, and the
+quotients of $U$ are extensions by sections of this module. The section
+bound of Theorem~\ref{thm:capacity-intro} shows that, apart from
+the rare groups $J$ described above, these extensions contribute at most
+$2^{(w/8-w/1536)b}$, provided that the action on the $w/2$ blocks is not
+a $2$-group and $w/2\geq24$ is even (Corollary~\ref{cor:pair-fusion}).
+The other actions are treated by explicit calculation, with computer
+assistance for a finite list of affine and pair actions.
+
+\paragraph{Orbits of length three and four.}
+Natural $C_3$ and $A_4$ orbits are handled directly, using the number of
+characters $J\to C_3$ and the cohomology of $A_4$
+(Theorem~\ref{thm:packets}). An orbit on which $H$ acts as $S_3$ behaves
+like an orbit of length two, since $S_3/A_3\cong C_2$.
+Section~\ref{sec:small-orbits} shows that, apart from the single $S_3$
+orbit or fixed point allowed for odd $n$, such orbits and fixed points
+cost an exponentially small factor (Theorem~\ref{thm:markers}).
+
+\paragraph{Orbits that are $2$-groups.}
+The remaining subgroups are $2$-groups, possibly together with $S_3$
+orbits and fixed points. Here the margin is smallest, since every
+transitive $2$-group of degree $w$ has an elementary abelian quotient of
+rank at most $w/2$ (Lemma~\ref{lem:binary-permutation-rank}), which is the
+critical value. Let $E_k$ be the normalized number of $2$-subgroups of
+$S_{2k}$ without fixed points that have a noncritical orbit.
+Theorem~\ref{thm:binary-recurrence} proves
+\[
+ E_k\leq\eta_B(k)+\sum_{b<2k}K_B(k,b)A_b
+\]
+with exponentially small $\eta_B$ and $K_B$. Orbits of length at
+least $64$ are handled by a version of the section bound for $2$-groups
+together with a count of the transitive $2$-groups. Orbits of length $32$
+need a finer analysis of degree-$16$ quotients. Orbits of length at
+most $16$ are handled by the finite certificates. All but a few small
+actions can be removed by the moment argument above. The remaining ones,
+regular $C_4$ and twelve actions of degrees $8$ and $16$, are counted
+together with the critical actions in one joint estimate
+(Section~\ref{S-sec:carrier-mixture}).
+
+\medskip
+Section~\ref{sec:assembly} combines these estimates
+into~\eqref{eq:overview-recurrence}, and Lemma~\ref{lem:boundedness-first}
+then proves Theorem~\ref{thm:main}.

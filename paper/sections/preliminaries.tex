@@ -1,0 +1,145 @@
+\section{Notation and preliminaries}\label{sec:prelim}
+
+\subsection{Conventions}
+Logarithms are to base $2$; $\ln$ is the natural logarithm. For integers
+$k\geq j\geq0$ the Gaussian binomial coefficient $\gauss kj2$ is the
+number of $j$-dimensional subspaces of $\F_2^k$, and
+$G_k=\sum_j\gauss kj2$ is the number of all subspaces.
+
+Let $J$ be a finite group. We write $\Hom(J,X)$ and $\Epi(J,X)$ for the
+sets of homomorphisms and epimorphisms from $J$ to a group $X$, $J'$ for
+the derived subgroup, $\Phi(J)$ for the Frattini subgroup and $O^2(J)$
+for the smallest normal subgroup with quotient a $2$-group. For a prime
+$p$,
+\[
+ d_p(J)=\dim_{\F_p}J/J'J^p=\dim_{\F_p}\Hom(J,\F_p)
+\]
+is the rank of the largest elementary abelian $p$-quotient of $J$. If
+$J$ is a $p$-group, then $d_p(J)$ is the minimal number of generators
+of $J$. For a normal subgroup $N$ of a finite group $A$, we write
+$d_A(N)$ for the minimal number of elements whose normal closure in $A$
+is $N$.
+
+For a group $B$ and a finite $\F_pB$-module $M$, $M^B$ is the space of
+fixed vectors, $\Soc M$ is the socle, and $m_X(M)$ is the multiplicity
+of a simple module $X$ in $\Soc M$. A section of $M$ is a quotient
+$K/D$ of submodules $D\leq K\leq M$.
+
+\paragraph{Permutation groups.} If $H\leq S_n$ and $O$ is an orbit of
+$H$, the action of $H$ on $O$ is the image of $H$ in $\Sym(O)$; it is a
+transitive group. For a transitive group $U\leq S_w$ we write $N(U)$ for
+its normalizer in $S_w$. The \emph{degree} of a transitive group is the
+number of points it acts on. A $2$-group action is \emph{critical} if it is
+one of the four actions in Table~\ref{tab:critical}. We use the natural
+actions of $C_3$ and $S_3$ on three points and of $A_4$ on four points.
+
+\paragraph{Subdirect products and Goursat's lemma.} A subgroup
+$H\leq X\times Y$ is a subdirect product if it projects onto both factors.
+Goursat's lemma states that the subdirect products of $X\times Y$
+correspond bijectively to the triples $(M,N,\theta)$ with $M\lhd X$,
+$N\lhd Y$ and $\theta:Y/N\to X/M$ an isomorphism; here $M=H\cap X$ and
+$N=H\cap Y$. Equivalently, a subdirect product is determined by
+$M=H\cap X$ and the epimorphism $Y\to X/M$, $y\mapsto xM$ for any
+$(x,y)\in H$. Hence the number of subdirect products of $X\times J$ is
+\begin{equation}\label{eq:Z}
+ Z_J(X)=\sum_{M\lhd X}|\Epi(J,X/M)|.
+\end{equation}
+The sum runs over all normal subgroups $M$ of $X$, including $M=X$,
+and over all epimorphisms, not over automorphism classes of them.
+
+\subsection{Labelled orbit data}
+Every subgroup $H\leq S_n$ is a subdirect product of its actions on its
+orbits. Fix transitive groups $U$ of degrees $w_U$ and multiplicities
+$m_U$ with $\sum_Um_Uw_U=n$. The number of ways to partition
+$\{1,\ldots,n\}$ into blocks, $m_U$ of them of size $w_U$, and to choose
+on each block of size $w_U$ a conjugate of the corresponding $U$ is
+\begin{equation}\label{eq:weights}
+ \frac{n!}{\prod_U|N(U)|^{m_U}\,m_U!}.
+\end{equation}
+Indeed, the partitions number $n!/\prod_U(w_U!)^{m_U}m_U!$, and a block
+of size $w$ carries $w!/|N(U)|$ conjugates of $U$. A subgroup whose
+actions on these blocks are the chosen ones determines the blocks and
+the actions, so these data are not overcounted.
+
+Fix a transitive $U\leq S_w$ and write $b=n-w$. Choosing a block of
+size $w$ and a conjugate of $U$ on it can be done in
+$n!/(b!\,|N(U)|)$ ways. Suppose that for each $J\leq S_b$ we have a bound
+$z_U(J)$ for the number of subgroups $H$ with a given orbit $O$, given
+action $U$ on $O$, and given action $J$ on the complement of $O$. By
+Goursat's lemma we may take $z_U(J)=Z_J(U)$. Then the number of subgroups
+of $S_n$ having an orbit with action conjugate to $U$, divided by $L_n$,
+is at most
+\begin{equation}\label{eq:pointing}
+ \frac{n!}{b!\,|N(U)|\,L_n}\sum_{J\leq S_b}z_U(J)
+ =\frac{\Delta(n,b)}{|N(U)|}\cdot\frac1{L_b}\sum_{J\leq S_b}z_U(J),
+ \qquad
+ \Delta(n,b)=\frac{n!\,L_b}{b!\,L_n}.
+\end{equation}
+In particular, if $z_U(J)\leq z$ for every $J\leq S_b$, the bound is
+\begin{equation}\label{eq:delta}
+ \frac{\Delta(n,b)\,z}{|N(U)|}\,A_b,\qquad A_b=\frac{s_b}{L_b}.
+\end{equation}
+We refer to this as \emph{distinguishing an orbit of type $U$}. The
+complement $J$ is an arbitrary subgroup of $S_b$; it contains all other
+orbits of $H$, with all their correlations.
+
+\subsection{The main term}
+Write $P(x)=x/2+x^2/6+x^4/384$, so that $\sum_kc_kx^k=e^{P(x)}$.
+Differentiating gives $(e^{P})'=P'e^P$, that is,
+\begin{equation}\label{eq:coefficient-recurrence}
+ kc_k=\frac12c_{k-1}+\frac13c_{k-2}+\frac1{96}c_{k-4}\qquad(k\geq1),
+\end{equation}
+with $c_j=0$ for $j<0$. All $c_k$ are positive, $c_{k-1}\leq2kc_k$,
+and hence $c_{k-h}\leq(2k)^hc_k$ for $0\leq h\leq k$.
+
+The product formula for Gaussian binomial coefficients gives
+\begin{equation}\label{eq:gaussian-bounds}
+ 2^{j(k-j)}\leq\gauss kj2\leq\varphi^{-1}2^{j(k-j)},\qquad
+ \varphi=\prod_{i\geq1}(1-2^{-i}),
+\end{equation}
+and therefore $G_k\asymp2^{\lfloor k^2/4\rfloor}$ and
+$G_{k-1}/G_k=O(2^{-k/2})$. Lemma~\ref{lem:Gaussian-asymptotic}
+gives the precise asymptotic.
+
+\begin{lemma}\label{lem:uniform-delta}
+Uniformly for $n=b+w$ with $w\geq1$,
+\begin{equation}\label{eq:uniform-delta}
+ \log\Delta(n,b)\leq-\frac{\lfloor w/2\rfloor b}{4}-\frac{w^2}{16}
+ +O\bigl(w\log(n+2)\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $k=\lfloor b/2\rfloor$ and $m=\lfloor n/2\rfloor$. By definition,
+$L_b/b!=G_kc_k'$ and $L_n/n!=G_mc_m''$, where $c_k'$ is $c_k$ or
+$c_k+c_{k-1}/6$, and similarly for $c_m''$. Thus
+$c_k'\leq(1+b/6)c_k$ and $c_m''\geq c_m$, while
+$c_k/c_m\leq(2m)^{m-k}$ with $m-k\leq(w+1)/2$. These factors contribute
+$O(w\log(n+2))$ to the logarithm. By~\eqref{eq:gaussian-bounds},
+$\log(G_k/G_m)=(k^2-m^2)/4+O(1)$. If $w$ is even then $m-k=w/2$ and
+$m+k\geq b+w/2-1$, so $(k^2-m^2)/4\leq-wb/8-w^2/16+w/8$. If $w$ is odd
+the same computation with $m-k\geq(w-1)/2$ gives
+$-(w-1)b/8-(w-1)^2/16+O(w)$.
+\end{proof}
+
+\subsection{Published results}
+Besides standard facts about finite groups and their cohomology
+(Goursat's lemma, Burnside's basis theorem, the inflation--restriction
+sequence and the classification of extensions by $H^2$), we use the
+following published results.
+\begin{enumerate}
+\item The upper bound in~\eqref{eq:coarse}, due to Roney-Dougal and
+Tracey~\cite{RoneyDougalTracey2025}. We use it only to show that certain
+sets of subgroups are negligible; we never use Theorem~\ref{thm:main} or
+its consequences for that purpose.
+\item The theorem of Kov\'acs and Praeger~\cite{KovacsPraeger1989}: if a
+Sylow $p$-subgroup of $G\leq S_b$ moves $m_p$ points, then the largest
+abelian $p$-quotient of $G$ has order at most $p^{m_p/p}$. In particular
+every elementary abelian $p$-section of a subgroup of $S_b$ has rank at
+most $b/p$, and $d_2(J)\leq b/2$ for $J\leq S_b$.
+\item Tracey's bounds~\cite{Tracey2018} for the number of generators of
+submodules of permutation modules, used in Section~\ref{sec:capacity}.
+\end{enumerate}
+Further results, used in specific cases, are cited where they are used.
+The file \texttt{provenance/LITERATURE.md} in the accompanying repository
+lists every published input with its exact statement and location.
