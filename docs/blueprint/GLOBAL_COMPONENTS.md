@@ -73,4 +73,6 @@ Lemmas S1.1 and S1.2 reduce this to a bound for the number of certificates
 and for each constant $D_\sigma$. Proposition S1.4 shows how certificates from
 an earlier case and certificates from the section bound are combined.
 The subgroups are assigned to the first applicable case of a fixed ordered
-list, so the families are disjoint.
+list, so the families are disjoint. Before the sum, Theorems S14.5 and S14.6
+remove the subgroups with exactly one $C_3$ orbit and those whose remaining
+violating orbits all have length three, so the sum starts at degree four.

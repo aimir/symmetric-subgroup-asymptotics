@@ -4,7 +4,7 @@ For $N\lhd A$ and a prime $p$, write
  h_{p,A}(N)=\dim_{\mathbb F_p}N/(N^p[N,A]),\qquad
  \rho_A(N)=h_{2,A}(N),\quad \delta_A(N)=h_{3,A}(N).
 \]
-The distinction between a relative head and the abelianization of an
+The distinction between a relative rank and the abelianization of an
 abstract isomorphic group is essential. For $B\leq C$ normal in $A$,
 the quotient word maps onto the corresponding quotient word downstairs;
 its kernel is an image of the head of $B$. Consequently
@@ -48,7 +48,7 @@ $H^q$ and its coordinate-kernel filtration give
  \qquad E_i\lhd H.
 \]
 If $H$ is not critical, induction suffices. In each critical action
-every proper normal subgroup has relative head at most $3m/8$:
+every proper normal subgroup has relative rank at most $3m/8$:
 for $C_2,V_4$ this is immediate; in $D_8$, squares and commutators
 kill its central involution in each proper noncentral normal subgroup;
 in $2^{1+4}_+$, every noncentral normal subgroup has commutator with $2^{1+4}_+$
@@ -225,99 +225,52 @@ $r$, primitive block component $R$, top $T$, and block kernel $K$,
 \end{equation}
 \end{lemma}
 \begin{proof}
-We first prove the strict relative-head tail directly from actual group
-orders. Write $E=\operatorname{Soc}(R)$ and $v_3(m)$ for the exponent
-of three in $m$. In the nonaffine case, the perfect socle contributes
-no ternary chief factor, so
-\[
- \delta_R(N)\leq v_3(|R/E|),\qquad
- |R/E|\leq a^k k!,\qquad \ell^k\leq r,
-\]
-where $E=S^k$, $\ell$ is the least proper subgroup index of $S$ and
-$a=|\operatorname{Out}(S)|$. The simple-index inequalities give
-$\ell\geq5$ and $a\leq3\log_2\ell$.
-For $34\leq r<1024$ there are at most four socle factors.
-For $k=1,3,4$ the head is at most $3,8,12$, respectively.
-For $k=2$ it is at most five when $\ell<27$; otherwise $r\geq729$
-and the bound eight suffices. Each gives $20\delta_R(N)<3r$.
+The primitive generator bound
+\cite[Theorem~1.1]{HoltRoneyDougal2013} gives
+$\delta_R(N)\leq\lfloor\log_2r\rfloor$; its exceptional natural
+$S_3$ case has zero relative $3$-rank. This proves the strict
+$3r/20$ bound for $r\geq34$: check $34\leq r\leq63$, and then
+use $20j<3\cdot2^j$ for $j\geq6$. The composition-length bound
+\cite[Theorem~1.3]{GlasbyPraegerRosaVerret2018} gives
+$a_3(R)\leq(8/3)\log_2r-4/3<3r/10$ for $r\geq45$.
+At $45$ this follows from $45^{16}<2^{89}$, and the difference
+is increasing thereafter.
 
-In the affine case $r=p^d$, the actual translation subgroup and
-faithful linear complement give
-\[
- \delta_R(N)+v_3(r)\leq v_3(|R|),\qquad
- |R|\mid r\prod_{i=0}^{d-1}(p^d-p^i).
-\]
-For prime $r\geq34$, this bounds the head by $\lfloor\log_2r\rfloor$,
-which is strictly below $3r/20$. For composite $34\leq r<1024$,
-necessarily $p<32$ and $2\leq d<10$. Integer arithmetic on these
-prime-power parameters verifies the strict inequality; no action
-catalogue or normal-subgroup census is involved.
-For either structure and $r\geq1024$, putting
-$L=\lfloor\log_2r\rfloor+1$ gives
-$\delta_R(N)\leq L^2+2L$. The elementary dyadic inequality
-$20(L^2+2L)<3r$ completes the tail. Thus no ordinary primitive
-normal-generator theorem is needed. The chief-weight tail is also obtained
-from the same original orders. In the nonaffine case only the full-socle
-quotient contributes ternary weight, and the preceding bound gives
-$20a_3(R)<3r$ from degree $34$. In the affine case every original chief
-series satisfies
-\[
- a_3(R)\leq v_3\!\left(p^d\prod_{i=0}^{d-1}(p^d-p^i)\right),\qquad r=p^d.
-\]
-For $45\leq r<1024$, prime degree is treated directly and the composite
-cases have $p<32$, $2\leq d<10$; integer arithmetic verifies
-$10a_3(R)\leq3r$. For $r\geq1024$ the same dyadic quadratic-log estimate
-settles every original chief series. No primitive composition-length
-theorem is used.
+For the bounded range, put $E=\operatorname{Soc}(R)$, a minimal normal
+subgroup that is its own centralizer. The common kernel of the
+$R$-invariant homomorphisms $E\to\F_3$ is normal in $R$, so it is $1$ or
+$E$. If it is $E$, the relative $3$-rank of $E$ is zero. If it is $1$, then
+$R$ centralizes $E$, so $E=R$ is a $3$-group; a point stabilizer is
+maximal, of index three, so the degree is three. Thus outside degree
+three the relative $3$-rank of $E$ is zero.
 
-The alternative finite-row argument below gives a classical proof of the stated
-bounded-range assertions. The formal T1 route instead proves the strict
-head estimate away from degrees $10,12$ and pays their actual semisimple
-sectors separately; it does not require either catalogue correspondence.
-
-For the bounded strict-head range, put $E=\operatorname{Soc}(R)$.
-This is a minimal self-centralizing normal subgroup. Its relative
-ternary evaluation radical is $R$-normal, hence is either $1$ or $E$.
-In the latter case the relative ternary head of $E$ is zero. In the
-former case evaluation separates $E$; invariance then centralizes $E$,
-self-centralization gives $E=R$, and $R$ is a $3$-group. A point
-stabilizer is maximal in a primitive group, so its index is three.
-Thus this former case has degree three. Outside degree three the
-relative head of $E$ therefore vanishes.
-
-For any $N\triangleleft R$, minimality gives $N\cap E=1$ or $E$.
-The first alternative makes $N$ trivial by self-centralization. In the
-second, inflation--restriction bounds the relative head of $N$ by
-$v_3(|R/E|)$. The complete 253-row primitive alphabet in degrees
-$2$--$33$ records only the exact quotient order $|R/E|$; kernel-checked
-integer arithmetic verifies
+Let $N\lhd R$. By minimality $N\cap E$ is $1$ or $E$. In the first case $N$
+centralizes $E$, so $N=1$. In the second, the inflation--restriction
+sequence bounds the relative $3$-rank of $N$ by $v_3(|R/E|)$. For the 253
+primitive groups of degrees $2$ to $33$, a computer check of the orders
+$|R/E|$ verifies
 \[
  20v_3(|R/E|)<3r
 \]
-outside degrees $3,4,18$. Hence no primitive normal-subgroup census is
-used. Classification completeness and the socle correspondence
-use \cite{RoneyDougal2005Primitive,PrimGrp344}.
+outside degrees $3,4,18$. The completeness of this list and the
+identification of the socles use \cite{RoneyDougal2005Primitive,PrimGrp344}.
 
-For the bounded composition-weight statement, a stronger reduction avoids
-replaying the full composition series.  Among all 336 primitive actions
-through degree 44, the order bound
+For the bounded composition-weight statement, among the 336 primitive
+groups of degree at most $44$ the order bound
 \[
  a_3(R)\leq v_3(|R|)\leq 3r/10
 \]
 settles every nonnatural row in the required range.  The failures of the
 second inequality are exactly the natural $A_r$ and $S_r$ rows in degree
 $6$ and in degrees $10$ through $44$ (degree $9$ is excluded here).
-Their symbolic composition chains
-$1<A_r$ and $1<A_r<S_r$ show that every chosen chief series has ternary
-weight zero.  This alternative formal receipt is split into five disjoint degree chunks;
-the kernel checks all 336 exact group orders, their $3$-adic valuations,
-the applicable integer inequalities, the locator uniqueness within each
-chunk, and the total row count.  Classification completeness and the row
-correspondence again use \cite{RoneyDougal2005Primitive,PrimGrp344}.
+For these the composition series $1<A_r$ and $1<A_r<S_r$ have no factor
+of order three. The group orders and their $3$-adic valuations are checked
+by computer, and the completeness of the list again uses
+\cite{RoneyDougal2005Primitive,PrimGrp344}.
 The weaker $r/3$ assertion follows immediately, including the excluded
 degree-nine cases handled separately below.
 
-Here is the common ternary head bound used in the block argument.
+Here is the common bound for relative $3$-ranks used in the block argument.
 Write $s_3=3^t$. Restrict to a Sylow $3$-subgroup and decompose the
 original induced module by its double cosets, retaining the
 twisted fibre actions. Its orbit indices are $3^j$ with $j\geq t$,
@@ -346,7 +299,7 @@ conjugate block evaluations. These maps separate the block kernel.
 Each elementary layer is a submodule of the module induced
 from a block stabilizer. A ternary layer of fibre dimension $a_i$
 therefore contributes at most $a_iB(s)$; a layer at another prime
-has zero ternary head.
+has relative $3$-rank zero.
 
 For a nonabelian chief factor $Q$, each coordinate image of the
 corresponding layer is normal in the original quotient of $R$,
@@ -358,7 +311,7 @@ They give surjections onto simple perfect groups. Thus the original
 layer, including any proper subdirect correlations, is a subdirect
 product of simple perfect groups and is perfect: induct on the
 number of coordinates, whose successive kernels are either trivial
-or a full simple factor. Its ternary head is zero.
+or a full simple factor. Its relative $3$-rank is zero.
 
 Sum this single chain using \eqref{eq:relative-head-chain}.
 The relative second isomorphism theorem identifies the final top
@@ -432,7 +385,7 @@ $20\delta_A(N)>3w$, its action is one of the following:
 \item a transitive $3$-group of degree $9$ or $27$.
 \end{enumerate}
 This is a necessary list of actions, not a claim that all their normal
-pairs have high relative head.
+pairs have high relative rank.
 \end{theorem}
 \begin{proof}
 Primitive actions are covered by Lemma~\ref{lem:ternary-block}.
@@ -482,16 +435,16 @@ head recurrence forces both the primitive-fibre contribution and the
 normal top head to equal one.  A transitive three-point top is
 $C_3$ or $S_3$.  In the second case every permutation is conjugate to its
 inverse, so invariance sends each ternary character value to its negative;
-the relative ternary head is zero.  The rank-one top is therefore $C_3$.
+the relative $3$-rank is zero.  The rank-one top is therefore $C_3$.
 For the block kernel, the simultaneous fibre-sign map now gives the
 same dichotomy used below: a nontrivial sign annihilates its relative
-ternary head and would give $\delta_A(N)\leq1$, while trivial signs make the
+relative $3$-rank and would give $\delta_A(N)\leq1$, while trivial signs make the
 kernel a $3$-group.  Thus the whole degree-nine action is a $3$-group,
 without a finite order or action-list premise.
 
 At degree 27 the same recurrence removes an apparent choice of block
 orientation.  If $r$ is the primitive block size, $s$ the number of
-blocks, $d=\delta_A(N)$ and $t$ the relative head of the normal
+blocks, $d=\delta_A(N)$ and $t$ the relative rank of the normal
 top image, then the high inequality and the stability envelope give
 
 \[
@@ -512,8 +465,8 @@ subdirect correlation.  If $\epsilon$ is nontrivial, top transitivity
 makes each coordinate sign nontrivial.  Conjugation through that sign
 acts by inversion on the corresponding ternary coordinate.  Consequently
 every normal subgroup of $K_0$, including every proper
-nonabelian subdirect core, has zero relative ternary head.  The quotient
-$K/K_0$ is a $2$-group and has zero ternary head as well.  Restriction to the
+nonabelian subdirect core, has zero relative $3$-rank.  The quotient
+$K/K_0$ is a $2$-group and has relative $3$-rank zero as well.  Restriction to the
 kernel followed by the original top map now gives
 $\delta_A(N)\leq t=2$, contradicting $20d>81$.
 
@@ -531,7 +484,7 @@ the same quotient makes three divide the group order, while transitivity
 makes four divide it.  A subgroup of $S_4$ therefore has order twelve or
 twenty four.  The order-twelve subgroup has index two and is $A_4$; the
 order-twenty-four subgroup is $S_4$, where conjugacy to inverses again
-annihilates the relative ternary head.  Thus degree four is exactly the
+annihilates the relative $3$-rank.  Thus degree four is exactly the
 natural $A_4$ case.  The only genuinely residual bounded degrees are now
 $6$ and $12$.  This exhausts the final case and proves the theorem.
 \end{proof}

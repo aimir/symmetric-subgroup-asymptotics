@@ -123,39 +123,40 @@ corresponding certificate. Different conditions may use different
 certificates for the same action; only their combined weight
 in~\eqref{M-eq:parametric-menu-mass} matters.
 
-\begin{proposition}[Pre-$E_7$ case-or-cell transfer]
+\begin{proposition}[Summing over actions without a selected block system]
 \label{prop:pre-e7-owner-cell-transfer}
-Restrict the first-case action list to the non-$2$-group orbit actions that admit
-no selected $E_7$ pair frame.  On a Goursat kernel $N$, suppose either
-an earlier case bounds the surviving epimorphisms by the common quotient-map weight (as a quotient comparator does), or there is a reversible replacement and a retained-cell map as in
-Lemma~\ref{lem:retained-cell-incidence}, with flag set $A_N$, cell-fibre bound
-$L_N$, and
+Consider the transitive actions that are not $2$-groups and have no system
+of $s$ blocks of size two with $s\in\{24,32,48,64,96,128,192,256\}$. For
+each such action and each Goursat kernel $N$, suppose either that an
+earlier case bounds the number of epimorphisms by the number of quotient
+maps to a comparator $R$ (as in Theorem~\ref{M-thm:finite-comparator}), or
+that there is a reconstruction map as in
+Lemma~\ref{lem:retained-cell-incidence}, with flag set $A_N$ and fibre bound
+$L_N$ satisfying
 \[
  |A_N|L_N\leq C_N(b)2^{\eta b}.
 \]
-Give a covered Goursat kernel the extracted coefficient $2^{-\eta b}$ and an unowned
-Goursat kernel the coefficient $C_N(b)$.  Suppose each resulting normal-Goursat kernel
-sum, divided by its action normalizer, satisfies the uniform
-one-entry hypothesis of Lemma~\ref{lem:index-entry-menu-mass}, and the
-aggregation parameters satisfy the hypotheses of
-Theorem~\ref{M-thm:parametric}.  Then the exact pre-$E_7$ family has
-the bounds \eqref{M-eq:parametric-rates}.
+Give a Goursat kernel of the first kind the coefficient $2^{-\eta b}$, and
+one of the second kind the coefficient $C_N(b)$. Suppose that for each
+action the sum of these coefficients over its Goursat kernels, divided by
+$|N(U)|$, satisfies the hypothesis of Lemma~\ref{lem:index-entry-menu-mass},
+and that the parameters satisfy the hypotheses of
+Theorem~\ref{M-thm:parametric}. Then the subgroups having an orbit with
+one of these actions satisfy the bounds~\eqref{M-eq:parametric-rates}.
 \end{proposition}
+
 \begin{proof}
-On a covered Goursat kernel the direct case envelope bounds the surviving epimorphisms
-by the quotient-map weight.  Multiplication by the extracted common
-factor $2^{\eta b}$ cancels $2^{-\eta b}$, so this contribution has coefficient
-exactly one.  On every other Goursat kernel reversibility returns the retained-cell
-bound to the same original source and Goursat kernel, and
-Lemma~\ref{lem:retained-cell-incidence} gives coefficient
-$C_N(b)2^{\eta b}$.  Sum over the Goursat kernels before dividing by the
-action normalizer.  The transitive-subgroup theorem gives
-$2^{o(w^2)}$ labelled actions.  Passing to conjugacy classes and imposing the
-pre-$E_7$ restriction can only decrease their number, while the fixed
-first-case list adds only a constant factor.  Lemma~\ref{lem:index-entry-menu-mass}
-therefore supplies Lemma~\ref{lem:concrete-menu-mass}, which gives
-\eqref{M-eq:parametric-menu-mass}.  Theorem~\ref{M-thm:parametric} now applies to
-the restricted cover.
+On a Goursat kernel of the first kind, the earlier case bounds the
+epimorphisms by the number of quotient maps, and multiplying by
+$2^{\eta b}$ cancels the coefficient $2^{-\eta b}$. On a Goursat kernel of
+the second kind, Lemma~\ref{lem:retained-cell-incidence} gives the
+coefficient $C_N(b)2^{\eta b}$. Sum over the Goursat kernels and divide by
+$|N(U)|$. The number of transitive groups of degree $w$ is $2^{o(w^2)}$
+\cite{LucchiniMenegazzoMorigi2000}, and the list of earlier cases adds only
+a constant factor. Lemma~\ref{lem:index-entry-menu-mass} therefore gives
+the hypothesis of Lemma~\ref{lem:concrete-menu-mass}, which
+gives~\eqref{M-eq:parametric-menu-mass}, and Theorem~\ref{M-thm:parametric}
+applies.
 \end{proof}
 
 The case order in this proposition serves only to make the partition disjoint.  None of the local estimates needs the assertion that an
@@ -167,29 +168,22 @@ forming the local fusion cell.  The residual catch-all may therefore infer
 the absence of every family orbit without a separate precedence theorem.
 
 \subsection{Application in the proof of Theorem~\ref{M-thm:nonbinary-alphabet}}
-For the final insertion one may sharpen the source before applying the
-numerical aggregate.  Partition the outside family according as every orbit is a $2$-group, natural $S_3$, or one of the selected pair-frame actions.
-In the complementary, pre-insertion family choose one orbit witnessing
-failure of this alphabet and transport its action to the fixed conjugacy
-representative.  That representative cannot admit a selected pair frame:
-transporting such a frame back to the chosen orbit would contradict its
-defining failure.  Hence the earlier-case aggregate is required only on the
-restricted list of non-$2$-group action classes with no selected pair frame.
-The post-alphabet family is charged to the selected pair case separately,
-so the two families are disjoint.  The numerical
-insertion of the restricted row is
-Proposition~\ref{prop:pre-e7-owner-cell-transfer}: earlier-covered Goursat kernels keep
-coefficient one, while every rejected Goursat kernel retains its radical/transgression
-flag together with its Yoneda fibre, and the sum is
-certified by Lemma~\ref{lem:concrete-menu-mass}.
-
-The complete degree-three packet of
-Theorem~\ref{thm:complete-degree-three-packet} may likewise be removed before
-this last aggregate.  Partition the exact pre-$E_7$ residual according as
-every violating orbit has degree three.  Relabelling is a bijection, so the
-covered piece has exactly the normalized ratio bounded by that theorem.  In
-the complementary piece choose the certified non-three violation; its degree
-is at least four.  Thus the terminal case--cell aggregate begins at width
-four, where the only retained actions are the natural $A_4$ and $S_4$ actions
-and their checked rows.  Width three never re-enters as an unused numerical
-cell.
+The estimates of the case analysis are summed as follows; we use the
+violating orbits and the families $\mathcal R_n\supseteq\mathcal P_n$ of
+Section~\ref{sec:first-c1}. A subgroup with an orbit outside the list of
+Theorem~\ref{M-thm:nonbinary-alphabet} either has an orbit that is not a
+$2$-group and has a system of $s$ blocks of size two with
+$s\in\{24,32,48,64,96,128,192,256\}$, or has a violating orbit. The first
+family is covered by Corollary~\ref{M-cor:pair-fusion}. In the second, the
+subgroups in the family of Theorem~\ref{thm:c1-first} are covered by that
+theorem, and the rest form $\mathcal R_n$. Theorem~\ref{thm:complete-degree-three-packet}
+covers $\mathcal P_n$, and every subgroup in $\mathcal R_n\setminus\mathcal P_n$
+has a violating orbit of length at least four. Choose such an orbit. Its
+action has no block system of the kind above, so only the corresponding
+classes of actions enter the sum, and in degree four these are the natural
+actions of $A_4$ and $S_4$. Proposition~\ref{prop:pre-e7-owner-cell-transfer}
+sums their certificates: on a Goursat kernel covered by an earlier case the
+coefficient is one, on the other Goursat kernels the bound comes from
+Lemma~\ref{lem:retained-cell-incidence}, and Lemma~\ref{lem:concrete-menu-mass}
+bounds the total weight. Since the chosen orbit has length at least four,
+actions of degree three do not occur in this sum.

@@ -117,5 +117,10 @@ The subgroups with exactly one orbit with action $C_3$ and no orbit with
 action $A_4$ are bounded directly in Theorem S14.5. Its proof counts, for
 each subgroup $K$ of the complement, the characters $K \to C_3$ that admit a
 section, using the exact inverse-complement identity of Proposition S23.3.
-These subgroups are removed before the estimates for growing degree are
-summed in the proof of Theorem 7.2.
+In the proof of Theorem 7.2, these subgroups are removed before the estimates
+for growing degree are summed. So are the subgroups whose remaining violating
+orbits all have length three. A violating orbit is one whose action is not a
+2-group, not natural $S_3$, and has none of the block systems of size two
+covered by Corollary 7.1 (Section S14). These orbits of length three necessarily have action $C_3$
+(Theorem S14.6). The sum therefore starts at degree four, where the only
+remaining actions are the natural $A_4$ and $S_4$.
