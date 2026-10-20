@@ -2,7 +2,7 @@
 All characters in this section are complex irreducible characters. A
 faithful tuple means that the intersection of its kernels is trivial.
 Slots may contain the trivial character; this permits harmless padding.
-Binary-primary linear means every power-of-two order, rather than only
+A linear character of $2$-power order may have any order $2^j$, not only
 order two.
 
 \subsection{Faithful tuples from the socle}
@@ -18,7 +18,9 @@ intersection with $Q'$. Put
        \{1:\Soc(Q)\text{ has a nonabelian factor}\}\right),
  \qquad M_o=\max_{p\text{ odd}}m_p,
 \]
-with empty maxima zero.
+with empty maxima zero. We call $\lceil m/e_X\rceil$ the \emph{Schur
+demand} of a homogeneous module $X^m$; by the next theorem it is the number
+of general characters a faithful tuple needs on $X^m$.
 
 \begin{theorem}[Three-category feasibility]\label{thm:character-feasibility}
 A faithful tuple with $r$ slots for linear characters of $2$-power order, $l$
@@ -59,7 +61,7 @@ room. The functionals assigned to linear slots vanish on the entire
 intersection of the abelian socle with $Q'$. They extend first to its
 image in $Q^{\rm ab}$ and then to complex linear characters of
 $Q^{\rm ab}$, since a character of a subgroup of a finite abelian
-group extends to that group. For a binary-primary slot, extend inside
+group extends to that group. For a slot of $2$-power order, extend inside
 the $2$-component and take the trivial character on all odd
 components. Higher $2$-power roots may be necessary and are allowed.
 
@@ -83,7 +85,7 @@ of these cores, together with the extended linear kernels, trivial.
 The resulting tuple is faithful on $Q$.
 \end{proof}
 
-For the source costs below, the cheapest feasible profile is
+For the counting bounds below, the cheapest feasible profile is
 \begin{equation}\label{eq:cheapest-character-profile}
  t=T,\qquad l=\max(M_o-T,0),\qquad
  r=\max(m_2-\max(M_o,T),0).
@@ -153,20 +155,22 @@ onto kernel, and one factor $|\Aut Q|$ counts the maps.
 For a $p$-group target $F=J$ is already known and no anchor is needed.
 \end{proof}
 
-\begin{corollary}[Complete finite character entries]\label{cor:character-forward}
-Fix a finite list of actions $U$. For each $N\lhd U$
-choose one tuple or anchor certificate whose coefficient of $b$ in
-\eqref{eq:character-count} or \eqref{eq:anchor-count} is at most
-$h(w)/8-\delta$, where $w=\deg U$ and $\delta>0$ is common to the
-list. The subgroups with an accepted orbit satisfy a transfer estimate with zero error term.
+\begin{corollary}[Finite lists of actions]\label{cor:character-forward}
+Fix a finite list of transitive actions $U$. For each $N\lhd U$ choose a
+faithful tuple of characters of $U/N$, with or without an anchor, whose
+coefficient of $b$ in \eqref{eq:character-count} or
+\eqref{eq:anchor-count} is at most $\bar w/8-\delta$, where $w=\deg U$
+and $\delta>0$ is common to the list. Then the subgroups having an orbit
+with one of these actions satisfy a transfer estimate with zero error
+term.
 \end{corollary}
 \begin{proof}
-Sum the chosen bounds over the Goursat kernels of each $U$,
-always on the same complete $J$. Their fixed target constants have
-a finite sum $D_U$, so $Z_J(U)\leq D_U2^{(h(w)/8-\delta)b}$.
-The contribution of the typical complements to the coefficients is
-$\Delta(n,b)\sum_{\deg U=n-b}D_U2^{(h(w)/8-\delta)b}/|N(U)|$.
+Sum the chosen bounds over the normal subgroups of each $U$,
+using~\eqref{M-eq:Z}. Their constants have a finite sum $D_U$, so
+$Z_J(U)\leq D_U2^{(\bar w/8-\delta)b}$. Distinguishing an orbit gives the
+coefficient
+$\Delta(n,b)\sum_{\deg U=n-b}D_U2^{(\bar w/8-\delta)b}/|N(U)|$.
 By Lemma~\ref{M-lem:uniform-delta} its logarithm is at most
 $-\delta b+O_W(\log(n+2))$, and $b\geq n-W$ for a fixed width cap
-$W$. The complete finite sum is exponentially small.
+$W$. So the coefficients are exponentially small.
 \end{proof}

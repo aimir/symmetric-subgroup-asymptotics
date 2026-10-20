@@ -1,0 +1,99 @@
+\subsection{Uniform bounds used in the formal proof}
+\label{subsec:pair-uniform}
+Proposition~\ref{prop:six-pairs} and
+Theorem~\ref{thm:degree-sixteen-nonbinary} rely on computer searches over
+the $182$ pair actions with six pairs and the $527$ transitive groups of
+degree sixteen that are not $2$-groups. The formal proof described in
+Section~\ref{M-sec:intro} avoids these searches, and many of those behind
+Lemma~\ref{lem:small-pair-data}, by the uniform bounds below. They are
+not used elsewhere in this paper, so we state them without proof. The
+proofs are in the Lean development; \texttt{formal/README.md} lists the
+corresponding modules, for instance
+\texttt{SixPairActualCompleteRepresentativeSource} for six pairs and
+\texttt{PairedEightActualRepresentativeSource} for eight pairs. They
+combine the bounds of Section~\ref{subsec:pair-generators} with elementary
+bounds for the normal generators of products, affine groups, coprime
+extensions and wreath products, and with the rank tail of
+Lemma~\ref{lem:complete-binary-rank-tail}.
+
+Throughout, $r_b=\lceil b/100\rceil$, $t_b=\lceil b/200\rceil$, and
+$M_4(b,t)$ is the moment of Section~\ref{sec:cyclic-moment}.
+
+\begin{proposition}[Six pairs]\label{prop:uniform-six-pair-source}
+Let $U\leq S_{12}$ be a pair action with six pairs whose top is
+imprimitive. Then
+\[
+ \sum_{J\leq S_b}Z_J(U)\leq 2^{490}2^{43b/30}s_b
+ +2^{256}(b!)^{736}2^{-51br_b/200}s_{b+2r_b}.
+\]
+\end{proposition}
+Pair actions with six pairs and primitive top are covered by the bounds
+for primitive actions in Sections~\ref{sec:primitive-compression}
+and~\ref{sec:primitive-consumers}.
+
+\begin{proposition}[Eight pairs]\label{prop:uniform-eight-pair-source}
+Let $U\leq S_{16}$ be a pair action with eight pairs that is not a
+$2$-group. Then
+\[
+ \sum_{J\leq S_b}Z_J(U)\leq 2^{1216}2^{31b/16}s_b
+ +2^{576}(b!)^{65560}2^{-51br_b/200}s_{b+2r_b}.
+\]
+\end{proposition}
+
+\begin{proposition}[Central extensions of $C_3$ and $S_3$]
+\label{prop:cubic-central-source}
+Let $U$ be a finite group with a surjection onto $T=C_3$ or $S_3$, with
+kernel $K$. Let $a:K\to(\F_4,+)^d$ be a homomorphism whose kernel $Z$ is
+central in $U$ and embeds in $C_2^c$, where $c,d\leq3$, and suppose that
+an element of $U$ mapping to an element of order three acts on $a(K)$ by
+multiplication by a primitive cube root of unity. Then
+\[
+ \sum_{J\leq S_b}Z_J(U)\leq 2^{512}2^{381b/192}s_b
+ +2^{256}(b!)^{e}2^{-51br_b/200}s_{b+2r_b},
+\]
+with $e=19$ if $T=C_3$ and $e=22$ if $T=S_3$. If instead $Z$ embeds in
+$C_4^c$, with $K$ possibly nonabelian, then
+\[
+ \sum_{J\leq S_b}Z_J(U)\leq 2^{512}2^{381b/192}s_b
+ +2^{256}(b!)^7 2^{-51br_b/200}s_{b+2r_b}
+ +2^{256}(b!)^{22}2^{-51bt_b/200}M_4(b,t_b).
+\]
+Suppose $U$ acts transitively on sixteen points and put $n=b+16$. After
+multiplication by the factor $\Delta(n,b)/(|N(U)|\,L_b)$ for
+distinguishing an orbit, the terms other than the first are
+$O(2^{-b^2/50000})$ in the first case and $O(2^{-b^2/100000})$ in the
+second.
+\end{proposition}
+
+\begin{proposition}[Three blocks of size four]
+\label{prop:three-block-sources}
+Let $U$ be a pair action with six pairs that acts transitively on three
+blocks of size four, each consisting of two pairs, and let $D$ be its
+kernel on the three blocks. If $D=D_8^3$, then
+\[
+ \sum_{J\leq S_b}Z_J(U)\leq 2^{289}2^{43b/30}s_b
+       +2^{81}(b!)^{15}2^{-51br_b/200}s_{b+2r_b}.
+\]
+If $|D|\leq8$, then
+\[
+ \sum_{J\leq S_b}Z_J(U)\leq 2^{100}2^{43b/30}s_b
+       +2^{36}(b!)^{12}2^{-51br_b/200}s_{b+2r_b}.
+\]
+\end{proposition}
+
+\begin{lemma}[Monolithic groups]\label{lem:monolithic-quotient-reduction}
+If $Z\lhd G$ is contained in every nontrivial normal subgroup of $G$, then
+$Z_J(G)\leq|\Epi(J,G)|+Z_J(G/Z)$ for every finite group $J$.
+\end{lemma}
+\begin{proof}
+The term $N=1$ of~\eqref{M-eq:Z} is $|\Epi(J,G)|$, and the other normal
+subgroups contain $Z$ and correspond to the normal subgroups of $G/Z$.
+\end{proof}
+
+\begin{corollary}[The group $16T1542$]\label{cor:literal-1542-source}
+For the transitive group $G=16T1542$ of degree sixteen,
+\[
+ \sum_{J\leq S_b}Z_J(G)\leq 2^{322}2^{381b/192}s_b
+       +2^{256}(b!)^{19}2^{-51br_b/200}s_{b+2r_b}.
+\]
+\end{corollary}
