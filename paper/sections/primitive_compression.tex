@@ -1,9 +1,14 @@
 \section{Primitive blocks with nonabelian socle}
 \label{sec:primitive-compression}
+This section treats the transitive actions in which a block stabilizer
+acts on its block as a primitive group with nonabelian socle (including
+primitive actions, with a single block). For these, the quotient by a
+semisimple normal subgroup has a faithful action of at most half the
+degree, and Theorem~\ref{M-thm:parametric} applies.
 
-\begin{lemma}[Degree forms of a primitive socle]
+\begin{lemma}[Degrees of primitive groups with nonabelian socle]
 \label{lem:simple-power-index}
-Let a nonaffine primitive group of degree $r$ have full socle $S^a$,
+Let a primitive group of degree $r$ that is not affine have socle $S^a$,
 where $S$ is nonabelian simple and $\ell$ is its least proper subgroup
 index. Then either $r=[S:H]^a$ for a proper subgroup $H<S$, or
 $r=|S|^d$ with $a\leq2d$. In particular, $\ell\geq5$ and
@@ -25,10 +30,10 @@ In the second, use $\ell^2<|S|$ from
 to obtain $\ell^a\leq\ell^{2d}\leq|S|^d=r$.
 \end{proof}
 
-\begin{theorem}[Primitive compression]\label{thm:primitive-compression}
-If $L\leq S_r$ is nonaffine primitive, its socle $E$ is semisimple
-and $L/E$ has a specified faithful action of positive degree $u$
-with $2u\leq h(r)$. Apart from the O'Nan--Scott theorem, the proof
+\begin{theorem}[Quotients by the socle]\label{thm:primitive-compression}
+If $L\leq S_r$ is primitive and not affine, its socle $E$ is semisimple
+and $L/E$ has a faithful action of positive degree $u$ with
+$2u\leq\bar r$. Apart from the O'Nan--Scott theorem, the proof
 uses the classification of primitive groups only in degrees
 $5\leq r\leq29$.
 \end{theorem}
@@ -57,33 +62,26 @@ $12\log\ell\leq\ell^2$. Increasing $a$ multiplies the right side
 by at least five and the left side by at most $3/2$.
 For $a=1,\ell\geq30$, use $6\log\ell\leq\ell$ instead.
 
-In the remaining almost simple case, failure of the regular action
-of the quotient to have $2|L/E|\leq r$ would imply
-$r<2|L/E|\leq6\log\ell<30$. The finite primitive certificate
-therefore checks precisely the required bounded range. Its complete
-degree-$5$--$29$ primitive alphabet has 116 simple nonabelian socles;
-each records the exact action and socle orders, checks their factorization
-$|L|=q|E|$, and verifies $2q\leq r$.  The published primitive-catalogue
-correspondence identifies the action and its socle with one
-of these rows.  Lagrange's theorem then gives $q=|L/E|$.  The structural primitive profile has already retained
-the socle, its semisimple chart, and a faithful action of
-$L/E$ of degree $q$, so the finite bounded step does not construct a
-second quotient map or reidentify its kernel.  Completeness is relative
-to the stated primitive classification
-\cite{RoneyDougal2005Primitive,PrimGrp344}; the four nonsimple
-nonaffine socles in this range are covered by the preceding argument.
-Thus $2u\leq r$, and parity gives $2u\leq h(r)$.
+In the remaining case $a=1$ and $\ell<30$, use the regular action of
+$L/E$, of degree $|L/E|\leq q$. If $2|L/E|>r$, then $r<2q\leq6\log\ell<30$,
+so it suffices to check $2|L/E|\leq r$ for the primitive groups of degrees
+$5$ to $29$ with nonabelian simple socle. There are $116$ of them
+\cite{RoneyDougal2005Primitive,PrimGrp344}; for each, a computer check of
+the orders of $L$ and $E$ gives $2|L/E|\leq r$. The four primitive
+groups in this range whose socle is a product of at least two simple
+groups are covered by the case $a\geq2$. Thus $2u\leq r$, and since $2u$ is
+even, $2u\leq\bar r$.
 \end{proof}
 
-\begin{theorem}[Complete semisimple compression]
+\begin{theorem}[Actions with a semisimple normal subgroup]
 \label{thm:semisimple-compression}
-Suppose a transitive $U\leq S_w$, $w\geq5$, has a normal
-semisimple subgroup $E$, possibly trivial, such that $U/E$ has a
-faithful action of degree $v_0\leq h(w)/2$. The family of
-these actions satisfies Theorem~\ref{M-thm:parametric}, with
-$\eta_U=0$ and $\rho=1/20$.
-Every action with a nonaffine primitive exact local component has
-such a certificate.
+Suppose a transitive $U\leq S_w$, $w\geq5$, has a normal subgroup $E$
+that is a product of nonabelian simple groups, possibly trivial, such
+that $U/E$ has a faithful action of degree $v_0\leq\bar w/2$. The family
+of these actions satisfies the hypotheses of Theorem~\ref{M-thm:parametric},
+with $\eta_U=0$ and $\rho=1/20$. Every transitive action in which a block
+stabilizer acts on its block as a primitive group that is not affine has
+such a normal subgroup.
 \end{theorem}
 \begin{proof}
 Write $E=\prod_iS_i$. Each $S_i$ is a subgroup of $S_w$.
@@ -94,23 +92,18 @@ at most $w$. Hence $d(S_i)\leq\log w$ by
 $|\operatorname{Aut}(S_i)|\leq|S_i|^{\log w}$.
 Since $\sum_i\log|S_i|\leq\log(w!)\leq w\log w$, the product in
 Lemma~\ref{lem:semisimple-fibre} has logarithm at most
-$Cw\log^2(w+b+1)$ for an absolute $C$. The reserve is
-$(h(w)-v_0)/8\geq h(w)/16\geq w/20$ for $w\geq5$.
-Theorem~\ref{M-thm:parametric} applies with $\beta=0$.
-Here Lemma~\ref{lem:semisimple-fibre} is applied to the sum over
-all Goursat kernels before the transfer.  Its single
-outer-factor product is therefore paid once.  Assigning that complete bound
-to every Goursat kernel and summing again would introduce a spurious normal-subgroup
-multiplicity and is not part of the estimate.
+$Cw\log^2(w+b+1)$ for an absolute $C$, and this bounds $D_U(b)$. The
+margin is $(\bar w-v_0)/8\geq\bar w/16\geq w/20$ for $w\geq5$, so
+Theorem~\ref{M-thm:parametric} applies. Note that
+Lemma~\ref{lem:semisimple-fibre} bounds the whole sum $Z_J(U)$ over the
+normal subgroups of $U$ at once.
 
-For a block system of size $r$ and count $s$, let $L$ be its exact
-primitive component and put $E_0=\operatorname{Soc}(L)$,
-$E=U\cap E_0^s$. Each coordinate projection of $E$ is normal in
-the exact $L$, and hence is a normal subproduct of $E_0$. The
-subdirect-product description of products of nonabelian simple groups
-makes $E$ semisimple, allowing proper diagonal and zero intersections.
-Moreover $U/E$ embeds into $(L/E_0)\wr T$, whose faithful action
-has degree $v_0=us$. Theorem~\ref{thm:primitive-compression} gives
-$2v_0\leq h(r)s\leq h(rs)$. This proves the last assertion,
-including primitive actions by taking $s=1$.
+For the last assertion, take a system of $s$ blocks of size $r$, let $L$
+be the action of a block stabilizer on its block, and put
+$E_0=\operatorname{Soc}(L)$ and $E=U\cap E_0^s$. Each coordinate projection
+of $E$ is normal in $L$, hence a product of some of the simple factors of
+$E_0$, so $E$ is a product of nonabelian simple groups. Moreover $U/E$
+embeds in $(L/E_0)\wr T$, which has a faithful action of degree $v_0=us$,
+and Theorem~\ref{thm:primitive-compression} gives
+$2v_0\leq\bar rs\leq\overline{rs}$. Primitive actions are the case $s=1$.
 \end{proof}

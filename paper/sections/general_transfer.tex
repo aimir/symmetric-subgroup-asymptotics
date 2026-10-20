@@ -1,11 +1,15 @@
-\section{Summing certificates over actions of growing degree}
+\section{Summing over actions of growing degree}
 \label{sec:general-transfer}
-This section supplies the summation step in the proof of
-Theorem~\ref{M-thm:nonbinary-alphabet}: the bound
-\eqref{M-eq:parametric-menu-mass} for the certificates of
-Theorem~\ref{M-thm:parametric}.
+Theorem~\ref{M-thm:parametric} needs two inputs for each family of
+actions: the bound~\eqref{M-eq:parametric-fibre} for each action, and the
+bound~\eqref{M-eq:parametric-menu-mass} for the total weight of the
+actions of each degree. This section gives sufficient conditions for both
+(Lemmas~\ref{lem:concrete-menu-mass}--\ref{lem:retained-cell-incidence})
+and combines them into the summation step of the proof of
+Theorem~\ref{M-thm:nonbinary-alphabet}
+(Proposition~\ref{prop:pre-e7-owner-cell-transfer}).
 
-\begin{lemma}[Concrete list-mass certificate]
+\begin{lemma}[A sufficient condition for the weight bound]
 \label{lem:concrete-menu-mass}
 Suppose $w_0\geq1$ and that, for every $\epsilon>0$, there are
 $B_\epsilon\geq0$ and $p_\epsilon\in\mathbb N$ such that, uniformly for
@@ -15,28 +19,21 @@ $w_0\leq w\leq n$,
        \frac{D_\sigma(n-w)}{|N(U_\sigma)|}
  \leq B_\epsilon(n+1)^{p_\epsilon}2^{\epsilon w^2}.
 \]
-Then the direct list bound \eqref{M-eq:parametric-menu-mass} holds.
+Then~\eqref{M-eq:parametric-menu-mass} holds.
 \end{lemma}
 \begin{proof}
-Given $\gamma>0$, take $\epsilon=\gamma/3$.  Eventually the fixed constant
-and the fixed polynomial are each at most $2^{\epsilon n}$.  Since
-$1\leq w\leq n$,
-\[
- 2\epsilon n+\epsilon w^2\leq\gamma wn.
-\]
-The threshold depends on $\gamma$, but is uniform in $w$ on the indicated
-triangle.
+Given $\gamma>0$, take $\epsilon=\gamma/3$. For large $n$ the constant and
+the polynomial are each at most $2^{\epsilon n}$, and since
+$1\leq w\leq n$, $2\epsilon n+\epsilon w^2\leq\gamma wn$. The threshold for
+$n$ depends on $\gamma$ but not on $w$.
 \end{proof}
 
-\begin{lemma}[Index--entry list aggregation]
+\begin{lemma}[Counting the actions]
 \label{lem:index-entry-menu-mass}
 Suppose that, for every $\epsilon>0$, there are constants
-$B_{1,\epsilon},B_{2,\epsilon}\geq0$ and
-$p_\epsilon\in\mathbb N$ such that
-\[
- |\Sigma_w|\leq B_{1,\epsilon}2^{\epsilon w^2}
-\]
-and, uniformly for $w_0\leq w\leq n$ and $\sigma\in\Sigma_w$,
+$B_{1,\epsilon},B_{2,\epsilon}\geq0$ and $p_\epsilon\in\mathbb N$ such that
+$|\Sigma_w|\leq B_{1,\epsilon}2^{\epsilon w^2}$ and, uniformly for
+$w_0\leq w\leq n$ and $\sigma\in\Sigma_w$,
 \[
  \frac{D_\sigma(n-w)}{|N(U_\sigma)|}
  \leq B_{2,\epsilon}(n+1)^{p_\epsilon}2^{\epsilon w^2}.
@@ -44,75 +41,48 @@ and, uniformly for $w_0\leq w\leq n$ and $\sigma\in\Sigma_w$,
 Then the hypothesis of Lemma~\ref{lem:concrete-menu-mass} holds.
 \end{lemma}
 \begin{proof}
-Apply the two hypotheses with $\epsilon/2$ and sum the common entry bound
-over $\Sigma_w$.  The constants multiply, the polynomial degree is unchanged,
-and the two width exponents add to $\epsilon w^2$.
+Apply both hypotheses with $\epsilon/2$ and sum the bound for one $\sigma$
+over $\Sigma_w$.
 \end{proof}
 
-\begin{lemma}[Retained-cell incidence]\label{lem:retained-cell-incidence}
-For a source $J$ and finite comparator $R$, put
-\[
- \mathcal Q_J(R)=\coprod_{N\lhd R}\Epi(J,R/N),
- \qquad |\mathcal Q_J(R)|=Z_J(R).
-\]
-Let $\mathcal E$ be a family of epimorphisms and
-let $A$ be a finite set of retained invariant flags.  If
-\[
- \kappa:\mathcal E\longrightarrow\mathcal Q_J(R)\times A
- \quad\hbox{has every fibre of size at most }L,
-\]
-then
+\begin{lemma}[Encoding by quotient maps]\label{lem:retained-cell-incidence}
+For a group $J$ and a finite group $R$, let $\mathcal Q_J(R)$ be the
+disjoint union of the sets $\Epi(J,R/N)$ over $N\lhd R$, so that
+$|\mathcal Q_J(R)|=Z_J(R)$ by~\eqref{M-eq:Z}. Let $\mathcal E$ and $A$ be
+finite sets and $\kappa:\mathcal E\to\mathcal Q_J(R)\times A$ a map whose
+fibres have at most $L$ elements. Then
 \begin{equation}\label{eq:retained-cell-incidence}
- |\mathcal E|\leq |A|LZ_J(R).
+ |\mathcal E|\leq |A|\,L\,Z_J(R).
 \end{equation}
-Consequently $|A|L\leq D(b)2^{\eta b}$ proves
-\eqref{M-eq:parametric-fibre}.  The same conclusion holds on the Goursat kernel whenever the transport reconstructs the original
-subgroup and acceptance is tested after that inverse reconstruction.
+In particular, if $\mathcal E$ is the set of subgroups counted by
+$Z_{J,\sigma}$ and $|A|L\leq D(b)2^{\eta b}$,
+then~\eqref{M-eq:parametric-fibre} holds.
 \end{lemma}
 \begin{proof}
-Partition $\mathcal E$ into the fibres of $\kappa$ and sum the bound $L$
-over the $Z_J(R)|A|$ possible cells.  Reversible transport is injective on
-the original Goursat kernel, preserves the exterior source $J$, and tests the
-same original acceptance predicate, so the transported family is a subset
-of $\mathcal E$ with no additional multiplicity.
-
-For the capacity input attached to an epimorphism
-$\delta:J\twoheadrightarrow Q$, use the pullback
-\[
- H_\delta=\{(u,j):\beta(u)=\delta(j)\}\leq U\times J.
-\]
-Both projections are full and its first Goursat kernel is exactly $\ker\beta$.
-Consequently the joint character, derived-normal, invariant-radical and
-restricted-transgression inequalities apply to this same $H_\delta$, even
-when it is a nonabelian proper subdirect product.  No direct-product
-replacement or separately maximized Goursat kernel is introduced before forming the
-retained cell.
-
-The subgroup $H_\delta$ also recovers $\delta$: surjectivity of $\beta$
-lets equality of two pullbacks be tested above every value of the common
-quotient.  Hence, for any preliminary comparator map $\kappa_0$, the exact
-cell
-\[
- \delta\longmapsto\bigl(\kappa_0(\delta),H_\delta\bigr)
-\]
-is injective and has fibres of size at most one.  A radical or restricted
-annihilator flag may replace $H_\delta$ only together with a proved bound for
-the fibres created by that coarsening; this bound is precisely the $L$ in
-\eqref{eq:retained-cell-incidence}.
-
-For the comparator--abelian-layer families one may take $Q=U/N$ itself.
-Fix a top $Q\twoheadrightarrow R/M$ and factor it through a tower of abelian
-kernel modules $A_\ell$.  At layer $\ell$, retain the value in the
-image of the restriction map.  Once the lower map and this value are fixed,
-the remaining lifts form a fibre of size at most
-$|B^1_\ell||H^1_\ell|$.  Thus the flags and fibres are charged jointly by
-\[
- \prod_\ell |\operatorname{im}(\mathrm{res}_\ell)|
- |A_\ell||H^1_\ell|,
-\]
-using $|B^1_\ell|\leq |A_\ell|$.  A single bound for this product gives the
-comparator envelope on the original quotient, without a change of group or a case-precedence hypothesis.
+Sum the bound $L$ over the $|A|\,Z_J(R)$ possible values of $\kappa$.
 \end{proof}
+
+In the applications the map $\kappa$ is built as follows. A subgroup in
+$\mathcal E$ with orbit action $U$ and complement $J$ corresponds to an
+epimorphism $\delta:J\to Q$ for a quotient $\beta:U\to Q$, and the
+subdirect product
+\[
+ H_\delta=\{(u,j):\beta(u)=\delta(j)\}\leq U\times J
+\]
+determines $\delta$, since $\beta$ is surjective. So bounds proved for
+subdirect products of $U\times J$, such as the character bounds and module
+bounds of the following sections, apply to $H_\delta$ itself, even when it
+is a nonabelian proper subdirect product, and for any preliminary map
+$\kappa_0$ the map $\delta\mapsto(\kappa_0(\delta),H_\delta)$ is injective.
+If $H_\delta$ is replaced by coarser data, such as a radical or an
+annihilator, the number of $\delta$ giving the same data has to be bounded,
+and that bound is the $L$ in~\eqref{eq:retained-cell-incidence}. When $Q$
+maps onto a quotient of $R$ through a series of abelian normal subgroups
+$A_\ell$, the lifts can be counted one layer at a time: once the map below
+layer $\ell$ and the value of the restriction at layer $\ell$ are fixed,
+the remaining lifts number at most $|B^1_\ell|\,|H^1_\ell|\leq
+|A_\ell|\,|H^1_\ell|$. So one may take for $A$ the product of the images of
+the restriction maps and $L=\prod_\ell|A_\ell|\,|H^1_\ell|$.
 
 The index sets $\Sigma_w$ in Theorem~\ref{M-thm:parametric} may contain
 the same action several times, with different certificates. This is used
@@ -121,24 +91,25 @@ subgroups, each invariant under conjugation, and assign each subgroup to
 the first condition it satisfies, together with an orbit carrying the
 corresponding certificate. Different conditions may use different
 certificates for the same action; only their combined weight
-in~\eqref{M-eq:parametric-menu-mass} matters.
+in~\eqref{M-eq:parametric-menu-mass} matters. No estimate uses the fact
+that a subgroup fails an earlier condition.
 
 \begin{proposition}[Summing over actions without a selected block system]
 \label{prop:pre-e7-owner-cell-transfer}
 Consider the transitive actions that are not $2$-groups and have no system
 of $s$ blocks of size two with $s\in\{24,32,48,64,96,128,192,256\}$. For
-each such action and each Goursat kernel $N$, suppose either that an
-earlier case bounds the number of epimorphisms by the number of quotient
-maps to a comparator $R$ (as in Theorem~\ref{M-thm:finite-comparator}), or
-that there is a reconstruction map as in
-Lemma~\ref{lem:retained-cell-incidence}, with flag set $A_N$ and fibre bound
-$L_N$ satisfying
+each such action $U$ and each $N\lhd U$, suppose either that an
+earlier case bounds the number of epimorphisms onto $U/N$ by the number
+of quotient maps to a group $R$ with a faithful action of smaller degree
+(as in Theorem~\ref{M-thm:finite-comparator}), or that there is a map
+$\kappa$ as in Lemma~\ref{lem:retained-cell-incidence}, with set $A_N$ and
+fibre bound $L_N$ satisfying
 \[
  |A_N|L_N\leq C_N(b)2^{\eta b}.
 \]
-Give a Goursat kernel of the first kind the coefficient $2^{-\eta b}$, and
+Give a normal subgroup of the first kind the coefficient $2^{-\eta b}$, and
 one of the second kind the coefficient $C_N(b)$. Suppose that for each
-action the sum of these coefficients over its Goursat kernels, divided by
+action the sum of these coefficients over its normal subgroups, divided by
 $|N(U)|$, satisfies the hypothesis of Lemma~\ref{lem:index-entry-menu-mass},
 and that the parameters satisfy the hypotheses of
 Theorem~\ref{M-thm:parametric}. Then the subgroups having an orbit with
@@ -146,11 +117,11 @@ one of these actions satisfy the bounds~\eqref{M-eq:parametric-rates}.
 \end{proposition}
 
 \begin{proof}
-On a Goursat kernel of the first kind, the earlier case bounds the
+For a normal subgroup of the first kind, the earlier case bounds the
 epimorphisms by the number of quotient maps, and multiplying by
-$2^{\eta b}$ cancels the coefficient $2^{-\eta b}$. On a Goursat kernel of
-the second kind, Lemma~\ref{lem:retained-cell-incidence} gives the
-coefficient $C_N(b)2^{\eta b}$. Sum over the Goursat kernels and divide by
+$2^{\eta b}$ cancels the coefficient $2^{-\eta b}$. For one of the second
+kind, Lemma~\ref{lem:retained-cell-incidence} gives the coefficient
+$C_N(b)2^{\eta b}$. Sum over the normal subgroups and divide by
 $|N(U)|$. The number of transitive groups of degree $w$ is $2^{o(w^2)}$
 \cite{LucchiniMenegazzoMorigi2000}, and the list of earlier cases adds only
 a constant factor. Lemma~\ref{lem:index-entry-menu-mass} therefore gives
@@ -158,14 +129,6 @@ the hypothesis of Lemma~\ref{lem:concrete-menu-mass}, which
 gives~\eqref{M-eq:parametric-menu-mass}, and Theorem~\ref{M-thm:parametric}
 applies.
 \end{proof}
-
-The case order in this proposition serves only to make the partition disjoint.  None of the local estimates needs the assertion that an
-earlier predicate failed: one may choose any valid certificate for the
-retained action class.  Formally, the family predicate says that such a
-certificate exists on an orbit.  Transporting that orbit under an
-ambient relabelling proves degree naturality, and the cover displays it before
-forming the local fusion cell.  The residual catch-all may therefore infer
-the absence of every family orbit without a separate precedence theorem.
 
 \subsection{Application in the proof of Theorem~\ref{M-thm:nonbinary-alphabet}}
 The estimates of the case analysis are summed as follows; we use the
@@ -182,8 +145,8 @@ has a violating orbit of length at least four. Choose such an orbit. Its
 action has no block system of the kind above, so only the corresponding
 classes of actions enter the sum, and in degree four these are the natural
 actions of $A_4$ and $S_4$. Proposition~\ref{prop:pre-e7-owner-cell-transfer}
-sums their certificates: on a Goursat kernel covered by an earlier case the
-coefficient is one, on the other Goursat kernels the bound comes from
+sums their certificates: for a normal subgroup covered by an earlier case
+the coefficient is one, and for the others the bound comes from
 Lemma~\ref{lem:retained-cell-incidence}, and Lemma~\ref{lem:concrete-menu-mass}
 bounds the total weight. Since the chosen orbit has length at least four,
 actions of degree three do not occur in this sum.
