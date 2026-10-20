@@ -55,7 +55,7 @@ $\log|U|\leq w/8$ give a transfer estimate with coefficients
  \sum_{\substack{[U]:\deg U=n-b\geq64\\\log|U|\leq(n-b)/8}}
  \frac{2^{(\log|U|)^2+(\log|U|)(b/2+1)}}{|N(U)|},
 \]
-with row at most $2\cdot2^{-n}$ eventually and zero scalar.
+with $\sum_bK(n,b)\leq2\cdot2^{-n}$ eventually and zero error term.
 In particular this covers every primitive affine action of
 degree at least $1024$.
 \end{theorem}
@@ -175,8 +175,8 @@ has $0<v<h(w)$ and $\eta<h(w)/8$. Their original kernels
 are $\Delta(n,n-w)$ times their respective fibre envelopes
 divided by $|N(U)|$. Apply Theorem~\ref{M-thm:finite-comparator}
 and take finite positive minima of these gaps. The pointwise
-classes have scalar zero. This proves row and scalar
-rates without assuming any normalized count is bounded.
+classes have zero error term. This proves the rates for the coefficients
+and the error term without assuming that any normalized count is bounded.
 \end{proof}
 
 \begin{proposition}[Natural symmetric-four and Frobenius-five actions]
@@ -209,7 +209,7 @@ including the exceptional cutoff, has quadratic exponent
  b^2/16+br/4+r^2/2-(r-1)3b/8+(\eta-3/8)b-n^2/16
  =-b^2/128+(r-b/8)^2/2+(\eta-5/8)b-25/16.
 \]
-The scalar includes exactly the original factor
+The error term includes exactly the factor
 $1/(20b!p_nG_{\lfloor n/2\rfloor})$ on the exceptional source sum.
 Its logarithmic normalization costs $O(n\log(n+2))$;
 the moment error is $o(n^2)$. Thus it is at most
@@ -347,14 +347,16 @@ The affine classification is that of
 \cite{RoneyDougalUnger2003Affine}; the representative conventions and
 cross-catalogue indexing are those of
 \cite{PrimGrp344,RoneyDougal2005Primitive}. These counts also follow from Lemma~\ref{lem:nonabelian-order-saving}:
-the degree-sixteen complements have alternating simple cores or projective quotients with alternating cores, and their exact orders leave
-at most two prime-factor charges. In particular the scalar $C_3$ in
-$\GL_2(4)$ is retained; no unique-minimal-normal claim is made there.
+the degree-sixteen complements have alternating simple normal subgroups,
+or quotients with alternating simple normal subgroups, and their orders
+leave room for at most two abelian composition factors. This includes the
+scalar subgroup $C_3$ of $\GL_2(4)$; the second case of the lemma does not
+require a unique minimal normal subgroup.
 At degree twenty-seven the determinant-one subgroup of $\GL_3(3)$ is
 simple of index two. The displayed bounds supply respectively exponent
 bounds $1/4,21/16,51/64$, all with gap greater than $1/4$.
-The catalogue completeness is used only at these three degrees;
-the other ranges were covered analytically.
+The completeness of the classification is used only in these three
+degrees; the other degrees are handled without it.
 
 Finally use the original pointed kernel
 \[
@@ -363,7 +365,7 @@ Finally use the original pointed kernel
                   2^{(\kappa(R)+\eta_U)b}}{|N(U)|}.
 \]
 The family is fixed and finite, so all target constants and
-polynomial exponents are fixed. Its row is
+polynomial exponents are fixed. Its coefficients sum to
 $O(n^D)2^{-n/4}\leq2^{-n/8}$ eventually.
 The full cocycle factor $A_U$ remains in this argument; it
 is not set equal to $|\F_p^d|$ for nonsoluble stabilizers.

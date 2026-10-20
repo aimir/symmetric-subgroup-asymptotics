@@ -189,26 +189,25 @@ The epimorphism estimate
 \]
 This is paid by the exact reserve
 $F(b,r)-F(b-w,r)=w(b-w)/8+wr/4+w^2/16$.
-To perform the induction without repeating a terminal cost, retain one
-ordering and the whole monotone chain of normal subgroups in
-each factor. If there are $t$ factors, each has order at most
+To avoid paying the final cost at every step of the induction, fix one
+ordering of the factors and, in each factor, the whole increasing chain
+of normal subgroups that occurs. If there are $t$ factors, each has order at most
 $2^C$, hence at most $2^{2^C}$ subgroups. A monotone chain is encoded
-by the entry time of each subgroup in its downward closure. The total history list therefore
-has size at most
+by the step at which each subgroup enters it. The number of such
+histories is therefore at most
 \[
  t!\,(t+1)^{2^{2^C}t}.
 \]
-For one fixed history, the priority of an excessive quotient depends
-only on the current normal subgroup and its original factor.
-Thus the same priority applies to every subgroup in that history,
-including its successive suffix projections. The decoder bounds
-each positive step by epimorphisms on that same suffix family; it does
-not introduce a fresh normal-subgroup list.
+For a fixed history, the choice of an excessive quotient depends only on
+the current normal subgroup and its factor. Thus the same choice applies
+to every subgroup with that history, including its successive projections
+onto the remaining factors. Each step is bounded by epimorphisms on the
+same family of projections; no new list of normal subgroups is needed.
 
 Keep the initial support bound $b$ fixed in the induction. Each positive
 step pays at most $A_C(b+r+2)^{k_C}$, in addition to its exact difference
-of $F$ values, for constants depending only on $C$. At the stopping
-leaf, the nonexcess estimate contributes
+of $F$ values, for constants depending only on $C$. When the induction
+stops, the estimate without excess contributes
 $T_C(b)=2^{O_C(b\log(b+2))}$ once. The vertical group at zero remaining
 degree contributes at most
 $\mathcal P(r)2^{F(0,r)}$. Hence the fixed-history bound is
@@ -216,9 +215,9 @@ $\mathcal P(r)2^{F(0,r)}$. Hence the fixed-history bound is
  \mathcal P(r)\,T_C(b)
        \bigl(A_C(b+r+2)^{k_C}\bigr)^t2^{F(b,r)}.
 \]
-The quadratic differences telescope. Summing the single history list,
-and using $t\leq b$, gives \eqref{eq:bounded-C4}. In particular neither
-the stopping cost nor $\mathcal P(r)$ is paid at every peel.
+The quadratic differences telescope. Summing over the histories, and
+using $t\leq b$, gives \eqref{eq:bounded-C4}. In particular neither the
+final cost nor $\mathcal P(r)$ is paid at every step.
 
 \subsection{Reduction to bounded orbits}
 \begin{proof}[Proof of Theorem~\ref{thm:C4-moment}]

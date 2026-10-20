@@ -5,7 +5,9 @@ This page summarizes the structure of the proof of the main theorem
 step is proved. Numbers like "Theorem 5.6" refer to the
 [paper](../../paper/main.tex), and numbers like "Theorem S19.4" to its
 [supplement](../../paper/supplement.tex). The [reading guide](MANUSCRIPT_ROUTE.md)
-suggests an order in which to read them.
+suggests an order in which to read them. The Lean proof has its own
+organization, described in
+[formal/README.md](../../formal/README.md#proof-organization).
 
 ## Notation
 

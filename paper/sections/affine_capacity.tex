@@ -51,9 +51,9 @@ With $h(w)=w-(w\bmod2)$, they satisfy
 \[
  \frac{h(w)-s}{8}-\eta_U\geq\frac{w}{8192}.
 \]
-Consequently all these actions form one complete transfer family
-with an exponentially small ordinary kernel row and a quadratically
-small scalar, uniformly in both the local degree and block count.
+Consequently all these actions together give a transfer estimate,
+with exponentially small coefficients and a quadratic-exponentially
+small error term, uniformly in the local degree and the number of blocks.
 \end{theorem}
 \begin{proof}
 Put $\gamma=(\log3)/3<53/100$, using $3^{100}<2^{159}$.
@@ -114,8 +114,8 @@ $w\geq14$. Choose one block and chief-series certificate per
 action class. Equation~\eqref{eq:affine-chief-fibre} retains
 $\beta_U=o(w^2)$ and $\log\Psi_U(b)\leq Cw\log^2(w+b+1)$.
 Theorem~\ref{M-thm:parametric} applies with
-$\rho=1/1024$ and $w_0=14$. In particular its kernel cells are eventually at most $2^{-wn/8192}$ and its
-scalar at most $2^{-n^2/8388608}$. The original action weight
+$\rho=1/1024$ and $w_0=14$. In particular its coefficients are eventually at most $2^{-wn/8192}$ and its
+error term at most $2^{-n^2/8388608}$. The normalizer weight
 and all quotient and extension data are those already present in
 \eqref{eq:affine-chief-fibre}.
 \end{proof}

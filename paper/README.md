@@ -31,7 +31,8 @@ a temporary directory; use `--build-dir` to keep them, and `--output` and
 
 The manuscript is a proof draft. The finite computations it relies on are
 described in its Appendix A and in [certificates/](../certificates/README.md).
-The whole argument, including these computations, has also been checked in
-Lean, assuming the published results listed in
-[formal/README.md](../formal/README.md#explicit-input-boundary); see the
-[top-level README](../README.md#status).
+The theorem has also been proved in Lean, assuming 50 published results that
+are listed with their sources in
+[formal/README.md](../formal/README.md#explicit-input-boundary). The
+introduction of the paper and the [top-level README](../README.md#status)
+describe what the formal proof covers.

@@ -21,8 +21,8 @@ intersection with $Q'$. Put
 with empty maxima zero.
 
 \begin{theorem}[Three-category feasibility]\label{thm:character-feasibility}
-A faithful tuple with $r$ binary-primary linear slots, $l$ unrestricted
-linear slots, and $t$ general irreducible slots exists if and only if
+A faithful tuple with $r$ slots for linear characters of $2$-power order, $l$
+unrestricted linear slots, and $t$ general irreducible slots exists if and only if
 \begin{equation}\label{eq:character-feasibility}
  t\geq T,\qquad l+t\geq M_o,\qquad r+l+t\geq m_2.
 \end{equation}
@@ -47,7 +47,7 @@ Thus they require the general slots. So does each derived-central
 direction, and a nonabelian socle factor requires at least one general
 slot. Each irreducible is scalar on a central elementary $p$-group,
 so a slot detects at most one independent central direction. A
-binary-primary linear character kills every odd central element.
+linear character of $2$-power order kills every odd central element.
 These facts prove necessity of \eqref{eq:character-feasibility}.
 
 For sufficiency, choose bases of each central $p$-socle adapted to its
@@ -90,7 +90,8 @@ For the source costs below, the cheapest feasible profile is
 \end{equation}
 Indeed replacing an unrestricted linear slot by a general one increases
 its coefficient from $(\log3)/3$ to $(\log5)/3$, and replacing a
-binary-primary linear slot by either type also increases its coefficient.
+slot for a linear character of $2$-power order by either type also
+increases its coefficient.
 For fixed $t$ choose the least feasible $l$ and then the least $r$;
 increasing $t$ cannot improve that cost.
 
@@ -106,7 +107,7 @@ for every $J\leq S_b$,
 For each onto kernel choose one epimorphism and inflate the fixed
 tuple. Its joint kernel is that original kernel, so distinct kernels
 give distinct ordered tuples of characters of the same $J$.
-There are at most $2^{b/2}$ binary-primary linear characters: a Sylow
+There are at most $2^{b/2}$ linear characters of $2$-power order: a Sylow
 $2$-subgroup of $J$ maps onto the $2$-component of $J^{\rm ab}$,
 and its abelianization has order at most $2^{b/2}$.
 The total number of linear characters is $|J^{\rm ab}|\leq3^{b/3}$
@@ -163,7 +164,7 @@ list. The subgroups with an accepted orbit satisfy a transfer estimate with zero
 Sum the chosen bounds over the Goursat kernels of each $U$,
 always on the same complete $J$. Their fixed target constants have
 a finite sum $D_U$, so $Z_J(U)\leq D_U2^{(h(w)/8-\delta)b}$.
-The pointed typical row is
+The contribution of the typical complements to the coefficients is
 $\Delta(n,b)\sum_{\deg U=n-b}D_U2^{(h(w)/8-\delta)b}/|N(U)|$.
 By Lemma~\ref{M-lem:uniform-delta} its logarithm is at most
 $-\delta b+O_W(\log(n+2))$, and $b\geq n-W$ for a fixed width cap

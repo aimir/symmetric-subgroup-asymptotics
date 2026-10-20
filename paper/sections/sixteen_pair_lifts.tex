@@ -4,7 +4,7 @@
 Suppose $U\to T\to S$ has degrees $32,16,8$, with both successive
 systems consisting of pairs and $S$ non-$2$-group. For every normal subgroup, the relative socle in the direct quartet kernel has
 Schur demand at most four. Every quotient of $U$ therefore admits a
-two-character general prefix with binary joint kernel and four
+two-character general prefix whose joint kernel is a $2$-group and four
 relative general positions.
 \end{lemma}
 \begin{proof}
@@ -40,7 +40,7 @@ vanishes. This proves \eqref{eq:coupled-eight}.
 Fix $N$ and put $A=FN/N$. Lift the trivial part of
 $\Soc(U/N)\cap A$ to $D\leq F$. Set $B=D\cap E$ and let
 $C\leq M_{16}$ be constant on the eight pairs of pair labels. The
-three $\F_2$-coordinate modules are
+three coordinate modules over $\F_2$ are
 \[
  K=\pi(D)\leq F/E\leq M_8,\quad
  W=(B+C)/C\leq M_8,\quad L=B\cap C\leq M_8.
@@ -61,7 +61,7 @@ nonabelian.
 
 \begin{lemma}[Quotients of a degree-eight group]
 \label{lem:eight-quotient-cover}
-Let $G\leq S_8$ be transitive. Every quotient which is non-$2$-group or
+Let $G\leq S_8$ be transitive. Every quotient which is not a $2$-group or
 nonabelian has faithful character cover at most two. An abelian
 $2$-group quotient has at most four faithful $\F_2$-linear positions.
 \end{lemma}
@@ -79,11 +79,11 @@ Here $d_P(S)=\dim S/(S^2[S,P])$ by
 Every Sylow $2$-subgroup of a transitive group of $2$-power degree is transitive, by the orbit--stabilizer inequality.
 
 We first show that $\dim A/(A^2[A,G])\leq2$ whenever $G/A$ is
-non-$2$-group. Otherwise, with $S=A\cap P$, the displayed result gives
+not a $2$-group. Otherwise, with $S=A\cap P$, the displayed result gives
 $[G:A]_2\leq2$. The Frattini normalizer $L=N_G(S)$ satisfies $G=AL$
 and is transitive on the original eight points: $S$ is transitive on
 each original $A$-orbit, and $L$ is transitive on their labels.
-The group $L/S$ is non-$2$-group with $2$-part of order at most two.
+The group $L/S$ is not a $2$-group, and its $2$-part has order at most two.
 It has a nontrivial normal odd subgroup. Indeed this is immediate
 for odd order; for order twice an odd number use the kernel of the
 sign of its regular permutation action. This subgroup survives in
@@ -101,7 +101,7 @@ orbits cover at least three such labels, giving at most $n/3$ orbits.
 Otherwise its local action on every $P_0$-orbit is nontrivial, by
 transitivity and conjugacy of complements. On a $2$-group orbit of
 size $d$, a prime-order odd element has at most $d/4$ fixed points.
-To verify this, its fixed points form one orbit of its centralizer in the $2$-group, by complement conjugacy in the point stabilizer in a $2$-group;
+To verify this, note that its fixed points form one orbit of its centralizer in $P_0$, by conjugacy of complements in the point stabilizers;
 thus their number is $2^c<d=2^a$. If its prime order is $q$, then
 $q\mid 2^a-2^c$, so $a-c\geq\operatorname{ord}_q(2)\geq2$.
 The element has at most $(d+(q-1)d/4)/q\leq d/2$ cycles.
@@ -115,7 +115,7 @@ For a non-$2$-group $Q=G/N$, take the preimage of
 $\Omega_1(Z(Q))_2$. The marked bound just proved gives central
 $2$-rank at most two. Every elementary $\F_2$-socle section has
 rank at most four by the Sylow-preimage form of Theorem 2.8;
-a nontrivial simple $\F_2$-modules has dimension at least two and
+a nontrivial simple $\F_2$-module has dimension at least two and
 therefore multiplicity at most two. All odd primary ranks are at
 most $\lfloor8/p\rfloor\leq2$, again using preimages, so
 Theorem~\ref{thm:character-feasibility} gives cover two.
@@ -207,7 +207,7 @@ of $\F_4^*$ on all four coordinates. The $R$ action is now
 transitive monomial over $\F_4$. Lemma~\ref{lem:small-monomial}
 bounds the multiplicity in each copy by two, again giving total
 Schur demand four. This orientation is applied to the same frame;
-it does not merge distinct binary types.
+it does not merge distinct simple $\F_2$-modules.
 
 For $L=S_4$ no natural type has Schur dimension one: such an image
 would be scalar and abelian, whereas faithfulness on $H$ would then
@@ -329,12 +329,12 @@ faithful character. If $\pi(N)\ne1$, it contains $A_s$ and
 $[E,A_s]\leq E\cap N$, using lifts from $N$ in the commutator.
 From the displayed submodule list, $[E,A_s]$ has codimension at most
 one in $E$. Since $T/\pi(N)$ has order at most two, $|Q|\leq4$.
-This is abelian binary and needs at most two full-order linear
+This is an abelian $2$-group and needs at most two full-order linear
 characters. The original extension was never assumed split.
 \end{proof}
 
 \begin{lemma}[The quartet source]\label{lem:actual-quartet-source}
-Let $T\leq S_{16}$ be non-$2$-group and transitive, preserving four specified
+Let $T\leq S_{16}$ be transitive and not a $2$-group, preserving four specified
 quartets. Either $T$ has a system of eight pairs, or every
 non-$2$-group quotient of $T$ has socle normal-generator bound two.
 The natural $\F_2$-module has uniform generator bound eight.
@@ -382,8 +382,8 @@ by a maximum, rather than adding them. This proves the asserted whole
 socle bound. The possible coarse orders $4,8,12,24$ exhaust the transitive four-point action, so this dispatch needs no sixteen-point
 catalogue.
 
-If $O=1$, a $2$-group $B$ would make $C$ binary by its injective sign
-map, and then make $T$ binary, a contradiction. Hence $A_4\leq B$.
+If $O=1$, a $2$-group $B$ would make $C$ a $2$-group by its injective sign
+map, and then make $T$ a $2$-group, a contradiction. Hence $A_4\leq B$.
 Either $C\to B$ is injective or its $2$-group kernel supplies an invariant
 nonzero line in each quartet. Translation along those four lines
 is an equivariant fixed-point-free involution, yielding the excluded pair
@@ -414,10 +414,9 @@ fixed projector. This gives $2^{8+3}$. In both calculations the retained
 top quotient and kernel section use the same normal denominator.
 \end{proof}
 
-\begin{theorem}[Complete sixteen-pair estimate]\label{thm:sixteen-pairs}
-All pair actions with sixteen pairs and non-$2$-group top have a
-complete exponentially small forward row and a quadratic-exponentially
-small scalar, with their original action weights.
+\begin{theorem}[Sixteen pairs]\label{thm:sixteen-pairs}
+The pair actions with sixteen pairs whose top is not a $2$-group
+give a transfer estimate.
 \end{theorem}
 \begin{proof}
 The minimal-block geometry of $T$ is exhaustive: $T$ is primitive,
@@ -458,8 +457,8 @@ pair-action order at most $2^{48}$, and there are at most $2^{2304}$
 Goursat kernels. The unchanged list envelope pays the typical constant since
 $16\cdot32\log^2(34+b)\geq5000$. The rank-tail square completion and
 the published coarse subgroup estimate absorb every fixed factorial
-power, leaving a quadratic deficit on the exceptional sum. Thus the same original
-width-thirty-two normalization gives the stated row and scalar.
+power, leaving a quadratic deficit on the exceptional sum. Thus the same normalization, for orbits of length thirty-two, gives
+the stated transfer estimate.
 The finitely many paired and primitive branches are combined with these
 two uniform sources. Point transports retain
 $|N(U)|=|N_{S_{32}}(U)|$ and every original pointing weight. The cover uses

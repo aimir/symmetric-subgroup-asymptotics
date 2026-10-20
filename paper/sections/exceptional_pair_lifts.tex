@@ -9,7 +9,7 @@ original $U$, unless another group is specified.
 
 \begin{lemma}[Relative socles and fixed prefixes]\label{lem:pair-relative}
 Let $F\lhd U$ be a $2$-group and $S=U/F$. Suppose that, for every
-$N\lhd U$, the multiplicity $m_X$ of each simple $\F_2$-modules $X$ in
+$N\lhd U$, the multiplicity $m_X$ of each simple $\F_2$-module $X$ in
 $\Soc(U/N)\cap FN/N$ satisfies $m_X\leq q e_X$, where
 $e_X=\dim_{\End_U X}X$. Suppose every quotient of $S$ has a faithful
 tuple of at most $k$ irreducible characters. Then every $Q=U/N$ has a
@@ -20,7 +20,7 @@ faithful tuple consisting of a $k$-character prefix with joint $2$-group kernel,
 \]
 If $Q$ is a $2$-group, the whole tuple can instead be counted in the known
 binary-source mode. If a specified top quotient has a faithful tuple of
-$r$ binary-primary linear characters, one may use those $r$ positions
+$r$ linear characters of $2$-power order, one may use those $r$ positions
 and the same $q$ relative general positions.
 For $F=E$, the relative hypothesis follows whenever every homogeneous
 section $X^m$ of $M_s$ satisfies $m\leq q e_X$.
@@ -28,7 +28,7 @@ section $X^m$ of $M_s$ satisfies $m\leq q e_X$.
 \begin{proof}
 Put $A=FN/N$. A minimal normal subgroup of $Q$ contained in $A$ is
 central in $A$ and elementary abelian. Thus $V=\Soc(Q)\cap A$ is a
-semisimple $2$-group $Q/A$-module. The dual $V^*$ has $q$ module generators:
+semisimple $\F_2[Q/A]$-module. The dual $V^*$ has $q$ module generators:
 for $X^m$ the required number is $\lceil m/e_X\rceil$, and distinct
 simple types share positions. Induce each corresponding linear
 character of $V$ to $Q$ and choose an irreducible constituent. Its
@@ -388,7 +388,7 @@ has order at most $64$, even when the full top has order $5184$.
 \begin{lemma}[Two elementary module bounds]\label{lem:small-monomial}
 A transitive monomial module of dimension $r>1$ over a field has no
 homogeneous section $X^m$ with $m>\lfloor r/2\rfloor$.
-For the regular $2$-group $V_4$ module
+For the regular $\F_2[V_4]$-module
 $W=\F_2[x,y]/(x^2,y^2)$, every submodule has head dimension at most two;
 the unique submodule attaining two is the augmentation ideal
 $I=(x,y)$, of dimension three. These statements also hold after a
@@ -441,10 +441,10 @@ group-cyclic generator because $M\in kA_4$.
 \end{proof}
 \end{samepage}
 
-\subsection{The finite inputs and what they certify}
+\subsection{The finite inputs}
 \label{subsec:pair-finite-input}
 We use the following finite input on \emph{top actions}, separately
-from the universal lifting arguments that follow. For a simple $2$-group $T$-module $X$, write $\delta_X=\dim_{\F_2}X$. Define
+from the universal lifting arguments that follow. For a simple $\F_2[T]$-module $X$, write $\delta_X=\dim_{\F_2}X$. Define
 \[
  \tau(T)=\max_{B\leq M_s,\ X}
  \left\lceil\frac{\dim_{\F_2}\Hom_T(B,X)}{\delta_X}\right\rceil,
@@ -455,7 +455,7 @@ tuple. The formula for $\tau$ is exactly the largest Schur demand of a
 homogeneous section: the multiplicity of $X$ in the head of $B$ is
 $\dim\Hom_T(B,X)/\dim\End_T(X)$.
 
-\begin{lemma}[Certified top data]\label{lem:small-pair-data}
+\begin{lemma}[Data for the top actions]\label{lem:small-pair-data}
 The top-action certificates have the following properties.
 \begin{enumerate}[label=(\roman*)]
 \item Among the $301$ transitive degree-twelve actions, $283$ admit
@@ -491,7 +491,7 @@ satisfies $\dim D/(B+[D,S])\leq1$.
 degree-sixteen tops with two primitive affine eight-point blocks, and
 the $20$ primitive affine degree-sixteen tops all satisfy
 $\tau\leq4$ and $\kappa\leq2$.
-The two inequivalent nontrivial binary composition factors of the
+The two inequivalent nontrivial composition factors over $\F_2$ of the
 projective eight-point $\operatorname{PSL}_2(7)$ module have dimension
 three, commuting field $\F_2$, and each occurs once; the trivial factor
 occurs twice.
@@ -828,7 +828,7 @@ The next estimates treat all normal denominators at once.
 Let $T\leq S_6$ be transitive and imprimitive. Every non-$2$-group
 quotient of $T$ has a socle with one ambient normal generator.
 Moreover, for every transitive $T\leq S_6$, every invariant subspace
-of its binary natural permutation module has two module generators.
+of its natural permutation module over $\F_2$ has two module generators.
 \end{lemma}
 \begin{proof}
 A minimal block system gives either three pairs or two triples.
@@ -876,7 +876,7 @@ and suppose its six-point top is imprimitive. Then
 No quotient map or normal denominator is omitted.
 \end{proposition}
 \begin{proof}
-Let $K$ be the binary pair kernel and $T=U/K$.
+Let $K$ be the pair kernel, a $2$-group, and $T=U/K$.
 For each original $N\lhd U$ put $Q=U/N$, $V=KN/N$ and $R=U/KN$.
 A $2$-group $Q$ has order at most $32$. To see this, an Sylow-three
 subgroup lies in $N$, so odd averaging bounds the dimension of $V$
@@ -888,7 +888,7 @@ orbits, embedding $T$ in $S_3\wr S_2$, of order $72$, a contradiction.
 Thus $|Q|\leq4\cdot8$. The binary-target character-rank bound gives
 typical slope $5\cdot51/200<43/30$ and the usual $2$-rank tail.
 
-If $Q$ is non-$2$-group, so is its exact residual top $R$.
+If $Q$ is not a $2$-group, neither is its exact residual top $R$.
 Lemma~\ref{lem:six-point-nonbinary-socles} gives socle capacity one for
 $R$ and dual-module capacity two for $V$; the latter follows by
 self-duality and passage to the invariant subquotient.
@@ -933,7 +933,7 @@ of eight two-point blocks. Then
 The estimate retains every epimorphism to every normal quotient.
 \end{proposition}
 \begin{proof}
-Let $K\lhd U$ be the binary block kernel and $T=U/K\leq S_8$.
+Let $K\lhd U$ be the block kernel, a $2$-group, and $T=U/K\leq S_8$.
 This top is transitive and non-$2$-group. The published degree-eight
 classification, together with the checked point conjugacies, identifies
 its permutation action with one of the twenty-four retained tops.
@@ -1132,7 +1132,7 @@ generators again has that property, so its decomposition has at most
 $c$ cyclic factors of orders two or four. In the killed case, the
 image of $K$ is the image of $Z$ and has index at most two; hence the
 whole target is a $2$-group of order at most $2^{2c+1}\leq128$.
-It need not have exponent four. The direct binary-rank cutoff on $J$
+It need not have exponent four. The direct $2$-rank cutoff on $J$
 gives typical slope at most $357/200$ and the second displayed term.
 Since $|U|\leq6\cdot4^{c+d}\leq2^{16}$, summing every normal
 subgroup costs at most $2^{256}$; the fixed typical coefficients are
@@ -1179,7 +1179,7 @@ For $Z\leq N$, the quotient correspondence injects these
 Goursat kernels into the Goursat kernels of $U/Z$, with identical epimorphism counts;
 there is no further normal-list factor. Here $U/Z$ embeds in
 $(C_2^2)^3\rtimes S_3$. Its two constant coordinates are central,
-and each augmentation coordinate is the natural binary plane for
+and each augmentation coordinate is the natural $\F_2$-plane for
 the selected cubic. The rank-two versions of the complete cubic and
 symmetric source bounds therefore give typical coefficient $2^{256}$,
 slope $43/30$, and the displayed exceptional term. Their normal-list factor
@@ -1204,7 +1204,7 @@ The kernel need not be elementary abelian, and the extension need not split.
 The top $T$ is $C_3$ or $S_3$, so $|U|\leq48\leq2^6$
 and there are at most $2^{36}$ normal subgroups. If
 $N\leq K$, the quotient has the same top and its kernel is a quotient
-of the original $K$, of binary order at most eight. For each onto top
+of the original $K$, of $2$-power order at most eight. For each onto top
 map $\theta:J\twoheadrightarrow T$, retain $F=\ker\theta$ and all
 coset representatives. Maps in that fibre are determined by their
 restrictions $F\to K/(K\cap N)$ and these representatives. Their
@@ -1221,8 +1221,8 @@ $2$-group kernel-marker tail.
 
 If $N\not\leq K$, its nontrivial normal top image contains the
 cubic subgroup. The residual top has order at most two. The same
-original quotient $U/N$ is therefore binary of order at most sixteen.
-Its direct binary-rank cutoff has typical slope at most $204/200$ and
+original quotient $U/N$ is therefore a $2$-group of order at most sixteen.
+Its direct $2$-rank cutoff has typical slope at most $204/200$ and
 exceptional factorial power at most four. Uniformly, the typical coefficient
 per quotient is at most $2^{64}$. Summing over all normals
 gives the displayed coefficients $2^{100}$ and $2^{36}$.
@@ -1310,10 +1310,10 @@ the asserted complete bound follows.
 
 \subsection{The twelve-pair actions}
 
-\begin{lemma}[A binary-primary prefix]\label{lem:binary-primary-prefix}
+\begin{lemma}[A prefix of $2$-power order]\label{lem:binary-primary-prefix}
 Let $Q$ be finite and put $V=\Omega_1(Z(Q))_2$. If
 $\dim V\leq r+1$ and $\dim(V\cap Q')\leq r$, there is a linear
-character $\chi$ of binary-power order with
+character $\chi$ of $2$-power order with
 $\dim(V\cap\ker\chi)\leq r$.
 If $\psi$ is a linear character of odd order with $2$-group kernel,
 then $\chi\psi$ has $2$-group kernel and the same residual central
@@ -1323,12 +1323,12 @@ binary subspace as $\chi$.
 If $\dim V\leq r$, take the trivial character. Otherwise choose
 $z\in V\setminus Q'$. Characters of the finite abelianization
 separate points, so some linear character detects $z$. Raising
-that character to the odd part of $|Q|$ gives binary-power order
+that character to the odd part of $|Q|$ gives $2$-power order
 and still detects $z$. Its kernel on $V$ therefore has codimension
 one. This uses full-order characters: a sign character need not
 detect the square of an element of order four.
 
-Binary-power and odd-order roots of unity cannot cancel, so
+$2$-power and odd-order roots of unity cannot cancel, so
 $\ker(\chi\psi)=\ker\chi\cap\ker\psi$. Moreover $\psi$ is
 trivial on every involution. This proves both assertions about
 the twist. For either prefix, the ambient-fixed part of the
@@ -1349,7 +1349,7 @@ A non-$2$-group normal subgroup contains a Sylow three subgroup of $Q$,
 and normality makes it contain every conjugate. If every character
 kernel were non-$2$-group, their intersection would therefore contain a
 fixed nontrivial Sylow three subgroup, contradicting faithfulness.
-Choose a binary-kernel member as the prefix and retain the other
+Choose a member with $2$-group kernel as the prefix and retain the other
 $r$ characters as the tail. For each tail character, Maschke supplies
 an irreducible constituent on the prefix kernel; the normal
 restriction argument in Lemma~\ref{lem:pair-relative} applies.
@@ -1363,7 +1363,7 @@ For every pair lift $U$ and every $N\lhd U$, put $Q=U/N$.
 Every non-$2$-group $Q$ has a socle normally generated by at most four
 elements and admits four general faithful positions, one of which has
 $2$-group kernel. Thus it has one ordinary anchor and three relative
-general positions. Every $2$-group $Q$ admits one binary-primary linear
+general positions. Every $2$-group $Q$ admits one linear character of $2$-power order
 and four relative general positions.
 \end{lemma}
 \end{samepage}
@@ -1387,7 +1387,7 @@ semiregularity holds on the original twenty-four points. Generator
 identities and short covering words certify the displayed actions;
 no normal-subgroup list of the pair lift is used.
 
-First let $Q$ be non-$2$-group, and write $\pi:U\twoheadrightarrow Q$
+First let $Q$ be a group that is not a $2$-group, and write $\pi:U\twoheadrightarrow Q$
 for the original quotient map. Then $N$ is a $2$-group and $|Q|=2^b3$.
 Fix $h\in U$ of order three. For any central
 elementary $2$-subgroup $A\leq Q$, coprime centralizer lifting maps
@@ -1406,7 +1406,7 @@ then $\delta_X=2$, $\End_Q(X)=\F_4$, and $e_X=1$.
 
 When $T/P=S_3$, this last type cannot occur. Indeed, $U$, and hence
 $Q$, has no quotient of order three: such a map kills the $2$-group kernel of $U\twoheadrightarrow S_3$ and would descend to $S_3$.
-A simple $\F_2$-modules of product degree two gives precisely such
+A simple $\F_2$-module of product degree two gives precisely such
 a scalar quotient of order three.
 
 For the $C_3$ action, we prove the needed bound on the module
@@ -1446,7 +1446,7 @@ Filter $V$ by $V\cap EN/N$ and its image in $Q/(EN/N)$.
 The first term embeds in the pair section $E/(E\cap N)$
 of $M_{12}$. Pulling the same simple $Q$-type back to $U$ and
 descending along $U\twoheadrightarrow T$ gives multiplicity at most
-two there. The second term is elementary binary in a quotient of the
+two there. The second term is an elementary abelian $2$-group in a quotient of the
 top of order $48$, so has dimension at most four and contains
 at most two copies of that same type. Multiplicities add along this
 filtration, giving $m_X\leq4=4e_X$. No quotient is replaced by
@@ -1458,7 +1458,7 @@ positions; solvability excludes nonabelian minimal normal subgroups.
 Thus the whole socle needs at most four ambient normal generators.
 The whole-socle case of Theorem~\ref{thm:character-feasibility} gives
 four faithful general positions, and
-Lemma~\ref{lem:ternary-odd-part-anchor} selects a binary-kernel member
+Lemma~\ref{lem:ternary-odd-part-anchor} selects a member with $2$-group kernel
 of this same tuple. This is profile $(0,0,1,3)$ for both $C_3$ and
 $S_3$ tops.
 
@@ -1475,7 +1475,7 @@ abelian, $H'$ acts faithfully on the eight orbit points, so every
 elementary $\F_2$-section of $H'$, and hence of $Q'$, has rank at most
 four. Thus the central $2$-rank of $Q$ is at most five and its
 derived central rank at most four. Lemma~\ref{lem:binary-primary-prefix}
-gives a binary-primary linear character $\chi$ with
+gives a linear character $\chi$ of $2$-power order with
 $\dim(\Omega_1(Z(Q))\cap\ker\chi)\leq4$.
 Since all simple $2$-group $Q$-types are trivial, the $Q$-socle of
 $\Omega_1(Z(\ker\chi))$ is precisely this ambient-fixed subspace.
@@ -1511,7 +1511,7 @@ kernels have trivial intersection, and they form one $T$-orbit.
 There are at least two distinct types, since $C$ has rank at least two;
 each has multiplicity at most two. Every nonzero $T$-section of $W$
 therefore acts faithfully on $C$. In particular if $L$ is the kernel
-of the action of $T$ on $S$, then $L\cap C=1$, so $L$ is normal binary
+of the action of $T$ on $S$, then $L\cap C=1$, so $L$ is a normal $2$-subgroup
 and $L\leq O_2(T)$.
 
 Put $A=EN/N$. Since $A$ is abelian, there is an exact sequence
@@ -1520,7 +1520,7 @@ Put $A=EN/N$. Since $A$ is abelian, there is an exact sequence
  \longrightarrow L/\pi(N)\longrightarrow1.
 \]
 Every minimal normal subgroup of $Q$ commutes with $S$, including
-$S$ itself. Thus the entire socle lies in this centralizer in the $2$-group.
+$S$ itself. Thus the entire socle lies in the $2$-group $C_Q(S)$.
 Its image modulo $A$ has dimension at most one and is trivial.
 The trivial part in $A$ is a section of $M_0$, the ordinary permutation
 module on four blocks, so has rank at most two by
@@ -1540,7 +1540,7 @@ Suppose $U\to T\to S$ has degrees $24,12,6$, with both successive
 systems consisting of pairs, and $S=S_{36}$ or $S_{72}$ from
 Lemma~\ref{lem:small-pair-data}. Every original quotient admits either
 one general anchor and three relative general positions, or two
-binary-primary linears and three relative general positions in the
+linear characters of $2$-power order and three relative general positions in the
 known binary-source mode. A $2$-group quotient with no exceptional
 $C_2^2$ top needs at most four general positions.
 \end{lemma}
@@ -1567,14 +1567,13 @@ Thus all three factors are homogeneous sections of the same $M_6$
 for the same original $S$ type. Their multiplicities add, and
 the preceding cyclic bound gives $m\leq3e_X$.
 Apply Lemma~\ref{lem:pair-relative}. Except for top $C_2^2$, a
-nontrivial top quotient has a one-character prefix with binary joint
-kernel. For top $C_2^2$, $Q$ itself is a $2$-group and the prefix consists
+nontrivial top quotient has a one-character prefix whose joint kernel is a $2$-group. For top $C_2^2$, $Q$ itself is a $2$-group and the prefix consists
 of two full-order $\F_2$-linear characters. A trivial top needs only
 the three relative positions. No part of this proof assumes that
 $F$ or $A$ is abelian.
 \end{proof}
 
-\begin{theorem}[Complete twelve-pair estimate]\label{thm:twelve-pairs}
+\begin{theorem}[Twelve pairs]\label{thm:twelve-pairs}
 The family of all pair actions with twelve pairs and non-$2$-group
 top gives a transfer estimate.
 \end{theorem}

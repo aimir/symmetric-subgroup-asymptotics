@@ -39,12 +39,12 @@ with $g \ge s/48$ (Corollary 7.1).
 
 * primitive with nonabelian socle (Theorem S5.3), affine of degree at least
   1024 (Theorem S6.2), and the remaining affine primitive groups
-  (Theorems S6.3, S6.5 and Proposition S6.4);
+  (Theorems S6.3, S6.6 and Proposition S6.4);
 * imprimitive with a primitive block action $L$ of degree $r$: nonabelian
   socle (Theorem S5.3); affine with $r \notin \{2,3,4,5,8,9,16\}$
   (Theorem S7.2); affine with $r \in \{5,8,9,16\}$ (Theorem S8.3 and
   Sections S10, S12); $r = 3$ (Theorems S8.1, S9.9, Proposition S9.3);
-  $r = 4$ (Theorems S8.2, S8.4, S10.5, S12.9, S13.4); and $r = 2$
+  $r = 4$ (Theorems S8.2, S8.4, S10.5, S12.10, S13.4); and $r = 2$
   (Theorem S8.1, Sections S11 and S12, and Corollary 7.1 for the twelve
   remaining block counts between 24 and 3072).
 

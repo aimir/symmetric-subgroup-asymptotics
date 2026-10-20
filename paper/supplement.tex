@@ -3,6 +3,25 @@
 \hypersetup{pdftitle={The number of subgroups of the symmetric group: supplement}}
 \externaldocument[M-]{main}
 \renewcommand{\thesection}{S\arabic{section}}
+% Widen the number columns of the table of contents for labels such as S10.11.
+\makeatletter
+\renewcommand*\l@section[2]{%
+  \ifnum\c@tocdepth>\z@
+    \addpenalty\@secpenalty
+    \addvspace{1.0em\@plus\p@}%
+    \setlength\@tempdima{2.6em}%
+    \begingroup
+      \parindent\z@ \rightskip\@pnumwidth
+      \parfillskip-\@pnumwidth
+      \leavevmode\bfseries
+      \advance\leftskip\@tempdima
+      \hskip-\leftskip
+      #1\nobreak\hfil
+      \nobreak\hb@xt@\@pnumwidth{\hss #2\kern-\p@\kern\p@}\par
+    \endgroup
+  \fi}
+\renewcommand*\l@subsection{\@dottedtocline{2}{2.6em}{3.4em}}
+\makeatother
 \title{The number of subgroups of the symmetric group\\[2pt]
 \large Supplement: detailed case analyses}
 \author{}

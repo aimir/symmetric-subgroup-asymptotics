@@ -171,6 +171,21 @@ particular~\eqref{eq:coarse} and the bound of Kov\'acs and
 Praeger~\cite{KovacsPraeger1989} for abelian quotients of permutation
 groups.
 
+\subsection{Formal verification}
+Theorem~\ref{thm:main}, Corollary~\ref{cor:elementary} and the
+saddle-point formula of Section~\ref{sec:analysis} have been proved in
+the proof assistant Lean~4~\cite{Lean4}, using the mathlib
+library~\cite{Mathlib2020}. The formal proof takes 50 published results as
+explicit hypotheses. They include the bound~\eqref{eq:coarse}, Tracey's
+bounds for generators of permutation modules~\cite{Tracey2018}, and the
+classifications of primitive and transitive groups of small degree. Apart
+from these hypotheses the proof uses only the standard axioms of Lean. In
+particular, the finite computations in the formal proof are checked by the
+Lean kernel; where they run over a list of small groups taken from a
+published classification, the completeness of that list is one of the
+hypotheses. The accompanying repository contains the formal proof and lists
+its hypotheses with their sources.
+
 \subsection{Organization}
 Section~\ref{sec:overview} outlines the proof and Section~\ref{sec:prelim}
 collects notation and preliminary estimates. Section~\ref{sec:critical}

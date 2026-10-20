@@ -157,4 +157,12 @@ Conventions:
   and then transferred to $s_n$ by T1.
 
 No optimized exponent, effective onset or stronger remainder is part of
-these targets. [ASSUMPTIONS.md](ASSUMPTIONS.md) describes the trust boundary.
+these targets.
+
+The theorems `T1_of_published_inputs` and `allTargets_of_published_inputs`
+in
+[MarkedC4PublishedGeometricTargets.lean](formal/SymmetricSubgroupAsymptotics/MarkedC4PublishedGeometricTargets.lean)
+prove T1, and T1–T3 together with the definition obligations, from 50
+published results passed as hypotheses. They are listed in
+[formal/README.md](formal/README.md#explicit-input-boundary), and
+[ASSUMPTIONS.md](ASSUMPTIONS.md) describes the trust boundary.

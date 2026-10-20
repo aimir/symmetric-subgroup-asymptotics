@@ -75,13 +75,18 @@ normalizer and finite-group calculations remain computational dependencies.
 In particular, the primitive/rank replay uses GAP's normal-subgroup enumeration;
 its trust boundary differs from the binary closure checker.
 
-The zero-ternary frame package binds its matrices to literal induced actions.
-An independent Python cyclic-sum closure proves the eight-block module lists
-complete. The sixteen-block witnesses contain actual odd subgroups and
-normalizer elements. Primitive-top completeness uses the declared PrimGrp
-classification; the 29 imprimitive tops have a separate constructive replay.
-The manuscript's frame theorem handles arbitrary translation kernels and
-extensions above those frames.
+The manuscript now proves the frame bounds (Lemma S13.3 of the supplement)
+with less data. On eight points it uses one Sylow 3-subgroup and one element
+of its normalizer for each of the twenty relevant actions. The case of four
+blocks of size four needs no computation. The primitive sixteen-point case
+uses odd subgroups with at most four orbits. The proof no longer uses the
+complete module lists of this package. They remain an independent check of
+the eight-block bounds: they bind their matrices to the induced actions, and
+a separate Python cyclic-sum closure proves them complete. Primitive-top
+completeness uses the declared PrimGrp classification. The 29 imprimitive
+tops have a separate constructive replay. The frame theorem of the
+manuscript handles arbitrary translation kernels and extensions above these
+frames.
 
 The [finite manifest](manifests/finite_witnesses.json) binds the data, schemas
 and checker bytes and lists replay commands. A digest is a file binding,

@@ -27,9 +27,12 @@ Finite lists of actions and normal subgroups used in the primitive cases,
 the relative rank bounds, and the actions with $4$, $6$, $12$ or $16$
 blocks of size two.\\
 Actions on $8$ and $16$ blocks of size four with no $3$-part in the
-kernel & Complete lists of submodules of the relevant permutation
-modules, and the subgroups and normalizers used in
-Theorem~\ref{S-thm:zero-ternary-small-frames}.\\
+kernel & For the twenty relevant actions of degree eight, a Sylow
+$3$-subgroup and an element of its normalizer with the orbit property
+used in Lemma~\ref{S-lem:finite-zero-frames}; for the primitive actions
+of degree $16$, bounds for the socles of their quotients and subgroups
+with at most four orbits. The case of four blocks of size four is proved
+without computation.\\
 Critical actions &
 The normalizer orders in Table~\ref{tab:critical} and the orders of the
 orthogonal groups in Lemma~\ref{lem:quadratic}.\\
@@ -61,6 +64,14 @@ For the critical constants, enumerating $\GL_2(\F_2)$ and $\GL_4(\F_2)$
 and testing $q(gv)=q(v)$ on all vectors gives $|O^+(2,2)|=2$ and
 $|O^+(4,2)|=72$; the proof of Lemma~\ref{lem:quadratic} extends this to
 maps from spaces of arbitrary dimension.
+
+\subsection{Formal verification}
+The formal proof described in Section~\ref{sec:intro} contains its own
+versions of these computations, checked by the Lean kernel. The
+completeness of the lists of primitive groups of small degree, and of
+certain lists of transitive groups of degrees $6$, $8$ and $12$, is not
+computed there: it is among the published hypotheses, with references to
+the corresponding classifications.
 
 \subsection{Reproduction}
 The file \texttt{computations/README.md} in the repository documents the

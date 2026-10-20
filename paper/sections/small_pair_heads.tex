@@ -85,7 +85,7 @@ gives $(V_{\rm all}:R)\times C_2^{r-u}$, where $u=\dim K$;
 it is the full fibre product over all $u$ characters of order at most two.
 Pull back $(V_{\rm all}:K)\times C_2^{r-u}$. Each natural type
 restricted to $K$ is a nontrivial transvection module, so its
-coinvariant dimension is one. This subgroup has elementary abelian $2$-group quotient rank $A+u+r-u=A+r$, proving the second inequality.
+coinvariant dimension is one. The largest elementary abelian $2$-quotient of this subgroup has rank $A+u+r-u=A+r$, proving the second inequality.
 
 For $q=4$ or $2$,
 \[
@@ -242,11 +242,11 @@ most
 \]
 The factorials cost only $O(n\log(n+2))$. The typical sum is
 $\Delta(n,b)\sum_U C_U2^{4b/3}/|N(U)|$ and is exponentially small
-by Lemma~\ref{M-lem:uniform-delta}. Equivalently, it is the ordinary
-additive typical row of slope $4/3$; only the square-completed exceptional rank
-tail enters the exceptional scalar. Fuse the whole family once,
-using the existence of any exceptional accepted pointing and its typical
-complement. There is one complete terminal on the typical row.
+by Lemma~\ref{M-lem:uniform-delta}. Thus the typical complements
+contribute coefficients of slope $4/3$, and only the exceptional
+complements, bounded by completing the square in the rank, contribute
+to the error term. Theorem~\ref{M-thm:fusion} is applied once to the
+whole family.
 \end{proof}
 
 \begin{lemma}[A cyclic dual on a common derived source]
@@ -410,8 +410,8 @@ and its index-three clause, gives the exceptional count
 $2^{b^2/16-b^2/40000+O(b^{3/2}+b\log(b+2))}$.
 Multiplying by the whole fibre and by the original factor
 $1/(384b!p_nG_{\lfloor n/2\rfloor})$, $n=b+8$, leaves a
-quadratic-exponentially small scalar. The typical row is exponentially
-small by Lemma~\ref{M-lem:uniform-delta}. The divisor $384$ is the
+quadratic-exponentially small error term. The coefficients from the typical
+complements are exponentially small by Lemma~\ref{M-lem:uniform-delta}. The divisor $384$ is the
 original $S_8$ normalizer: $Y$ is normal in $C_2\wr S_4$, and its
 characteristic $C$ forces every normalizer to preserve those four
 pairs. The finite union of all ten classes is fused once, with
