@@ -52,9 +52,9 @@
       "sha256": "23c6a2c6fc498c2edb8e6eef26c90df49144647166335447b1220f43b314e545"
     },
     {
-      "bytes": 9093,
+      "bytes": 9340,
       "path": "certificates/README.md",
-      "sha256": "68b0770446458b590591f24ad596a872430f1fb124a5f778f9d7bd8e4a3fc57b"
+      "sha256": "aca94930630992e5dda8f06760aa6e0b9d21aa33caf06a37d112d72b98dc414b"
     },
     {
       "bytes": 7395,
@@ -637,9 +637,9 @@
       "sha256": "9c883afa186dea74be4bbbf994449ec6c341d0219bc59ff496234217c023cfdf"
     },
     {
-      "bytes": 10715,
+      "bytes": 10919,
       "path": "docs/blueprint/FINITE_CERTIFICATES.md",
-      "sha256": "0a7b1c3f7be96cbf862c16644d99761d389f5964d96689ad5fb380b597ead615"
+      "sha256": "f8f62bcce461564b193e8e2a32a290f05275527a574bc47abfface1661354cae"
     },
     {
       "bytes": 9268,

@@ -149,7 +149,10 @@ contracts for the nonbinary degree-16 partition, overlapping primitive and
 relative-rank ranges, count-twelve/count-sixteen pair tops, constructive
 four- and six-block actions, the affine-nine Goursat/swap construction,
 and the carrier Bockstein socket. The critical quadratic constant has an
-independent exact binary-matrix enumeration.
+independent exact binary-matrix enumeration. The nonbinary degree-16 and
+six-block contracts are no longer used by the manuscript, whose six-pair
+and degree-16 cases now follow from uniform bounds (Propositions S12.11
+and S12.13 of the supplement).
 
 Action coverage in a pinned primitive/transitive catalogue is an external
 classification premise. The checkers verify the actual catalogue slice where

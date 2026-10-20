@@ -67,7 +67,11 @@ or module lattices, and the resulting inequalities.
 | Zero-ternary induced frames | 30 binary frames and 812 complete module lattices; 38 literal odd-subgroup/normalizer witnesses on sixteen-block tops | [Schema](../computations/frames/SCHEMA.md), [commands and coverage](../computations/frames/README.md) |
 | Narrow C4 socket and quadratic constants | All twelve carrier Bockstein profiles, exact C4 pullbacks and the critical isometry orders | [Schema and commands](schema/carrier_socket.md) |
 
-The first two packages use the pinned published classifications. The pair-top
+The manuscript no longer uses the nonbinary degree-16 and six-block
+packages: Proposition S12.12 and Theorem S12.14 of the supplement now rest
+on the uniform bounds of Propositions S12.11 and S12.13. The two packages
+remain as independent checks. The first two packages use the pinned
+published classifications. The pair-top
 package combines classification inputs with constructive reductions stated in
 its schema. The four-block, six-block and affine-nine construction checkers
 supply their own bounded coverage evidence. Exact GAP character, conjugacy,

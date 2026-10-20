@@ -1,419 +1,511 @@
-\section{Actions with few blocks of size two}
+\section{Actions with few blocks}
 \label{sec:small-pair-heads}
-For a finite group $J$, write $d_p(J)=\dim_{\F_p}J/(J'J^p)$.
-All head modules below come from a subgroup of the same complete
-$J\leq S_b$.
+This section treats the remaining cases of Theorem~\ref{M-thm:nonbinary-alphabet}
+with few blocks: pair actions with three, four or six pairs
+(Section~\ref{subsec:few-pairs}), transitive groups of degree sixteen with
+eight pairs or with four blocks of size four
+(Section~\ref{subsec:degree-sixteen}), and actions with two, three or four
+blocks of size five (Section~\ref{subsec:local-five}). We use the
+terminology of Section~\ref{sec:exceptional-pairs} for pair actions. For a
+finite group $J$ and a prime $p$ we write $d_p(J)=\dim_{\F_p}J/J'J^p$, and
+we put $r_b=\lceil b/100\rceil$.
 
-\begin{proposition}[Repeated natural heads with central lifts of order two]
+\subsection{Tools}
+
+\begin{proposition}[Central extensions of repeated natural modules]
 \label{prop:central-repeat}
 Let
 \[
- R_d^A=\F_4^d:C_3,\qquad
- R_d^S=(\F_2^2)^d:S_3,
+ R_d^A=\F_4^d\rtimes C_3,\qquad
+ R_d^S=(\F_2^2)^d\rtimes S_3,
 \]
-where the same scalar, respectively natural, action is used on all $d$
-copies. Suppose $Q$ has a specified central elementary $2$-subgroup
-$C$ of rank $c$ and $Q/C\cong R_d^A$ or $R_d^S$, with $d\geq1$.
-For every complete $J\leq S_b$,
+where $C_3$ acts on each copy of $\F_4$ by multiplication by a primitive
+cube root of unity and $S_3$ acts naturally on each copy of $\F_2^2$.
+Suppose that $Q$ has a central elementary abelian $2$-subgroup $C$ of rank
+$c$ with $Q/C\cong R_d^A$ or $R_d^S$, where $d\geq1$. Then for every
+$J\leq S_b$,
 \[
- |\Epi(J,Q)|\leq B_T(d)2^{\max(c,d)b/2},
- \qquad B_A(d)=2\cdot4^d,\quad B_S(d)=6\cdot4^d.
+ |\Epi(J,Q)|\leq B\,2^{\max(c,d)b/2},
 \]
-No factor $|\Aut Q|$ is required in this bound.
+with $B=2\cdot4^d$ in the first case and $B=6\cdot4^d$ in the second.
 \end{proposition}
 \begin{proof}
-Put $r=d_2(J)$. In the $A$ case let $F=J'$, and in the $S$ case let
-$F=J''$. In either case set $B=J/F$ and $D=H_1(F,\F_2)$, with its
-honest $B$ action. For every onto top map $\theta$ to $C_3$ or $S_3$,
-let $V_\theta$ be the natural two-dimensional $\F_2$-module. In the
-first case the odd part of the abelian $B$ maps onto $C_3$; in the
-second case the odd part of the abelian $B'$ does so. This is a normal
-odd subgroup with zero invariants on $V_\theta$. Averaging and
-inflation--restriction therefore give
+Put $r=d_2(J)$. Let $F=J'$ in the first case and $F=J''$ in the second,
+and put $B=J/F$ and $D=H_1(F,\F_2)$, a $B$-module. For a surjection
+$\theta$ of $J$ onto $C_3$ or $S_3$, let $V_\theta$ be the corresponding
+natural two-dimensional module over $\F_2$. In the first case the odd part
+of the abelian group $B$ maps onto $C_3$; in the second the odd part of
+$B'$ does. This is a normal subgroup of odd order with no nonzero fixed
+vectors on $V_\theta$, so averaging and the inflation--restriction
+sequence give
 \[
  H^i(B,V_\theta)=0\quad(i\geq0),\qquad
  H^1(J,V_\theta)\cong\Hom_B(D,V_\theta).
 \]
-The vanishing in degree two is what retains all restrictions even
-when the source extension is nonsplit.
-
-Let $a_I$ be the multiplicities of represented natural simple types
-in the one semisimple head of $D$, and put $A=\sum_Ia_I$.
-Their commuting fields are $\F_4$ in the $A$ case and $\F_2$ in
-the $S$ case. Each type corresponds to two, respectively six, concrete
-top maps. Onto restrictions onto $d$ identical copies are ordered
-independent rows over that field. Every cohomology class has exactly
-$4^d$ cocycles, since the module has no fixed vectors.
-The target's first, respectively second, derived group is precisely
-its repeated $\F_2$-module. Thus a map is onto exactly when this
-restriction is onto, giving the exact formulas
+For each simple module $V_I$ of the form $V_\theta$, let $a_I$ be its
+multiplicity in the head of $D$, and put $A=\sum_Ia_I$. The
+endomorphism field of $V_I$ is $\F_4$ in the first case and $\F_2$ in the
+second, and each $V_I$ arises from two, respectively six, maps $\theta$.
+A surjective $B$-map $D\to V_I^d$ corresponds to $d$ linearly independent
+elements of the $a_I$-dimensional space $\Hom_B(D,V_I)$ over that field,
+and each cohomology class consists of exactly $4^d$ cocycles, since
+$V_I^d$ has no nonzero fixed vectors. The first, respectively second,
+derived subgroup of $R_d^A$, respectively $R_d^S$, is the module
+$V_I^d$, so a homomorphism is surjective exactly when its restriction to
+$F$ is. This gives
 \begin{align}
  |\Epi(J,R_d^A)|&=2\cdot4^d\sum_I\prod_{j=0}^{d-1}(4^{a_I}-4^j),
  \label{eq:repeated-a}\\
  |\Epi(J,R_d^S)|&=6\cdot4^d\sum_I\prod_{j=0}^{d-1}(2^{a_I}-2^j).
  \label{eq:repeated-s}
 \end{align}
-A term is zero when $a_I<d$. No independent copy of the source is
-assigned to a repeated constituent.
+A term is zero when $a_I<d$.
 
-We need the simultaneous constraints
+We claim that
 \begin{equation}\label{eq:joint-natural-facets}
- r+2A\leq\lfloor b/2\rfloor\quad(A\text{ case}),\qquad
- r+A\leq\lfloor b/2\rfloor\quad(S\text{ case}).
+ r+2A\leq\lfloor b/2\rfloor\quad(\text{first case}),\qquad
+ r+A\leq\lfloor b/2\rfloor\quad(\text{second case}).
 \end{equation}
-Choose bases of all the Hom spaces at once. Their evaluations give
-an onto map from $D$ to $V_{\rm all}=\bigoplus_I V_I^{a_I}$.
-Lift all its coordinates by the displayed cohomology isomorphism.
-The joint image is exactly $V_{\rm all}:R$, where $R$ is the joint
-image of the chosen top maps: the restriction of the same $F$ is
-onto $V_{\rm all}$, so the full inverse image of $R$ is obtained.
-In the $A$ case $R\leq C_3^I$ is odd and acts without trivial
-constituents on the $\F_2$-module. This target has no $2$-group quotient.
-Pair its quotient map with the maximal elementary $2$-group quotient
-$C_2^r$ of $J$; Goursat's lemma gives the full product. The preimage
-of $V_{\rm all}\times C_2^r$ is a subgroup of $S_b$ with
-an elementary $2$-group quotient of rank $2A+r$. The subgroup
-abelianization bound \cite[Theorem 2.8]{RoneyDougalTracey2025}
-proves the first inequality.
-
-In the $S$ case put $N=R\cap C_3^I$ and $K\cong R/N\leq C_2^I$.
-The coordinate sign characters on $N$ are nontrivial and have no
-trivial constituent; hence $[N,K]=N$. A complement to the normal odd Hall subgroup gives
-$R=N:K$ with elementary $2$-group $K$. The maximal $2$-group quotient
-of $V_{\rm all}:R$ is exactly $K$. Pairing with $C_2^r$ therefore
-gives $(V_{\rm all}:R)\times C_2^{r-u}$, where $u=\dim K$;
-it is the full fibre product over all $u$ characters of order at most two.
-Pull back $(V_{\rm all}:K)\times C_2^{r-u}$. Each natural type
-restricted to $K$ is a nontrivial transvection module, so its
-coinvariant dimension is one. The largest elementary abelian $2$-quotient of this subgroup has rank $A+u+r-u=A+r$, proving the second inequality.
+Choosing bases of all the spaces $\Hom_B(D,V_I)$ gives a surjection from
+$D$ onto $V_{\rm all}=\bigoplus_IV_I^{a_I}$. Lifting it as above gives a
+homomorphism from $J$ onto $V_{\rm all}\rtimes R$, where $R$ is the joint
+image of the maps $\theta$. In the first case $R\leq C_3^I$ has odd order
+and has no trivial composition factors on $V_{\rm all}$, so
+$V_{\rm all}\rtimes R$ has no quotient of order two. By Goursat's lemma,
+$J$ maps onto $(V_{\rm all}\rtimes R)\times C_2^r$, and the preimage of
+$V_{\rm all}\times C_2^r$ is a subgroup of $S_b$ with an elementary
+abelian $2$-quotient of rank $2A+r$. The bound
+\cite[Theorem 2.8]{RoneyDougalTracey2025} for elementary abelian quotients
+of permutation groups gives the first inequality. In the second case put
+$N=R\cap C_3^I$ and $K=R/N\leq C_2^I$. The sign characters on the
+coordinates of $N$ are nontrivial, so $[N,K]=N$, and a complement to the
+normal Hall subgroup $N$ gives $R=N\rtimes K$ with $K$ elementary
+abelian. The largest $2$-quotient of $V_{\rm all}\rtimes R$ is $K$, so
+$J$ maps onto $(V_{\rm all}\rtimes R)\times C_2^{r-u}$, where $u=\dim K$.
+Take the preimage of $(V_{\rm all}\rtimes K)\times C_2^{r-u}$. Each natural
+module restricted to $K$ is a nontrivial transvection module with
+one-dimensional coinvariants, so the largest elementary abelian
+$2$-quotient of this preimage has rank $A+u+r-u=A+r$. This gives the
+second inequality.
 
 For $q=4$ or $2$,
 \[
  \sum_I\prod_{j<d}(q^{a_I}-q^j)
- \leq\sum_I(q^{a_I}-1)^d
- \leq\left(\sum_I(q^{a_I}-1)\right)^d
- \leq(q^A-1)^d<q^{dA}
+ \leq\Bigl(\sum_I(q^{a_I}-1)\Bigr)^d
+ \leq(q^A-1)^d<q^{dA},
 \]
-when the sum is nonempty, and it is zero otherwise.
-Above one fixed map to $Q/C$, homomorphic lifts to $Q$ are absent
-or a torsor under $\Hom(J,C)$, of size $2^{cr}$. Onto lifts are
-only a subset. Consequently the two exponents are bounded by
-$cr+2dA$ and $cr+dA$, respectively. Equations
-\eqref{eq:joint-natural-facets} bound both by
-$\max(c,d)\lfloor b/2\rfloor$. This proves the assertion while
-retaining every lift obstruction before the positive enlargement.
+when the sum is nonempty. Over a fixed homomorphism to $Q/C$, the lifts
+to $Q$ are either absent or form a torsor under $\Hom(J,C)$, which has
+$2^{cr}$ elements. So the logarithms of the two counts are at most
+$cr+2dA+\log_2B$ and $cr+dA+\log_2B$, and by
+\eqref{eq:joint-natural-facets} both $cr+2dA$ and $cr+dA$ are at most
+$\max(c,d)\lfloor b/2\rfloor$ in the respective cases.
 \end{proof}
 
-\begin{corollary}[Finite lists with repeated-head entries]
+\begin{corollary}[Finite lists with repeated natural quotients]
 \label{cor:repeated-head-forward}
-Fix a finite list of original transitive actions $U$ of width $w$.
-For every original $N\lhd U$, suppose its quotient has either a
-fixed mixed character tuple with slope less than $h(w)/8$, or a
-specified central repeated-head certificate as in
-Proposition~\ref{prop:central-repeat} with
-$\max(c,d)/2<h(w)/8$. Then the subgroups with an orbit of one of these types satisfy a transfer estimate with zero error term.
+Fix a finite list of transitive actions $U$ of degree $w$. Suppose that
+for every $N\lhd U$, the quotient $U/N$ has either a faithful tuple of
+characters whose exponent in Proposition~\ref{prop:character-count} is
+less than $\bar w/8$, or a central subgroup as in
+Proposition~\ref{prop:central-repeat} with $\max(c,d)/2<\bar w/8$. Then the
+subgroups having an orbit with one of these actions satisfy a transfer
+estimate with zero error term.
 \end{corollary}
 \begin{proof}
-Fix one choice at every normal subgroup. The finite set has
-a common positive strict gap; sum the estimates of
-Propositions~\ref{prop:character-count} and~\ref{prop:central-repeat}
-on the same $J$, and apply Lemma~\ref{M-lem:uniform-delta} to
-$\Delta(n,b)Z_J(U)/|N(U)|$. Different normals remain different
-summands. Repeated-head entries already count epimorphisms
-and do not receive an additional automorphism factor.
+Choose one alternative for each $N$. Summing the bounds of
+Propositions~\ref{prop:character-count} and~\ref{prop:central-repeat} over
+the normal subgroups gives $Z_J(U)\leq D_U2^{\theta b}$ for all $J$, with
+a constant $D_U$ and $\theta<\bar w/8$ common to the list. Distinguishing
+an orbit and Lemma~\ref{M-lem:uniform-delta} give exponentially small
+coefficients, as in the proof of Corollary~\ref{cor:character-forward}.
 \end{proof}
 
-\begin{lemma}[A $2$-rank tail on sources]
-\label{lem:complete-binary-rank-tail}
-For each fixed $\epsilon>0$,
+\begin{lemma}[Groups of large $2$-rank]\label{lem:complete-binary-rank-tail}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item For integers $b,r\geq0$ and real $a>0$, the number of subgroups
+$F\leq S_b$ with $d_2(F)>ab$ is at most $2^{-abr}s_{b+2r}$.
+\item For each fixed $\epsilon>0$,
 \[
  \#\{J\leq S_b:d_2(J)>(1/4+\epsilon)b\}
  \leq2^{b^2/16-\epsilon^2b^2+O_\epsilon(b^{3/2})}.
 \]
-The same estimate, with an additional $O(b\log(b+2))$ in the
-exponent, counts complete $J$ having a normal subgroup $F$ of index
+The same bound, with an additional $O(b\log(b+2))$ in the exponent,
+holds for the number of $J\leq S_b$ having a normal subgroup $F$ of index
 three with $d_2(F)>(1/4+\epsilon)b$.
+\end{enumerate}
 \end{lemma}
 \begin{proof}
-For any integer $t\geq0$, the graphs of all maps
-$J\to C_2^t$, with the latter on $t$ fixed disjoint pairs, are
-subgroups of $S_{b+2t}$. Projection recovers $J$ and its graph.
-There are $2^{td_2(J)}$ maps. Apply the coarse bound
-\eqref{M-eq:coarse} and take $t$ within one of $2\epsilon b$.
-The exact main exponent is
+Let $C_2^r$ act on $r$ further disjoint pairs of points. The graphs of
+the homomorphisms $F\to C_2^r$ are subgroups of $S_{b+2r}$, and $F$ is
+recovered from each of its graphs by projection. A group $F$ with
+$d_2(F)>ab$ has more than $2^{abr}$ such homomorphisms, which proves (i).
+For (ii), apply (i) with $a=1/4+\epsilon$ and the bound~\eqref{M-eq:coarse},
+with $r$ within one of $2\epsilon b$:
 \[
- \frac{(b+2t)^2}{16}-(1/4+\epsilon)bt
- =\frac{b^2}{16}-\epsilon^2b^2
-                       +\frac{(t-2\epsilon b)^2}{4}.
+ \frac{(b+2r)^2}{16}-\Bigl(\frac14+\epsilon\Bigr)br
+ =\frac{b^2}{16}-\epsilon^2b^2+\frac{(r-2\epsilon b)^2}{4}.
 \]
-For the second assertion, every index-three overgroup of a fixed
-$F\leq S_b$ is generated by $F$ and one permutation, so there are
-at most $b!$ possibilities. This is a positive union bound over
-all such kernels; no eligible kernel multiplicity is divided out.
+A group having a normal subgroup $F$ of index three is generated by $F$
+and one permutation, so for each $F$ there are at most $b!$ such groups.
 \end{proof}
 
-\begin{lemma}[$2$-group quotients of six-pair actions]
-\label{lem:six-pair-binary-quotient}
-Every $2$-group quotient of a transitive action on twelve points
-preserving six pairs has order at most $32$.
+\begin{lemma}[From a sum over complements to a transfer estimate]
+\label{lem:sum-to-transfer}
+Let $U$ be a transitive group of degree $w$, and suppose there are
+constants $A,B,k\geq0$ and $\theta<\bar w/8$ such that for all $b\geq0$
+\[
+ \sum_{J\leq S_b}Z_J(U)\leq A\,2^{\theta b}s_b
+ +B\,(b!)^k\,2^{-51br_b/200}s_{b+2r_b}.
+\]
+Then the subgroups having an orbit with action $U$ satisfy a transfer
+estimate.
 \end{lemma}
 \begin{proof}
-Write $E\leq\F_2^6$ for the pair kernel and $T\leq S_6$ for the
-transitive pair top. Let $U/N$ be the original $2$-group quotient.
-A Sylow three subgroup $P$ of $U$ lies in $N$. Its image is Sylow
-in $T$ and has no fixed pair, since the point-stabilizer index six
-is divisible by three. Thus it has two orbits on the six pairs.
-Odd-order averaging embeds every $P$-trivial quotient of $E$ into
-the $P$-fixed part of its ambient permutation module, of dimension
-two. In particular $|EN/N|\leq4$.
-
-Every $2$-group quotient of a transitive $T\leq S_6$ has order at
-most eight. Otherwise its order is sixteen, since $|T|$ divides
-$6!$, and its kernel is odd. This normal kernel is nontrivial,
-as a $2$-group cannot be transitive in degree six. Its orbits
-have a common odd length dividing six; faithfulness excludes
-length one, so they are two triples. Consequently $T$ embeds
-in $S_3\wr S_2$, of order $72$, contradicting a quotient of
-order sixteen. Apply this to $U/EN$ and multiply its order by
-$|EN/N|\leq4$. All kernels and block actions here are the ones of $U$.
-\end{proof}
-
-\begin{proposition}[All six-pair actions]\label{prop:six-pairs}
-Every transitive action on twelve points with six pairs gives a transfer estimate.
-\end{proposition}
-\begin{proof}
-The six-block certificates in Appendix~\ref{M-sec:certificates} give
-$182$ action classes and $2476$ normal records.
-Here is the constructive coverage behind this finite premise.
-The $56$ subgroup representatives in $S_6$ contain the identity
-and are closed, up to explicit conjugacy, under adjoining every
-double-coset representative. If $x=h_1gh_2$, then
-$\langle H,x\rangle=\langle H,g\rangle$; induction on generators
-therefore proves completeness. Sixteen are transitive. The $2825$
-distinct subspaces of $\F_2^6$, the exact Gaussian sum, give all
-$112$ invariant-kernel interfaces. On each quotient module,
-evaluating a presentation on corrected generator lifts gives the
-linear cocycle equations. The number of base-conjugacy classes is
-exactly $2^{\dim Z^1-\dim M+\dim M^T}$, proving completeness of
-the listed complement graphs and their full preimages, including
-nonsplit original lifts. The $224$ transitive block certificates
-are identified by degree-twelve conjugacy into the $182$
-actions, with their original symmetric normalizers.
-
-Every normal list is closed under adjoining the normal
-closure of each conjugacy-class representative and contains the
-identity. Since a normal subgroup is generated by its conjugacy
-classes, this proves exhaustive normal coverage. The certificate
-at each normal is either a faithful irreducible tuple consisting
-of at most one linear and one general character (two linears
-also allowed), a $2$-group quotient, or an onto map with
-exactly that kernel to one of the three fixed models
-\[
- C_2^e\times R_2^A\quad(0\leq e\leq2).
-\]
-Every $2$-group quotient has order at most $32$ by
-Lemma~\ref{lem:six-pair-binary-quotient}, uniformly in the normal denominator. Kernel intersections of the character tuples
-and the explicit repeated-head model maps verify the other alternatives.
-
-Call the complete $J$ typical if $r=d_2(J)\leq13b/50$.
-Character entries cost at most $|\Aut Q|15^{b/3}$.
-Every map to a $2$-group target factors through the canonical maximal
-$2$-group quotient of $J$. That quotient has generator rank $r$,
-so each $2$-group quotient has at most $2^{5r}\leq2^{13b/10}$ maps.
-Proposition~\ref{prop:central-repeat} bounds each repeated-head
-model by $32\cdot2^b$. As $15<16$, summing every normal
-gives a constant $C_U$ with
-\[
- Z_J(U)\leq C_U2^{4b/3}\qquad(J\text{ typical}).
-\]
-This has strict margin $3/2-4/3=1/6$ at original width twelve.
-For arbitrary $J$, its generator number is at most $\log_2(b!)$;
-the fixed targets have orders at most $46080<2^{16}$. Thus
-$Z_J(U)\leq\nu(U)(b!)^{16}$, where $\nu(U)$ is its normal count.
-Lemma~\ref{lem:complete-binary-rank-tail} with $\epsilon=1/100$
-bounds the exceptional complete-source count by
-$2^{b^2/16-b^2/10000+O(b^{3/2})}$.
-The full exceptional fibre and original normalization are consequently at
+Put $n=b+w$ and distinguish an orbit of type $U$, as
+in~\eqref{M-eq:pointing}. The first term contributes the coefficient
+$K(n,b)=A\,\Delta(n,b)2^{\theta b}/|N(U)|$, which is exponentially small in
+$n$ by Lemma~\ref{M-lem:uniform-delta}. The second term contributes at
 most
 \[
- \sum_U\frac{\nu(U)(b!)^{16}}{b!|N(U)|p_nG_{\lfloor n/2\rfloor}}
- 2^{b^2/16-b^2/10000+O(b^{3/2})}
- =2^{-\Omega(n^2)},\qquad n=b+12.
+ \frac{\Delta(n,b)}{|N(U)|\,L_b}\,B\,(b!)^k\,2^{-51br_b/200}s_{b+2r_b}
+ \leq\frac{n!}{L_n}\,B\,(b!)^k\,2^{-51br_b/200}s_{b+2r_b}.
 \]
-The factorials cost only $O(n\log(n+2))$. The typical sum is
-$\Delta(n,b)\sum_U C_U2^{4b/3}/|N(U)|$ and is exponentially small
-by Lemma~\ref{M-lem:uniform-delta}. Thus the typical complements
-contribute coefficients of slope $4/3$, and only the exceptional
-complements, bounded by completing the square in the rank, contribute
-to the error term. Theorem~\ref{M-thm:fusion} is applied once to the
-whole family.
+With $m=\lfloor n/2\rfloor$ we have $L_n\geq n!\,G_mc_m$,
+$G_m\geq2^{\lfloor m^2/4\rfloor}$ and $c_m\geq2^{-m}/m!$, so
+\[
+ n!/L_n\leq2^{-n^2/16+O(n\log n)},\qquad
+ s_{b+2r_b}\leq2^{(b+2r_b)^2/16+O(b^{3/2})},
+\]
+the latter by~\eqref{M-eq:coarse}. Since $n\geq b$ and $b/100\leq r_b\leq b/100+1$,
+the logarithm of the second term is at most
+\[
+ \frac{br_b}{4}+\frac{r_b^2}{4}-\frac{51br_b}{200}+O(b^{3/2})
+ =-\frac{br_b}{200}+\frac{r_b^2}{4}+O(b^{3/2})
+ \leq-\frac{b^2}{40000}+O(b^{3/2}).
+\]
+So the error term is $O(2^{-cn^2})$ for some $c>0$.
 \end{proof}
 
-\begin{lemma}[A cyclic dual on a common derived source]
-\label{lem:binary-cyclic-dual}
-Let $X=V:R$, where $V$ is a vector space over $\F_2$ of dimension $d$,
-$R$ acts faithfully and $V^*$ is cyclic. Suppose, for $\ell=1$ or
-$2$, that $R^{(\ell)}=1$ and the odd part of $R^{(\ell-1)}$ has
-zero invariants on $V$. Then
+\begin{lemma}[Targets with a cyclic dual module]\label{lem:binary-cyclic-dual}
+Let $X=V\rtimes R$, where $V$ is a vector space of dimension $d$ over
+$\F_2$, $R$ acts faithfully, and $V^*$ is a cyclic $R$-module. Suppose
+that, for $\ell=1$ or $2$, $R^{(\ell)}=1$ and the odd part of
+$R^{(\ell-1)}$ has no nonzero fixed vectors on $V$. Then for $J\leq S_b$,
 \[
- |\Epi(J,X)|\leq2^d|\GL_d(2)|2^{b/2}.
+ |\Epi(J,X)|\leq2^d|\GL_d(2)|\,2^{b/2}.
 \]
 \end{lemma}
 \begin{proof}
-The hypotheses give $X^{(\ell)}=V$. Every map therefore sends the
-same $F=J^{(\ell)}$ onto $V$. Put $B=J/F$ and $D=H_1(F,\F_2)$.
-The odd part of $B^{(\ell-1)}$ maps onto the stipulated odd group
-under every onto top map, so averaging gives $H^i(B,V_\theta)=0$
-for all $i$. Onto restrictions $D\to V_\theta$ dualize to
-injections $V_\theta^*\to D^*$. Fix one cyclic vector in $V^*$.
-Its image $f$ determines its whole image module $\F_2[B]f$.
-For a fixed $f$, there are at most $|\GL_d(2)|$ linear
-identifications; faithfulness determines the top map from each
-identification. Thus every top map and onto restriction together
-has at most $|\GL_d(2)|2^{\dim D}$ possibilities. Each restriction
-has at most $|V|$ cocycle lifts, and the $F\leq S_b$ has
-$d_2(F)\leq b/2$. This proves the bound for reducible and
-nonsemisimple modules as well.
+The hypotheses give $X^{(\ell)}=V$, so every epimorphism maps
+$F=J^{(\ell)}$ onto $V$. Put $B=J/F$ and $D=H_1(F,\F_2)$. Under every
+surjection of $B$ onto $R$, the odd part of $B^{(\ell-1)}$ maps onto the
+odd part of $R^{(\ell-1)}$, so averaging gives $H^i(B,V)=0$ for all $i$.
+A surjective $B$-map $D\to V$ dualizes to an injection $V^*\to D^*$. Fix
+a generator of $V^*$; its image $f\in D^*$ determines the image
+submodule $\F_2[B]f$. For a fixed $f$ there are at most $|\GL_d(2)|$
+identifications of this submodule with $V^*$, and since $R$ acts
+faithfully each identification determines the map to $R$. Hence the
+maps to $R$ and the restrictions to $F$ together have at most
+$|\GL_d(2)|\,2^{d_2(F)}$ possibilities. Each restriction has at most
+$|V|$ extensions, and $d_2(F)\leq b/2$.
 \end{proof}
 
-\begin{proposition}[All four-pair actions]\label{prop:four-pairs}
-Every non-$2$-group transitive action on eight points with four pairs
-gives a transfer estimate.
+\begin{lemma}[Coprime cyclic quotients]
+\label{lem:coprime-cyclic-quotient-socles}
+Let $E\lhd G$ be a normal $p$-subgroup of a finite group such that $G/E$
+is cyclic of order prime to $p$. If every normal subgroup of $G$ contained
+in $E$ is normally generated by $t\geq1$ elements, then so is the socle of
+every quotient of $G$. If $E$ is elementary abelian, it suffices that $E$
+is generated by $t$ elements as an $\F_p[G/E]$-module.
+\end{lemma}
+\begin{proof}
+The $p$-part of $\Soc(G)$ lies in $E$, so it is normally generated by $t$
+elements. The rest of $\Soc(G)$ meets $E$ trivially and embeds in the
+cyclic group $G/E$, so it is cyclic. The two parts commute and have
+coprime orders, so one element of each can be combined into one element,
+and $t$ elements suffice. A quotient $Q$ of $G$ has the same structure,
+with the image of $E$ in place of $E$: a normal subgroup of $Q$ contained
+in that image is the image of its preimage in $E$, whose normal
+generators map to normal generators. In the elementary abelian case,
+Maschke's theorem makes each $G$-invariant subspace of $E$ a direct
+summand, and projecting $t$ module generators onto it gives $t$ normal
+generators.
+\end{proof}
+
+\subsection{Three, four and six pairs}\label{subsec:few-pairs}
+
+\begin{proposition}[Three pairs]\label{prop:three-pair-actions}
+The pair actions with three pairs that are not $2$-groups give a
+transfer estimate.
 \end{proposition}
 \begin{proof}
-Its top is $A_4$ or $S_4$. In $M=\F_2^4$, the invariant modules
-are exactly $0,C,I,M$, with $C$ constant and $I$ augmentation:
-weight-two vectors span $I$, weight-one or weight-three orbits
-span $M$, and weight four is constant. For each kernel, try all
-$256$ pairs of corrections over $\F_2$ to two fixed top generators,
-and require that the resulting whole kernel be the selected one.
-Every projecting subgroup contains such lifts, so this is exhaustive.
-The four-block certificates retain the ten transitive classes,
-their normalizers and all $72$ normals. Normal
-completeness follows from intersection closure of irreducible
-character kernels, as in Lemma~\ref{lem:small-pair-data}.
-Five classes are
+The top is $C_3$ or $S_3$, and $M_3=C\oplus A$, with $C$ the constant
+line and $A$ the augmentation plane. The subgroup $C_3$ acts trivially on
+$C$ and irreducibly on $A$, so the invariant subspaces are $0,C,A,M_3$.
+Over each pair kernel, the pair actions are the graphs of cocycles with
+values in $M_3/E$. Averaging kills all cocycles for $C_3$. For $S_3$,
+the subgroup $C_3$ has no fixed vector on $A$, so $H^1(S_3,A)=0$, while
+$H^1(S_3,C)=\Hom(S_3,C_2)$ is generated by the sign. This lists all pair
+actions, split or not: $C_6$, $A_4$ and $C_2\times A_4$ over $C_3$; and
+the regular $S_3$, $C_2\times S_3$, two different actions of $S_4$ of
+degree six, and $C_2\times S_4$ over $S_3$.
+
+The groups $C_6$, $A_4$, $S_3$, $C_2\times S_3$ and $S_4$ have faithful
+actions of degree at most five, and Theorem~\ref{M-thm:finite-comparator}
+applies to them with $R_U=U$ and $C=0$. For $U=C_2\times L$ with $L=A_4$
+or $S_4$, let $V\cong V_4$ be the normal Klein subgroup of $L$. A normal
+subgroup not containing $V$ centralizes $V$ and therefore lies in the
+central $C_2$. The normal subgroups containing $V$ contribute
+$Z_J(C_2\times(L/V))$, and $C_2\times(L/V)$ has a faithful action of
+degree five. The remaining two quotients are $L$ and $C_2\times L$, and
+Proposition~\ref{prop:central-repeat}, with $d=1$ and $c\leq1$, bounds
+their epimorphism counts by a constant times $2^{b/2}$. Thus
+$Z_J(U)\leq Z_J(C_2\times(L/V))+C_U2^{b/2}$, with $1/2<6/8$, and
+Theorem~\ref{M-thm:finite-comparator} applies.
+\end{proof}
+
+\begin{proposition}[Four pairs]\label{prop:four-pairs}
+The pair actions with four pairs that are not $2$-groups give a transfer
+estimate.
+\end{proposition}
+\begin{proof}
+The top is $A_4$ or $S_4$, and the invariant subspaces of $M_4$ are $0$,
+$C$, $I$ and $M_4$, with $C$ constant and $I$ the augmentation: vectors
+of weight two span $I$, vectors of weight one or three span $M_4$, and
+the vector of weight four is constant. For each pair kernel, all pair
+actions are found by trying the $256$ choices of corrections in $M_4$ to
+two fixed generators of the top and keeping those for which the pair
+kernel is the chosen one; every pair action contains such lifts. There
+are ten pair actions up to conjugacy, with $72$ normal subgroups in all,
+listed with their normalizers in the four-block data of
+Appendix~\ref{M-sec:certificates}. Five of them are
 \[
  C_2\times A_4,\quad\operatorname{SL}_2(3),\quad
- S_4\text{ in degree eight},\quad C_2\times S_4,\quad
+ S_4\text{ on eight points},\quad C_2\times S_4,\quad
  \operatorname{GL}_2(3).
 \]
-The other five, denoted here $Y_1,\ldots,Y_5$, have $2$-group kernels
-$I,M,I,I,M$, respectively, with $A_4$ top in the first two cases
-and $S_4$ top in the last three. The two augmentation lifts over
-$S_4$ are the ordinary lift and the graph whose base parity equals
-the top sign; the latter need not split over $I$.
+The other five, $Y_1,\ldots,Y_5$, have pair kernels $I,M_4,I,I,M_4$, with
+top $A_4$ for $Y_1,Y_2$ and $S_4$ for $Y_3,Y_4,Y_5$. The two pair actions
+with kernel $I$ over $S_4$ are the split one and the one whose sign on
+the pairs equals the sign of the top; the latter need not split over $I$.
 
-For these five, $C$ is the unique minimal normal subgroup. The
-only minimal submodule of their $2$-group kernel is $C$, and any
-normal subgroup disjoint from that kernel centralizes it. The
-top action on $I$ and $M$ is faithful, so such a subgroup is
-trivial. A character nontrivial on $C$, induced and then restricted
-to an irreducible constituent, is therefore faithful on $Y_i$.
-Thus $|\Epi(J,Y_i)|\leq|\Aut Y_i|5^{b/3}$. The exact central
-quotients recorded by the maps are
+For $Y_1,\ldots,Y_5$, the constant line $C$ is the unique minimal normal
+subgroup: it is the only minimal submodule of the pair kernel, and a
+normal subgroup meeting the pair kernel trivially centralizes it and is
+therefore trivial, since the top acts faithfully on $I$ and on $M_4$. A
+character nontrivial on $C$, induced and then restricted to an
+irreducible constituent, is therefore faithful, so
+$|\Epi(J,Y_i)|\leq|\Aut Y_i|\,5^{b/3}$. The quotients by $C$ are
 \[
  Y_1/C=R_2^A,\quad Y_2/C=X_c,\quad
  Y_3/C=Y_4/C=X_g,\quad Y_5/C=X_s,
 \]
-where, on $V=\F_4^2$, $a$ is common multiplication by $\omega$,
-$t$ common Frobenius and $s$ coordinate swap, and
+where, on $V=\F_4^2$, $a$ is multiplication by $\omega$ on both
+coordinates, $t$ is the Frobenius on both coordinates and $s$ swaps the
+coordinates, and
 \[
- X_c=V:\langle a,s\rangle,\quad
- X_g=V:\langle a,ts\rangle,\quad
- X_s=V:\langle a,t,s\rangle.
+ X_c=V\rtimes\langle a,s\rangle,\quad
+ X_g=V\rtimes\langle a,ts\rangle,\quad
+ X_s=V\rtimes\langle a,t,s\rangle.
 \]
-Because every nontrivial normal contains $C$, in each case
-$Z_J(Y_i)=|\Epi(J,Y_i)|+Z_J(Y_i/C)$ exactly.
+Since every nontrivial normal subgroup contains $C$,
+$Z_J(Y_i)=|\Epi(J,Y_i)|+Z_J(Y_i/C)$.
 
-For $X_c,X_s$, the module is cyclic over $\F_4[s]$ with unique
-proper nonzero submodule the diagonal line. The invariant trace
-form $\operatorname{Tr}(x_1y_1^2+x_2y_2^2)$ identifies it with
-its binary dual. For $X_g$, the three invariant $\F_4$ lines are
-$y=cx$ with $c^3=1$; any two are complementary natural $S_3$
-modules. Their commuting field is $\F_2$, and the matrix algebra
-$\mathrm{Mat}_2(\F_2)$ shows that two natural copies have a
-cyclic dual (take components forming a basis). Thus
-Lemma~\ref{lem:binary-cyclic-dual} applies with $\ell=1$ for
-$X_c$ and $\ell=2$ for the other two, giving onto bounds
-$C_0 2^{b/2}$, $C_0=16|\GL_4(2)|$.
-Their exact full normal lists are
+For $X_c$ and $X_s$, the module $V$ is cyclic over $\F_4[s]$, with the
+diagonal line as its unique proper nonzero submodule, and the invariant
+form $\operatorname{Tr}(x_1y_1^2+x_2y_2^2)$ identifies $V$ with its dual
+over $\F_2$. For $X_g$, the three invariant $\F_4$-lines are $y=cx$ with
+$c^3=1$, and any two of them are complementary natural $S_3$-modules,
+with endomorphism field $\F_2$; the matrix algebra $\mathrm{Mat}_2(\F_2)$
+shows that the sum of two copies has a cyclic dual. So
+Lemma~\ref{lem:binary-cyclic-dual} applies, with $\ell=1$ for $X_c$ and
+$\ell=2$ for the other two, and gives $|\Epi(J,X)|\leq C_02^{b/2}$ with
+$C_0=16|\GL_4(2)|$. The normal subgroups give
 \begin{align*}
  Z_J(X_c)&=|\Epi(J,X_c)|+Z_J(C_2\times A_4),\\
  Z_J(X_g)&=|\Epi(J,X_g)|+3|\Epi(J,S_4)|+Z_J(S_3),\\
  Z_J(X_s)&=|\Epi(J,X_s)|+Z_J(C_2\times S_4).
 \end{align*}
-Indeed in the first and third case every nontrivial normal
-contains the diagonal line. In the second case the three line
-kernels give three $S_4$ quotients, and all other proper normals
-contain $V$. These yield faithful degree-six comparators
-$C_2\times A_4,S_4,C_2\times S_4$ (padding $S_4$), with
-multipliers $1,3,1$. Since both $1/2$ and $\gamma_5$ are less than
+Indeed, for $X_c$ and $X_s$ every nontrivial normal subgroup contains the
+diagonal line, and for $X_g$ the three lines give three quotients $S_4$
+and every other proper nontrivial normal subgroup contains $V$. The groups
+$C_2\times A_4$, $S_4$ and $C_2\times S_4$ have faithful actions of degree
+six, with multipliers $1,3,1$. Since $1/2$ and $\gamma_5$ are less than
 one, Theorem~\ref{M-thm:finite-comparator} handles $Y_2,\ldots,Y_5$.
 
-For $C_2\times T$, $T=A_4,S_4$, normals not containing the
-natural $V_4$ lie in the central $C_2$. Put $z=2^{d_2(J)}$.
-The complete remaining normal sum is $z|\Epi(J,A_4)|$ in the
-alternating case and $(z-1)|\Epi(J,S_4)|$ in the symmetric case:
-in the latter, the central binary row must be independent of the
-existing sign. The joint facets in
-Proposition~\ref{prop:central-repeat}, with $d=1$, bound these
-sums by $8\cdot2^{b/2}$ and $24\cdot2^{b/2}$ respectively.
-Their quotient intervals are exactly
-$Z_J(C_2\times C_3)$ or $Z_J(C_2\times S_3)$, with faithful
-five-point representations. This proves the finite comparator
-estimate for these two classes. For $\operatorname{SL}_2(3)$
-and $\operatorname{GL}_2(3)$ the center $C_2$ is unique minimal
-normal, so the same faithful-character argument and exact normal
-interval give comparators $A_4,S_4$ of degree four, with slope
-$\gamma_5<1$. The nonnatural $S_4$ itself has that comparator with
-zero error. This handles all classes except $Y_1$.
+For $C_2\times L$ with $L=A_4$ or $S_4$, a normal subgroup not containing
+the Klein subgroup $V_4$ lies in the central $C_2$. With $z=2^{d_2(J)}$,
+the sum over these normal subgroups is $z|\Epi(J,A_4)|$ for $A_4$ and
+$(z-1)|\Epi(J,S_4)|$ for $S_4$, since in the latter case the central
+character must differ from the sign. The bounds~\eqref{eq:joint-natural-facets}
+with $d=1$ bound these sums by $8\cdot2^{b/2}$ and $24\cdot2^{b/2}$. The
+other normal subgroups contribute $Z_J(C_2\times C_3)$ or
+$Z_J(C_2\times S_3)$, and these groups have faithful actions of degree
+five, so Theorem~\ref{M-thm:finite-comparator} applies. For
+$\operatorname{SL}_2(3)$ and $\operatorname{GL}_2(3)$ the centre is the
+unique minimal normal subgroup, and the same argument gives comparators
+$A_4$ and $S_4$ of degree four, with exponent $\gamma_5<1$. The action of
+$S_4$ on eight points has the comparator $S_4$ of degree four.
 
-For $Y=Y_1$, the repeated quotient has five distinct $\F_4$-line
-kernels and therefore
+It remains to treat $Y=Y_1$. Its quotient $R_2^A$ has five
+$\F_4$-lines as kernels, so
 \begin{equation}\label{eq:y-one-full}
- Z_J(Y)=|\Epi(J,Y)|+|\Epi(J,R_2^A)|
-                  +5|\Epi(J,A_4)|+Z_J(C_3).
+ Z_J(Y)=|\Epi(J,Y)|+|\Epi(J,R_2^A)|+5|\Epi(J,A_4)|+Z_J(C_3).
 \end{equation}
-The first-derived proof of Proposition~\ref{prop:central-repeat}
-gives one common head with natural multiplicities $a_I$ and
-$r=d_2(J)$. For each corresponding $\theta:J\to C_3$, put
-$H=\ker\theta$. Averaging on $J/H=C_3$ gives
+With the notation of the proof of Proposition~\ref{prop:central-repeat}
+in the first case, let $\theta:J\to C_3$ be surjective and $H=\ker\theta$.
+Averaging over $J/H\cong C_3$ gives
 \[
  H^1(J,\F_2)=H^1(H,\F_2)^{C_3},\qquad
- H^1(J,V_\theta)=\Hom_{C_3}(H_1(H,\F_2),V_\theta).
+ H^1(J,V_\theta)=\Hom_{C_3}(H_1(H,\F_2),V_\theta),
 \]
-Comparing the latter with the same common-head Hom space shows
-that $H_1(H,\F_2)$ has trivial multiplicity $r$ and natural
-multiplicity $a_I$. Thus
+so $H_1(H,\F_2)$ contains the trivial module $r$ times and $V_\theta$
+exactly $a_I$ times, and
 \begin{equation}\label{eq:index-three-head}
  d_2(\ker\theta)=r+2a_I.
 \end{equation}
-There are at most $b/4$ represented types, since
-$2\sum_Ia_I\leq d_2(J')\leq b/2$.
+At most $b/4$ modules $V_I$ occur, since $2\sum_Ia_I\leq d_2(J')\leq b/2$.
 
-Declare $J$ exceptional when \emph{some} normal subgroup of index three
-has rank $>51b/200$; test all such subgroups, even those whose
-natural type is absent. On the typical set, \eqref{eq:index-three-head}
-and \eqref{eq:repeated-a} give
+Call $J$ exceptional if some normal subgroup of $J$ of index three has
+$2$-rank greater than $51b/200$. For the other $J$,
+\eqref{eq:index-three-head} and~\eqref{eq:repeated-a} give
 \[
  5|\Epi(J,A_4)|\leq10b\,2^{51b/200},\qquad
  |\Epi(J,R_2^A)|\leq8b\,2^{51b/100}.
 \]
-Together with $Z_J(C_3)\leq3^{b/3}$ and the faithful-character
-bound on $Y$, the exact full sum \eqref{eq:y-one-full} has slope
-at most $\gamma_5<1$, up to a fixed linear factor in $b$.
-For all sources that full sum is at most $C(1+b)2^b$:
-use $a_I\leq b/4$ in the repeated-head formula. Lemma
-\ref{lem:complete-binary-rank-tail}, now with $\epsilon=1/200$
-and its index-three clause, gives the exceptional count
-$2^{b^2/16-b^2/40000+O(b^{3/2}+b\log(b+2))}$.
-Multiplying by the whole fibre and by the original factor
-$1/(384b!p_nG_{\lfloor n/2\rfloor})$, $n=b+8$, leaves a
-quadratic-exponentially small error term. The coefficients from the typical
-complements are exponentially small by Lemma~\ref{M-lem:uniform-delta}. The divisor $384$ is the
-original $S_8$ normalizer: $Y$ is normal in $C_2\wr S_4$, and its
-characteristic $C$ forces every normalizer to preserve those four
-pairs. The finite union of all ten classes is fused once, with
-all weights and typical terminals retained.
+Together with $Z_J(C_3)\leq3^{b/3}$ and the bound for $|\Epi(J,Y)|$ from
+a faithful character, \eqref{eq:y-one-full} has exponent at most
+$\gamma_5<1$, up to a factor linear in $b$. For all $J$ the sum is at
+most $C(1+b)2^b$, using $a_I\leq b/4$ in~\eqref{eq:repeated-a}.
+Lemma~\ref{lem:complete-binary-rank-tail}(ii) with $\epsilon=1/200$ bounds
+the number of exceptional $J$ by $2^{b^2/16-b^2/40000+O(b^{3/2})}$.
+Distinguishing an orbit, with $n=b+8$ and $|N(Y)|=384$, the exceptional
+$J$ contribute a quadratic-exponentially small error term, and the other
+$J$ contribute exponentially small coefficients by
+Lemma~\ref{M-lem:uniform-delta}. The finitely many estimates for the ten
+pair actions combine into one.
+\end{proof}
+
+\begin{lemma}[$2$-group quotients for six pairs]
+\label{lem:six-pair-binary-quotient}
+Every $2$-group quotient of a pair action with six pairs has order at most
+$32$.
+\end{lemma}
+\begin{proof}
+Let $E\leq M_6$ be the pair kernel, $T\leq S_6$ the top, and $U/N$ a
+quotient that is a $2$-group. A Sylow $3$-subgroup $P$ of $U$ lies in $N$.
+Its image in $T$ is a Sylow $3$-subgroup, which fixes no pair, since $3$
+divides the index six of a point stabilizer; so it has two orbits on the
+six pairs. Averaging over $P$ embeds every quotient of $E$ on which $P$
+acts trivially into the fixed space of $P$ on $M_6$, of dimension two. In
+particular $|EN/N|\leq4$. Every $2$-group quotient of a transitive
+$T\leq S_6$ has order at most eight. Otherwise it has order sixteen, since
+$|T|$ divides $6!$, and its kernel is a nontrivial normal subgroup of odd
+order, nontrivial because a $2$-group is not transitive in degree six. The
+orbits of this kernel have a common odd length dividing six and
+different from one, so they are two triples, and $T$ embeds in
+$S_3\wr S_2$, of order $72$, a contradiction. Hence $|U/N|\leq4\cdot8$.
+\end{proof}
+
+\begin{lemma}[Imprimitive groups of degree six]
+\label{lem:six-point-nonbinary-socles}
+Let $T\leq S_6$ be transitive. Every invariant subspace of $M_6$ is
+generated by two elements. If $T$ is imprimitive, the socle of every
+quotient of $T$ that is not a $2$-group is normally generated by one
+element.
+\end{lemma}
+\begin{proof}
+A Sylow $3$-subgroup of $T$ has at most two orbits, each of size divisible
+by three. Its order is odd, so every invariant subspace is a direct
+summand of $M_6$ as a module for it. The permutation module on two orbits
+is generated by two elements; projecting them onto the summand gives two
+generators, also as a $T$-module.
+
+Now let $T$ be imprimitive. A minimal block system consists of three
+pairs or of two triples. In the first case the block kernel is a submodule
+of $\F_2^3$ and the action on the three blocks is $C_3$ or $S_3$.
+Restricted to a $3$-cycle the module $\F_2^3$ is cyclic, so every
+submodule of it is cyclic. If the action on the blocks is $C_3$,
+Lemma~\ref{lem:coprime-cyclic-quotient-socles} applies. If it is $S_3$, a
+quotient that is not a $2$-group maps onto $S_3$, since otherwise both
+its kernel part and its block part are $2$-groups. Its $2$-socle lies in
+the image of the block kernel, because $S_3$ has no nontrivial normal
+$2$-subgroup, so it is normally generated by one element; its odd socle
+has order three, since $|T|=2^a3$; and the two parts combine into one
+generator.
+
+In the second case the kernel on the two triples is a submodule of
+$\F_3^2$, and the action of $T$ on it is by signed permutations of the two
+coordinates, a group of order prime to three. The monomial module $\F_3^2$
+and all its invariant sections are cyclic. In a quotient that is not a
+$2$-group the image of the kernel is nonzero. The kernel of the action of
+the signed permutations on this image embeds in the permutation group of
+the two coordinates, since by semisimplicity and transitivity a
+nontrivial diagonal sign acts nontrivially on every nonzero invariant
+section. So it has order at most two. The $2$-socle lies in this kernel,
+and the $3$-socle is a cyclic module, so again one element suffices.
+\end{proof}
+
+\begin{proposition}[Uniform bound for six pairs]
+\label{prop:uniform-six-pair-source}
+Let $U$ be a pair action with six pairs whose top is imprimitive. There are
+constants $A_U,B_U$ such that for all $b\geq0$
+\[
+ \sum_{J\leq S_b}Z_J(U)\leq A_U2^{43b/30}s_b
+ +B_U(b!)^{736}2^{-51br_b/200}s_{b+2r_b}.
+\]
+\end{proposition}
+\begin{proof}
+Let $E$ be the pair kernel and $T=U/E$. Call $J\leq S_b$ \emph{typical} if
+$d_2(F)\leq51b/200$ for every normal subgroup $F$ of $J$ of index at most
+$720$, including $F=J$. For $N\lhd U$ put $Q=U/N$, $V=EN/N$ and $R=U/EN$.
+
+If $Q$ is a $2$-group, then $|Q|\leq32$ by
+Lemma~\ref{lem:six-pair-binary-quotient}, and every homomorphism from $J$
+to $Q$ factors through the largest $2$-quotient of $J$, which is generated
+by $d_2(J)$ elements. So $|\Epi(J,Q)|\leq2^{5d_2(J)}\leq2^{51b/40}$ for
+typical $J$, and $51/40<43/30$.
+
+If $Q$ is not a $2$-group, neither is $R=Q/V$, which is a quotient of
+$T$. By Lemma~\ref{lem:six-point-nonbinary-socles} the socle of $R$ is
+normally generated by one element, so $R$ has a faithful irreducible
+character and there are at most $|\Aut R|\,5^{b/3}$ surjections
+$\theta:J\to R$ (Proposition~\ref{prop:character-count}). Fix one, with
+kernel $F$. The module $V$ is a section of $M_6$, which is self-dual, so
+by Lemma~\ref{lem:six-point-nonbinary-socles} its dual is generated by two
+elements as an $R$-module. A lift of $\theta$ to $Q$ is determined by its
+values on preimages of a generating set of $R$, of at most
+$\lfloor\log_2|R|\rfloor$ elements, and by its restriction to $F$, an
+$R$-equivariant homomorphism $H_1(F,\F_2)\to V$. The latter is determined
+by the images of two generators of $V^*$ in $H_1(F,\F_2)^*$, so there are
+at most $|Q|^{\lfloor\log_2|R|\rfloor}2^{2d_2(F)}$ lifts. For typical $J$
+this gives the exponent $\gamma_5+51/100<43/30$.
+
+Summing over the finitely many $N$ gives the first term for typical $J$.
+For the other $J$, $Z_J(U)\leq\nu(U)(b!)^{16}$, where $\nu(U)$ is the
+number of normal subgroups of $U$: a homomorphism from $J$ is determined
+by the images of at most $\log_2(b!)$ generators, and $|U|<2^{16}$. Such
+a $J$ is generated by a normal subgroup $F$ with $d_2(F)>51b/200$ and by
+at most $720$ coset representatives, so by
+Lemma~\ref{lem:complete-binary-rank-tail}(i) there are at most
+$720\,(b!)^{720}2^{-51br_b/200}s_{b+2r_b}$ of them.
+\end{proof}
+
+\begin{proposition}[Six pairs]\label{prop:six-pairs}
+The pair actions with six pairs that are not $2$-groups give a transfer
+estimate.
+\end{proposition}
+\begin{proof}
+If the top is imprimitive, Proposition~\ref{prop:uniform-six-pair-source}
+and Lemma~\ref{lem:sum-to-transfer} apply, since $43/30<12/8$. If the top
+is primitive, it is $A_5$ or $S_5$ in their actions on six points, or
+$A_6$ or $S_6$, by the classification of primitive groups of degree
+six~\cite{RoneyDougal2005Primitive,PrimGrp344}. By
+Lemma~\ref{lem:natural-pair-top}, every quotient of $U$ has a faithful
+irreducible character or a faithful tuple of at most two linear
+characters of $2$-power order. The exponents $\gamma_5$ and $1$ are less
+than $12/8$, so Corollary~\ref{cor:character-forward} applies to these
+finitely many pair actions.
 \end{proof}

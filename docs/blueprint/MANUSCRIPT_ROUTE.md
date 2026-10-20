@@ -31,9 +31,10 @@ the method, and a part of the supplement with the details.
 | 2-groups | Section 8 | Part II: attachments to critical products (S16, S17), section bounds for 2-groups (S18), proof of the recurrence (S19), reconstruction from quotients (S20), the joint count with the exceptional actions (S21, S22) |
 | $C_3$, $A_4$, $S_3$ and fixed points | Section 9 | Part III: $S_3$ orbits (S23, S24), $A_4$ orbits (S25, S26) |
 
-Section S12.3 states, without proof, the uniform bounds that the Lean proof
-uses instead of the computer searches over actions with six pairs and
-actions of degree sixteen; the paper itself does not use them.
+Propositions S12.11 and S12.13 bound all actions with six or eight blocks
+of size two at once, so these cases need no computer search. Section S12.5
+states, without proof, further uniform bounds that only the Lean proof
+uses.
 
 Section S1 explains how the estimates for actions of growing degree are
 summed. Appendix A of the paper describes the finite computations; the

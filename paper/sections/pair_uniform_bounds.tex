@@ -1,44 +1,14 @@
-\subsection{Uniform bounds used in the formal proof}
+\subsection{Further bounds used in the formal proof}
 \label{subsec:pair-uniform}
-Proposition~\ref{prop:six-pairs} and
-Theorem~\ref{thm:degree-sixteen-nonbinary} rely on computer searches over
-the $182$ pair actions with six pairs and the $527$ transitive groups of
-degree sixteen that are not $2$-groups. The formal proof described in
-Section~\ref{M-sec:intro} avoids these searches, and many of those behind
-Lemma~\ref{lem:small-pair-data}, by the uniform bounds below. They are
-not used elsewhere in this paper, so we state them without proof. The
-proofs are in the Lean development; \texttt{formal/README.md} lists the
-corresponding modules, for instance
-\texttt{SixPairActualCompleteRepresentativeSource} for six pairs and
-\texttt{PairedEightActualRepresentativeSource} for eight pairs. They
-combine the bounds of Section~\ref{subsec:pair-generators} with elementary
-bounds for the normal generators of products, affine groups, coprime
-extensions and wreath products, and with the rank tail of
-Lemma~\ref{lem:complete-binary-rank-tail}.
-
-Throughout, $r_b=\lceil b/100\rceil$, $t_b=\lceil b/200\rceil$, and
+The formal proof described in Section~\ref{M-sec:intro} uses
+Propositions~\ref{prop:uniform-six-pair-source}
+and~\ref{prop:uniform-eight-pair-source} as this section does. In place of
+parts of the computer searches described in
+Appendix~\ref{M-sec:certificates}, it also uses the following bounds. They
+are not needed in this paper, so we state them without proof; the proofs
+are in the Lean development, whose modules are listed in
+\texttt{formal/README.md}. Throughout, $t_b=\lceil b/200\rceil$ and
 $M_4(b,t)$ is the moment of Section~\ref{sec:cyclic-moment}.
-
-\begin{proposition}[Six pairs]\label{prop:uniform-six-pair-source}
-Let $U\leq S_{12}$ be a pair action with six pairs whose top is
-imprimitive. Then
-\[
- \sum_{J\leq S_b}Z_J(U)\leq 2^{490}2^{43b/30}s_b
- +2^{256}(b!)^{736}2^{-51br_b/200}s_{b+2r_b}.
-\]
-\end{proposition}
-Pair actions with six pairs and primitive top are covered by the bounds
-for primitive actions in Sections~\ref{sec:primitive-compression}
-and~\ref{sec:primitive-consumers}.
-
-\begin{proposition}[Eight pairs]\label{prop:uniform-eight-pair-source}
-Let $U\leq S_{16}$ be a pair action with eight pairs that is not a
-$2$-group. Then
-\[
- \sum_{J\leq S_b}Z_J(U)\leq 2^{1216}2^{31b/16}s_b
- +2^{576}(b!)^{65560}2^{-51br_b/200}s_{b+2r_b}.
-\]
-\end{proposition}
 
 \begin{proposition}[Central extensions of $C_3$ and $S_3$]
 \label{prop:cubic-central-source}

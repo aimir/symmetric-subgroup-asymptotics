@@ -1,470 +1,312 @@
-\subsection{Sixteen blocks}
+\subsection{Sixteen pairs}\label{subsec:sixteen-pairs}
+Let $U$ be a pair action with sixteen pairs whose top $T\leq S_{16}$ is
+not a $2$-group. Either $T$ is primitive, or a minimal block system of $T$
+consists of eight pairs, of four blocks of size four (\emph{quartets}),
+or of two blocks of size eight. The following lemmas treat these cases,
+and Theorem~\ref{thm:sixteen-pairs} combines them.
 
-\begin{lemma}[Paired eight-point tops]\label{lem:paired-eight}
-Suppose $U\to T\to S$ has degrees $32,16,8$, with both successive
-systems consisting of pairs and $S$ non-$2$-group. For every normal subgroup, the relative socle in the direct quartet kernel has
-Schur demand at most four. Every quotient of $U$ therefore admits a
-two-character general prefix whose joint kernel is a $2$-group and four
-relative general positions.
+\begin{lemma}[Tops preserving eight pairs]\label{lem:paired-eight}
+Let $U$ be a pair action with sixteen pairs whose top $T$ preserves eight
+pairs, and suppose that the action $S$ of $T$ on these pairs is not a
+$2$-group. Let $F$ be the kernel of $U\to S$. For every $N\lhd U$, the
+part of $\Soc(U/N)$ in $FN/N$ has Schur demand at most four. Consequently
+every quotient of $U$ has a faithful tuple of profile $(0,0,2,4)$.
 \end{lemma}
 \begin{proof}
-Write $F=\ker(U\to S)\leq D_8^8$. The three layers used in
-Lemma~\ref{lem:paired-six} are now sections of $M_8$. A nontrivial
-simple type has demand at most three by
-Lemma~\ref{lem:small-pair-data}(iii). We must improve the possible
-sum of three trivial heads from six to four using the original
-commutator denominator.
+Here $F\leq D_8^8$. As in the proof of Lemma~\ref{lem:paired-six}, the
+part of the socle in $FN/N$ has a filtration with three factors, each a
+section of $M_8$. By Lemma~\ref{lem:small-pair-data}(iii), a nontrivial
+simple module has Schur demand at most one in each factor, hence at most
+three in total. For the trivial module a further argument reduces the
+bound from six to four.
 
-For an invariant $\F_2$-module $B$ put $d_S(B)=\dim B/[B,S]$.
-For invariant $K,W,L\leq M_8$ such that their coordinatewise product
-span $KW$ lies in $L$, we claim
+For an invariant $\F_2$-module $B$ put $d_S(B)=\dim B/[B,S]$. For
+invariant subspaces $K,W,L\leq M_8$ such that the span $KW$ of the
+coordinatewise products of elements of $K$ and of $W$ lies in $L$, we
+claim
 \begin{equation}\label{eq:coupled-eight}
  d_S(K)+d_S(W)+\dim L/([L,S]+KW)\leq4.
 \end{equation}
-A Sylow $2$-subgroup of the transitive $S\leq S_8$ is
-transitive. Hence every nonzero invariant submodule contains the
-constant vector $\boldsymbol1$: a $2$-group has a nonzero fixed
-vector on every nonzero $\F_2$-module, and $M_8^P$ consists of
-constants. Dually, every proper invariant submodule lies in the
-augmentation hyperplane $I$.
-If $K$ or $W$ is zero, the two remaining heads are at most two each.
-If both heads are at most one, the result is again immediate.
-If $d_S(K)=2$, $d_S(W)=1$, then $KW\supseteq K$ and the last term
-is at most one by the five-dimensional equality assertion in
-Lemma~\ref{lem:small-pair-data}. If both heads are two, $K=W$ is
-that five-dimensional submodule. It cannot be self-orthogonal in
-$\F_2^8$, so some product has odd coordinate sum. Thus $KW$ is an
-invariant submodule not in $I$, whence $KW=M_8$ and the last term
-vanishes. This proves \eqref{eq:coupled-eight}.
+A Sylow $2$-subgroup $P$ of the transitive group $S\leq S_8$ is
+transitive. A $2$-group has a nonzero fixed vector on every nonzero
+$\F_2$-module, and $M_8^P$ consists of the constant vectors, so every
+nonzero invariant subspace contains the all-one vector; dually, every
+proper invariant subspace lies in the even-weight hyperplane $I$. If $K$
+or $W$ is zero, the two other terms are at most two each. If $d_S(K)$
+and $d_S(W)$ are at most one, the claim is immediate. If $d_S(K)=2$ and
+$d_S(W)=1$, then $KW\supseteq K$, and the last term is at most one by the
+last assertion of Lemma~\ref{lem:small-pair-data}(iii). If both are two,
+then $K=W$ is the five-dimensional submodule of that assertion. It is not
+self-orthogonal in $\F_2^8$, so some product has odd weight; then $KW$ is
+an invariant subspace not contained in $I$, so $KW=M_8$ and the last term
+vanishes.
 
-Fix $N$ and put $A=FN/N$. Lift the trivial part of
-$\Soc(U/N)\cap A$ to $D\leq F$. Set $B=D\cap E$ and let
-$C\leq M_{16}$ be constant on the eight pairs of pair labels. The
-three coordinate modules over $\F_2$ are
+Now fix $N$ and put $A=FN/N$. Lift the part of $\Soc(U/N)\cap A$ with
+trivial action to $D\leq F$, put $B=D\cap E$, and let $C\leq M_{16}$
+consist of the vectors constant on each of the eight pairs of pairs. The
+three factors are the subspaces
 \[
- K=\pi(D)\leq F/E\leq M_8,\quad
- W=(B+C)/C\leq M_8,\quad L=B\cap C\leq M_8.
+ K=\pi(D)\leq F/E\leq M_8,\qquad
+ W=(B+C)/C\leq M_8,\qquad L=B\cap C\leq M_8
 \]
-Inside a single quartet the commutator of an internal pair flip and
-a pair interchange is their coordinate product. Therefore the
-original commutator relation is $[B,D]=KW\leq L\cap N$.
-Also $[L,S]\leq L\cap N$, since the lifted section is central in
-$U/N$. The exact three-step socle filtration consequently has total
-rank at most the left side of \eqref{eq:coupled-eight}, hence at most
-four. This uses the intersection with $N$ in the bottom
-layer; replacing it by an unrelated denominator would lose the
-improvement. The top cover is two by
-Lemma~\ref{lem:small-pair-data}(iii), so
-Lemma~\ref{lem:pair-relative} completes the proof, even when $A$ is
-nonabelian.
+modulo the corresponding images of $D\cap N$, where $\pi:F\to F/E$. Inside
+one block of four points, the commutator of the flip of one pair with
+the interchange of the two pairs is their coordinatewise product, so
+$[B,D]=KW\leq L\cap N$. Also $[L,S]\leq L\cap N$, since the lifted section
+is central in $U/N$. So the total dimension is at most the left side
+of~\eqref{eq:coupled-eight}, hence at most four. By
+Lemma~\ref{lem:small-pair-data}(iii), every quotient of $S$ has a faithful
+tuple of at most two characters, and Lemma~\ref{lem:pair-relative}
+completes the proof.
 \end{proof}
 
-\begin{lemma}[Quotients of a degree-eight group]
-\label{lem:eight-quotient-cover}
-Let $G\leq S_8$ be transitive. Every quotient which is not a $2$-group or
-nonabelian has faithful character cover at most two. An abelian
-$2$-group quotient has at most four faithful $\F_2$-linear positions.
-\end{lemma}
-\begin{proof}
-We use the following precise consequence of the excessive binary
-normal-pair classification
-\cite[Definition 5.1 and Proposition 5.3(i)]{RoneyDougalTracey2025}:
-if $P$ is transitive $2$-group of degree eight and $S\lhd P$, then
-\[
- d_P(S)>2\ \Longrightarrow\ [P:S]\leq2,
- \qquad d(P)\leq4.
-\]
-Here $d_P(S)=\dim S/(S^2[S,P])$ by
-\cite[Lemma 2.5(i)]{RoneyDougalTracey2025}.
-Every Sylow $2$-subgroup of a transitive group of $2$-power degree is transitive, by the orbit--stabilizer inequality.
-
-We first show that $\dim A/(A^2[A,G])\leq2$ whenever $G/A$ is
-not a $2$-group. Otherwise, with $S=A\cap P$, the displayed result gives
-$[G:A]_2\leq2$. The Frattini normalizer $L=N_G(S)$ satisfies $G=AL$
-and is transitive on the original eight points: $S$ is transitive on
-each original $A$-orbit, and $L$ is transitive on their labels.
-The group $L/S$ is not a $2$-group, and its $2$-part has order at most two.
-It has a nontrivial normal odd subgroup. Indeed this is immediate
-for odd order; for order twice an odd number use the kernel of the
-sign of its regular permutation action. This subgroup survives in
-$L/O_2(L)$.
-
-Here is the needed compression fact, with its original action
-specified. If a faithful transitive $L$ of degree $n$ has a nontrivial
-normal odd subgroup modulo $P_0=O_2(L)$, take an odd complement $K$
-in its full preimage. Every $L$-trivial elementary section of $P_0$
-is an image of a subgroup of $C_{P_0}(K)$, by coprime fixed lifting.
-This centralizer acts faithfully on the $K$-orbits: the kernel on
-each odd orbit centralizes a transitive odd group, hence is
-semiregular of odd order. If $K$ moves the $P_0$-orbit labels, its
-orbits cover at least three such labels, giving at most $n/3$ orbits.
-Otherwise its local action on every $P_0$-orbit is nontrivial, by
-transitivity and conjugacy of complements. On a $2$-group orbit of
-size $d$, a prime-order odd element has at most $d/4$ fixed points.
-To verify this, note that its fixed points form one orbit of its centralizer in $P_0$, by conjugacy of complements in the point stabilizers;
-thus their number is $2^c<d=2^a$. If its prime order is $q$, then
-$q\mid 2^a-2^c$, so $a-c\geq\operatorname{ord}_q(2)\geq2$.
-The element has at most $(d+(q-1)d/4)/q\leq d/2$ cycles.
-In either case $K$ has at most $n/2$ orbits. Applying the abelianization bound \cite[Theorem 2.8]{RoneyDougalTracey2025} to the
-faithful centralizer action bounds every such $\F_2$-section by
-$n/4$. Apply this with $n=8$ to the image of $S$ in
-$A/(A^2[A,G])$, a trivial section of $O_2(L)$, to obtain the
-contradiction.
-
-For a non-$2$-group $Q=G/N$, take the preimage of
-$\Omega_1(Z(Q))_2$. The marked bound just proved gives central
-$2$-rank at most two. Every elementary $\F_2$-socle section has
-rank at most four by the Sylow-preimage form of Theorem 2.8;
-a nontrivial simple $\F_2$-module has dimension at least two and
-therefore multiplicity at most two. All odd primary ranks are at
-most $\lfloor8/p\rfloor\leq2$, again using preimages, so
-Theorem~\ref{thm:character-feasibility} gives cover two.
-For a nonabelian $2$-group $Q$, the $P$ surjects onto $Q$.
-The preimage of $\Omega_1(Z(Q))$ has index at least four, since a
-group cyclic modulo its center is abelian. The excessive-index
-bound gives central rank at most two. Finally an abelian $2$-group quotient needs $d(Q)\leq d(P)\leq4$ full-order linear characters.
-\end{proof}
-
-\begin{lemma}[Four ternary blocks and their top quotients]
+\begin{lemma}[Four blocks of size three]
 \label{lem:four-ternary-top}
-Let $R\leq S_3\wr B$ on twelve points, where $B$ is transitive of
-degree four, and $H=R\cap C_3^4\ne1$. Put
-$L=R\cap S_3^4$ and $A=L/H$. If $A=1$, every quotient of $R$ has
-cover at most two. In general every quotient retaining a nontrivial
-image of $H$ has cover at most two. In the exact-local-$S_3$ case,
-$R/H$ has a specified faithful transitive degree-eight sign action.
+Let $R\leq S_3\wr B$ act on twelve points, where $B$ is transitive of
+degree four, and suppose $H=R\cap C_3^4\ne1$. Put $L=R\cap S_3^4$ and
+$A=L/H$. Every quotient of $R$ in which the image of $H$ is nontrivial has
+a faithful tuple of at most two irreducible characters, and if $A=1$ this
+holds for every quotient of $R$.
 \end{lemma}
 \begin{proof}
-The coordinates of $H$ are all nonzero, so $R$ is transitive on the
-original twelve points. Suppose $A\ne1$. Its nontrivial coordinate
-inversion characters form one $R$-orbit and have trivial common
-kernel. Maschke's theorem on this $2$-group $A$ shows that every nonzero
-$R$-section of $H$ is faithful on $A$. Thus for a quotient retaining
-$\bar H\ne1$, $N\cap L\leq H$ and
-$C_{\bar L}(\bar H)=\bar H$. The whole $\F_2$-socle, and every
-$p>3$ socle, consequently injects into a quotient of the four-point $B$. Their ranks are at most two and $\lfloor4/p\rfloor$.
-The total ternary socle rank is at most four from the original
-twelve-point Sylow preimage. A nonscalar ternary type therefore has
-Schur demand at most two. For a scalar type $\chi$, if
-$\chi|_A\ne1$ its top image is zero, since a normal ternary subgroup
-of the quotient by $\bar H$ centralizes the normal $2$-group $A$.
-Its entire contribution is a homogeneous section of the transitive
-monomial $\F_3^4$, of dimension at most two by
-Lemma~\ref{lem:small-monomial}. If $\chi|_A=1$, its $H$ piece is
-zero by the inversion-character support, and it injects into a
-quotient of $B$, giving rank at most one.
+All coordinates of $H$ are nontrivial, so $R$ is transitive on the twelve
+points. Suppose $A\ne1$. Its nontrivial characters given by inversion in
+the coordinates form one $R$-orbit and have trivial common kernel, so by
+Maschke's theorem for the $2$-group $A$, every nonzero $R$-section of $H$
+is faithful on $A$. Hence for a quotient in which the image $\bar H$ of
+$H$ is nontrivial, $N\cap L\leq H$ and $C_{\bar L}(\bar H)=\bar H$. The
+$2$-part of the socle and the $p$-parts for $p>3$ therefore embed in a
+quotient of the four-point group $B$, so they have ranks at most two and
+$\lfloor4/p\rfloor$. The $3$-part of the socle has rank at most four, as
+for the Sylow $3$-subgroups of groups of degree twelve, so a simple
+$\F_3$-module of dimension at least two has Schur demand at most two. For
+a one-dimensional module $\chi$: if $\chi|_A\ne1$, its part outside the
+image of $H$ is zero, since a normal $3$-subgroup of the quotient by
+$\bar H$ centralizes the normal $2$-group $A$; so the whole isotypic
+component is a homogeneous section of the transitive monomial module
+$\F_3^4$, of dimension at most two by Lemma~\ref{lem:small-monomial}. If
+$\chi|_A=1$, its part in $\bar H$ is zero, because of the supports of the
+inversion characters, and it embeds in a quotient of $B$, so it has
+dimension at most one.
 
-If $A=1$, all nonternary socles inject past $\bar H$ into a quotient
-of $B$, while nonscalar ternary types still have demand at most two.
-For a scalar ternary socle $X^m$, let $D$ be its preimage in $R$.
-For the trivial scalar, $D^3[D,R]\leq N$ and the degree-twelve
-relative bound of Theorem~\ref{thm:three-twentieths} gives $m\leq2$.
-For a nontrivial scalar put $K=\ker\chi$. Then $D,N,H\leq K$.
-The $K$ action is transitive of degree twelve or has two
-six-point orbits. Filtering the same relative rank by those orbit
-kernels gives respectively the bounds $2$ or $1+1=2$ from that
-theorem. This includes every normal subgroup, whether or
-not it retains $H$. The simultaneous socle criterion proves the
-claimed cover bounds. Finally the sign map on each local $S_3$
-has kernel exactly $H$ on $R$. The induced group in $C_2\wr B$
-is transitive on its eight points because each block stabilizer
-contains local inversion. This is the asserted faithful action.
+If $A=1$, every part of the socle other than the $3$-part embeds in a
+quotient of $B$ after factoring out $\bar H$, and a simple $\F_3$-module of
+dimension at least two still has Schur demand at most two. For a
+homogeneous $3$-part $X^m$ of the socle with $X$ one-dimensional, let $D$
+be its preimage in $R$. If $X$ is trivial, then $D^3[D,R]\leq N$, and the
+bound of Theorem~\ref{thm:three-twentieths} for relative ranks in degree
+twelve gives $m\leq2$. Otherwise let $K=\ker\chi$; then $D,N,H\leq K$, and
+$K$ is transitive of degree twelve or has two orbits of size six.
+Filtering by the kernels on these orbits, the same theorem gives $m\leq2$
+or $m\leq1+1$. In all cases Theorem~\ref{thm:character-feasibility} gives
+two characters.
 \end{proof}
 
-\begin{lemma}[Nonzero ternary four-point frames]
-\label{lem:four-point-relative}
-Suppose $T\leq L\wr B$ has four blocks of size four with exact
-primitive local $L=A_4$ or $S_4$. Put
-\[
- E_0=T\cap V_4^4,\qquad R=T/E_0,\qquad H=R\cap C_3^4\ne1.
-\]
-Let $M_0$ be the full preimage of $E_0$ in any original pair lift $U$.
-For every original $N$, the relative socle in $M_0N/N$ has Schur
-demand at most four. In the $S_4$ case, its $H$-nontrivial types
-have demand at most two. If moreover $E_0=V_4^4$, the whole relative
-demand is at most two.
-\end{lemma}
-\begin{proof}
-The preimage $T_0$ of $H$ in $T$ has local image $A_4$: that image
-is normal in $L$ and maps onto $C_3$. Write a local permutation module over $\F_2$ as $W=\F_2[V_4]$, with flag
-$0<C=I^2<I<W$. The natural translation module $V_4$ is canonically
-$I/C$, via $v\mapsto v-1$ modulo $I^2$. Consequently, for each
-$H$-nontrivial simple type in the relative socle, its pair piece
-and its $E_0$ piece are sections of the \emph{same} natural module
-$V=\F_4^4$, with the same $R$ action and endomorphism field.
-This remains true for correlated $E_0$ and nonsplit extensions.
-Every nonzero $R$-section of $V$ is faithful on $H$: on restriction
-to $H$, the local nontrivial types form one orbit with trivial
-intersection of their kernels.
-
-In the $A_4$ case, a type of $\F_2$-dimension at least four has
-multiplicity at most two in each copy of $V$; a type of dimension
-two with Schur dimension at least two has total demand at most
-$\lceil8/2\rceil=4$. In the remaining case, dimension two and
-Schur dimension one, faithfulness on $H$ implies $H=C_3$ and
-$[R,H]=1$. Orient the coordinates so that $H$ is the same scalar
-of $\F_4^*$ on all four coordinates. The $R$ action is now
-transitive monomial over $\F_4$. Lemma~\ref{lem:small-monomial}
-bounds the multiplicity in each copy by two, again giving total
-Schur demand four. This orientation is applied to the same frame;
-it does not merge distinct simple $\F_2$-modules.
-
-For $L=S_4$ no natural type has Schur dimension one: such an image
-would be scalar and abelian, whereas faithfulness on $H$ would then
-kill $[R,H]$, contrary to local inversion. A type of dimension at
-least four consequently has total demand at most two. For dimension
-two, faithfulness again gives $H=C_3$. After orienting $H$ globally,
-$R^+=C_R(H)$ is an index-two transitive monomial group over $\F_4$.
-It is transitive because every coordinate stabilizer contains an
-inverting element outside $R^+$. Restricting the homogeneous section
-to $R^+$ and applying Lemma~\ref{lem:small-monomial} bounds its
-multiplicity in each copy by two; division by Schur dimension two
-gives total demand at most two.
-
-An $H$-trivial type has no $E_0$ piece and lies entirely in the pair
-layer. It is trivial under $T_0$. The local $A_4$ module has trivial
-homogeneous sections of dimension at most one: its invariant
-submodules are $0,C,I,W$, and only $C$ and $W/I$ are trivial.
-Filter by the four coordinate kernels, with denominator the
-intersection of the original denominator with each kernel. Every
-factor is such a local section, so the whole dimension is at most
-four. This proves the general relative bound.
-
-If $E_0=V_4^4$, let $D/F$ be an $H$-trivial homogeneous section in
-the pair layer. The coordinate projections of $D$ are uniformly
-$0,C,I$, or $W$, by transitivity and the same local flag. If they
-are $W$, independent translations imply $I^4\leq[D,E_0]\leq F$;
-the section is then a section of the ordinary four-coordinate
-module. If they are $I$, independent translations give $C^4\leq F$,
-and the remaining natural layer has no $H$-trivial constituent,
-so the section vanishes. If they are $C$, it is again a section
-of the ordinary four-coordinate module. Its homogeneous multiplicity
-is at most two by Lemma~\ref{lem:small-monomial}. Together with the
-natural-type bound this proves the final assertion.
-\end{proof}
-
-\begin{lemma}[The rank-four sign boundary]\label{lem:four-sign-boundary}
-In the exact-local-$S_4$ situation of Lemma~\ref{lem:four-point-relative},
-if the sign group $K=R/H\leq C_2\wr B$ has an abelian $2$-group quotient needing four generators, then $E_0=V_4^4$.
-\end{lemma}
-\begin{proof}
-Let $A=K\cap\F_2^4$. The elementary abelianization sequence gives
-$d_2(K)\leq\dim A/[A,B]+d_2(B)$. The five transitive groups of
-degree four are $C_4,V_4,D_8,A_4,S_4$. For $C_4,D_8,S_4$, a regular four-cycle makes every invariant base submodule have head
-at most one; their binary abelianizations have ranks $1,2,1$.
-For $A_4$ the corresponding bounds are one and zero. Thus only
-$B=V_4$ can reach four. Lemma~\ref{lem:small-monomial} then forces
-$A=I$, the regular augmentation ideal, and $B$ has rank two.
-Modulo $I$, the $K$ is the graph of a homomorphism
-$\phi:B\to C_2$. For a lift $(v,b)$ the square has image
-\[
- (1+b)v=\phi(b)(b-1)\pmod{I^2}.
-\]
-If $\phi\ne0$ this kills a nonzero additional direction of the
-base head in the abelianization, giving at most three generators.
-Hence $\phi=0$ and $K=I:B$.
-
-The four coordinate inversion characters of $I$ are nontrivial and
-pairwise distinct. Over $\F_3$ their weight spaces are the four
-coordinate lines. The nonzero invariant $H\leq\F_3^4$, with full
-coordinate projections, must therefore be $C_3^4$. Its four natural
-binary coordinate types on $V_4^4$ are distinct. Each projection of
-$E_0$ is the full $V_4$, since the local derived subgroup of $T_0$
-is $V_4$. Semisimplicity under this $H$ now forces $E_0=V_4^4$.
-\end{proof}
-
-\begin{lemma}[The two primitive eight-point blocks]
+\begin{lemma}[Two blocks of size eight]
 \label{lem:two-eight-blocks}
-If the sixteen-point top $T$ has two minimal eight-point blocks,
-the socle of every quotient of $T$ has at most three normal
-generators. Every invariant subquotient of its natural permutation module over $\F_2$ has at most four module generators.
+Let $T\leq S_{16}$ be transitive with a minimal block system of two blocks
+of size eight. Then the socle of every quotient of $T$ is normally
+generated by three elements, and every invariant subquotient of $M_{16}$
+is generated by four elements.
 \end{lemma}
 \begin{proof}
-The primitive degree-eight list is
+The action of a block stabilizer on its block is primitive of degree
+eight, so by the classification of primitive groups it is one of
 \[
- 2^3:C_7,\quad 2^3:(C_7:C_3),\quad \operatorname{AGL}_3(2),\quad
+ 2^3\rtimes C_7,\quad 2^3\rtimes(C_7\rtimes C_3),\quad \operatorname{AGL}_3(2),\quad
  \operatorname{PSL}_2(7),\quad\operatorname{PGL}_2(7),\quad A_8,\quad S_8.
 \]
-This is the action list supplied by the primitive classification
-cited in Lemma~\ref{lem:small-pair-data}. In each local group every normal
-subgroup is normally generated by one element. Let $K$ be the kernel of
-$T$ on the two blocks and $K_1$ the subgroup of $K$ acting trivially on
-the second block. A normal subgroup of $T$ contained in $K_1$ is normal
-in the local group of the first block, a normal subgroup of $T/K_1$
-contained in $K/K_1$ is normal in the local group of the second block,
-and $T/K$ has order two. Lemma~\ref{lem:extension-normal-generators},
-applied to $1\leq K_1\leq K\leq T$, therefore gives three normal
-generators for every normal subgroup of $T$ and for the socle of every
-quotient of $T$.
+In each of these groups every normal subgroup is normally generated by
+one element. Let $K$ be the kernel of $T$ on the two blocks and $K_1$ the
+subgroup of $K$ acting trivially on the second block. A normal subgroup
+of $T$ contained in $K_1$ is normal in the group acting on the first
+block, a normal subgroup of $T/K_1$ contained in $K/K_1$ is normal in the
+group acting on the second block, and $T/K$ has order two.
+Lemma~\ref{lem:extension-normal-generators}, applied to
+$1\leq K_1\leq K\leq T$, gives the first assertion.
 
-For the module assertion, let $P$ be an Sylow-seven subgroup
-of $T$. It fixes the two block labels. Its local image in each
-primitive component is a Sylow-seven subgroup: the block stabilizer
-maps onto that component, and its index in $T$ is two. Seven divides
-each of the seven listed component orders exactly once. A faithful
-group of order seven on eight points has a seven-point orbit and one
-fixed point. Hence $P$ has at most four orbits on the original sixteen
-points. Restriction to this odd group is semisimple, and one orbit
-seed per orbit generates the permutation module. Submodules and
-quotients inherit the same four-generator bound by semisimplicity;
-enlarging the acting group to $T$ preserves it. This argument covers
-all seven local types and keeps correlated local Sylow images.
+For the second, let $P$ be a Sylow $7$-subgroup of $T$. It fixes the two
+blocks, and its image in the group acting on each block is a Sylow
+$7$-subgroup there, since the block stabilizer maps onto that group and
+has index two in $T$. Seven divides the order of each of the seven groups
+exactly once, and a group of order seven acting faithfully on eight
+points has one orbit of size seven and one fixed point. So $P$ has at
+most four orbits on the sixteen points. Since $|P|$ is odd, $M_{16}$ is a semisimple $P$-module generated
+by four vectors, one from each orbit, so every invariant subquotient is
+generated by four elements as a $P$-module, and hence as a $T$-module.
 \end{proof}
 
-\begin{lemma}[Natural alternating and symmetric tops]
+\begin{lemma}[Tops with a simple normal subgroup of index at most two]
 \label{lem:natural-pair-top}
-If $T=A_s$ or $S_s$ in its natural action, $s\geq5$, then every
-quotient of an original pair lift has either one faithful general
-character or at most two faithful full-order linear characters.
+Let $T\leq S_s$ be transitive with $s\geq5$. Suppose that $T$ has a
+nonabelian simple normal subgroup $S$ of index at most two, and that the
+only $T$-invariant subspaces of $M_s$ are $0$, the constant vectors $C$,
+the even-weight vectors $I$ and $M_s$. Then every quotient of a pair lift
+of $T$ has a faithful irreducible character, or a faithful tuple of at
+most two linear characters of $2$-power order. The hypotheses hold if
+$A_s\leq T\leq S_s$ in the natural action, and if $T$ is a primitive group
+of degree six.
 \end{lemma}
 \begin{proof}
-The invariant submodules of $M_s$ are $0,C,I,M_s$, where $C$ is
-constant and $I$ is augmentation. The three-cycle argument in
-Lemma~\ref{lem:natural-binary-cyclic} shows that the orbit span of
-any nonconstant vector contains $I$; this step does not require
-even degree. For odd $s$, $M_s=C\oplus I$ with $I$ simple;
-for even $s$, $0<C<I<M_s$ and $I/C$ is simple. In either case the
-socle of every subquotient has multiplicity at most one in each type.
-If $\pi(N)=1$, then $N\leq E$, and every abelian minimal normal of
-$Q=U/N$ lies in $E/N$, since its image in $T$ would be abelian normal.
-Their multiplicities are at most one; the nonabelian socle shares the
-same one position. Theorem~\ref{thm:character-feasibility} gives one
-faithful character. If $\pi(N)\ne1$, it contains $A_s$ and
-$[E,A_s]\leq E\cap N$, using lifts from $N$ in the commutator.
-From the displayed submodule list, $[E,A_s]$ has codimension at most
-one in $E$. Since $T/\pi(N)$ has order at most two, $|Q|\leq4$.
-This is an abelian $2$-group and needs at most two full-order linear
-characters. The original extension was never assumed split.
+For $A_s\leq T$, the $3$-cycle argument of
+Lemma~\ref{lem:natural-binary-cyclic} shows that the orbit of a
+nonconstant vector spans a subspace containing $I$, for $s$ odd as well,
+which gives the list of invariant subspaces. The primitive groups of
+degree six are $A_5$ and $S_5$, acting on six points, and $A_6$ and $S_6$
+\cite{RoneyDougal2005Primitive,PrimGrp344}. Each contains a $5$-cycle $g$,
+with one fixed point $x$. Over $\F_2$,
+$X^5-1=(X-1)(X^4+X^3+X^2+X+1)$ with the second factor irreducible, so
+$M_6$ restricted to $\langle g\rangle$ is the sum of the fixed space,
+spanned by $e_x$ and the sum $\sigma$ of the other five coordinate vectors,
+and the simple module $W$ of even-weight vectors supported outside $x$. A
+$T$-invariant subspace $B$ is therefore the sum of its intersections with
+these two parts. Choose $u\in T$ with $u(x)\ne x$. If $W\leq B$, then $B$
+contains $W+uW=I$, so $B=I$ or $M_6$. If $B\cap W=0$, then $B$ lies in the
+span of $e_x$ and $\sigma$, and since neither $ue_x$ nor $u\sigma$ lies in
+this span, $B\leq C$. In both cases $S=A_5$ or $A_6$ has index at most two.
+
+Under the hypotheses, $M_s=C\oplus I$ with $I$ simple if $s$ is odd, and
+$0<C<I<M_s$ with $I/C$ simple if $s$ is even. In both cases every simple
+module occurs at most once in the socle of every subquotient of $M_s$,
+and $[I,S]=I$: otherwise $S$ would act trivially on $I$ or on $I/C$, which
+would then be a simple module for $T/S$, of order at most two, and so have
+dimension one, whereas its dimension is at least $s-2\geq3$. Let $N\lhd U$, $Q=U/N$ and
+$\pi:U\to T$. If $\pi(N)=1$, then $N\leq E$, and every abelian minimal
+normal subgroup of $Q$ lies in $E/N$, since $T$ has no nontrivial abelian
+normal subgroup. So every simple module occurs at most once in the
+abelian part of the socle, the nonabelian part needs one general
+character, and Theorem~\ref{thm:character-feasibility} gives one faithful
+irreducible character. If $\pi(N)\ne1$, then $\pi(N)\supseteq S$ and
+$[E,S]\leq E\cap N$. Since $E$ is one of $0,C,I,M_s$ and $[I,S]=I$, the
+submodule $[E,S]$ has codimension at most one in $E$, and as $|T/\pi(N)|\leq2$, $|Q|\leq4$. So
+$Q$ is abelian, with a faithful tuple of at most two linear characters.
 \end{proof}
 
-\begin{lemma}[The quartet source]\label{lem:actual-quartet-source}
-Let $T\leq S_{16}$ be transitive and not a $2$-group, preserving four specified
-quartets. Either $T$ has a system of eight pairs, or every
-non-$2$-group quotient of $T$ has socle normal-generator bound two.
-The natural $\F_2$-module has uniform generator bound eight.
-In the unpaired alternative, for any original pair lift
-$U\twoheadrightarrow T$, every $2$-group quotient of $U$ has order at most
-$2^{15}$; in the zero-odd no-pair case the
-stronger bound $2^{11}$ holds.
+\begin{lemma}[Four blocks of size four]\label{lem:actual-quartet-source}
+Let $T\leq S_{16}$ be transitive, not a $2$-group, and preserving four
+quartets. Identify each quartet with $V=\F_2^2$, so that
+$T\leq V^4\rtimes(\GL_2(2)\wr S_4)$; let $A=T\cap V^4$, let $C=T/A$ be the
+linear part, and let $O=C\cap C_3^4$, where $C_3^4\leq\GL_2(2)^4$. Unless
+$T$ preserves eight pairs, the following hold.
+\begin{enumerate}[label=(\roman*)]
+\item The socle of every quotient of $T$ that is not a $2$-group is
+normally generated by two elements.
+\item Every invariant subquotient of $M_{16}$ is generated by eight
+elements.
+\item Every quotient of $T$ that is a $2$-group has order at most $2^7$,
+and at most $8$ if $O=1$. Every quotient of a pair lift of $T$ that is a
+$2$-group has order at most $2^{15}$, and at most $2^{11}$ if $O=1$.
+\end{enumerate}
 \end{lemma}
 \begin{proof}
-Take the paired alternative first. Otherwise identify each quartet with
-$V=\F_2^2$ using the point chart. The original group embeds in
+Let $B\leq S_4$ be the action of $T$ on the quartets. For $N\lhd T$ put
 \[
- V^4\rtimes\bigl(\mathrm{GL}_2(2)\wr S_4\bigr).
-\]
-Write $A=T\cap V^4$, let $C=T/A$ be its linear image, and
-let $B\leq S_4$ be its coarse image. Put
-$O=\ker(C\to C_2\wr S_4)$, an elementary ternary group. No independence
-of the local coordinates and no splitting of $T$ is asserted.
-For each original $N\lhd T$ retain
-\[
- K_N=AN/N\cong A/(A\cap N),\qquad B_N=T/(AN).
+ K_N=AN/N\cong A/(A\cap N),\qquad B_N=T/AN.
 \]
 
-Suppose first $O\ne1$. Each local projection of $O$ is nontrivial by
-transitivity, so $V^4$ and all its retained sections are fixed-free
-under the whole $O$. For cyclic coarse top the orbit argument gives
-translation-module bound two. For a regular Klein top, kernel-averaging
-projectors separate the local cubic types into classes of size at most
-two; the repeated-kernel case is the rank-one cubic chart. A dihedral
-top restricts to its regular Klein subgroup. For $A_4$ or $S_4$, the
-local-kernel partition is constant or discrete and the same projectors
-give the stronger bound one. The corresponding linear quotients
-have socle bound two whenever needed on a non-$2$-group Goursat kernel. These are the
-cyclic, Klein, dihedral and alternating cases of the retained ternary
-kernel argument in Lemma~\ref{lem:four-ternary-top}; $2$-group quotients
-are not included in the Klein and dihedral assertion.
+Suppose first $O\ne1$. By transitivity each coordinate projection of $O$
+is nontrivial, so $O$ has no nonzero fixed vectors on $V^4$ or on any of
+its sections. If $B$ is cyclic, the orbit argument of
+Lemma~\ref{lem:point-orbit-generators} shows that every section of the
+translation module is generated by two elements. If $B$ is the regular
+Klein group, averaging over the kernels of the coordinate projections of
+$O$ separates the coordinates into classes of size at most two, the case
+of a repeated kernel being the case in which $O$ has rank one. If $B$ is
+dihedral, restrict to its regular Klein subgroup. If $B=A_4$ or $S_4$, the
+partition of the coordinates by these kernels is trivial or discrete, and
+the same averaging gives the bound one. The corresponding linear
+quotients that are not $2$-groups have socles normally generated by two
+elements, by the cases of Lemma~\ref{lem:four-ternary-top} with $B$
+cyclic, Klein, dihedral or alternating. Now let $D$ be the image in $T/N$
+of the preimage of $O$. The part of the socle on which $D$ acts
+nontrivially lies in $K_N$ and needs two normal generators by the bound
+for the translation module. The part on which $D$ acts trivially meets
+$K_N$ trivially and embeds in the socle of $B_N$, so it also needs two.
+These parts have no simple factor in common, since $D$ acts nontrivially
+on every simple factor of the first and trivially on the second, so
+products of their generators normally generate the whole socle, and two
+elements suffice. The possible orders $4,8,12,24$ of $B$ cover all
+transitive groups of degree four.
 
-Let $D$ be the image of the preimage of $O$ in $T/N$. Its moving socle
-row lies in $K_N$ and costs two positions by the translation bound.
-The fixed row meets $K_N$ trivially and injects into the socle of $B_N$,
-so also costs two. These rows have no common nontrivial normal quotient:
-$D$ acts by full commutator on the moving row and trivially on the fixed
-row. The subdirect-product criterion therefore shares their two positions
-by a maximum, rather than adding them. This proves the asserted whole
-socle bound. The possible coarse orders $4,8,12,24$ exhaust the transitive four-point action, so this dispatch needs no sixteen-point
-catalogue.
+Now suppose $O=1$. If $B$ were a $2$-group, then $C$ would be one, since
+it embeds in $C_2\wr B$ through the signs, and $T$ would be a $2$-group.
+Hence $A_4\leq B$. If $C\to B$ is not injective, its kernel is a
+nontrivial $2$-group, which fixes a nonzero line in each quartet, and the
+translations along these four lines form an invariant fixed-point-free
+involution, that is, a system of eight pairs. So $C\cong A_4$ or $S_4$. Choose coordinates in which the Klein subgroup
+of $C$, acting regularly on the quartets, and an element $a$ of order
+three have a fixed form; the form in which $a$ acts trivially on the
+quartet it fixes is excluded, since it gives an invariant line in each
+quartet and hence a system of eight pairs. Put $e=1+a+a^2$ and $f=a+a^2$,
+acting on $K_N$. If the socle lies in $K_N$, two generators suffice, since
+in these coordinates every submodule of $V^4$ is generated by two
+elements. Otherwise the Klein subgroup acts trivially on $K_N$, because
+its image is forced into the centralizer of a constituent of the socle
+outside $K_N$, and then $\dim eK_N\leq2$ and $\dim fK_N\leq2$. The part
+of the $2$-socle in $B_N$ adds no fixed dimension and at most two
+dimensions on which $a$ acts nontrivially. Since
+$\F_2[C_3]\cong\F_2\times\F_4$, the whole $2$-socle is generated by two
+elements, and the $3$-socle needs one generator, which can be shared.
+This proves (i). The formal proof contains a complete version of this
+argument for $O=1$.
 
-If $O=1$, a $2$-group $B$ would make $C$ a $2$-group by its injective sign
-map, and then make $T$ a $2$-group, a contradiction. Hence $A_4\leq B$.
-Either $C\to B$ is injective or its $2$-group kernel supplies an invariant
-nonzero line in each quartet. Translation along those four lines
-is an equivariant fixed-point-free involution, yielding the excluded pair
-system. Thus $C\cong A_4$ or $S_4$. The regular Klein lift and a
-cubic lift give the twisted quartet chart. On the same $K_N$, put
-$e=1+a+a^2$ and $f=a+a^2$ for its cubic operator. If the socle lies in
-$K_N$, the uniform two-generator chart suffices. Otherwise the Klein subgroup acts trivially on $K_N$; its nontrivial normal image is
-forced into the centralizer by a socle constituent outside $K_N$.
-The twisted chart then gives $\dim eK_N\leq2$ and $\dim fK_N\leq2$.
-The $\F_2$-socle image in $B_N$ adds zero fixed dimension and at most
-two active dimensions. Over $\F_2[C_3]\cong\F_2\times\F_4$ the whole
-$\F_2$-socle consequently needs at most two generators. The odd-primary
-socle needs one and shares positions with the binary part, again giving
-two. The no-pair hypothesis also excludes the untwisted local cubic
-chart; otherwise its invariant line gives the original pair system.
-
-For the natural-module bound, choose a derangement of the coarse
-top and lift it to $T$. It has at most two block orbits. Four seeds above
-each orbit give a polynomial-module cover with eight generators, so
-Lemma~\ref{lem:point-orbit-generators} applies to all invariant sections.
-For $2$-group quotients use odd averaging on the original pair kernel.
-If $O\ne1$, a ternary preimage subgroup has at most two orbits
-per quartet, hence eight orbits on the sixteen pair labels. The $2$-group image of $T$ has order at most $2^7$, through its sign action;
-the $2$-group quotient of $U$ therefore has order at most $2^{8+7}$.
-If $O=1$, a cubic coarse lift has at most eight label orbits and every
-$2$-group quotient of the $T$ has order at most eight by the same
-fixed projector. This gives $2^{8+3}$. In both calculations the retained
-top quotient and kernel section use the same normal denominator.
+For (ii), lift a derangement of $B$ to $T$. It has at most two orbits on
+the quartets, so four vectors over each orbit generate $M_{16}$ over the
+polynomial ring in this element, and
+Lemma~\ref{lem:point-orbit-generators} applies. For (iii), suppose first
+$O\ne1$. In a $2$-group quotient of $T$ the elements of order three act
+trivially on the image of $A$, which is therefore zero, since $O$ has no
+nonzero fixed vectors on sections of $A$. So every $2$-group quotient of
+$T$ is a quotient of the image of $C$ in $C_2\wr B$ given by the signs,
+whose $2$-part has order at most $2^4\cdot8=2^7$. A $3$-subgroup of the
+preimage of $O$ has at most two orbits on each quartet, hence at most
+eight orbits on the sixteen points of $T$, which are the pairs of a pair
+lift; averaging over it bounds the image of the pair kernel in a
+$2$-group quotient of the pair lift by $2^8$. If $O=1$, an element of order
+three of $T$ mapping onto a $3$-cycle of $B$ has at most eight orbits on
+the sixteen points, and in the coordinates above it has a fixed space of
+dimension two on $V^4$; averaging over it shows that every $2$-group
+quotient of $T$ has order at most $4\cdot2=8$. This gives the bounds
+$2^{8+7}$ and $2^{8+3}$.
 \end{proof}
 
 \begin{theorem}[Sixteen pairs]\label{thm:sixteen-pairs}
-The pair actions with sixteen pairs whose top is not a $2$-group
-give a transfer estimate.
+The pair actions with sixteen pairs whose top is not a $2$-group give a
+transfer estimate.
 \end{theorem}
 \begin{proof}
-The minimal-block geometry of $T$ is exhaustive: $T$ is primitive,
-has eight pairs, has four quartets, or has two primitive eight-point
-blocks. The paired case is Lemma~\ref{lem:paired-eight}; the primitive
-case uses the twenty affine rows of Lemma~\ref{lem:small-pair-data}(iv)
-and natural $A_{16},S_{16}$ from Lemma~\ref{lem:natural-pair-top}.
-These statements are used only within their displayed geometric scopes.
-The remaining two branches use Lemmas~\ref{lem:two-eight-blocks}
-and~\ref{lem:actual-quartet-source}.
+Here $w=32$ and $\bar w/8=4$. If $T$ preserves eight pairs,
+Lemma~\ref{lem:paired-eight} gives faithful tuples of profile $(0,0,2,4)$,
+with exponent $2\gamma_5+4\beta<4-1/32$. If $T$ is one of the twenty
+primitive affine groups of degree sixteen, Lemma~\ref{lem:small-pair-data}(iv)
+and Lemma~\ref{lem:pair-relative} give the same exponent; if $T=A_{16}$ or
+$S_{16}$, Lemma~\ref{lem:natural-pair-top} gives the exponents $\gamma_5$
+and $1$. In these cases Corollary~\ref{cor:character-forward} applies.
 
-Here is their uniform counting step. Set $a=51/200$, $r=\lceil b/100\rceil$
-and $\theta=39/10$. A quotient of a two-eight-block top has socle bound
-three and its original $2$-group kernel section has dual generator bound
-four. A non-$2$-group quotient of a quartet top has the respective bounds
-two and eight. Their typical slopes satisfy
+It remains to treat tops with two blocks of size eight, and tops with
+four quartets but no system of eight pairs. Put $a=51/200$ and
+$\theta=39/10$, and call $J\leq S_b$ typical if $d_2(F)\leq ab$ for every
+normal subgroup $F$ of $J$ of index at most $|T|$, including $F=J$. For
+$N\lhd U$ put $Q=U/N$, $V=EN/N$ and $R=U/EN$, and fix a surjection
+$\theta':J\to R$ with kernel $F$. As in the proof of
+Proposition~\ref{prop:uniform-six-pair-source}, its lifts to $Q$ number at
+most $|Q|^{\lfloor\log_2|R|\rfloor}2^{hd_2(F)}$, where $h$ is the number of
+generators of $V^*$. For two blocks of size eight,
+Lemma~\ref{lem:two-eight-blocks} gives $h\leq4$ and three general
+characters for every quotient $R$ of $T$, with exponent $3\gamma_5+4a$.
+For four quartets, Lemma~\ref{lem:actual-quartet-source} gives $h\leq8$
+and two general characters when $R$ is not a $2$-group, with exponent
+$2\gamma_5+8a$; and if $Q$ is a $2$-group, then $|Q|\leq2^{15}$ and
+$|\Epi(J,Q)|\leq2^{15d_2(J)}$, with exponent $15a$. All three exponents
+are less than $\theta$. As in the proof of
+Proposition~\ref{prop:uniform-eight-pair-source}, the atypical $J$ are
+counted by Lemma~\ref{lem:complete-binary-rank-tail}(i), since
+$|T|\leq2^{32}$ and $|U|\leq2^{48}$. So there are constants $A_U,B_U,k$
+with
 \[
- 3\gamma_5+4a<\theta,\qquad
- 2\gamma_5+8a<\theta,\qquad 15a<\theta<4-32/32768.
+ \sum_{J\leq S_b}Z_J(U)\leq A_U2^{\theta b}s_b
+ +B_U(b!)^k2^{-51br_b/200}s_{b+2r_b},
 \]
-The last left inequality pays all binary original targets separately;
-no two-generator claim for their socles is used.
-
-Fix a normal denominator and the residual top map.
-The dual-kernel lift count charges its top generators before the remaining
-$2$-group kernel maps. Sources with any retained finite-index kernel of
-$2$-rank exceeding $ab$ are charged by the $2$-rank-tail
-moment. Keeping those exceptional sources through the sum, all normals
-in either branch satisfy, for fixed constants $C,k$,
-\[
- \sum_{J\leq S_b} Z_J(U)
- \leq C\,2^{\theta b}s_b+
- C(b!)^k2^{-arb}s_{b+2r}.
-\]
-One may take the typical constant $2^{4864}$, exceptional constant $2^{2304}$ and
-$k=2^{32}+48$: the top order is at most $2^{32}$, the original
-pair-action order at most $2^{48}$, and there are at most $2^{2304}$
-Goursat kernels. The unchanged list envelope pays the typical constant since
-$16\cdot32\log^2(34+b)\geq5000$. The rank-tail square completion and
-the published coarse subgroup estimate absorb every fixed factorial
-power, leaving a quadratic deficit on the exceptional sum. Thus the same normalization, for orbits of length thirty-two, gives
-the stated transfer estimate.
-The finitely many paired and primitive branches are combined with these
-two uniform sources. Point transports retain
-$|N(U)|=|N_{S_{32}}(U)|$ and every original pointing weight. The cover uses
-the block geometry and the bare primitive classifications.
+and Lemma~\ref{lem:sum-to-transfer} applies, since $\theta<4$. The
+finitely many estimates combine into one.
 \end{proof}
