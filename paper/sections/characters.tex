@@ -1,7 +1,7 @@
 \section{Faithful tuples of characters}\label{sec:characters}
 All characters in this section are complex irreducible characters. A
 faithful tuple means that the intersection of its kernels is trivial.
-Slots may contain the trivial character; this permits harmless padding.
+Entries of a tuple may be the trivial character, so a tuple can be padded.
 A linear character of $2$-power order may have any order $2^j$, not only
 order two.
 
@@ -22,9 +22,10 @@ with empty maxima zero. We call $\lceil m/e_X\rceil$ the \emph{Schur
 demand} of a homogeneous module $X^m$; by the next theorem it is the number
 of general characters a faithful tuple needs on $X^m$.
 
-\begin{theorem}[Three-category feasibility]\label{thm:character-feasibility}
-A faithful tuple with $r$ slots for linear characters of $2$-power order, $l$
-unrestricted linear slots, and $t$ general irreducible slots exists if and only if
+\begin{theorem}[Existence of faithful character tuples]\label{thm:character-feasibility}
+A faithful tuple with $r$ entries that are linear characters of $2$-power
+order, $l$ entries that are linear characters, and $t$ \emph{general}
+entries, which may be any irreducible characters, exists if and only if
 \begin{equation}\label{eq:character-feasibility}
  t\geq T,\qquad l+t\geq M_o,\qquad r+l+t\geq m_2.
 \end{equation}
@@ -45,23 +46,23 @@ and multiplicity, so this criterion applies equally to character orbits.
 
 Linear characters kill $Q'$. All nontrivial abelian socle types lie
 in $Q'$, because their commutator with $Q$ is the whole simple type.
-Thus they require the general slots. So does each derived-central
+Thus they require the general entries. So does each derived-central
 direction, and a nonabelian socle factor requires at least one general
-slot. Each irreducible is scalar on a central elementary $p$-group,
-so a slot detects at most one independent central direction. A
+entry. Each irreducible is scalar on a central elementary $p$-group,
+so an entry detects at most one independent central direction. A
 linear character of $2$-power order kills every odd central element.
 These facts prove necessity of \eqref{eq:character-feasibility}.
 
 For sufficiency, choose bases of each central $p$-socle adapted to its
 derived-central subspace. Assign its first $f_p$ dual coordinates to
-the general slots, and as many remaining coordinates as those slots
+the general entries, and as many remaining coordinates as those entries
 can hold. At odd $p$, put the remaining coordinates in the $l$ linear
-slots; at $p=2$, use the $r+l$ linear slots. The inequalities guarantee
-room. The functionals assigned to linear slots vanish on the entire
+entries; at $p=2$, use the $r+l$ linear entries. The inequalities guarantee
+room. The functionals assigned to linear entries vanish on the entire
 intersection of the abelian socle with $Q'$. They extend first to its
 image in $Q^{\rm ab}$ and then to complex linear characters of
 $Q^{\rm ab}$, since a character of a subgroup of a finite abelian
-group extends to that group. For a slot of $2$-power order, extend inside
+group extends to that group. For an entry of $2$-power order, extend inside
 the $2$-component and take the trivial character on all odd
 components. Higher $2$-power roots may be necessary and are allowed.
 
@@ -72,11 +73,11 @@ central functionals to obtain $t$ characters of the abelian socle.
 If the nonabelian socle is nontrivial, choose a nontrivial irreducible
 on each of its simple direct factors and take their tensor product.
 It is faithful: the simple factors are centreless, and a tensor product
-can have scalar cancellation only from scalar images. Assign this
-character to one general slot and use the trivial character there in
-the other slots.
+can have scalar cancellation only from scalar images. Use this
+character in one general entry, and the trivial character of the
+nonabelian socle in the other entries.
 
-Each slot now specifies an irreducible of the whole socle. Induce it
+Each entry now specifies an irreducible of the whole socle. Induce it
 to $Q$ and choose an irreducible constituent. By Clifford theory, its
 restriction contains every conjugate of the specified socle character;
 its kernel on the socle is precisely the corresponding normal core.
@@ -90,9 +91,9 @@ For the counting bounds below, the cheapest feasible profile is
  t=T,\qquad l=\max(M_o-T,0),\qquad
  r=\max(m_2-\max(M_o,T),0).
 \end{equation}
-Indeed replacing an unrestricted linear slot by a general one increases
+Indeed replacing a linear entry by a general one increases
 its coefficient from $(\log3)/3$ to $(\log5)/3$, and replacing a
-slot for a linear character of $2$-power order by either type also
+entry for a linear character of $2$-power order by either type also
 increases its coefficient.
 For fixed $t$ choose the least feasible $l$ and then the least $r$;
 increasing $t$ cannot improve that cost.
@@ -121,10 +122,10 @@ product of these three lists. Finally each onto kernel has exactly
 $|\Aut Q|$ maps.
 \end{proof}
 
-\begin{proposition}[Several anchors, one preimage]\label{prop:anchor-count}
+\begin{proposition}[Counting epimorphisms with anchors]\label{prop:anchor-count}
 In a specified faithful tuple of profile $(r,l,t)$ choose an anchor
 subtuple whose joint kernel $K$ is a $p$-group. Let $u$ be the number
-of general slots among the anchors, $g=t-u$, and $d=[Q:O_p(Q)]$.
+of general entries among the anchors, $g=t-u$, and $d=[Q:O_p(Q)]$.
 Then
 \begin{equation}\label{eq:anchor-count}
  |\Epi(J,Q)|\leq|\Aut Q|d^g
@@ -148,7 +149,7 @@ to the abstract quotient. Frobenius reciprocity bounds the number of
 irreducibles of $J$ above a fixed constituent by $[J:F]=d$:
 their dimensions are at least the constituent's dimension, whereas
 its induction has $d$ times that dimension.
-The linear slots use the global lists of Proposition~\ref{prop:character-count},
+The linear entries use the global lists of Proposition~\ref{prop:character-count},
 and only the $u$ general anchors use the general list. Enlarge the
 joint lists after $F$ has been determined. Faithfulness recovers the
 onto kernel, and one factor $|\Aut Q|$ counts the maps.

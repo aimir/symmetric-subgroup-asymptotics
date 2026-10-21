@@ -36,13 +36,13 @@ and each $S_3$ orbit gives a nonzero character of $B$.
   counted exactly: for $a$ orbits with the same character, they correspond to
   the subspaces of $\mathbb F_3^a$ projecting onto every coordinate, each with
   a cocycle fibre.
-* **Coefficients** (Theorem S24.3). When $g + f$ exceeds the one odd orbit
+* **Coefficients** (Theorem S24.2). When $g + f$ exceeds the one odd orbit
   allowed in a critical subgroup, the resulting coefficients sum to at most
   $2^{-\lfloor n/2 \rfloor/10}$.
 * **Odd degree** (Proposition 9.3). With exactly one fixed point or $S_3$
   orbit, the count reduces to $E_k$ and to the number of orbits of length two
   in the groups counted by $E_k$. The latter is bounded in
-  Proposition S23.2. Four orbits of length two with independent characters
+  Proposition S23.1. Four orbits of length two with independent characters
   can be merged into one orbit with action $2^{1+4}_+$, and two orbits with
   equal characters into one.
 

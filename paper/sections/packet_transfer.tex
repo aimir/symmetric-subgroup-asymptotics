@@ -1,77 +1,85 @@
 \section{Few orbits with action \texorpdfstring{$A_4$}{A4}}
 \label{sec:packet-transfer}
-Let $\mathcal U$ be the class of allowed transitive actions consisting
-of natural $C_3,A_4$ and actions $U$ for which every normal
-subgroup $N$ satisfies $\delta_U(N)\leq3\deg(U)/20$.
-This is an explicit intrinsic action predicate. The following theorem
-does not assert that an arbitrary residual already lies in $\mathcal U$.
+This section proves Theorem~\ref{thm:low-a4-transfer}, which is used in
+the proofs of Theorems~\ref{M-thm:packets}
+and~\ref{thm:complete-degree-three-packet}. Let $\mathcal U$ be the class
+of transitive actions consisting of the natural actions of $C_3$ and $A_4$
+and the actions $U$ with $\delta_U(N)\leq3\deg(U)/20$ for every $N\lhd U$,
+where $\delta_U=h_{3,U}$ as in Section~\ref{sec:relative-ranks}.
 
-\begin{theorem}[Complete low-packet transfer]\label{thm:low-a4-transfer}
-For subgroups all of whose actions lie in $\mathcal U$, the sector
-with fewer than $n/1000$ natural $A_4$ orbits and at least one
-natural $C_3$ or $A_4$ orbit satisfies a transfer estimate with coefficients summing to $O(2^{-n/500})$ and error term at most $2^{-n^2/80000}$ eventually.
-The remaining subgroups, with at least $n/1000$ natural $A_4$
-orbits, contribute only to the error term, by Theorem~\ref{thm:macro-a4}.
+\begin{theorem}[Few orbits with action $A_4$]\label{thm:low-a4-transfer}
+The subgroups of $S_n$ all of whose orbit actions lie in $\mathcal U$,
+with fewer than $n/1000$ orbits with the natural action of $A_4$ and at
+least one orbit with the natural action of $C_3$ or $A_4$, satisfy a
+transfer estimate whose coefficients sum to $O(2^{-n/500})$ and whose
+error term is at most $2^{-n^2/80000}$ for large $n$. The subgroups with
+at least $n/1000$ orbits with the natural action of $A_4$ contribute only
+to the error term, by Theorem~\ref{thm:macro-a4}.
 \end{theorem}
 \begin{proof}
-An actual-orbit filtration gives, for a group $K$ with no natural
-$C_3$ orbit and $t$ natural $A_4$ orbits,
+By~\eqref{eq:orbit-relative-head}, a subgroup $K$ whose orbit actions
+lie in $\mathcal U$, with no orbit with the natural action of $C_3$ and
+$t$ orbits with the natural action of $A_4$, has
 $d_3(K)\leq3\deg(K)/20+2t/5$.
-First delete all $c\geq1$ natural $C_3$ orbits. The remaining
-degree is $b=n-3c$ and the original-degree cutoff gives
+
+First consider the subgroups with $c\geq1$ orbits with the natural action
+of $C_3$. Remove all of them, and let $K\leq S_b$, $b=n-3c$, be the
+projection to the other points. Since $t<n/1000=(b+3c)/1000$,
 \[
  d_3(K)\leq(3/20+2/5000)b+(6/5000)c.
 \]
-Its exact unrestricted external fibre is
-$\sum_j\gauss cj3\,3^{jd_3(K)}$, at most
+The number of subgroups of $K\times C_3^c$ that project onto $K$ is
+$\sum_j\gauss cj3\,3^{jd_3(K)}$, which is at most
 $\rho_3(c+1)3^{cd_3(K)+c^2/4}$, where
-$\rho_3=\prod_{i\geq1}(1-3^{-i})^{-1}$.
-Thus the cell is
+$\rho_3=\prod_{i\geq1}(1-3^{-i})^{-1}$. So these subgroups give the
+coefficient
 \[
  K_3(n,n-3c)=\frac{\Delta(n,n-3c)}{6^cc!}\rho_3(c+1)
-  3^{(3/20+2/5000)cb+(1/4+6/5000)c^2}.
+  3^{(3/20+2/5000)cb+(1/4+6/5000)c^2}
 \]
-At both parities its Gaussian loss is at least
-$(3c-1)b/8+9c^2/16-O(c+1)$ and its coefficient cost is
-$O(c\log(n+2))$. Using $\log_2 3<8/5$, the remaining
-linear and quadratic coefficients exceed $9/1000$ and $27/1000$,
-respectively. Consequently $K_3(n,n-3c)\leq2^{-cn/500}$
-uniformly, including $b=0$; summing over $c$ gives a geometric series.
+on $A_{n-3c}$. For both parities of $n$,
+$\log\Delta(n,n-3c)\leq-(3c-1)b/8-9c^2/16+O(c\log(n+2))$. Using
+$\log_2 3<8/5$ and $3c-1\geq2c$, the exponent is at most
+$-(9/1000)cb-(27/1000)c^2+O(c\log(n+2))$. Consequently
+$K_3(n,n-3c)\leq2^{-cn/500}$ uniformly, also for $b=0$, and the sum over
+$c$ is a geometric series.
 
-In the remaining no-$C_3$ sector, point one $A_4$ orbit
-and let $J\leq S_b$, $b=n-4$, be its complement.
-The exact fibre is $1+|\Epi(J,C_3)|+|\Epi(J,A_4)|$.
-Call $J$ exceptional if some index-three normal subgroup $F$ has
-$d_2(F)>(1/4+1/200)b$. For fixed $e>0$, the graph injection
-$(F,\phi:F\to C_2^r)\mapsto\operatorname{graph}\phi\leq S_{b+2r}$
-and the coarse subgroup bound, with $r$ nearest $2eb$, prove
+Now consider the subgroups with no orbit with the natural action of
+$C_3$. Distinguish an orbit with the natural action of $A_4$, and let
+$J\leq S_b$, $b=n-4$, be the projection to the other points. Since the
+normal subgroups of $A_4$ are $1$, $V_4$ and $A_4$,
+$Z_J(A_4)=1+|\Epi(J,C_3)|+|\Epi(J,A_4)|$. Call $J$ exceptional if some
+normal subgroup $F$ of index three has $d_2(F)>(1/4+1/200)b$. For fixed
+$e>0$, encoding a pair $(F,\phi)$, with $\phi:F\to C_2^r$, by the graph of
+$\phi$ in $S_{b+2r}$, and using~\eqref{M-eq:coarse} with $r$ the integer
+nearest to $2eb$, gives
 \[
  |\{F\leq S_b:d_2(F)>(1/4+e)b\}|
        \leq2^{b^2/16-e^2b^2+O_e(b^{3/2}+b\log(b+2))}.
 \]
-Each $F$ has at most $b!$ index-three overgroups, by choosing a
-coset generator in $S_b$. The exceptional pointed count, using
-the elementary fibre bound $5\cdot2^{(1/2+(\log_2 3)/3)b}$
-and its single factor $n!/(24b!)$, is at most
-$2^{-n^2/80000}$ after normalization.
+Each $F$ is a normal subgroup of index three in at most $b!$ subgroups
+$J\leq S_b$, since such a $J$ is generated by $F$ and one element of
+$S_b$. Using the bound $Z_J(A_4)\leq5\cdot2^{(1/2+(\log_2 3)/3)b}$ and the
+factor $n!/(24\,b!)$ from distinguishing the orbit, the exceptional $J$
+contribute at most $2^{-n^2/80000}$ after normalization.
 
-For typical $J$ and one surjection $\theta:J\to C_3$, let
-$a_\theta$ be the matching $\F_4$ multiplicity in
-$H_1(\ker\theta,\F_2)$. The cocycle count gives
-$4(4^{a_\theta}-1)$ surjections to $A_4$ above $\theta$,
-and $2a_\theta\leq(1/4+1/200)b$.
-The residual still satisfies the original cutoff, so
-$d_3(J)\leq(3/20+2/5000)b+8/5000$.
-Its typical fibre is at most
+For a typical $J$ and a surjection $\theta:J\to C_3$, let $a_\theta$ be
+the multiplicity in $H_1(\ker\theta,\F_2)$ of the two-dimensional simple
+module on which $J$ acts through $\theta$ as on $V_4$. Counting cocycles as
+in Section~\ref{sec:macro-a4} gives $4(4^{a_\theta}-1)$ surjections
+$J\to A_4$ above $\theta$, and $2a_\theta\leq d_2(\ker\theta)\leq
+(1/4+1/200)b$. Since $J$ has fewer than $(b+4)/1000$ orbits with the
+natural action of $A_4$, $d_3(J)\leq(3/20+2/5000)b+8/5000$. So
+$Z_J(A_4)$ is at most
 \[
  z(b)=5\cdot2^{(1/4+1/200)b+
              (\log_2 3)((3/20+2/5000)b+8/5000)}.
 \]
-The pointed coefficient is exactly $\Delta(n,n-4)z(n-4)/24$.
-Its source exponent is at most $0.49564b$, whereas deleting four
-points supplies Gaussian loss $b/2$ and polynomial coefficient
-cost. It is therefore at most $2^{-n/500}$ eventually.
-Choosing a deterministic $A_4$ orbit makes exceptional and typical
-inputs disjoint; enlarging each to all pointings pays
-each positive bound once. This proves the theorem.
+The typical $J$ give the coefficient $\Delta(n,n-4)z(n-4)/24$ on
+$A_{n-4}$. The exponent in $z(b)$ is at most $0.49564b$, while
+$\Delta(n,n-4)\leq2^{-b/2+O(\log n)}$ by Lemma~\ref{M-lem:uniform-delta}. So
+the coefficient is at most $2^{-n/500}$ for large $n$. To make the two
+cases disjoint, distinguish the orbit by a fixed rule, for instance the
+orbit containing the least point; bounding each case by the sum over all
+choices of the orbit only increases it. This proves the theorem.
 \end{proof}

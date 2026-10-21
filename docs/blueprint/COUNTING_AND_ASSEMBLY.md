@@ -115,8 +115,10 @@ bound on $A_n$ is used to prove the recurrence.
 
 The subgroups with exactly one orbit with action $C_3$ and no orbit with
 action $A_4$ are bounded directly in Theorem S14.5. Its proof counts, for
-each subgroup $K$ of the complement, the characters $K \to C_3$ that admit a
-section, using the exact inverse-complement identity of Proposition S23.3.
+each subgroup $K$ of the complement, the homomorphisms $K \to C_3$ that admit
+a section. Complements of small 3-rank are bounded directly (Proposition
+S14.1); every other complement has an orbit with one of finitely many actions
+of degree 6, 9, 12 or 27, which is distinguished (Lemma S14.2).
 In the proof of Theorem 7.2, these subgroups are removed before the estimates
 for growing degree are summed. So are the subgroups whose remaining violating
 orbits all have length three. A violating orbit is one whose action is not a

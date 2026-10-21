@@ -1,15 +1,19 @@
 \section{Collapsing orbits with action \texorpdfstring{$S_3$}{S3}}\label{sec:marker-complete}
-Here the $2$-group exterior includes every even orbit, including the critical
-orbits and their already assembled attachments. Thus no terminal function
-is left to be multiplied into the counting comparisons below.
+This section proves the bounds behind Theorem~\ref{M-thm:markers}, for the
+subgroups whose orbits are fixed points, orbits with the natural action of
+$S_3$, and orbits of length at least two whose actions are $2$-groups. We
+collapse the $S_3$ orbits to orbits of length two and delete the fixed
+points. The orbits whose actions are $2$-groups, critical or not, are kept
+as they are, so the bounds apply to complete subgroups.
 
-For $a\geq1$ define the full-coordinate ternary fibre
+For $a\geq1$ let
 \[
  L_3(a)=\sum_{\substack{K\leq\F_3^a\\
                  \operatorname{pr}_iK=\F_3\ (1\leq i\leq a)}}
-                3^{a-\dim K},\qquad L_3(0)=1.
+                3^{a-\dim K},\qquad L_3(0)=1,
 \]
-For $g\geq q\geq1$ put
+the sum over the subspaces of $\F_3^a$ that project onto every
+coordinate. For $g\geq q\geq1$ put
 \[
  H_{g,q}=\sum_{\substack{a_1+\cdots+a_q=g\\a_i\geq1}}
                    \prod_{i=1}^q\frac{L_3(a_i)}{a_i!},
@@ -17,157 +21,115 @@ For $g\geq q\geq1$ put
 \]
 and put $H_{g,0}=0$ for $g>0$.
 
-\begin{proposition}[Exact collapse of repeated signs]
+\begin{proposition}[Collapsing orbits with action $S_3$]
 \label{prop:complete-marker-collapse}
-Let $\mathcal Y_m$ be a collection of fixed-point-free $2$-subgroups on $m$ points, closed under conjugation by $S_m$.
-Let $t_q(Y)$ count the $q$-element sets of
-pair orbits of $Y$ whose characters on $Y$ are distinct.
-For $n=m+3g+f-2q$, the number of subgroups obtained by replacing these
-selected pairs by $g$ natural $S_3$ orbits in $q$ sign classes, and
-adding $f$ fixed points, is exactly
+Let $\mathcal Y_m$ be a set of $2$-subgroups of $S_m$ without fixed
+points, closed under conjugation by $S_m$. For $Y\in\mathcal Y_m$ let
+$t_q(Y)$ be the number of sets of $q$ orbits of length two of $Y$ on which
+$Y$ acts through distinct homomorphisms $Y\to C_2$. Let $n=m+3g+f-2q$.
+The subgroups of $S_n$ obtained from some $Y\in\mathcal Y_m$ by replacing
+$q$ such orbits by $g$ orbits with the natural action of $S_3$, whose signs
+take $q$ distinct values, and adding $f$ fixed points, number exactly
 \begin{equation}\label{eq:complete-marker-collapse}
  \frac{n!}{m!}\frac{2^qH_{g,q}}{6^gf!}
                    \sum_{Y\in\mathcal Y_m}t_q(Y).
 \end{equation}
-Every group so counted recovers $Y$, the selected pairs, the sign
-classes, and all its ternary extension data.
+Each such subgroup determines $Y$, the $q$ orbits and the partition of
+the $S_3$ orbits by sign.
 \end{proposition}
 \begin{proof}
-Write the original group as $X\leq T\times S_3^g$, with $T$ its
-projection on the other moved orbits. The image $B$ of $X$
-in $T\times C_2^g$ is a $2$-group. Its signs of the $S_3$ orbits are nonzero
-characters. Group equal signs into classes of sizes $a_1,\ldots,a_q$.
-Deleting repeated signs is injective on $B$; realize each retained
-sign on a pair. The resulting group is $Y\leq S_m$ and the newly
-introduced pairs give the selected set.
+Let $X$ be such a subgroup, and write $X\leq T\times S_3^g$, with $T$ the
+projection onto the orbits of length at least two that are not $S_3$
+orbits. The image $B$ of $X$ in $T\times C_2^g$ is a $2$-group, and the
+signs of the $S_3$ orbits are nonzero homomorphisms $B\to C_2$. Group the
+$S_3$ orbits into classes, of sizes $a_1,\ldots,a_q$, with equal signs.
+Keeping one coordinate for each class maps $B$ isomorphically onto its
+image, and realizing each kept coordinate on an orbit of length two gives
+$Y\leq S_m$, with the $q$ new orbits as the selected set.
 
-Every $B$-invariant subspace of $C_3^g$ splits across these distinct
-sign isotypes by an explicit projection. Regard the signs as scalars
-in $\F_3$. For distinct signs $\chi,\psi$, choose $b\in B$ with
-$\chi(b)\ne\psi(b)$. The operator
+Let $K=X\cap C_3^g$, a $B$-invariant subspace of $\F_3^g$, on which
+$b\in B$ acts on the $i$th coordinate by the sign $\pm1\in\F_3$. Every
+$B$-invariant subspace is the sum of its intersections with the sums of
+the coordinates of each class. Indeed, for distinct signs $\chi$ and $\psi$
+choose $b\in B$ with $\chi(b)\ne\psi(b)$; the operator
 \[
  (\chi(b)-\psi(b))^{-1}\bigl(b-\psi(b)I\bigr)
 \]
-preserves the subspace, is the identity on the $\chi$-isotype and
-vanishes on the $\psi$-isotype. Multiplying one such diagonal operator
-for every other distinct sign gives the exact $\chi$-projection.
-These projections sum to the identity, with each distinct sign counted
-once, regardless of its coordinate multiplicity.
-In an isotype of dimension $a_i$, the intersection $K_i$ must have
-full coordinate projections. Indeed, lift an $3$-cycle on an $S_3$ orbit and raise it to a sufficiently large power of $4$:
-its $2$-group image vanishes and the $3$-cycle is unchanged. Conversely,
-a full ternary kernel coordinate together with a nontrivial sign
-generates the full original $S_3$ coordinate.
+preserves the subspace, is the identity on the coordinates with sign
+$\chi$ and vanishes on those with sign $\psi$. The product of these
+operators over all signs $\psi\neq\chi$ is the projection onto the
+coordinates with sign $\chi$, and these projections sum to the identity.
+In the class of size $a_i$, the intersection $K_i$ projects onto every
+coordinate: if $x\in X$ maps to a $3$-cycle on an $S_3$ orbit, a suitable
+power $x^{4^k}$ has trivial image in the $2$-group $B$ and still maps to
+that $3$-cycle. Conversely, if $K$ projects onto a coordinate, that
+coordinate and a nontrivial sign generate $S_3$, so $X$ projects onto
+every factor $S_3$.
 
-For a fixed invariant kernel $K=\bigoplus_i K_i$, let $P$ be the
-whole original preimage of $B$. Subgroups of $P$ with image $B$
-and kernel $K$ correspond exactly to sections of $P/K\to B$.
-The fixed transpositions on the $S_3$ coordinates, together with
-the unchanged exterior coordinate, give one such section.
-Relative to this section the fibre is exactly
-$Z^1(B,\F_3^g/K)$, with no quotient-automorphism factor.
-
-This cocycle count has an elementary inverse. On a nontrivial sign
-component $V_i=\F_3^{a_i}/K_i$, a cocycle $z$ vanishes on
-$\ker\chi_i$: there it is a homomorphism, and each value is
-annihilated by both a power of $2$ and $3$. Choose an $s_i\in B$ with $\chi_i(s_i)=-1$. The cocycle identity then gives
+For a fixed invariant $K=\bigoplus_iK_i$, let $P$ be the preimage of $B$
+in $T\times S_3^g$. The subgroups of $P$ with image $B$ and intersection
+$K$ with $C_3^g$ correspond to the complements of $\F_3^g/K$ in $P/K$.
+Fixing a transposition in each factor $S_3$ gives one complement, so
+these subgroups correspond to the cocycles in $Z^1(B,\F_3^g/K)$. On
+$V_i=\F_3^{a_i}/K_i$, a cocycle $z$ vanishes on $\ker\chi_i$, since there
+it is a homomorphism from a $2$-group to a $3$-group. Choose $s_i\in B$
+with $\chi_i(s_i)=-1$. The cocycle identity gives
 \[
- z(b)=\chi_i(b)z(s_i)-z(s_i)\qquad(b\in B).
+ z(b)=\chi_i(b)z(s_i)-z(s_i)\qquad(b\in B),
 \]
-Thus evaluation at $s_i$ is inverse to the principal-cocycle map,
-since $-1-1=1$ in $\F_3$. The distinct-sign projections descend
-to the original quotient; summing their projected evaluations
-gives the inverse for the whole quotient. Consequently the fibre
-has exactly $3^{g-\dim K}=\prod_i3^{a_i-\dim K_i}$ elements,
-and the lift count is $\prod_iL_3(a_i)$.
+so $z$ is the coboundary of $z(s_i)$, since $-1-1=1$ in $\F_3$, and every
+$v\in V_i$ occurs as $z(s_i)$. The decomposition
+$\F_3^g/K=\bigoplus_iV_i$ therefore gives exactly
+$3^{g-\dim K}=\prod_i3^{a_i-\dim K_i}$ cocycles, and summing over the
+$K_i$ gives $\prod_iL_3(a_i)$ subgroups for each $Y$ and each choice of
+the classes.
 
-The weight of the $S_3$ orbits and fixed points is $1/(6^gg!f!)$. Assigning the displayed
-$S_3$ coordinates to the $q$ selected pairs contributes
-$g!/\prod_i a_i!$. A selected pair already has action weight $1/2$,
-so replacing the $q$ pairs contributes $2^q$. These give the
-coefficient in \eqref{eq:complete-marker-collapse}; the change of
-labelled support gives $n!/m!$; here closure under relabelling is
-essential. An ordering of the selected pairs only
-indexes the summation variables $a_i$; it creates no $q!$ factor.
-Projection recovers all the displayed data, proving equality.
+The weights~\eqref{M-eq:weights} of the $S_3$ orbits and fixed points are
+$1/(6^gg!f!)$. Distributing the $g$ orbits with action $S_3$ among the $q$
+selected orbits, in classes of sizes $a_i$, gives $g!/\prod_ia_i!$
+choices, and removing the $q$ selected orbits, each of weight $1/2$,
+multiplies by $2^q$. This gives the coefficient
+in~\eqref{eq:complete-marker-collapse}, and the change in the number of
+points gives $n!/m!$; here we use that $\mathcal Y_m$ is closed under
+conjugation. Ordering the selected orbits by their least points
+determines $(a_1,\ldots,a_q)$, so no factor $q!$ arises. Since $X$
+determines $Y$, the selected orbits and the classes, this proves the
+equality.
 \end{proof}
 
-\begin{proposition}[A presentation bound for collapsed pairs]
-\label{prop:marker-presentation-bound}
-Under the hypotheses of Proposition~\ref{prop:complete-marker-collapse},
-write $m=2M$ and suppose $0\leq q\leq M$. The same number of groups is
-at most
-\[
- \frac{n!}{m!}\frac{2^qH_{g,q}}{6^gf!}(M)_q\,|\mathcal Y_m|,
- \qquad (M)_q=\frac{M!}{(M-q)!}.
-\]
-This bound also follows directly by covering the groups with displayed
-collapsed presentations, without identifying equivalent presentations.
-\end{proposition}
-\begin{proof}
-For each original sign image, enumerate its $q$ distinct signs and assign
-each of the $g$ $S_3$ coordinates to its sign. These presentations cover
-the original family; counting all enumerations gives an upper bound.
-For a fixed multiplicity profile, the assignments contribute
-$g!/\prod_i a_i!$ and the extension fibres contribute
-$\prod_iL_3(a_i)$. Thus their complete contribution is $g!H_{g,q}$.
-
-Fix an exterior orbit profile with $p$ existing pair orbits. Merge the
-$q$ displayed collapsed pairs with those $p$ pairs, and retain the
-condition that the resulting subgroup belongs to $\mathcal Y_m$.
-Dropping distinctness and any conditions referring to the distinguished
-$q$ positions only enlarges this model family; its nonnegative
-presentation weights are kept unchanged. Relabelling invariance
-allows the ordinary full-profile labelling formula to be applied to it.
-The original pair divisor is $2^pp!$, whereas the merged pair divisor
-is $2^{p+q}(p+q)!$. Their ratio is
-\[
- 2^q\frac{(p+q)!}{p!}=2^q(p+q)_q\leq2^q(M)_q.
-\]
-Every other exterior normalizer and occurrence factorial is unchanged.
-Together with the original divisor $6^gg!$, the fixed-point
-divisor $f!$, and the labelled-support ratio $n!/m!$, this gives the
-claimed bound. Summing over exterior profiles counts each eligible
-collapsed profile at most once for the fixed value of $q$.
-\end{proof}
-
-\begin{theorem}[Coefficients for noncanonical $S_3$ orbits]
+\begin{theorem}[Many orbits with action $S_3$ or fixed points]
 \label{thm:complete-marker-row}
 Write $N=\lfloor n/2\rfloor$. For even $m=2M<n$, define
 \begin{equation}\label{eq:complete-marker-kernel}
  K_{\rm mark}(n,m)=\frac{n!\,c_MG_M}{L_n}
  \sum_{g,f,q}\frac{2^qH_{g,q}}{6^gf!}\binom Mq,
 \end{equation}
-where the sum is over nonnegative integers satisfying
+where the sum is over the nonnegative integers with
 \[
  n=m+3g+f-2q,\quad
  \begin{cases}q=0,&g=0,\\1\leq q\leq\min(g,M),&g>0,
  \end{cases}\qquad
  D=\frac{g+f-(n-2N)}{2}\geq1.
 \]
-For all sufficiently large $N$, at both parities,
+For all sufficiently large $N$, for both parities of $n$,
 \begin{equation}\label{eq:complete-marker-row}
  \sum_{\substack{m<n\\m\ \mathrm{even}}}K_{\rm mark}(n,m)
                   \leq2^{-N/10}.
 \end{equation}
-For collections $\mathcal Y_m$ closed under conjugation by $S_m$,
-the normalized count of the corresponding $S_3$ orbit groups
-whose collapsed group lies in $\mathcal Y_m$ is at most
-$\sum_mK_{\rm mark}(n,m)|\mathcal Y_m|/L_m$.
-The same conclusions hold for the larger kernel
-$K_{\rm mark}^{+}(n,m)$ obtained by replacing $\binom Mq$ with $(M)_q$.
+For sets $\mathcal Y_m$ as in Proposition~\ref{prop:complete-marker-collapse},
+the normalized number of the subgroups of that proposition with $D\geq1$
+is at most $\sum_mK_{\rm mark}(n,m)|\mathcal Y_m|/L_m$.
 \end{theorem}
 \begin{proof}
-The counting comparison for $K_{\rm mark}$ follows from
+The last statement follows from
 Proposition~\ref{prop:complete-marker-collapse} and
-$t_q(Y)\leq\binom Mq$. In particular it does not assume boundedness
-of any normalized subgroup count.
+$t_q(Y)\leq\binom Mq$; it does not use a bound for the numbers $A_m$.
 
-Put $\lambda=\log_2 3$ and $k=g-q$. Counting ordered bases bounds
-the number of $d$-dimensional subspaces of $\F_3^a$ by
-$3^{d(a-d+1)}$: there are at most $3^{ad}$ ordered independent
-$d$-tuples, and each such subspace has at least $3^{d(d-1)}$
-ordered bases. Dropping the full-coordinate condition therefore gives
+Put $\lambda=\log_2 3$ and $k=g-q$. Counting ordered bases bounds the
+number of $d$-dimensional subspaces of $\F_3^a$ by $3^{d(a-d+1)}$: there
+are at most $3^{ad}$ ordered independent $d$-tuples, and each such
+subspace has at least $3^{d(d-1)}$ ordered bases. Dropping the condition
+on the coordinates therefore gives
 \[
  L_3(a)\leq(a+1)3^{a^2/4+a}.
 \]
@@ -176,103 +138,46 @@ For $a\geq2$, use $a+1\leq3^{a-1}$ to obtain
  L_3(a)\leq3^{(a-1)^2/4+15(a-1)/4}
        \leq2^{\lambda(a-1)^2/4+6(a-1)},
 \]
-where $\lambda<8/5$. The same bound holds at $a=1$ because
-$L_3(1)=1$ exactly.
+where $\lambda<8/5$. The same bound holds for $a=1$, since $L_3(1)=1$.
 Consequently
 \[
- H_{g,q}\leq2^{\lambda k^2/4+6k+g}.
+ H_{g,q}\leq2^{\lambda k^2/4+6k+g},
 \]
-Here $\sum_i(a_i-1)^2\leq k^2$, and the number of compositions of
-$g$ is at most $2^g$; dropping $\prod_i a_i!$ is harmless.
-For every term of \eqref{eq:complete-marker-kernel},
+since $\sum_i(a_i-1)^2\leq k^2$, the number of compositions of $g$ is at
+most $2^g$, and we may drop $\prod_ia_i!$. For every term
+of~\eqref{eq:complete-marker-kernel},
 \[
  M=N-D-k,\qquad 0\leq k\leq\min(2D,N-D),\qquad g\leq2D+1.
 \]
-The uniform Gaussian estimates leave quadratic exponent
+The bounds for the Galois numbers leave the quadratic exponent
 \[
  Q=-\frac{N(D+k)}2+\frac{(D+k)^2}4+\frac{\lambda k^2}4.
 \]
-We claim $Q\leq-13ND/60$. Since $\lambda<8/5$,
+We claim that $Q\leq-13ND/60$. Since $\lambda<8/5$,
 \[
  60Q+13ND\leq E:=15D^2+30Dk+39k^2-17ND-30Nk.
 \]
-If $3D\leq N$, factor this polynomial as
+If $3D\leq N$, then
 \[
  E=-(17D+30k)(N-3D)-(2D-k)(39k+18D)\leq0.
 \]
-If $3D\geq N$, use instead
+If $3D\geq N$, then
 \[
  E=-(3D-N)(9N-8D)-(N-D-k)\bigl(39k+9(N-D)\bigr)\leq0.
 \]
-All displayed factors are nonnegative under the stated constraints,
-including the endpoint $M=0$.
+All factors here are nonnegative under the constraints above, including
+the case $M=0$.
 
-The coefficient recurrence gives $c_M/p_n\leq(2N)^{D+k}$.
-Also $\binom Mq\leq(M)_q\leq M^q\leq N^q$, $q\leq3D$, and
-$6k+g\leq15D$.
-The omitted factor $2^q/(6^gf!)$ is at most one. For fixed $D$
-there are at most $(2D+2)^2$ choices of $g,f,q$. The complete
-fixed-$D$ logarithm is therefore at most
-$-13ND/60+O(D\log(N+2))$, with one absolute implied constant.
-Eventually the logarithmic error is at most $ND/60$, uniformly in $D$,
-so the fixed-$D$ logarithm is at most $-ND/5$.
-There are at most $N$ positive defects, and therefore the sum
-is at most $N2^{-N/5}\leq2^{-N/10}$ for all sufficiently large $N$.
-The same proof therefore bounds $K_{\rm mark}^{+}$; its counting
-comparison follows directly from
-Proposition~\ref{prop:marker-presentation-bound}. In the $D=0$ states
-used below, $q$ is zero or one, so the falling factorial and binomial
-factors coincide.
+By~\eqref{M-eq:coefficient-recurrence}, $c_M/p_n\leq(2N)^{D+k}$. Also
+$\binom Mq\leq M^q\leq N^q$, $q\leq3D$ and $6k+g\leq15D$, and the factor
+$2^q/(6^gf!)$ is at most one. For fixed $D$ there are at most $(2D+2)^2$
+choices of $g,f,q$. So for fixed $D$ the logarithm is at most
+$-13ND/60+O(D\log(N+2))$, with an absolute implied constant. For large $N$
+the error term is at most $ND/60$, uniformly in $D$, so the logarithm is at
+most $-ND/5$. There are at most $N$ values of $D$, so the sum is at most
+$N2^{-N/5}\leq2^{-N/10}$ for all sufficiently large $N$.
 \end{proof}
 
-\begin{corollary}[Pure $S_3$ orbits]\label{cor:pure-marker-sum}
-The normalized mass of all subgroups whose even orbits are critical
-and whose numbers $g,f$ of $S_3$ orbits and fixed points give $D\geq1$ is $O(2^{-N/10})$.
-This sum includes all critical attachments and both parities.
-\end{corollary}
-\begin{proof}
-Collapse yields only critical $2$-group orbits. Theorem~\ref{M-thm:critical-intro}
-bounds their normalized count uniformly, including all finite
-initial degrees. Apply Theorem~\ref{thm:complete-marker-row} to this
-conjugation-invariant family. This argument counts already assembled groups, so it also
-includes non-Frattini central attachments.
-\end{proof}
-
-\begin{corollary}[One binary-error transfer]
-\label{cor:complete-marker-error}
-Suppose a family consists of fixed points, natural $S_3$ orbits, and
-$2$-group orbits, at least one of which is noncritical. Its contribution of its $S_3$ orbits and fixed points is bounded by
-\[
- \sum_{\substack{m<n\\m\ \mathrm{even}}}H_E(n,m)E_{m/2},
-\qquad
- H_E(n,m)=K_{\rm mark}(n,m)+\mathbf1_{n=2N+1}
-       \bigl(u_N\mathbf1_{m=n-1}+v_N\mathbf1_{m=n-3}\bigr),
-\]
-with $u_N,v_N$ as in \eqref{M-eq:odd-uv}. There is no error term.
-\end{corollary}
-\begin{proof}
-The noncritical $2$-group orbit is unchanged by the collapse, so the
-noncanonical part targets the complete conjugation-invariant family
-defining $E$. Any additional restrictions only decrease the original count.
-The only $D=0$ $S_3$ orbit states are no $S_3$ orbit or fixed point in even degree, one fixed
-point, and one $S_3$ in odd degree. The even state belongs to the
-$2$-group source sector of the disjoint partition. The exact odd
-contributions are $\alpha_NE_N$ and $\beta_NpE_N$ by
-\eqref{eq:complete-marker-collapse}, and
-Proposition~\ref{prop:binary-moment} gives the asserted two targets.
-Neither four-pair fusion nor duplicate collapse is required to preserve
-any earlier exclusion; they preserve a noncritical orbit, which
-is the defining condition of the complete target $E$.
-\end{proof}
-
-This corollary is an intermediate transfer into the $2$-group error, not a recurrence used for induction. The final assembly immediately
-composes its zero-defect $E$-terms with
-Theorem~\ref{M-thm:binary-recurrence}, whose targets are ordinary counts.
-
-For the final boundedness-first assembly we use a coarser but more
-compositional form of the same comparison.  When $D\geq1$, take
-$\mathcal Y_m$ to be the collection of all subgroups, so the $S_3$ orbit
-kernel points directly to $A_m$.  Only the zero-defect states retain
-the current and predecessor $2$-group error. Substituting the ordinary-target
-$2$-group recurrence at those two indices then gives a bound of the form
-$\sum_{b<n}K(n,b)A_b$.
+In the proof of Theorem~\ref{M-thm:markers} we take $\mathcal Y_m$ to be
+the set of all $2$-subgroups of $S_m$ without fixed points, so that
+$|\mathcal Y_m|/L_m\leq A_m$.

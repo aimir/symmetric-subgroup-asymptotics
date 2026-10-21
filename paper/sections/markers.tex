@@ -1,98 +1,73 @@
-\section{Orbits with action \texorpdfstring{$S_3$}{S3}, and a moment bound for \texorpdfstring{$2$}{2}-groups}
+\section{Orbits of length two}
 \label{sec:markers}
-\subsection{One orbit with action \texorpdfstring{$S_3$}{S3}}
-\begin{proposition}\label{prop:marker-transport}
-Let $X\leq T\times S_3^g$ be full on $T$ and on every factor $S_3$. Put
-$K_X=X\cap C_3^g$, let $\overline X$ be its image in
-$T\times C_2^g$, and let $L=\overline X\cap C_2^g$, of dimension
-$\ell$. Then
-\[
- \overline X\cong T\times L,\qquad
- X/O^2(X)\cong(T/O^2(T))\times C_2^\ell,
- \qquad d_2(X)=d_2(T)+\ell,\qquad \tau_2(X)=\tau_2(T).
-\]
-For $g=1$ the numbers of possible $X$ with $\ell=1,0$ are
-respectively $1$ and $2^{d_2(T)}-1+|\Epi(T,S_3)|$.
-\end{proposition}
-\begin{proof}
-The graph map $T\to C_2^g/L$ factors through $A_2(T)$ and has a
-linear lift, proving the first isomorphism. The kernel $K_X$ has odd
-order, so inflation is an isomorphism in $\F_2$-cohomology. The maximal
-$2$-group quotient is therefore that of $T\times L$. K\"unneth and the
-identical elementary factor show that the kernel defining $\tau_2$
-is unchanged. For $g=1$ Goursat's lemma gives: the full product;
-one common-$C_2$ graph for each nonzero character of order at most two of $T$; and
-one graph for each epimorphism $T\to S_3$. These are disjoint.
-\end{proof}
+This section bounds the number of orbits of length two in the
+$2$-subgroups counted by $E_N$. The bound is used in the proof of
+Proposition~\ref{M-prop:odd-binary}, where an orbit of length two is
+replaced by an orbit with action $S_3$.
 
-If $p_{T,g,\ell}$ counts the subgroups with this value of
-$\ell$, their exact attachment to a critical product $D$, with $f$
-fixed points, has weight
-\begin{equation}\label{eq:marker-terminal}
- \frac{1}{6^gg!f!}\sum_\ell p_{T,g,\ell}
-             N_D((T/O^2(T))\times C_2^\ell).
-\end{equation}
-This identity does not license replacing an arbitrary exterior
-projection by its unmarked count.
-
-\subsection{Counting orbits of length two}
-Let $\mathcal E_N$ be all fixed-point-free $2$-subgroups of $S_{2N}$
-with at least one orbit outside Table~\ref{M-tab:critical}, and put
+Let $\mathcal E_N$ be the set of $2$-subgroups of $S_{2N}$ without fixed
+points that have a noncritical orbit, and put
 \[
  E_N=\frac{|\mathcal E_N|}{L_{2N}},\qquad
  pE_N=\frac1{L_{2N}}\sum_{Y\in\mathcal E_N}t(Y),
 \]
-where $t(Y)$ is the number of its two-point orbits.
-Set $E_0=pE_0=0$.
+where $t(Y)$ is the number of orbits of length two of $Y$. Set
+$E_0=pE_0=0$.
 
-\begin{proposition}[moment for orbits of length two]\label{prop:binary-moment}
+\begin{proposition}[Orbits of length two]\label{prop:binary-moment}
 For $N\geq2$,
 \begin{equation}\label{eq:binary-moment}
  pE_N\leq[7+(6N)^{1/4}]E_N+r_NE_{N-1},\qquad
  r_N=\frac{N-1}{4}\frac{c_{N-1}G_{N-1}}{c_NG_N}.
 \end{equation}
-The same estimate holds for the family of all fixed-point-free $2$-subgroups, with its corresponding counts.
+The same bound holds with $\mathcal E_N$ replaced by the set of all
+$2$-subgroups of $S_{2N}$ without fixed points.
 \end{proposition}
 \begin{proof}
-Each pair orbit supplies a nonzero character of $Y$. Let $q(Y)$ be
-the number of distinct such characters, $D(Y)$ the number of unordered
-pairs of equal characters, and $J_4(Y)$ the number of ordered selections
-of four pair orbits with independent characters. Then
+The action of $Y$ on an orbit of length two is a nonzero homomorphism
+$Y\to C_2$. Let $q(Y)$ be the number of distinct homomorphisms obtained in
+this way, $D(Y)$ the number of unordered pairs of orbits of length two
+with the same homomorphism, and $J_4(Y)$ the number of ordered quadruples
+of orbits of length two whose homomorphisms are linearly independent.
+Then
 \[
  t(Y)-q(Y)\leq D(Y),\qquad
  q(Y)\leq7+J_4(Y)^{1/4}.
 \]
-For the second inequality, choose one original pair orbit for each
-distinct character. The span of at most three independent characters
-contains at most seven nonzero characters, so each of four successive
-choices has at least $q-7$ possibilities. Thus
-$J_4(Y)\geq(q-7)^4$ when $q\geq7$; the case $q<7$ is immediate.
+For the second inequality, choose one orbit for each of the $q$
+homomorphisms. At most three independent homomorphisms span at most seven
+nonzero ones, so each of four successive choices of an orbit with a
+homomorphism independent of the earlier ones has at least $q-7$
+possibilities. Thus $J_4(Y)\geq(q-7)^4$ when $q\geq7$, and the case $q<7$
+is immediate.
 
-There is an injection from groups $Y$ with four ordered independent
-pair orbits to groups $H$ with one selected $2^{1+4}_+$ orbit and an ordering
-of its four center-pair orbits, at the same degree. For each ordered
-pair partition $\mathcal P$, fix a point chart once and use it to place
-an extraspecial group $E(\mathcal P)$ on the eight selected points.
-Explicitly, inside $C_2^4\rtimes S_4$, take the even flips semidirect
-the regular block $V_4$. Its centre has exactly these four pair orbits.
-Fix, once for each ordered partition,
-an isomorphism $E(\mathcal P)/Z(E(\mathcal P))\cong C_2^4$.
-Replace $Y\leq C_2^4\times J$ by its full preimage in
-$E(\mathcal P)\times J$. Independence gives the full $2^{1+4}_+$ projection.
-The centre of this local projection, its retained pair order, and the
-fixed isomorphism recover $Y$.
-The exterior projection is unchanged, so its noncritical
-orbit is retained. There are at most $\lfloor N/4\rfloor$ possible
-selected $2^{1+4}_+$ orbits, each with $4!$ possible orders. Consequently
+Next we map the pairs consisting of $Y$ and such a quadruple
+injectively to the pairs consisting of a subgroup $H\leq S_{2N}$ and an
+orbit of $H$ with action $2^{1+4}_+$ together with an ordering of the four
+orbits of its centre. For each ordered quadruple $\mathcal P$ of disjoint
+pairs of points, fix a group $E(\mathcal P)\cong2^{1+4}_+$ acting on their
+eight points whose centre has these four pairs as orbits; for instance, in
+$C_2^4\rtimes S_4$ acting on four pairs, take the even sign changes
+extended by the regular subgroup $V_4$ of $S_4$. Fix also an isomorphism
+$E(\mathcal P)/Z(E(\mathcal P))\cong C_2^4$. Write $Y\leq C_2^4\times J$,
+where $J$ is the projection to the other points, and let $H$ be the
+preimage of $Y$ in $E(\mathcal P)\times J$. Since the four homomorphisms
+are independent, $Y$ projects onto $C_2^4$, so $H$ projects onto
+$E(\mathcal P)$. The group $Y$ is recovered from $H$, the ordering of the
+orbits of the centre and the fixed isomorphism. The projection $J$ is
+unchanged, so $H$ still has a noncritical orbit. A subgroup $H$ has at most
+$\lfloor N/4\rfloor$ orbits with action $2^{1+4}_+$, each with $4!$
+orderings. Consequently
 \[
- \sum_{Y\in\mathcal E_N}J_4(Y)\leq 6N|\mathcal E_N|.
+ \sum_{Y\in\mathcal E_N}J_4(Y)\leq 6N|\mathcal E_N|,
 \]
-Concavity of $x^{1/4}$ gives
+and concavity of $x^{1/4}$ gives
 $\sum_Yq(Y)\leq[7+(6N)^{1/4}]|\mathcal E_N|$.
 
-Collapse two pair orbits carrying the same character to one pointed
-pair orbit. This operation and its inverse preserve a noncritical
-orbit. The exact labelled weight ratio is
+Finally, replace two orbits of length two with the same homomorphism by a
+single orbit of length two. This, and its inverse, preserve the existence
+of a noncritical orbit, and the ratio of the weights~\eqref{M-eq:weights}
+is
 \[
  \frac{1/(2^2\,2!)}{1/2}=\frac14.
 \]
@@ -104,6 +79,3 @@ Thus
 \]
 Divide by $c_NG_N$ and combine the two bounds.
 \end{proof}
-
-Proposition~\ref{M-prop:odd-binary} combines this moment bound with the
-exact weights of a fixed point and of an $S_3$ orbit in odd degree.
