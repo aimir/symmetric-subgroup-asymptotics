@@ -1,29 +1,30 @@
 \section{The finite reduction for the exceptional actions}
 \label{sec:carrier-cones}
-The finite local input consists of the eight master groups and all their
-normal kernels. The respective numbers of kernels are
-$27,13,28,2911,2911,2911,2292,2915$. Their generators and all
-central-involution extension edges are supplied in the certificate for the normal subgroups of the exceptional actions. Lemma~\ref{lem:binary-coverage} proves completeness from
-these edges. For each kernel the checked tuple is
-$(k,n,m,a_2,c,g)$ as in Lemma~\ref{lem:carrier-transition} and
-\eqref{eq:carrier-epi}. In particular the maximum defining $m$ is
-computed over the same normal list, and the original quotient
-is used for $c,g$.
+This section gives the numerical reduction used in
+Section~\ref{sec:carrier-mixture}. The data contain the eight masters and
+all their normal subgroups, of which there are $27$, $13$, $28$, $2911$,
+$2911$, $2911$, $2292$ and $2915$, respectively. For each normal subgroup
+$N$ they give generators and record the preimages of the subgroups of
+order two of $Z(G/N)$, so the lists are complete by
+Lemma~\ref{lem:binary-coverage}. For each $N$ the checker computes the row
+$(k,n,m,a_2,c,g)$ of Lemma~\ref{lem:carrier-transition}
+and~\eqref{eq:carrier-epi}; the maximum defining $m$ is computed over the
+same list, and $c$ and $g$ are computed from $G/N$.
 
-For the five degree-sixteen groups, the structural proof in
-Lemma~\ref{lem:carrier-normal-branches} gives exhaustive original-normal
-coverage without constructing these normal lists. Effective polygon
-inclusion reduces its rows to the displayed H16 rows and the two
-additional sixth-colour envelopes described in the proof above.
-The latter obey all displayed cross-column comparisons and their mutual
-comparison, so they use the same rational cone certificate below.
+For the five groups of degree sixteen,
+Lemma~\ref{lem:carrier-normal-branches} covers all normal subgroups without
+these lists. By the comparison of polygons in
+Section~\ref{sec:carrier-mixture}, their rows are dominated by the twelve
+rows labelled H16 below and by the two rows $r_*$ and $r_\dagger$ of colour
+six described there; these two rows satisfy all the comparisons below,
+so the same matrix~\eqref{eq:carrier-B} applies.
 
-For the degree-sixteen groups the identities $\Phi(G)=G'$ permit
-$a_2\leq m$: here $N^2[N,G]\leq N\cap G'$. Their rows are dominated
-by the following twelve scale-two rows; the other three blocks below
-are the scale-one rows of $X,J,P$. Domination is simultaneous on the
-pair supports and both marks $k,q=\max(m,a_2)$, including every cross
-column between degrees eight and sixteen.
+For these groups $\Phi(G)=G'$, so $a_2\leq m$ by
+Lemma~\ref{lem:carrier-finite-radical}. Their rows are dominated by the
+following twelve rows of scale two; the other three tables list the rows,
+of scale one, of $X$, $J$ and $P$. The domination holds for the pair
+coefficients with every row of every table, and for $k$ and
+$q=\max(m,a_2)$.
 \[
 \begin{array}{c|rrrrrr}
 H16&k&n&m&a_2&c&g\\\hline
@@ -86,7 +87,7 @@ P&k&n&m&a_2&c&g\\\hline
 \end{array}
 \]
 
-The normalized representatives are
+The colours are represented by the following rows.
 \[
 \begin{array}{c|rrrrrr|c}
  &k&n&m&a_2&c&g&s\\\hline
@@ -99,23 +100,24 @@ The normalized representatives are
  P_{\rm whole}&3&7&2&2&0&0&1
 \end{array}
 \]
-For completeness, the following list gives a dominating representative
-for each row in each displayed block, in its displayed order.
-The last representative has exactly the same normalized pair row and
-marks as $X_{\rm whole}$, so they are merged. All comparisons here are
-finite rational inequalities of the explicit support functions.
-They can be checked without enumerating the feasible integer pairs:
-for $x,y\geq0$, the support of the row $(k,n,m,a_2,c,g)$ is at most
+The following lists give, for each row of each table, in order, the
+representative that dominates it. The representative $P_{\rm whole}$ has
+the same pair coefficients and the same $k$ and $q$ as $X_{\rm whole}$, so
+the two are merged, which leaves six colours. The comparisons are rational
+inequalities between values of the functions $h_r$, and they can be
+checked without enumerating the polygons: for $x,y\geq0$ and the row
+$r=(k,n,m,a_2,c,g)$,
 \[
+ h_r(x,y)\leq
  \min\bigl\{xk+ym,\ (x-y)_+k+(y-x)_+m+\min(x,y)n\bigr\}.
 \]
-The first expression uses the two separate capacity bounds. For the
-second, use the joint bound on $\delta+\epsilon$ and the separate
-bound for the variable with the larger coefficient. Substitution of
-the displayed rational entries proves all $41^2$ ordered pair
-comparisons, with their original scales; the two mark comparisons are
-coordinatewise. This specialization is used only for the nonnegative
-quotient slopes, not to discard a negative first mark in the recurrence.
+The first expression uses the bounds $\delta\leq k$ and $\epsilon\leq m$;
+the second uses $\delta+\epsilon\leq n$ and the bound for the variable with
+the larger coefficient. Substituting the entries proves all $41^2$
+comparisons of pair coefficients, with the scales of the rows, and the
+comparisons of $k$ and $q$ are coordinatewise. This bound is used only for
+$x,y\geq0$, the values $(c,g)$ of a row, and not for the negative values of
+$x$ that occur in the recurrence.
 \[
 H16:\quad (P_0,P_1,P_2,P_2,P_2,P_6,P_6,P_6,P_6,H_9,X_{\rm whole},X_{\rm whole}).
 \]
@@ -129,23 +131,20 @@ J:\quad (P_0,P_1,P_2,P_2,P_2,P_2,P_6,P_6,P_6,X_{\rm whole}).
 P:\quad (P_0,P_1,P_2,P_2,P_2,P_6,P_6,P_6,P_6,X_{\rm whole}).
 \]
 
-The reduction of the degree-sixteen tuples to the twelve rows
-also checks all degree-eight columns, and the two marks, in the
-committed transition certificate. Thus the preceding reduction does
-not presume that domination inside a smaller submatrix survives the
-addition of new colours. Scaling and merging give exactly
-\eqref{eq:carrier-B}.
+The data check the domination of the rows of degree sixteen by the twelve
+H16 rows also against all rows of degree eight, and for $k$ and $q$.
+Scaling and merging give~\eqref{eq:carrier-B}.
 
 It remains to prove the scalar inequality used in
 Theorem~\ref{thm:carrier-cross}. Put $p=\sum_i p_i$ and
 \[
  \mathcal D=R^2/4+(139/328)Rp+(627/2624)p^2-\mathcal E.
 \]
-In the first cone let $(L,J,S)=(\ell,j-2\ell,R-j)$, and in the second
-let $(A,C,S)=(j,2\ell-j,R-2\ell)$. These are nonnegative in their
-respective cones. Let $z$ consist of $p_1,\ldots,p_6$ followed by the three
-corresponding cone coordinates.
-Expansion gives $5248\mathcal D=z^{\mathsf T}M_\nu z$.
+For $j\geq2\ell$ put $(L,J,S)=(\ell,j-2\ell,R-j)$, and for $j\leq2\ell$
+put $(A,C,S)=(j,2\ell-j,R-2\ell)$; these are nonnegative in the respective
+ranges. Let $z$ consist of $p_1,\ldots,p_6$ followed by these three
+coordinates. Expanding gives $5248\mathcal D=z^{\mathsf T}M_\nu z$, with
+$\nu=A$ for $j\geq2\ell$ and $\nu=B$ for $j\leq2\ell$.
 The upper left $6\times6$ block, common to both $M_\nu$, is
 \[
 M_0=\begin{pmatrix}
@@ -187,7 +186,8 @@ D_B=\begin{pmatrix}
 -656&1968&1312
 \end{pmatrix}.
 \]
-The following rational matrices give positive-semidefinite parts.
+We write $M_\nu$ as the sum of a positive semidefinite matrix $P_\nu$
+and a matrix with nonnegative entries, where
 \begingroup\setlength\arraycolsep{2pt}\scriptsize
 \[
 P_A=\begin{pmatrix}
@@ -218,8 +218,7 @@ P_B=\begin{pmatrix}
 \endgroup
 Subtraction gives $M_A-P_A\geq0$ entrywise, with entries at most
 $2224$, and $M_B-P_B\geq0$ entrywise, with entries at most $1519$.
-These assertions are direct comparisons of the displayed rational
-entries. Both matrices annihilate
+Both matrices $P_\nu$ annihilate
 $v=(0,17,21,0,0,44,0,0,0)$; $P_A$ also annihilates
 $w=(0,0,0,0,0,0,0,1,1)$.
 Delete coordinates six and nine from $P_A$. The successive leading
@@ -230,10 +229,11 @@ principal determinants of the retained matrix are
 35034163435774,\quad63581756789450739,\quad2100371145348629273.
 \end{gathered}
 \]
-They are positive. The omitted coordinates of $(v,w)$ form
-$\operatorname{diag}(44,1)$, so subtracting their unique linear
-combination carries any vector into this retained subspace without
-changing its quadratic value. Thus $P_A$ is positive semidefinite.
+They are positive. The deleted coordinates of $v$ and $w$ form the matrix
+$\operatorname{diag}(44,1)$, so subtracting a suitable combination of $v$
+and $w$ moves any vector into the span of the retained coordinates without
+changing the value of the quadratic form. Thus $P_A$ is positive
+semidefinite.
 Delete coordinate six from $P_B$. Its retained leading principal
 determinants are
 \[
@@ -243,8 +243,8 @@ determinants are
 7216647669027584752,\quad1335792379687239644084.
 \end{gathered}
 \]
-Again they are positive, and the omitted coordinate of $v$ is $44$,
-so the same kernel elimination proves that $P_B$ is positive
-semidefinite. Hence $z^{\mathsf T}M_\nu z\geq0$ for every nonnegative
-$z$. The two cones exhaust all $0\leq j\leq R$, $0\leq\ell\leq R/2$,
-including $j<\ell$, proving the required scalar inequality.
+Again they are positive, and the deleted coordinate of $v$ is $44$, so
+the same argument shows that $P_B$ is positive semidefinite. Hence
+$z^{\mathsf T}M_\nu z\geq0$ for every $z$ with nonnegative entries. The
+two ranges cover all $0\leq j\leq R$ and $0\leq\ell\leq R/2$, including
+$j<\ell$, which proves the inequality.
