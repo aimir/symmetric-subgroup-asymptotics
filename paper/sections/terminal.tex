@@ -1,61 +1,66 @@
 \section{Attaching a group to a product of critical actions}\label{sec:terminal}
-For a critical product $D$, let $N_D(T)$ count subgroups of $D\times T$
-full on $T$ and on each displayed critical factor. The group $T$ is
-the exterior projection, with all of its internal couplings.
-Write $d_2(T)=\dim\Hom(T,C_2)$ and
-$A_2(T)=T/(T'T^2)$.
+Let $D$ be a critical product, with factors $U_i$, and let $T$ be a
+finite group. Let $N_D(T)$ be the number of subgroups of $D\times T$ that
+project onto $T$ and onto each factor $U_i$. This section bounds $N_D(T)$; the
+bounds are used in Sections~\ref{sec:small-support}
+and~\ref{sec:carrier-mixture}. Write $d_2(T)=\dim\Hom(T,C_2)$ and
+$A_2(T)=T/T'T^2$.
 
 \begin{lemma}[Reduction to the largest $2$-group quotient]\label{lem:contraction}
-If $O^2(T)$ is the intersection of the normal subgroups of $T$ with
-$2$-group quotient, image and full preimage induce a bijection
+Let $O^2(T)$ be the intersection of the normal subgroups of $T$ whose
+quotient is a $2$-group. Taking images in $D\times T/O^2(T)$ and full
+preimages gives a bijection, so
 \[
  N_D(T)=N_D(T/O^2(T)).
 \]
 \end{lemma}
 \begin{proof}
-Goursat's lemma expresses a subgroup above its two projections by a
-common quotient. The projection inside $D$ is a $2$-group, so the common
-quotient of $T$ is a $2$-group. Its kernel contains $O^2(T)$.
-Every subgroup being counted therefore contains $1\times O^2(T)$.
+By Goursat's lemma, a subgroup of $D\times T$ that projects onto $T$
+corresponds to a common quotient of its projection to $D$ and of $T$. The
+projection to $D$ is a $2$-group, so the quotient of $T$ is a $2$-group,
+and its kernel contains $O^2(T)$. So every subgroup that is counted
+contains $1\times O^2(T)$.
 \end{proof}
 
-\begin{lemma}[Central extension fibre]\label{lem:central-fibre}
-Let $1\to K\to X\to Y\to1$ be central with $K$ elementary abelian
-of exponent two, and let $\xi\in H^2(Y,K)$ be its class. Define
+\begin{lemma}[Subgroups of a central extension]\label{lem:central-fibre}
+Let $1\to K\to X\to Y\to1$ be a central extension with $K$ elementary
+abelian of exponent two, and let $\xi\in H^2(Y,K)$ be its class. Define
 \[
  \Ann(\xi)=\{\lambda\in K^*: \lambda_*\xi=0\text{ in }H^2(Y,\F_2)\}.
 \]
-The number of subgroups of $X$ mapping onto $Y$ equals
+The number of subgroups of $X$ mapping onto $Y$ is
 \begin{equation}\label{eq:central-fibre}
  \sum_{L\leq\Ann(\xi)}2^{d_2(Y)\dim L}.
 \end{equation}
 \end{lemma}
 \begin{proof}
-The annihilator is the image of restriction $\Hom(X,C_2)\to K^*$:
-a normalized section identifies extension of a character with its scalar
-defect being a coboundary. Fix $W=H\cap K$. Taking kernels bijects these
-subgroups with homomorphisms $r:X\to K/W$ restricting to the quotient
-map on $K$. Such an $r$ exists exactly when every scalar coordinate extends,
-or $W^\perp\leq\Ann(\xi)$. Differences of extensions factor through $Y$,
-so this fibre is a torsor under $\Hom(Y,K/W)$, of size
-$2^{d_2(Y)\codim W}$. Different intersections are disjoint.
+The space $\Ann(\xi)$ is the image of the restriction map
+$\Hom(X,C_2)\to K^*$: for a normalized section of $X\to Y$, a homomorphism
+$\lambda:K\to\F_2$ extends to $X$ if and only if $\lambda_*\xi$ is a
+coboundary. Fix $W\leq K$. The subgroups $H$ mapping onto $Y$ with
+$H\cap K=W$ correspond, by taking kernels, to the homomorphisms
+$X\to K/W$ that restrict to the quotient map on $K$. Such a homomorphism
+exists if and only if every $\lambda\in W^\perp$ extends to $X$, that is,
+$W^\perp\leq\Ann(\xi)$. Two of them differ by a homomorphism
+$Y\to K/W$, so there are $2^{d_2(Y)\codim W}$ of them. Put $L=W^\perp$.
 \end{proof}
 
-Let $V=D/K=\F_2^r$, $c=\dim K$ and $\delta=r/2-c$. For an arbitrary
-finite group $T$ define
+Let $K\leq D$ be the subgroup of Section~\ref{M-sec:critical}, let
+$V=D/K\cong\F_2^r$ and $c=\dim K$; in the notation of that section,
+$r=m$ and $c=t$. Put $\delta=r/2-c$. For a finite group $T$ define
 \begin{equation}\label{eq:tau}
  d=d_2(T),\qquad
  \tau=\dim\ker\bigl(H^2(A_2(T),\F_2)\longrightarrow H^2(T,\F_2)\bigr),
  \qquad X_r(d)=\sum_j\gauss rj2\,2^{dj}.
 \end{equation}
-The kernel in this definition is retained as a subspace, not merely
-replaced by the number $\tau$, until a positive upper bound is taken.
+The proof of Proposition~\ref{prop:terminal-bound} uses this kernel itself,
+not only its dimension.
 
-\begin{proposition}[Exact quotient records]\label{prop:terminal-record}
-For $0\leq u\leq r$, let $\mathcal P_u$ be the linear maps
-$p:\F_2^u\oplus A_2(T)\to V$ injective on the first summand and
-surjective onto each displayed critical quotient coordinate. Pull back
-the critical extension to $C_2^u\times T$, and call its class $\xi_p$.
+\begin{proposition}[An exact formula]\label{prop:terminal-record}
+For $0\leq u\leq r$, let $\mathcal P_u$ be the set of linear maps
+$p:\F_2^u\oplus A_2(T)\to V$ that are injective on the first summand and
+have full image. Let $\xi_p$ be the class of the central extension of
+$C_2^u\times T$ obtained by pulling back $1\to K\to D\to V\to1$ along $p$.
 Then
 \begin{equation}\label{eq:terminal-record}
  N_D(T)=\sum_{u=0}^r\frac{1}{|\GL(u,2)|2^{ud}}
@@ -63,16 +68,18 @@ Then
 \end{equation}
 \end{proposition}
 \begin{proof}
-The image $Y\leq V\times T$ of a subgroup being counted is onto $T$.
-Put $U=Y\cap V$. Its graph map $T\to V/U$ factors through $A_2(T)$.
-A linear lift of this map identifies $Y$ with $U\times T$.
-There are exactly $|\GL(u,2)|2^{ud}$ representations by a choice of
-ordered basis for $U$ and a linear lift. Lemma~\ref{lem:central-fibre}
-counts every subgroup above $Y$; surjectivity modulo the critical
-Frattini kernels gives the required full projections.
+The image $Y\leq V\times T$ of a subgroup that is counted projects onto
+$T$. Put $U=Y\cap V$. By Goursat's lemma, $Y$ is the graph of a
+homomorphism $T\to V/U$, which factors through $A_2(T)$. A choice of an
+ordered basis of $U$ and of a linear lift of this homomorphism to $V$
+identifies $Y$ with the image of a map $p\in\mathcal P_u$, $u=\dim U$, and
+there are exactly $|\GL(u,2)|2^{ud}$ such choices. Lemma~\ref{lem:central-fibre}
+counts the subgroups above $Y$, and they project onto each $U_i$ by
+Burnside's basis theorem, as in Lemma~\ref{M-lem:critical-lifts}, because
+the image of $p$ is full.
 \end{proof}
 
-\begin{proposition}[Uniform terminal bound]\label{prop:terminal-bound}
+\begin{proposition}[An upper bound]\label{prop:terminal-bound}
 With the notation above,
 \begin{equation}\label{eq:terminal-double}
  N_D(T)\leq\varphi^{-2}\sum_{j=0}^r\sum_{\ell=0}^c
@@ -86,57 +93,62 @@ Consequently
  2^{-\ell(\delta+d/2-\tau-\log72)-3\ell^2/4}\right).
 \end{equation}
 In particular, if $\tau=0$ then
-$N_D(T)\leq C(r+2)^kX_r(d)$ for absolute $C,k$.
+$N_D(T)\leq C(r+2)^kX_r(d)$ for absolute constants $C$ and $k$.
 \end{proposition}
 \begin{proof}
-Put $u=r-j$ and $k=u+d$. For an $\ell$-dimensional space of splitting
-characters in $K^*$ use row-echelon coordinates as in
-Proposition~\ref{M-prop:extra-lifts}. The original product section has a
-bilinear scalar defect with diagonal $q_\lambda$. If its pullback to
-$U\times T$ is a coboundary, evaluation on a vertical involution,
-comparison on commuting vertical and exterior elements, and restriction
-to $T$ give, respectively,
+Put $u=r-j$ and $k=u+d$. Fix an $\ell$-dimensional subspace
+$L\leq K^*$, and choose pivot factors and row-echelon coordinates for $L$
+as in the proof of Proposition~\ref{M-prop:extra-lifts}. We count the maps
+$p\in\mathcal P_u$ with $L\leq\Ann(\xi_p)$. Choose a section $V\to D$
+that is a product of sections of the factors. For $\lambda\in K^*$, the
+composite of $\lambda$ with its $2$-cocycle is bilinear, with diagonal
+$q_\lambda=\lambda\circ q$. If its pullback to $C_2^u\times T$ is a
+coboundary, then evaluation on elements of $C_2^u$, on commuting
+pairs of an element of $C_2^u$ and an element of $T$, and restriction to
+$T$ give, respectively,
 \[
- q_\lambda|_U=0,\qquad
- \beta_\lambda(U,f(A_2(T)))=0,\qquad
- q_\lambda\circ f\in\ker\bigl(H^2(A_2(T))\to H^2(T)\bigr).
+ q_\lambda\circ p|_{\F_2^u}=0,\qquad
+ \beta_\lambda\bigl(p(\F_2^u),p(A_2(T))\bigr)=0,\qquad
+ q_\lambda\circ p|_{A_2(T)}\in
+ \ker\bigl(H^2(A_2(T),\F_2)\to H^2(T,\F_2)\bigr),
 \]
-Diagonal evaluation $c(a,a)-c(0,0)$ descends to a linear map on $H^2(A_2(T),\F_2)$, since it vanishes on coboundaries. The first two
-conditions force the whole quadratic outcome to be the exterior pullback
-of the diagonal of a class in the retained inflation kernel. This allowed
-function space has dimension at most $\tau$. Modulo that space, the
-joint row relations determine every pivot outcome. Each outcome has at
-most $2^\tau$ representatives, and Lemma~\ref{M-lem:quadratic} leaves at
-most $72$ surjective maps for each representative on the whole
-$k$-dimensional domain.
-Dropping the other restrictions leaves at most
-$72^\ell2^{\tau\ell}2^{(r-2\ell)k}$ ordered maps.
-The record divisor is at least $\phi2^{uk}$. Multiplication by the
-fibre size $2^{k\ell}$ and summation over $L$ prove
-\eqref{eq:terminal-double}, even with one fewer factor $\varphi^{-1}$.
+where $\beta_\lambda$ is the polar form of $q_\lambda$. Here we identify a
+class in $H^2(A_2(T),\F_2)$ with the diagonal $a\mapsto c(a,a)-c(0,0)$ of
+a cocycle $c$ representing it; this map is linear and vanishes on
+coboundaries. By the first two conditions, $q_\lambda\circ p$ is the
+pullback from $A_2(T)$ of the diagonal of a class in the kernel
+of~\eqref{eq:tau}, so it lies in a space of dimension at most $\tau$.
+Given this space, the row-echelon relations determine the quadratic form
+$q_\lambda\circ p$ of each pivot factor up to at most $2^\tau$ choices,
+and for each choice Lemma~\ref{M-lem:quadratic} leaves at most $72$
+surjective maps from the $k$-dimensional domain onto the quotient of that
+factor. Ignoring the remaining conditions leaves at most
+$72^\ell2^{\tau\ell}2^{(r-2\ell)k}$ maps $p$. The denominator
+in~\eqref{eq:terminal-record} is at least $\varphi2^{uk}$. Multiplying by
+$2^{k\ell}$ and summing over $L$ proves~\eqref{eq:terminal-double}, even
+with one factor $\varphi^{-1}$ fewer.
 
-Use $\gauss c\ell2\leq\varphi^{-1}2^{\ell(c-\ell)}$ and write
-$A=r+d$. The exponent apart from this fixed constant is
+Use $\gauss c\ell2\leq\varphi^{-1}2^{\ell(c-\ell)}$ and write $A=r+d$.
+Apart from the constant, the exponent is
 \[
  j(A-j)+\ell(c+\tau+\log72-\ell-A+j).
 \]
-If $d\leq r$, its unconstrained maximum in $j$ is
+If $d\leq r$, its maximum over real $j$ is
 \[
  A^2/4-\ell(\delta+d/2-\tau-\log72)-3\ell^2/4,
 \]
-whereas an integer $j$ nearest $A/2$ gives
-$X_r(d)\geq2^{A^2/4-O(1)}$. If $d\geq r$, the exponent is increasing
-on $0\leq j\leq r$; its maximum is at $j=r$. Divide by the term $2^{rd}\leq X_r(d)$. The remaining exponent is
-$\ell(r/2-\delta+\tau+\log72-d-\ell)$, which is smaller than the
-one in \eqref{eq:terminal-ratio} by
-$\ell(d-r)/2+\ell^2/4$. The $r+1$ choices of $j$ are a polynomial
-factor. Finally $\delta,d\geq0$, so at $\tau=0$ the series is bounded
-by $\sum_{\ell\geq0}72^\ell2^{-3\ell^2/4}<\infty$.
+while the integer $j$ nearest to $A/2$ gives $X_r(d)\geq2^{A^2/4-O(1)}$.
+If $d\geq r$, the exponent increases on $0\leq j\leq r$, so its maximum is
+at $j=r$. Divide by the term $2^{rd}\leq X_r(d)$. The remaining exponent
+is $\ell(r/2-\delta+\tau+\log72-d-\ell)$, which is smaller than the one
+in~\eqref{eq:terminal-ratio} by $\ell(d-r)/2+\ell^2/4$. The $r+1$ values
+of $j$ give a polynomial factor. Finally, $\delta,d\geq0$, so for $\tau=0$
+the series is at most $\sum_{\ell\geq0}72^\ell2^{-3\ell^2/4}<\infty$.
 \end{proof}
 
 \begin{remark}
-The module-extension annihilator used below is different from the
-group-extension annihilator in \eqref{eq:central-fibre}. No argument
-identifies the two. In particular a scalar quadratic form which is
-nonzero on $A_2(T)$ may become zero after inflation to $T$.
+The kernel in~\eqref{eq:tau} can be nonzero: a class in
+$H^2(A_2(T),\F_2)$ with nonzero diagonal may become zero after inflation to
+$T$. So $\Ann(\xi_p)$ is not determined by the image of $p$ and the
+quotient $A_2(T)$ alone, and $\tau$ appears in the bound.
 \end{remark}
