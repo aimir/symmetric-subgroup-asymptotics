@@ -1,151 +1,124 @@
 \section{Reconstructing a subgroup from its quotient images}\label{sec:transport}
-The construction below permits nonabelian common quotients and proper
-subdirect replacement groups. These are group maps, rather than
-identifications of abstract quotient types.
+This section shows how to replace some orbits of a subgroup by other
+groups with the same quotient, and bounds the information needed to
+reverse the replacement. In the proof of
+Theorem~\ref{M-thm:binary-recurrence} this reduces the $2$-groups whose
+orbits have length at most $16$ to those whose orbit actions lie in the
+list $\mathcal A$. The quotients may be nonabelian, the replacing groups
+need not be direct products, and all identifications are given by explicit
+homomorphisms.
 
-\begin{proposition}[Simultaneous reconstruction]\label{prop:transport}
-Let $H\leq\prod_iU_i$ be full subdirect. For selected coordinates let
-$N_i=H\cap U_i$ be the exact embedded coordinate Goursat kernel, and specify maps
+\begin{proposition}[Simultaneous replacement]\label{prop:transport}
+Let $H\leq\prod_iU_i$ be a subdirect product. For each $i$ in a set $I$
+of indices, let $N_i=H\cap U_i$ be the Goursat kernel, let
+$\alpha_i:U_i\to Q_i=U_i/N_i$ be the quotient map, let
 \[
- \alpha_i:U_i\twoheadrightarrow Q_i=U_i/N_i,\qquad
- \beta_i:P_i\twoheadrightarrow Q_i,
- \qquad P_i\leq\prod_{V\in W_i}V
+ P_i\leq\prod_{V\in W_i}V
 \]
-with $P_i$ full on the product $W_i$. Use identity maps on the
-untouched coordinates. Set $\alpha=\prod_i\alpha_i$,
-$\beta=\prod_i\beta_i$, and
+be a subdirect product of a finite list $W_i$ of groups, and let
+$\beta_i:P_i\to Q_i$ be an epimorphism. For $i\notin I$ let $\alpha_i$
+and $\beta_i$ be the identity of $U_i$. Put $\alpha=\prod_i\alpha_i$,
+$\beta=\prod_i\beta_i$ and
 \begin{equation}\label{eq:transport}
  \overline H=\alpha(H),\qquad H_{\rm new}=\beta^{-1}(\overline H).
 \end{equation}
-Then $H_{\rm new}$ is full on every replacement factor. The decorated
-map is injective, with inverse
+Then $H_{\rm new}$ projects onto each $P_i$, and hence onto each
+$V\in W_i$, and onto each $U_i$ with $i\notin I$. Moreover
 \begin{equation}\label{eq:transport-inverse}
- H=\alpha^{-1}(\beta(H_{\rm new})).
+ H=\alpha^{-1}(\beta(H_{\rm new})),
 \end{equation}
+so $H$ is determined by $H_{\rm new}$ and the maps $\alpha_i$ and
+$\beta_i$.
 \end{proposition}
 \begin{proof}
-The embedded $N_i$ commute and each is contained in $H$. Hence
-$\ker\alpha=\prod_iN_i\leq H$, proving $H=\alpha^{-1}(\overline H)$.
-The projection of $\overline H$ onto each $Q_i$ is full. Any element
-of $P_i$ has an image appearing in some element of $\overline H$;
-surjectivity of the other $\beta_j$ permits a simultaneous lift. Thus
-the projection of $H_{\rm new}$ onto the whole $P_i$ is full, which
-implies fullness on its displayed factors. Surjectivity of $\beta$
-gives $\beta(H_{\rm new})=\overline H$, proving the inverse formula.
-No step replaces $P_i$ by the full product of its projections.
+The subgroups $N_i$ lie in different factors, so they commute, and each
+lies in $H$. Hence $\ker\alpha=\prod_iN_i\leq H$ and
+$H=\alpha^{-1}(\overline H)$. The group $\overline H$ projects onto each
+$Q_i$. Given $x\in P_i$, choose $\bar h\in\overline H$ whose $i$th
+coordinate is $\beta_i(x)$. Since the other $\beta_j$ are onto,
+$\bar h=\beta(y)$ for some $y$ whose $i$th coordinate is $x$, and $y\in
+H_{\rm new}$. So $H_{\rm new}$ projects onto $P_i$; the same argument
+applies to the factors with $i\notin I$. Since $\beta$ is onto,
+$\beta(H_{\rm new})=\overline H$, which gives~\eqref{eq:transport-inverse}.
 \end{proof}
 
-\begin{proposition}[Bounded decoration fibre]\label{prop:decoration}
-Suppose the original actions, words, and maps range over fixed finite
-lists of bounded degree, each replacement has the same degree
-as its original coordinate, and original critical coordinates are
-untouched. If the original noncritical support has degree $b$, the
-number of decorated preimages of any target subgroup on $n$ points is
-at most $(n+2)^{K b}$ for a list-dependent constant $K$.
+\begin{proposition}[Reversing the replacement]\label{prop:decoration}
+Suppose that the replaced actions $U_i$, the groups $P_i$ and the maps
+$\alpha_i$ and $\beta_i$ are taken from fixed finite lists, that each
+$P_i$ acts on as many points as $U_i$, and that orbits with critical
+action are not replaced. Realize each $P_i$ on the points of the orbit it
+replaces. If the noncritical orbits of $H\leq S_n$ together have $b$
+points, then for each subgroup $H'\leq S_n$ there are at most
+$(n+2)^{Kb}$ subgroups $H$ with $H_{\rm new}=H'$, where $K$ depends only on
+the lists.
 \end{proposition}
 \begin{proof}
-Realize each replacement on the same labelled points as its original
-orbit. To reconstruct the decorated block structure, select and group
-the target orbits into the changed bounded blocks, and record the
-finitely many local action types, coordinate bijections, Goursat kernels,
-and map choices.  Once this complete decoration is fixed, the fixed-chart
-realization is injective and recovers the subgroup obtained by the simultaneous replacement.  Equation~\eqref{eq:transport-inverse}, followed by the recorded
-complete point chart, then recovers the original labelled subgroup.
-
-There are $O(b)$ selected orbits, grouping slots, and finite labels.
-Allowing $n+2$ choices at each slot bounds all these possibilities by
-$(n+2)^{K b}$.
-This counts labelled groups directly, so division by $n!$ retains
-the original action-normalizer weights and occurrence factorials.
+Given $H'$, the subgroup $H$ is determined by the following data: which
+orbits of $H'$ make up the image of each replaced orbit, the
+identification of the points of each replaced orbit with those of the
+corresponding $P_i$, and the choice of $U_i$, $N_i$, $P_i$, $\alpha_i$ and
+$\beta_i$ from the finite lists. Indeed, these data determine $\alpha$ and
+$\beta$, and~\eqref{eq:transport-inverse} recovers $H$. There are $O(b)$
+replaced orbits, each described by a bounded number of points and labels
+from the finite lists; allowing $n+2$ values for each gives at most
+$(n+2)^{Kb}$ possibilities. The bound counts subgroups of $S_n$, not
+conjugacy classes, so it multiplies normalized numbers directly.
 \end{proof}
 
-In the application in the proof of Theorem~\ref{M-thm:binary-recurrence},
-each replaced block is recorded by its degree, its least point, the
-certificate used, and representatives for its points: nineteen symbols in
-all. Since there are at most $b/2$ records, one may take $K=10$.
+In the proof of Theorem~\ref{M-thm:binary-recurrence}, each replaced orbit
+is recorded by its degree, its least point, the certificate used and the
+images of its points, nineteen numbers less than $n+2$ in all. There are
+at most $b/2$ replaced orbits, so one may take $K=10$.
 
-The original denominator can also be retained directly when only an
-upper bound is needed; uniqueness of the orbit presentation is unnecessary.
-
-\begin{lemma}[Upper assembly with normalizers]\label{lem:upper-assembly}
-Fix nonempty finite sets $\Omega_i$, actions $U_i\leq S(\Omega_i)$,
-and multiplicities $m_i$, and let $X$ be the disjoint union of these
-occurrences, of total size $n$. Put
-\[
- W=\prod_i\bigl(N_{S(\Omega_i)}(U_i)\wr S_{m_i}\bigr)\leq S(X).
-\]
-If $\mathcal P$ is any family of subgroups of $S(X)$ invariant under
-conjugation by $W$, then its assembled family
-$\mathcal A=\{gKg^{-1}:g\in S(X),\ K\in\mathcal P\}$ satisfies
-\[
- |\mathcal A|\leq
- \frac{n!\,|\mathcal P|}
- {\prod_i |N_{S(\Omega_i)}(U_i)|^{m_i}m_i!}.
-\]
-\end{lemma}
-\begin{proof}
-For every pair $(g,K)$ and every $w\in W$, the pair
-$(gw,w^{-1}Kw)$ has the same assembled subgroup. It remains in
-$S(X)\times\mathcal P$ by invariance, and distinct $w$ give distinct
-first coordinates. Every nonempty assembly fibre therefore has at
-least $|W|$ elements. Summing the fibre sizes gives
-$|\mathcal A||W|\leq n!|\mathcal P|$. The displayed denominator is
-the order of the original internal-symmetry group $W$.
-\end{proof}
-
-No transitivity, separation of the action types, or fullness of the
-local subgroups is required for this upper bound. Invariance is a
-condition on the whole family; individual subgroups need not be fixed.
-
-Here is the quantitative form needed to use such a transport. Suppose
-a target $2$-group word has critical rank $R$, $a$ regular $C_4$ factors,
-and noncritical exceptional support of half-degree $4T$, so
-$N=R+2a+4T$. Put $C_{\rm new}=2a+4T$ and write the original
-noncritical support as $2C_{\rm old}$. Assume each replacement retains
-at least a fixed proportion $\delta>0$ of noncritical points. Then
+We now combine this with the bounds of Section~\ref{sec:carrier-mixture}.
+Suppose that the orbit actions of $H'\leq S_{2N}$ lie in $\mathcal A$,
+with $2R$ points in critical orbits, $a$ orbits with the regular action of
+$C_4$, and $8T$ points in orbits with exceptional actions, so that
+$N=R+2a+4T$. Put $C_{\rm new}=2a+4T$, half the number of points of $H'$
+in noncritical orbits, and let $2C_{\rm old}$ be the number of points of
+$H$ in noncritical orbits. If each $P_i$ has at least a fraction
+$\delta>0$ of its points in noncritical orbits, then
 \begin{equation}\label{eq:support-transport}
  \delta C_{\rm old}\leq C_{\rm new}\leq C_{\rm old}.
 \end{equation}
 
-\begin{proposition}[Absorbing decorations]\label{prop:absorb-decorations}
-Assume the normalized target mass at each profile satisfies
-the two uniform estimates
+\begin{proposition}[Absorbing the reconstruction data]\label{prop:absorb-decorations}
+Suppose that, for each profile $(R,a,T)$, the normalized number of
+subgroups $H'$ with that profile and a noncritical orbit is at most
 \begin{align}\label{eq:mixture-envelopes}
  T\leq a/140,\quad a\geq1:\quad&
  2^{-aN/25+O(a\log(N+2))},\notag\\
  T>a/140:\quad&
  2^{-(29/656)TN+O(N\log(N+2))}.
 \end{align}
-With the finite-list assumptions of Proposition~\ref{prop:decoration}
-and \eqref{eq:support-transport}, the full original family with a
-noncritical orbit has normalized mass $2^{-\Omega(N)}$.
+Under the assumptions of Proposition~\ref{prop:decoration}, and
+with~\eqref{eq:support-transport}, the subgroups $H\leq S_{2N}$ with a
+noncritical orbit whose replacement $H'$ has its orbit actions in
+$\mathcal A$ have normalized number $2^{-\Omega(N)}$.
 \end{proposition}
 \begin{proof}
-First consider the target range
-$0<C_{\rm new}\leq\sqrt N/4$.  Theorem~\ref{thm:small-support}
-gives its normalized completed-mixture mass a factor $2^{-N/4}$.
-By \eqref{eq:support-transport},
-$C_{\rm old}\leq C_{\rm new}/\delta$, so
-Proposition~\ref{prop:decoration} contributes only
-$2^{O_\delta(\sqrt N\log(N+2))}$.  Thus this entire decorated range is
-still exponentially small.  In the remaining range
-$C_{\rm new}>\sqrt N/4$.  After summing over original supports the
-additional decoration factor is
-$2^{O_\delta(C_{\rm new}\log(N+2))}$.
+First consider $0<C_{\rm new}\leq\sqrt N/4$. Theorem~\ref{thm:small-support}
+bounds the normalized number of these $H'$ by $2^{-N/4}$ for large $N$. By
+\eqref{eq:support-transport}, $C_{\rm old}\leq C_{\rm new}/\delta$, so the
+factor from Proposition~\ref{prop:decoration} is only
+$2^{O_\delta(\sqrt N\log(N+2))}$, and this range contributes an
+exponentially small amount. In the remaining range $C_{\rm new}>\sqrt
+N/4$, and after summing over $C_{\rm old}$ the factor from
+Proposition~\ref{prop:decoration} is $2^{O_\delta(C_{\rm new}\log(N+2))}$.
 
-If $T\leq a/140$, then $C_{\rm new}<3a$. This factor is absorbed by
-the first error in \eqref{eq:mixture-envelopes}, and the negative term
-is at most $-N/25$ before the smaller error. If $T>a/140$, then
-$C_{\rm new}<284T$, so $T>\sqrt N/1136$. The negative term
-in the second envelope has order at least $N^{3/2}$ and absorbs both
-the displayed error and the decoration cost. There are only polynomially
-many profiles and support sizes. Their sum retains the exponential gain.
+If $T\leq a/140$, then $C_{\rm new}<3a$, so this factor is
+$2^{O(a\log(N+2))}$, and the first bound in~\eqref{eq:mixture-envelopes}
+gives $2^{-aN/25+O(a\log(N+2))}\leq2^{-N/26}$ for large $N$, since
+$a\geq1$. If $T>a/140$, then $C_{\rm new}<284T$, so $T>\sqrt N/1136$. The
+term $(29/656)TN$ in the second bound is then at least of order $N^{3/2}$
+and absorbs both its error term and the factor from
+Proposition~\ref{prop:decoration}. There are polynomially many profiles
+and values of $C_{\rm old}$, so the sum is still exponentially small.
 \end{proof}
 
-The inequalities \eqref{eq:mixture-envelopes} are the stronger profile
-bounds proved for the full mixture with the twelve exceptional actions in
-Theorem~\ref{thm:binary-mixture}.
-Multiplying only a final $2^{-\gamma N}$ mixture bound by the decoration
-factor would be insufficient. An all-critical replacement also fails
-\eqref{eq:support-transport}, and is outside the negligible-mass
-conclusion even though the reconstruction map remains valid.
+Theorem~\ref{thm:binary-mixture} proves the bounds~\eqref{eq:mixture-envelopes}.
+A bound of the form $2^{-\gamma N}$ for the total number of subgroups $H'$
+would not suffice, since the factor from Proposition~\ref{prop:decoration}
+can be $2^{\Theta(N\log N)}$. The condition $\delta>0$ is also needed: a
+replacement by critical actions only does not
+satisfy~\eqref{eq:support-transport}.
