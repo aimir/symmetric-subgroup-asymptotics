@@ -50,7 +50,8 @@ Kovács–Praeger bound for abelian quotients of permutation groups, Tracey's
 bounds for generators of submodules of permutation modules, and the
 classifications of primitive groups of small degree (Roney-Dougal;
 Roney-Dougal and Unger for affine groups of degree below 1000).
-The Lean proof takes 50 published results as hypotheses;
+The Lean proof takes only eight published results as hypotheses;
 [formal/README.md](../../formal/README.md#explicit-input-boundary) lists each
-with its source. [ASSUMPTIONS.md](../../ASSUMPTIONS.md) states which parts
+with its source. It proves the bound of Roney-Dougal and Tracey from one of
+them, and does not use the classifications of small primitive groups. [ASSUMPTIONS.md](../../ASSUMPTIONS.md) states which parts
 are proved, computed or assumed.

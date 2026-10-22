@@ -27,12 +27,15 @@ python3 /path/to/symmetric-subgroup-asymptotics/scripts/build_paper.py
 This writes `paper/main.pdf` and `paper/supplement.pdf`. Each document is
 typeset twice so that the cross-references resolve. Intermediate files go to
 a temporary directory; use `--build-dir` to keep them, and `--output` and
-`--supplement-output` to choose other output paths.
+`--supplement-output` to choose other output paths. The sources are
+copied to the build directory first, so stale auxiliary files in `paper/`
+cannot affect the bibliography or cross-references; `--build-dir` must be
+outside the repository.
 
 The manuscript is a proof draft. The finite computations it relies on are
 described in its Appendix A and in [certificates/](../certificates/README.md).
-The theorem has also been proved in Lean, assuming 50 published results that
-are listed with their sources in
+The theorem has also been proved in Lean, assuming eight published results
+that are listed with their sources in
 [formal/README.md](../formal/README.md#explicit-input-boundary). The
 introduction of the paper and the [top-level README](../README.md#status)
 describe what the formal proof covers.

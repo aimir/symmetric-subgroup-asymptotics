@@ -84,12 +84,12 @@ stabilizer acts on its block as a primitive group that is not affine has
 such a normal subgroup.
 \end{theorem}
 \begin{proof}
-Write $E=\prod_iS_i$. Each $S_i$ is a subgroup of $S_w$.
-A nontrivial orbit, followed by a maximal overgroup of its point
-stabilizer, supplies a faithful primitive action of $S_i$ of degree
-at most $w$. Hence $d(S_i)\leq\log w$ by
-\cite[Theorem~1.1]{HoltRoneyDougal2013}, and
-$|\operatorname{Aut}(S_i)|\leq|S_i|^{\log w}$.
+Write $E=\prod_iS_i$, with each $S_i$ nonabelian simple, and let
+$\ell_i\geq5$ be the least proper subgroup index of $S_i$. By
+\cite[Theorem~A(4)]{BallesterBolinchesEstebanRomeroJimenezSeral2022},
+$|\operatorname{Out}(S_i)|\leq3\log\ell_i<\ell_i^2<|S_i|$. Since $S_i$
+has trivial centre,
+$|\operatorname{Aut}(S_i)|=|S_i|\,|\operatorname{Out}(S_i)|\leq|S_i|^2$.
 Since $\sum_i\log|S_i|\leq\log(w!)\leq w\log w$, the product in
 Lemma~\ref{lem:semisimple-fibre} has logarithm at most
 $Cw\log^2(w+b+1)$ for an absolute $C$, and this bounds $D_U(b)$. The

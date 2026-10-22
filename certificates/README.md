@@ -24,14 +24,17 @@ candidate generation and focused controls. GAP's group algorithms remain in
 the computational trust boundary. The general source-counting and weighted
 mixture theorems are separate mathematical inputs.
 
-The additional degree-eight excess proof is entirely kernel-checked.
-Complete original coverage of the 26 binary actions and short ambient
-normal-generation words exclude the 25 nonexceptional actions. Three small
-additional sparse normal registries cover `8T28`, `8T29` and `8T31`; the
-exceptional `E8` is recognized through its actual action and intrinsic
-center/derived subgroup. The [selected reproduction commands](../computations/README.md#selected-degree-eight-excess-witnesses)
-write only to explicitly chosen output directories. They do not add a GAP
-or catalogue premise to `publishedDegreeEightExceptional`.
+The Lean proof of the degree-eight exception in Roney-Dougal and Tracey's
+classification of excess (`publishedDegreeEightExceptional`) is checked
+entirely by the Lean kernel. It runs over all 26 transitive 2-groups of
+degree eight. For 25 of them, short words generating normal subgroups show
+that they are not exceptional; three small lists of normal subgroups are
+needed for `8T28`, `8T29` and `8T31`. The exceptional group, a Heisenberg
+group (`E8` in the Lean sources), is identified by its action, its centre and
+its derived subgroup. The
+[commands that produce these witnesses](../computations/README.md#selected-degree-eight-excess-witnesses)
+write only to directories chosen explicitly, and the Lean proof does not
+depend on GAP or on a group library.
 
 ## Carrier profiles and transition inequalities
 
@@ -161,32 +164,34 @@ finite menu, the full transport theorem's weights, or the subgroup asymptotic.
 The separate complete-menu verifier supplies the finite coverage check.
 These computations do not constitute Lean verification.
 
-## Degree-eight affine complement coverage
+## Subgroups of GL(3,2)
 
-The formal sources `GeneralThreeTwoCayley`, `GeneralThreeTwoSubgroupRows`
-and the15 adjunction modules give complete coverage of subgroups of the
-actual168-element GL(3,2), without a catalogue premise. The15-class closure
-is proved by `GeneralThreeTwoSubgroupCoverage.complete`. Literal nonzero
-vector/covector flags reject12 classes, and checked linear intertwiners
-identify the remaining C7, C7:C3 and GL(3,2) carriers. The final degree-eight
-small-affine locator is therefore unconditional. The final degree16 and27
-consumers use actual translation kernels and proved linear structure,
-without a small-affine carrier correspondence. Full transitive degree-eight
-coverage is also proved internally. The stronger optional catalogue APIs
-and their serialized witnesses have their own completeness contracts.
-The [selected reproduction commands](../computations/README.md#complete-gl32-subgroup-certificates)
-emit ordinary kernel-checkable words; successful producer output alone is
-not the coverage proof.
+The Lean modules `GeneralThreeTwoCayley`, `GeneralThreeTwoSubgroupRows` and
+fifteen further modules list the subgroups of GL(3,2), which has order 168,
+and `GeneralThreeTwoSubgroupCoverage.complete` proves that their fifteen
+conjugacy classes are all of them, without using a group library. Invariant
+nonzero vectors or linear forms rule out twelve classes, and explicit
+intertwining linear maps identify the other three as C7, C7:C3 and GL(3,2).
+So the formal treatment of the primitive affine groups of degree eight needs
+no classification. In degrees 16 and 27 the formal proof uses the
+translation subgroup and linear algebra instead. It also proves the
+classification of the transitive groups of degree eight. Optional
+interfaces to the group libraries, with their stored witnesses, have their
+own completeness statements. The
+[commands for these certificates](../computations/README.md#complete-gl32-subgroup-certificates)
+produce words that the Lean kernel checks; running them does not by itself
+prove that the list is complete.
 
-## Binary normal-F certificates
+## Normal subgroups of 2-groups
 
 [`BinaryNormalFTheorem57Proof`](../formal/SymmetricSubgroupAsymptotics/BinaryNormalFTheorem57Proof.lean)
-proves the full published binary normal-F interface without hypotheses.
-Its exact excess reduction leaves degrees 4, 8, 16 and 32. The final
-32-point clauses retain the original pair action, kernel, quotient and
-normal denominator. Checked layer coordinates and literal restriction
-ranges supply joint bounds; invariant intervals construct proper normal
-subgroups where the whole quotient is insufficient. Selected commutator
-annihilator certificates prove the required zero cocycle class without
-assuming either extension splits. These are imported Lean proofs, not
-claims inferred from successful witness generation.
+proves Theorem 5.7 of Roney-Dougal and Tracey, on quotients of transitive
+2-groups by normal subgroups, with no hypotheses. After the reduction by
+excess the remaining cases have degree 4, 8, 16 or 32. In degree 32 the
+proof bounds the orders of the relevant subgroups using explicit
+coordinates on the layers of a normal series. Where these bounds do not
+suffice it constructs proper normal subgroups from invariant subspaces, and
+it shows from explicit commutator identities that the relevant cohomology
+class vanishes, without assuming that either extension splits. These are
+Lean proofs; they are not inferred from the output of the witness
+programs.

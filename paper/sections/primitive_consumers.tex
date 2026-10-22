@@ -161,16 +161,17 @@ seventy-eight.
 Hence $Z_J(R)\leq D_R2^{(\log78)b/2}$, with
 $(\log78)/2<26/8$.
 
-In every other odd prime-power degree, the base-size theorem
-\cite[Theorem 1.1]{HalasiMaroti2016} gives
-$|R|\leq w^2$ for $p\geq5$ and $|R|\leq w^3$ for $p=3$.
-Its complete-reducibility and $p$-solubility hypotheses follow
-from irreducibility and solubility here. The remaining ranges
-start at $w=49$ and $81$. The inequalities
-$49^8<2^{48}$ and $81^{12}<2^{80}$, and monotonicity of
-$w-1-8\log w$ and $w-1-12\log w$, give
-$\log|R|/2<(w-1)/8$ in both ranges, and $Z_J(R)\leq\nu(R)|R|^{b/2+1}$ as
-before.
+In every other odd prime-power degree $w=p^d$ with $d\geq2$, we have
+$R\leq\GL_d(p)$, so $|R|<p^{d^2}=w^d$. This gives $\log|R|/2<(w-1)/8$ in
+each of these degrees below $1024$ except $w=81$; the closest case is
+$w=49$, where $49^8<2^{48}$. At $w=81$, the composition-length theorem
+\cite[Theorem 1.3]{GlasbyPraegerRosaVerret2018}, applied to the soluble
+primitive group $U=\F_3^4\rtimes R$, bounds its number of composition
+factors by $(8/3)\log81-4/3<16$. Four of them lie in $\F_3^4$, so $|R|$
+has at most eleven prime factors, counted with multiplicity. Since $|R|$
+divides $|\GL_4(3)|=2^93^6\cdot5\cdot13$, this gives
+$|R|\leq2^33^6\cdot5\cdot13<81^3$, and $81^{12}<2^{80}$. In all these
+degrees $Z_J(R)\leq\nu(R)|R|^{b/2+1}$ as before.
 
 These cases cover the finitely many groups. In each, the exponent is
 below $\bar w/8$, or the comparison group $R$ has a faithful action of
