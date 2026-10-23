@@ -92,7 +92,7 @@ generators of permutation groups, Tracey's description of certain transitive
 groups of degree $3\cdot2^m$, the number of transitive groups of a given
 degree, a bound for the number of conjugacy classes of a permutation group,
 and bounds for the subgroup indices and outer automorphism groups of finite
-simple groups; [formal/README.md](formal/README.md#explicit-input-boundary)
+simple groups; [formal/README.md](formal/README.md#hypotheses-of-the-final-theorem)
 lists each with its source. The other published results used in the paper, including the
 bound $s_n\le 2^{n^2/16+O(n^{3/2})}$ of Roney-Dougal and Tracey, are proved
 in Lean or avoided, and no classification of primitive or transitive groups

@@ -1,12 +1,13 @@
-# Structural coverage of two affine-nine blocks
+# Two blocks of size nine
 
-This package exhausts the actual transitive actions with two blocks of size
-nine and primitive affine local action. It identifies them with the shared
-98-action alphabet used by the degree-eighteen normal and character data.
-The [schema](../../certificates/schema/affine9_structure.md) states the precise
-coverage argument, all retained witnesses and the GAP computational boundary.
+This package constructs all transitive groups of degree 18 with two blocks of
+size nine on which a block stabilizer acts as a primitive affine group, and
+identifies them with the 98 actions used by the data for their normal
+subgroups and characters. The paper does not use these data (Appendix A). The
+[format](../../certificates/schema/affine9_structure.md) states the
+completeness argument, the witnesses and what the check relies on.
 
-From the publication root, with Python 3 and GAP 4.13.1:
+From the repository root, with Python 3 and GAP 4.13.1:
 
 ```sh
 python3 computations/gap/affine9_structure.py export --gap-command '/path/to/sage --gap'
@@ -14,30 +15,28 @@ python3 computations/gap/affine9_structure.py verify --gap-command '/path/to/sag
 python3 computations/gap/affine9_structure_controls.py --gap-command '/path/to/sage --gap'
 ```
 
-A direct GAP executable is also accepted. Use `--force` to replace an existing
-output, `--data` to choose another certificate file, or `--alphabet` to choose
-the corresponding literal action alphabet. Production and replay run in
-separate GAP processes. The Python wrapper parses JSON as data, rejects GAP
-errors even if the process exits with status zero, and requires the complete
-semantic verdict. All build and replay inputs are inside the publication tree.
+A GAP executable may be given directly. `--force` replaces an existing output,
+`--data` selects another file and `--alphabet` another list of actions.
+Producing and checking run in separate GAP processes. The wrapper parses JSON
+as data, rejects GAP errors even when GAP exits with status zero, and requires
+the complete verdict. All inputs are in the repository.
 
-| Structural level | Retained witnesses |
+| Step | Witnesses |
 |---|---|
-| Natural GL(2,3) action | 16 subgroup representatives and 768 literal adjoining conjugators. |
-| Primitive affine local actions | Seven irreducible stabilizers, with every actual local normal. |
-| Goursat kernels | 75 square-inner outer-coset representatives; seven have automorphism order greater than two. |
-| Block extensions | All 141 nonbase quotient involutions and their full preimages, reduced to 116 graph/extension certificates by literal wreath conjugators. |
-| Nonsplit extensions | 36 certificates with no involutory swap outside their specified block kernel. |
-| Physical actions | Literal S18 conjugators to all 98 pairwise nonconjugate shared targets. |
+| Subgroups of $\mathrm{GL}_2(3)$ | 16 representatives and 768 adjoining edges with conjugating elements. |
+| Primitive affine actions on a block | Seven irreducible stabilizers, with all normal subgroups of the affine group. |
+| Goursat graphs | 75 representatives of cosets of inner automorphisms with inner square; seven have order greater than two. |
+| Extensions | All 141 involutions outside the base and their preimages, reduced to 116 certificates by conjugation in the wreath product. |
+| Nonsplit extensions | 36 certificates with no involution outside the kernel on the blocks. |
+| Actions | Conjugating permutations in $S_{18}$ to all 98 pairwise nonconjugate targets. |
 
-The committed [dataset](../../certificates/data/affine9_structure.json.gz) is a
-single compressed JSON object of 7,395 bytes. Complete replay passes 5,179
-assertions. Eight negative controls remove or alter adjoining edges,
-irreducibility, local normals, outer cosets, quotient involutions, nonsplit
-flags, target actions or automorphism orders; all are rejected.
+The [data](../../certificates/data/affine9_structure.json.gz) are one compressed
+JSON object of 7,395 bytes. A complete check passes 5,179 assertions. Eight
+controls remove or change adjoining edges, irreducibility, normal subgroups,
+cosets, involutions, the nonsplit flags, targets or orders of automorphisms;
+all are rejected.
 
-The 116 certificates overlap on their 98 actual targets and must not be
-counted as disjoint physical cases. This package changes no original action
-weight. Its local normal-list completeness uses GAP `NormalSubgroups`; it does
-not query an action catalogue. The separate normal/character package checks
-all original normals after these actual action identifications.
+The 116 certificates overlap on the 98 targets and are not separate cases. The
+lists of normal subgroups of the actions on a block use `NormalSubgroups`; no
+library of groups is used. The data for normal subgroups and characters check
+all normal subgroups of the 98 actions after this identification.

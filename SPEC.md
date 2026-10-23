@@ -164,5 +164,5 @@ in
 [MarkedC4PublishedGeometricTargets.lean](formal/SymmetricSubgroupAsymptotics/MarkedC4PublishedGeometricTargets.lean)
 prove T1, and T1–T3 together with the definition obligations, from 50
 published results passed as hypotheses. They are listed in
-[formal/README.md](formal/README.md#explicit-input-boundary), and
+[formal/README.md](formal/README.md#hypotheses-of-the-final-theorem), and
 [ASSUMPTIONS.md](ASSUMPTIONS.md) describes the trust boundary.

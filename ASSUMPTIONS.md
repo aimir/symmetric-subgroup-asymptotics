@@ -123,9 +123,9 @@ table with 527 entries is not needed.
 
 ### The classification of finite simple groups in Lean
 
-An optional part of the Lean project, not used by the final theorems, proves
-the first and seventh hypotheses for some families of finite simple groups from
-an explicit statement of the classification. Its current theorem still has
+Another part of the Lean project, which the final theorems do not need,
+proves the first and seventh hypotheses for some families of finite simple
+groups from an explicit statement of the classification. Its current theorem still has
 five of the published hypotheses and two hypotheses about the families not
 yet done, so it is not a proof from the classification alone. Its status is
 summarized in

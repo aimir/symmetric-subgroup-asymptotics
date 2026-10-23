@@ -1,190 +1,185 @@
-# Pair-top module and normal certificates
+# Actions on 12 or 16 blocks of size two: modules and normal subgroups
 
-These certificates supply the finite module and character inputs for actions
-on twelve or sixteen pairs. Their degrees are the degrees of the **top
-actions**. The associated original permutation actions have width 24 or 32;
-the top degree never replaces that original width or its normalizer weight.
+These data are the finite inputs of Section S11, for transitive actions with
+twelve or sixteen blocks of size two. The groups listed are the **tops**, the
+actions on the blocks, of degree 6, 8, 12 or 16. The actions themselves have
+degree 24 or 32, and that degree and their normalizers are always those used
+in the count; the degree of the top never replaces them.
 
-The data are `../data/pair_top_actions.json`,
-`../data/pair_top_modules.jsonl.gz`, `../data/pair_top_groups.jsonl.gz`,
-and `../data/pair_top_constructions.json`.
-The alphabet has `schema_version: 1`. Each compressed file contains one JSON
-object per alphabet action, in exactly the same order. No quotient cache,
-abstract group identifier, or same-dimensional module identifier substitutes
-for its actual generators or maps.
+The data are [`pair_top_actions.json`](../data/pair_top_actions.json),
+[`pair_top_modules.jsonl.gz`](../data/pair_top_modules.jsonl.gz),
+[`pair_top_groups.jsonl.gz`](../data/pair_top_groups.jsonl.gz) and
+[`pair_top_constructions.json`](../data/pair_top_constructions.json). The list
+of actions has `schema_version: 1`. Each compressed file has one JSON object
+for each action, in the same order. Every module and map is given by explicit
+generators; no identifier of an abstract group or of a module of the same
+dimension stands in for them.
 
-## Literal domains
+## The tops
 
-| Family | Number | Top degree | Original width | Finite interface |
+| Family | Number | Degree of the top | Degree of the action | Use |
 |---|---:|---:|---:|---|
-| `twelve` | 301 | 12 | 24 | Complete degree-12 section profiles and top normals |
-| `paired8` | 24 | 8 | 32 | Nonbinary outer actions for eight quartet blocks |
-| `zero16` | 29 | 16 | 32 | Four primitive four-point blocks with zero ternary kernel |
-| `two_affine16` | 15 | 16 | 32 | Two primitive affine eight-point blocks |
-| `primitive16` | 20 | 16 | 32 | Affine primitive sixteen-point actions |
-| `paired6` | 2 | 6 | 24 | The two outer actions of orders 36 and 72 |
+| `twelve` | 301 | 12 | 24 | All transitive groups of degree 12 |
+| `paired8` | 24 | 8 | 32 | Tops on eight blocks of size four that are not 2-groups |
+| `zero16` | 29 | 16 | 32 | Four primitive blocks of size four, with no 3-part in the kernel |
+| `two_affine16` | 15 | 16 | 32 | Two primitive affine blocks of size eight |
+| `primitive16` | 20 | 16 | 32 | Primitive affine groups of degree 16 |
+| `paired6` | 2 | 6 | 24 | The two tops of orders 36 and 72 |
 
-An alphabet action has `id`, `family`, `index`, `degree`, `original_width`,
-`order`, `generators`, and `kappa`. The twelve-point actions also have
-`branch`: `joint`, `core`, `ternary`, or `paired`. An index is a locator
-within its stated family. It is not itself a group-theoretic certificate.
+Each action has `id`, `family`, `index`, `degree`, `original_width` (the degree
+of the action, 24 or 32), `order`, `generators` and `kappa`. The tops of degree
+12 also have `branch`: `joint`, `core`, `ternary` or `paired`. The index locates
+the action in its family; it is not a certificate of anything.
 
-Every permutation row lists the images of points 1 through `degree`.
-Generator order is retained. Empty subgroup generator lists mean the
-trivial group. The two natural sixteen-point tops are constructed separately
-from literal cycles and checked to equal the alternating and symmetric
-groups; their universal module argument is not replaced by a finite
-submodule enumeration.
+A permutation lists the images of $1,\dots,$`degree`, and the order of the
+generators is kept. An empty list of generators means the trivial group. The
+alternating and symmetric groups of degree 16 are built separately from
+explicit cycles and checked to be $A_{16}$ and $S_{16}$; the argument for them
+in the paper does not enumerate submodules.
 
-## Complete binary modules
+## Modules over $\mathbb F_2$
 
-A module line contains:
+A line of the module file contains
 
-- `id`, `degree`, and the same ordered `generators`;
-- `numerators`: the entire invariant-subspace lattice, in increasing
-  dimension and then lexicographic order;
-- `simple_intervals`: triples `[upper, lower, type]` for every maximal
-  proper interval in that lattice;
-- `simple_matrices`: a representative of each actual simple module type,
-  on the original ordered generators;
-- `hom_dimensions`: one row per simple type, one column per numerator;
+- `id`, `degree` and the same ordered `generators`;
+- `numerators`: all invariant subspaces of the permutation module, by
+  increasing dimension and then lexicographically;
+- `simple_intervals`: triples `[upper, lower, type]` for every pair of
+  invariant subspaces with simple quotient;
+- `simple_matrices`: a representative of each simple module, on the same
+  generators;
+- `hom_dimensions`: one row for each simple module and one column for each
+  invariant subspace;
 - `trivial_heads`, and `schur_profiles` with entries
   `[dimension, endomorphism_field_degree, Schur_dimension, maximum_Hom_dimension]`;
-- `section_cap`, `cyclic_count`, `product_triples`, and a literal
-  `composition_chain`, `composition_multiplicities`, `composition_cap`.
+- `section_cap`, `cyclic_count`, `product_triples`, a composition series
+  `composition_chain`, and `composition_multiplicities` and `composition_cap`.
 
-Indices in module records are **zero-based**. A binary vector is an integer
-whose bit `i` is the coefficient of point `i+1`. A subspace basis is reduced
-over the binary field with ascending pivot positions. A matrix is a list
-of such bit-packed images of basis vectors; matrices for different groups
-are never compared after forgetting their generator maps.
+Indices in module records start at **zero**. A vector over $\mathbb F_2$ is an
+integer whose bit $i$ is the coefficient of point $i+1$. A basis of a subspace is
+in reduced echelon form, with increasing pivots. A matrix is a list of the
+images of the basis vectors, in the same encoding; matrices for different
+groups are never compared without their generators.
 
-The verifier visits every binary vector, spans every generator orbit, and
-closes the resulting cyclic modules under sums. Every invariant subspace
-is a sum of the cyclic modules generated by its vectors. This proves
-completeness of the lattice. Its maximal proper intervals are simple.
-Two simple intervals have the same type only when the same-generator Hom
-equations have a nonzero solution. Thus equally dimensional inequivalent
-types remain separate. Those same linear equations compute every Hom and
-End dimension.
+The checker runs over all vectors, forms the cyclic submodule generated by the
+orbit of each, and closes under sums. Every invariant subspace is the sum of
+the cyclic submodules generated by its vectors, so this gives all of them. The
+quotients in `simple_intervals` are simple. Two of them are isomorphic exactly
+when the linear equations for a homomorphism, on the same generators, have a
+nonzero solution, so modules of the same dimension that are not isomorphic stay
+apart. The same equations give all the dimensions of spaces of homomorphisms
+and endomorphisms.
 
-For a simple type of binary dimension `delta`, if a numerator has a
-homogeneous quotient with multiplicity `m`, then
-`m * dim End <= dim Hom`. Its Schur demand is therefore at most
-`ceil(dim Hom / delta)`. Taking this bound over every numerator proves
-`section_cap` for every homogeneous section, including nonsplit
-numerators. The independently retained composition chain also bounds the
-composition-factor demand used by the primitive and two-block arguments.
+For a simple module of dimension $\delta$ over $\mathbb F_2$, if an invariant
+subspace has a homogeneous quotient in which it occurs with multiplicity $m$,
+then $m\dim\mathrm{End}\le\dim\mathrm{Hom}$. So the number of generators it
+needs is at most $\lceil\dim\mathrm{Hom}/\delta\rceil$. Taking the maximum over
+all invariant subspaces gives `section_cap` for every homogeneous section,
+including those that do not split. The composition series bounds the number of
+composition factors, as needed for the primitive tops and the tops with two
+blocks.
 
-For the 24 eight-point actions the replay additionally checks the complete
-common-product denominator inequality. For every pair of numerators
-`K,W` and every invariant `L` containing their coordinatewise product span,
+For the 24 tops of degree eight the checker also verifies an inequality for
+products. For every pair of invariant subspaces $K,W$ and every invariant $L$
+containing the span of their coordinatewise products,
 
-\[
-\dim K/[K,T]+\dim W/[W,T]+\dim L/([L,T]+KW)\le4.
-\]
+$$\dim K/[K,T]+\dim W/[W,T]+\dim L/([L,T]+KW)\le4.$$
 
-This is 4,479 actual triples. It supplies a finite input to the universal
-nonabelian quartet-kernel lemma; the replay does not itself enumerate all
-nonabelian pair lifts.
+There are 4,479 such triples. This is the finite input of the lemma on
+nonabelian kernels on blocks of size four; the check does not list all
+nonabelian lifts.
 
-## Every literal top normal
+## Normal subgroups of the tops
 
-A group line contains `id`, the same `generators`, `structure`,
-`characters`, and `normals`. A character entry has a positive integer
-`degree` and literal `kernel_generators`. It represents an actual
-irreducible character with that kernel and degree. There is one entry per
-distinct irreducible kernel, using the least available degree. GAP
-recomputes the irreducibles of the supplied permutation group and checks
-both fields; a character-list position is not trusted as an identifier.
+A line of the group file contains `id`, the same `generators`, `structure`,
+`characters` and `normals`. A character has a positive integer `degree` and
+generators `kernel_generators` of its kernel, and stands for an irreducible
+character with that kernel and degree: there is one entry for each distinct
+kernel, with the least degree occurring. GAP recomputes the irreducible
+characters and checks both fields; the position of a character in GAP's list is
+not used.
 
-A normal entry has `generators`, exact `order`, and a `word` of character
-indices. Character indices are **one-based**. The kernel intersection of
-that exact word must equal that exact normal subgroup. The empty word
-has intersection the whole group, so it certifies the trivial quotient.
-Repeated isomorphic quotients retain separate normals and words.
+A normal subgroup has `generators`, `order` and a `word` of indices of
+characters, starting at **one**. The kernels of the characters in the word must
+intersect in exactly this subgroup; the empty word gives the whole group. Normal
+subgroups with isomorphic quotients are separate.
 
-The verifier closes the actual irreducible kernels under intersections,
-starting at the whole group, and requires equality with the supplied
-distinct normal list. This proves all-normal coverage: the faithful
-regular representation of any quotient decomposes into irreducibles,
-whose inflated kernels intersect in its original kernel. The replay uses
-neither `NormalSubgroups` nor a group catalogue. Exact irreducible-character
-computation remains a trusted GAP algorithm, not a formally checked
-character table proof.
+The checker closes the set of kernels of irreducible characters under
+intersection, starting from the whole group, and requires the result to be the
+list given. This shows that the list contains all normal subgroups: the regular
+representation of a quotient is a sum of irreducible representations whose
+kernels intersect in the kernel of the quotient map. Neither `NormalSubgroups`
+nor a group library is used, but the computation of irreducible characters is
+GAP's.
 
-The retained structure data include four actual triples and their binary
-averaging map in the eight ternary cases; six actual pairs, all generator
-images, the exact pair kernel, and `top_conjugator` transporting that image
-to the literal six-point module action in the two paired cases; and a literal
-fixed-point-free binary-core element for each of the 29 zero-ternary tops.
-Both replays check the same action and original generator order. The
-interface checker verifies averaging equivariance, its rank-four image and
-dimension-eight kernel, and compatibility of each displayed pair map.
+The field `structure` contains: for the eight tops in branch `ternary`, four
+blocks of size three and the averaging map over $\mathbb F_2$; for the two
+`paired6` tops, six blocks of size two, the images of all generators, the
+kernel on the blocks, and a permutation `top_conjugator` identifying the image
+with the action of degree six; and for each of the 29 tops in `zero16`, an
+element of the core 2-subgroup without fixed points. The checker verifies that
+the averaging map is equivariant, with image of rank four and kernel of
+dimension eight, and that the maps on blocks are compatible.
 
-## Scope and remaining mathematical inputs
+## Completeness of the tops
 
-The constructive coverage replay supplies the bounded computations behind
-the three imprimitive domains. For two primitive four-point blocks it
-constructs every local normal quotient, every outer automorphism graph and
-every order-two element outside the base in the full graph-normalizer
-quotient. For four pairs it proves the complete invariant-kernel list by
-cyclic closure and tries every pair of lifts of the original generators.
-Their union gives 17 imprimitive eight-point actions; adjoining the seven
-licensed primitive actions gives the 24-action domain.
+With `--constructors` the checker builds the three families of imprimitive
+tops itself.
 
-For two affine eight-point blocks the same complete quotient-graph and
-swap procedure gives 15 actions. It retains the affine cocycle and dual
-graph cases. It does not replace a proper subdirect product by the full
-direct product.
+* For tops of degree eight with two primitive blocks of size four, it forms
+  every quotient by a normal subgroup of the action on a block, every graph of
+  an outer automorphism, and every element of order two outside the base in the
+  quotient of the normalizer of the graph. For four blocks of size two it finds
+  all invariant kernels by cyclic closure and tries every pair of lifts of the
+  generators. Together these give 17 imprimitive actions; with the seven
+  primitive ones this is the family `paired8` of 24.
+* For two primitive affine blocks of size eight the same construction gives the
+  15 actions of `two_affine16`, including the affine cocycles and the dual
+  graphs; a proper subdirect product is not replaced by the full product.
+* For the 29 actions of `zero16` it first shows that the eleven classes of
+  subgroups of $S_4$ are complete, by closure under adjoining every element. It
+  builds the two induced modules from the stabilizer maps, finds all invariant
+  kernels by cyclic closure, and for each kernel computes a presentation of the
+  top, the relation matrix for cocycles, and
+  $\dim H^1=\dim Z^1-\dim(\text{module})+\dim(\text{fixed points})$. The
+  complements listed are pairwise nonconjugate and number $2^{\dim H^1}$, so they
+  are all of them. Conjugacy under the whole semidirect product agrees with
+  conjugacy under the base, since the group is the product of the base and a
+  complement. The computation gives 20 pairs of a kernel and a complement and
+  48 transitive lifts, which fall into 29 conjugacy classes.
 
-For the 29 zero-ternary actions it first proves completeness of the
-four-point subgroup list by closure under adjoining every permutation.
-It constructs the two induced linear frames from their actual stabilizer
-maps. Cyclic closure proves the complete invariant binary-kernel lists.
-For every kernel it checks a presentation on the actual top generators,
-computes the exact binary relator matrix for cocycles, and derives
-`dim H1 = dim Z1 - dim(module) + dim(fixed space)`. Its literal complements
-are pairwise nonconjugate and their number is `2^dim H1`; this proves
-complement completeness. Conjugacy of complements under the whole
-semidirect product agrees with conjugacy under its binary base, since the
-group is the product of that base and either complement. The computation
-retains 20 kernel/complement interfaces and 48 transitive lifts, yielding
-29 permutation-conjugacy classes.
+The construction file has exactly the fields `paired8`, `zero16` and
+`two_affine16`. Each entry gives an `id`, the constructed `generators` and a
+`conjugator`, such that the generated group conjugated by it is the committed
+action. There are 68 of them. The checker rebuilds the constructions without
+this file and checks both the correspondence of classes and the conjugators. So
+a list of 24, 29 or 15 groups is never accepted only because it has that length.
 
-The construction file has exactly the fields `paired8`, `zero16`, and
-`two_affine16`. Each contains one entry per action: `id`, literal
-constructed `generators`, and a `conjugator`. With GAP's right-action
-convention, the generated group raised to that conjugator must equal the
-committed alphabet action. There are 68 such transporters. Replay rebuilds
-the constructions independently of this file and verifies both complete
-class correspondence and the retained literal transporters. Thus an
-unexplained list of 24, 29, or 15 entries is not its coverage argument.
+The 301 tops of degree 12 divide as in Lemma S11.6(i): 283 handled by the joint
+bound, eight with $T/O_2(T)\cong C_3$ or $S_3$, eight with an elementary abelian
+normal 3-subgroup with four orbits of size three, and two that preserve six
+blocks of size two (the `paired6` tops). The checker
+verifies every inequality for degree 24 and the profile inequalities for degree
+32, and rejects the weaker profiles with six characters or with four linear and
+four relative entries.
 
-The twelve-point partition is 283 joint-capacity actions, eight with a
-cyclic-three or symmetric-three quotient by their binary core, eight with
-four ternary orbits, and two paired-six actions. The checker verifies every
-exact width-24 predicate and the width-32 profile inequalities. It also
-rejects the insufficient six-ordinary-character and unsharpened
-four-linear/four-relative profiles.
+## Scope
 
-The finite data establish the profiles for the supplied literal actions.
-Completeness of the degree-12 transitive classification and the primitive
-degree-8/16 classifications is an external mathematical input.
-`--classifiers` checks correspondence with a GAP installation; neither
-catalogue size nor successful correspondence proves those classifications.
-Exact GAP character, automorphism, normalizer, conjugacy and presentation
-algorithms are trusted computations; this is not a formal verification of
-those implementations. The uniform reduction of arbitrary actions to those block structures,
-Goursat's theorem, and the elementary induced-frame and cocycle arguments
-remain mathematical inputs. The bounded cases and all lift choices in
-those reductions are covered by `--constructors`.
+The data establish the profiles of the listed tops. That the 301 tops of
+degree 12, and the primitive tops of degrees 8 and 16, are all such groups is
+the published classification; `--classifiers` checks the correspondence with
+GAP's libraries, which does not prove the classification. GAP's algorithms for
+characters, automorphisms, normalizers, conjugacy and presentations are used
+as they are, not verified. The reduction of an arbitrary action to these block
+structures, Goursat's lemma, and the arguments with induced modules and cocycles
+are proved in the paper; `--constructors` covers the bounded cases and all the
+lifts in those reductions.
 
-For an arbitrary original action `U` on 24 or 32 points, its elementary pair
-kernel may be proper or zero, its quartet kernel may be nonabelian, and a
-normal quotient need not split. Passing from these top profiles to every
-literal `N normal U` uses the universal relative-socle, quartet-kernel,
-ternary-averaging, core, and natural-action lifting theorems. This finite
-package does not substitute a list of sampled children for those theorems.
-It does not compute an original action normalizer from a top normalizer,
-or prove the complete weighted aggregate by itself.
+For an action $U$ of degree 24 or 32, the kernel on the blocks of size two may
+be proper or trivial, the kernel on the blocks of size four may be nonabelian,
+and a quotient need not split. Passing from the tops to every normal subgroup
+$N$ of $U$ uses the general lemmas of Section S11 on relative socles, kernels on
+blocks of size four, averaging over blocks of size three, cores, and natural
+actions. These data do not replace those lemmas by a sample of cases, do not
+compute the normalizer of $U$ from that of its top, and do not prove the
+weighted sum.

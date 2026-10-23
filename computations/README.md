@@ -1,15 +1,23 @@
-# Reproducible computations
+# Computations
 
-These programs check finite witnesses and exact arithmetic used by the
-[proof blueprint](../docs/blueprint/README.md). The complete binary menu checks
-finite coverage using explicit closure witnesses. Other packages check the
-nonbinary, primitive/rank and constructive block inputs; local fixtures have
-their separately stated scopes. They do not prove the general capacity theorem or the
-subgroup asymptotic. No formal
-verification is claimed by the replay programs themselves. The separate
-Lean witness export below supplies data for kernel checking. No CI is used.
+These programs check the finite data of Appendix A of the paper, and produce
+the certificates that the Lean proof checks. A program that accepts some data
+shows only that the data pass its checks; what this does and does not prove is
+discussed in [ASSUMPTIONS.md](../ASSUMPTIONS.md#finite-computations) and
+[FINITE_CERTIFICATES.md](../docs/blueprint/FINITE_CERTIFICATES.md). The
+programs read only files in this repository. There is no continuous
+integration.
 
-Run from the repository root with Python 3.9 or later:
+All commands are run from the repository root. GAP 4.13.1 has been tested; the
+GAP wrappers find `gap` or `sage --gap` on the search path, accept
+`--gap-command` to choose another executable without a shell, and reject GAP
+errors and missing verdicts even when GAP exits with status zero. All Python
+checks exit with a nonzero status when they reject their input. Some complete
+checks take several minutes.
+
+## Checks with the Python standard library
+
+With Python 3.9 or later:
 
 ```sh
 python3 computations/python/verify_degree16_quotient.py
@@ -18,78 +26,80 @@ python3 computations/python/verify_simultaneous_transport.py
 python3 computations/python/critical_coefficients.py --check --max-degree 24
 ```
 
-The four programs use only the Python standard library. Their paths do not
-depend on the current working directory. The degree-16 verifier reads its
-committed JSON by default and accepts an alternative certificate path;
-the two incidence fixtures construct their finite inputs directly.
+These four programs use only the standard library and work from any directory.
+The first reads the committed JSON file by default and accepts another path;
+the next two build their finite inputs themselves.
 
-| Program | Expected mathematical verdict and limit |
+| Program | What it checks, and what it does not |
 |---|---|
-| verify_degree16_quotient.py | The literal onto map has the exact kernel, proper subdirect image and stated invariants. No catalogue identification or complete-menu claim. |
-| verify_c1_incidence.py | 238 finite assertions: S3/S4 oriented split marks and inverse-complement counts, a shared A4/C3 construction and a nonsplit C9 control. A necessary regression, not the universal c=1 theorem. |
-| verify_simultaneous_transport.py | 979 finite assertions, including action multiplication: 36 distinct three-coordinate full-preimage transports preserve one joint quotient and positive C4 support. This does not check the asymptotic decoration cost. |
-| critical_coefficients.py --check | Exact coefficient recurrence agrees with the separate orbit-colour sum through rank 20; Gaussian recurrence agrees with the product formula. Prints CSV containing exact benchmark L_n, not actual subgroup counts. |
+| `verify_degree16_quotient.py` | The map of degree 16 in case (iv) of Lemma S19.7 is onto, with the stated kernel, subdirect image and invariants. It does not identify library labels or check a complete list. |
+| `verify_c1_incidence.py` | 238 finite assertions for Section S14: the counts for $S_3$ and $S_4$, the counts of inverse complements, a shared construction for $A_4$ and $C_3$, and a nonsplit control with $C_9$. A regression test, not a proof of the count of Section S14. |
+| `verify_simultaneous_transport.py` | 979 finite assertions, including the multiplication of the actions: 36 reconstructions with three coordinates (Section S20) preserve one joint quotient and keep an orbit with action $C_4$. It does not check the bound for the cost of the reconstruction in the asymptotic count. |
+| `critical_coefficients.py --check` | The recurrence for the coefficients $c_m$ agrees with the separate sum over orbit types up to rank 20, and the recurrence for $G_m$ with the product formula. It prints a CSV table of $L_n$, not of the actual numbers $s_n$. |
 
-For the complete binary witness and coverage replay:
+## Transitive 2-groups of degree at most 16
 
 ```sh
 python3 computations/gap/finite_menu.py verify
 ```
 
-This checks every transitive binary action at degrees 2, 4, 8 and 16, every
-normal outside the fixed base alphabet, the actual local witnesses and all
-original symmetric normalizers. Action coverage uses Sylow/index-two closure;
-normal coverage uses central-involution closure. The checker does not query
-a group catalogue or call `NormalSubgroups`. Candidate production, bounded
-controls and the precise scope are in [FINITE_MENU](gap/FINITE_MENU.md).
+This checks every transitive 2-group of degree 2, 4, 8 and 16, every normal
+subgroup of the actions outside the list $\mathcal A$, the certificates of
+Lemma S19.7 and all normalizers. The list of actions is complete by closure
+under transitive subgroups of index two, starting from a Sylow subgroup, and
+the lists of normal subgroups by closure under central extensions of order two.
+The checker uses no library and does not call `NormalSubgroups`. See
+[FINITE_MENU.md](gap/FINITE_MENU.md) for producing data and for controls.
 
-For the carrier normal profiles, master maps and exact rational inequalities:
+## The exceptional actions
 
 ```sh
 python3 computations/python/verify_carrier_transitions.py
 python3 computations/gap/run_carrier_checks.py
 ```
 
-The [carrier package](gap/CARRIER_CHECKS.md) checks 14,008 literal kernels,
-their full profiles and normal coverage, seven master quotient maps, exact
-profile reductions and both rational cone certificates. Its group and numeric
-checks supply different premises of the mixed-family estimate.
+These check the 14,008 normal subgroups of the masters of Section S21 with
+their rows and the completeness of the lists, the seven maps from masters, the
+reduction of Section S22 and the two rational certificates for the quadratic
+inequality ([CARRIER_CHECKS.md](gap/CARRIER_CHECKS.md)). The group checks and
+the rational checks verify different hypotheses of the joint count; both are
+needed.
 
-The small original-generator square certificates for the five degree-sixteen
-carrier masters can be reproduced individually:
+Small certificates for the five masters of degree 16, for the Lean proof, can be
+produced one at a time:
 
 ```sh
 python3 -B computations/python/export_lean_derived_square_words.py --master 1082 --check
 ```
 
-The other supported masters are `1083`, `1084`, `1332` and `1547`. The
-producer checks the original forward and inverse permutations and tuple
-order, then searches under fixed state, operation and time limits. `--check`
-compares the selected Lean source without writing files; `--write` emits
-that one source. Optional `--report` metadata must be written outside the
-publication repository. The producer never invokes a compiler or proves
-normal coverage. Lean independently checks each square-word equation and
-derives the evaluation-kernel identity on the literal original group.
+The other masters are `1083`, `1084`, `1332` and `1547`. The program checks
+the permutations, their inverses and the order of the generators, then searches
+for words under fixed limits on states, operations and time. With `--check` it
+compares the Lean source with the committed one without writing files; with
+`--write` it writes that one source. Optional `--report` output must go outside
+the repository. The program never runs Lean and does not prove completeness of
+any list; Lean checks each equation of words and derives the identity for the
+kernel of the evaluation map on the group itself.
 
-The same five masters have separate small derived-group and centralizer
-certificates:
+The same five masters have certificates for their derived subgroups and
+centralizers:
 
 ```sh
 python3 -B computations/python/export_lean_derived_group_words.py --master 1082 --check
 python3 -B computations/python/export_lean_carrier_rank.py --master 1082 --check
 ```
 
-These selected producers enumerate at most 64 derived elements, with fixed
-operation and time ceilings. They use original generator words, checked
-transitions and whole-group conjugation. The rank producer also verifies
-the exact bytes of its derived-group prerequisite. Its row code covers
-every derived element commuting with one original element, so the generic
-centralizer theorem bounds the heads of all original derived normals.
-No normal subgroup list or full ambient-group table is generated. Lean
-checking remains separate from both producers; 64-row decision proofs are
-split into individual declarations to keep resource use bounded.
+These list at most 64 elements of the derived subgroup, under fixed limits on
+operations and time, using words in the generators, checked transitions and
+conjugation by the whole group. The second program also checks the exact bytes
+of the first one's output. Its rows cover every element of the derived subgroup
+commuting with one element of the group, so a general theorem on centralizers
+bounds the relative ranks of all normal subgroups contained in the derived
+subgroup. No list of normal subgroups and no table of the whole group is
+produced. Lean checks the output separately; the decision proofs for 64 rows are
+split into separate declarations to limit the resources used.
 
-For the other finite theorem inputs:
+## Other finite data
 
 ```sh
 python3 computations/gap/run_nonbinary_checks.py --catalogue
@@ -105,40 +115,42 @@ python3 computations/gap/run_carrier_socket.py
 python3 computations/python/verify_critical_quadratic.py
 ```
 
-The [certificate inventory](../certificates/README.md) links each schema and
-producer. Normal and module completeness, actual map verification and
-original physical weights are explicit parts of these contracts. Primitive
-and transitive catalogue inputs are pinned as documented. Nonbinary
-`--catalogue` and pair-top `--classifiers` check catalogue-to-data
-correspondence; they use the classifications, not prove them. The pair-top
-`--constructors` rebuilds the 24/29/15 imprimitive domains and checks their
-actual permutation conjugacies. Some full
-replays take several minutes. No adjacent research file is needed.
+The [certificate inventory](../certificates/README.md) describes each dataset
+and its schema, and says which of them the paper uses. The checks verify the
+completeness of the lists of normal subgroups and modules, the maps, and the
+normalizers that give the weights. The libraries of primitive and transitive
+groups are fixed versions, as documented. The option `--catalogue` of the
+first command and `--classifiers` of the third check that the data correspond
+to these libraries; they use the classifications, they do not prove them. The
+option `--constructors` rebuilds the 24, 29 and 15 imprimitive tops of
+Section S11 and checks their conjugating permutations.
 
-For the separate local GAP chart and shared-source checks:
+## The four maps of case (iv) and a moment test
 
 ```sh
 python3 computations/gap/run_local_checks.py
 ```
 
-This discovers `gap` or `sage --gap` on PATH; `--gap-command` selects another
-executable command without a shell. GAP 4.13.1 has been tested. Default checks
-use literal permutations and require no catalogue identification: 454 local
-chart assertions and 894 shared-source assertions. The optional catalogue
-locator mode and degree-8 candidate generator are documented in the
-[GAP package](gap/README.md).
+This checks the four maps of case (iv) of Lemma S19.7 with 454 assertions, and a
+test of the moment count for orbits with action $C_3$ with 894 assertions. The
+default run uses only permutations and no library labels. The optional check of
+labels and the producer for the data of degree 8 are described in the
+[GAP instructions](gap/README.md). Checking that each certificate is correct and
+checking that a list is complete are different tasks, as explained in
+[FINITE_CERTIFICATES.md](../docs/blueprint/FINITE_CERTIFICATES.md).
 
-The GAP runner rejects process errors and missing mathematical verdicts,
-including GAP errors that otherwise leave a successful process exit status.
-All Python checks also fail with a nonzero exit status on rejection. Finite
-witness correctness and exhaustive action/normal coverage have separate checks,
-as described in [FINITE_CERTIFICATES](../docs/blueprint/FINITE_CERTIFICATES.md).
+## Certificates for the Lean proof
 
-No old research scripts, catalogues, logs or generated results outside this
-directory tree are runtime inputs. These commands provide local computational reproduction with the documented
-runtimes, not a kernel-checked proof.
+The remaining programs produce Lean source files, which are then checked by the
+Lean kernel. Their output is not trusted: a certificate is accepted only when
+the Lean check succeeds. Check Lean modules one at a time, in order of their
+imports, with the [resource-limited runner](../scripts/check_lean.py), as in
+[formal/README.md](../formal/README.md#checking-the-proof). Generated modules
+are ignored by git, logs and check records belong outside the repository, and
+the old programs that built complete action tables and all lifts of normal
+subgroups in parallel are disabled.
 
-## Literal Lean carrier witnesses
+### The four maps
 
 ```sh
 python3 computations/python/export_lean_carriers.py
@@ -147,52 +159,50 @@ python3 computations/python/export_lean_carriers.py --chart 16T1086 --modular
 python3 computations/python/export_lean_carriers.py --chart 16T1086 --modular --check
 ```
 
-The exporter uses the committed binary menu to regenerate the four exceptional
-carrier charts and their physical block words. It uses only the Python
-standard library and resolves input paths relative to its own location.
-The `--check` command compares the generated bytes without rewriting files.
-The canonical degree-sixteen chart always consists of the modules in
-`GeneratedCarrier16T1086/` and the two-import `BinaryExceptional16T1086.lean`
-wrapper. Default and selected runs use the same modular output; `--modular`
-remains accepted with `--chart 16T1086`. Selecting that chart leaves the
-other three charts and physical-block files untouched.
+The program reads the committed data for 2-groups and writes the four maps of
+case (iv) and the words describing the orbits of $P$. It uses only the standard
+library and finds its input relative to its own location. With `--check` it
+compares its output with the committed files. The map of degree 16 always
+consists of the modules in `GeneratedCarrier16T1086/` and the wrapper
+`BinaryExceptional16T1086.lean`; `--modular` is still accepted with
+`--chart 16T1086`. Choosing that map leaves the other three and the files for
+the orbits unchanged.
 
-Each row search stops before exceeding 1024 rows. The degree-sixteen alpha
-graph has exactly 1024 rows; its beta graph and quotient have 256, its axis
-has four, and its carrier kernel has one. Each degree-eight chart has at
-most 64 rows in a table. The default run requires exactly these four original
-charts. It reconstructs their generator transitions and words, without
-restarting the action catalogue or normal-lift builds.
+Each table has at most 1024 rows. For degree 16 the graph of $\alpha$ has
+exactly 1024 rows, the graph of $\beta$ and the quotient 256, the normal
+subgroup four and the kernel of $\beta$ one. Each map of degree 8 has at most 64
+rows. The default run requires exactly these four maps. It reconstructs their
+generator transitions and words without rebuilding the action tables or the
+lifts of normal subgroups.
 
-Check Lean modules serially with the bounded runner and current checked
-imports, in this dependency order:
+Check the Lean modules in this order:
 
-1. `FiniteGroupCertificates.lean`, then each degree-sixteen family's literal
-   modules, `Data`, all `RowsNNN` modules, and `Certificate`. The families are
-   `Alpha`, `Beta`, `Quotient`, `Axis`, and `CoverKernel`.
-2. `AlphaMapsData` and `BetaMapsData`, their range/kernel `CheckNNN` modules,
-   then `AlphaIdentification` and `BetaIdentification`, followed by the
-   canonical `BinaryExceptional16T1086.lean` wrapper.
-3. The three `BinaryExceptional8T16/8T20/8T21.lean` charts,
-   `BinaryPermutationBlocks.lean`, and `BinaryCheckedTransport.lean`.
-4. `BinaryExceptionalBlocks.lean`, `BinaryExceptional16Proper.lean`, then
+1. `FiniteGroupCertificates.lean`, then, for each of the families `Alpha`,
+   `Beta`, `Quotient`, `Axis` and `CoverKernel` of degree 16, its modules,
+   `Data`, all `RowsNNN` modules, and `Certificate`.
+2. `AlphaMapsData` and `BetaMapsData`, their `CheckNNN` modules for images and
+   kernels, `AlphaIdentification` and `BetaIdentification`, and the wrapper
+   `BinaryExceptional16T1086.lean`.
+3. The three maps `BinaryExceptional8T16/8T20/8T21.lean`,
+   `BinaryPermutationBlocks.lean` and `BinaryCheckedTransport.lean`.
+4. `BinaryExceptionalBlocks.lean`, `BinaryExceptional16Proper.lean` and
    `BinaryExceptionalCarriers.lean`.
 
-For example, after the preceding dependencies have been checked:
+For example, after the modules it imports have been checked:
 
 ```sh
 python3 -B scripts/check_lean.py SymmetricSubgroupAsymptotics/BinaryExceptionalCarriers.lean --log-dir ../lean-check-logs
 ```
 
-The generated permutations, inverse rows, Cayley transitions, and generator
-words are untrusted witnesses. Lean checks their equations and proves exact
-quotient images, both original kernels, reversible transport with arbitrary
-exterior groups, and the literal block projections. Balanced lookups and
-finite proof chunks limit repeated kernel reduction; no native evaluation
-oracle or external replay verdict is a proof premise. These four charts do
-not establish complete finite-menu coverage.
+The permutations, inverse rows, Cayley transitions and words are untrusted
+data. Lean checks their equations and proves the images of the maps, both
+kernels, the reconstruction with an arbitrary additional factor, and the
+projections onto the orbits. Lookups in balanced trees and proofs split into
+pieces limit repeated reduction in the kernel; no native evaluation and no
+external verdict is used. These four maps do not show that the list of 2-groups
+is complete.
 
-## Structural roots and compact action certificates
+### Sylow subgroups and certificates for actions
 
 ```sh
 python3 computations/python/export_lean_wreath_roots.py --check
@@ -201,150 +211,140 @@ python3 computations/python/export_lean_action_registry.py --width 8 --check
 python3 computations/python/export_lean_generator_edges.py --check
 ```
 
-The root exporter produces short two-way generator words for the original
-degree-2, 4, 8 and 16 menu roots. Lean proves their Sylow property from a
-faithful iterated-wreath action and its exact order. The second exporter
-produces faithful numeric permutation codes, generator transitions and
-well-founded parent paths. These give executable finite groups and exact
-equivalences with the original generated permutation groups; no declared
-group order or Python result is a proof premise. Its default output covers
-the degree-2/4 actions and the order-1024 degree-16 exceptional source.
-`--node ID` selects additional literal menu actions. Both read-only checks
-reproduce committed source bytes and require only the Python standard library.
+The first program writes short words, in both directions, between the
+generators of the iterated wreath products of degrees 2, 4, 8 and 16 and the
+roots of the list of 2-groups; Lean proves that they are Sylow subgroups from a
+faithful action of the iterated wreath product and its order. The second writes
+numeric codes of permutations, generator transitions and paths to a parent;
+these give finite groups that Lean can compute with and identify with the
+permutation groups, without using a declared order or a Python result. By
+default it covers the actions of degrees 2 and 4 and the source of order 1024 of
+the exceptional map of degree 16; `--node ID` selects further actions. Both
+checks reproduce committed files and need only the standard library.
 
-The degree-8 registry exporter checks every original-generator assignment and
-all original-point child conjugacies, proving complete transitive binary
-action coverage there. The generator-edge exporter demonstrates the compressed
-method on every transitive index-two child of 16T1086: inverse-conjugated
-target-generator membership and exact checked group orders force equality.
-It uses packed numeric tables and small rejection witnesses. This covers
-that action's children, not the whole degree-16 registry.
+The program for degree 8 checks every assignment of generators and every
+conjugation of a subgroup to a listed action, which proves that the list of
+transitive 2-groups of degree 8 is complete. The program for edges demonstrates
+a compressed method on every transitive subgroup of index two of `16T1086`:
+membership of the conjugated generators and the orders of the groups force
+equality. It uses packed tables and small witnesses for rejection. This covers
+the subgroups of that one action, not the whole list for degree 16.
 
-Action certificates, exhaustive registry coverage, and normal-state
-acceptance are separate mathematical obligations. Generating a Cayley
-certificate for an action does not discharge the latter two.
+A certificate for an action, the completeness of a list of actions, and the
+correctness of the certificates for its normal subgroups are separate claims;
+producing a Cayley certificate for an action establishes only the first.
 
-## Original Schreier-word action certificates
+### Certificates by Schreier words for degree 16
 
 ```sh
 python3 -B computations/python/export_lean_schreier_actions.py --source b16_1086
 python3 -B scripts/check_lean.py SymmetricSubgroupAsymptotics/GeneratedSchreierActions/Source16T1086.lean --log-dir ../lean-check-logs
 ```
 
-The exporter selects one original action and bounds its word search, number
-of assignments, and output size. Actual index-two subgroups are generated
-by two Schreier words per original generator. Literal relations, preserved
-point colourings, and two-way generator words certify every assignment.
-No source order or source element table is a proof premise. The fixtures
-`b2_1`, `b4_3`, `b16_1025`, `b16_1026`, and `b16_1082` through `b16_1101`
-have passed kernel checking. The twenty-two degree-sixteen fixtures also have
-checked common-registry bindings; complete degree-sixteen coverage requires
-all 1,427 original sources and their bindings.
+The program selects one action and limits its search for words, the number of
+assignments and the size of its output. The subgroups of index two are
+generated by two Schreier words for each generator; relations, preserved
+colourings of the points and words in both directions certify each assignment.
+Neither the order of the source nor a table of its elements is used. The
+examples `b2_1`, `b4_3`, `b16_1025`, `b16_1026` and `b16_1082` to `b16_1101`
+have passed the Lean check, and the twenty-two examples of degree 16 also have
+checked bindings to the common list. A complete proof for degree 16 by this
+method would need all 1,427 sources and their bindings; it is unfinished, and
+the final Lean theorems do not use it.
 
-To emit a selected degree-sixteen source and its common-family binding
-with one bounded witness search, use `--with-source`:
+To write one source of degree 16 and its binding with one bounded search, use
+`--with-source`:
 
 ```sh
 python3 -B computations/python/export_lean_schreier_bindings.py --source b16_1087 --with-source --max-states 1024 --max-assignments 64 --max-word-length 256 --max-cache-states 65536 --max-cache-bytes 67108864
 python3 -B computations/python/export_lean_schreier_bindings.py --source b16_1087 --with-source --check --max-states 1024 --max-assignments 64 --max-word-length 256 --max-cache-states 65536 --max-cache-bytes 67108864
 ```
 
-Both Schreier exporters reuse forward searches for the exact ordered target
-generators within one selected invocation. Resuming the same breadth-first
-order preserves the shortest words; all Lean equations remain required.
-`--max-states` limits each search. `--max-cache-states` and `--max-cache-bytes`
-limit the aggregate retained cache, defaulting to 65,536 states and 64 MiB.
-Exceeding a limit aborts before witness files are written; it is never treated
-as nonmembership. The byte budget conservatively accounts for retained Python
-objects, excludes interpreter and temporary storage, and is not an RSS cap.
-A container resize can cross it by one insertion before the immediate abort.
-Nothing is cached across invocations or serialized as a group table.
+Both programs reuse forward searches for the target generators within one run;
+continuing the same breadth-first search keeps the words shortest, and all the
+Lean equations are still required. `--max-states` limits each search, and
+`--max-cache-states` and `--max-cache-bytes` limit the cache as a whole (by
+default 65,536 states and 64 MiB). Exceeding a limit stops the program before
+any file is written; it is never treated as a proof that an element is not in a
+subgroup. The byte limit counts the Python objects kept, not the interpreter or
+temporary storage, so it is not a limit on resident memory, and one insertion
+that resizes a container may exceed it just before the program stops. Nothing is
+cached between runs or written as a table of a group.
 
-Both files are bounded before either is written; each replacement is
-atomic. Check `Source16T1087.lean` and then `Binding16T1087.lean` separately
-with the bounded runner. The exporter reports branch counts and witness
-word sizes. This example retains all 64 assignments, including 32 rejected
-by literal relations; the assignment type is explicit in each Boolean proof.
-The checked common-family bindings at indices 891–912 form two canonical
-leaves, `Bindings0891Count0011.lean` and `Bindings0902Count0011.lean`, and
-their checked join `Bindings0891Count0022.lean`. A leaf is emitted with
+Both files are checked against the limits before either is written, and each
+is replaced atomically. Check `Source16T1087.lean` and then `Binding16T1087.lean`
+separately. The program reports the numbers of branches and the sizes of the
+words. In this example all 64 assignments are kept, 32 of them rejected by
+relations; the type of assignments is explicit in each Boolean proof. The
+checked bindings at indices 891–912 form two leaves,
+`Bindings0891Count0011.lean` and `Bindings0902Count0011.lean`, and their join
+`Bindings0891Count0022.lean`. A leaf is written with
 `export_lean_schreier_assembly.py --slice 891 11 --receipt-dir ../lean-check-logs`
-only after its complete local dependency closure has current successful
-receipts. A larger slice instead imports its two checked halves; the join
-above uses `--slice 891 22`. Two of 128 canonical leaves and one of 127 joins
-are checked. The remaining leaves and joins are required before the final
-`Complete16` theorem can be checked.
+only after all the modules it imports have current records of successful
+checks; a larger slice imports its two checked halves (the join above uses
+`--slice 891 22`). Two of the 128 leaves and one of the 127 joins are checked.
+The theorem `Complete16` would need all of them.
 
-Lean checks use the [bounded runner](../scripts/check_lean.py), with already
-checked imports in dependency order. Generated modules are ignored build
-outputs; logs and receipts belong outside this repository. The legacy
-parallel action-table and full normal-lift builds are disabled.
-
-The common degree-sixteen generator data can be rebuilt in bounded pieces:
+The common generator data for degree 16 can be rebuilt in pieces:
 
 ```sh
 python3 -B computations/python/export_lean_action16_data_chunks.py --chunk 0
 python3 -B scripts/check_lean.py SymmetricSubgroupAsymptotics/GeneratedAction16/DataChunk000.lean --log-dir ../lean-check-logs
 ```
 
-Each selected chunk contains at most32 original generator tuples. Check each
-chunk serially. The explicit `--assemble --receipt-dir ../lean-check-logs`
-mode replaces `Data.lean` only after every chunk matches its generator and
-has a successful current check receipt. Then check `Data.lean` itself with
-the same bounded runner. The common family indices, generator names and
-action expression remain unchanged. These are data definitions, not an
-action-coverage proof.
+Each piece contains at most 32 tuples of generators; check them one at a time.
+The mode `--assemble --receipt-dir ../lean-check-logs` replaces `Data.lean` only
+after every piece matches its generator and has a current record of a
+successful check; then check `Data.lean` itself. The indices, names of
+generators and the expression for the action are unchanged. These are
+definitions of data, not a proof that the list of actions is complete.
 
-## Selected prime composition certificates
+### Composition series of selected primitive groups
 
-The selected exporter reads one literal primitive-action record from the
-committed `primitive_rank` dataset. Both the source generator tuple and
-every recorded composition-chain tuple are retained in their original
-order. Run the small pilot first:
+The program reads the record of one primitive group from the committed data for
+primitive groups, keeping the generators of the group and of every term of the
+recorded composition series in their order. First run the small example:
 
 ```sh
 python3 -B computations/python/export_lean_prime_composition.py --degree 3 --index 2 --max-order 6 --max-total-rows 16 --max-operations 200 --max-word-letters 1000 --max-output-bytes 131072 --max-seconds 30
 python3 -B scripts/check_lean.py SymmetricSubgroupAsymptotics/GeneratedPrimeComposition/Primitive3P2.lean --log-dir ../lean-check-logs
 ```
 
-`--check` reproduces the selected source without writing it. An optional
-`--expect-row-sha256` pins the exact decompressed JSONL line, including its
-newline. The emitted header also records that hash and the committed
-compressed dataset hash. Only one degree/index pair can be selected per
-invocation; there is no bulk mode.
+`--check` reproduces the selected source without writing it. The optional
+`--expect-row-sha256` fixes the exact decompressed line, including its newline;
+the header of the output records this checksum and the checksum of the
+compressed data. Each run selects one degree and index; there is no bulk mode.
 
-The exporter bounds each group search, cumulative rows, generator counts,
-word lengths, operations, retained word letters, input bytes and output
-bytes. Its time checks are cooperative and do not impose a hard RSS limit.
-A rejected request leaves the previous output untouched, so a previous
-file is not evidence that the new request succeeded. All checks finish
-before atomic replacement of the selected source.
+The program limits each search for a group, the total number of rows, the
+numbers of generators, the lengths of words, the operations, the letters kept,
+and the sizes of input and output. Its time checks are cooperative and do not
+limit resident memory. A rejected request leaves the previous output unchanged,
+so an existing file is no evidence that a new request succeeded. All checks
+finish before the selected source is replaced atomically.
 
-Lean binds each literal chain generator to a word in the original source.
-Compact numeric permutation codes, sparse right-generator transitions and
-strictly decreasing parent ranks then construct actual group elements
-through the checked reflection theorem. Separately named small row checks
-use synchronous elaboration to limit retained pending proof tasks. Actual
-subgroup orders, generator inclusion, normality, prime relative indices
-and both endpoints produce a composition series of the original subgroup.
-Every chosen actual chief series is bounded by the number of order-three
-factors of that series. JSON rank, order and classification labels are
-never accepted as proof assumptions.
+Lean expresses each generator of the series as a word in the generators of the
+group. Numeric codes of permutations, sparse transitions for right
+multiplication by generators and strictly decreasing ranks of parents then
+construct the elements of the group through a checked reflection theorem.
+Small checks of rows are separate declarations, elaborated synchronously to
+limit pending proof tasks. The orders of the subgroups, the inclusion of
+generators, normality, prime indices and both end points give a composition
+series of the group. Every chief series has at most as many factors of order
+three as this series. Ranks, orders and labels in the JSON file are never
+assumed.
 
-The generated degree-three/index-two and degree-nine/index-six pilots
-have passed kernel checking with the bounded runner's default limits.
-The latter retains the chain of orders `1,3,9,18,36,72,216` and proves the
-chosen-chief bound three. These are selected literal actions, not a
-complete primitive catalogue. The exporter rejects nonprime composition
-edges; recognition of all actions, nonabelian simple factors, primitive
-normal-rank bounds and global coverage remain separate obligations.
+The examples of degree three with index two and of degree nine with index six
+have passed the Lean check with the default limits. The second has the orders
+`1,3,9,18,36,72,216` and gives the bound three for chief series. These are
+single groups, not a complete list of primitive groups; the program rejects
+steps of composite index, and the recognition of all groups, nonabelian simple
+factors, bounds for normal generators and completeness are separate matters.
 
-## Bounded primitive three-tenths receipt
+### Factors of order three in primitive groups of degree at most 44
 
-The final bounded three-tenths proof uses a smaller certificate than the
-literal composition-chain pilots. It checks the exact group order and its
-3-adic valuation for every primitive row through degree 44. The five chunks
-are intentionally kept below 80 rows:
+This certificate is smaller than the composition series above. It checks the
+order of each primitive group of degree at most 44 and the exponent of 3 in it,
+in five pieces of fewer than 80 rows:
 
 ```sh
 python3 -B computations/python/export_lean_primitive_composition_bound.py --chunk 0
@@ -354,22 +354,21 @@ python3 -B computations/python/export_lean_primitive_composition_bound.py --chun
 python3 -B computations/python/export_lean_primitive_composition_bound.py --chunk 4
 ```
 
-Check the corresponding `PrimitiveCompositionBoundedRows*` modules serially
-with `scripts/check_lean.py`, then check
-`PrimitiveCompositionBoundedReceipt.lean`. The exporter requires exactly 336
-distinct sorted PrimGrp locators. Every nonnatural row in the theorem's range
-must pass `10 v_3(|G|) <= 3 degree`. Exact alternating and symmetric orders
-are routed to the symbolic natural-group proof instead. Published catalogue
-correspondence remains separate from this arithmetic receipt.
+Check the modules `PrimitiveCompositionBoundedRows*` one at a time with
+`scripts/check_lean.py`, then `PrimitiveCompositionBoundedReceipt.lean`. The
+program requires exactly 336 distinct, sorted PrimGrp locators. Every group
+other than $A_n$ and $S_n$ in their natural actions must satisfy
+`10 v_3(|G|) <= 3 degree` in the range of Lemma S3.3; the orders of the
+alternating and symmetric groups are sent to a separate proof for natural
+actions. The correspondence with the published classification is a separate
+matter; the final Lean theorems do not depend on it.
 
-## Bounded primitive index receipt
+### Quotients by the socle
 
-The bounded almost-simple compression endpoint uses the exact action and
-socle orders, their factorization `|G| = |G:S| |S|`, and the numerical
-inequality `2 |G:S| <= degree(G)`.  The 116-row receipt is split into four
-degree chunks so no single kernel reduction expands the whole table.
-Regenerate, or verify, the chunks from the committed primitive/rank stream
-with:
+For Theorem S5.2 the certificate uses the orders of each group and of its socle,
+the factorization `|G| = |G:S| |S|`, and the inequality `2 |G:S| <= degree(G)`.
+The 116 rows are split into four pieces by degree, so that no reduction expands
+the whole table:
 
 ```sh
 python3 -B computations/python/export_lean_primitive_bounded_index.py --chunk 0 --check
@@ -379,16 +378,17 @@ python3 -B computations/python/export_lean_primitive_bounded_index.py --chunk 3 
 python3 scripts/check_lean.py --log-dir ../lean-check-logs SymmetricSubgroupAsymptotics/PrimitiveBoundedIndexReceipt.lean
 ```
 
-The exporter selects the simple nonabelian socle rows in primitive degrees
-5 through 29, rejects duplicate catalogue locators or a failed inequality,
-and records the compressed dataset hash. Lean checks every order
-factorization and integer inequality. The receipt does not assert
-primitive-catalogue completeness. That published correspondence is isolated
-in `PublishedBoundedPrimitiveCatalogueClassification`; once it supplies a
-locator and the literal action/socle orders, Lean derives the quotient order
-by Lagrange's theorem.
+The program selects the primitive groups of degrees 5–29 with simple nonabelian
+socle, rejects repeated locators and failed inequalities, and records the
+checksum of the compressed data. Lean checks every factorization and
+inequality. The certificate does not claim that the list is complete; that is
+the published classification, recorded separately in
+`PublishedBoundedPrimitiveCatalogueClassification`, from which Lean derives
+the order of the quotient by Lagrange's theorem. The final theorems use the
+weaker inequality $3q\le2r$ instead
+([formal/README.md](../formal/README.md#results-replaced-by-other-arguments)).
 
-## Original degree-eight normal-state certificates
+### Certificates for all pairs in degree eight
 
 ```sh
 python3 computations/python/export_lean_normal_registry.py --check
@@ -400,39 +400,36 @@ python3 computations/python/export_lean_finite_entry8.py --check
 python3 -B scripts/check_lean.py SymmetricSubgroupAsymptotics/BinaryFiniteEntryCoverage8.lean --log-dir ../lean-check-logs
 ```
 
-These standard-library exporters reproduce all 203 original nonbase normal
-states in degree eight and their complete finite branches: 190 physical
-pair certificates, 10 central-involution character criteria and three
-transport charts. The kernel checks both exhaustion and each original
-binding. The pair certificate retains the literal central cut, complete
-fixed preimage, faithful quotient cover and physical width. The character
-criterion checks the actual quotient's central involutions and exact integer
-gap; the analytic character estimate is a separate theorem. The finite
-coverage theorem keeps the eight base action indices explicit.
+These programs reproduce all 203 normal subgroups of transitive 2-groups of
+degree 8 outside $\mathcal A$ with their certificates: 190 of type `pair`, 10 of
+type `character` and three maps of case (iv). The Lean kernel checks both the
+completeness and each certificate. A `pair` certificate keeps its central
+subgroup, its full preimage, the faithful quotient and the degree; a `character`
+certificate checks the central involutions of the quotient and the integer
+inequality, while the bound for characters is a separate theorem. The eight
+actions of $\mathcal A$ of degree 8 are listed explicitly in the theorem.
 
-## Zero-ternary induced frames
+### Eight or sixteen blocks of size four
 
-The [frame package](frames/README.md) checks every literal induced frame,
-all 812 binary invariant submodules, and the 38 odd-subgroup/normalizer
-witnesses. Its separate constructors establish the bounded imprimitive
-coverage; primitive completeness uses the stated classification input.
+The [frames package](frames/README.md) checks every induced module, all 812
+invariant submodules over $\mathbb F_2$, and the 38 witnesses with subgroups of
+odd order and normalizer elements. Its constructions prove completeness for the
+imprimitive tops; for the primitive tops it relies on the classification.
 
 ```sh
 python3 computations/frames/run_frames.py
 python3 computations/frames/negative_controls.py
 ```
 
-The negative controls require that an omitted invariant module and a false
-fixed-space witness are rejected. They operate on temporary copies.
+The controls require that an omitted invariant submodule and a false fixed
+space are rejected. They work on temporary copies.
 
+### Conjugacy classes of 2-groups of degree eight
 
-## Selected binary conjugacy covers
-
-The standard-library producer `python/export_lean_conjugacy_cover_selected.py`
-reads one pinned original Cayley source, with at most 128 rows, and emits
-original-group conjugators and original-point equalities. Each invocation
-selects one source; `--check` replays its generated bytes without writing.
-For example, after checking the corresponding Cayley prerequisite:
+The program `python/export_lean_conjugacy_cover_selected.py` reads one committed
+Cayley source with at most 128 rows and writes conjugating elements and
+equalities of points. Each run selects one source; `--check` compares its output
+without writing. For example, after checking the Cayley source:
 
 ```sh
 python3 -B computations/python/export_lean_conjugacy_cover_selected.py --source 8T15 --write
@@ -440,84 +437,82 @@ python3 -B scripts/check_lean.py SymmetricSubgroupAsymptotics/GeneratedPrunedAct
 python3 -B computations/python/export_lean_conjugacy_cover_selected.py --source 8T15 --check
 ```
 
-The complete class table uses the explicitly selected sources 8T15, 8T16,
-8T17, 8T18, 8T19, 8T20, 8T21, 8T22, 8T26, 8T27, 8T28, 8T29, 8T30, 8T31
-and 8T35. The other eleven degree-eight entries use their certified orders.
-The generated data are ignored; the producer and pinned Cayley sources
-reproduce them without research-workspace inputs. The producer keeps its
-fixed row, edge, operation, time and byte limits for every selection.
+The table of classes uses the sources 8T15, 8T16, 8T17, 8T18, 8T19, 8T20, 8T21,
+8T22, 8T26, 8T27, 8T28, 8T29, 8T30, 8T31 and 8T35; the other eleven groups of
+degree 8 use their orders. The generated files are ignored by git and are
+reproduced from the program and the committed sources. The program keeps fixed
+limits on rows, edges, operations, time and bytes.
 
-`BinaryConjugacyClassTable8` checks these literal class bounds, while
-`BinaryActionCoverage8` proves completeness by the original Sylow root and
-all original index-two child certificates. `BinaryPermutationClassBound`
-then installs the finite base into the block induction, proving
-`card(ConjClasses G)^7 ≤ 5^(2*card X)` for every finite faithful binary
-permutation action. Catalogue labels and producer success are not proof
-assumptions, and this theorem does not claim the separate 38/25 rate.
+`BinaryConjugacyClassTable8` checks these bounds for the classes, and
+`BinaryActionCoverage8` proves that the list is complete from the Sylow
+subgroup and the certificates for all subgroups of index two.
+`BinaryPermutationClassBound` uses this as the base case of an induction on
+blocks, proving `card(ConjClasses G)^7 ≤ 5^(2*card X)` for every finite 2-group
+`G` acting faithfully on `X`. Library labels and the success of the program are
+not assumptions, and this theorem does not claim the bound $(38/25)^n$.
 
-## Selected pair-top module certificates
+### Modules for the tops
 
 `python/emit_lean_pair_top_selected_module_generators.py` accepts
-`--word-orbit-cover` for degree-six/eight modules. This replaces enumeration
-of the acting group's stabilizers with an explicit generator word for each
-binary vector, at most 256 witnesses. Lean checks that each word sends its
-selected orbit representative to the stated vector; the cyclic-span and
-join certificates then recover every invariant submodule. The natural
-`A_8` and `S_8` paired-eight packages use this route.
+`--word-orbit-cover` for modules of degree six or eight. Instead of listing
+stabilizers in the acting group, it gives a word in the generators for each
+vector over $\mathbb F_2$, at most 256 of them. Lean checks that each word sends
+the representative of its orbit to the stated vector; the certificates for
+cyclic spans and joins then give every invariant submodule. The natural actions
+of $A_8$ and $S_8$ on eight blocks of size four use this method.
 
-When a top API lives inside a namespace, `--top-module` names the imported
-module and `--top-namespace` names its `Source`, `group`, `generators`,
-`originalEquiv`, `ambient`, and `ambient_full` declarations. The word-cover
-mode does not require `source_card`. All source groups and actions remain
-literal, and each generated file must pass `scripts/check_lean.py`.
+When the module for a top lives in a namespace, `--top-module` names the
+imported module and `--top-namespace` names its declarations `Source`, `group`,
+`generators`, `originalEquiv`, `ambient` and `ambient_full`. The option with
+words does not need `source_card`. The groups and actions are those of the
+data, and every generated file must pass `scripts/check_lean.py`.
 
-The coupled-head producer checks the bound four directly on every admissible
-triple. The stored composition-multiplicity bound is a separate quantity and
-is not used as the coupled-head bound.
+The program for the coupled bound checks the bound four directly for every
+admissible triple. The stored bound on composition multiplicities is a
+different quantity and is not used for it.
 
-The normal-state socle renderer checks membership using a partial inverse
-table: each listed normal-state row has its mask bit set, and every set mask
-bit maps back to a literal row. These two kernel-checked identities replace
-repeated searches for existential membership witnesses while preserving the
-same normal-registry and quotient-socle interfaces.
+The program that writes the socles of the quotients checks membership with a
+partial inverse table: each listed normal subgroup has its bit set in a mask,
+and every set bit corresponds to a listed subgroup. These two identities,
+checked by the kernel, replace repeated searches for witnesses of membership.
 
+### Normal subgroups of the transitive 2-groups of degree eight
 
-## Selected degree-eight excess witnesses
-
-The two bounded producers below reproduce the additional normal registries
-and short ambient normal-generation words used by the internally proved
-RDT degree-eight exception:
+These two programs reproduce the additional lists of normal subgroups, and the
+short words that generate normal subgroups, used in the Lean proof of the
+exceptional case of degree eight in Roney-Dougal and Tracey's classification of
+excess:
 
 ```sh
 python3 computations/python/export_lean_rdt_degree_eight_normal_registry_selected.py --master 8T28 --root . --output-dir ../rdt-eight-witnesses/registry --receipt ../rdt-eight-witnesses/registry.json
 python3 computations/python/export_lean_rdt_degree_eight_normal_words.py --master 8T28 --root . --output-dir ../rdt-eight-witnesses/words --receipt ../rdt-eight-witnesses/words.json
 ```
 
-Every invocation selects one source. The new sparse registries are for
-`8T28`, `8T29` and `8T31`, each with 64 source elements. The word producer
-also handles the other nonexceptional degree-eight sources, with at most
-128 source elements. Both enforce fixed operation and time ceilings, require
-an explicit output directory, and keep optional receipts outside the supplied
-publication root. They use the standard library and the retained public
-selected-emitter functions, without invoking GAP, a compiler, or a bulk job.
+Each run selects one source. The new lists are for `8T28`, `8T29` and `8T31`,
+each with 64 elements. The program for words also handles the other sources of
+degree eight that are not exceptional, with at most 128 elements. Both enforce
+fixed limits on operations and time, require an explicit output directory, and
+keep optional records outside the repository. They use the standard library
+and the existing selected emitters, and run neither GAP, nor a compiler, nor a
+bulk job.
 
-The selected `8T28` reproduction gives byte-identical copies of its checked
-states, registry and normal-word source. Lean independently proves normal
-coverage and every word equation. `RDTDegreeEightExceptionalProof` combines
-all 26 actual action branches and the intrinsic Heisenberg model, so neither
-producer success nor an external catalogue supplies the exceptional theorem.
+The run for `8T28` reproduces exactly its checked states, its list and its
+source of words. Lean proves independently that the lists are complete and that
+every word is correct. `RDTDegreeEightExceptionalProof` combines all 26 actions
+and the Heisenberg group, so neither the success of a program nor a group
+library is used.
 
-## Complete GL(3,2) subgroup certificates
+### Subgroups of GL(3,2)
 
-The bounded producer `python/emit_general_three_two_coverage.py` constructs
-168 literal invertible matrices and 15 subgroup classes. Its 2,520
-single-element adjunction certificates use ordinary words in both directions.
-Lean checks those equations on the actual matrices and proves coverage by a
-generic adjunction-closure theorem. Fixed vector or covector flags exclude
-12 classes from primitive affine complements; literal linear intertwiners
-bind the remaining three to the fixed canonical groups.
+The program `python/emit_general_three_two_coverage.py` builds the 168
+invertible matrices and 15 classes of subgroups. Its 2,520 certificates for
+adjoining one element use words in both directions. Lean checks these equations
+on the matrices and proves completeness by a general theorem on closure under
+adjoining elements. Invariant vectors or linear forms exclude 12 classes as
+point stabilizers of primitive affine groups, and explicit intertwining linear
+maps identify the other three with fixed groups.
 
-To reproduce this selected certificate in a fresh directory:
+To reproduce the certificate in a new directory:
 
 ```sh
 python3 computations/python/emit_general_three_two_coverage.py \
@@ -528,9 +523,9 @@ python3 computations/python/find_general_three_two_affine_bindings.py \
   --receipt /tmp/gl3-two-receipt.json
 ```
 
-The producers refuse an ambient order above168 and have explicit operation,
-source-size and time caps. They require no GAP or catalogue database. Their
-output is untrusted until checked; the checked endpoint is
-`PrimitiveAffineDegreeEightCanonicalComplements.catalogue_locator`.
-This proves the degree-eight small-affine complement slice, not the full
-transitive eight-point action classification.
+The programs refuse a group of order above 168 and have explicit limits on
+operations, size and time. They need neither GAP nor a library. Their output is
+untrusted until checked; the checked result is
+`PrimitiveAffineDegreeEightCanonicalComplements.catalogue_locator`. This proves
+the statement about point stabilizers in degree eight, not the classification of
+all transitive groups of degree eight.

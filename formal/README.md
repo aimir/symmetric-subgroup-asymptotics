@@ -327,7 +327,7 @@ hypotheses of the final theorem.
 | `SymmetricSubgroupAsymptotics.lean` | The public root: imports the final theorems and the statements with a common threshold. Optional certificates have their own roots. |
 | `SymmetricSubgroupAsymptotics/` | Definitions, analytic estimates, group theory, finite certificates and the final assembly. |
 | `SymmetricSubgroupAsymptotics/External/` | Proofs taken from other projects, models of finite simple groups and backports from mathlib, with their notices. |
-| `SymmetricSubgroupAsymptotics/External/CFSG/` | Models of the finite simple groups and a statement of the classification, at the revision recorded in [CFSG_SOURCE.md](../provenance/CFSG_SOURCE.md); see [below](#optional-work-on-the-classification-of-finite-simple-groups). |
+| `SymmetricSubgroupAsymptotics/External/CFSG/` | Models of the finite simple groups and a statement of the classification, at the revision recorded in [CFSG_SOURCE.md](../provenance/CFSG_SOURCE.md). They are definitions; the final theorems do not assume the statement. See [below](#optional-work-on-the-classification-of-finite-simple-groups). |
 | `lean-toolchain`, `lakefile.lean`, `lake-manifest.json` | The compiler version, package configuration and dependencies. |
 | `../scripts/check_lean.py` | Checks one module with the resource limits above. |
 | `../scripts/check_lean_closure.py` | Orders the checks of a set of modules and resumes after an interruption. |
@@ -388,10 +388,13 @@ result is a proof relative to those seven published results.
 
 Two of the seven hypotheses, the theorem of Aschbacher and Guralnick and the
 bounds of Ballester-Bolinches, Esteban-Romero and Jiménez-Seral, are proved in
-the literature using the classification of finite simple groups (CFSG). An
-optional part of the project, not imported by the public root, works towards
-proving them from an explicit statement of the classification. This section
-describes its state at commit `f9d4c7d7` (23 October 2026).
+the literature using the classification of finite simple groups (CFSG). Part
+of the project works towards proving them from an explicit statement of the
+classification. The final theorems do not need this work: they import the
+statement and the models of the simple groups as definitions, and some of the
+family results, but do not assume the classification. The theorem described
+below and most family results are outside the imports of the public root.
+This section describes the state at commit `f9d4c7d7` (23 October 2026).
 
 **The statement of the classification.** `External/CFSG/` contains matrix
 models of the finite simple groups and the statement that every finite
@@ -494,9 +497,9 @@ automorphisms of groups of Lie type is assumed.
   These are weaker than the published bounds and are not used by the final
   theorems.
 
-The module names starting `CFSG` mostly belong to this optional part; some
-of them, such as `CFSGSolubleOrbitFinal` and
-`CFSGSufficientAffineConsumerOrderAssembly`, are used by the final theorems,
-which do not assume the classification. The docstrings of the modules
+Despite their names, about 1,300 of the roughly 2,950 modules whose names
+start with `CFSG` are imported by the final theorems, for example
+`CFSGSolubleOrbitFinal` and `CFSGSufficientAffineConsumerOrderAssembly`; the
+others belong to the work described here. The docstrings of the modules
 describe each step. The family-by-family progress changes frequently; the
 table above is a snapshot.

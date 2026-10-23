@@ -1,107 +1,106 @@
-# Constructive six-pair certificate
+# Six blocks of size two
 
-The compressed JSON [data](../data/six_block.json.gz) cover every faithful
-transitive action on twelve points with a system of six two-point blocks
-and local component C2. A top has degree six; the original action and its
-normalizer always have degree twelve. Quotient models carry no physical
-orbit weight.
+The compressed JSON [data](../data/six_block.json.gz) cover every transitive
+action of degree 12 with a system of six blocks of size two. The top, the action
+on the blocks, has degree six; the action and its normalizer have degree 12.
+The quotient models used below are groups only, with no orbits of their own.
 
-## Action coverage
+The paper no longer uses these data: Proposition S12.12 uses the uniform bound
+of Proposition S12.11 instead. They remain as an independent check of that
+case.
 
-The `subgroups` list contains 56 literal subgroups of S6. At each subgroup H,
-`edges` retain an adjoining element x, a target index and an actual
-conjugating permutation from <H,x> to that target. Replay verifies that the
-double cosets HxH represented by those edges cover all 720 elements of S6.
-The list contains the trivial subgroup and is pairwise nonconjugate.
+## Completeness of the actions
 
-For x=h1*g*h2 with h1,h2 in H, <H,x>=<H,g>. Consequently every possible
-adjoining step is represented. Induction on a generating sequence proves
-coverage of every subgroup of S6. Exactly sixteen supplied classes are
-transitive. Neither a catalogue lookup nor an observed catalogue length
-enters this argument.
+The list `subgroups` contains 56 subgroups of $S_6$. For each subgroup $H$,
+`edges` give an element $x$, the index of a target and a permutation
+conjugating $\langle H,x\rangle$ to the target. The checker verifies that the
+double cosets $HxH$ of these elements cover all 720 elements of $S_6$, that the
+trivial subgroup occurs, and that the subgroups are pairwise nonconjugate.
 
-The natural pair kernel M=C2^6 has 2,825 subspaces, since
+If $x=h_1gh_2$ with $h_1,h_2\in H$, then $\langle H,x\rangle=\langle H,g\rangle$, so
+every way of adjoining an element is represented, and induction on a sequence of
+generators shows that every subgroup of $S_6$ is in the list up to conjugacy.
+Sixteen of the classes are transitive. No library and no count from a library
+is used.
 
-    sum_(k=0)^6 GaussianBinomial(6,k;2)
-      =1+63+651+1395+651+63+1=2825.
+The kernel $M=C_2^6$ on the blocks has 2,825 subspaces, since
 
-`subspaces` lists that many distinct literal subgroups of M. Testing every
-one for invariance under every transitive top yields exactly 112 interfaces.
-For each (T,E), let W=M:T. The `complements` are literal preimages U of
-complements to M/E in W/E, including intransitive preimages.
+    sum_(k=0)^6 GaussianBinomial(6,k;2) = 1+63+651+1395+651+63+1 = 2825.
 
-Replay computes an exact presentation of T on its declared generators,
-checks its relators on those generators and its order, and evaluates each
-relator after assigning one binary basis vector to one generator lift.
-These evaluations give the linear equations for Z1(T,M/E). The recorded
-`dimensions` are
+`subspaces` lists that many distinct subgroups of $M$. Testing each for
+invariance under each transitive top gives exactly 112 pairs $(T,E)$. For each,
+let $W=M\rtimes T$. The `complements` are the preimages $U$ of the complements
+to $M/E$ in $W/E$, including intransitive ones.
+
+The checker computes a presentation of $T$ on its generators, checks the
+relations and the order, and evaluates each relation after assigning a basis
+vector to one lifted generator. This gives the linear equations for
+$Z^1(T,M/E)$. The recorded `dimensions` are
 
     [dim(M/E), dim Z1, dim (M/E)^T, dim H1].
 
-The supplied complements are full, pairwise nonconjugate and number exactly
-2^dimH1. Conjugacy here is equivalent to conjugacy by the abelian base:
-in W/E=(M/E)H, the component in H fixes H and can be moved past a base
-conjugator. Thus the independent cocycle count proves completeness of the
-graph list. The original extension U over E need not split.
+The complements given are complements, pairwise nonconjugate, and number
+exactly $2^{\dim H^1}$. Conjugacy here is the same as conjugacy by the base: in
+$W/E=(M/E)H$ the component in $H$ normalizes $H$ and can be moved past an
+element of the base. So the count of cocycles shows that the list is complete.
+The extension $U$ of $E$ need not split.
 
-Each transitive preimage retains an `action` index and a degree-twelve
-conjugator. There are 224 block certificates and 182 pairwise nonconjugate
-physical actions. Every physical action is reached, and its entire original
-symmetric normalizer is checked by equality. Multiple block systems do not
-create extra action weights.
+Each transitive preimage records an `action` index and a conjugating
+permutation of degree 12. There are 224 such certificates and 182 pairwise
+nonconjugate actions; every action is reached, and its normalizer in $S_{12}$ is
+checked. An action with several systems of blocks has one weight only.
 
-## Complete original normal lists
+## Complete lists of normal subgroups
 
-Each physical action contains all its literal `normals`. The additional
-`class_representatives` are checked to lie in distinct conjugacy classes;
-the sum of their class sizes equals the group order. For each representative
-x form its normal closure A=<x>^U. Deduplicate these closures in first-occurrence
-order. Each normal record's `joins` supplies the index of NA for every A.
-Replay checks every join and requires the identity normal.
+Each action lists all its `normals`. The `class_representatives` are checked
+to lie in distinct conjugacy classes whose sizes add up to the order of the
+group. For each representative $x$, form its normal closure $A=\langle x\rangle^U$,
+and remove repetitions, keeping the first occurrence. Each normal subgroup
+record has `joins`, giving the index of $NA$ for every such $A$. The checker
+verifies every join and requires the trivial subgroup.
 
-Every normal subgroup is generated by the conjugacy classes it contains.
-Closure from the identity under these normal joins therefore proves that the
-supplied normal list is exhaustive. Replay never calls `NormalSubgroups`.
-There are 2,476 literal normal records on the 182 physical actions.
+Every normal subgroup is generated by the classes it contains, so closure from
+the trivial subgroup under these joins shows that the list is complete.
+`NormalSubgroups` is not called. There are 2,476 normal subgroups of the 182
+actions.
 
-## Quotient certificates
+## Quotients
 
-`character_kernels` contains the distinct pairs `[normal_index,degree]`
-realized by irreducible characters of the original U. The checker computes
-Irr(U) and compares this complete set. A normal record has one of two types:
+`character_kernels` contains the distinct pairs `[normal_index,degree]` given by
+irreducible characters of $U$; the checker computes $\mathrm{Irr}(U)$ and
+compares the whole set. Each normal subgroup $N$ has one of two certificates:
 
-* `characters`: an empty list only when N=U, one irreducible, or two
-  irreducibles with the first explicitly linear. Their actual kernel
-  intersection must be N. Thus the characters factor through the same U/N
-  and jointly form a faithful cover there.
-* `target`: an index into the five fixed models below and one image per
-  original U-generator. The actual map must be onto with exact kernel N.
+* `characters`: an empty list only when $N=U$, or one irreducible character, or
+  two with the first linear. Their kernels intersect in exactly $N$, so they
+  are characters of $U/N$ forming a faithful tuple there.
+* `target`: the index of one of the five models below and the image of each
+  generator of $U$; the map must be onto with kernel exactly $N$.
 
-The five models are C2^3, B32, Q0, C2 x Q0 and C2^2 x Q0. On two four-point
-blocks set V=V4 x V4. Then
+The five models are $C_2^3$, $B_{32}$, $Q_0$, $C_2\times Q_0$ and
+$C_2^2\times Q_0$. On two blocks of four points put $V=V_4\times V_4$; then
 
-    B32=<V,(23)(67)>,      Q0=<V,(123)(567)>.
+    B32 = <V, (2,3)(6,7)>,     Q0 = <V, (1,2,3)(5,6,7)>,
 
-These have orders 32 and 48 respectively. Q0 retains the same scalar C3 on
-both F4 summands. Literal maps, rather than abstract labels, bind each
-exceptional quotient to its model. Original normals with isomorphic
-quotients remain separate records.
+of orders 32 and 48. In $Q_0$ the same element of order three acts on both
+copies of $\mathbb F_4$. Each exceptional quotient is identified with its model
+by an explicit map. Normal subgroups with isomorphic quotients are separate
+records.
 
-All permutations are one-based image lists of their stated degree. All
-indices are one-based. The footer `counts` object is recomputed. The data
-schema is version1.
+All permutations are lists of images of their stated degree, and all indices
+start at one. The `counts` in the footer are recomputed. The format is version
+1.
 
-## Mathematical boundary
+## Scope
 
-The finite checks establish action coverage, all-normal coverage, actual
-normalizers and the stated quotient alternatives. The same-source character
-inflation bound, the canonical binary quotient generator bound and the
-joint repeated-F4 epimorphism theorem supply the separate counting estimates.
-In particular the repeated-F4 target does not receive two independent source
-copies. Hot/cold aggregation, original action weights and the single terminal
-attachment are parts of the mathematical argument.
+The checks establish the completeness of the actions and of the normal
+subgroups, the normalizers and the alternatives for the quotients. The counting
+estimates (the bound for characters, the bound for generators of 2-group
+quotients, and the bound for epimorphisms onto the model with two copies of
+$\mathbb F_4$) are proved in the paper; in particular the model with two copies
+of $\mathbb F_4$ is not counted as two independent copies. The division into
+typical and exceptional complements, the weights and the attachment are also
+part of the paper's argument.
 
-GAP's group, character, presentation and normalizer algorithms, together with
-the supplied code and parser, remain computational trust inputs. This is not
-formal verification. Execution is documented in
-[SIX_BLOCK.md](../../computations/gap/SIX_BLOCK.md).
+The checks rely on GAP's algorithms for groups, characters, presentations and
+normalizers, and on the checker and parser. They are not a formal proof. The
+commands are in [SIX_BLOCK.md](../../computations/gap/SIX_BLOCK.md).

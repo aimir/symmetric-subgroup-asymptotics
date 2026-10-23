@@ -1,73 +1,69 @@
-# Degree-16 nonbinary finite verification
+# Transitive groups of degree 16 that are not 2-groups
 
-From the repository root:
+These data are not used by the paper (Theorem S12.14 uses the uniform bound of
+Proposition S12.13); they remain as an independent check. From the repository
+root:
 
 ```sh
 python3 computations/gap/run_nonbinary_checks.py --gap-command 'sage --gap'
 ```
 
-This verifies all 527 literal actions, original normalizer weights, 9,249
-normal kernels, exact irreducible character tuples, and the central-head and
-comparator quotient maps. It uses only the committed data and ordinary GAP
-finite-group algorithms. It makes no catalogue query and does not enumerate
-normal subgroups with `NormalSubgroups`.
+This checks the 527 actions, their normalizers, their 9,249 normal subgroups,
+the tuples of irreducible characters, and the quotient maps of types `head`
+and `comparator`. It uses only the committed data and GAP's algorithms for
+finite groups, makes no library query and does not call `NormalSubgroups`.
+The lists of normal subgroups are complete by closure under normal closures of
+conjugacy classes; the [format](../../certificates/schema/nonbinary_certificates.md)
+gives the argument, the encoding of cyclotomic numbers and the conventions for
+maps.
 
-The normal-list completeness proof is closure under the normal closures of
-all conjugacy classes. See the [data schema](../../certificates/schema/nonbinary_certificates.md)
-for the proof, exact cyclotomic representation, and map conventions.
-
-To additionally verify correspondence with every entry of the pinned
-TransGrp 3.6.5 degree-16 slice:
+To check also that the data correspond to every group of degree 16 in TransGrp
+3.6.5:
 
 ```sh
 python3 computations/gap/run_nonbinary_checks.py --gap-command 'sage --gap' --catalogue
 ```
 
-This checks all 1,954 indexed classes, the binary/nonbinary partition, and
-permutation conjugacy of every nonbinary class to its committed original
-action. It still **uses** the published classification as a premise. The
-classification and the official catalogue correspondence are described in
-[the literature inventory](../../provenance/LITERATURE.md).
+This checks all 1,954 groups, the division into 2-groups and other groups, and
+that each group that is not a 2-group is conjugate to an action in the data. It
+still relies on the published classification
+([LITERATURE.md](../../provenance/LITERATURE.md#classifications-of-small-groups)).
 
-Regeneration is deliberately separate:
+To produce the data again:
 
 ```sh
 python3 computations/gap/run_nonbinary_checks.py --gap-command 'sage --gap' \
   --produce --data /tmp/nonbinary-regenerated.jsonl.gz
 ```
 
-The producer starts with the committed literal actions. It may call
-`NormalSubgroups`, computes irreducible characters and least-cost fixed tuples,
-constructs central-head or comparator maps, and emits every normal entry.
-Character and subgroup orderings may change across GAP releases; the verifier
-compares mathematical values, kernels and maps, rather than producer indices.
-A regenerated file should be checked with `--data` before use.
+The producer starts from the committed actions. It may call `NormalSubgroups`;
+it computes the irreducible characters, chooses tuples of least cost, builds
+the quotient maps and writes every normal subgroup. The order of characters and
+subgroups may differ between versions of GAP, so the checker compares values,
+kernels and maps rather than indices. Check new data with `--data` before
+using them.
 
-`--actions 16T1071,16T1298` performs a clearly labelled partial run and never
-prints the complete-pass marker. `--timeout` bounds the GAP process. Alternate
-`--alphabet` files must have the committed action domain and are matched to
-its actual permutation groups and original weights. Permutation rows and
-all local indices are checked before GAP executes.
+`--actions 16T1071,16T1298` runs a partial check, which never reports a
+complete pass. `--timeout` limits the GAP process. Another list of actions given
+with `--alphabet` must have the same actions, up to conjugacy, and the same
+normalizers. Permutations and indices are checked before GAP runs.
 
-The finite results certify the local hypotheses of the mixed-character,
-derived-quotient comparator, and repeated-head counting lemmas. Those analytic
-lemmas, the published degree-16 classification, and GAP's exact finite-group
-algorithms remain the stated mathematical and computational inputs. This
-program does not verify a global recurrence, a terminal attachment, or a
-classification in a different degree.
+The data check the finite hypotheses of the counting lemmas for characters, for
+the map to a comparison group, and for repeated quotients. Those lemmas, the
+classification of the transitive groups of degree 16 and GAP's algorithms are
+the inputs of this check; it does not verify a recurrence, an attachment, or a
+classification in another degree.
 
-## Two affine nine-point blocks
+## Two blocks of size nine
 
-The same exact character and normal-closure checker has a second explicitly
-bounded scope:
+The same checker has a second scope, also not used by the paper:
 
 ```sh
 python3 computations/gap/run_nonbinary_checks.py --scope affine9 --gap-command 'sage --gap'
 ```
 
-It checks 98 original degree-18 actions and 1,823 normals, all by mixed
-characters with threshold `3^(64*l) * 5^(64*t) <= 2^429`. These action indices
-come from the separate Goursat/swap construction, not a degree-18 catalogue.
-See the [affine-nine schema](../../certificates/schema/nonbinary_affine9_certificates.md)
-and [structural checker](AFFINE9_STRUCTURE.md). Regeneration uses the same
-command with `--produce --data /tmp/nonbinary-affine9-regenerated.jsonl.gz`.
+It checks 98 actions of degree 18 and 1,823 normal subgroups, all with tuples
+of characters satisfying `3^(64*l) * 5^(64*t) <= 2^429`. The actions come from
+the construction in [AFFINE9_STRUCTURE.md](AFFINE9_STRUCTURE.md), not from a
+library; see the [format](../../certificates/schema/nonbinary_affine9_certificates.md).
+To produce the data again, add `--produce --data /tmp/nonbinary-affine9-regenerated.jsonl.gz`.

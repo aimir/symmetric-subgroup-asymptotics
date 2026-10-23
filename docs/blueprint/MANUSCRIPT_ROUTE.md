@@ -51,7 +51,7 @@ bounds for generators of submodules of permutation modules, and the
 classifications of primitive groups of small degree (Roney-Dougal;
 Roney-Dougal and Unger for affine groups of degree below 1000).
 The Lean proof takes only seven published results as hypotheses;
-[formal/README.md](../../formal/README.md#explicit-input-boundary) lists each
+[formal/README.md](../../formal/README.md#hypotheses-of-the-final-theorem) lists each
 with its source. It proves the bound of Roney-Dougal and Tracey from one of
 them, and does not use the classifications of small primitive groups. [ASSUMPTIONS.md](../../ASSUMPTIONS.md) states which parts
 are proved, computed or assumed.

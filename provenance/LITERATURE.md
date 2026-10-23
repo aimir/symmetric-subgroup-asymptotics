@@ -11,7 +11,7 @@ The Lean status is one of:
 
 * **hypothesis**: one of the seven published results that the final Lean
   theorem takes as an explicit hypothesis
-  ([formal/README.md](../formal/README.md#explicit-input-boundary));
+  ([formal/README.md](../formal/README.md#hypotheses-of-the-final-theorem));
 * **proved**: the statement, or the consequence that the proof needs, is
   proved in Lean;
 * **not needed**: the Lean proof uses a different argument.

@@ -1,43 +1,56 @@
-# Four binary blocks with A4 or S4 top
+# Four blocks of size two, with action $A_4$ or $S_4$ on the blocks
 
-The [data](../data/four_block.json.gz) retain ten actual actions on eight
-points, all 72 literal normal subgroups, original symmetric normalizers,
-irreducible kernel/degree pairs and five actual central quotient maps.
-Permutations are one-based image lists; map images follow the original source
-generator order. Distinct normals with isomorphic quotients remain distinct.
+[`four_block.json.gz`](../data/four_block.json.gz) contains the data for
+Proposition S12.8: the ten transitive actions on eight points with four blocks
+of size two on which they act as $A_4$ or $S_4$, all their 72 normal subgroups,
+their normalizers in $S_8$, the kernels and degrees of their irreducible
+characters, and five quotient maps. Permutations are lists of images; the
+images of a map are listed in the order of the source generators. Normal
+subgroups with isomorphic quotients are separate records.
 
-The [checker](../../computations/gap/four_block.g) reconstructs the complete
-classification directly. It adjoins all vectors to generate the 67 subspaces
-of the binary base C2^4. For each of the two explicit top actions, the only
-invariant subspaces are zero, the constant line C, the augmentation subspace
-and the full base. For each of these it tries every pair of base corrections
-to the two fixed top generators. Every subgroup projecting onto that top
-contains lifts of those generators; together with its kernel these generate
-the subgroup. Thus the enumeration is exhaustive. Translation conjugacy
-reduces the lift lists, and actual S8 conjugacy verifies that the ten
-transitive representatives are distinct. Replay matches each data action to
-its constructed physical class and checks its original normalizer.
+## Completeness of the actions
 
-All normal subgroups are reconstructed as intersections of irreducible
-character kernels. Completeness follows by decomposing the regular
-representation of U/N: its inflated constituents have intersection of
-kernels exactly N. The checker compares the entire literal normal lattice
-and all irreducible kernel/degree pairs. It uses GAP's exact character and
-finite-group algorithms, with no action catalogue or `NormalSubgroups` call.
+The [checker](../../computations/gap/four_block.g) constructs the list itself.
+It generates the 67 subspaces of the kernel $C_2^4$ by adjoining vectors. For
+each of the two actions of the top ($A_4$ and $S_4$) the only invariant
+subspaces are zero, the constant line $C$, the augmentation subspace and the
+whole space. For each of these it tries every pair of corrections in $C_2^4$ to
+two fixed generators of the top. Every subgroup that maps onto the top contains
+lifts of these generators, and with its kernel they generate it, so this finds
+every action. Conjugation by the kernel reduces the lists, and conjugacy in
+$S_8$ shows that the ten transitive representatives are distinct. The checker
+matches each action in the data with a constructed one and checks its
+normalizer.
 
-For the five actions whose binary block kernel has order at least eight,
-the checker verifies that the constant C2 is central, every nontrivial normal
-contains it, and the original action admits a faithful irreducible character.
-Each retained map is onto its explicitly constructed central quotient, with
-kernel exactly C. The complete normal preimage count is also verified.
-The four target models retain the same C3 action on both V4 factors, and
-where appropriate the factor swap and/or simultaneous involution.
-The repeated-F4 target has five distinct A4 quotient kernels and no faithful
-irreducible character; those features are checked explicitly.
+## Completeness of the normal subgroups
 
-These are finite inputs to the character and repeated-head counting lemmas.
-Their general source bounds, rank tails and weighted summations remain
-mathematical arguments. The package has no claim about other block tops.
+Every normal subgroup is constructed as an intersection of kernels of
+irreducible characters. This gives all of them: the regular representation of
+$U/N$ is a sum of irreducible representations, whose kernels, inflated to $U$,
+intersect in $N$. The checker compares the whole lattice of normal subgroups and
+all pairs (kernel, degree) of irreducible characters with the data. It uses
+GAP's character and group algorithms, but no group library and not
+`NormalSubgroups`.
+
+## The quotient maps
+
+For the five actions whose kernel on the blocks has order at least eight, the
+checker verifies that the constant subgroup $C\cong C_2$ is central, that every
+nontrivial normal subgroup contains it, and that the action has a faithful
+irreducible character. Each of the five maps is onto a quotient by $C$, with
+kernel exactly $C$, and the number of normal subgroups containing $C$ is
+checked. The four target groups keep the same action of $C_3$ on both factors
+$V_4$, and where needed the exchange of the factors or a simultaneous
+involution. The target with two copies of the same module over $\mathbb F_4$
+has five distinct kernels of maps onto $A_4$ and no faithful irreducible
+character; both facts are checked.
+
+These are the finite inputs to the counting lemmas for characters and repeated
+modules in Proposition S12.8; the bounds over all complements, the rank bounds
+and the sums are proved in the paper. The data say nothing about other actions
+on the blocks.
+
+## Commands
 
 ```sh
 python3 computations/gap/run_four_block.py verify
@@ -45,6 +58,7 @@ python3 computations/gap/run_four_block.py export --output /tmp/four-block-candi
 python3 computations/gap/run_four_block.py verify --input /tmp/four-block-candidate.json.gz
 ```
 
-The driver accepts `--gap-command` and `--timeout` before the subcommand.
-Export and verification are separate. All paths are release-local; data are
-parsed as JSON and errors or missing complete verdicts reject the run.
+The options `--gap-command` and `--timeout` come before the subcommand.
+Producing and checking are separate steps. All paths are inside the repository;
+the data are parsed as JSON, and errors or a missing final verdict reject the
+run.

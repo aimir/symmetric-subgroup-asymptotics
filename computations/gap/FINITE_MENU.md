@@ -1,126 +1,126 @@
-# Complete finite binary menu
+# Transitive 2-groups of degree at most 16
 
-The finite menu covers transitive binary actions of degrees 2, 4, 8 and 16.
-It supplies a local certificate for every literal normal subgroup of every
-action outside the fixed seventeen-colour base alphabet. The normal is part
-of the record; isomorphic quotients do not identify different axes.
+These programs produce and check the data for Lemma S19.7: every transitive
+2-group of degree 2, 4, 8 or 16 outside the 17 actions of the list
+$\mathcal A$, every normal subgroup of it, and a certificate for each pair.
+Normal subgroups with isomorphic quotients are separate records.
 
-The [schema and coverage argument](../../certificates/schema/binary_menu.md)
-define the data and the exact conclusions of replay. The certificate is
-[compressed JSONL](../../certificates/data/binary_menu.jsonl.gz), with the
-[base alphabet](../../certificates/data/base_alphabet.json) pinned separately.
+The [format and the completeness argument](../../certificates/schema/binary_menu.md)
+are described separately. The data are in
+[`binary_menu.jsonl.gz`](../../certificates/data/binary_menu.jsonl.gz), and the
+17 actions of $\mathcal A$ in
+[`base_alphabet.json`](../../certificates/data/base_alphabet.json).
 
-## Replay
+## Checking
 
-From the repository root, using Python 3.9+ and GAP:
+From the repository root, with Python 3.9 or later and GAP:
 
 ```sh
 python3 computations/gap/finite_menu.py verify
 ```
 
-The command discovers `gap` or `sage --gap` on PATH. An explicit executable
-command and timeout can be supplied before the mode:
+The command finds `gap` or `sage --gap` on the search path. A command and a
+timeout can be given before the mode:
 
 ```sh
 python3 computations/gap/finite_menu.py --gap-command 'sage --gap' --timeout 7200 verify
 ```
 
-The checker reconstructs groups and maps from literal permutations. It checks:
+The checker builds the groups and maps from the permutations and verifies:
 
-* every transitive index-two child, starting from an explicit Sylow wreath
-  root at each degree, with actual permutation-conjugacy edges;
-* every central-involution extension in the normal-subgroup lists, starting
-  from the identity;
-* exact original symmetric normalizers and bindings to the fixed base colours;
-* every retained central cut, faithful quotient cover, whole-centre character
-  inequality or same-degree replacement map;
-* all final counts, node reachability and the complete input framing.
+* every transitive subgroup of index two of every action, starting from the
+  Sylow 2-subgroup of each degree, with conjugating permutations;
+* every central extension of order two of every listed normal subgroup,
+  starting from the trivial subgroup;
+* the normalizer of each action in the symmetric group, and that the actions of
+  $\mathcal A$ are the fixed ones;
+* every certificate (blocks of size two with a subspace, a faithful
+  representation of smaller degree, a bound for the centre, or a map from a
+  subdirect product);
+* all counts, that every action is reached, and the framing of the input.
 
-Verification does not call a transitive-group catalogue or `NormalSubgroups`.
-Those operations are used by the producer to find candidates. GAP's ordinary
-permutation-group, quotient, centre and homomorphism algorithms remain part
-of the computational trust boundary. This is not Lean verification.
+The checker uses neither a library of transitive groups nor `NormalSubgroups`;
+the producer uses both to find the data. GAP's algorithms for permutation
+groups, quotients, centres and homomorphisms are trusted. This is not a Lean
+proof.
 
-The supplied certificate has the following checked record counts:
+The data contain:
 
-| Records | Count |
+| Records | Number |
 |---|---:|
-| Action nodes | 1,457 |
-| Base / other regular / other nonregular actions | 17 / 19 / 1,421 |
-| Literal nonbase normals | 132,009 |
-| Pair / character / transport witnesses | 131,975 / 30 / 4 |
-| Transitive index-two edges | 10,298 |
-| Central-involution normal edges | 450,951 |
+| Actions | 1,457 |
+| In $\mathcal A$ / other regular / other not regular | 17 / 19 / 1,421 |
+| Normal subgroups of actions outside $\mathcal A$ | 132,009 |
+| Certificates of type `pair` / `character` / `transport` | 131,975 / 30 / 4 |
+| Transitive subgroups of index two | 10,298 |
+| Central extensions of order two | 450,951 |
 
-The direct-cover branch is exercised by a separate control; no record in this
-data file needs it. The 132,009 normals include 272 on the nonbase regular
-actions and 131,737 on the nonregular actions. Node counts do not assert a
-minimal conjugacy-class list. The
-[manifest](../../certificates/manifests/finite_witnesses.json) binds the exact
-data and checker bytes; a digest alone is not a mathematical verdict.
+No record needs the type `direct`, which is tested separately. The 132,009
+normal subgroups comprise 272 of the regular actions and 131,737 of the others.
+The number of actions is not claimed to be the number of conjugacy classes. The
+[manifest](../../certificates/manifests/finite_witnesses.json) records the
+checksums of the data and of the checker; a checksum is not a result.
 
-## Produce a candidate
+## Producing new data
 
-GAP 4.13.1 with TransGrp 3.6.5 supplies the producer's representatives. The
-producer also uses SmallGrp identification to cache small faithful covers;
-each cache use has an actual isomorphism and serialized map. Minimality of
-the cover degree is not an acceptance premise.
+The producer takes its representatives from GAP 4.13.1 with TransGrp 3.6.5. It
+also uses the SmallGrp library to reuse faithful representations of small
+quotients; each reuse is recorded with an explicit isomorphism. The checker
+does not require the representations to have minimal degree.
 
 ```sh
 python3 computations/gap/finite_menu.py export --output candidate_menu.jsonl.gz
 python3 computations/gap/finite_menu.py verify --input candidate_menu.jsonl.gz
 ```
 
-The producer writes a temporary gzip file and publishes the output path only
-after its final verdict. Existing outputs require `--force`. Groups, normals,
-faithful representations and generating sets can be ordered differently by
-different GAP versions, so byte-identical regeneration is not required.
-Replay verifies their mathematical properties.
+The producer writes to a temporary file and renames it only after its final
+check; an existing output needs `--force`. Groups, normal subgroups,
+representations and generators may come in a different order with another
+version of GAP, so the output need not be identical to the committed file; the
+checker verifies the mathematical properties.
 
-For a smaller exercise of the same interfaces:
+A smaller run of the same programs:
 
 ```sh
 python3 computations/gap/finite_menu.py export --widths 2 4 8 --output small_menu.jsonl.gz
 python3 computations/gap/finite_menu.py verify --input small_menu.jsonl.gz --allow-partial
 ```
 
-Partial replay explicitly reports its degree scope. Without `--allow-partial`,
-the verifier requires all four degrees. A successful small run is not the
-complete finite certificate.
+A partial check reports the degrees it covers. Without `--allow-partial` the
+checker requires all four degrees, and a small run is not the complete check.
 
-The separate alphabet producer writes a candidate with all seventeen actions
-and their complete symmetric normalizers:
+A separate command produces a candidate list of the 17 actions of
+$\mathcal A$ with their normalizers:
 
 ```sh
 python3 computations/gap/finite_menu.py export-alphabet --output candidate_alphabet.json
 ```
 
-The committed alphabet defines the carrier colours in the mathematical
-interface. Passing numerical order/weight tests alone does not authorize a
-different set of colours. The complete-menu checker binds every header colour
-to this fixed alphabet by permutation conjugacy and role.
+The committed list defines $\mathcal A$. Another set of actions with the same
+orders and weights may not be substituted: the checker requires every action
+in the header to be conjugate, with the same role, to one in the committed
+list.
 
-## Focused controls
+## Controls
 
 ```sh
 python3 computations/gap/finite_menu.py controls
 ```
 
-These check local round trips on 729 normals, all four charts under different
-point labellings and a separate direct-cover example. This bounded fixture
-uses `NormalSubgroups` to generate test cases. It is distinct from the complete
-coverage checker, whose all-normal closure does not use that oracle.
+This checks the certificates of 729 normal subgroups, the four maps of case
+(iv) under relabellings of the points, and an example of the type `direct`. It
+uses `NormalSubgroups` to generate the test cases; the complete check does not.
 
-Errors, syntax warnings, nonzero process exits, missing mathematical PASS
-markers and truncated/framing-invalid data cause failure. The Python wrapper
-passes quoted arguments directly to the executable and never runs supplied
-certificate contents as a shell command.
+Errors, syntax warnings, a nonzero exit status, missing `PASS` lines and
+truncated or malformed data all cause failure. The wrapper passes quoted
+arguments directly to the program and never runs the contents of the data as a
+command.
 
-## Counting scope
+## Scope
 
-The four accepted local alternatives have separate source-counting theorems.
-The finite computation verifies their group/module/map premises and exhaustive
-finite coverage. It does not infer the universal epimorphism bound from a
-numerical cut alone, or infer the weighted asymptotic theorem from local
-reversibility. Original action weights, mixed-family reserves and the single
-terminal attachment are retained by the surrounding mathematical argument.
+Each of the four kinds of certificate leads to an estimate through a theorem of
+the paper. The computation checks the hypotheses about groups, modules and maps,
+and the completeness of the lists; it does not derive a bound for lifts of
+homomorphisms from a numerical inequality, or the weighted asymptotic estimate
+from the reconstruction. The weights, the treatment of the critical actions and
+the attachment are part of the paper's argument.

@@ -1,168 +1,176 @@
 # Finite certificates
 
-Each certificate here supplies a concrete witness needed by the final proof.
-Computational checks and formal proofs provide different kinds of evidence.
+This directory holds the data for the finite computations of the proof
+(Appendix A of the paper). Each dataset lists explicit permutation groups,
+their normal subgroups and homomorphisms between them, and the inequalities
+that the proof needs for them. The `data/` files are the datasets, `schema/`
+describes their formats and what the checkers verify, and
+`manifests/finite_witnesses.json` records the size and SHA-256 checksum of
+every data file, schema and checker. A checksum identifies a file; it is not
+evidence that the data are correct or complete.
 
-## Complete binary menu and base alphabet
+For each dataset there are three questions: whether each record has the stated
+property, whether the records cover every case the proof needs, and whether
+the finite statement implies the estimate in the paper. The checkers answer
+the first; the schemas explain how the second is proved; the third is proved
+in the paper. The page [What is proved, computed and assumed](../ASSUMPTIONS.md#finite-computations)
+discusses this in general. The Lean proof does not use these files as
+hypotheses; it checks its own versions of the data in the Lean kernel.
 
-The [complete menu](data/binary_menu.jsonl.gz) supplies literal normal-subgroup
-witnesses outside the [fixed seventeen-colour base alphabet](data/base_alphabet.json)
-at degrees 2, 4, 8 and 16. It retains original action normalizers, central
-cuts, actual faithful quotient maps, whole-centre character checks and the
-four exceptional replacement maps.
+## Transitive 2-groups of degree at most 16
 
-Action coverage starts at explicit Sylow wreath groups and checks every
-transitive index-two child. Normal coverage starts at the identity and checks
-every central-involution extension in each quotient. The
-[schema](schema/binary_menu.md) proves why these two closure checks suffice;
-replay does not query a group catalogue or call `NormalSubgroups`.
+[`binary_menu.jsonl.gz`](data/binary_menu.jsonl.gz) lists the transitive
+2-groups $U$ of degree 2, 4, 8 and 16 and all their normal subgroups $N$,
+except for the 17 actions of the list $\mathcal A$ of Section 8 (the four
+critical actions, the regular action of $C_4$ and the twelve exceptional
+actions), which are fixed in [`base_alphabet.json`](data/base_alphabet.json).
+For each pair $(U,N)$ it gives one of the four certificates of Lemma S19.7: a
+system of blocks of size two with a suitable subspace, a faithful permutation
+representation of $U/N$ of smaller degree, a bound for the centre of $U/N$, or
+an epimorphism from a subdirect product with many noncritical points. It also
+records the normalizer of each action in its symmetric group.
+
+Completeness is proved as in Lemma S19.5: the list of actions contains a Sylow
+2-subgroup of each symmetric group and is closed under transitive subgroups of
+index two, and each list of normal subgroups contains the trivial subgroup and
+is closed under central extensions of order two. The checker verifies these
+two closure properties; it uses no group library and not GAP's function
+`NormalSubgroups`. See the [schema](schema/binary_menu.md) and the
+[instructions](../computations/gap/FINITE_MENU.md).
 
     python3 computations/gap/finite_menu.py verify
 
-The [export/replay documentation](../computations/gap/FINITE_MENU.md) also gives
-candidate generation and focused controls. GAP's group algorithms remain in
-the computational trust boundary. The general source-counting and weighted
-mixture theorems are separate mathematical inputs.
-
-The Lean proof of the degree-eight exception in Roney-Dougal and Tracey's
-classification of excess (`publishedDegreeEightExceptional`) is checked
-entirely by the Lean kernel. It runs over all 26 transitive 2-groups of
-degree eight. For 25 of them, short words generating normal subgroups show
-that they are not exceptional; three small lists of normal subgroups are
-needed for `8T28`, `8T29` and `8T31`. The exceptional group, a Heisenberg
-group (`E8` in the Lean sources), is identified by its action, its centre and
-its derived subgroup. The
-[commands that produce these witnesses](../computations/README.md#selected-degree-eight-excess-witnesses)
+The proof of the exceptional case of degree eight in Roney-Dougal and
+Tracey's classification of excess (`publishedDegreeEightExceptional` in Lean)
+is checked entirely by the Lean kernel. It runs over all 26 transitive
+2-groups of degree eight. For 25 of them, short words generating normal
+subgroups show that they are not exceptional; three small lists of normal
+subgroups are needed for `8T28`, `8T29` and `8T31`. The exceptional group, a
+Heisenberg group (`E8` in the Lean sources), is identified by its action, its
+centre and its derived subgroup. The
+[commands that produce these witnesses](../computations/README.md#normal-subgroups-of-the-transitive-2-groups-of-degree-eight)
 write only to directories chosen explicitly, and the Lean proof does not
 depend on GAP or on a group library.
 
-## Carrier profiles and transition inequalities
+## The twelve exceptional actions
 
-The [carrier certificate](schema/carrier_transitions.md) retains all 14,008
-literal normal kernels of the eight master actions, seven generator-image
-quotient maps covering the original degree-eight colours, exact profile
-reductions and rational cone certificates. It supplies the finite inputs
-inside the base alphabet, which the binary entry menu handles separately.
+These data support the joint count of Section S21 (Theorem S21.15).
+
+* [`carrier_normals.jsonl.gz`](data/carrier_normals.jsonl.gz) lists all
+  14,008 normal subgroups of the eight masters of Section S21, with the row
+  of each.
+* [`carrier_master_maps.json`](data/carrier_master_maps.json) gives seven
+  epimorphisms from masters onto the exceptional actions of degree eight.
+* [`carrier_transitions.json`](data/carrier_transitions.json) contains the
+  numerical reduction of Section S22: the grouping of the rows into colours
+  and the rational certificates for the final quadratic inequality.
+* [`carrier_socket.json`](data/carrier_socket.json) records further
+  invariants of the twelve exceptional actions and checks for pullbacks along
+  $C_4$.
+
+The lists of normal subgroups are complete by the same closure under central
+extensions of order two. The group checks use GAP; the inequalities are checked
+in exact rational arithmetic. Both checks are needed. See the schemas
+[for the masters](schema/carrier_transitions.md) and
+[for the invariants](schema/carrier_socket.md), and the
+[instructions](../computations/gap/CARRIER_CHECKS.md).
 
     python3 computations/python/verify_carrier_transitions.py
     python3 computations/gap/run_carrier_checks.py
 
-The group replay checks all normal kernels through central-involution closure;
-the numerical replay checks the profile domination and quadratic inequalities
-with exact rational arithmetic. Both are required. See
-[execution instructions](../computations/gap/CARRIER_CHECKS.md).
+## Other finite lists
 
-## Nonbinary, rank and constructive block inputs
+| Dataset | Contents | Used in | Documentation |
+|---|---|---|---|
+| Primitive groups and relative ranks ([`primitive_rank.jsonl.gz`](data/primitive_rank.jsonl.gz)) | 7,599 actions and 21,806 normal subgroups: transitive groups for Theorem S3.1, primitive groups up to degree 44, and the cases of Theorems S5.2, S6.7 and S9.9 and Section S14 | Sections S3, S5, S6, S9, S14 | [schema](schema/primitive_rank.md), [instructions](../computations/gap/PRIMITIVE_RANK.md) |
+| Actions on 12 or 16 blocks of size two (`pair_top_*.json*`) | 391 actions on the blocks, all their invariant subspaces over $\mathbb F_2$, and 4,623 normal subgroups | Section S11 | [schema](schema/pair_top_certificates.md), [instructions](../computations/gap/pair_top_checks.md) |
+| Four blocks of size two with action $A_4$ or $S_4$ on the blocks ([`four_block.json.gz`](data/four_block.json.gz)) | 10 actions, 72 normal subgroups and five quotient maps | Proposition S12.8 | [schema](schema/four_block.md) |
+| Eight or sixteen blocks of size four with no 3-part in the kernel (`computations/frames/`) | 30 induced modules over $\mathbb F_2$ with all 812 submodules, and 38 Sylow 3-subgroups with normalizer elements | Lemma S13.3 | [schema](../computations/frames/SCHEMA.md), [instructions](../computations/frames/README.md) |
+| Critical actions | Normalizer orders and the orthogonal groups of Lemma 4.3 | Section 4 | [schema](schema/carrier_socket.md) |
 
-These packages have separate action-coverage premises and share data where
-the same finite action is used by several bounds. The schemas distinguish
-mathematical classification, literal action correspondence, complete normal
-or module lattices, and the resulting inequalities.
+The following datasets are not used by the paper, which handles these cases by
+general arguments; they remain as independent checks.
 
-| Package | Retained finite scope | Contract and commands |
+| Dataset | Contents | Documentation |
 |---|---|---|
-| Nonbinary degree 16 | 527 actual actions and 9,249 literal normals; mixed characters, comparator maps and repeated-head maps | [Schema](schema/nonbinary_certificates.md), [GAP commands](../computations/gap/NONBINARY_CHECKS.md) |
-| Primitive and relative rank | 7,599 action records and 21,806 normal rows across overlapping first-head, primitive and c=1 ranges | [Schema](schema/primitive_rank.md), [GAP commands](../computations/gap/PRIMITIVE_RANK.md) |
-| Count-twelve/count-sixteen pair tops | 391 retained action records, complete binary module lattices and 4,623 all-normal menus; original physical widths retained | [Schema](schema/pair_top_certificates.md), [commands](../computations/gap/pair_top_checks.md) |
-| Six binary blocks | 16 transitive tops, 112 invariant interfaces, 224 block certificates, 182 physical actions and 2,476 normals | [Schema](schema/six_block.md), [GAP commands](../computations/gap/SIX_BLOCK.md) |
-| Four binary blocks, A4/S4 top | Ten physical actions, 72 normals and five central quotient maps | [Schema and commands](schema/four_block.md) |
-| Two affine nine-point blocks | 75 graphs, 116 graph/swap certificates and 98 physical actions; all 1,823 normal/character entries | [Structural schema](schema/affine9_structure.md), [character schema](schema/nonbinary_affine9_certificates.md), [commands](../computations/gap/AFFINE9_STRUCTURE.md) |
-| Zero-ternary induced frames | 30 binary frames and 812 complete module lattices; 38 literal odd-subgroup/normalizer witnesses on sixteen-block tops | [Schema](../computations/frames/SCHEMA.md), [commands and coverage](../computations/frames/README.md) |
-| Narrow C4 socket and quadratic constants | All twelve carrier Bockstein profiles, exact C4 pullbacks and the critical isometry orders | [Schema and commands](schema/carrier_socket.md) |
+| Transitive groups of degree 16 that are not 2-groups (`nonbinary_*.json*`) | 527 actions and 9,249 normal subgroups, with character certificates | [schema](schema/nonbinary_certificates.md), [instructions](../computations/gap/NONBINARY_CHECKS.md) |
+| Six blocks of size two ([`six_block.json.gz`](data/six_block.json.gz)) | 182 actions and 2,476 normal subgroups | [schema](schema/six_block.md), [instructions](../computations/gap/SIX_BLOCK.md) |
+| Two blocks of size nine with affine action on a block (`affine9_structure.json.gz`, `nonbinary_affine9_*`) | 98 actions and 1,823 normal subgroups | [construction](schema/affine9_structure.md), [characters](schema/nonbinary_affine9_certificates.md), [instructions](../computations/gap/AFFINE9_STRUCTURE.md) |
 
-The manuscript no longer uses the nonbinary degree-16 and six-block
-packages: Proposition S12.12 and Theorem S12.14 of the supplement now rest
-on the uniform bounds of Propositions S12.11 and S12.13. The two packages
-remain as independent checks. The first two packages use the pinned
-published classifications. The pair-top
-package combines classification inputs with constructive reductions stated in
-its schema. The four-block, six-block and affine-nine construction checkers
-supply their own bounded coverage evidence. Exact GAP character, conjugacy,
-normalizer and finite-group calculations remain computational dependencies.
-In particular, the primitive/rank replay uses GAP's normal-subgroup enumeration;
-its trust boundary differs from the binary closure checker.
+Theorem S12.14 and Proposition S12.12 use the uniform bounds of Propositions
+S12.11 and S12.13 instead of the lists for degree 16 and for six blocks.
 
-The manuscript now proves the frame bounds (Lemma S13.3 of the supplement)
-with less data. On eight points it uses one Sylow 3-subgroup and one element
-of its normalizer for each of the twenty relevant actions. The case of four
-blocks of size four needs no computation. The primitive sixteen-point case
-uses odd subgroups with at most four orbits. The proof no longer uses the
-complete module lists of this package. They remain an independent check of
-the eight-block bounds: they bind their matrices to the induced actions, and
-a separate Python cyclic-sum closure proves them complete. Primitive-top
-completeness uses the declared PrimGrp classification. The 29 imprimitive
-tops have a separate constructive replay. The frame theorem of the
-manuscript handles arbitrary translation kernels and extensions above these
-frames.
+How completeness is proved differs between the datasets. The primitive and
+transitive lists use the classifications in the libraries PrimGrp and
+TransGrp ([LITERATURE.md](../provenance/LITERATURE.md#classifications-of-small-groups)).
+The lists for 12 and 16 blocks of size two combine these classifications with
+constructions described in their schema. The lists for four and six blocks of
+size two, and for two blocks of size nine, are constructed and proved complete
+by the checkers. The lists of normal subgroups are proved complete by closure
+under central extensions, by closure under normal closures of conjugacy
+classes, or as intersections of kernels of irreducible characters, as each
+schema states; the primitive and relative-rank data and the local groups of
+the blocks of size nine use GAP's `NormalSubgroups`. Characters, conjugacy
+classes and normalizers are computed by GAP.
 
-The [finite manifest](manifests/finite_witnesses.json) binds the data, schemas
-and checker bytes and lists replay commands. A digest is a file binding,
-not mathematical evidence of acceptance or coverage.
+For Lemma S13.3 the paper needs less than these data. For the twenty relevant
+actions of degree eight it uses one Sylow 3-subgroup and one element of its
+normalizer; four blocks of size four need no computation; and the primitive
+actions of degree 16 use subgroups with at most four orbits. The complete
+lists of submodules in this dataset are an independent check of the bounds for
+eight blocks. Their completeness is proved by closure under cyclic submodules;
+the completeness of the 22 primitive groups of degree 16 uses PrimGrp, and the
+29 imprimitive actions on sixteen blocks are constructed.
 
-## Degree-16 quotient chart
+## The four exceptional pairs of Lemma S19.7
 
-The [literal data](data/degree16_quotient.json) define groups U, N and P by
-permutations on the same sixteen points, and a proposed map pi:U->P by its
-values on the source generators. The data verify:
+Case (iv) of Lemma S19.7 is needed for four pairs $(U,N)$. For each, the data
+give $U$, $N$, a subdirect product $P$ of actions in $\mathcal A$, and maps
+$\alpha\colon U\to Q$ and $\beta\colon P\to Q$ onto the same quotient $Q=U/N$.
 
-* U is transitive, |U|=1024, and pi is surjective with exact kernel N of order 4.
-* P has order 256 and four specified orbits of length four. Its projection
-  groups are the regular C4 action and three natural D8 actions.
-* Thus P is a proper subdirect subgroup of C4 x D8^3, whose full product has
-  order 2048. Its actual joint relations remain in the supplied permutations.
-* The degree is unchanged and the C4 orbit supplies noncritical degree 4/16.
-* Z(P)=Phi(P)=C2^4, the derived subgroup is C2^3, and P has exponent four.
+**Degree 16.** [`degree16_quotient.json`](data/degree16_quotient.json) defines
+$U$ (`16T1086`), $N$ and $P$ by permutations of the same sixteen points, and
+$\pi\colon U\to P$ by the images of the generators. The checker verifies:
 
-Run the standard-library Python verifier from the repository root:
+* $U$ is transitive of order 1024, and $\pi$ is onto with kernel $N$ of order 4;
+* $P$ has order 256 and four orbits of length four, on which it acts as the
+  regular $C_4$ and three times as the natural $D_8$;
+* so $P$ is a proper subdirect subgroup of $C_4\times D_8^3$, which has order
+  2048; the relations between the factors are those of the given permutations;
+* the degree is unchanged, and the orbit with action $C_4$ gives 4 of the 16
+  points in noncritical orbits;
+* $Z(P)=\Phi(P)\cong C_2^4$, $P'\cong C_2^3$, and $P$ has exponent four.
+
+The checker uses only the Python standard library:
 
     python3 computations/python/verify_degree16_quotient.py
 
-An optional positional argument selects another certificate file. Malformed
-or rejected data produce a nonzero exit status. The default path is resolved
-from the script location, so the command also works from another working
-directory. No GAP installation, group catalogue or research-workspace files
-are required. Python 3.9 or later is sufficient.
+An optional argument selects another file. Malformed or rejected data give a
+nonzero exit status. See the [schema](schema/degree16_quotient.md).
 
-See the [data contract and verification argument](schema/degree16_quotient.md).
-
-## Three degree-8 quotient charts and shared-source checks
-
-The [degree-8 data](data/degree8_quotient_charts.json) give three literal order-32
-actions, their order-2 normal axes, and maps from each action and one order-64
-degree-8 cover onto the same order-16 quotient. The quotient's regular
-degree-16 representation is auxiliary; the replacement's physical degree
-remains eight.
-
-The [local GAP package](../computations/gap/README.md) checks all four charts,
-including 97 correlated full-preimage controls, and the shared-C3 moment
-fixture. Its default mode uses literal permutations without catalogue
-identification. The degree-8 exporter is an optional untrusted candidate
-producer; the committed data suffice to run the checks.
+**Degree 8.** [`degree8_quotient_charts.json`](data/degree8_quotient_charts.json)
+gives the three actions `8T16`, `8T20` and `8T21` of order 32, their normal
+subgroups of order 2, and maps from each of them and from `8T27` (order 64)
+onto the same group of order 16. This quotient is encoded by its regular
+representation of degree 16 only to write the maps as permutations; $P$ still
+has degree eight. The GAP package checks the four maps and 97 controls with an
+additional factor, and also runs a small test of the count of homomorphisms
+from $A_4$ onto $C_3$ used for orbits with action $C_3$:
 
     python3 computations/gap/run_local_checks.py
 
-See [the finite coverage contract](../docs/blueprint/FINITE_CERTIFICATES.md)
-for the distinction between these local charts, the complete small-width menu
-and exhaustive action/normal coverage.
+See the [GAP instructions](../computations/gap/README.md) and the
+[scope of the finite checks](../docs/blueprint/FINITE_CERTIFICATES.md).
 
-## Role in the proof
-
-The degree-16 chart is one of the four exceptional local entries in the complete
-small-width theorem. For any exterior group J and subgroup H<=U x J containing
-N x {1}, the map pi x id_J satisfies
-
-    H = (pi x id_J)^(-1)((pi x id_J)(H)).
-
-Indeed its kernel is N x {1}; every preimage of an element of the image differs
-from a member of H by a member of that kernel. This preserves correlations with
-the exterior group. Applying the generic simultaneous-transport and weighted
-mixture theorems then requires their separate hypotheses and proofs.
-
-The local chart verifier establishes the literal chart. It does not check the
-catalogue identifiers, uniqueness of this normal axis, exhaustiveness of the
-finite menu, the full transport theorem's weights, or the subgroup asymptotic.
-The separate complete-menu verifier supplies the finite coverage check.
-These computations do not constitute Lean verification.
+**Use in the proof.** For any group $J$ and any subgroup $H\le U\times J$
+containing $N\times1$, the map $\pi\times\mathrm{id}_J$ satisfies
+$H=(\pi\times\mathrm{id}_J)^{-1}((\pi\times\mathrm{id}_J)(H))$, since its kernel
+is $N\times1$. So a subgroup is determined by its image, together with all its
+correlations with $J$. The counting argument that uses this (Sections S20 and
+S21) is proved in the paper. The checkers establish the four maps; they do not
+check the library identifiers, show that $N$ is the only suitable normal
+subgroup, or prove the counting estimate. The four maps are also proved in Lean
+([`BinaryExceptionalCarriers`](../formal/SymmetricSubgroupAsymptotics/BinaryExceptionalCarriers.lean)).
 
 ## Subgroups of GL(3,2)
 
@@ -178,7 +186,7 @@ translation subgroup and linear algebra instead. It also proves the
 classification of the transitive groups of degree eight. Optional
 interfaces to the group libraries, with their stored witnesses, have their
 own completeness statements. The
-[commands for these certificates](../computations/README.md#complete-gl32-subgroup-certificates)
+[commands for these certificates](../computations/README.md#subgroups-of-gl32)
 produce words that the Lean kernel checks; running them does not by itself
 prove that the list is complete.
 

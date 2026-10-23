@@ -1,57 +1,55 @@
-# Two affine nine-point blocks: literal normal and character data
+# Two blocks of size nine: normal subgroups and characters
 
-The alphabet `../data/nonbinary_affine9_actions.json` contains 98 original
-faithful transitive actions on 18 points, indexed `18A1` through `18A98`.
-These are construction indices, **not** transitive-catalogue numbers. The
-scope is a specified system of two nine-point blocks whose exact local
-component is primitive affine. It is not the entire degree-18 catalogue.
+[`nonbinary_affine9_actions.json`](../data/nonbinary_affine9_actions.json)
+lists 98 transitive actions of degree 18, with identifiers `18A1` to `18A98`.
+These are construction labels, **not** TransGrp numbers. They are the actions
+with a system of two blocks of size nine on which a block stabilizer acts as a
+primitive affine group; they are not all transitive groups of degree 18. The
+paper does not use these data (Appendix A).
 
-The separate [structural certificate](affine9_structure.md) proves coverage
-of this scope by local matrix subgroup closure, all Goursat graphs, every
-permitted swap lift, and actual permutation conjugacies to this alphabet.
-The character package does not infer that coverage from the number 98.
+That the list is complete is shown by the separate
+[construction](affine9_structure.md): closure of the subgroups of
+$\mathrm{GL}_2(3)$, all Goursat graphs, all extensions exchanging the blocks,
+and explicit conjugating permutations. The character data below do not infer
+completeness from the number 98.
 
-Each alphabet entry has `construction_index`, its literal degree-18
-`generators`, `order`, complete original `normalizer_generators` and
-`normalizer_order` in the symmetric group on 18 points, and `normal_count`.
-Every entry has family `mixed`.
+Each action has `construction_index`, its `generators` of degree 18, its
+`order`, generators `normalizer_generators` and order `normalizer_order` of its
+normalizer in $S_{18}$, and `normal_count`. Every action has family `mixed`.
 
-The compressed stream `../data/nonbinary_affine9_normals.jsonl.gz` has one
-line per alphabet entry, in that order. Its class representatives, exact
-cyclotomic character values, original normal kernels and join witnesses use
-the [nonbinary certificate schema](nonbinary_certificates.md), with
-permutation arrays of length 18. There are 1,823 literal normal entries.
-Each has one fixed actual irreducible-character tuple whose kernel
-intersection is precisely that original normal. The width-18 predicate is
+The stream [`nonbinary_affine9_normals.jsonl.gz`](../data/nonbinary_affine9_normals.jsonl.gz)
+has one line for each action, in the same order. Its conjugacy-class
+representatives, character values, normal subgroups and joins use the format of
+[nonbinary_certificates.md](nonbinary_certificates.md), with permutations of
+degree 18. There are 1,823 normal subgroups. Each has a tuple of irreducible
+characters whose kernels intersect in exactly that normal subgroup, with $l$
+linear characters and $t$ other characters, satisfying
 
-\[
-3^{64l}5^{64t}\le 2^{429},\qquad 429=24\cdot18-3.
-\]
+$$3^{64l}5^{64t}\le2^{429},\qquad 429=24\cdot18-3.$$
 
-All supplied tuples in fact have `3^l 5^t <= 81`. Empty tuples occur only at
-the whole normal subgroup. General slots are irreducibles; designated linear
-slots are checked to have degree one. No character-table ordering, abstract
-quotient isomorphism label, or numerical normal count supplies the witness.
+All tuples in fact have $3^l5^t\le81$. The empty tuple occurs only for the whole
+group. The other characters are irreducible, and the designated linear ones are
+checked to have degree one. Neither the order of a character table, a label for
+an abstract quotient, nor a count of normal subgroups is used as a witness.
 
-As in degree 16, completeness of each literal normal list follows from all
-conjugacy-class normal closures and closure under all joins with those
-closures. The verifier does not call `NormalSubgroups`. Original actions and
-their normalizers are retained even when two quotients are isomorphic.
+As in degree 16, the lists of normal subgroups are complete by closure under
+normal closures of conjugacy classes and their joins; `NormalSubgroups` is not
+called. Each action keeps its own normalizer, even when two quotients are
+isomorphic.
 
-Run the entire character/normal package from the repository root:
+To check the data, from the repository root:
 
 ```sh
 python3 computations/gap/run_nonbinary_checks.py --scope affine9 --gap-command 'sage --gap'
 ```
 
-Regeneration, which may use `NormalSubgroups`, is separate:
+To produce the data again, which may use `NormalSubgroups`:
 
 ```sh
 python3 computations/gap/run_nonbinary_checks.py --scope affine9 --gap-command 'sage --gap' \
   --produce --data /tmp/nonbinary-affine9-regenerated.jsonl.gz
 ```
 
-`--catalogue` is intentionally unavailable for this scope. The structural
-certificate and the mixed-character counting lemma supply distinct inputs:
-the former identifies all original actions in scope, while this package
-checks the latter's literal finite hypotheses on every normal quotient.
+The option `--catalogue` is not available for these actions. The construction
+identifies the actions; these data check the hypotheses of the counting lemma
+for characters on every quotient.

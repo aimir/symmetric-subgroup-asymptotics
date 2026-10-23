@@ -1,109 +1,112 @@
-# Binary frames with zero ternary kernel
+# Eight or sixteen blocks of size four with no 3-part in the kernel
 
-This is a standalone finite certificate package for the manuscript's
-`lem:finite-zero-frames`. It verifies actual group actions and literal
-stabilizer kernels, rather than inferring frame existence from group orders.
-No file outside this directory is read, apart from GAP's declared group
-library. Python uses only its standard library.
+This package checks finite data for Lemma S13.3 (`lem:finite-zero-frames`).
+It verifies the group actions and the kernels of the stabilizer maps directly,
+rather than deducing the existence of the induced modules from group orders.
+Apart from GAP's library of primitive groups, no file outside this directory is
+read, and the Python programs use only the standard library.
 
-Run all focused checks from any directory:
+The paper now needs less than these data (see
+[certificates/README.md](../../certificates/README.md#other-finite-lists)); the
+complete lists of submodules remain an independent check of the bound for
+eight blocks.
+
+Run all checks from any directory:
 
 ```sh
 python3 /path/to/symmetric-subgroup-asymptotics/computations/frames/run_frames.py --gap-command '/path/to/sage --gap'
 ```
 
-Plain GAP on `PATH` is also detected. The four selectable parts are `all`,
-`modules8`, `groups8`, and `groups16`. The wrapper rejects errors, warnings,
-missing completion messages, timeouts, and nonzero exits. The finite
-arithmetic checker does not use Python's disableable `assert` statement.
+GAP on the search path is also found. The four parts that can be selected are
+`all`, `modules8`, `groups8` and `groups16`. The wrapper rejects errors,
+warnings, missing completion messages, timeouts and nonzero exit statuses. The
+arithmetic checker does not use Python's `assert`, which can be disabled.
 
-## Exact scope
+## Scope
 
-* On eight blocks, 24 actual nonbinary transitive tops are used: 17 constructed
-  imprimitive actions and the seven primitive actions. Every literal normal
-  subgroup contributes to the calculation of the top's binary relative
-  rank. Every stabilizer kernel with quotient C3 or S3 is retained, giving
-  30 frames on 20 tops. The bound is `z2*(T) <= 2` for **all 24** tops,
-  including the four tops having no frame.
-* The 30 binary modules have dimension 16. Their 812 invariant submodules
-  are independently checked by enumerating every vector orbit, forming
-  every cyclic submodule, and checking closure under its sum with every
-  listed submodule. This proves completeness of the module list. There are
-  21,892 vector orbits and 39,449 cyclic-sum cells. All module head maxima
-  are at most two.
-* On sixteen blocks, the 29 constructed degree-sixteen tops each have one
-  eligible stabilizer kernel. Each record supplies an actual Sylow
-  three-subgroup and a binary element of its normalizer. The fixed space
-  under this pair, plus the complete top relative rank, is at most ten.
-* All 22 primitive degree-sixteen candidates are checked, including the
-  ineligible ones. Their nine eligible literal frames on seven tops supply
-  actual odd-subgroup witnesses and satisfy the same bound ten.
-* The complete normal menus and Sylow-three orbit patterns of all seven
-  primitive degree-eight local components are verified separately. These
-  are used by the manuscript's two-block Goursat argument.
+* **Eight blocks.** The checks use the 24 transitive tops of degree 8 that are
+  not 2-groups: 17 constructed imprimitive actions and the seven primitive
+  ones. Every normal subgroup of a top enters the computation of its relative
+  2-rank. Every kernel of a stabilizer map with quotient $C_3$ or $S_3$ is kept,
+  giving 30 induced modules on 20 tops. The bound $z_2^*(T)\le2$ is checked for
+  **all 24** tops, including the four without an induced module.
+* **The modules.** The 30 modules over $\mathbb F_2$ have dimension 16. Their
+  812 submodules are checked independently: every orbit of vectors is listed,
+  every cyclic submodule formed, and the list is checked to be closed under sums
+  with cyclic submodules, which proves it complete. There are 21,892 orbits of
+  vectors and 39,449 sums. Every module needs at most two generators.
+* **Sixteen blocks, imprimitive tops.** Each of the 29 constructed tops of
+  degree 16 has one suitable stabilizer kernel. Each record gives a Sylow
+  3-subgroup and an element of its normalizer of 2-power order; the dimension of
+  the space fixed by both, plus the relative rank of the top, is at most ten.
+* **Sixteen blocks, primitive tops.** All 22 primitive groups of degree 16 are
+  checked, including those with no suitable kernel. Their nine induced modules,
+  on seven tops, have subgroups of odd order as witnesses and satisfy the same
+  bound ten.
+* **Primitive actions of degree eight on a block.** The lists of normal
+  subgroups and the orbit lengths of the Sylow 3-subgroups of the seven primitive
+  groups of degree eight are checked separately; they are used in the Goursat
+  argument for two blocks.
 
-These finite results do **not** enumerate degree-32 or degree-64 affine
-extensions. The manuscript's frame-extremum and section arguments handle
-every proper or zero translation kernel and every nonsplit extension.
-They also provide the nontrivial-socle bounds needed in addition to the
-central binary type checked here.
+These checks do not list the affine extensions of degree 32 or 64. The paper's
+arguments handle every translation kernel, proper or trivial, and every
+nonsplit extension, and give the bounds for nontrivial socles that are needed
+besides the central part checked here.
 
-## Classification premises
+## Classifications used
 
-The primitive groups are the full degree-eight and degree-sixteen slices
-of the PrimGrp library, used under its published classification premise.
-The reference producer used GAP 4.13.1 and PrimGrp 3.4.4. The scripts check
-the complete slice sizes, actual orders, local maps, and normal ranks;
-they do not claim that a successful computation proves the primitive
-classification. See the [PrimGrp documentation](https://gap-packages.github.io/primgrp/doc/chap1.html)
-and the manuscript's classification references.
+The primitive groups are those of degrees 8 and 16 in PrimGrp, whose
+completeness is the published classification. The data were produced with GAP
+4.13.1 and PrimGrp 3.4.4. The scripts check the numbers of groups, their orders,
+the local maps and the relative ranks; they do not prove the classification.
+See the [PrimGrp documentation](https://gap-packages.github.io/primgrp/doc/chap1.html)
+and [LITERATURE.md](../../provenance/LITERATURE.md#classifications-of-small-groups).
 
-The 17 imprimitive eight-point tops are produced by the complete
-two-four-block Goursat/swap constructions and the complete binary
-four-block lift constructions. Their union has exactly three overlaps.
-The manuscript supplies these structural completeness arguments.
+The 17 imprimitive tops of degree 8 come from the constructions for two blocks
+of size four (Goursat graphs and exchanges) and for four blocks of size two
+(lifts); these have exactly three actions in common. The paper proves that
+these constructions are complete.
 
-`construct_tops16.g` gives the constructive completeness check for the 29
-degree-sixteen tops. It first proves completeness of the eleven subgroup
-classes of S4 by closure under adjoining every element. It then checks
-every stabilizer map, both induced local frames, every invariant kernel
-by cyclic extension, and every complement class by the exact linear
-cocycle count. Its original extensions include nonsplit groups.
+`construct_tops16.g` checks the completeness of the 29 imprimitive tops of
+degree 16. It first shows that the eleven classes of subgroups of $S_4$ are
+complete, by closure under adjoining every element. It then checks every
+stabilizer map, both induced modules, every invariant kernel by cyclic
+extension, and every class of complements by counting cocycles. Nonsplit
+extensions are included.
 
-## Data and independent bindings
+## Data and how they are tied to the actions
 
-`frames8.json` contains the generator matrices and all module bases.
-`bindings8.g` supplies the literal top groups, local epimorphisms, coset
-representatives, induced permutation generators, and binary basis tying
-each matrix to its actual action. `groups8` reconstructs each induced
-frame and checks every conjugation matrix entry. `modules8` then proves
-the module enumeration complete using independent binary linear algebra.
+`frames8.json` contains the matrices of the generators and the bases of all
+submodules. `bindings8.g` gives the tops, the maps from point stabilizers, coset
+representatives, the generators of the induced permutation action and a basis
+over $\mathbb F_2$ that ties each matrix to its action. `groups8` reconstructs each
+induced module and checks every matrix entry by conjugation; `modules8` then
+proves the list of submodules complete by linear algebra over $\mathbb F_2$.
 
-`tops16.g` supplies the 29 literal top actions. `frames16.g` contains the
-38 literal stabilizer kernels, their **actual odd subgroups**, their
-normalizer elements where used, and the exact numerical rows. `groups16`
-reconstructs every induced frame, recomputes all top normal ranks, proves
-stabilizer-kernel coverage, and verifies each supplied witness. It does
-not discover a more favorable witness in place of a supplied one.
+`tops16.g` gives the 29 imprimitive tops of degree 16. `frames16.g` contains the
+38 stabilizer kernels, their **subgroups of odd order**, the normalizer elements
+where used, and the numerical rows. `groups16` reconstructs each induced module,
+recomputes the relative ranks of the tops, checks that all stabilizer kernels
+are listed, and verifies each witness given; it does not search for a better
+witness.
 
-The detailed encodings are in `SCHEMA.md`. No historical source filename
-is needed to interpret or execute these files.
+The encodings are described in [SCHEMA.md](SCHEMA.md).
 
-## Reproduction
+## Producing the data
 
-From this directory, the two finite producers are:
+From this directory, the two producers are
 
 ```sh
 gap -q -T produce_frames8.g
 gap -q -T produce_frames16.g
 ```
 
-They replace their corresponding data files. This is deliberate producer
-mode; the default checker never edits data. To reconstruct the 29 tops,
-run `gap -q -T construct_tops16.g`; it writes `tops16_generated.g` so that
-the committed input is preserved. The generated class representatives
-may differ within their actual symmetric-group conjugacy classes.
+They overwrite their data files; the checker never changes data. To rebuild the
+29 tops of degree 16, run `gap -q -T construct_tops16.g`, which writes
+`tops16_generated.g` and leaves the committed file unchanged. The
+representatives it produces may differ from the committed ones within their
+conjugacy classes.
 
-The [finite manifest](../../certificates/manifests/finite_witnesses.json)
-binds the supplied data and programs. A hash identifies bytes; the explicit
-algorithms and mathematical coverage arguments establish their stated scope.
+The [manifest](../../certificates/manifests/finite_witnesses.json) records the
+checksums of the data and programs. A checksum identifies the bytes; the
+algorithms and the completeness arguments establish what is claimed.

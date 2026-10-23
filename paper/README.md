@@ -36,6 +36,6 @@ The manuscript is a proof draft. The finite computations it relies on are
 described in its Appendix A and in [certificates/](../certificates/README.md).
 The theorem has also been proved in Lean, assuming seven published results
 that are listed with their sources in
-[formal/README.md](../formal/README.md#explicit-input-boundary). The
+[formal/README.md](../formal/README.md#hypotheses-of-the-final-theorem). The
 introduction of the paper and the [top-level README](../README.md#status)
 describe what the formal proof covers.

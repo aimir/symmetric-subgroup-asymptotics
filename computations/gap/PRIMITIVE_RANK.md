@@ -1,12 +1,11 @@
-# Primitive and rank finite inputs
+# Primitive groups and relative ranks
 
-This package consolidates the finite primitive, transitive-rank and c=1 seams
-used by the counting proof. It contains literal actions, normal subgroups,
-composition series and actual maps, rather than historical scan logs.
-The [schema](../../certificates/schema/primitive_rank.md) defines each field
-and the classification/computational trust boundary.
+This package contains the finite data for Theorems S3.1, S3.4 and S3.5, Lemma
+S3.3, Theorems S5.2, S6.7 and S9.9, and Lemma S14.3: actions, normal subgroups, composition
+series and maps. The [format](../../certificates/schema/primitive_rank.md)
+describes each field and what the check relies on.
 
-From the publication root, use Python 3 and GAP 4.13.1 with PrimGrp 3.4.4 and
+From the repository root, with Python 3 and GAP 4.13.1 with PrimGrp 3.4.4 and
 TransGrp 3.6.5:
 
 ```sh
@@ -15,31 +14,28 @@ python3 computations/gap/primitive_rank.py verify --gap-command '/path/to/sage -
 python3 computations/gap/primitive_rank_controls.py --gap-command '/path/to/sage --gap'
 ```
 
-Use `--force` to regenerate an existing file; `--data` selects another output or
-input. The normal command also works with a direct GAP executable. Production
-and replay are separate processes. The wrapper rejects GAP error output even
-when the executable exits with status zero; the final semantic verdict is
-required. The control command deliberately changes witnesses and checks that
-the verifier rejects them.
+`--force` overwrites an existing file, and `--data` selects another file. A GAP
+executable may be given directly. Producing and checking run in separate
+processes. The wrapper rejects GAP errors even when GAP exits with status zero,
+and requires the final verdict. The controls change witnesses and check that
+the checker rejects them.
 
-| Consumer | Retained finite input |
+| Use | Data |
 |---|---|
-| Sharp first head | 7,259 transitive actions, plus 233 transitive-normal pairs at degrees 2,4,8. |
-| Relative ternary equality and stability | All normal pairs in transitive degrees 6,9,12,18: 20,628 records. The c=1 degree-6/12/18 portion has 20,410 pairs; degree 9 adds 218. |
-| Primitive relative head | 945 normal pairs in the 253 primitive actions through degree 33; this contains the earlier 2/9 and stability ranges. |
-| Primitive composition | 336 actions through degree 44, plus four primitive degree-54 actions needed by the minimal-block argument. |
-| First c=1 acceptance | Eleven actual structural witnesses; their high normal pairs are retained in the same rank records. |
-| Nonsoluble degree-18 top | 91 actual semiregular witnesses and the same 521 normal-pair records. |
-| Nonaffine primitive compression | Degrees 5–29: 116 simple-socle certificates; the four nonsimple-socle cases keep their separate analytic treatment. |
-| Nonsoluble affine exceptions | Thirteen actions at degrees 8,16,27, with actual stabilizer composition chains. |
+| Theorem S3.1 | The 7,259 transitive groups of the degrees listed there, and 233 pairs with a transitive normal subgroup in degrees 2, 4 and 8. |
+| Relative 3-ranks of transitive groups (Theorems S3.4 and S3.5) | All 20,628 pairs $(U,N)$ in transitive degrees 6, 9, 12 and 18: 20,410 in degrees 6, 12 and 18, and 218 in degree 9. |
+| Relative 3-ranks of primitive groups (Lemma S3.3) | 945 pairs for the 253 primitive groups of degree at most 33. |
+| Composition factors of order three (Lemma S3.3) | The 336 primitive groups of degree at most 44, and four primitive groups of degree 54. |
+| Lemma S14.3 | Witnesses for eleven actions; their normal subgroups are among the pairs above. |
+| Theorem S9.9 | 91 permutations of order three without fixed points, and the same 521 pairs. |
+| Theorem S5.2 | The 116 primitive groups of degrees 5–29 with simple nonabelian socle; the four groups with socle a product of two or more simple groups are treated in the paper. |
+| Theorem S6.7 | Thirteen nonsoluble affine groups of degrees 8, 16 and 27, with composition series of their point stabilizers. |
 
-Rows overlap mathematically. Their counts must not be added as disjoint
-physical subgroup families. No larger exploratory catalogue ranges or unused
-minimal-degree optimizations are required by this package.
+The rows overlap, so their counts must not be added as if they were separate
+families of subgroups.
 
-The committed [dataset](../../certificates/data/primitive_rank.jsonl.gz) contains
-7,599 action records and 21,806 literal normals, plus its header and footer.
-Complete replay checks 908 primitive composition factors and 322,693 assertions.
-The negative control suite rejects nine altered certificates. These are checks
-of the stated finite input package, with the classification and GAP trust
-boundary documented in the schema.
+The [data](../../certificates/data/primitive_rank.jsonl.gz) contain 7,599
+actions and 21,806 normal subgroups, with a header and a footer. A complete check
+verifies 908 composition factors with 322,693 assertions, and the controls
+reject nine altered inputs. The check relies on the published classifications
+and on GAP, as stated in the format description.

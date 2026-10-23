@@ -1,31 +1,33 @@
-# Six-pair action certificates
+# Six blocks of size two
 
-From the publication repository root, with Python 3.9+ and GAP:
+These data are not used by the paper (Proposition S12.12 uses the uniform bound
+of Proposition S12.11); they remain as an independent check. From the
+repository root, with Python 3.9 or later and GAP:
 
 ```sh
 python3 computations/gap/run_six_block.py verify
 ```
 
-Use `--gap-command 'sage --gap'` before `verify` if GAP is supplied by Sage.
-The default timeout is 7,200 seconds; `--timeout` also precedes the mode.
-The [schema](../../certificates/schema/six_block.md) gives the full mathematical
-scope and both coverage arguments.
+Put `--gap-command 'sage --gap'` before `verify` if GAP comes with Sage. The
+default timeout is 7,200 seconds; `--timeout` also goes before the mode. The
+[format](../../certificates/schema/six_block.md) gives the scope and both
+completeness arguments.
 
-The supplied data have 56 S6 subgroup classes, 2,825 binary subspaces,
-112 top/module interfaces,224 block certificates,182 physical actions and
-2,476 literal normal records. The verifier reconstructs every retained
-conjugator, normal join, character cover and exceptional quotient map.
-It does not call a group catalogue, `NormalSubgroups`, `AllSubgroups`,
+The data contain 56 classes of subgroups of $S_6$, 2,825 subspaces over
+$\mathbb F_2$, 112 pairs of a top and an invariant subspace, 224 certificates
+for blocks, 182 actions and 2,476 normal subgroups. The checker reconstructs
+every conjugating permutation, join, tuple of characters and map onto a model.
+It does not call a group library, `NormalSubgroups`, `AllSubgroups`,
 `ConjugacyClassesSubgroups` or `ComplementClassesRepresentatives`.
 
-To generate and independently check a candidate:
+To produce and check new data:
 
 ```sh
 python3 computations/gap/run_six_block.py export --output candidate_six_block.json.gz
 python3 computations/gap/run_six_block.py verify --input candidate_six_block.json.gz
 ```
 
-The producer may use subgroup and complement enumeration. The verifier uses
-explicit closure witnesses and independent relator cocycle dimensions for
-completeness. Candidate generation is not a verification verdict. Existing
-outputs require `--force`. Data and code use no research-workspace inputs.
+The producer may enumerate subgroups and complements. The checker uses explicit
+closure witnesses and computes the dimensions of the cocycle spaces from the
+relations, so producing data is not a check. An existing output needs
+`--force`. Only files in the repository are used.

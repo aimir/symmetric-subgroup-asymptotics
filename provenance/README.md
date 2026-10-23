@@ -1,24 +1,23 @@
-# Proof dependencies and reproducibility
+# Sources and dependencies
 
-The [literature reference](LITERATURE.md) states published mathematical inputs,
-their source locators and applications. The
-[mathematical dependency graph](claims.json) records the precise premise edges
-and scopes, while the [blueprint](../docs/blueprint/README.md) explains them.
-An edge is an implication dependency, not a proof certificate. Provenance
-records connect:
+This directory records where the inputs of the proof come from.
 
-* Exact theorem statements and dependencies, with the mathematical and
-  finite inputs they consume.
-* Precisely stated published mathematical inputs and primary references.
-* Certificate schemas, generator/verifier versions, commands and input/output
-  digests needed to reproduce the final computational claims.
+* [LITERATURE.md](LITERATURE.md) lists the published results used, with their
+  statements, locations in the cited papers, uses in the paper and status in
+  the Lean proof.
+* [claims.json](claims.json) lists the components of the proof and the
+  declared dependencies between them; the identifiers are explained in the
+  [proof map](../docs/blueprint/README.md#components). A dependency records
+  that one statement is used to prove another; it is not a proof.
+* [CFSG_SOURCE.md](CFSG_SOURCE.md) and the directory `CFSG/` record the source
+  and licences of the statement of the classification of finite simple groups
+  used by the Lean project.
 
-Reproduction commands use a clean checkout and documented dependencies,
-without requiring the original research workspace.
-
-The [finite witness manifest](../certificates/manifests/finite_witnesses.json)
-binds the selected binary, carrier, nonbinary, rank, pair-top and constructive
-block data, their schemas and checker sources. Its counts and digests
-identify the supplied artifacts; the documented replay checks, classification
-premises and mathematical coverage arguments determine their validity. See
-the [certificate inventory](../certificates/README.md) for each finite scope.
+The finite data, their schemas and the checking programs are listed, with
+their sizes and checksums, in
+[certificates/manifests/finite_witnesses.json](../certificates/manifests/finite_witnesses.json).
+The checksums identify the files; whether the data are correct and complete is
+established by the checks, the classifications they rely on and the
+completeness arguments in the schemas, as described in the
+[certificate inventory](../certificates/README.md). All commands work in a
+fresh clone with the documented software; nothing else is needed.
