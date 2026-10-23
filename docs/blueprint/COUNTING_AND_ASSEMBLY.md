@@ -82,15 +82,18 @@ and $\sum_b K(n,b) = O(2^{-a'n})$. The tools are the following.
   same $J$ to groups with faithful actions of degree $v$ can be encoded, $q$
   at a time, as one subgroup of $S_{b+qv}$. Hence
   $\sum_J Z_J(R)^q \le s_{b+qv}$.
-* **Transfer theorems** (Theorems 5.6–5.9). Suppose
-  $|\Epi(J, U/N)| \le D\,2^{\lambda b}\Phi(J)$ with
-  $\sum_J \Phi(J)^q \le s_{b+qv}$ and $g = w - v - 8\lambda > 0$. Then the
-  groups $J$ with $\Phi(J)$ below a threshold contribute an exponentially
-  small multiple of $A_b$. The others contribute $2^{-\Omega(n^2)}$, by the
-  moment bound and the Roney-Dougal–Tracey bound
-  $s_n \le 2^{n^2/16 + O(n^{3/2})}$. Theorem 5.9 handles actions of
-  unbounded degree. Its hypothesis on the total weight of the certificates of
-  each degree is verified in Section S1.
+* **Transfer theorems** (Theorems 5.6–5.9). Suppose that $U$ has even
+  degree $w$, that $|\Epi(J, U/N)| \le D\,2^{\lambda b}\Phi(J)$ with
+  $\sum_J \Phi(J)^q \le s_{b+qv}$, and that $g = w - v - 8\lambda > 0$
+  (Theorem 5.6). Then the groups $J$ with $\Phi(J)$ below a threshold
+  contribute an exponentially small multiple of $A_b$. The others contribute
+  $2^{-\Omega(n^2)}$, by the moment bound and the Roney-Dougal–Tracey bound
+  $s_n \le 2^{n^2/16 + O(n^{3/2})}$. The first-moment version,
+  Proposition 5.7, also needs even $w$. Theorems 5.8 and 5.9 state their
+  conditions with $\bar w = 2\lfloor w/2\rfloor$ in place of $w$, so they
+  apply in odd degree as well. Theorem 5.9 handles actions of unbounded
+  degree; its hypothesis on the total weight of the certificates of each
+  degree is verified in Section S1.
 
 ## Assembly (ASM-MAIN, THM-MAIN)
 

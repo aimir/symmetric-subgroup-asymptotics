@@ -323,15 +323,23 @@ in the proof of Lemma~\ref{lem:two-eight-blocks},
 Lemma~\ref{lem:extension-normal-generators} gives $z_2(T)\leq3$.
 
 For $M$, choose a Sylow $3$-subgroup
-$P$ of the block kernel, hence of $T$. Frattini's argument makes
-$N_T(P)$ transitive on the two blocks. At a point fixed by $P$,
+$P$ of the block kernel, hence of $T$. At a point fixed by $P$,
 the stabilizer epimorphism maps $P$ onto a Sylow three of the
 local $C_3$ or $S_3$, and the faithful $\F_2$-plane has no fixed
-vector. Thus only moving $P$-orbits contribute. Every normalizer
-orbit meeting them has at least three points in each block, hence
-at least six points. There are at most two on sixteen points;
-the two-dimensional fibres give $\mu_T(M)\leq4$. Consequently
-$z_2(T)+\mu_T(M)\leq7$. The primitive case is
+vector. Thus only moving $P$-orbits contribute to $M^P$, each at most
+two dimensions. These orbits lie in the blocks and have length three,
+so each block of eight points contains at most two of them, and there
+are at most four. Frattini's argument makes $N_T(P)$ transitive on the
+two blocks, so some element of $N_T(P)$ exchanges them, and so does a
+suitable odd power of it, which is a $2$-element $g$. Then $g$ permutes
+the moving $P$-orbits without fixed orbits, hence in at most two
+cycles. A $g$-fixed vector of $M^P$ is determined by its components on
+one orbit of each cycle, so each cycle contributes at most two
+dimensions to $(M^P)^g$, and the bound for cyclic operators above gives
+\[
+ \mu_T(M)\leq\dim(M^P)^g\leq4.
+\]
+Consequently $z_2(T)+\mu_T(M)\leq7$. The primitive case is
 Lemma~\ref{lem:finite-zero-frames}(iii).
 
 These cases cover all $T$: a primitive $2$-group has prime degree, so the

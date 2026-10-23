@@ -72,16 +72,17 @@ The proof (Section S18) splits by orbit length.
   (Lemma S18.2), which is small enough to sum over (Theorem S18.4).
 * **Length 32.** Theorem S18.1 chooses the subspace $C$ together with a
   permutation representation of $B$ of degree 8 or 16, so that $g \ge 2$.
-* **Length at most 16.** For every transitive 2-group of degree at most 16
+* **Length at most 16.** Let $\mathcal A$ be the list of the critical
+  actions, regular $C_4$, and twelve exceptional actions of degrees 8 and
+  16. For every transitive 2-group of degree at most 16 outside $\mathcal A$
   and every normal subgroup, a computer check finds one of four
   certificates (Lemma S18.7). The completeness of the check is
   Lemma S18.5: every transitive 2-group is reached from a Sylow subgroup by
   transitive subgroups of index two, and every normal subgroup from the
   trivial one by central extensions of order two. Three of the certificates
   give transfer estimates by the first-moment argument of Proposition 5.7.
-  The fourth replaces the orbit by a subdirect product of actions in the list
-  $\mathcal A$: the critical actions, regular $C_4$, and twelve exceptional
-  actions of degrees 8 and 16.
+  The fourth replaces the orbit by a subdirect product of actions in
+  $\mathcal A$.
 * **The joint count.** The subgroups all of whose orbit actions lie in
   $\mathcal A$, with a noncritical orbit, have normalized number
   $2^{-\Omega(k)}$ (Theorem S20.15). Proposition S19.1 reconstructs a
