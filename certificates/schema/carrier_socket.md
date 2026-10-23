@@ -4,7 +4,7 @@
 
 [`carrier_socket.json`](../data/carrier_socket.json) records invariants of the
 twelve exceptional actions, which are needed when a group is attached to
-critical orbits and orbits with action $C_4$ (Sections S16 and S21). Each
+critical orbits and orbits with action $C_4$ (Sections S15 and S20). Each
 action is identified with the corresponding action of
 [`base_alphabet.json`](../data/base_alphabet.json). For a finite 2-group $G$
 put

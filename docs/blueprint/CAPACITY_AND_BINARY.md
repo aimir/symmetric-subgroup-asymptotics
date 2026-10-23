@@ -51,7 +51,9 @@ with $g \ge s/48$ (Corollary 7.1).
 Each case verifies the hypotheses of a transfer theorem for every normal
 subgroup. For bounded degree there are finitely many actions. For unbounded
 degree, Section S1 bounds the total weight of the certificates of each
-degree, as required by Theorem 5.9.
+degree, as required by Theorem 5.9. Each subgroup is counted once, through an
+orbit whose action is outside the list (Section S1.1); an orbit with the
+natural action of $C_3$ or $A_4$ is never the chosen one.
 
 ## Orbits that are 2-groups (BIN-LARGE, FIN-MENU, BIN-SMALL, BIN-MIX, BIN-TRANSPORT, BIN-ERROR)
 
@@ -61,19 +63,19 @@ without fixed points that have a noncritical orbit:
 $$E_k \le \eta_B(k) + \sum_{b<2k} K_B(k,b) A_b,
 \qquad \eta_B(k) + \sum_b K_B(k,b) = O(2^{-ak}).$$
 
-The proof (Section S19) splits by orbit length.
+The proof (Section S18) splits by orbit length.
 
 * **Length at least 64.** The 2-group version of the section bound gives
   $2\dim C + 4\dim(A/C)^B \le 15s/16$ for $s \ge 32$ blocks
-  (Theorems S18.4, S18.5 and Lemma S19.3). The number of transitive 2-groups
+  (Theorems S17.4, S17.5 and Lemma S18.3). The number of transitive 2-groups
   of degree $w$ and of their normal subgroups is $2^{O(w^2/\sqrt{\log w})}$
-  (Lemma S19.2), which is small enough to sum over (Theorem S19.4).
-* **Length 32.** Theorem S19.1 chooses the subspace $C$ together with a
+  (Lemma S18.2), which is small enough to sum over (Theorem S18.4).
+* **Length 32.** Theorem S18.1 chooses the subspace $C$ together with a
   permutation representation of $B$ of degree 8 or 16, so that $g \ge 2$.
 * **Length at most 16.** For every transitive 2-group of degree at most 16
   and every normal subgroup, a computer check finds one of four
-  certificates (Lemma S19.7). The completeness of the check is
-  Lemma S19.5: every transitive 2-group is reached from a Sylow subgroup by
+  certificates (Lemma S18.7). The completeness of the check is
+  Lemma S18.5: every transitive 2-group is reached from a Sylow subgroup by
   transitive subgroups of index two, and every normal subgroup from the
   trivial one by central extensions of order two. Three of the certificates
   give transfer estimates by the first-moment argument of Proposition 5.7.
@@ -82,8 +84,8 @@ The proof (Section S19) splits by orbit length.
   actions of degrees 8 and 16.
 * **The joint count.** The subgroups all of whose orbit actions lie in
   $\mathcal A$, with a noncritical orbit, have normalized number
-  $2^{-\Omega(k)}$ (Theorem S21.15). Proposition S20.1 reconstructs a
+  $2^{-\Omega(k)}$ (Theorem S20.15). Proposition S19.1 reconstructs a
   subgroup from its replaced version, and the extra data needed for this cost
   at most $(2k+2)^{20C}$, where $C$ is the noncritical half-support
-  (Proposition S20.2). The profile bounds of Theorem S21.15 absorb this
+  (Proposition S19.2). The profile bounds of Theorem S20.15 absorb this
   factor.

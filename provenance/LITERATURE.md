@@ -26,15 +26,15 @@ arXiv version given.
 
 | ID | Result | Paper | Lean |
 |---|---|---|---|
-| LIT-AG | Aschbacher–Guralnick: generation by a soluble subgroup and one element | S15, A.3 | hypothesis |
+| LIT-AG | Aschbacher–Guralnick: generation by a soluble subgroup and one element | S14, A.3 | hypothesis |
 | LIT-MCIVER-NEUMANN | Subgroups of $S_s$ other than $S_3$ need at most $\lfloor s/2\rfloor$ generators | A.3 | hypothesis |
-| LIT-TRACEY-MODULE | Tracey (2018): generators of transitive groups and of submodules of induced modules | 1, 3, 6, S3, S4, S7, S15 | Theorem 1.1(1) and Corollary 3.12 are hypotheses; the rest is proved |
-| LIT-TRANSITIVE-COUNT | Lucchini–Menegazzo–Morigi: the number of transitive subgroups of $S_n$ | S1, S6, S15 | hypothesis |
+| LIT-TRACEY-MODULE | Tracey (2018): generators of transitive groups and of submodules of induced modules | 1, 3, 6, S3, S4, S7, S14 | Theorem 1.1(1) and Corollary 3.12 are hypotheses; the rest is proved |
+| LIT-TRANSITIVE-COUNT | Lucchini–Menegazzo–Morigi: the number of transitive subgroups of $S_n$ | S1, S6, S14 | hypothesis |
 | LIT-CLASSES | Garonzi–Maróti: $k(J)\le 5^{(b-1)/3}$ for $J\le S_b$ | S2 | hypothesis |
 | LIT-SIMPLE-INDEX | Ballester-Bolinches–Esteban-Romero–Jiménez-Seral: $\ell^2<\lvert S\rvert$ and $\lvert\mathrm{Out}(S)\rvert\le 3\log\ell$ | S3, S5, S6 | hypothesis |
-| LIT-RDT | Roney-Dougal–Tracey (2025): the bound $s_n\le 2^{n^2/16+O(n^{3/2})}$ and results on 2-groups | 1–3, 5, S2, S9, S12, S15, S17, S19, S25, S26 | proved or not needed |
-| LIT-KP | Kovács–Praeger: abelian quotients of permutation groups | 1, 3, S14, S17 | proved |
-| LIT-NILPOTENT-CLASSES | Maróti: $k(P)\le (38/25)^b$ for nilpotent $P\le S_b$ | S2, S19 | proved |
+| LIT-RDT | Roney-Dougal–Tracey (2025): the bound $s_n\le 2^{n^2/16+O(n^{3/2})}$ and results on 2-groups | 1–3, 5, S2, S9, S12, S14, S16, S18, S24, S25 | proved or not needed |
+| LIT-KP | Kovács–Praeger: abelian quotients of permutation groups | 1, 3, S16 | proved |
+| LIT-NILPOTENT-CLASSES | Maróti: $k(P)\le (38/25)^b$ for nilpotent $P\le S_b$ | S2, S18 | proved |
 | LIT-ORDER-COUNT | Fusari–Spiga: the number of subgroups of a finite group | — | proved (the needed bound) |
 | LIT-TRACEY-SHARP | Tracey (2021): $d(G)\le\lfloor\sqrt3\,n/(2\sqrt{\log n})\rfloor$ for transitive $G$ | S3 | not needed |
 | LIT-PRIM-GEN | Holt–Roney-Dougal: generators of permutation groups | S6 | not needed |
@@ -43,7 +43,7 @@ arXiv version given.
 | LIT-PGL2FIVE | $\mathrm{PGL}_2(5)\cong S_5$ | S6 | proved |
 | LIT-CLASSICAL-PSL3 | $\mathrm{PSL}_3(F)$ is simple | S6, S8 | proved |
 | LIT-ZMUD | Žmud′: faithful tuples of irreducible representations | — | proved |
-| LIT-CLIFFORD | Clifford's theorem over an arbitrary field | S2, S6, S15 | proved |
+| LIT-CLIFFORD | Clifford's theorem over an arbitrary field | S2, S6, S14 | proved |
 | LIT-TRANSITIVE-CATALOGUE | Classifications of transitive groups of small degree | S3, S11, A | not needed |
 | LIT-PRIMITIVE-CATALOGUES | Classifications of primitive groups of small degree | S3, S5, S6, S11–S13, A | not needed |
 
@@ -58,7 +58,7 @@ J. Algebra 77 (1982), 189–201. Every finite group $G$ has a soluble subgroup
 $K$ and an element $x$ with $G=\langle K,x\rangle$. This is Theorem 8.4, p.32,
 of LIT-RDT, which cites it as reference [1].
 
-* Paper: the proof of Theorem S15.1 (through LIT-RDT), and Appendix A.3.
+* Paper: the proof of Theorem S14.1 (through LIT-RDT), and Appendix A.3.
 * Lean: hypothesis `hAG : PublishedAschbacherGuralnickSolubleGeneration`. The
   additional field used by the marked encoding, that the ambient group is
   recovered from the generators, is proved
@@ -117,7 +117,7 @@ Numbers and pages refer to the author manuscript. Four results are used.
 4. *Corollaries 4.26 and 4.27, pp.30–31.* If $[G:H]=s\ge2$, $\dim V=a$ and
    $M\le\mathrm{Ind}_H^GV$, then Corollary 4.27(iii) gives
    $d_G(M)\le\lceil4as/\sqrt{\log s}\rceil$, without any solubility
-   assumption. Paper: Sections S4, S7 and S15. Lean: proved, as a consequence
+   assumption. Paper: Sections S4, S7 and S14. Lean: proved, as a consequence
    of item 3.
 
 The paper also cites Lemma 5.8, pp.35–36, for a related wreath-product
@@ -140,12 +140,12 @@ for an absolute constant $C$ and $n\ge2$. This statement, for subgroups rather
 than conjugacy classes, is taken from the introduction of LIT-RDT, p.2, which
 attributes it to this paper.
 
-* Paper: Sections S1, S6 and S15.
+* Paper: Sections S1, S6 and S14.
 * Lean: hypothesis `hLMM : LucchiniMenegazzoMorigiTransitiveCountInput`, in
   the weaker form that the number is $2^{o(n^2)}$. It is used to sum over the
   transitive actions that are not 2-groups, as in Section S1
   (`Non2PreE7MenuMassAggregation.lean`). The Lean proof of the moment bound of
-  Section S15 does not use it: it constructs at most
+  Section S14 does not use it: it constructs at most
   $2^{4096\,b\log(b+2)^4}$ soluble subgroups of $S_b$ such that every soluble
   subgroup lies in one of them (`CFSGSolubleWreathContainersRate.lean`).
 
@@ -186,20 +186,20 @@ to version 1.
 
 | Locator | Statement | Paper | Lean |
 |---|---|---|---|
-| Theorem 1, p.1 | $s_n\le2^{n^2/16+Bn^{3/2}}$ for $n>1$, with $B$ absolute | 1–3, 5, S9, S12, S15, S17, S19, S25, S26 | proved from LIT-AG (`ordinarySubgroupUpper_of_soluble_generation`) |
-| Theorem 2.8, p.6 | If $G\le S_n$ is not perfect, some prime $p$ dividing $\lvert G/G'\rvert$ has $\lvert G/G'\rvert\le p^{n/p}$; a $p$-subgroup $P\le S_n$ has $d(P)\le\lfloor n/p\rfloor$ | S2, S12, S15 | proved (`abelian_pQuotient_card_le`) |
-| Lemma 2.7 | Gridded Sylow actions and the maximal transitive nilpotent subgroup containing a given one | S15 | not a hypothesis |
-| Theorem 3.10 and its proof, p.9, with Lemma 3.6 | Counting subdirect products of $p$-groups by normal-subgroup tableaux: under condition (3.1), $\log_p\lvert\mathrm{Subdir}(U)\rvert\le\sum_{j<i}(c_i-c_j)n_jd_i$ | S15 | not a hypothesis |
-| Theorem 4.6, pp.12–13 | A bound $\lvert\mathrm{Epi}(G,Q)\rvert\le\kappa_3d(G)^{\kappa_4}\lvert C_Q(F)\rvert^{d(G)}\lvert[F,Q]\rvert^{d_N}$ for $p$-groups with factors of bounded order and $F\trianglelefteq Q$ | S15 | proved (`rdtTheorem46BinaryInput_proved`) |
-| Definition 5.1, Proposition 5.3, pp.14–16 | Normal subgroups $N$ of a transitive 2-group of degree $n$ with $d_G(N)>n/4$ occur only for $n\le32$, with excess at most two, and are listed | S15 | proved (`publishedProposition53Binary_proved`) |
-| Theorem 5.5, pp.17–18 | Normal generators of subgroups of subdirect products of 2-groups: $d_G(N)\le3x/8+y/2$, improved to $5x/16+y/2$ and $x/4+y/2$ under conditions on excess | S15 | proved from Proposition 5.3 (`publishedTheorem55Binary_of_proposition53`) |
-| Theorem 5.7, pp.18–19 | For a nonabelian quotient $Q$ of such a group there is $F\trianglelefteq Q$ with $\log\lvert[F,Q]\rvert+e\log\lvert C_Q(F)\rvert\le n/2$ and $\log\lvert C_Q(F)\rvert\le n/4$, where $e=3,1,5/4$ in the three cases | S15 | proved (`publishedTheorem57Binary_proved`) |
-| Proposition 6.2, p.21 | A soluble $G\le S_n$ whose nontrivial orbits have length at least $m\ge2$ has $d(G)\le\zeta n/\sqrt{\log m}$ | — | proved (`CFSGSolubleOrbitFinal`); the paper proves the variant Lemma S15.3 |
-| Theorem 7, p.3 (proved using Theorem 8.4) | A finite soluble group is generated by a nilpotent subgroup and at most $4\,\mathrm{sl}(G)\sqrt{\mathrm{ma}(G)}$ further elements | — | not needed: the paper and Lean prove the weaker Lemma S15.4 (`bounded_nilpotent_core_generation`) |
-| Theorem 8.4, p.32 | LIT-AG | S15 | hypothesis |
+| Theorem 1, p.1 | $s_n\le2^{n^2/16+Bn^{3/2}}$ for $n>1$, with $B$ absolute | 1–3, 5, S9, S12, S14, S16, S18, S24, S25 | proved from LIT-AG (`ordinarySubgroupUpper_of_soluble_generation`) |
+| Theorem 2.8, p.6 | If $G\le S_n$ is not perfect, some prime $p$ dividing $\lvert G/G'\rvert$ has $\lvert G/G'\rvert\le p^{n/p}$; a $p$-subgroup $P\le S_n$ has $d(P)\le\lfloor n/p\rfloor$ | S2, S12, S14 | proved (`abelian_pQuotient_card_le`) |
+| Lemma 2.7 | Gridded Sylow actions and the maximal transitive nilpotent subgroup containing a given one | S14 | not a hypothesis |
+| Theorem 3.10 and its proof, p.9, with Lemma 3.6 | Counting subdirect products of $p$-groups by normal-subgroup tableaux: under condition (3.1), $\log_p\lvert\mathrm{Subdir}(U)\rvert\le\sum_{j<i}(c_i-c_j)n_jd_i$ | S14 | not a hypothesis |
+| Theorem 4.6, pp.12–13 | A bound $\lvert\mathrm{Epi}(G,Q)\rvert\le\kappa_3d(G)^{\kappa_4}\lvert C_Q(F)\rvert^{d(G)}\lvert[F,Q]\rvert^{d_N}$ for $p$-groups with factors of bounded order and $F\trianglelefteq Q$ | S14 | proved (`rdtTheorem46BinaryInput_proved`) |
+| Definition 5.1, Proposition 5.3, pp.14–16 | Normal subgroups $N$ of a transitive 2-group of degree $n$ with $d_G(N)>n/4$ occur only for $n\le32$, with excess at most two, and are listed | S14 | proved (`publishedProposition53Binary_proved`) |
+| Theorem 5.5, pp.17–18 | Normal generators of subgroups of subdirect products of 2-groups: $d_G(N)\le3x/8+y/2$, improved to $5x/16+y/2$ and $x/4+y/2$ under conditions on excess | S14 | proved from Proposition 5.3 (`publishedTheorem55Binary_of_proposition53`) |
+| Theorem 5.7, pp.18–19 | For a nonabelian quotient $Q$ of such a group there is $F\trianglelefteq Q$ with $\log\lvert[F,Q]\rvert+e\log\lvert C_Q(F)\rvert\le n/2$ and $\log\lvert C_Q(F)\rvert\le n/4$, where $e=3,1,5/4$ in the three cases | S14 | proved (`publishedTheorem57Binary_proved`) |
+| Proposition 6.2, p.21 | A soluble $G\le S_n$ whose nontrivial orbits have length at least $m\ge2$ has $d(G)\le\zeta n/\sqrt{\log m}$ | — | proved (`CFSGSolubleOrbitFinal`); the paper proves the variant Lemma S14.3 |
+| Theorem 7, p.3 (proved using Theorem 8.4) | A finite soluble group is generated by a nilpotent subgroup and at most $4\,\mathrm{sl}(G)\sqrt{\mathrm{ma}(G)}$ further elements | — | not needed: the paper and Lean prove the weaker Lemma S14.4 (`bounded_nilpotent_core_generation`) |
+| Theorem 8.4, p.32 | LIT-AG | S14 | hypothesis |
 | Lemma 8.5, p.33 | Soluble subdirect products have socle length at most the largest socle length of a factor | — | proved (`publishedSolubleSubdirectHeight`) |
 | Theorem 8.6, p.34 | (i) maximal transitive soluble subgroups of $S_n$ lie in at most $2^{3(\log n)^3+2\log n}$ conjugacy classes; (ii) a soluble $G\le S_n$ has $\lvert G\rvert\le24^{n/3}$ | — | (i) not needed; (ii) proved (`ElementaryDixonOrderWithoutCatalogue.lean`) |
-| Proposition 7.4 | Subdirect products of 2-groups of bounded degree | S15 | not a hypothesis |
+| Proposition 7.4 | Subdirect products of 2-groups of bounded degree | S14 | not a hypothesis |
 
 The paper uses Theorem 1 to bound the contribution of exceptional groups
 $J$ in the transfer theorems and in several sections of the supplement. Its
@@ -218,7 +218,7 @@ degree 8, $\mathrm{AGL}_1(3)$ and $\mathrm{AGL}_1(5)$; and $\mathrm{AGL}_1(p+1)$
 when $p+1$ is a power of two. In particular every abelian quotient of a
 subgroup of $S_n$ has order at most $3^{n/3}$.
 
-* Paper: Sections 1, 3, S14 and S17. The list of the cases of equality for
+* Paper: Sections 1, 3 and S16. The list of the cases of equality for
   elementary abelian 2-quotients, with their normalizers, is derived in the
   paper; it is not stated in the cited theorem. The weaker bound of LIT-RDT,
   Theorem 2.8, does not suffice here.
@@ -230,7 +230,7 @@ number of conjugacy classes of a permutation group*, J. Group Theory 8 (2005),
 [author PDF](https://users.renyi.hu/~maroti/conj4.pdf). Theorem 1.5, p.2:
 $k(P)\le(38/25)^b$ for nilpotent $P\le S_b$.
 
-* Paper: Sections S2 and S19, applied to a Sylow subgroup of a permutation
+* Paper: Sections S2 and S18, applied to a Sylow subgroup of a permutation
   group. A quotient group does not inherit the degree of a faithful
   permutation action, so the bound is applied to subgroups only.
 * Lean: proved (`nilpotentConjugacyClassInput`).
@@ -349,7 +349,7 @@ Theory of Finite Groups and Associative Algebras*, Theorem 49.7, and G. Tracey,
 [PhD thesis](https://wrap.warwick.ac.uk/id/eprint/97251/1/WRAP_Theses_Tracey_2017.pdf)
 (Warwick, 2017), Theorem 2.3.1(i),(ii) and Remark 2.3.4, p.14.
 
-* Paper: Sections S2, S6 and S15.
+* Paper: Sections S2, S6 and S14.
 * Lean: proved over every field (`CliffordRawRestriction.proved`, in
   `CliffordRestriction.lean`), from six FormaTheoria modules at revision
   `96b2a02085dc678f3e0a97b334c31ada599c55fd` of

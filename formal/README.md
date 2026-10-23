@@ -149,7 +149,7 @@ together with Maróti's bound for nilpotent groups. Full references are in
 [provenance/LITERATURE.md](../provenance/LITERATURE.md).
 
 None of the hypotheses mentions a list of groups, a bound specific to this
-project, the moment bound of Section S15, or any of the targets. No
+project, the moment bound of Section S14, or any of the targets. No
 classification of primitive or transitive groups is a hypothesis. The
 hypotheses do not include the bound $s_n\le2^{n^2/16+O(n^{3/2})}$ of RDT,
 which is proved from `hAG`, the composition-length bound of GPRV, the bound
@@ -202,13 +202,13 @@ that the Lean proof avoids. The main replacements:
   than $C$ number at most $2^{b^2/16+A_Cb\log(b+2)}$. A constructed family of
   $2^{O(b\log^4(b+2))}$ soluble subgroups of $S_b$, such that every soluble
   subgroup lies in one of them, and the generator bound for large orbits
-  (Lemma S15.3) complete the proof
+  (Lemma S14.3) complete the proof
   ([`CFSGOrdinarySubgroupUpperFromSoluble`](SymmetricSubgroupAsymptotics/CFSGOrdinarySubgroupUpperFromSoluble.lean)).
 * **Generators for soluble groups with large orbits** (RDT Proposition 6.2):
-  proved as in Lemma S15.3, with constant 1280, from bounds on the order and
+  proved as in Lemma S14.3, with constant 1280, from bounds on the order and
   rank of soluble primitive groups
   ([`CFSGSolubleOrbitFinal`](SymmetricSubgroupAsymptotics/CFSGSolubleOrbitFinal.lean)).
-* **Nilpotent supplements** (RDT Theorem 7): replaced by Lemma S15.4. A finite
+* **Nilpotent supplements** (RDT Theorem 7): replaced by Lemma S14.4. A finite
   soluble group of socle length at most $L$, whose subgroups have chief
   factors of order at most $B$ and whose abelian sections have at most $M$
   prime factors, has a nilpotent subgroup that together with
@@ -242,7 +242,7 @@ that the Lean proof avoids. The main replacements:
   ([`CFSGPrimitiveRelativeThreeHeadTail`](SymmetricSubgroupAsymptotics/CFSGPrimitiveRelativeThreeHeadTail.lean)),
   instead of the bound of HRD. The proof uses the bound away from degrees 10
   and 12, and treats the primitive groups of these degrees with nonabelian
-  socle separately in the count of Section S14
+  socle separately
   ([`MarkedMomentComponentExhaustionWithoutCatalogue`](SymmetricSubgroupAsymptotics/MarkedMomentComponentExhaustionWithoutCatalogue.lean));
   the case of degree 18 uses
   [`DegreeEighteenHeadFromActualSmallConsumers`](SymmetricSubgroupAsymptotics/DegreeEighteenHeadFromActualSmallConsumers.lean).
@@ -296,7 +296,7 @@ The final theorem is assembled in four steps.
    for every transitive action, keeping its normal subgroups, its module
    structure, its weight $|N(U)|^{-1}$ and its quotient maps.
 3. The transfer theorems, the sums over lists of actions, the rank bounds for
-   2-groups and the moment bound of Section S15 give the bound for the
+   2-groups and the moment bound of Section S14 give the bound for the
    remainder and the recurrence of Theorem 10.1.
 4. The count of critical subgroups and the recurrence prove T1. The
    saddle-point and elementary transfers then give `AllTargets`.
@@ -313,7 +313,7 @@ The final theorem is assembled in four steps.
 | Blocks of size two | [PrimitiveAffineDegreeTwoClosedSourceAssembly](SymmetricSubgroupAsymptotics/PrimitiveAffineDegreeTwoClosedSourceAssembly.lean), [DegreeSixteenCompleteGeometricSource](SymmetricSubgroupAsymptotics/DegreeSixteenCompleteGeometricSource.lean) | Actions with blocks of size two; the second module supplies the case of sixteen blocks. |
 | Lists for blocks of size two | [PrimitiveAffineDegreeTwoTwelveJointComplete](SymmetricSubgroupAsymptotics/PrimitiveAffineDegreeTwoTwelveJointComplete.lean), [SixPairActualCompleteRepresentativeSource](SymmetricSubgroupAsymptotics/SixPairActualCompleteRepresentativeSource.lean), [PairedEightActualRepresentativeSource](SymmetricSubgroupAsymptotics/PairedEightActualRepresentativeSource.lean) | Every entry of the joint list, and uniform arguments for six and eight blocks, without lists of 182 or 527 actions. |
 | Blocks of size three and four | [PrimitiveAffineDegreeThreeConcreteSource](SymmetricSubgroupAsymptotics/PrimitiveAffineDegreeThreeConcreteSource.lean), [PrimitiveAffineDegreeFourPublishedResidueSource](SymmetricSubgroupAsymptotics/PrimitiveAffineDegreeFourPublishedResidueSource.lean) | The other small blocks. |
-| Moment bound | [MarkedC4RDTAssembly](SymmetricSubgroupAsymptotics/MarkedC4RDTAssembly.lean), [MarkedC4PublishedBoundedWordReduction](SymmetricSubgroupAsymptotics/MarkedC4PublishedBoundedWordReduction.lean) | The moment bound of Section S15, from results about permutation groups that do not mention homomorphisms to $C_4$. |
+| Moment bound | [MarkedC4RDTAssembly](SymmetricSubgroupAsymptotics/MarkedC4RDTAssembly.lean), [MarkedC4PublishedBoundedWordReduction](SymmetricSubgroupAsymptotics/MarkedC4PublishedBoundedWordReduction.lean) | The moment bound of Section S14, from results about permutation groups that do not mention homomorphisms to $C_4$. |
 
 Lower-level theorems keep hypotheses that the final assembly supplies. For
 example, `source_of_sixteenPairSource` takes data supplied by

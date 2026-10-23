@@ -21,20 +21,18 @@ With Python 3.9 or later:
 
 ```sh
 python3 computations/python/verify_degree16_quotient.py
-python3 computations/python/verify_c1_incidence.py
 python3 computations/python/verify_simultaneous_transport.py
 python3 computations/python/critical_coefficients.py --check --max-degree 24
 ```
 
-These four programs use only the standard library and work from any directory.
+These three programs use only the standard library and work from any directory.
 The first reads the committed JSON file by default and accepts another path;
-the next two build their finite inputs themselves.
+the second builds its finite inputs itself.
 
 | Program | What it checks, and what it does not |
 |---|---|
-| `verify_degree16_quotient.py` | The map of degree 16 in case (iv) of Lemma S19.7 is onto, with the stated kernel, subdirect image and invariants. It does not identify library labels or check a complete list. |
-| `verify_c1_incidence.py` | 238 finite assertions for Section S14: the counts for $S_3$ and $S_4$, the counts of inverse complements, a shared construction for $A_4$ and $C_3$, and a nonsplit control with $C_9$. A regression test, not a proof of the count of Section S14. |
-| `verify_simultaneous_transport.py` | 979 finite assertions, including the multiplication of the actions: 36 reconstructions with three coordinates (Section S20) preserve one joint quotient and keep an orbit with action $C_4$. It does not check the bound for the cost of the reconstruction in the asymptotic count. |
+| `verify_degree16_quotient.py` | The map of degree 16 in case (iv) of Lemma S18.7 is onto, with the stated kernel, subdirect image and invariants. It does not identify library labels or check a complete list. |
+| `verify_simultaneous_transport.py` | 979 finite assertions, including the multiplication of the actions: 36 reconstructions with three coordinates (Section S19) preserve one joint quotient and keep an orbit with action $C_4$. It does not check the bound for the cost of the reconstruction in the asymptotic count. |
 | `critical_coefficients.py --check` | The recurrence for the coefficients $c_m$ agrees with the separate sum over orbit types up to rank 20, and the recurrence for $G_m$ with the product formula. It prints a CSV table of $L_n$, not of the actual numbers $s_n$. |
 
 ## Transitive 2-groups of degree at most 16
@@ -45,7 +43,7 @@ python3 computations/gap/finite_menu.py verify
 
 This checks every transitive 2-group of degree 2, 4, 8 and 16, every normal
 subgroup of the actions outside the list $\mathcal A$, the certificates of
-Lemma S19.7 and all normalizers. The list of actions is complete by closure
+Lemma S18.7 and all normalizers. The list of actions is complete by closure
 under transitive subgroups of index two, starting from a Sylow subgroup, and
 the lists of normal subgroups by closure under central extensions of order two.
 The checker uses no library and does not call `NormalSubgroups`. See
@@ -58,9 +56,9 @@ python3 computations/python/verify_carrier_transitions.py
 python3 computations/gap/run_carrier_checks.py
 ```
 
-These check the 14,008 normal subgroups of the masters of Section S21 with
+These check the 14,008 normal subgroups of the masters of Section S20 with
 their rows and the completeness of the lists, the seven maps from masters, the
-reduction of Section S22 and the two rational certificates for the quadratic
+reduction of Section S21 and the two rational certificates for the quadratic
 inequality ([CARRIER_CHECKS.md](gap/CARRIER_CHECKS.md)). The group checks and
 the rational checks verify different hypotheses of the joint count; both are
 needed.
@@ -131,7 +129,7 @@ Section S11 and checks their conjugating permutations.
 python3 computations/gap/run_local_checks.py
 ```
 
-This checks the four maps of case (iv) of Lemma S19.7 with 454 assertions, and a
+This checks the four maps of case (iv) of Lemma S18.7 with 454 assertions, and a
 test of the moment count for orbits with action $C_3$ with 894 assertions. The
 default run uses only permutations and no library labels. The optional check of
 labels and the producer for the data of degree 8 are described in the

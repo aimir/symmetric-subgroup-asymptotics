@@ -1,7 +1,7 @@
 # The quotient map in degree 16
 
 [`degree16_quotient.json`](../data/degree16_quotient.json) contains the data
-for the last of the four pairs in case (iv) of Lemma S19.7: the action
+for the last of the four pairs in case (iv) of Lemma S18.7: the action
 $U=$ `16T1086`, a normal subgroup $N$ of order 4, and a map $\pi$ from $U$ onto a
 subgroup $P\le C_4\times D_8^3$. It is a JSON object with these fields:
 

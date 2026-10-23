@@ -1,6 +1,6 @@
 # Transitive 2-groups of degree at most 16
 
-These programs produce and check the data for Lemma S19.7: every transitive
+These programs produce and check the data for Lemma S18.7: every transitive
 2-group of degree 2, 4, 8 or 16 outside the 17 actions of the list
 $\mathcal A$, every normal subgroup of it, and a certificate for each pair.
 Normal subgroups with isomorphic quotients are separate records.

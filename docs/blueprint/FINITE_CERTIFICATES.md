@@ -4,9 +4,9 @@ This page explains what the finite computations for 2-groups of degree at most
 16 establish, and what they leave to the paper. The datasets themselves are
 described in [certificates/README.md](../../certificates/README.md).
 
-## What Lemma S19.7 claims
+## What Lemma S18.7 claims
 
-Lemma S19.7 is a statement about every transitive 2-group $U\le S_w$ with
+Lemma S18.7 is a statement about every transitive 2-group $U\le S_w$ with
 $w\in\{2,4,8,16\}$ outside the list $\mathcal A$ of Section 8, and every normal
 subgroup $N$ of $U$. For each such pair one of the following holds, with
 $Q=U/N$:
@@ -30,9 +30,9 @@ The claim has several parts, which are established differently.
 | Part | Established by |
 |---|---|
 | Each recorded certificate satisfies its alternative | The checker, for each record |
-| Every transitive 2-group of these degrees, and every normal subgroup, occurs in the list | Lemma S19.5, together with the checker's verification of two closure properties |
-| Each alternative gives a transfer estimate | The transfer theorems of Section 5 and the arguments of Sections S16–S21 |
-| The four maps of alternative 4 recover subgroups with their correlations | Section S20 |
+| Every transitive 2-group of these degrees, and every normal subgroup, occurs in the list | Lemma S18.5, together with the checker's verification of two closure properties |
+| Each alternative gives a transfer estimate | The transfer theorems of Section 5 and the arguments of Sections S15–S20 |
+| The four maps of alternative 4 recover subgroups with their correlations | Section S19 |
 
 An action is specified by its permutations, not by its degree or its
 isomorphism type: two actions of the same abstract group are different actions
@@ -42,7 +42,7 @@ of degree 2 and 4 are $C_2$, $C_4$, $V_4$ and $D_8$.
 
 ## Completeness
 
-Lemma S19.5 proves that it suffices to check two closure properties. A Sylow
+Lemma S18.5 proves that it suffices to check two closure properties. A Sylow
 2-subgroup of $S_w$ is an iterated wreath product, and every transitive
 2-group of degree $w$ is conjugate to a subgroup of it. A 2-group has a chain of
 subgroups of index two down to any subgroup, and the overgroups of a transitive
@@ -84,27 +84,27 @@ tests one subgroup of $P\times C_2$ and recovers it from its image. For degree
 that the maps can be given by permutations; these sixteen points are not points
 of $P$, which has degree eight. The controls check all 32 automorphisms of each
 quotient, giving 96 subgroups with an additional factor. These finite checks
-illustrate Section S20; they do not prove its weighted estimate.
+illustrate Section S19; they do not prove its weighted estimate.
 
 A separate GAP test,
 [`verify_shared_source_moment.g`](../../computations/gap/verify_shared_source_moment.g),
 counts the subgroups for the map $A_4\to C_3$ over the groups $C_3$ and $C_3^2$,
 enumerating subgroups before choosing graphs. It gives the records
 `[[2,4,0,4],[8,64,48,80]]`, whose columns are explained in the
-[GAP instructions](../../computations/gap/README.md). It is a test, not a proof
-of the count of Section S14.
+[GAP instructions](../../computations/gap/README.md). It is a regression test
+of small cases, not a proof of any statement of the paper.
 
 ## The exceptional actions
 
-The twelve exceptional actions belong to $\mathcal A$, so Lemma S19.7 says
-nothing about them; they are handled by the joint count of Section S21. Its
+The twelve exceptional actions belong to $\mathcal A$, so Lemma S18.7 says
+nothing about them; they are handled by the joint count of Section S20. Its
 data list all 14,008 normal subgroups of the eight masters, with their rows,
 complete by closure under central extensions of order two, and seven
 epimorphisms from masters onto the exceptional actions of degree eight, which
 keep the normalizer of each exceptional action. A rational checker verifies the
-reduction of Section S22 and the two certificates for the quadratic inequality.
-The general lemmas of Section S21 (the bound for the rank of a transition, the
-reconstruction of Section S20 and the attachment to critical orbits) are proved
+reduction of Section S21 and the two certificates for the quadratic inequality.
+The general lemmas of Section S20 (the bound for the rank of a transition, the
+reconstruction of Section S19 and the attachment to critical orbits) are proved
 in the paper. See the
 [schema](../../certificates/schema/carrier_transitions.md).
 
@@ -127,8 +127,8 @@ any Lean theorem. See [formal/README.md](../../formal/README.md#finite-certifica
   depends also on the quotient and on the annihilator of the extension class.
 * The finite checks of the reconstruction do not bound the number of
   subgroups with a given image; that is part of the weighted estimate of
-  Section S21, which is applied after the subgroups with few noncritical points
-  have been treated (Section S17).
+  Section S20, which is applied after the subgroups with few noncritical points
+  have been treated (Section S16).
 
 None of these checks proves the weighted bound for 2-group orbits of length at
 most 16, the bound for longer orbits, or the main theorem by itself.

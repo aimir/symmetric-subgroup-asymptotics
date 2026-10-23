@@ -16,8 +16,8 @@ Aschbacher and Guralnick, and the classifications of primitive groups of
 small degree. The proof therefore depends on the classification.
 
 The results proved for this proof, such as the section bounds, the transfer
-theorems, the joint count of Section S21, the reconstruction of a subgroup
-from its quotients (Section S20) and the sum over all transitive actions, are
+theorems, the joint count of Section S20, the reconstruction of a subgroup
+from its quotients (Section S19) and the sum over all transitive actions, are
 proved in the paper and its supplement. They are not assumptions.
 
 Each published bound is applied only under its own hypotheses: to the group
@@ -109,7 +109,7 @@ certificates for four blocks of size two) and `RDTMarkedC4ReductionInput`.
 These are now proved:
 [`FourPairCanonicalClassification.classification`](formal/SymmetricSubgroupAsymptotics/FourPairCanonicalClassification.lean)
 builds the certificates for four blocks of size two, and the moment bound of
-Section S15 is constructed in Lean
+Section S14 is constructed in Lean
 ([`ActualGlobalMarkedMoment.marked_bound`](formal/SymmetricSubgroupAsymptotics/MarkedC4ActualGlobalMarkedMoment.lean)).
 Neither is a hypothesis of the final theorems.
 
@@ -180,7 +180,7 @@ Completeness is established as follows.
   lower bound for its order, unless completeness is shown separately. The
   weight of an action is the order of its normalizer in the symmetric group,
   not the order of an abstract automorphism group.
-* **The four exceptional pairs of Lemma S19.7(iv).** The data record maps
+* **The four exceptional pairs of Lemma S18.7(iv).** The data record maps
   $\alpha\colon U\to Q$ and $\beta\colon P\to Q$ onto the same quotient, with
   their kernels and the degree of $U$. For degree 16, the image $P$ is a proper
   subgroup of $C_4\times D_8^3$; replacing it by the whole product changes the

@@ -24,13 +24,13 @@ hypotheses; it checks its own versions of the data in the Lean kernel.
 except for the 17 actions of the list $\mathcal A$ of Section 8 (the four
 critical actions, the regular action of $C_4$ and the twelve exceptional
 actions), which are fixed in [`base_alphabet.json`](data/base_alphabet.json).
-For each pair $(U,N)$ it gives one of the four certificates of Lemma S19.7: a
+For each pair $(U,N)$ it gives one of the four certificates of Lemma S18.7: a
 system of blocks of size two with a suitable subspace, a faithful permutation
 representation of $U/N$ of smaller degree, a bound for the centre of $U/N$, or
 an epimorphism from a subdirect product with many noncritical points. It also
 records the normalizer of each action in its symmetric group.
 
-Completeness is proved as in Lemma S19.5: the list of actions contains a Sylow
+Completeness is proved as in Lemma S18.5: the list of actions contains a Sylow
 2-subgroup of each symmetric group and is closed under transitive subgroups of
 index two, and each list of normal subgroups contains the trivial subgroup and
 is closed under central extensions of order two. The checker verifies these
@@ -54,15 +54,15 @@ depend on GAP or on a group library.
 
 ## The twelve exceptional actions
 
-These data support the joint count of Section S21 (Theorem S21.15).
+These data support the joint count of Section S20 (Theorem S20.15).
 
 * [`carrier_normals.jsonl.gz`](data/carrier_normals.jsonl.gz) lists all
-  14,008 normal subgroups of the eight masters of Section S21, with the row
+  14,008 normal subgroups of the eight masters of Section S20, with the row
   of each.
 * [`carrier_master_maps.json`](data/carrier_master_maps.json) gives seven
   epimorphisms from masters onto the exceptional actions of degree eight.
 * [`carrier_transitions.json`](data/carrier_transitions.json) contains the
-  numerical reduction of Section S22: the grouping of the rows into colours
+  numerical reduction of Section S21: the grouping of the rows into colours
   and the rational certificates for the final quadratic inequality.
 * [`carrier_socket.json`](data/carrier_socket.json) records further
   invariants of the twelve exceptional actions and checks for pullbacks along
@@ -82,7 +82,7 @@ in exact rational arithmetic. Both checks are needed. See the schemas
 
 | Dataset | Contents | Used in | Documentation |
 |---|---|---|---|
-| Primitive groups and relative ranks ([`primitive_rank.jsonl.gz`](data/primitive_rank.jsonl.gz)) | 7,599 actions and 21,806 normal subgroups: transitive groups for Theorem S3.1, primitive groups up to degree 44, and the cases of Theorems S5.2, S6.7 and S9.9 and Section S14 | Sections S3, S5, S6, S9, S14 | [schema](schema/primitive_rank.md), [instructions](../computations/gap/PRIMITIVE_RANK.md) |
+| Primitive groups and relative ranks ([`primitive_rank.jsonl.gz`](data/primitive_rank.jsonl.gz)) | 7,599 actions and 21,806 normal subgroups: transitive groups for Theorem S3.1, primitive groups up to degree 44, the cases of Theorems S5.2, S6.7 and S9.9, and supplementary witnesses for eleven actions of degree 6 or 12 | Sections S3, S5, S6, S9 | [schema](schema/primitive_rank.md), [instructions](../computations/gap/PRIMITIVE_RANK.md) |
 | Actions on 12 or 16 blocks of size two (`pair_top_*.json*`) | 391 actions on the blocks, all their invariant subspaces over $\mathbb F_2$, and 4,623 normal subgroups | Section S11 | [schema](schema/pair_top_certificates.md), [instructions](../computations/gap/pair_top_checks.md) |
 | Four blocks of size two with action $A_4$ or $S_4$ on the blocks ([`four_block.json.gz`](data/four_block.json.gz)) | 10 actions, 72 normal subgroups and five quotient maps | Proposition S12.8 | [schema](schema/four_block.md) |
 | Eight or sixteen blocks of size four with no 3-part in the kernel (`computations/frames/`) | 30 induced modules over $\mathbb F_2$ with all 812 submodules, and 38 Sylow 3-subgroups with normalizer elements | Lemma S13.3 | [schema](../computations/frames/SCHEMA.md), [instructions](../computations/frames/README.md) |
@@ -125,9 +125,9 @@ eight blocks. Their completeness is proved by closure under cyclic submodules;
 the completeness of the 22 primitive groups of degree 16 uses PrimGrp, and the
 29 imprimitive actions on sixteen blocks are constructed.
 
-## The four exceptional pairs of Lemma S19.7
+## The four exceptional pairs of Lemma S18.7
 
-Case (iv) of Lemma S19.7 is needed for four pairs $(U,N)$. For each, the data
+Case (iv) of Lemma S18.7 is needed for four pairs $(U,N)$. For each, the data
 give $U$, $N$, a subdirect product $P$ of actions in $\mathcal A$, and maps
 $\alpha\colon U\to Q$ and $\beta\colon P\to Q$ onto the same quotient $Q=U/N$.
 
@@ -169,8 +169,8 @@ See the [GAP instructions](../computations/gap/README.md) and the
 containing $N\times1$, the map $\pi\times\mathrm{id}_J$ satisfies
 $H=(\pi\times\mathrm{id}_J)^{-1}((\pi\times\mathrm{id}_J)(H))$, since its kernel
 is $N\times1$. So a subgroup is determined by its image, together with all its
-correlations with $J$. The counting argument that uses this (Sections S20 and
-S21) is proved in the paper. The checkers establish the four maps; they do not
+correlations with $J$. The counting argument that uses this (Sections S19 and
+S20) is proved in the paper. The checkers establish the four maps; they do not
 check the library identifiers, show that $N$ is the only suitable normal
 subgroup, or prove the counting estimate. The four maps are also proved in Lean
 ([`BinaryExceptionalCarriers`](../formal/SymmetricSubgroupAsymptotics/BinaryExceptionalCarriers.lean)).

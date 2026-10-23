@@ -5,8 +5,8 @@ Appendix A, with Python wrappers. Each package has its own instructions:
 
 | Package | Instructions |
 |---|---|
-| Transitive 2-groups of degree at most 16 (Lemma S19.7) | [FINITE_MENU.md](FINITE_MENU.md) |
-| The exceptional actions (Section S21) | [CARRIER_CHECKS.md](CARRIER_CHECKS.md) |
+| Transitive 2-groups of degree at most 16 (Lemma S18.7) | [FINITE_MENU.md](FINITE_MENU.md) |
+| The exceptional actions (Section S20) | [CARRIER_CHECKS.md](CARRIER_CHECKS.md) |
 | Primitive groups and relative ranks | [PRIMITIVE_RANK.md](PRIMITIVE_RANK.md) |
 | Actions on 12 or 16 blocks of size two | [pair_top_checks.md](pair_top_checks.md) |
 | Four blocks of size two | [four_block.md](../../certificates/schema/four_block.md) |
@@ -18,7 +18,7 @@ repository is read. None of these programs proves the weighted estimates of the
 paper or is a formal proof.
 
 The rest of this page describes the checks of the four maps of case (iv) of
-Lemma S19.7 and a test of a moment count.
+Lemma S18.7 and a test of a moment count.
 
 ## Running the checks
 
@@ -90,9 +90,9 @@ records are
 ```
 
 So the proper joint images are included. The numbers 64 and 80 count different
-sets; 80 includes graphs over proper subgroups of $C_3^2$. This is a test of the
-count used for orbits with action $C_3$, not a proof of it or of Section S14. It
-can also be run alone with
+sets; 80 includes graphs over proper subgroups of $C_3^2$. This is a regression
+test of small cases, not a proof of any statement of the paper. It can also be
+run alone with
 `gap -q -T computations/gap/verify_shared_source_moment.g`.
 
 ## Format of the data for degree 8 and the optional producer

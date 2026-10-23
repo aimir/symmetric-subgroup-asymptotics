@@ -1,11 +1,12 @@
 # Primitive groups and relative ranks: data format
 
 [`primitive_rank.jsonl.gz`](../data/primitive_rank.jsonl.gz) contains the
-finite data for Theorem S3.1, Lemma S3.3, Theorems S5.2, S6.7 and S9.9, and the
-count of Section S14. Version 1 is a gzip-compressed sequence of JSON objects,
-one per line: a header, the action records and a footer. The data are complete
-relative to the classifications of transitive and primitive groups of small
-degree ([LITERATURE.md](../../provenance/LITERATURE.md#classifications-of-small-groups)).
+finite data for Theorem S3.1, Lemma S3.3 and Theorems S5.2, S6.7 and S9.9, and
+some supplementary witnesses. Version 1 is a gzip-compressed sequence of JSON
+objects, one per line: a header, the action records and a footer. The data are
+complete relative to the classifications of transitive and primitive groups of
+small degree
+([LITERATURE.md](../../provenance/LITERATURE.md#classifications-of-small-groups)).
 
 The [driver](../../computations/gap/primitive_rank.py) produces and checks the
 data in separate runs, using only the repository and the pinned GAP packages.
@@ -62,17 +63,6 @@ not the exponent of 3 in $|G|$.
 
 ## Further witnesses
 
-* **Lemma S14.3.** The eleven actions of degree 6 or 12 identified in this
-  lemma carry witnesses for the structure used there: a normal Sylow
-  3-subgroup of index two; a normal 2-subgroup that is a cyclic
-  $\mathbb F_2[C_3]$-module, with an explicit vector whose orbit under a
-  complement generates it; a normal 3-subgroup with orbits of size three (a
-  prime base), with the blocks and the map to the action on them; or the
-  translations $V_4^3$ of three blocks of size four, with a complement and its
-  action on the nine nonzero translations. The last case applies only to
-  subgroups with exactly one orbit with action $C_3$ and no orbit with the
-  natural action of $A_4$. The witnesses are sufficient conditions; the data do
-  not claim that they pick the first applicable case.
 * **Theorem S9.9.** Each of the 91 nonsoluble transitive groups of degree 18
   has a permutation of order three moving all eighteen points; membership and
   the absence of fixed points are checked.
@@ -85,6 +75,17 @@ not the exponent of 3 in $|G|$.
   composition series. The checker verifies the bounds for the abelian
   composition factors and the margin, using $\log_2(3)/3<17/32$. The bound for
   cocycles and the counting argument are proved in the paper.
+* **Supplementary witnesses.** Eleven actions of degree 6 or 12 with large
+  relative 3-rank carry witnesses for one of four structures: a normal Sylow
+  3-subgroup of index two; a normal 2-subgroup that is a cyclic
+  $\mathbb F_2[C_3]$-module, with an explicit vector whose orbit under a
+  complement generates it; a normal 3-subgroup with orbits of size three, with
+  the blocks and the map to the action on them; or the translations $V_4^3$ of
+  three blocks of size four, with a complement and its action on the nine
+  nonzero translations. They support a direct count of the subgroups with
+  exactly one orbit with action $C_3$, which the proof of the main theorem
+  does not use. The checker verifies them, but no result of the paper depends
+  on them.
 
 ## What is checked
 
@@ -92,9 +93,8 @@ The inequalities checked are: the bound of Theorem S3.1, with exactly the four
 critical actions as exceptions; the bounds $\delta_R(N)<3r/20$ and
 $a_3(R)<3r/10$ of Lemma S3.3, with their exceptions; the equalities in degree
 9 and their absence in degree 18; the stability bound for relative 3-ranks in
-the degrees listed; that every subgroup in Section S14 with a large relative
-rank is covered by a witness of Lemma S14.3; and the bound for the nonsoluble
-groups of degree 18.
+the degrees listed; the bound for the nonsoluble groups of degree 18; and the
+supplementary witnesses.
 
 The data also contain four primitive groups of degree 54 with composition
 series, for which the checker verifies the conditions on composition factors

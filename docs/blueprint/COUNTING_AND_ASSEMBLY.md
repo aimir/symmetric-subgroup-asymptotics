@@ -111,18 +111,3 @@ Lemma 2.1 shows that this recurrence forces $A_n$ to be bounded, and then
 $R_n = O(2^{-cn})$. Together with Theorem 1.2 this proves Theorem 1.1. No
 bound on $A_n$ is used to prove the recurrence.
 
-## Subgroups with one $C_3$ orbit (APP-C1)
-
-Theorem S14.5 counts directly the subgroups with exactly one orbit with
-action $C_3$ and no orbit with the natural action of $A_4$ that are graphs of
-a split homomorphism of the complement onto $C_3$. Its proof counts, for each
-subgroup $K$ of the complement, the homomorphisms $K \to C_3$ that admit a
-section. Complements of small 3-rank are bounded directly (Proposition
-S14.1); every other complement has an orbit with one of finitely many actions
-of degree 6, 9, 12 or 27, which is distinguished (Lemma S14.2). Theorem S14.6
-counts the subgroups whose remaining violating orbits all have length three.
-
-The proof of the main theorem does not depend on Section S14. The summation
-in Theorem 7.2 counts each subgroup through an orbit whose action is outside
-the list of that theorem, and the case analysis gives a certificate for every
-such action with every normal subgroup (Section S1.1).

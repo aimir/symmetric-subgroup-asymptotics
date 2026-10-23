@@ -444,22 +444,6 @@
       ]
     },
     {
-      "id": "C1-FIRST",
-      "kind": "application",
-      "statement": "The exact surviving split-character count sigma3_surv=|Theta_surv| retains all exclusion indicators and satisfies 0≤sigma3_surv≤3^d3−3^h3; the low forward cone and complete prior-owner coverage force the high residual empty.",
-      "depends_on": [
-        "ALG",
-        "RANK3",
-        "POINTWISE",
-        "ANALYTIC",
-        "C1-EARLIER-COVERAGE"
-      ],
-      "references": [
-        "docs/blueprint/GLOBAL_COMPONENTS.md"
-      ],
-      "scope": "Exactly one actual regular C3 orbit, no actual natural A4 orbit, and all prior physical exclusions retained inside the surviving-character incidence. The remaining high branch has 20d3(K)>3m for m=n−3. Its emptiness adds no positive kernel."
-    },
-    {
       "id": "MACRO-A4",
       "kind": "scalar",
       "statement": "For n=b+3c+4t and residual J with no natural C3/A4, all-image count≤2^{n²/16−43t²/450+O(b^{3/2}+t+log(c+2))}; macro t≥n/1000 gives scalar≤2^{−43n²/(900·10^6)}.",
@@ -628,12 +612,11 @@
     {
       "id": "NONBINARY-RECOGNITION",
       "kind": "coverage",
-      "statement": "The complete small-count character coverage and universal pair capacity exhaust every selected nonbinary orbit entry. No-selected nonbinary residuals are impossible; the remaining binary residual targets the complete binary error family.",
+      "statement": "Each subgroup with an orbit whose action is neither a 2-group nor the natural action of C3, A4 or S3 is counted once, through such an orbit. Actions with a system of s blocks of size two, s∈{24,32,48,64,96,128,192,256}, are covered by the pair capacity bound; every other such action is covered by the case analysis, summed over each degree. The remaining subgroups have only orbits that are 2-groups or natural C3, A4 or S3 orbits, and are counted by the components for those orbits.",
       "depends_on": [
         "INHERITED-FORWARD",
         "PAIR-CAPACITY",
-        "FINITE-NONBINARY",
-        "C1-FIRST"
+        "FINITE-NONBINARY"
       ],
       "references": [
         "docs/blueprint/CAPACITY_AND_BINARY.md",
@@ -884,21 +867,6 @@
         "docs/blueprint/GLOBAL_COMPONENTS.md"
       ],
       "scope": "Pure original-colour transport with the entire other displayed factor retained. No arbitrary-residual splice is claimed by this component."
-    },
-    {
-      "id": "C1-EARLIER-COVERAGE",
-      "kind": "derived",
-      "statement": "The necessary high relative-3-rank actions are natural C3/A4, 6T1/4/5/6, 12T20/85/164/194/228/229/265, and degree-9 or degree-27 3-groups. The complete split c=1 projection retains exactly one actual C3 orbit and no actual A4 orbit. The index-two ternary consumer accepts 6T1/5; the affine consumer accepts 6T4; the cyclic-module consumer accepts 6T6 and 12T85/164; the prime-base cyclic-module consumer accepts 12T20/194; the conditional degree-12 V4-base consumer accepts 12T228/229/265; the conditional degree-9 consumer accepts the actual degree-9 3-groups; and the ternary tail accepts the degree-27 3-groups. All conditional tests retain the original orbit pattern.",
-      "depends_on": [
-        "POINTWISE",
-        "FULL-LAYER",
-        "RANK3",
-        "FINITE-RANK",
-        "ANALYTIC"
-      ],
-      "references": [
-        "docs/blueprint/GLOBAL_COMPONENTS.md"
-      ]
     }
   ],
   "assembly": "MASTER",

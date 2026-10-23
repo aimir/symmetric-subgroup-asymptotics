@@ -1,7 +1,7 @@
 # The exceptional actions: masters, maps and inequalities
 
-These files contain the finite data for the joint count of Sections S21 and
-S22. They are separate from the list of transitive 2-groups of degree at most 16
+These files contain the finite data for the joint count of Sections S20 and
+S21. They are separate from the list of transitive 2-groups of degree at most 16
 ([binary_menu.md](binary_menu.md)), which stops at the twelve exceptional
 actions.
 
@@ -79,7 +79,7 @@ Let $U$ be the master. Put
 If $Q$ is abelian, `(c,g)=(log_2|Q|,0)`; otherwise
 `(c,g)=(log_2|Z(Q)|,log_2|Q'|)`. Abelian quotients that are not elementary,
 such as the quotients $C_4$ and $C_4\times C_2$ of `8T27`, use the first rule.
-This is the row of $N$ in the sense of Section S21.
+This is the row of $N$ in the sense of Section S20.
 
 The checker recomputes every entry. For the five masters of degree sixteen it
 also checks $\Phi(U)=U'$ and `a2<=m`, so the numerical reduction may replace
@@ -105,7 +105,7 @@ neither `NormalSubgroups` nor a group library; the producer may use
 [`carrier_transitions.json`](../data/carrier_transitions.json) contains the
 multiplicities of the rows, the grouping of the 52 rows of degree sixteen into
 12 classes, the 29 rows of degree eight, the reduction from 41 rows to the six
-colours of Section S21, and the positive semidefinite parts of the two final
+colours of Section S20, and the positive semidefinite parts of the two final
 certificates. A rational number is written `[numerator,positive_denominator]`.
 
 For a row $r$, put
@@ -120,7 +120,7 @@ $k_r/s_r$ and $q_r/s_r$. The checker verifies every column of the reduction
 from 52 rows to 12, for both kinds of coefficient. It then checks that each of the 41 rows is dominated, in the pair
 coefficients, in $k$ and in `q=max(m,a2)`, before merging the identical rows
 of the whole groups `X` and `P`. The result is the six-by-six matrix $B$ of
-Section S21, scaled by half the degree, $p=4T$, with the vectors $\alpha$ and
+Section S20, scaled by half the degree, $p=4T$, with the vectors $\alpha$ and
 $\beta$.
 
 For nonnegative masses $p_i$ of the colours, a critical rank $R$, and integers
@@ -144,7 +144,7 @@ exponential formula in the paper, not by changing the weights.
 
 ## Scope
 
-The bound for the rank of a transition, the reconstruction of Section S20, the
+The bound for the rank of a transition, the reconstruction of Section S19, the
 formula for attaching critical orbits, the bound for epimorphisms and the
 iteration of the recurrence are lemmas of the paper. These data supply and check
 their finite inputs and the two inequalities above. They do not prove those

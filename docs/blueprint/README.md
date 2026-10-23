@@ -3,7 +3,7 @@
 This page summarizes the structure of the proof of the main theorem
 (see [SPEC.md](../../SPEC.md) for the exact statement) and says where each
 step is proved. Numbers like "Theorem 5.6" refer to the
-[paper](../../paper/main.tex), and numbers like "Theorem S19.4" to its
+[paper](../../paper/main.tex), and numbers like "Theorem S18.4" to its
 [supplement](../../paper/supplement.tex). The [reading guide](MANUSCRIPT_ROUTE.md)
 suggests an order in which to read them. The Lean proof has its own
 organization, described in
@@ -86,9 +86,11 @@ flowchart TD
 
 ## Components
 
-The identifiers are those used in
-[provenance/claims.json](../../provenance/claims.json), which records the
-declared dependencies between components.
+These identifiers are used in the blueprint documents. The dependency
+specification [provenance/claims.json](../../provenance/claims.json) lists the
+components at a finer level, under its own identifiers, and records the
+declared dependencies between them; each entry names the documents that
+explain it.
 
 | Identifier | Statement | Where |
 |---|---|---|
@@ -102,12 +104,11 @@ declared dependencies between components.
 | CNT-FUSION | Transfer theorems for finite lists and for growing degrees | Theorems 5.6–5.9 |
 | CAP-SECTION | Section bound for permutation modules | Theorem 6.1 |
 | NB-EXHAUST | Every action that is not a 2-group or $C_3$, $A_4$, $S_3$ is covered | Theorem 7.2, Supplement Part I |
-| APP-C1 | Subgroups with exactly one $C_3$ orbit that are graphs of a split homomorphism, and those whose remaining violating orbits all have length three; not needed by the proof of the main theorem | Theorems S14.5, S14.6 |
-| BIN-LARGE | 2-group orbits of length at least 32 | Theorems S19.1, S19.4 |
-| FIN-MENU | Certificates for all transitive 2-groups of degree at most 16 | Lemma S19.7, Appendix A |
-| BIN-SMALL | 2-groups all of whose orbits have length at most 16 | Proof of Theorem 8.1 (Section S19) |
-| BIN-MIX | Joint count of critical, $C_4$ and exceptional orbits | Theorem S21.15 |
-| BIN-TRANSPORT | Reconstructing a subgroup from its quotient images | Section S20 |
+| BIN-LARGE | 2-group orbits of length at least 32 | Theorems S18.1, S18.4 |
+| FIN-MENU | Certificates for all transitive 2-groups of degree at most 16 | Lemma S18.7, Appendix A |
+| BIN-SMALL | 2-groups all of whose orbits have length at most 16 | Proof of Theorem 8.1 (Section S18) |
+| BIN-MIX | Joint count of critical, $C_4$ and exceptional orbits | Theorem S20.15 |
+| BIN-TRANSPORT | Reconstructing a subgroup from its quotient images | Section S19 |
 | BIN-ERROR | Recurrence for the 2-group error $E_k$ | Theorem 8.1 |
 | ASM-OLD | Sum of the estimates over all actions that are not 2-groups | Proof of Theorem 7.2, Section S1 |
 | ASM-MAIN | Recurrence for $R_n$ | Theorem 10.1 |

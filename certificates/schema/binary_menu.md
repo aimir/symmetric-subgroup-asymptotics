@@ -1,7 +1,7 @@
 # Transitive 2-groups of degree at most 16: data format
 
 The file [`binary_menu.jsonl.gz`](../data/binary_menu.jsonl.gz) contains the
-data for Lemma S19.7: every transitive 2-group of degree 2, 4, 8 or 16 that is
+data for Lemma S18.7: every transitive 2-group of degree 2, 4, 8 or 16 that is
 not in the list $\mathcal A$ of Section 8, every normal subgroup of it, and a
 certificate for each pair. Version 1 is a gzip-compressed sequence of JSON
 objects, one per line: a header, one record for each action, and a footer. The
@@ -44,7 +44,7 @@ abstract group is never used to accept a certificate.
   the same role, to the corresponding action in
   [`base_alphabet.json`](../data/base_alphabet.json).
 * `degree16_chart` and `degree8_charts` contain the data for the four pairs
-  that need case (iv) of Lemma S19.7.
+  that need case (iv) of Lemma S18.7.
 * `producer` records the versions of GAP and TransGrp used to find the data.
   The `catalogue_locator` fields are labels only; the checker never uses them to
   infer an action, a normal subgroup, a map or completeness.
@@ -67,7 +67,7 @@ not regular still lists all its transitive subgroups of index two.
 
 A record with role `base` also has `base_index` and `base_conjugator`, which
 identify $U$ with an action of $\mathcal A$. Its `normals` list is empty, since
-Lemma S19.7 concerns only actions outside $\mathcal A$.
+Lemma S18.7 concerns only actions outside $\mathcal A$.
 
 Every other action has role `regular` or `nonregular` and a list `normals` of
 all its normal subgroups. A normal-subgroup record contains
@@ -122,7 +122,7 @@ rejected.
 
 ## Why the two closure checks prove completeness
 
-This is Lemma S19.5. For $w=2^a$ the iterated wreath product $W_w$ has order
+This is Lemma S18.5. For $w=2^a$ the iterated wreath product $W_w$ has order
 $2^{w-1}$, the 2-part of $w!$, so it is a Sylow 2-subgroup of $S_w$, and every
 2-subgroup of $S_w$ is conjugate into it. Every subgroup of a finite 2-group is
 the bottom of a chain of subgroups each of index two in the next. If the bottom
