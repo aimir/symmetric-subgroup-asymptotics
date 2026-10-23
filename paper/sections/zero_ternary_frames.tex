@@ -172,12 +172,27 @@ Adding the two pairs of generators componentwise and applying the
 trace projections gives two generators for their common submodule.
 
 To apply this to the $2$-socle $A$ of $T/N$, put $A_0=A\cap EN/N$. The
-preimage in $T$ of the Klein subgroup of $J$ is a $2$-group and acts
-trivially on $A$. The translations lie in $k[V_4]\otimes W$, of dimension
-eight. Filtering the factor $k[V_4]$ by its socle and its augmentation
-ideal gives a module $L$ with a surjection $L\to A_0$ and an injection
-$L\to M_j$ ($j=6$ or $7$): $L$ is the socle, the whole module or the
-middle section, according to where the preimage of $A_0$ lies. In
+preimage in $T$ of the Klein subgroup $V$ of $J$ is a $2$-group and acts
+trivially on $A$. The translations form a submodule of
+$X=k[V_4]\otimes W$, of dimension eight, on which $V$ acts through the
+regular module $k[V_4]$. Let $Y\leq X$ be the preimage of $A_0$; then
+$Y\to A_0$ is onto and kills $[Y,V]$. Let $I$ be the augmentation ideal of
+$k[V_4]$, so that $[X,V]=I\otimes W$, and let $D=I^2\otimes W\cong W$ be
+the bottom layer, the translations that agree on all four blocks; $D$ is
+simple, and $[I\otimes W,V]=D$. Since $V$ acts trivially on every simple
+module and $X/(I\otimes W)\cong W$ is simple, $I\otimes W$ is the unique
+maximal submodule of $X$. We define a module $L$ that maps onto $A_0$.
+\begin{itemize}
+\item If $Y\leq D$, let $L=Y$.
+\item If $Y=X$, then $[Y,V]=I\otimes W$, so the map onto $A_0$ factors
+through the two-dimensional quotient $L=X/(I\otimes W)\cong W$, given by
+the sum of the four block coordinates.
+\item Otherwise $Y\leq I\otimes W$ and $Y\not\leq D$. Then $[Y,V]$ is a
+nonzero submodule of $D$, hence equal to $D$, so the map onto $A_0$
+factors through $L=Y/(Y\cap D)\leq(I\otimes W)/D$, which is
+four-dimensional.
+\end{itemize}
+In each case $L$ embeds in $M_j$ ($j=6$ or $7$). In
 coordinates $(a_0,a_1,a_2;w_m,w_t)$, the image of $L$ has $a_2=w_t=0$,
 whereas $A/A_0$ embeds in the same module with $a_0=a_1=w_m=0$; in the
 alternating case also $a_2=0$, which gives $M_6$. The two images meet

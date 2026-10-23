@@ -159,10 +159,10 @@ Conventions:
 No optimized exponent, effective onset or stronger remainder is part of
 these targets.
 
-The theorems `T1_of_published_inputs` and `allTargets_of_published_inputs`
-in
-[MarkedC4PublishedGeometricTargets.lean](formal/SymmetricSubgroupAsymptotics/MarkedC4PublishedGeometricTargets.lean)
-prove T1, and T1–T3 together with the definition obligations, from 50
+The theorems `T1_of_seven_published_inputs` and
+`allTargets_of_seven_published_inputs` in
+[MarkedC4PublishedSevenTargets.lean](formal/SymmetricSubgroupAsymptotics/MarkedC4PublishedSevenTargets.lean)
+prove T1, and T1–T3 together with the definition obligations, from seven
 published results passed as hypotheses. They are listed in
 [formal/README.md](formal/README.md#hypotheses-of-the-final-theorem), and
 [ASSUMPTIONS.md](ASSUMPTIONS.md) describes the trust boundary.

@@ -32,7 +32,10 @@ the method, and a part of the supplement with the details.
 | $C_3$, $A_4$, $S_3$ and fixed points | Section 9 | Part III: $S_3$ orbits (S23, S24), $A_4$ orbits (S25, S26) |
 
 Propositions S12.11 and S12.13 bound all actions with six or eight blocks
-of size two at once, so these cases need no computer search. Section S12.5
+of size two at once, so these cases need no search over the 182 and 527
+actions. They still use finite data: the primitive groups of degree six,
+and the 24 transitive groups of degree eight with the module data of Lemma
+S11.6(iii). Section S12.5
 states, without proof, further uniform bounds that only the Lean proof
 uses.
 
