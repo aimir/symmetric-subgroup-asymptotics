@@ -11,39 +11,40 @@ Theorem~\ref{M-thm:nonbinary-alphabet}
 
 \begin{lemma}[A sufficient condition for the weight bound]
 \label{lem:concrete-menu-mass}
-Suppose $w_0\geq1$ and that, for every $\epsilon>0$, there are
-$B_\epsilon\geq0$ and $p_\epsilon\in\mathbb N$ such that, uniformly for
-$w_0\leq w\leq n$,
+Suppose $w_0\geq1$ and that there are a function $h$ with $h(w)=o(w^2)$
+and a constant $C$ such that, for $w_0\leq w\leq n$,
 \[
- \sum_{\sigma\in\Sigma_w}
-       \frac{D_\sigma(n-w)}{|N(U_\sigma)|}
- \leq B_\epsilon(n+1)^{p_\epsilon}2^{\epsilon w^2}.
+ \log\sum_{\sigma\in\Sigma_w}\frac{D_\sigma(n-w)}{|N(U_\sigma)|}
+ \leq h(w)+Cw\log^2(n+1).
 \]
 Then~\eqref{M-eq:parametric-menu-mass} holds.
 \end{lemma}
 \begin{proof}
-Given $\gamma>0$, take $\epsilon=\gamma/3$. For large $n$ the constant and
-the polynomial are each at most $2^{\epsilon n}$, and since
-$1\leq w\leq n$, $2\epsilon n+\epsilon w^2\leq\gamma wn$. The threshold for
-$n$ depends on $\gamma$ but not on $w$.
+Let $\gamma>0$. Since $h(w)=o(w^2)$, there is $H_\gamma$ with
+$h(w)\leq\gamma w^2/2+H_\gamma$ for all $w$. Dividing the right side by
+$wn$ and using $1\leq w\leq n$ gives at most
+$\gamma/2+H_\gamma/n+C\log^2(n+1)/n$, which is at most $\gamma$ for all
+large $n$, uniformly in $w$.
 \end{proof}
 
 \begin{lemma}[Counting the actions]
 \label{lem:index-entry-menu-mass}
-Suppose that, for every $\epsilon>0$, there are constants
-$B_{1,\epsilon},B_{2,\epsilon}\geq0$ and $p_\epsilon\in\mathbb N$ such that
-$|\Sigma_w|\leq B_{1,\epsilon}2^{\epsilon w^2}$ and, uniformly for
-$w_0\leq w\leq n$ and $\sigma\in\Sigma_w$,
+Suppose that $\log|\Sigma_w|\leq h_1(w)$ and that, for $w_0\leq w\leq n$
+and $\sigma\in\Sigma_w$,
 \[
- \frac{D_\sigma(n-w)}{|N(U_\sigma)|}
- \leq B_{2,\epsilon}(n+1)^{p_\epsilon}2^{\epsilon w^2}.
+ \log\frac{D_\sigma(n-w)}{|N(U_\sigma)|}\leq h_2(w)+Cw\log^2(n+1),
 \]
-Then the hypothesis of Lemma~\ref{lem:concrete-menu-mass} holds.
+where $h_1(w)$ and $h_2(w)$ are $o(w^2)$. Then the hypothesis of
+Lemma~\ref{lem:concrete-menu-mass} holds with $h=h_1+h_2$.
 \end{lemma}
 \begin{proof}
-Apply both hypotheses with $\epsilon/2$ and sum the bound for one $\sigma$
-over $\Sigma_w$.
+Sum the bound for one $\sigma$ over $\Sigma_w$.
 \end{proof}
+
+These are the forms in which the estimates for growing degree are proved:
+for example Theorems~\ref{thm:affine-chief} and~\ref{thm:semisimple-compression}
+give $\log D_U(b)\leq\beta_U+Cw\log^2(w+b+1)$ with $\beta_U=o(w^2)$, and
+$w+b+1=n+1$ for $b=n-w$.
 
 \begin{lemma}[Encoding by quotient maps]\label{lem:retained-cell-incidence}
 For a group $J$ and a finite group $R$, let $\mathcal Q_J(R)$ be the
@@ -96,8 +97,9 @@ that a subgroup fails an earlier condition.
 
 \begin{proposition}[Summing over actions without a selected block system]
 \label{prop:pre-e7-owner-cell-transfer}
-Consider the transitive actions that are not $2$-groups and have no system
-of $s$ blocks of size two with $s\in\{24,32,48,64,96,128,192,256\}$. For
+Consider the transitive actions that are not $2$-groups, are not the
+natural actions of $C_3$, $A_4$ or $S_3$, and have no system of $s$ blocks
+of size two with $s\in\{24,32,48,64,96,128,192,256\}$. For
 each such action $U$ and each $N\lhd U$, suppose either that an
 earlier case bounds the number of epimorphisms onto $U/N$ by the number
 of quotient maps to a group $R$ with a faithful action of smaller degree
@@ -131,22 +133,20 @@ applies.
 \end{proof}
 
 \subsection{Application in the proof of Theorem~\ref{M-thm:nonbinary-alphabet}}
-The estimates of the case analysis are summed as follows; we use the
-violating orbits and the families $\mathcal R_n\supseteq\mathcal P_n$ of
-Section~\ref{sec:first-c1}. A subgroup with an orbit outside the list of
-Theorem~\ref{M-thm:nonbinary-alphabet} either has an orbit that is not a
-$2$-group and has a system of $s$ blocks of size two with
-$s\in\{24,32,48,64,96,128,192,256\}$, or has a violating orbit. The first
-family is covered by Corollary~\ref{M-cor:pair-fusion}. In the second, the
-subgroups in the family of Theorem~\ref{thm:c1-first} are covered by that
-theorem, and the rest form $\mathcal R_n$. Theorem~\ref{thm:complete-degree-three-packet}
-covers $\mathcal P_n$, and every subgroup in $\mathcal R_n\setminus\mathcal P_n$
-has a violating orbit of length at least four. Choose such an orbit. Its
-action has no block system of the kind above, so only the corresponding
-classes of actions enter the sum, and in degree four these are the natural
-actions of $A_4$ and $S_4$. Proposition~\ref{prop:pre-e7-owner-cell-transfer}
-sums their certificates: for a normal subgroup covered by an earlier case
-the coefficient is one, and for the others the bound comes from
-Lemma~\ref{lem:retained-cell-incidence}, and Lemma~\ref{lem:concrete-menu-mass}
-bounds the total weight. Since the chosen orbit has length at least four,
-actions of degree three do not occur in this sum.
+The estimates of the case analysis are summed as follows. Let $H$ be a
+subgroup with an orbit whose action is outside the list of
+Theorem~\ref{M-thm:nonbinary-alphabet}, that is, neither a $2$-group nor
+the natural action of $C_3$, $A_4$ or $S_3$. Such an orbit exists by
+hypothesis; choose one, with action $U$. The case analysis in the proof of
+Theorem~\ref{M-thm:nonbinary-alphabet} gives a certificate for every pair
+$(U,N)$ with $N\lhd U$. If $U$ has a system of $s$ blocks of size two with
+$s\in\{24,32,48,64,96,128,192,256\}$, Corollary~\ref{M-cor:pair-fusion}
+applies; these actions have degree at most $512$, so there are finitely
+many of them. Otherwise $U$ is one of the actions of
+Proposition~\ref{prop:pre-e7-owner-cell-transfer}, which sums their
+certificates over each degree, and Lemma~\ref{lem:concrete-menu-mass}
+bounds the total weight. Since the chosen orbit is outside the list, no
+orbit with the natural action of $C_3$ or $A_4$ is ever chosen; the
+subgroups all of whose orbits are $2$-groups or natural $C_3$, $A_4$ or
+$S_3$ orbits are treated in Sections~\ref{M-sec:binary}
+and~\ref{M-sec:small-orbits}.

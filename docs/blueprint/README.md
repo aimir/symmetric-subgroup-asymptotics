@@ -102,7 +102,7 @@ declared dependencies between components.
 | CNT-FUSION | Transfer theorems for finite lists and for growing degrees | Theorems 5.6–5.9 |
 | CAP-SECTION | Section bound for permutation modules | Theorem 6.1 |
 | NB-EXHAUST | Every action that is not a 2-group or $C_3$, $A_4$, $S_3$ is covered | Theorem 7.2, Supplement Part I |
-| APP-C1 | Subgroups with exactly one $C_3$ orbit, and those whose remaining violating orbits (Section S14) all have length three | Theorems S14.5, S14.6 |
+| APP-C1 | Subgroups with exactly one $C_3$ orbit that are graphs of a split homomorphism, and those whose remaining violating orbits all have length three; not needed by the proof of the main theorem | Theorems S14.5, S14.6 |
 | BIN-LARGE | 2-group orbits of length at least 32 | Theorems S19.1, S19.4 |
 | FIN-MENU | Certificates for all transitive 2-groups of degree at most 16 | Lemma S19.7, Appendix A |
 | BIN-SMALL | 2-groups all of whose orbits have length at most 16 | Proof of Theorem 8.1 (Section S19) |

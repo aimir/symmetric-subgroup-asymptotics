@@ -27,7 +27,7 @@ the method, and a part of the supplement with the details.
 
 | Orbits | Paper | Supplement |
 |---|---|---|
-| Not a 2-group, and not $C_3$, $A_4$ or $S_3$ | Sections 6–7 | Part I: tools (S2–S4), primitive actions (S5, S6), affine blocks (S7, S8, S10), blocks of size three (S9), small numbers of blocks (S11–S13), subgroups with one $C_3$ orbit, or whose remaining violating orbits are all $C_3$ orbits (S14), the $C_4$ moment (S15) |
+| Not a 2-group, and not $C_3$, $A_4$ or $S_3$ | Sections 6–7 | Part I: tools (S2–S4), primitive actions (S5, S6), affine blocks (S7, S8, S10), blocks of size three (S9), small numbers of blocks (S11–S13), the $C_4$ moment (S15); S14 counts subgroups with one $C_3$ orbit directly but is not needed for the main theorem |
 | 2-groups | Section 8 | Part II: attachments to critical products (S16, S17), section bounds for 2-groups (S18), proof of the recurrence (S19), reconstruction from quotients (S20), the joint count with the exceptional actions (S21, S22) |
 | $C_3$, $A_4$, $S_3$ and fixed points | Section 9 | Part III: $S_3$ orbits (S23, S24), $A_4$ orbits (S25, S26) |
 
