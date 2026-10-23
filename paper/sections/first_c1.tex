@@ -245,10 +245,19 @@ most $43b/30$, with $43/30<3/2$.
 
 Finally consider a transitive $3$-group $U$ of degree $w=3s$. Choose a
 system of blocks of size three, and let $K$ be the kernel of the action on
-the blocks. For $N\lhd U$ put $M_N=K/(K\cap N)$ and $T_N=U/KN$. The module
-$M_N$ is a section of $\F_3^s$, so its invariants under a Sylow
-$3$-subgroup of the kernel of a surjection have dimension at most $s/3$, and
-the bound at the beginning of this subsection, with $d_3\leq b/3$, gives
+the blocks. For $N\lhd U$ put $M_N=K/(K\cap N)$ and $T_N=U/KN$, so that
+$1\to M_N\to U/N\to T_N\to1$. The group $K$ is a submodule of the
+permutation module $\F_3^s$ of the transitive $3$-group $T=U/K$, so $M_N$
+is a section of it, on which $T$ acts through $T_N$. We claim
+$\dim M_N^{T_N}\leq s/3$. Let $z$ be a central element of order three of
+$T$. As in the proof of Lemma~\ref{M-lem:binary-permutation-rank}, $z$
+fixes no block, so $\F_3^s$ is a free module of rank $s/3$ over
+$\F_3\langle z\rangle\cong\F_3[x]/(x^3)$. Every module over this ring is a
+sum of cyclic modules, their number is the dimension of the fixed space,
+and this number does not increase on passing to a submodule or a quotient.
+Hence $\dim M_N^{T_N}\leq\dim M_N^{\langle z\rangle}\leq s/3$. Since $T_N$ is a
+$3$-group, its only simple module is trivial, so in Lemma~\ref{M-lem:cocycle}
+$r(M_N)=\dim M_N^{T_N}\leq s/3$, and that lemma gives
 \begin{equation}\label{eq:ternary-one-layer}
  |\Epi(J,U/N)|
  \leq |\Epi(J,T_N)|\,|M_N|\,|H^1(T_N,M_N)|\,3^{sb/9}.

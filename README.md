@@ -38,8 +38,10 @@ acts as $S_3$.
 
 Dividing each copy count by the factorial of its degree gives the
 coefficients $\tfrac12$, $\tfrac{4}{24}=\tfrac16$ and $\tfrac{105}{8!}=\tfrac1{384}$.
-These are the coefficients in the exponent, so $n!\,c_m$ counts the ways to
-cover $n$ points by orbits of these types.
+These are the coefficients in the exponent, so for even $n=2m$, $n!\,c_m$
+counts the ways to cover the $n$ points by orbits of these types. For odd
+$n=2m+1$, the terms $n!\,c_m$ and $n!\,c_{m-1}/6$ count the covers with one
+extra fixed point and with one extra orbit with action $S_3$.
 
 Each such action has an elementary abelian quotient. Together the orbits
 contribute a quotient of rank $m$, and the subgroups that project onto every

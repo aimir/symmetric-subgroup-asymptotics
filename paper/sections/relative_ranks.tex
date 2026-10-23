@@ -271,24 +271,35 @@ $|R/E|$ verifies
 \[
  20v_3(|R/E|)<3r
 \]
-outside degrees $3,4,18$. The completeness of this list and the
+except in degree four. The completeness of this list and the
 identification of the socles use \cite{RoneyDougal2005Primitive,PrimGrp344}.
+It remains to treat degrees three and four, where the primitive groups are
+$C_3$, $S_3$, $A_4$ and $S_4$. Their normal subgroups are $1$, $C_3$, $S_3$
+and $1$, $V_4$, $A_4$, $S_4$. Since $[C_3,S_3]=C_3$ and $[A_4,S_4]=A_4$,
+and $S_3$, $S_4$ and $V_4$ have no quotient of order three, every $N\lhd R$
+has $\delta_R(N)=0$, except $N=R=C_3$ and $N=R=A_4$, where $\delta_R(N)=1$.
+These are the exceptions in the statement.
 
-For the bounded composition-weight statement, among the 336 primitive
-groups of degree at most $44$ the order bound
+For the bounded composition-weight statement, consider the 336 primitive
+groups of degree at most $44$. Outside degrees three and nine, the order
+bound
 \[
  a_3(R)\leq v_3(|R|)\leq 3r/10
 \]
-holds for all groups other than natural alternating and symmetric groups.
-The failures of the second inequality are exactly the natural $A_r$ and
-$S_r$ in degree $6$ and in degrees $10$ through $44$ (degree $9$ is
-excluded here).
-For these the composition series $1<A_r$ and $1<A_r<S_r$ have no factor
-of order three. The group orders and their $3$-adic valuations are checked
-by computer, and the completeness of the list again uses
-\cite{RoneyDougal2005Primitive,PrimGrp344}.
-The weaker $r/3$ assertion follows immediately, including the excluded
-degree-nine cases handled separately below.
+holds for all of them except the natural $A_r$ and $S_r$ in degree $6$ and
+in degrees $10$ through $44$, and for these the composition series $1<A_r$
+and $1<A_r<S_r$ have no factor of order three. The group orders and their
+$3$-adic valuations are checked by computer, and the completeness of the
+list again uses \cite{RoneyDougal2005Primitive,PrimGrp344}. In degree
+three, $a_3(C_3)=a_3(S_3)=1=r/3$. In degree nine there are eleven primitive
+groups, of orders $36$, $72$, $72$, $72$, $144$, $216$, $432$, $504$,
+$1512$, $9!/2$ and $9!$. The seven affine ones are $\F_3^2\rtimes H$ with
+$H\leq\GL_2(3)$, so $a_3(R)=2+a_3(H)$; this is $2$ when $|H|$ is a power of
+two, and $3$ for $\operatorname{ASL}_2(3)$ and $\operatorname{AGL}_2(3)$, of
+orders $216$ and $432$. The others are $\operatorname{PSL}_2(8)$, $A_9$ and
+$S_9$, with $a_3(R)=0$, and $\operatorname{P\Gamma L}_2(8)$, with
+$a_3(R)=1$. So $a_3(R)\leq r/3$ for $r\leq44$, with equality only for the
+four actions in the statement, and $a_3(R)<3r/10$ for all the others.
 
 We now bound the invariant forms on submodules of a module induced from a
 block stabilizer, with fibre dimension $a$. Write $s_3=3^t$. Restrict to a
