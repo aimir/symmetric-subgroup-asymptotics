@@ -34,7 +34,7 @@ outside the repository.
 
 The manuscript is a proof draft. The finite computations it relies on are
 described in its Appendix A and in [certificates/](../certificates/README.md).
-The theorem has also been proved in Lean, assuming eight published results
+The theorem has also been proved in Lean, assuming seven published results
 that are listed with their sources in
 [formal/README.md](../formal/README.md#explicit-input-boundary). The
 introduction of the paper and the [top-level README](../README.md#status)

@@ -52,48 +52,38 @@ In Theorem~\ref{thm:affine-chief}, suppose
 \]
 With the bounds $H_i$ of Lemma~\ref{lem:refined-induced-capacity},
 \[
- \frac{\bar w-s}{8}-\eta_U\geq\frac{w}{1024}.
+ \frac{\bar w-s}{8}-\eta_U\geq\frac{w}{8192}.
 \]
 Consequently all these actions together give a transfer estimate,
 with exponentially small coefficients and a quadratic-exponentially
 small error term, uniformly in the local degree and the number of blocks.
 \end{theorem}
 \begin{proof}
-Put $\gamma=(\log3)/3<53/100$, using $3^{100}<2^{159}$.
-Retain the actual local chief series and let $c$ be its abelian order
-charge: each abelian chief factor contributes its number of prime factors
-with multiplicity, and each nonabelian factor contributes zero.
-The half capacity gives
+Put $\gamma=(\log3)/3$. Then $\log(p)/p\leq\gamma$ for every prime $p$,
+and $\gamma<53/100$ since $3^{100}<2^{159}$. Let $c$ be the number of
+composition factors of $L$ of prime order, so that $\kappa(L)\leq\gamma c$.
+The half bound of Lemma~\ref{lem:refined-induced-capacity} gives
 \[
- \eta_U\leq\gamma\frac{s}{2}c<\frac{53}{200}cs.
+ \eta_U\leq\frac s2\kappa(L)<\frac{53}{200}cs.
 \]
-For every prime $p$, $\log(p)/p\leq\gamma$. The composition-length
-theorem \cite[Theorem~1.3]{GlasbyPraegerRosaVerret2018} gives
-\[
- \kappa(L)\leq\gamma c(L),\qquad
- c(L)\leq\frac83\log r-\frac43.
-\]
-For $25\leq r\leq31$, the latter upper bound is below $12$,
-so $c(L)\leq11$ and $\kappa(L)<187/32$. The margin is
-therefore greater than $5s/64-(rs\bmod2)/8$.
-If $rs$ is even, this exceeds $rs/1024$. If it is odd, then
-$s\geq3$ is odd, and the difference from $rs/1024$ exceeds
-\[
- \frac{(80-r)s-128}{1024}\geq\frac{49\cdot3-128}{1024}>0.
-\]
+Since $\bar w\geq rs-1$ and $s\geq2$, the claim follows from
+\begin{equation}\label{eq:affine-integer-charge}
+ 54272c+38400\leq25575r,
+\end{equation}
+which is equivalent to $(53/200)c+r/8192+1/16\leq(r-1)/8$.
 
-For $25\leq r=p^d<1024$, $d\geq2$, $r\ne32$, the literal embedding gives
-\[
- c\leq\Omega\!\left(p^d\prod_{i=0}^{d-1}(p^d-p^i)\right).
-\]
-Subtract $rs/1024$. The resulting coefficient at $r=32$ is
-$19/32$, and its derivative is positive for $r\geq32$, since
-$\log_e2>1/2$ gives
-\[
- \frac{6-34/(r\log_e2)}{48}-\frac1{1024}
- >\frac{6-68/r}{48}-\frac1{1024}>0.
-\]
-This proves the claim for $r\geq25$.
+We bound $c$ by $\Omega(|L|)$, the number of prime factors of $|L|$
+counted with multiplicity. For $25\leq r=p^d<1024$ with $d\geq2$ and
+$r\neq32$, $L$ embeds in $\F_p^d\rtimes\GL_d(p)$, and
+\eqref{eq:affine-integer-charge} with $c\leq\Omega(p^d|\GL_d(p)|)$ is
+checked directly for these finitely many pairs $(p,d)$; the closest case
+is $r=27$. For a prime $r\geq29$, $c\leq\Omega(r(r-1))\leq1+\log r$,
+which is small enough. At $r=32$, Lemma~\ref{lem:gl5-gl6} gives at most
+three composition factors of prime order in the point stabilizer, so
+$c\leq8$. Finally, for $r\geq1024$, $|L|<p^{d^2+d}$ gives
+$c<(\log r)^2+\log r<L_r^2+L_r$ with $L_r=\lfloor\log r\rfloor+1\geq11$,
+and $54272(L_r^2+L_r)+38400\leq25575\cdot2^{L_r-1}$. This proves the claim
+for $r\geq25$.
 
 The remaining degrees are the primes $7,11,13,17,19,23$.
 For prime local degree $p$, the stabilizer is cyclic of order
@@ -122,7 +112,5 @@ The top $T$ acts on $s\leq\bar w/2$ points, and $w\geq14$. For each action
 choose one block system and one chief series of $L$.
 In~\eqref{eq:affine-chief-fibre}, $\beta_U=o(w^2)$ and
 $\log\Psi_U(b)\leq Cw\log^2(w+b+1)$, so Theorem~\ref{M-thm:parametric}
-applies with $R_U=T$, $\rho=1/1024$ and $w_0=14$. In particular the
-coefficients are eventually at most $2^{-wn/8192}$ and the error term at
-most $2^{-n^2/8388608}$.
+applies with $R_U=T$, $\rho=1/8192$ and $w_0=14$.
 \end{proof}

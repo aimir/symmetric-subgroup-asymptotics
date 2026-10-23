@@ -240,11 +240,15 @@ them is $40/81$, at $r=81$. For $r\geq1024$,
 $|\GL_d(p)|<r^d$ gives $\delta_R(N)\leq d\log_3r<L^2$.
 
 In both cases the remaining range $r\geq1024$ follows from
-$20(L^2+2L)<3\cdot2^{L-1}$ for $L\geq11$. The composition-length bound
-\cite[Theorem~1.3]{GlasbyPraegerRosaVerret2018} gives
-$a_3(R)\leq(8/3)\log_2r-4/3<3r/10$ for $r\geq45$.
-At $45$ this follows from $45^{16}<2^{89}$, and the difference
-is increasing thereafter.
+$20(L^2+2L)<3\cdot2^{L-1}$ for $L\geq11$.
+
+The bound $a_3(R)<3r/10$ for $r\geq45$ follows from the same orders. If
+$R$ is not affine, every composition factor of order three lies in $R/E$,
+so $a_3(R)\leq v_3(|R/E|)$ and the bounds above apply. If $R$ is affine,
+$a_3(R)\leq v_3(r|\GL_d(p)|)$. For $d=1$ this is at most $\log_3r$. For
+$d\geq2$ and $45\leq r<1024$ a check of the pairs $(p,d)$ gives
+$10a_3(R)\leq100r/81$, the extreme case being $r=81$. For $r\geq1024$,
+$a_3(R)\leq(d+1)\log_3r<L^2$.
 
 For the bounded range, put $E=\operatorname{Soc}(R)$, a minimal normal
 subgroup that is its own centralizer. The common kernel of the
