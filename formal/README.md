@@ -394,7 +394,7 @@ classification. The final theorems do not need this work: they import the
 statement and the models of the simple groups as definitions, and some of the
 family results, but do not assume the classification. The theorem described
 below and most family results are outside the imports of the public root.
-This section describes the state at commit `f9d4c7d7` (23 October 2026).
+This section describes the state at commit `ec2cef2b` (23 October 2026).
 
 **The statement of the classification.** `External/CFSG/` contains matrix
 models of the finite simple groups and the statement that every finite
@@ -447,7 +447,16 @@ family.
 | $F_4(q)$, ${}^2E_6(q^2)$, the Ree groups ${}^2G_2$ and ${}^2F_4$, the Tits group, the sporadic groups | open | open | open |
 
 Here $K$ is the field of definition and $f$ the degree of the field
-extension. The index bounds for the classical groups come from explicit
+extension. For the open outer-automorphism bounds of ${}^2A_n$ and ${}^2D_n$,
+and for ${}^3D_4$, parts of the reconstruction are done: for example
+semilinear maps on the maximal singular planes of unitary groups of ranks
+three and four
+([`CFSGTwistedAUnitaryPlaneSemilinearity`](SymmetricSubgroupAsymptotics/CFSGTwistedAUnitaryPlaneSemilinearity.lean)),
+a faithful action of ${}^2D_n$ on its singular points preserving
+orthogonality
+([`CFSGTwistedDPointAction`](SymmetricSubgroupAsymptotics/CFSGTwistedDPointAction.lean)),
+and the Bruhat cells of fixed elements of ${}^3D_4$
+([`CFSGTrialityGeckFixedBruhatCell`](SymmetricSubgroupAsymptotics/CFSGTrialityGeckFixedBruhatCell.lean)). The index bounds for the classical groups come from explicit
 lower and upper bounds for $\ell$: for example $q^{r-1}\le\ell$,
 $\ell(q-1)\le q^{2r}-1$ for $D_r(q)$, and $q\le\ell$,
 $\ell(q-1)\le q^{2r+1}-1$ for $B_r(q)$ with $q$ odd. The outer-automorphism
