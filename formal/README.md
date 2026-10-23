@@ -365,20 +365,30 @@ and all lifts of normal subgroups are disabled.
 
 ## Verification record
 
-On 22 October 2026 all 10,825 modules imported by the public root were
-checked against their sources: each compiled file, its direct dependencies
-and the toolchain matched the record of a successful check. Records of
-earlier checks were reused where the files had only moved, with evidence of
-the move; the other modules were checked again, one at a time. All these
-sources are tracked in the repository and match the checked files. Optional
-modules outside this set are not covered.
+This record is historical: it describes checks made on 22 October 2026, at
+the revisions named, and says nothing about later changes to the source.
 
-The command `#print axioms` for `T1_of_seven_published_inputs`,
+**Modules.** At commit `3185df86`, when the public root exported the
+theorems with eight hypotheses, all 10,825 modules it imported were checked
+against their sources: each compiled file, its direct dependencies and the
+toolchain matched the record of a successful check. Records of earlier checks
+were reused where the files had only moved, with evidence of the move; the
+other modules were checked again, one at a time. The sources checked were
+tracked in the repository. Optional modules outside this set were not
+covered. No later check of the whole import closure is recorded here.
+
+**Axioms.** When the seven-input theorems were exported (commit `cfe60326`,
+the same day), `#print axioms` for `T1_of_seven_published_inputs`,
 `allTargets_of_seven_published_inputs`, `T2_of_T1`, `T3_of_T1`,
-`allTargets_iff_T1` and `definitionChecks` reports exactly `propext`,
+`allTargets_iff_T1` and `definitionChecks` reported exactly `propext`,
 `Classical.choice` and `Quot.sound`. The audit ran under the resource limits
 above. Logs and check records are kept outside the repository. The compiled
 files of Lean and mathlib were not rebuilt or checked against their sources.
+
+**Since then.** The import closure of the public root has changed; at commit
+`ec2cef2b` it has 10,903 local modules. That is a count of imports, not a
+verification: a revision is verified only by running the closure check of
+[Checking the proof](#checking-the-proof) on it.
 
 This shows that the final theorems use no further axioms and no accepted
 results of native computation. It does not prove the seven hypotheses. The

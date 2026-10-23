@@ -85,12 +85,17 @@ The current result is of the second kind. The rules for it are:
 * Proof placeholders, unproved lemmas and hidden assumptions that some data are
   accepted by a checker are not allowed.
 
-The verification of 22 October 2026 checked every module imported by the
-public root against its source and the record of a successful check, and the
-axiom audit of the final theorems. It does not cover optional modules outside
-that set, or the correspondence between the compiled files of Lean and
-mathlib and their sources. Logs, check records and status notes are kept
-outside this repository.
+The recorded verification is a snapshot. On 22 October 2026, at commit
+`3185df86`, every module then imported by the public root was checked against
+its source and the record of a successful check; the final theorems then had
+eight hypotheses. The axiom audit was repeated for the seven-input theorems
+when they were exported later that day (commit `cfe60326`). The source has
+changed since, and a later revision is verified only by running the checks
+again; counting its imports establishes nothing further. The verification
+does not cover optional modules outside the checked set, or the
+correspondence between the compiled files of Lean and mathlib and their
+sources. Logs, check records and status notes are kept outside this
+repository.
 
 Checking the sources, rerunning the computations, reviewing the manuscript
 and checking the Lean proof are separate activities, and are reported

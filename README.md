@@ -98,8 +98,11 @@ bound $s_n\le 2^{n^2/16+O(n^{3/2})}$ of Roney-Dougal and Tracey, are proved
 in Lean or avoided, and no classification of primitive or transitive groups
 of small degree is assumed. Apart from these hypotheses the final theorem
 uses only Lean's standard axioms (`propext`, `Classical.choice` and
-`Quot.sound`). All 10,825 modules it imports were checked against their
-sources on 22 October 2026.
+`Quot.sound`). The last recorded check of every imported module against its
+source is from 22 October 2026, at commit `3185df86`, before the final
+theorems went from eight hypotheses to seven; the
+[verification record](formal/README.md#verification-record) gives the
+details and what has changed since.
 
 [ASSUMPTIONS.md](ASSUMPTIONS.md) records what is proved, computed or
 assumed, and [provenance/LITERATURE.md](provenance/LITERATURE.md) gives the

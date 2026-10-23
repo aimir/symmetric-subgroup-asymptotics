@@ -99,6 +99,9 @@ general arguments; they remain as independent checks.
 
 Theorem S12.14 and Proposition S12.12 use the uniform bounds of Propositions
 S12.11 and S12.13 instead of the lists for degree 16 and for six blocks.
+These bounds avoid the lists of 527 and 182 actions but still use finite data:
+the primitive groups of degree six, and the 24 transitive groups of degree
+eight with the module data of Lemma S11.6(iii).
 
 How completeness is proved differs between the datasets. The primitive and
 transitive lists use the classifications in the libraries PrimGrp and

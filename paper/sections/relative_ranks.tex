@@ -250,16 +250,21 @@ $d\geq2$ and $45\leq r<1024$ a check of the pairs $(p,d)$ gives
 $10a_3(R)\leq100r/81$, the extreme case being $r=81$. For $r\geq1024$,
 $a_3(R)\leq(d+1)\log_3r<L^2$.
 
-For the bounded range, put $E=\operatorname{Soc}(R)$, a minimal normal
-subgroup that is its own centralizer. The common kernel of the
-$R$-invariant homomorphisms $E\to\F_3$ is normal in $R$, so it is $1$ or
-$E$. If it is $E$, the relative $3$-rank of $E$ is zero. If it is $1$, then
-$R$ centralizes $E$, so $E=R$ is a $3$-group; a point stabilizer is
+For the bounded range, put $E=\operatorname{Soc}(R)$. A primitive group
+with two minimal normal subgroups has degree equal to the order of either
+of them, which is at least $60$; so here $E$ is the unique minimal normal
+subgroup of $R$, and $C_R(E)\leq E$: if $C_R(E)\neq1$, it contains $E$, so
+$E$ is abelian and $C_R(E)=E$. (In the nonaffine case $C_R(E)=1$.) The
+common kernel of the $R$-invariant homomorphisms $E\to\F_3$ is normal in
+$R$, so it is $1$ or $E$. If it is $E$, the relative $3$-rank of $E$ is
+zero. If it is $1$, these homomorphisms separate the points of $E$, so $R$
+centralizes $E$; then $R\leq C_R(E)\leq E$, so $E=R$ is a $3$-group; a
+point stabilizer is
 maximal, of index three, so the degree is three. Thus outside degree
 three the relative $3$-rank of $E$ is zero.
 
 Let $N\lhd R$. By minimality $N\cap E$ is $1$ or $E$. In the first case $N$
-centralizes $E$, so $N=1$. In the second, the inflation--restriction
+centralizes $E$, so $N\leq C_R(E)\leq E$ and $N=1$. In the second, the inflation--restriction
 sequence bounds the relative $3$-rank of $N$ by $v_3(|R/E|)$. For the 253
 primitive groups of degrees $2$ to $33$, a computer check of the orders
 $|R/E|$ verifies
