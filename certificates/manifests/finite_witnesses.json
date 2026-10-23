@@ -172,9 +172,9 @@
       "sha256": "9552b04f415eacb5ef95e037dbaa39110507dc37f876d18a2cc7ff11a847856f"
     },
     {
-      "bytes": 7121,
+      "bytes": 7312,
       "path": "certificates/schema/carrier_transitions.md",
-      "sha256": "80edd34611a7e45c01d371b10e3c18ef2d92890b9c35f609942dce0addac67bf"
+      "sha256": "c978b57354ccf2db540d3c0dad3d6e6fb19f1a68e976bcd973d5fc58f2966980"
     },
     {
       "bytes": 3113,
@@ -632,9 +632,9 @@
       "sha256": "9c883afa186dea74be4bbbf994449ec6c341d0219bc59ff496234217c023cfdf"
     },
     {
-      "bytes": 7573,
+      "bytes": 7613,
       "path": "docs/blueprint/FINITE_CERTIFICATES.md",
-      "sha256": "1188ace43b2fa3c43e636b0b8183a7a32b48b6226b056567df0044251bde1eef"
+      "sha256": "e6700d06f8db5d9339d7e290951521854193aa8848ecfccdbf8c3ca51e73524c"
     },
     {
       "bytes": 9874,

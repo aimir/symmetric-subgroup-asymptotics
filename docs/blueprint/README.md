@@ -105,7 +105,7 @@ explain it.
 | CAP-SECTION | Section bound for permutation modules | Theorem 6.1 |
 | NB-EXHAUST | Every action that is not a 2-group or $C_3$, $A_4$, $S_3$ is covered | Theorem 7.2, Supplement Part I |
 | BIN-LARGE | 2-group orbits of length at least 32 | Theorems S18.1, S18.4 |
-| FIN-MENU | Certificates for all transitive 2-groups of degree at most 16 | Lemma S18.7, Appendix A |
+| FIN-MENU | Certificates for all transitive 2-groups of degree at most 16 outside the list $\mathcal A$ of Section 8 | Lemma S18.7, Appendix A |
 | BIN-SMALL | 2-groups all of whose orbits have length at most 16 | Proof of Theorem 8.1 (Section S18) |
 | BIN-MIX | Joint count of critical, $C_4$ and exceptional orbits | Theorem S20.15 |
 | BIN-TRANSPORT | Reconstructing a subgroup from its quotient images | Section S19 |

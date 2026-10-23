@@ -119,9 +119,11 @@ degree eight and two for degree sixteen; the coefficients of a single row are
 $k_r/s_r$ and $q_r/s_r$. The checker verifies every column of the reduction
 from 52 rows to 12, for both kinds of coefficient. It then checks that each of the 41 rows is dominated, in the pair
 coefficients, in $k$ and in `q=max(m,a2)`, before merging the identical rows
-of the whole groups `X` and `P`. The result is the six-by-six matrix $B$ of
-Section S20, scaled by half the degree, $p=4T$, with the vectors $\alpha$ and
-$\beta$.
+of the whole groups `X` and `P`. The six-by-six matrix $B$ of Section S20 is
+the matrix of pair coefficients of the six colour representatives divided by
+16, and the vectors $\alpha$ and $\beta$ are their single-row coefficients
+divided by 4. These factors match the masses $p_i$ of Section S20, which are four
+times the weights, so that $\sum_ip_i=4T$.
 
 For nonnegative masses $p_i$ of the colours, a critical rank $R$, and integers
 $0\le j\le R$, $0\le\ell\le R/2$, the quadratic expression is

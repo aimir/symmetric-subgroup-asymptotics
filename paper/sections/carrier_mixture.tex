@@ -570,17 +570,21 @@ call \emph{colours}, and gives the matrix
  \beta=(3/8,1/2,0,1/4,1/4,1/2).
 \]
 Here a row of a master of degree $8$ or $16$ has scale $s_r=1$ or $2$,
-its weight. For two rows $r$ and $s$, the pair coefficient is
-\[
- \frac{\max\{h_r(c_s,g_s),h_s(c_r,g_r)\}}{s_rs_s},
-\]
-and the coefficients of a single row are $k_r/s_r$ and $q_r/s_r$. Each
-row is dominated by the representative of its colour, and the entries of
-$B$, $\alpha$ and $\beta$ bound these coefficients for all rows of the
-given colours. For a product of masters, let $p_i$ be four times the total
-weight of the factors whose rows have colour $i$; then $p_i\geq0$ and
-$\sum_ip_i=4T$, which accounts for the factor $1/64$
-in~\eqref{eq:carrier-B}.
+its weight. Each row is dominated by the representative of its colour, and
+for all rows $r$ and $s$ of colours $i$ and $j$
+\begin{equation}\label{eq:carrier-coefficients}
+ \max\{h_r(c_s,g_s),h_s(c_r,g_r)\}\leq16s_rs_sB_{ij},\qquad
+ k_r\leq4s_r\alpha_i,\qquad q_r\leq4s_r\beta_i.
+\end{equation}
+For example, the representative $P_6=(2,4,2,1,3,0)$ of colour six
+(Section~\ref{sec:carrier-cones}) has scale one, $k_r=q_r=2$ and
+$h_{P_6}(3,0)=6$, while $4\alpha_6=4\beta_6=2$ and $16B_{66}=6$.
+For a product of masters, let $p_i$ be four times the total weight of the
+factors whose rows have colour $i$; then $p_i\geq0$ and $\sum_ip_i=4T$.
+With this scaling, \eqref{eq:carrier-coefficients} says that
+$p^{\mathsf T}Bp$ bounds the sum of the left side of the first inequality
+over all ordered pairs of factors, and that $\sum_ip_i\alpha_i$ and
+$\sum_ip_i\beta_i$ bound the sums of $k_r$ and of $q_r$.
 
 The crossing normal subgroups of $16T1332$ can be given the sixth colour
 directly, without distinguishing the six possible pairs $(g,w)$. Indeed,
@@ -598,7 +602,8 @@ For any displayed row $s=(k,n,m,a_2,c,g)$, with nonnegative slopes,
 \]
 Checking this expression on the forty-one rows listed in
 Section~\ref{sec:carrier-cones}, with their colours $j$ and scales $s_s$,
-gives the bound $8(4s_s)B_{6j}$ in every column. The value for the pair
+gives the bound $32s_sB_{6j}$ of~\eqref{eq:carrier-coefficients}, with
+$s_{r_*}=2$, in every column. The value for the pair
 $(r_*,r_*)$ is at most $18\leq64B_{66}=24$, and $k$ and $q$ are
 $3\leq8\alpha_6=8\beta_6=4$. This handles all crossing normal subgroups
 of $16T1332$ at once. The other normal subgroups are covered by
@@ -613,7 +618,7 @@ Indeed
  \max\{h_s(4,1),h_{r_\dagger}(c,g)\}
  \leq\max\{4k+m,\,3(c+g)\}.
 \]
-The forty-one comparisons satisfy the same bound $8(4s_s)B_{6j}$. The
+The forty-one comparisons satisfy the same bound $32s_sB_{6j}$. The
 value for the pair $(r_\dagger,r_\dagger)$ is at most $15\leq24$, that for
 the pair $(r_\dagger,r_*)$ is at most $18\leq24$, and $k$ and $q$ are at
 most $4$. So these two rows can be given colour six without changing
@@ -654,9 +659,11 @@ This holds also for negative $x$. For the initial weight
 $(x,y,z)=(j-\ell,0,\ell)$ it is at most
 $\ell(k+q_r)+k\max(j-2\ell,0)$. Each later epimorphism adds $(c_s,g_s)$
 to $(x,y)$. Since $h_r$ is subadditive, the additional contribution of an
-unordered pair of removed factors is at most the maximum in the definition
-of the pair coefficient. Summing over pairs gives at most
-$\tfrac12p^{\mathsf T}Bp$, and adding the diagonal terms only enlarges it.
+unordered pair $\{r,s\}$ of removed factors is at most
+$\max\{h_r(c_s,g_s),h_s(c_r,g_r)\}$. By~\eqref{eq:carrier-coefficients},
+summing over unordered pairs of distinct factors gives at most
+$\tfrac12p^{\mathsf T}Bp$, since the omitted diagonal terms are
+nonnegative.
 The domination of rows gives the last term of~\eqref{eq:carrier-E}.
 Finally use $\gauss c\ell2\leq\varphi^{-1}2^{\ell(c-\ell)}$.
 

@@ -30,7 +30,7 @@ The claim has several parts, which are established differently.
 | Part | Established by |
 |---|---|
 | Each recorded certificate satisfies its alternative | The checker, for each record |
-| Every transitive 2-group of these degrees, and every normal subgroup, occurs in the list | Lemma S18.5, together with the checker's verification of two closure properties |
+| Every transitive 2-group of these degrees occurs in the list, and so does every normal subgroup of each one outside $\mathcal A$ | Lemma S18.5, together with the checker's verification of two closure properties |
 | Each alternative gives a transfer estimate | The transfer theorems of Section 5 and the arguments of Sections S15–S20 |
 | The four maps of alternative 4 recover subgroups with their correlations | Section S19 |
 
