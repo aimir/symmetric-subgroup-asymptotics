@@ -9,30 +9,19 @@
 \maketitle
 \begin{abstract}
 Let $s_n$ be the number of subgroups of the symmetric group $S_n$.
-Pyber conjectured that $\log_2 s_n=n^2/16+o(n^2)$, and Roney-Dougal
-and Tracey proved this with an error term $O(n^{3/2})$. We determine
-$s_n$ up to a factor $1+O(2^{-cn})$. Let $m=\lfloor n/2\rfloor$, let
-$G_m=\sum_k\gauss mk2$ be the number of subspaces of $\F_2^m$, and
-define rational numbers $c_j$ by
-$\sum_{j\geq0}c_jx^j=\exp(x/2+x^2/6+x^4/384)$, with $c_{-1}=0$.
-We prove that
-\[
- s_n=n!\,G_m\Bigl(c_m+\frac{n-2m}{6}\,c_{m-1}\Bigr)
- \bigl(1+O(2^{-cn})\bigr)
-\]
-for an absolute constant $c>0$. The main term counts the subgroups
-whose orbits all carry one of four actions of $2$-groups, of degrees
-$2$, $4$, $4$ and $8$; when $n$ is odd there is one further orbit,
-a fixed point or an orbit on which the group acts as $S_3$. We bound
-the number of all other subgroups by an exponentially small
-combination of the corresponding normalized counts for smaller $n$,
-and conclude by induction on $n$. The main inputs are bounds for sections
-of permutation modules, moment bounds for homomorphisms into small
-groups, and computer-checked certificates for finitely many small
-actions. As a corollary we obtain an elementary asymptotic formula
-for $s_n$ with relative error $O(n^{-1/4})$.
+Pyber conjectured that $s_n=2^{(1+o(1))n^2/16}$, and Roney-Dougal and
+Tracey recently proved that $s_n=2^{n^2/16+O(n^{3/2})}$. We give an
+exact formula that determines $s_n$ up to a multiplicative factor of
+$1+O(2^{-cn})$, for some absolute constant $c>0$. The formula counts the
+subgroups that act on each orbit by one of four $2$-groups, on $2$,
+$4$, $4$ and $8$ points, except that when $n$ is odd one orbit is a
+fixed point or an orbit of length three on which the group acts
+as~$S_3$. We bound the number of all other subgroups by an
+exponentially small combination of the corresponding normalized counts
+for smaller $n$, and conclude by induction on $n$. As a consequence,
+$\log_2s_n=n^2/16+\tfrac78n\log_2n+O(n)$, which answers a question of
+Roney-Dougal and Tracey.
 \end{abstract}
-\tableofcontents
 \input{sections/introduction}
 \input{sections/overview}
 \input{sections/preliminaries}

@@ -71,13 +71,13 @@ The manuscript also gives the first correction term and a saddle-point
 formula with relative error $O(1/n)$. [SPEC.md](SPEC.md) states all three
 results precisely.
 
-**Background.** Pyber (1993) conjectured that $\log_2 s_n=n^2/16+o(n^2)$.
+**Background.** Pyber (1993) conjectured that $s_n=2^{(1+o(1))n^2/16}$.
 Roney-Dougal and Tracey (2025) proved that
 $2^{n^2/16+\alpha n\log n}\le s_n\le 2^{n^2/16+\beta n^{3/2}}$. The theorem
 above determines $s_n$ itself, not only its logarithm.
 
-The convergence is slow at small $n$: $s_n$ is about twice the main term at
-$n=14$, the largest value in OEIS A005432.
+The convergence is slow at small $n$: for $14\le n\le 18$, $s_n$ is 1.9 to
+2.3 times the main term, and $n=18$ is the largest value in OEIS A005432.
 
 ## Status
 

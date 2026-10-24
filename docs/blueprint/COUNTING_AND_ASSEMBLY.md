@@ -65,7 +65,7 @@ product of the kernels, and $V = D/K \cong \mathbb F_2^m$ (Section 4).
   the even case with an extra factor $C_2$.
 
 This gives Theorem 1.2: the critical subgroups number
-$L_n(1 + O(2^{-an}))$.
+$L_n(1 + O(2^{-cn}))$.
 
 ## Transfer estimates (CNT-LIFT, CNT-GRAPH, CNT-FUSION)
 

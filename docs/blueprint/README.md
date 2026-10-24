@@ -25,10 +25,11 @@ organization, described in
 
 1. **The critical subgroups give the main term** (Section 4). The four
    transitive actions $C_2$, regular $V_4$, natural $D_8$ and $2^{1+4}_+$ on
-   8 points each have an elementary abelian quotient of rank half the degree.
-   A subgroup is critical if every orbit carries one of these actions,
-   allowing one fixed point or one $S_3$ orbit when $n$ is odd. The critical
-   subgroups number $L_n(1 + O(2^{-an}))$ (Theorem 1.2). This gives the lower
+   8 points each have a quotient isomorphic to $\mathbb F_2^{w/2}$, where $w$
+   is the number of points. A subgroup is critical if it acts on every orbit
+   by one of these actions, allowing one fixed point or one $S_3$ orbit when
+   $n$ is odd. The critical
+   subgroups number $L_n(1 + O(2^{-cn}))$ (Theorem 1.2). This gives the lower
    bound.
 2. **One orbit at a time** (Sections 2 and 5). A subgroup with an orbit of
    type $U$ is determined by $U$, its action $J$ on the other $b$ points, and
@@ -115,7 +116,7 @@ explain it.
 | THM-MAIN | $s_n = L_n(1 + O(2^{-cn}))$ | Theorem 1.1 |
 | ANA-SADDLE | Saddle-point formula for $L_n$ | Theorem 11.2 |
 | ANA-EXPLICIT | Elementary formula for $L_n$ and its first correction | Theorem 11.3 |
-| THM-EXPLICIT | Saddle-point and elementary formulas for $s_n$ | Corollary 1.3 |
+| THM-EXPLICIT | Saddle-point and elementary formulas for $s_n$ | Corollary 11.4 |
 
 The component pages give more detail:
 

@@ -104,10 +104,21 @@ $c_{m-1}/(\rho c_m)=\int H_1/\int H_0=1+O(m^{-1})$.
 \end{proof}
 
 \subsection{The elementary formula}
-Recall the constants $C_0,\ldots,C_3$ and the function $M(n)$ from the
-introduction. Corollary~\ref{cor:elementary} follows from
-Theorem~\ref{thm:main} and the following estimate, in which $j$ is the
-residue of $n$ modulo $4$.
+With $\kappa_0$ and $\kappa_1$ as in~\eqref{eq:theta-constants}, put
+\[
+ C_0=\frac{\kappa_0}{e^{4/3}\sqrt2},\qquad
+ C_1=\frac{48^{3/8}\kappa_0}{6e^{4/3}2^{7/16}},\qquad
+ C_2=\frac{\kappa_1}{e^{4/3}2^{3/4}},\qquad
+ C_3=\frac{48^{3/8}\kappa_1}{6e^{4/3}2^{11/16}},
+\]
+and
+\[
+ M(n)=2^{n^2/16}\Bigl(\frac{n^7}{48e^7}\Bigr)^{n/8}
+ \exp\Bigl(2\sqrt{n/3}+\tfrac12(48n)^{1/4}\Bigr).
+\]
+In the following estimate $j$ is the residue of $n$ modulo $4$. The four
+constants $C_j$ reflect the dependence of $G_m$ on the parity of $m$ in
+Lemma~\ref{lem:Gaussian-asymptotic}.
 
 \begin{theorem}\label{thm:elementary}
 As $n\to\infty$,
@@ -170,8 +181,48 @@ $O(n^{-1/2})$, $O(n^{-3/4})$ and $O(n^{-5/4})$. Hence
 $\ln(L_n/M^*(n))=(6\iota-4)y^{-1}+O(n^{-1/2})$, which is the claim.
 \end{proof}
 
+Together with Theorem~\ref{thm:main}, Theorem~\ref{thm:elementary}
+gives the following formula for $s_n$.
+
+\begin{corollary}\label{cor:elementary}
+Let $j\in\{0,1,2,3\}$ be the residue of $n$ modulo $4$. Then
+\[
+ s_n=\begin{cases}
+ C_j\,M(n)\Bigl(1-\dfrac{4}{(48n)^{1/4}}+O(n^{-1/2})\Bigr),
+   &n\text{ even},\\[10pt]
+ C_j\,n^{3/8}2^{-n/8}M(n)\Bigl(1+\dfrac{2}{(48n)^{1/4}}+O(n^{-1/2})\Bigr),
+   &n\text{ odd}.
+ \end{cases}
+\]
+In particular $\log_2s_n=n^2/16+\tfrac78n\log_2n+O(n)$.
+\end{corollary}
+
+The last statement follows by taking logarithms, since
+$\log_2M(n)=n^2/16+\tfrac78n\log_2n+O(n)$. So
+$s_n\leq2^{n^2/16+\gamma n\log_2n}$ holds for all large $n$ if
+$\gamma>7/8$ and fails for all large $n$ if $\gamma<7/8$.
+
 The three approximations have different errors: $s_n/L_n=1+O(2^{-cn})$;
 the saddle-point expression approximates $L_n$ with relative error
 $O(1/n)$; and the elementary expression $M^*(n)$ has relative error of
 order $n^{-1/4}$, which becomes $O(n^{-1/2})$ after the correction term
 is included.
+
+For small $n$ the ratio $s_n/L_n$ is still far from its limit.
+Table~\ref{tab:small-ratios} lists it for $n\leq18$, the range in which
+$s_n$ is known~\cite[A005432]{OEIS}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{l*{9}{r}}
+\toprule
+$n$ & 2 & 4 & 6 & 8 & 10 & 12 & 14 & 16 & 18\\
+$s_n/L_n$ & 1.00 & 0.86 & 1.21 & 1.40 & 1.82 & 2.10 & 2.24 & 2.27 & 2.19\\
+\midrule
+$n$ & 1 & 3 & 5 & 7 & 9 & 11 & 13 & 15 & 17\\
+$s_n/L_n$ & 1.00 & 0.75 & 0.69 & 0.92 & 1.22 & 1.45 & 1.74 & 1.90 & 1.95\\
+\bottomrule
+\end{tabular}
+\caption{The ratio $s_n/L_n$ for $n\leq18$, rounded to two
+decimals.}\label{tab:small-ratios}
+\end{table}

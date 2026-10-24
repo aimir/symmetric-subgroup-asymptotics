@@ -59,7 +59,7 @@ C_1 = \frac{48^{3/8}\kappa_0}{6e^{4/3}2^{7/16}},\quad
 C_2 = \frac{\kappa_1}{e^{4/3}2^{3/4}},\quad
 C_3 = \frac{48^{3/8}\kappa_1}{6e^{4/3}2^{11/16}},$$
 
-Theorem 11.3 and Corollary 1.3 give
+Theorem 11.3 and Corollary 11.4 give
 
 $$s_n = C_j\,M(n)\Bigl(1 - \frac{4}{(48n)^{1/4}} + O(n^{-1/2})\Bigr)\quad(n \text{ even}),$$
 $$s_n = C_j\,n^{3/8}2^{-n/8}M(n)\Bigl(1 + \frac{2}{(48n)^{1/4}} + O(n^{-1/2})\Bigr)\quad(n \text{ odd}).$$

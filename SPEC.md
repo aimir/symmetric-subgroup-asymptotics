@@ -90,7 +90,7 @@ of them.
 
 **Critical subgroups.** The subgroups of $S_n$ whose orbit actions are $C_2$,
 regular $V_4$, natural $D_8$ or $2^{1+4}_+$ (degree 8), with one extra fixed
-point or $S_3$ orbit when $n$ is odd, number $L_n(1 + O(2^{-an}))$.
+point or $S_3$ orbit when $n$ is odd, number $L_n(1 + O(2^{-cn}))$.
 
 **Section bound (T4).** Let $T \le S_s$ be transitive and not a 2-group, with
 $s \ge 24$ even. Let $A$ be a section of the permutation module
