@@ -14,7 +14,7 @@ Theorem~\ref{M-thm:nonbinary-alphabet}
 Suppose $w_0\geq1$ and that there are a function $h$ with $h(w)=o(w^2)$
 and a constant $C$ such that, for $w_0\leq w\leq n$,
 \[
- \log\sum_{\sigma\in\Sigma_w}\frac{D_\sigma(n-w)}{|N(U_\sigma)|}
+ \log\Bigl(\sum_{\sigma\in\Sigma_w}\frac{D_\sigma(n-w)}{|N(U_\sigma)|}\Bigr)
  \leq h(w)+Cw\log^2(n+1).
 \]
 Then~\eqref{M-eq:parametric-menu-mass} holds.
@@ -29,10 +29,10 @@ large $n$, uniformly in $w$.
 
 \begin{lemma}[Counting the actions]
 \label{lem:index-entry-menu-mass}
-Suppose that $\log|\Sigma_w|\leq h_1(w)$ and that, for $w_0\leq w\leq n$
+Suppose that $\log(|\Sigma_w|)\leq h_1(w)$ and that, for $w_0\leq w\leq n$
 and $\sigma\in\Sigma_w$,
 \[
- \log\frac{D_\sigma(n-w)}{|N(U_\sigma)|}\leq h_2(w)+Cw\log^2(n+1),
+ \log\Bigl(\frac{D_\sigma(n-w)}{|N(U_\sigma)|}\Bigr)\leq h_2(w)+Cw\log^2(n+1),
 \]
 where $h_1(w)$ and $h_2(w)$ are $o(w^2)$. Then the hypothesis of
 Lemma~\ref{lem:concrete-menu-mass} holds with $h=h_1+h_2$.
@@ -43,7 +43,7 @@ Sum the bound for one $\sigma$ over $\Sigma_w$.
 
 These are the forms in which the estimates for growing degree are proved:
 for example Theorems~\ref{thm:affine-chief} and~\ref{thm:semisimple-compression}
-give $\log D_U(b)\leq\beta_U+Cw\log^2(w+b+1)$ with $\beta_U=o(w^2)$, and
+give $\log(D_U(b))\leq\beta_U+Cw\log^2(w+b+1)$ with $\beta_U=o(w^2)$, and
 $w+b+1=n+1$ for $b=n-w$.
 
 \begin{lemma}[Encoding by quotient maps]\label{lem:retained-cell-incidence}
@@ -98,8 +98,8 @@ that a subgroup fails an earlier condition.
 \begin{proposition}[Summing over actions without a selected block system]
 \label{prop:pre-e7-owner-cell-transfer}
 Consider the transitive actions that are not $2$-groups, are not the
-natural actions of $C_3$, $A_4$ or $S_3$, and have no system of $s$ blocks
-of size two with $s\in\{24,32,48,64,96,128,192,256\}$. For
+natural actions of $C_3$, $A_4$ or $S_3$, and have no system of $\ell$ blocks
+of size two with $\ell\in\{24,32,48,64,96,128,192,256\}$. For
 each such action $U$ and each $N\lhd U$, suppose either that an
 earlier case bounds the number of epimorphisms onto $U/N$ by the number
 of quotient maps to a group $R$ with a faithful action of smaller degree
@@ -139,8 +139,8 @@ Theorem~\ref{M-thm:nonbinary-alphabet}, that is, neither a $2$-group nor
 the natural action of $C_3$, $A_4$ or $S_3$. Such an orbit exists by
 hypothesis; choose one, with action $U$. The case analysis in the proof of
 Theorem~\ref{M-thm:nonbinary-alphabet} gives a certificate for every pair
-$(U,N)$ with $N\lhd U$. If $U$ has a system of $s$ blocks of size two with
-$s\in\{24,32,48,64,96,128,192,256\}$, Corollary~\ref{M-cor:pair-fusion}
+$(U,N)$ with $N\lhd U$. If $U$ has a system of $\ell$ blocks of size two with
+$\ell\in\{24,32,48,64,96,128,192,256\}$, Corollary~\ref{M-cor:pair-fusion}
 applies; these actions have degree at most $512$, so there are finitely
 many of them. Otherwise $U$ is one of the actions of
 Proposition~\ref{prop:pre-e7-owner-cell-transfer}, which sums their

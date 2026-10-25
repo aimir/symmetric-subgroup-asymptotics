@@ -7,39 +7,39 @@ Theorem~\ref{thm:affine-chief}, with the following bounds for the number of
 generators of submodules of induced modules.
 
 \begin{lemma}[Generators of submodules of induced modules]\label{lem:refined-induced-capacity}\label{lem:refined-capacity}
-For a module induced from a block stabilizer of index $s\geq2$
+For a module induced from a block stabilizer of index $\ell\geq2$
 with local dimension $a$ in characteristic $p$, each of the following
 integers bounds the number of generators of every submodule of this module
 and of its dual:
 \begin{gather*}
- \lfloor as/2\rfloor,\qquad
- \left\lfloor\frac{as}{\lpp(s/s_p)}\right\rfloor\quad(s/s_p>1),\\
- \left\lfloor as\sqrt{\frac2{3(p-1)e}}\right\rfloor
-       \quad(s_p=p^e,\ e>0).
+ \lfloor a\ell/2\rfloor,\qquad
+ \left\lfloor\frac{a\ell}{\lpp(\ell/\ell_p)}\right\rfloor\quad(\ell/\ell_p>1),\\
+ \left\lfloor a\ell\sqrt{\frac2{3(p-1)e}}\right\rfloor
+       \quad(\ell_p=p^e,\ e>0).
 \end{gather*}
 If the block action contains a soluble transitive subgroup, two more
-bounds are $\lfloor a\widetilde\omega(s)\rfloor$ and $as_p$, where
+bounds are $\lfloor a\widetilde\omega(\ell)\rfloor$ and $a\ell_p$, where
 \[
- k(s)=\sum_{q\mid s}\nu_q(s)(q-1),\qquad
- \widetilde\omega(s)=\frac{s}{2^{k(s)}}
-                   \binom{k(s)}{\lfloor k(s)/2\rfloor}.
+ k(\ell)=\sum_{q\mid \ell}\nu_q(\ell)(q-1),\qquad
+ \widetilde\omega(\ell)=\frac{\ell}{2^{k(\ell)}}
+                   \binom{k(\ell)}{\lfloor k(\ell)/2\rfloor}.
 \]
 The minimum of these bounds and
-$\lceil4as/\sqrt{\log s}\rceil$ may be used in
+$\lceil4a\ell/\sqrt{\log(\ell)}\rceil$ may be used in
 Theorem~\ref{thm:affine-chief}.
 \end{lemma}
 \begin{proof}
 The prime-to-$p$ and square-root bounds follow from
 \cite[Theorem~1.6, Corollary~4.27]{Tracey2018}, using $\pi>3$;
 the two conditional bounds are its soluble-transitive alternative.
-The dual is induced from the dual local module. If $s$ is not a
+The dual is induced from the dual local module. If $\ell$ is not a
 pure $p$-power, the prime-to-$p$ denominator is at least two.
-If $s$ is a $p$-power, a Sylow $p$-subgroup containing a Sylow
+If $\ell$ is a $p$-power, a Sylow $p$-subgroup containing a Sylow
 subgroup of a point stabilizer is transitive, by orbit--stabilizer.
-Thus the conditional estimate applies. Since $k(s)\geq1$ and
+Thus the conditional estimate applies. Since $k(\ell)\geq1$ and
 $2^{-k}\binom{k}{\lfloor k/2\rfloor}\leq1/2$, it gives the
 same half bound, and since the number of generators is an integer, its
-floor. Finally the bound $\lceil4as/\sqrt{\log s}\rceil$ is the one used in
+floor. Finally the bound $\lceil4a\ell/\sqrt{\log(\ell)}\rceil$ is the one used in
 Theorem~\ref{thm:affine-chief}, and replacing it by a smaller bound
 preserves the estimates proved there.
 \end{proof}
@@ -52,21 +52,21 @@ In Theorem~\ref{thm:affine-chief}, suppose
 \]
 With the bounds $H_i$ of Lemma~\ref{lem:refined-induced-capacity},
 \[
- \frac{\bar w-s}{8}-\eta_U\geq\frac{w}{8192}.
+ \frac{\bar w-\ell}{8}-\eta_U\geq\frac{w}{8192}.
 \]
-Consequently all these actions together give a transfer estimate,
+Consequently all these actions together give a recurrence bound,
 with exponentially small coefficients and a quadratic-exponentially
 small error term, uniformly in the local degree and the number of blocks.
 \end{theorem}
 \begin{proof}
-Put $\gamma=(\log3)/3$. Then $\log(p)/p\leq\gamma$ for every prime $p$,
+Put $\gamma=(\log(3))/3$. Then $\log(p)/p\leq\gamma$ for every prime $p$,
 and $\gamma<53/100$ since $3^{100}<2^{159}$. Let $c$ be the number of
 composition factors of $L$ of prime order, so that $\kappa(L)\leq\gamma c$.
 The half bound of Lemma~\ref{lem:refined-induced-capacity} gives
 \[
- \eta_U\leq\frac s2\kappa(L)<\frac{53}{200}cs.
+ \eta_U\leq\frac \ell2\kappa(L)<\frac{53}{200}c\ell.
 \]
-Since $\bar w\geq rs-1$ and $s\geq2$, the claim follows from
+Since $\bar w\geq r\ell-1$ and $\ell\geq2$, the claim follows from
 \begin{equation}\label{eq:affine-integer-charge}
  54272c+38400\leq25575r,
 \end{equation}
@@ -77,11 +77,11 @@ counted with multiplicity. For $25\leq r=p^d<1024$ with $d\geq2$ and
 $r\neq32$, $L$ embeds in $\F_p^d\rtimes\GL_d(p)$, and
 \eqref{eq:affine-integer-charge} with $c\leq\Omega(p^d|\GL_d(p)|)$ is
 checked directly for these finitely many pairs $(p,d)$; the closest case
-is $r=27$. For a prime $r\geq29$, $c\leq\Omega(r(r-1))\leq1+\log r$,
+is $r=27$. For a prime $r\geq29$, $c\leq\Omega(r(r-1))\leq1+\log(r)$,
 which is small enough. At $r=32$, Lemma~\ref{lem:gl5-gl6} gives at most
 three composition factors of prime order in the point stabilizer, so
 $c\leq8$. Finally, for $r\geq1024$, $|L|<p^{d^2+d}$ gives
-$c<(\log r)^2+\log r<L_r^2+L_r$ with $L_r=\lfloor\log r\rfloor+1\geq11$,
+$c<(\log(r))^2+\log(r)<L_r^2+L_r$ with $L_r=\lfloor\log(r)\rfloor+1\geq11$,
 and $54272(L_r^2+L_r)+38400\leq25575\cdot2^{L_r-1}$. This proves the claim
 for $r\geq25$.
 
@@ -89,28 +89,28 @@ The remaining degrees are the primes $7,11,13,17,19,23$.
 For prime local degree $p$, the stabilizer is cyclic of order
 dividing $p-1$, all chief factors have dimension one, and
 \[
- \eta_U\leq\lfloor s/2\rfloor\kappa(L),\qquad
+ \eta_U\leq\lfloor \ell/2\rfloor\kappa(L),\qquad
  \kappa(L)\leq\log(p)/p+\kappa(C_{p-1}).
 \]
 At $p=7$, $\kappa(L)<3/7+1/2+17/32=327/224$.
-For even $s$, the margin exceeds $9s/448>7s/1024$;
-for odd $s$, the floor gives $(9s+271)/448$ instead.
+For even $\ell$, the margin exceeds $9\ell/448>7\ell/1024$;
+for odd $\ell$, the floor gives $(9\ell+271)/448$ instead.
 For a cyclic group, $\kappa(C_m)\leq\log(m)/2$.
 At $p=11$, use $10^3<2^{10}$ to get $\kappa(L)<13/6$;
-the margin is then greater than $s/6-1/8\geq5s/48$.
+the margin is then greater than $\ell/6-1/8\geq5\ell/48$.
 At $p=13$, $\kappa(L)<5/2$ gives margin
-$s/4-1/8\geq3s/16$. Both exceed $ps/1024$.
+$\ell/4-1/8\geq3\ell/16$. Both exceed $p\ell/1024$.
 For $p\geq17$, $\log(p-1)\leq(p-1)/4$ and
 $\log(p)/p<1/2$, so the margin exceeds
 \[
- s(p-5)/16-1/8\geq s(p-6)/16>ps/1024.
+ \ell(p-5)/16-1/8\geq \ell(p-6)/16>p\ell/1024.
 \]
 The last inequality holds already at $p=17$. This exhausts the
 prime powers outside the seven stated degrees.
 
-The top $T$ acts on $s\leq\bar w/2$ points, and $w\geq14$. For each action
+The top $T$ acts on $\ell\leq\bar w/2$ points, and $w\geq14$. For each action
 choose one block system and one chief series of $L$.
 In~\eqref{eq:affine-chief-fibre}, $\beta_U=o(w^2)$ and
-$\log\Psi_U(b)\leq Cw\log^2(w+b+1)$, so Theorem~\ref{M-thm:parametric}
+$\log(\Psi_U(b))\leq Cw\log^2(w+b+1)$, so Theorem~\ref{M-thm:parametric}
 applies with $R_U=T$, $\rho=1/8192$ and $w_0=14$.
 \end{proof}

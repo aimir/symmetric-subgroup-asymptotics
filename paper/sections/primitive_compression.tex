@@ -9,10 +9,10 @@ degree, and Theorem~\ref{M-thm:parametric} applies.
 \begin{lemma}[Degrees of primitive groups with nonabelian socle]
 \label{lem:simple-power-index}
 Let a primitive group of degree $r$ that is not affine have socle $S^a$,
-where $S$ is nonabelian simple and $\ell$ is its least proper subgroup
+where $S$ is nonabelian simple and $\lambda$ is its least proper subgroup
 index. Then either $r=[S:H]^a$ for a proper subgroup $H<S$, or
-$r=|S|^d$ with $a\leq2d$. In particular, $\ell\geq5$ and
-$r\geq\ell^a$.
+$r=|S|^d$ with $a\leq2d$. In particular, $\lambda\geq5$ and
+$r\geq\lambda^a$.
 \end{lemma}
 \begin{proof}
 Use the structural cases in \cite[\S1 and the theorem on
@@ -24,10 +24,10 @@ actions give $d=a$. Thus the full socle, including both minimal
 normal subgroups when present, satisfies the stated alternatives.
 
 An index below five would embed $S$ in the soluble group $S_4$,
-so $\ell\geq5$. The first form gives $r\geq\ell^a$ directly.
-In the second, use $\ell^2<|S|$ from
+so $\lambda\geq5$. The first form gives $r\geq\lambda^a$ directly.
+In the second, use $\lambda^2<|S|$ from
 \cite[Theorem~A(4)]{BallesterBolinchesEstebanRomeroJimenezSeral2022}
-to obtain $\ell^a\leq\ell^{2d}\leq|S|^d=r$.
+to obtain $\lambda^a\leq\lambda^{2d}\leq|S|^d=r$.
 \end{proof}
 
 \begin{theorem}[Quotients by the socle]\label{thm:primitive-compression}
@@ -53,17 +53,17 @@ Thus
 Put $q=|\operatorname{Out}(S)|$. Its regular action gives the wreath
 product a faithful action of degree $aq$, including $q=1$.
 
-Theorem~A(4) of the cited paper gives $q\leq3\log\ell$, where
-$\ell\geq5$ is the least proper subgroup index of $S$.
-Lemma~\ref{lem:simple-power-index} gives $r\geq\ell^a$.
-For $a\geq2$, $2aq\leq\ell^a$: at $a=2,\ell=5$, integrality
-gives $q\leq6$ and $4q\leq24<25$; for $\ell\geq6$ use
-$12\log\ell\leq\ell^2$. Increasing $a$ multiplies the right side
+Theorem~A(4) of the cited paper gives $q\leq3\log(\lambda)$, where
+$\lambda\geq5$ is the least proper subgroup index of $S$.
+Lemma~\ref{lem:simple-power-index} gives $r\geq\lambda^a$.
+For $a\geq2$, $2aq\leq\lambda^a$: at $a=2,\lambda=5$, integrality
+gives $q\leq6$ and $4q\leq24<25$; for $\lambda\geq6$ use
+$12\log(\lambda)\leq\lambda^2$. Increasing $a$ multiplies the right side
 by at least five and the left side by at most $3/2$.
-For $a=1,\ell\geq30$, use $6\log\ell\leq\ell$ instead.
+For $a=1,\lambda\geq30$, use $6\log(\lambda)\leq\lambda$ instead.
 
-In the remaining case $a=1$ and $\ell<30$, use the regular action of
-$L/E$, of degree $|L/E|\leq q$. If $2|L/E|>r$, then $r<2q\leq6\log\ell<30$,
+In the remaining case $a=1$ and $\lambda<30$, use the regular action of
+$L/E$, of degree $|L/E|\leq q$. If $2|L/E|>r$, then $r<2q\leq6\log(\lambda)<30$,
 so it suffices to check $2|L/E|\leq r$ for the primitive groups of degrees
 $5$ to $29$ with nonabelian simple socle. There are $116$ of them
 \cite{RoneyDougal2005Primitive,PrimGrp344}; for each, a computer check of
@@ -85,12 +85,12 @@ such a normal subgroup.
 \end{theorem}
 \begin{proof}
 Write $E=\prod_iS_i$, with each $S_i$ nonabelian simple, and let
-$\ell_i\geq5$ be the least proper subgroup index of $S_i$. By
+$\lambda_i\geq5$ be the least proper subgroup index of $S_i$. By
 \cite[Theorem~A(4)]{BallesterBolinchesEstebanRomeroJimenezSeral2022},
-$|\operatorname{Out}(S_i)|\leq3\log\ell_i<\ell_i^2<|S_i|$. Since $S_i$
+$|\operatorname{Out}(S_i)|\leq3\log(\lambda_i)<\lambda_i^2<|S_i|$. Since $S_i$
 has trivial centre,
 $|\operatorname{Aut}(S_i)|=|S_i|\,|\operatorname{Out}(S_i)|\leq|S_i|^2$.
-Since $\sum_i\log|S_i|\leq\log(w!)\leq w\log w$, the product in
+Since $\sum_i\log(|S_i|)\leq\log(w!)\leq w\log(w)$, the product in
 Lemma~\ref{lem:semisimple-fibre} has logarithm at most
 $Cw\log^2(w+b+1)$ for an absolute $C$, and this bounds $D_U(b)$. The
 margin is $(\bar w-v_0)/8\geq\bar w/16\geq w/20$ for $w\geq5$, so
@@ -98,12 +98,12 @@ Theorem~\ref{M-thm:parametric} applies. Note that
 Lemma~\ref{lem:semisimple-fibre} bounds the whole sum $Z_J(U)$ over the
 normal subgroups of $U$ at once.
 
-For the last assertion, take a system of $s$ blocks of size $r$, let $L$
+For the last assertion, take a system of $\ell$ blocks of size $r$, let $L$
 be the action of a block stabilizer on its block, and put
-$E_0=\operatorname{Soc}(L)$ and $E=U\cap E_0^s$. Each coordinate projection
+$E_0=\operatorname{Soc}(L)$ and $E=U\cap E_0^\ell$. Each coordinate projection
 of $E$ is normal in $L$, hence a product of some of the simple factors of
 $E_0$, so $E$ is a product of nonabelian simple groups. Moreover $U/E$
-embeds in $(L/E_0)\wr T$, which has a faithful action of degree $v_0=us$,
+embeds in $(L/E_0)\wr T$, which has a faithful action of degree $v_0=u\ell$,
 and Theorem~\ref{thm:primitive-compression} gives
-$2v_0\leq\bar rs\leq\overline{rs}$. Primitive actions are the case $s=1$.
+$2v_0\leq\bar r\ell\leq\overline{r\ell}$. Primitive actions are the case $\ell=1$.
 \end{proof}

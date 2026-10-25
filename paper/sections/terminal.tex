@@ -89,8 +89,8 @@ With the notation above,
 Consequently
 \begin{equation}\label{eq:terminal-ratio}
  \frac{N_D(T)}{X_r(d)}\leq (r+2)^{O(1)}
- \left(1+\sum_{\ell\geq1}
- 2^{-\ell(\delta+d/2-\tau-\log72)-3\ell^2/4}\right).
+ \left(1+\sum_{\ell=1}^\infty
+ 2^{-\ell(\delta+d/2-\tau-\log(72))-3\ell^2/4}\right).
 \end{equation}
 In particular, if $\tau=0$ then
 $N_D(T)\leq C(r+2)^kX_r(d)$ for absolute constants $C$ and $k$.
@@ -131,19 +131,19 @@ with one factor $\varphi^{-1}$ fewer.
 Use $\gauss c\ell2\leq\varphi^{-1}2^{\ell(c-\ell)}$ and write $A=r+d$.
 Apart from the constant, the exponent is
 \[
- j(A-j)+\ell(c+\tau+\log72-\ell-A+j).
+ j(A-j)+\ell(c+\tau+\log(72)-\ell-A+j).
 \]
 If $d\leq r$, its maximum over real $j$ is
 \[
- A^2/4-\ell(\delta+d/2-\tau-\log72)-3\ell^2/4,
+ A^2/4-\ell(\delta+d/2-\tau-\log(72))-3\ell^2/4,
 \]
 while the integer $j$ nearest to $A/2$ gives $X_r(d)\geq2^{A^2/4-O(1)}$.
 If $d\geq r$, the exponent increases on $0\leq j\leq r$, so its maximum is
 at $j=r$. Divide by the term $2^{rd}\leq X_r(d)$. The remaining exponent
-is $\ell(r/2-\delta+\tau+\log72-d-\ell)$, which is smaller than the one
+is $\ell(r/2-\delta+\tau+\log(72)-d-\ell)$, which is smaller than the one
 in~\eqref{eq:terminal-ratio} by $\ell(d-r)/2+\ell^2/4$. The $r+1$ values
 of $j$ give a polynomial factor. Finally, $\delta,d\geq0$, so for $\tau=0$
-the series is at most $\sum_{\ell\geq0}72^\ell2^{-3\ell^2/4}<\infty$.
+the series is at most $\sum_{\ell=0}^\infty72^\ell2^{-3\ell^2/4}<\infty$.
 \end{proof}
 
 \begin{remark}

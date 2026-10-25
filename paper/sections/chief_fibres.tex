@@ -9,7 +9,7 @@ arbitrary finite group $G$, with each $S_i$ nonabelian simple. Then,
 for every $J\leq S_b$,
 \[
  Z_J(G)\leq Z_J(G/E)
-   \prod_{i=1}^t\left(1+\frac{|\Aut S_i|h_b}{\log|S_i|}\right).
+   \prod_{i=1}^t\left(1+\frac{|\Aut S_i|h_b}{\log(|S_i|)}\right).
 \]
 The empty product is one.
 \end{lemma}
@@ -30,7 +30,7 @@ Distinct kernels of maps $F$ onto one nonabelian simple $S$ give
 a quotient $S^k$. Indeed, inductively a proper subdirect subgroup
 of $S^k\times S$ identifies the last coordinate with one of the
 preceding coordinates, and would give a repeated kernel. Therefore
-$k\log|S|\leq\log|F|\leq h_b$. Each kernel supports exactly
+$k\log(|S|)\leq\log(|F|)\leq h_b$. Each kernel supports exactly
 $|\Aut S|$ epimorphisms. Bound the maps to $E/I$ by the product
 of these coordinate bounds, and then sum over the subgroups $I$, allowing
 all products of factors. This gives the displayed product, while the sum
@@ -39,7 +39,7 @@ over $D$ and $\theta$ is $Z_J(G/E)$.
 
 Define the composition invariant
 \[
- \kappa(G)=\sum_{C_p\text{ a composition factor of }G}\frac{\log p}{p},
+ \kappa(G)=\sum_{C_p\text{ a composition factor of }G}\frac{\log(p)}{p},
 \]
 with multiplicity. Nonabelian composition factors have weight zero.
 
@@ -55,7 +55,7 @@ factors.
 \begin{proof}
 Induct along a chief series, starting with $C_1=1,D_1=0$.
 For an elementary abelian minimal normal subgroup $E=\F_p^a$
-put $Q=G/E$ and $q=\lfloor\log|Q|\rfloor$. For each $N\lhd G$, put
+put $Q=G/E$ and $q=\lfloor\log(|Q|)\rfloor$. For each $N\lhd G$, put
 $I=N\cap E$, $D=NE/E$. A lift of an onto
 $\theta:J\to Q/D$ restricts on $F=\ker\theta$ to a map
 $F\to E/I$. There are at most
@@ -80,13 +80,13 @@ Let $U=V\rtimes R$ be a fixed primitive affine action of degree
 $w=p^d$, with $R\ne1$ faithful and irreducible on $V$.
 Write $\End_R(V)=\F_{p^f}$ and $A_U=|Z^1(R,V)|$. Then
 \[
- Z_J(U)\leq(1+A_U)2^{fb\log p/(dp)}Z_J(R).
+ Z_J(U)\leq(1+A_U)2^{fb\log(p)/(dp)}Z_J(R).
 \]
 If $R$ is nonabelian, then $f/d\leq1/2$. In particular this
-proposition and Theorem~\ref{thm:composition-fibre} give a transfer
-estimate with zero error term for every fixed finite list satisfying
+proposition and Theorem~\ref{thm:composition-fibre} give a recurrence
+bound with zero error term for every fixed finite list satisfying
 \[
- \kappa(R)+\frac{f\log p}{dp}<\frac{w-(w\bmod2)}8.
+ \kappa(R)+\frac{f\log(p)}{dp}<\frac{w-(w\bmod2)}8.
 \]
 \end{proposition}
 \begin{proof}
@@ -106,11 +106,11 @@ Lemma~\ref{M-lem:uniform-delta}.
 \end{proof}
 
 \begin{theorem}[Affine blocks]\label{thm:affine-chief}
-Let $U\leq S_w$ be transitive with $s\geq2$ blocks of size
+Let $U\leq S_w$ be transitive with $\ell\geq2$ blocks of size
 $r=p^a\geq2$, on each of which the block stabilizer acts as a primitive
-affine group $L$, and let $T\leq S_s$ be the action on the blocks. Put $w=rs$ and
-$g(w)=\lceil w/\sqrt{\log w}\rceil$. Choose a chief series
-$1=N_0<\cdots<N_e=L$ and write $K_i=U\cap N_i^s$.
+affine group $L$, and let $T\leq S_\ell$ be the action on the blocks. Put $w=r\ell$ and
+$g(w)=\lceil w/\sqrt{\log(w)}\rceil$. Choose a chief series
+$1=N_0<\cdots<N_e=L$ and write $K_i=U\cap N_i^\ell$.
 For each abelian local chief factor $\F_{p_i}^{a_i}$, let $H_i$
 bound the number of module generators of every submodule of the module
 induced from a block stabilizer, and of its dual. Then
@@ -121,24 +121,24 @@ where
 \begin{align*}
  \eta_U&=\sum_iH_i\log(p_i)/p_i,\\
  \beta_U&=\sum_i\log(p_i)
-    [a_isH_i+H_iw/p_i+a_is(g(w)+1)],
+    [a_i\ell H_i+H_iw/p_i+a_i\ell(g(w)+1)],
 \end{align*}
 and $\Psi_U$ is the product in Lemma~\ref{lem:semisimple-fibre}
 over the simple factors of the nonabelian layers $K_i/K_{i-1}$.
-With $H_i\leq\lceil4a_is/\sqrt{\log s}\rceil$ these satisfy,
-uniformly as $rs\to\infty$,
+With $H_i\leq\lceil4a_i\ell/\sqrt{\log(\ell)}\rceil$ these satisfy,
+uniformly as $r\ell\to\infty$,
 \[
  \eta_U=o(w),\qquad \beta_U=o(w^2),\qquad
- \log\Psi_U(b)\leq Cw\log^2(w+b+1).
+ \log(\Psi_U(b))\leq Cw\log^2(w+b+1).
 \]
 \end{theorem}
 \begin{proof}
-The filtration by the $K_i$ ends at the block kernel $K=U\cap L^s$, and
+The filtration by the $K_i$ ends at the block kernel $K=U\cap L^\ell$, and
 $U/K=T$. Put
 $G_i=U/K_{i-1}$, $E_i=K_i/K_{i-1}$, $R_i=U/K_i$.
 For an abelian chief factor of $L$, the action on the module
-$V_i=(\F_{p_i}^{a_i})^s$ factors through $R_i$, since $K_i$ centralizes it,
-and $V_i$ is induced from a block stabilizer, of index $s$; so is its dual.
+$V_i=(\F_{p_i}^{a_i})^\ell$ factors through $R_i$, since $K_i$ centralizes it,
+and $V_i$ is induced from a block stabilizer, of index $\ell$; so is its dual.
 This filtration is that of \cite[Lemma~5.8]{Tracey2018}. For a nonabelian
 chief factor of $L$, the coordinate projections of $E_i$ are normal in $L$
 and hence are trivial or the whole chief factor. Transitivity makes the choice uniform. The subdirect
@@ -153,7 +153,7 @@ of $V_i$,
 \]
 Indeed a subquotient is a quotient of a submodule, so its dual
 requires at most $H$ module generators. For $N\lhd G$ put
-$I=N\cap E$ and $D=NE/E$. At most $p^{asH}$ invariant
+$I=N\cap E$ and $D=NE/E$. At most $p^{a\ell H}$ invariant
 submodules $I$ occur, by padded generating tuples in $V_i$.
 For fixed $I,D$, put $M=E/I$. If a normal complement $N/I$
 exists, all others are its graphs of equivariant homomorphisms
@@ -170,38 +170,38 @@ most $p^{Hb/p}$ choices. Once a restriction is fixed, differences
 descend to cocycles of $R/D$ on $M$. Every quotient of $U$ has
 at most $g(w)$ generators, by
 \cite[Theorem~1.1(1)]{Tracey2018}; hence the lift torsor has
-size at most $|M|^{g(w)}\leq p^{as g(w)}$. Summing over $I$, the
+size at most $|M|^{g(w)}\leq p^{a\ell g(w)}$. Summing over $I$, the
 complements and the lifts, and leaving the sum over $D$ and $\theta$ as
 $Z_J(R)$, gives the stated factor for this layer (with an extra term
-$as\log p$ in $\beta_U$ to spare).
+$a\ell\log(p)$ in $\beta_U$ to spare).
 Apply Lemma~\ref{lem:semisimple-fibre} at the other layers and
 iterate, always on the same $J$, to prove
 \eqref{eq:affine-chief-fibre}.
 
 Tracey's bound for induced modules \cite[Corollary~4.27(iii)]{Tracey2018}
 gives
-$H_i=\lceil4a_is/\sqrt{\log s}\rceil$ for $s\geq1261$;
+$H_i=\lceil4a_i\ell/\sqrt{\log(\ell)}\rceil$ for $\ell\geq1261$;
 below that threshold the dimension bound suffices since
-$\sqrt{\log s}<4$. Put $L_0=\log|L|$ and $q_s=\sqrt{\log s}$.
+$\sqrt{\log(\ell)}<4$. Put $L_0=\log(|L|)$ and $q_\ell=\sqrt{\log(\ell)}$.
 Since the orders of the chief factors of $L$ multiply to $|L|$,
 \begin{align*}
- \eta_U&\leq2sL_0/q_s+L_0/2,\\
- \beta_U&\leq4s^2L_0^2/q_s+2swL_0/q_s
-       +swL_0/\sqrt{\log w}+3sL_0+wL_0/2.
+ \eta_U&\leq2\ell L_0/q_\ell+L_0/2,\\
+ \beta_U&\leq4\ell^2L_0^2/q_\ell+2\ell wL_0/q_\ell
+       +\ell wL_0/\sqrt{\log(w)}+3\ell L_0+wL_0/2.
 \end{align*}
-Since $L$ is affine, $L_0\leq\log r+(\log r)^2$.
-Divide the displayed bounds by $rs$ and $r^2s^2$, respectively.
+Since $L$ is affine, $L_0\leq\log(r)+(\log(r))^2$.
+Divide the displayed bounds by $r\ell$ and $r^2\ell^2$, respectively.
 For large $r$ their terms tend uniformly to zero; for bounded $r$
-they tend uniformly to zero as $s$ increases. This proves the two
+they tend uniformly to zero as $\ell$ increases. This proves the two
 estimates $\eta_U=o(w)$ and $\beta_U=o(w^2)$.
 
 Every simple factor $S$ in these layers has
-$\log|\Aut S|\leq(\log|S|)^2$, since a generating tuple
-of length at most $\log|S|$ determines an automorphism.
-The total of $\log|S|$ is at most $sL_0$, and each such term
+$\log(|\Aut S|)\leq(\log(|S|))^2$, since a generating tuple
+of length at most $\log(|S|)$ determines an automorphism.
+The total of $\log(|S|)$ is at most $\ell L_0$, and each such term
 is at most $L_0$. Therefore
 \[
- \log\Psi_U(b)\leq sL_0^2+2sL_0\log(b+1)
+ \log(\Psi_U(b))\leq\ell L_0^2+2\ell L_0\log(b+1)
                     \leq Cw\log^2(w+b+1).
 \]
 The last bound follows since $L_0/r$ and $L_0^2/r$ are bounded

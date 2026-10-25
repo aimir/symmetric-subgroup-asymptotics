@@ -13,7 +13,7 @@ The [proof map](README.md) summarizes how they fit together.
    estimate for $\Delta(n,b)$ that makes long orbits expensive.
 3. **Section 4.** The count of critical subgroups. It is self-contained and
    gives the lower bound.
-4. **Section 5.** The transfer theorems. Theorem 5.6 is the model argument:
+4. **Section 5.** Recurrence bounds from one orbit. Theorem 5.6 is the model argument:
    split the groups $J$ on the remaining points into typical ones, which
    contribute an exponentially small multiple of $A_b$, and exceptional ones,
    which are rare by a moment bound.

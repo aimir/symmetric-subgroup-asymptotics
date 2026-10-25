@@ -4,7 +4,7 @@
 Logarithms are to base $2$; $\ln$ is the natural logarithm. For integers
 $k\geq j\geq0$ the Gaussian binomial coefficient $\gauss kj2$ is the
 number of $j$-dimensional subspaces of $\F_2^k$, and
-$G_k=\sum_j\gauss kj2$ is the number of all subspaces.
+$G_k=\sum_{j=0}^k\gauss kj2$ is the number of all subspaces.
 
 Let $J$ be a finite group. We write $\Hom(J,X)$ and $\Epi(J,X)$ for the
 sets of homomorphisms and epimorphisms from $J$ to a group $X$, $J'$ for
@@ -76,16 +76,17 @@ is at most
  \qquad
  \Delta(n,b)=\frac{n!\,L_b}{b!\,L_n}.
 \end{equation}
-In particular, if $z_U(J)\leq z$ for every $J\leq S_b$, the bound is
+In particular, if $z_U(J)\leq2^{\lambda b}$ for every $J\leq S_b$, the
+bound is
 \begin{equation}\label{eq:delta}
- \frac{\Delta(n,b)\,z}{|N(U)|}\,A_b,\qquad A_b=\frac{s_b}{L_b}.
+ \frac{\Delta(n,b)\,2^{\lambda b}}{|N(U)|}\,A_b,\qquad A_b=\frac{s_b}{L_b}.
 \end{equation}
 We refer to this as \emph{distinguishing an orbit of type $U$}. The
 complement $J$ is an arbitrary subgroup of $S_b$; it contains all other
 orbits of $H$, with all their correlations.
 
 \subsection{The main term}
-Write $P(x)=x/2+x^2/6+x^4/384$, so that $\sum_kc_kx^k=e^{P(x)}$.
+Write $P(x)=x/2+x^2/6+x^4/384$, so that $\sum_{k=0}^\infty c_kx^k=e^{P(x)}$.
 Differentiating gives $(e^{P})'=P'e^P$, that is,
 \begin{equation}\label{eq:coefficient-recurrence}
  kc_k=\frac12c_{k-1}+\frac13c_{k-2}+\frac1{96}c_{k-4}\qquad(k\geq1),
@@ -96,7 +97,7 @@ and hence $c_{k-h}\leq(2k)^hc_k$ for $0\leq h\leq k$.
 The product formula for Gaussian binomial coefficients gives
 \begin{equation}\label{eq:gaussian-bounds}
  2^{j(k-j)}\leq\gauss kj2\leq\varphi^{-1}2^{j(k-j)},\qquad
- \varphi=\prod_{i\geq1}(1-2^{-i}),
+ \varphi=\prod_{i=1}^\infty(1-2^{-i}),
 \end{equation}
 and therefore $G_k\asymp2^{\lfloor k^2/4\rfloor}$ and
 $G_{k-1}/G_k=O(2^{-k/2})$. Lemma~\ref{lem:Gaussian-asymptotic}
@@ -105,7 +106,7 @@ gives the precise asymptotic.
 \begin{lemma}\label{lem:uniform-delta}
 Uniformly for $n=b+w$ with $w\geq1$,
 \begin{equation}\label{eq:uniform-delta}
- \log\Delta(n,b)\leq-\frac{\lfloor w/2\rfloor b}{4}-\frac{w^2}{16}
+ \log(\Delta(n,b))\leq-\frac{\lfloor w/2\rfloor b}{4}-\frac{w^2}{16}
  +O\bigl(w\log(n+2)\bigr).
 \end{equation}
 \end{lemma}

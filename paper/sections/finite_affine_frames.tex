@@ -10,20 +10,20 @@ by faithful tuples of characters. The extensions need not split.
 
 \begin{lemma}[Homogeneous sections of a block module]
 \label{lem:block-homogeneous}
-Suppose $G$ acts linearly on $M=\bigoplus_{i=1}^sV_i$, with
-$\dim_FV_i=d$ and transitive permutation of the $s\geq2$ summands.
+Suppose $G$ acts linearly on $M=\bigoplus_{i=1}^\ell V_i$, with
+$\dim_FV_i=d$ and transitive permutation of the $\ell\geq2$ summands.
 If $X^m$ is a homogeneous semisimple section, then either
-$\dim_FX\geq2$ and $m\leq ds/2$, or $\dim_FX=1$ and
-$m\leq d\lfloor s/2\rfloor$. In particular a transitive
-monomial module on $s$ lines has homogeneous multiplicity at most
-$\lfloor s/2\rfloor$.
+$\dim_FX\geq2$ and $m\leq d\ell/2$, or $\dim_FX=1$ and
+$m\leq d\lfloor \ell/2\rfloor$. In particular a transitive
+monomial module on $\ell$ lines has homogeneous multiplicity at most
+$\lfloor \ell/2\rfloor$.
 \end{lemma}
 \begin{proof}
 The first assertion is dimension. For the second choose a derangement
 in the transitive block action: the average fixed-point count is one,
-whereas the identity fixes $s>1$ points. A lift $g$ has at most
-$\lfloor s/2\rfloor$ block cycles. One basis of a starting block
-generates its whole cycle over $F[x]$, with $x$ acting as $g$. Thus $M$ has at most $d\lfloor s/2\rfloor$
+whereas the identity fixes $\ell>1$ points. A lift $g$ has at most
+$\lfloor \ell/2\rfloor$ block cycles. One basis of a starting block
+generates its whole cycle over $F[x]$, with $x$ acting as $g$. Thus $M$ has at most $d\lfloor \ell/2\rfloor$
 generators over the PID $F[x]$. Every subquotient has at most that
 many: take its preimage in a free module of that rank, then use
 the submodule theorem over a PID. On $X^m$, the element $g$ is a
@@ -61,25 +61,25 @@ of permutation groups applies.
 \begin{theorem}[Affine local actions of degrees $8$ and $16$]
 \label{thm:binary-affine-exceptions}
 Let the local action of $U$ be a primitive affine group of degree $r=2^d$,
-on $s$ blocks, where $(r,s)$ is one of
+on $\ell$ blocks, where $(r,\ell)$ is one of
 \[
  (8,2),(8,4),(8,6),(16,2),(16,4).
 \]
-Put $E=U\cap(\F_2^d)^s$ and $R=U/E$. For every $N\lhd U$ with $E\not\leq N$, the quotient $U/N$ has a faithful
-tuple of at most $t=s$ irreducible complex characters when $r=8$,
-and at most $t=2s$ when $r=16$. Consequently all these actions
-give transfer estimates.
+Put $E=U\cap(\F_2^d)^\ell$ and $R=U/E$. For every $N\lhd U$ with $E\not\leq N$, the quotient $U/N$ has a faithful
+tuple of at most $t=\ell$ irreducible complex characters when $r=8$,
+and at most $t=2\ell$ when $r=16$. Consequently all these actions
+give recurrence bounds.
 \end{theorem}
 \begin{proof}
 Write $R_0\leq\mathrm{GL}_d(2)$ for the point stabilizer of the local
-action, and let $K=R\cap R_0^s$. Its coordinate image $K_i$ is normal in
+action, and let $K=R\cap R_0^\ell$. Its coordinate image $K_i$ is normal in
 $R_0$. If it were trivial, the surjection from a block stabilizer onto
-$R_0$ would factor through its action $T_i\leq S_{s-1}$ on the other
+$R_0$ would factor through its action $T_i\leq S_{\ell-1}$ on the other
 blocks.
 For $d=3$, the three possibilities $C_7,C_7:C_3,\mathrm{GL}_3(2)$
 proved in Theorem~\ref{thm:small-affine-capacity} all have order
-divisible by seven, impossible for $s\leq6$.
-For $d=4,s\leq4$, it would make $R_0$ a quotient of a subgroup
+divisible by seven, impossible for $\ell\leq6$.
+For $d=4,\ell\leq4$, it would make $R_0$ a quotient of a subgroup
 of $S_3$. The groups of order dividing six, namely
 $1,C_2,C_3,C_6,S_3$, have no irreducible $\F_2$-module of dimension
 four. For the last assertion, a normal $2$-subgroup acts trivially
@@ -110,21 +110,21 @@ $\bar E$ meets it trivially; its intersection with $\bar B$ maps
 to a normal $2$-subgroup of $K$ and is trivial. Such a subgroup
 therefore centralizes $\bar B$. Every simple $\F_2$-module in the socle on
 which $\bar B$ acts nontrivially lies in $\bar E$, and its multiplicity is at
-most $s$ for $d=3$ and $2s$ for $d=4$.
+most $\ell$ for $d=3$ and $2\ell$ for $d=4$.
 
 Let $A_2^0$ be the part of the $2$-socle on which $\bar B$ acts
 trivially.
 It meets $\bar E$ trivially, because $\bar E^{\bar B}=0$;
 its intersection with $\bar B$ again maps to $O_2(K)=1$.
 Thus it embeds in a quotient of the top $T$, and has total
-rank at most $\lfloor s/2\rfloor$. These simple modules differ from those
+rank at most $\lfloor \ell/2\rfloor$. These simple modules differ from those
 in $\bar E$, so the two bounds combine by a maximum.
 
 For an odd prime $p$, the whole $p$-socle intersects $\bar B$
 in a normal $p$-subgroup. That subgroup centralizes $\bar E$,
 and faithfulness of $K$ on $\bar E$ forces its image in $K$ to
 be trivial. Hence the whole odd socle injects a quotient of $T$
-and has rank at most $\lfloor s/p\rfloor$. So
+and has rank at most $\lfloor \ell/p\rfloor$. So
 Theorem~\ref{thm:character-feasibility} gives a faithful tuple of the
 stated length; a nonabelian part of the socle needs no further
 character.
@@ -136,19 +136,19 @@ such tuple for each of the other quotients gives
  C_U=\sum_{N\lhd U,\ E\not\leq N}|\operatorname{Aut}(U/N)|.
 \]
 The action on the nonzero vectors of each block gives $R$ a faithful
-action of degree $(r-1)s<rs$, and the exponents satisfy $s\log5/3<s$ and
-$2s\log5/3<2s$, respectively. So Theorem~\ref{M-thm:finite-comparator}
+action of degree $(r-1)\ell<r\ell$, and the exponents satisfy $\ell\log(5)/3<\ell$ and
+$2\ell\log(5)/3<2\ell$, respectively. So Theorem~\ref{M-thm:finite-comparator}
 applies. If $E=1$, the second term is absent.
 \end{proof}
 
 \begin{theorem}[Affine local actions of degree nine]
 \label{thm:nine-affine-exceptions}
 Every action whose local action is a primitive affine group of degree nine,
-with $s\in\{2,3,4,6,12\}$ blocks, gives a transfer estimate.
+with $\ell\in\{2,3,4,6,12\}$ blocks, gives a recurrence bound.
 \end{theorem}
 \begin{proof}
-Write $M=(\F_3^2)^s$, $E=U\cap M$, $R=U/E\leq R_0\wr T$,
-$B_0=O_2(R_0)$ and $D=R\cap B_0^s$, where $R_0\leq\GL_2(3)$ is the point
+Write $M=(\F_3^2)^\ell$, $E=U\cap M$, $R=U/E\leq R_0\wr T$,
+$B_0=O_2(R_0)$ and $D=R\cap B_0^\ell$, where $R_0\leq\GL_2(3)$ is the point
 stabilizer of the local action. The irreducible subgroups of $\GL_2(3)$
 are
 \[
@@ -173,55 +173,55 @@ image in $D$ would act trivially.
 
 The $2$-socle therefore embeds in a quotient of $R/D\leq S_3\wr T$, and,
 after factoring out the normal $3$-subgroup, in a quotient of
-$C_2\wr T\leq S_{2s}$, so its rank is at most $s$. The simple
+$C_2\wr T\leq S_{2\ell}$, so its rank is at most $\ell$. The simple
 $\F_3$-modules in the socle on which $\bar B$ acts nontrivially lie in
 $\bar E$, and Lemma~\ref{lem:block-homogeneous}, with $d=2$, bounds their
-multiplicities by $s$. The part of the $3$-socle on which $\bar B$ acts
+multiplicities by $\ell$. The part of the $3$-socle on which $\bar B$ acts
 trivially meets $\bar E$, and then $\bar B$, trivially, and embeds in a
-quotient of $R/D\leq S_{3s}$, again of rank at most $s$; these simple
+quotient of $R/D\leq S_{3\ell}$, again of rank at most $\ell$; these simple
 modules differ from the previous ones. For $p\geq5$, the $p$-socle embeds
 in a quotient of $T$, since the orders of the local groups have only the
 prime factors two and three. Theorem~\ref{thm:character-feasibility} gives
-a faithful tuple of at most $s$ characters for every quotient with
+a faithful tuple of at most $\ell$ characters for every quotient with
 $E\not\leq N$. Thus
 \[
- Z_J(U)\leq Z_J(R)+C_U5^{sb/3}.
+ Z_J(U)\leq Z_J(R)+C_U5^{\ell b/3}.
 \]
 The action on the nonzero vectors of the blocks represents $R$ faithfully
-in degree $8s$. For each of the five values of $s$, $8s<\overline{9s}$ and
-$s\log5/3<\overline{9s}/8$, so Theorem~\ref{M-thm:finite-comparator}
+in degree $8\ell$. For each of the five values of $\ell$, $8\ell<\overline{9\ell}$ and
+$\ell\log(5)/3<\overline{9\ell}/8$, so Theorem~\ref{M-thm:finite-comparator}
 applies; for the odd degree $27$, $\bar w=26$.
 
-If $D=1$, the linear block kernel $K=R\cap R_0^s$ is trivial.
+If $D=1$, the linear block kernel $K=R\cap R_0^\ell$ is trivial.
 For $2$-group $R_0$ this is immediate. Otherwise $K$ embeds in
-$S_3^s$ and every $2$-subgroup of $K$, and hence every $2$-subgroup of its quotients, is elementary. A normal subgroup of
+$S_3^\ell$ and every $2$-subgroup of $K$, and hence every $2$-subgroup of its quotients, is elementary. A normal subgroup of
 $\mathrm{SL}_2(3)$ or $\mathrm{GL}_2(3)$ not contained in $B_0$ contains
 $Q_8$ and so does not have this property. Every coordinate image of $K$
-therefore lies in $B_0$, giving $K=D=1$, so $R=T$. For $s\leq4$ a point
+therefore lies in $B_0$, giving $K=D=1$, so $R=T$. For $\ell\leq4$ a point
 stabilizer of $T$ cannot map onto any of the groups $R_0$, whose orders
-are $4,8,16,24,48$, so these values of $s$ do not occur here.
+are $4,8,16,24,48$, so these values of $\ell$ do not occur here.
 
-For $s=6,12$, the parts of the socle of any quotient other than the
+For $\ell=6,12$, the parts of the socle of any quotient other than the
 $3$-part embed in a quotient of $T$. Filter the $3$-socle by its
 intersection with $\bar E$: the intersection is a section of $M$ in which
-each simple module occurs at most $s$ times, and the quotient is an
-elementary abelian section of $T$, of rank at most $\lfloor s/3\rfloor$.
-So every quotient has a faithful tuple of $s+\lfloor s/3\rfloor=8,16$
-characters, with exponent less than $9s/8$, since
-$5^{64(s+\lfloor s/3\rfloor)}<2^{216s-3}$. Corollary~\ref{cor:character-forward}
+each simple module occurs at most $\ell$ times, and the quotient is an
+elementary abelian section of $T$, of rank at most $\lfloor \ell/3\rfloor$.
+So every quotient has a faithful tuple of $\ell+\lfloor \ell/3\rfloor=8,16$
+characters, with exponent less than $9\ell/8$, since
+$5^{64(\ell+\lfloor \ell/3\rfloor)}<2^{216\ell-3}$. Corollary~\ref{cor:character-forward}
 applies.
 \end{proof}
 
 \begin{theorem}[Local action $A_4$ or $S_4$ with a $3$-part in the kernel]
 \label{thm:four-nonzero-core}
-Let $U$ have the natural local action $A_4$ or $S_4$ on $s$ blocks,
-$2\leq s\leq3072$, and put $E=U\cap(\F_2^2)^s$, $R=U/E\leq S_3\wr T$ and
-$D=R\cap C_3^s$. If $D\ne1$, then $U$ satisfies the hypotheses of
+Let $U$ have the natural local action $A_4$ or $S_4$ on $\ell$ blocks,
+$2\leq \ell\leq3072$, and put $E=U\cap(\F_2^2)^\ell$, $R=U/E\leq S_3\wr T$ and
+$D=R\cap C_3^\ell$. If $D\ne1$, then $U$ satisfies the hypotheses of
 Theorem~\ref{M-thm:finite-comparator}, with comparison group $R$.
 \end{theorem}
 \begin{proof}
 Every coordinate image of $D$ is $C_3$. The simple $\F_2[D]$-modules occurring in
-$M=(\F_2^2)^s$ correspond to the inverse pairs of the nonzero
+$M=(\F_2^2)^\ell$ correspond to the inverse pairs of the nonzero
 coordinate characters, and they form one $R$-orbit.
 Each nonzero $R$-section of $M$ is therefore faithful on $D$ and
 has no fixed vector, as in Lemma~\ref{lem:faithful-core-section}.
@@ -231,18 +231,18 @@ $O_3(\bar B)=1$.
 
 Consider a homogeneous $2$-group $R$-section $X^m$ of $M$ and put
 $e=\dim_{\operatorname{End}_R(X)}X$. Its $\F_2$-dimension is
-even. If it is at least four, then $m\leq\lfloor s/2\rfloor$.
+even. If it is at least four, then $m\leq\lfloor \ell/2\rfloor$.
 In dimension two with endomorphism field $\F_2$, $e=2$ and
-$\lceil m/e\rceil\leq\lceil s/2\rceil$.
+$\lceil m/e\rceil\leq\lceil \ell/2\rceil$.
 In dimension two with endomorphism field $\F_4$, the image on
 $X$ is $C_3$. Faithfulness on $D$ makes $D=C_3$ central in $R$.
 Changing the field convention on each coordinate by Frobenius aligns
 its generator with the scalar $\omega I$. Then every $R$-map commutes
 with this scalar, so the $R$-submodules and $R$-maps are $\F_4$-linear,
 and the action is still monomial. Lemma~\ref{lem:block-homogeneous} over
-$\F_4$ gives $m\leq\lfloor s/2\rfloor$.
+$\F_4$ gives $m\leq\lfloor \ell/2\rfloor$.
 
-At $s=3$ improve the remaining endomorphism-$\F_2$ case. The
+At $\ell=3$ improve the remaining endomorphism-$\F_2$ case. The
 image on $X$ is $S_3$ and faithful $D$ is its $C_3$. Choose a
 $3$-power lift $z$ of a three-cycle. It centralizes $D$.
 Multiply it by $d\in D$ cancelling its image on $X$; the resulting
@@ -252,7 +252,7 @@ tuple is determined by one coordinate. Odd-order invariants are
 exact in characteristic two. All of $X^m$ is fixed by $y$, so
 $2m\leq2$. Thus the simple modules in $M$ have Schur demand at most
 \[
- k(s)=1\quad(s=2,3),\qquad k(s)=\lceil s/2\rceil\quad(s\geq4).
+ k(\ell)=1\quad(\ell=2,3),\qquad k(\ell)=\lceil \ell/2\rceil\quad(\ell\geq4).
 \]
 
 Every simple $\F_2$-module in the socle on which $\bar B$ acts nontrivially
@@ -261,21 +261,21 @@ acts trivially, put $L=NE/E\lhd R$.
 Faithfulness gives $L\cap D=1$, so $[L,D]=1$. Its image in
 $R/L$ is injective; the full preimage $H\leq R$ centralizes $D$
 because $[H,D]\leq L\cap D=1$. It also meets $D$ trivially.
-Moreover $C_R(D)\cap S_3^s=D$: every coordinate centralizer of the
+Moreover $C_R(D)\cap S_3^\ell=D$: every coordinate centralizer of the
 projected $C_3$ is $C_3$. Hence $H$ embeds in the top $T$,
-and $A_2^0=H/L$ has rank at most $\lfloor s/2\rfloor$.
+and $A_2^0=H/L$ has rank at most $\lfloor \ell/2\rfloor$.
 
 For odd $p$, the whole $p$-socle intersects $\bar B$ trivially:
 for $p=3$ use $O_3(\bar B)=1$, and otherwise use orders. It
 injects a quotient of $R/D\leq C_2\wr T$, then a quotient
-of $T$, so has rank at most $\lfloor s/p\rfloor$. So
-Theorem~\ref{thm:character-feasibility} gives a faithful tuple of $k(s)$
+of $T$, so has rank at most $\lfloor \ell/p\rfloor$. So
+Theorem~\ref{thm:character-feasibility} gives a faithful tuple of $k(\ell)$
 characters for every quotient with $E\not\leq N$.
 
-Thus $Z_J(U)\leq Z_J(R)+C_U5^{k(s)b/3}$, where $Z_J(R)$ accounts for the
+Thus $Z_J(U)\leq Z_J(R)+C_U5^{k(\ell)b/3}$, where $Z_J(R)$ accounts for the
 normal subgroups containing $E$. The group $R$ has a faithful action of
-degree $3s<4s$, and the exponent is less than $4s/8$: for even $s$ use $5^{32}<2^{75}$, and for odd
-$s\geq5$ use $75(s+1)\leq96s-3$; the cases $s=2,3$ are immediate. There
+degree $3\ell<4\ell$, and the exponent is less than $4\ell/8$: for even $\ell$ use $5^{32}<2^{75}$, and for odd
+$\ell\geq5$ use $75(\ell+1)\leq96\ell-3$; the cases $\ell=2,3$ are immediate. There
 are finitely many such actions, so Theorem~\ref{M-thm:finite-comparator}
 applies to their union.
 \end{proof}

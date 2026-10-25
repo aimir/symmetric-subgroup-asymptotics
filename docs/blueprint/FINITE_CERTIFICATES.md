@@ -22,7 +22,7 @@ $Q=U/N$:
    of $P$ lie in noncritical orbits.
 
 Each alternative is a certificate in the sense of the supplement: it verifies
-the hypotheses of one of the transfer theorems. The lemma is used in the proof
+the hypotheses of one of Theorems 5.6–5.9. The lemma is used in the proof
 of Theorem 8.1 for the 2-group orbits of length at most 16.
 
 The claim has several parts, which are established differently.
@@ -31,7 +31,7 @@ The claim has several parts, which are established differently.
 |---|---|
 | Each recorded certificate satisfies its alternative | The checker, for each record |
 | Every transitive 2-group of these degrees occurs in the list, and so does every normal subgroup of each one outside $\mathcal A$ | Lemma S18.5, together with the checker's verification of two closure properties |
-| Each alternative gives a transfer estimate | The transfer theorems of Section 5 and the arguments of Sections S15–S20 |
+| Each alternative gives a recurrence bound | Theorems 5.6–5.9 and the arguments of Sections S15–S20 |
 | The four maps of alternative 4 recover subgroups with their correlations | Section S19 |
 
 An action is specified by its permutations, not by its degree or its

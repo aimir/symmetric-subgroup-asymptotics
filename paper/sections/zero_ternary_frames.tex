@@ -1,12 +1,12 @@
 \section{Eight or sixteen blocks of size four}
 \label{sec:zero-ternary-frames}
 This section treats the actions $U$ with local action $A_4$ or $S_4$ on
-$s\in\{8,16\}$ blocks of size four, such that the kernel of the action on
+$\ell\in\{8,16\}$ blocks of size four, such that the kernel of the action on
 the blocks has no element of order three; the other numbers of blocks are
 covered by Theorem~\ref{thm:zero-ternary-capacity}. Identify each block
 with $\F_2^2$, let $E$ be the subgroup of translations in $U$, and put
 $T=U/E$. By Theorem~\ref{thm:zero-ternary-capacity}, $T$ acts faithfully on
-the blocks, and $E$ is a submodule of $M=(\F_2^2)^s$, the $T$-module induced
+the blocks, and $E$ is a submodule of $M=(\F_2^2)^\ell$, the $T$-module induced
 from the action of a block stabilizer on $\F_2^2$ through its map onto
 $C_3$ or $S_3$. Put
 \[
@@ -45,9 +45,9 @@ Taking maxima proves the identity.
 \label{lem:small-power-socle}
 With $U$, $E$, $T$ and $M$ as above, every nontrivial simple
 $\F_2$-module in the socle of every quotient of $U$ has Schur demand at most
-$5s/8$, and every simple module of odd characteristic has Schur demand at
-most $\lfloor s/3\rfloor$. Thus every quotient has a
-faithful tuple of at most $5s/8$ characters if $z_2(U)\leq5s/8$.
+$5\ell/8$, and every simple module of odd characteristic has Schur demand at
+most $\lfloor \ell/3\rfloor$. Thus every quotient has a
+faithful tuple of at most $5\ell/8$ characters if $z_2(U)\leq5\ell/8$.
 \end{lemma}
 \begin{proof}
 In $Q=U/N$, the $2$-socle $A$ is a semisimple $T$-module, since the normal
@@ -55,23 +55,23 @@ $2$-subgroup $\bar E$ acts trivially on each simple module in it. Filter
 $A$ by $A\cap\bar E$. For a simple module $X$ of $\F_2$-dimension $d$ and
 Schur dimension $e$, its multiplicities satisfy
 \[
- m_E\leq\lfloor2s/d\rfloor,\qquad
- m_T\leq\lfloor s/(2d)\rfloor.
+ m_E\leq\lfloor2\ell/d\rfloor,\qquad
+ m_T\leq\lfloor \ell/(2d)\rfloor.
 \]
 the second because $A/(A\cap\bar E)$ is an elementary abelian section of
 $T$. These multiplicities add, since the same module may occur on both
 sides.
-For $d\geq4$, their sum is at most $5s/8$. For $d=3,e=3$,
+For $d\geq4$, their sum is at most $5\ell/8$. For $d=3,e=3$,
 dividing the sum by three and rounding up also suffices.
 For $d=3,e=1$, the image is $C_7$; its normal kernel is transitive,
-since its orbit number divides both seven and $s$. Restricted to
+since its orbit number divides both seven and $\ell$. Restricted to
 that kernel, $X^{m_E}$ is trivial of dimension $3m_E$.
-Lemma~\ref{lem:block-homogeneous} bounds this dimension by $s$,
-giving $m_E\leq\lfloor s/3\rfloor$ and
-$m_T\leq\lfloor s/6\rfloor$.
+Lemma~\ref{lem:block-homogeneous} bounds this dimension by $\ell$,
+giving $m_E\leq\lfloor \ell/3\rfloor$ and
+$m_T\leq\lfloor \ell/6\rfloor$.
 
 For $d=2,e=2$ the demand is at most
-$\lceil(s+s/4)/2\rceil=5s/8$. If $d=2,e=1$, the image is
+$\lceil(\ell+\ell/4)/2\rceil=5\ell/8$. If $d=2,e=1$, the image is
 $C_3$ and its normal kernel $K$ is transitive. At a block
 stabilizer, restriction to $K$ either keeps a nontrivial local
 $C_3$ or $S_3$, or kills the local $C_3$ in the $A_4$ case.
@@ -79,24 +79,24 @@ In the first case take a Sylow $3$-subgroup $P$ of $K$. At a
 $P$-fixed block it is Sylow in the stabilizer and its local image
 is $C_3$, with no fixed vector. Every nonfixed orbit contributes
 at most two invariant dimensions. Exactness of odd-order invariants
-on sections gives $2m_E\leq2\lfloor s/3\rfloor$.
-Adding $m_T\leq s/4$ suffices at both counts.
+on sections gives $2m_E\leq2\lfloor \ell/3\rfloor$.
+Adding $m_T\leq \ell/4$ suffices at both counts.
 In the second case $M$ restricted to $K$ is the sum of two copies of the
-permutation module $\F_2^s$. A transitive Sylow $2$-subgroup of $K$ bounds
-the trivial quotients of submodules of $\F_2^s$ by
-$\binom a{\lfloor a/2\rfloor}=3s/8$, for $s=2^a\in\{8,16\}$.
+permutation module $\F_2^\ell$. A transitive Sylow $2$-subgroup of $K$ bounds
+the trivial quotients of submodules of $\F_2^\ell$ by
+$\binom a{\lfloor a/2\rfloor}=3\ell/8$, for $\ell=2^a\in\{8,16\}$.
 Filtering a trivial section through the two copies gives
-$m_E\leq3s/8$, and again $m_E+m_T\leq5s/8$.
+$m_E\leq3\ell/8$, and again $m_E+m_T\leq5\ell/8$.
 
 For odd $p$, the entire $p$-socle meets $\bar E$ trivially and
-embeds in a quotient of $T$, so its rank is at most $\lfloor s/p\rfloor$.
+embeds in a quotient of $T$, so its rank is at most $\lfloor \ell/p\rfloor$.
 The only remaining simple module is the trivial one, whose largest
 multiplicity over the quotients is $z_2(U)$ by Lemma~\ref{lem:frame-rank}.
 Theorem~\ref{thm:character-feasibility} gives the last assertion.
 \end{proof}
 
 The next lemma bounds $z_2(T)$ and $\mu_T(M)$, where $T$ is a transitive
-group of degree $s\in\{8,16\}$ and $M$ is induced from a two-dimensional
+group of degree $\ell\in\{8,16\}$ and $M$ is induced from a two-dimensional
 representation of a point stabilizer over $\F_2$, through a map onto $C_3$
 or $S_3$. Parts (i), (iii) and (iv) use computer checks; part (ii) does
 not.
@@ -249,9 +249,9 @@ computer.
 
 \begin{theorem}[Eight or sixteen blocks of size four]
 \label{thm:zero-ternary-small-frames}
-Let $U$ be as at the beginning of this section, with $s=8$ or $16$. Every
+Let $U$ be as at the beginning of this section, with $\ell=8$ or $16$. Every
 quotient of $U$ has a faithful tuple of at most five, respectively ten,
-characters, and these actions give a transfer estimate by
+characters, and these actions give a recurrence bound by
 Corollary~\ref{cor:character-forward}.
 \end{theorem}
 \begin{proof}

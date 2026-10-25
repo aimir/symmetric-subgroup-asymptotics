@@ -13,19 +13,29 @@ Theorem~\ref{thm:critical-intro} states that $C_n=1+O(2^{-cn})$, so
 Theorem~\ref{thm:main} is equivalent to $R_n=O(2^{-cn})$: the
 noncritical subgroups are an exponentially small fraction of $L_n$.
 The main term grows like $2^{n^2/16}$, and the ratio of consecutive
-main terms behaves like a Gaussian. Lemma~\ref{lem:uniform-delta} shows
-that
+main terms behaves like a Gaussian. For $b<n$ put
+\[
+ \Delta(n,b)=\frac{n!\,L_b}{b!\,L_n}.
+\]
+This compares $L_n$ with $L_b$ multiplied by $n!/b!$, the number of ways
+to choose $w=n-b$ further points in order, so it measures how fast the
+main term grows when $w$ points are added.
+Lemma~\ref{lem:uniform-delta} shows that
 \begin{equation}\label{eq:overview-delta}
- \Delta(n,b)=\frac{n!\,L_b}{b!\,L_n}
- \leq2^{-wb/8-w^2/16+O(w\log n)}\qquad(n=b+w,\ w\text{ even}),
+ \Delta(n,b)\leq2^{-wb/8-w^2/16+O(w\log(n))}\qquad(n=b+w,\ w\text{ even}),
 \end{equation}
 with a similar bound for odd $w$.
 
 \subsection{Counting subgroups by one orbit}
+We now explain the basic estimate behind all the upper bounds: a bound
+for the number of subgroups of $S_n$ with an orbit on which they act as
+a given transitive group $U$, in terms of the subgroups of $S_b$ for
+$b<n$. Section~\ref{sec:prelim} states it precisely, in~\eqref{eq:pointing}.
+
 Every subgroup $H\leq S_n$ is a subdirect product of its actions on
 its orbits. Fix an orbit $O$ of $H$, of length $w$, let $U\leq\Sym(O)$
 be the action of $H$ on $O$, and let $J$ be the action of $H$ on the
-remaining $b=n-w$ points. By Goursat's lemma, $H$ is determined by $U$,
+remaining $b=n-w$ points. By Goursat's lemma, $H$ is uniquely determined by $U$,
 $J$, the normal subgroup $N=H\cap U$ of $U$ and an epimorphism
 $J\to U/N$. So the number of possible $H$ with given $O$, $U$ and $J$
 is
@@ -44,21 +54,30 @@ Divided by $L_n$, this is at most
  \frac{\Delta(n,b)}{|N_{S_w}(U)|}\cdot
  \frac{1}{L_b}\sum_{J\leq S_b}Z_J(U).
 \end{equation}
-If $Z_J(U)\leq z$ for every $J\leq S_b$, then~\eqref{eq:overview-pointing}
-is at most $\Delta(n,b)\,z\,A_b/|N_{S_w}(U)|$. By~\eqref{eq:overview-delta},
+If $Z_J(U)\leq2^{\lambda b}$ for every $J\leq S_b$,
+then~\eqref{eq:overview-pointing} is at most
+$\Delta(n,b)\,2^{\lambda b}A_b/|N_{S_w}(U)|$. By~\eqref{eq:overview-delta},
 this is exponentially small compared with $A_b$ as soon as
-$z\leq2^{(w/8-\delta)b}$ for some $\delta>0$. The question for each
+$\lambda\leq w/8-\delta$ for some $\delta>0$. The question for each
 transitive action $U$ is therefore whether the number of ways to attach
 $U$ to a subgroup of $S_b$ grows more slowly than $2^{wb/8}$.
 
 For the critical actions it does not. For example $Z_J(C_2)=2^{d_2(J)}$,
 where $d_2(J)$ is the rank of the largest elementary abelian $2$-quotient
-of $J$; for a typical critical $J$ this is about $b/4=wb/8$. The same
-balance holds for the other three critical actions, and this is why
-they make up the main term.
+of $J$. For a typical critical $J$ this rank is about $b/4$, so
+$Z_J(C_2)$ is about $2^{b/4}=2^{wb/8}$. The same balance holds for the
+other three critical actions, and this is why they make up the main
+term. No other transitive action of even degree achieves this balance.
+Such an action $U$ has $d_2(U)\leq w/2-1$, by the case of equality in
+the theorem of Kov\'acs and Praeger
+(Lemma~\ref{S-lem:permutation-terminal-parameters}), so the epimorphisms
+from a typical $J$ onto elementary abelian quotients of $U$ number only
+about $2^{(w/2-1)b/4}=2^{(w/8-1/4)b}$. The other quotients of $U$, and
+the groups $J$ that are not typical, are treated in the next subsection
+and in Sections~\ref{sec:nonbinary-alphabet}--\ref{sec:small-orbits}.
 
 \subsection{Typical and exceptional complements}
-For most noncritical actions $U$ no uniform bound
+For most noncritical actions $U$, no uniform bound
 $Z_J(U)\leq2^{(w/8-\delta)b}$ holds, because a few groups $J$ have very
 many quotients. We handle these groups with moment bounds. Suppose that
 $Z_J(U)\leq D\,\Phi(J)\,2^{\lambda b}$ for some function $\Phi$ satisfying
@@ -124,8 +143,9 @@ to~\eqref{eq:overview-recurrence}. The proof goes through the primitive
 and imprimitive cases. The hardest actions are those with blocks of size
 two. If $U$ has such a block system with kernel $K$, then
 $K\leq C_2^{w/2}$ is a module for the action on the blocks, and the
-quotients of $U$ are extensions by sections of this module. The section
-bound of Theorem~\ref{thm:capacity-intro} shows that, apart from
+quotients of $U$ are extensions by sections of this module. The bound
+for sections of permutation modules, Theorem~\ref{thm:capacity-intro},
+shows that, apart from
 the rare groups $J$ described above, these extensions contribute at most
 $2^{(w/8-w/1536)b}$, provided that the action on the $w/2$ blocks is not
 a $2$-group and $w/2\geq24$ is even (Corollary~\ref{cor:pair-fusion}).
@@ -153,7 +173,7 @@ Theorem~\ref{thm:binary-recurrence} proves
  E_k\leq\eta_B(k)+\sum_{b<2k}K_B(k,b)A_b
 \]
 with exponentially small $\eta_B$ and $K_B$. Orbits of length at
-least $64$ are handled by a version of the section bound for $2$-groups
+least $64$ are handled by a version of Theorem~\ref{thm:capacity-intro} for $2$-groups
 together with a count of the transitive $2$-groups. Orbits of length $32$
 need a finer analysis of degree-$16$ quotients. Orbits of length at
 most $16$ are handled by the finite certificates. All but a few small

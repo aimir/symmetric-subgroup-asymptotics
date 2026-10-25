@@ -29,7 +29,7 @@ organization, described in
    is the number of points. A subgroup is critical if it acts on every orbit
    by one of these actions, allowing one fixed point or one $S_3$ orbit when
    $n$ is odd. The critical
-   subgroups number $L_n(1 + O(2^{-cn}))$ (Theorem 1.2). This gives the lower
+   subgroups number $L_n(1 + O(2^{-cn}))$ (Theorem 1.3). This gives the lower
    bound.
 2. **One orbit at a time** (Sections 2 and 5). A subgroup with an orbit of
    type $U$ is determined by $U$, its action $J$ on the other $b$ points, and
@@ -37,12 +37,12 @@ organization, described in
    normalized count by $\Delta(n,b)\,|N(U)|^{-1}\,L_b^{-1}\sum_J Z_J(U)$, where
    $\Delta(n,b) \approx 2^{-wb/8 - w^2/16}$. A uniform bound
    $Z_J(U) \le 2^{(w/8-\delta)b}$ would make this an exponentially small
-   multiple of $A_b$. The transfer theorems (Theorems 5.6–5.9) prove such
+   multiple of $A_b$. The theorems of Section 5.3 (Theorems 5.6–5.9) prove such
    estimates when the bound holds except for a few groups $J$. The exceptions
    are controlled by moment bounds $\sum_J Z_J(R)^q \le s_{b+qv}$ and the
    Roney-Dougal–Tracey bound $s_n \le 2^{n^2/16 + O(n^{3/2})}$.
-3. **Orbits that are not 2-groups** (Sections 6 and 7). The section bound for
-   permutation modules (Theorem 6.1) handles actions with blocks of size two.
+3. **Orbits that are not 2-groups** (Sections 6 and 7). The bound for sections
+   of permutation modules (Theorem 6.1) handles actions with blocks of size two.
    A case analysis covers the remaining actions (Theorem 7.2, with the cases
    in Supplement Part I).
 4. **Orbits that are 2-groups, and small orbits** (Sections 8 and 9). Long
@@ -64,9 +64,9 @@ elementary asymptotic formula.
 
 ```mermaid
 flowchart TD
-  W[Labelled orbit weights and Goursat's lemma] --> C[Critical subgroups: Theorem 1.2]
+  W[Labelled orbit weights and Goursat's lemma] --> C[Critical subgroups: Theorem 1.3]
   G[Galois numbers and coefficient estimates] --> C
-  W --> T[Transfer theorems: Section 5]
+  W --> T[Recurrence bounds: Section 5]
   M[Moment bounds and the Roney-Dougal-Tracey bound] --> T
   S[Section bound: Theorem 6.1] --> N[Orbits that are not 2-groups: Theorem 7.2]
   T --> N
@@ -102,7 +102,7 @@ explain it.
 | CRT-MODEL | Count of critical subgroups, including non-canonical lifts | Section 4 |
 | CNT-LIFT | Lifts of a homomorphism through an extension with elementary abelian kernel | Lemma 5.2 |
 | CNT-GRAPH | Moment bounds from encoding several homomorphisms as one subgroup | Lemma 5.3, Propositions 5.4, 5.5 |
-| CNT-FUSION | Transfer theorems for finite lists and for growing degrees | Theorems 5.6–5.9 |
+| CNT-FUSION | Recurrence bounds for finite lists and for growing degrees | Theorems 5.6–5.9 |
 | CAP-SECTION | Section bound for permutation modules | Theorem 6.1 |
 | NB-EXHAUST | Every action that is not a 2-group or $C_3$, $A_4$, $S_3$ is covered | Theorem 7.2, Supplement Part I |
 | BIN-LARGE | 2-group orbits of length at least 32 | Theorems S18.1, S18.4 |
@@ -113,10 +113,11 @@ explain it.
 | BIN-ERROR | Recurrence for the 2-group error $E_k$ | Theorem 8.1 |
 | ASM-OLD | Sum of the estimates over all actions that are not 2-groups | Proof of Theorem 7.2, Section S1 |
 | ASM-MAIN | Recurrence for $R_n$ | Theorem 10.1 |
-| THM-MAIN | $s_n = L_n(1 + O(2^{-cn}))$ | Theorem 1.1 |
+| THM-MAIN | $s_n = L_n(1 + O(2^{-cn}))$; all but $O(2^{-cn}s_n)$ subgroups are critical | Theorems 1.1, 1.2 |
 | ANA-SADDLE | Saddle-point formula for $L_n$ | Theorem 11.2 |
 | ANA-EXPLICIT | Elementary formula for $L_n$ and its first correction | Theorem 11.3 |
 | THM-EXPLICIT | Saddle-point and elementary formulas for $s_n$ | Corollary 11.4 |
+| THM-RANDOM | Orbit lengths and nilpotency of a random subgroup (not formalized) | Corollary 1.4, Section 11.4 |
 
 The component pages give more detail:
 

@@ -68,7 +68,7 @@ All four bounds are at most $3mq/8$.
 If $N$ is transitive, then
 \[
  \rho_U(N)\leq d(N)\leq
- \left\lfloor\frac{\sqrt3\,w}{2\sqrt{\log_2w}}\right\rfloor
+ \left\lfloor\frac{\sqrt3\,w}{2\sqrt{\log_2(w)}}\right\rfloor
 \]
 by \cite[Theorem~1.1]{Tracey2021Sharp}. This is at most $3w/8$ for
 $w\geq38$, and also for
@@ -187,13 +187,13 @@ at most seven times by an antichain. For $t=2$ use the chains
 $00,10,20,21,22$; $01,11,12$; and $02$. The cases $t=0,1$ are immediate.
 \end{proof}
 
-For a positive integer $s$, write $s_3=3^t$ for its $3$-part and put
+For a positive integer $\ell$, write $\ell_3=3^t$ for its $3$-part and put
 \begin{equation}\label{eq:ternary-B}
- B(s)=\min\{C(s),s/\operatorname{lpp}(s/s_3)\},\qquad
- C(s)=\begin{cases}
- s,&t=0,\\
- s/3,&t=1,2,\\
- 7s/27,&t\geq3,
+ B(\ell)=\min\{C(\ell),\ell/\operatorname{lpp}(\ell/\ell_3)\},\qquad
+ C(\ell)=\begin{cases}
+ \ell,&t=0,\\
+ \ell/3,&t=1,2,\\
+ 7\ell/27,&t\geq3,
  \end{cases}
 \end{equation}
 where $\operatorname{lpp}(m)$ is the largest prime power dividing $m$ and
@@ -209,24 +209,24 @@ with equality only for the natural $C_3,S_3$ actions and the affine
 degree-nine actions of orders $216,432$. Outside these four actions,
 $a_3(R)<3r/10$. For $N\lhd R$, $\delta_R(N)<3r/20$, except when $N=R$ is
 the natural $C_3$ or $A_4$. Let $A$ be transitive with a minimal block
-system of $s$ blocks of size $r$, let $R$ be the action of a block
+system of $\ell$ blocks of size $r$, let $R$ be the action of a block
 stabilizer on its block, $T$ the action on the blocks and $K$ the kernel
 of this action. Then for $N\lhd A$,
 \begin{equation}\label{eq:ternary-block-recurrence}
- \delta_A(N)\leq a_3(R)B(s)+\delta_T(NK/K).
+ \delta_A(N)\leq a_3(R)B(\ell)+\delta_T(NK/K).
 \end{equation}
 \end{lemma}
 \begin{proof}
 We first prove $20\delta_R(N)<3r$ for $r\geq34$ from the order of $R$.
 Write $E=\operatorname{Soc}(R)$, $v_3(m)$ for the exponent of $3$ in $m$,
-and $L=\lfloor\log_2r\rfloor+1$. If $R$ is not affine, then $E=S^k$ with
+and $L=\lfloor\log_2(r)\rfloor+1$. If $R$ is not affine, then $E=S^k$ with
 $S$ nonabelian simple. Since $E$ is perfect, the argument for the bounded
 range below gives $\delta_R(N)\leq v_3(|R/E|)$, and $R/E$ embeds in
-$\operatorname{Out}(S)\wr S_k$. Let $\ell\geq5$ be the least proper
+$\operatorname{Out}(S)\wr S_k$. Let $\lambda\geq5$ be the least proper
 subgroup index of $S$ and $q=|\operatorname{Out}(S)|$. Then
-$q\leq3\log\ell$ by
+$q\leq3\log(\lambda)$ by
 \cite[Theorem~A(4)]{BallesterBolinchesEstebanRomeroJimenezSeral2022} and
-$\ell^k\leq r$ by Lemma~\ref{lem:simple-power-index}, so
+$\lambda^k\leq r$ by Lemma~\ref{lem:simple-power-index}, so
 $\delta_R(N)\leq kv_3(q)+v_3(k!)$. For $r<1024$ we have $k\leq4$, and
 this is at most $3$, $4$, $7$ and $5$ for $k=1,2,3,4$, while $r$ is at
 least $34$, $34$, $125$ and $625$. For $r\geq1024$, $k<L$ and $q\leq3L$
@@ -235,10 +235,10 @@ give $\delta_R(N)\leq L^2+2L$.
 If $R$ is affine, then $r=p^d$, $E\cong\F_p^d$ and $R=E\rtimes R_0$ with
 $R_0\leq\GL_d(p)$. For $r\neq3$ there is no nonzero $R$-invariant
 homomorphism $E\to\F_3$, so $\delta_R(N)\leq v_3(|\GL_d(p)|)$. For $d=1$
-this is at most $\log_3r$. For $d\geq2$ and $r<1024$ there are eighteen
+this is at most $\log_3(r)$. For $d\geq2$ and $r<1024$ there are eighteen
 pairs $(p,d)$, and the largest value of $20v_3(|\GL_d(p)|)/(3r)$ among
 them is $40/81$, at $r=81$. For $r\geq1024$,
-$|\GL_d(p)|<r^d$ gives $\delta_R(N)\leq d\log_3r<L^2$.
+$|\GL_d(p)|<r^d$ gives $\delta_R(N)\leq d\log_3(r)<L^2$.
 
 In both cases the remaining range $r\geq1024$ follows from
 $20(L^2+2L)<3\cdot2^{L-1}$ for $L\geq11$.
@@ -246,10 +246,10 @@ $20(L^2+2L)<3\cdot2^{L-1}$ for $L\geq11$.
 The bound $a_3(R)<3r/10$ for $r\geq45$ follows from the same orders. If
 $R$ is not affine, every composition factor of order three lies in $R/E$,
 so $a_3(R)\leq v_3(|R/E|)$ and the bounds above apply. If $R$ is affine,
-$a_3(R)\leq v_3(r|\GL_d(p)|)$. For $d=1$ this is at most $\log_3r$. For
+$a_3(R)\leq v_3(r|\GL_d(p)|)$. For $d=1$ this is at most $\log_3(r)$. For
 $d\geq2$ and $45\leq r<1024$ a check of the pairs $(p,d)$ gives
 $10a_3(R)\leq100r/81$, the extreme case being $r=81$. For $r\geq1024$,
-$a_3(R)\leq(d+1)\log_3r<L^2$.
+$a_3(R)\leq(d+1)\log_3(r)<L^2$.
 
 For the bounded range, put $E=\operatorname{Soc}(R)$. A primitive group
 with two minimal normal subgroups has degree equal to the order of either
@@ -303,15 +303,15 @@ $a_3(R)=1$. So $a_3(R)\leq r/3$ for $r\leq44$, with equality only for the
 four actions in the statement, and $a_3(R)<3r/10$ for all the others.
 
 We now bound the invariant forms on submodules of a module induced from a
-block stabilizer, with fibre dimension $a$. Write $s_3=3^t$. Restrict to a
+block stabilizer, with fibre dimension $a$. Write $\ell_3=3^t$. Restrict to a
 Sylow $3$-subgroup and decompose the induced module along the double
-cosets. The orbit sizes are $3^j$ with $j\geq t$, and their sum is $s$.
+cosets. The orbit sizes are $3^j$ with $j\geq t$, and their sum is $\ell$.
 Filter the given submodule by the kernels of the corresponding
 projections. Subadditivity of heads and
 Lemma~\ref{lem:ordered-transversal-head} bound each resulting head
 by $aW(j)$. For $t=1,2$, all $W(j)\leq3^j/3$; for $t\geq3$,
-all $W(j)=7\cdot3^j/27$. Summation therefore gives $aC(s)$,
-including mixed orbit sizes. For $t=0$ the ambient dimension $as$
+all $W(j)=7\cdot3^j/27$. Summation therefore gives $aC(\ell)$,
+including mixed orbit sizes. For $t=0$ the ambient dimension $a\ell$
 suffices. Restriction to a subgroup can only increase the dimension of
 the space of invariant forms.
 
@@ -319,18 +319,18 @@ For a prime $q\ne3$, restrict instead to a Sylow $q$-subgroup.
 Maschke's theorem makes every submodule of each induced component
 a direct summand. Its maps to the trivial line therefore extend to
 the component; Frobenius reciprocity bounds their dimension by $a$.
-Each orbit has size at least $s_q$, so there are at most
-$s/s_q$ components. Maximizing $s_q$ gives
-$as/\operatorname{lpp}(s/s_3)$; at $s/s_3=1$ use the ambient
-dimension $as$ instead.
-Together these give $aB(s)$.
+Each orbit has size at least $\ell_q$, so there are at most
+$\ell/\ell_q$ components. Maximizing $\ell_q$ gives
+$a\ell/\operatorname{lpp}(\ell/\ell_3)$; at $\ell/\ell_3=1$ use the ambient
+dimension $a\ell$ instead.
+Together these give $aB(\ell)$.
 
 For the block assertion, choose a chief series $R_i$ of $R$ and
 filter $N\cap K$ by the inverse images of $R_i$ under the maps to the
 groups acting on the individual blocks. These maps separate the block kernel.
 Each elementary layer is a submodule of the module induced
 from a block stabilizer. A ternary layer of fibre dimension $a_i$
-therefore contributes at most $a_iB(s)$; a layer at another prime
+therefore contributes at most $a_iB(\ell)$; a layer at another prime
 has relative $3$-rank zero.
 
 For a nonabelian chief factor $Q$, each coordinate image of the
@@ -375,19 +375,19 @@ degree nine, a computer check of all pairs $(A,N)$ shows that
 $\delta_A(N)=2$ only for the four groups in $\mathcal E_9$ with $N=A$, and
 $\delta_A(N)\leq1$ otherwise.
 
-From \eqref{eq:ternary-B}, $B(s)\leq s/3$ for $s\geq3$ and
+From \eqref{eq:ternary-B}, $B(\ell)\leq \ell/3$ for $\ell\geq3$ and
 \[
  B(2),B(3),B(4),B(6),B(9),B(18)=1,1,1,2,3,6.
 \]
-For $3\nmid s$ and $s\geq3$, the prime-to-three denominator is
-at least four; the other cases follow from $C(s)$.
+For $3\nmid \ell$ and $\ell\geq3$, the prime-to-three denominator is
+at least four; the other cases follow from $C(\ell)$.
 Use induction in \eqref{eq:ternary-block-recurrence}, writing $T$ for the
 action on the blocks and $\bar N=NK/K$. If $(T,\bar N)$ is not one of the
-exceptions and $s\geq3$, $r\geq3$, then
+exceptions and $\ell\geq3$, $r\geq3$, then
 \[
- \delta_A(N)\leq rs/9+5s/27\leq5rs/27.
+ \delta_A(N)\leq r\ell/9+5\ell/27\leq5r\ell/27.
 \]
-For $r=2$ there is no factor of order three. At $s=2$,
+For $r=2$ there is no factor of order three. At $\ell=2$,
 $\delta_T(\bar N)=0$ and $\delta_A(N)\leq a_3(R)\leq r/3\leq10r/27$. If
 $(T,\bar N)$ is one of the four exceptions in $\mathcal E_9$, the bound is
 $3a_3(R)+2\leq r+2\leq5r/3$ for $r\geq3$, and $r=2$ is immediate. If it is
@@ -426,13 +426,13 @@ $\delta_A(N)\leq2$ in degree eighteen.
 
 Use a minimal block system and put $v=a_3(R)$ in
 \eqref{eq:ternary-block-recurrence}, with $T$ and $\bar N$ as before. If
-$(T,\bar N)$ is not exceptional and $s\geq3$, then $B(s)\leq s/3$. If $r\geq5$, then
+$(T,\bar N)$ is not exceptional and $\ell\geq3$, then $B(\ell)\leq \ell/3$. If $r\geq5$, then
 \[
- \frac{vs/3+5s/27}{rs}\leq\frac19+\frac5{27r}
+ \frac{v\ell/3+5\ell/27}{r\ell}\leq\frac19+\frac5{27r}
  \leq\frac4{27}<\frac3{20};
 \]
-at $r=4$, $v\leq1$ gives $14s/27<3(4s)/20$.
-At $s=2$, $\delta_T(\bar N)=0$, and Lemma~\ref{lem:ternary-block} gives
+at $r=4$, $v\leq1$ gives $14\ell/27<3(4\ell)/20$.
+At $\ell=2$, $\delta_T(\bar N)=0$, and Lemma~\ref{lem:ternary-block} gives
 $v<3r/10$ for $r\geq4$, except possibly for $r=9$, which the computation
 in degree eighteen covers.
 
@@ -446,15 +446,15 @@ natural $C_3$ on the blocks can fail, in degree six.
 It remains to treat blocks of size three. If $(T,\bar N)$ is not
 exceptional,
 \[
- B(s)+\lfloor5s/27\rfloor\leq\lfloor9s/20\rfloor
- \qquad(s\notin\{2,6,18\}).
+ B(\ell)+\lfloor5\ell/27\rfloor\leq\lfloor9\ell/20\rfloor
+ \qquad(\ell\notin\{2,6,18\}).
 \]
-To check all indices, write $s=3^tm$ with $3\nmid m$.
+To check all indices, write $\ell=3^tm$ with $3\nmid m$.
 If $m\notin\{1,2\}$, use $1/4+5/27<9/20$.
 If $m\in\{1,2\}$ and $t\geq3$, use
 $7/27+5/27=4/9<9/20$. For $t\leq2$ the only remaining
-indices $s\geq2$ are $2,3,6,9,18$; the sums at $s=3,9$ are
-$1,4$ and satisfy the displayed floors. At $s=18$ use $\delta_T(\bar N)\leq2$
+indices $\ell\geq2$ are $2,3,6,9,18$; the sums at $\ell=3,9$ are
+$1,4$ and satisfy the displayed floors. At $\ell=18$ use $\delta_T(\bar N)\leq2$
 from the computation in degree eighteen, giving $B(18)+2=8<81/10$.
 
 It remains to inspect degrees $6,9,12,18,27$. Degrees $6$, $12$ and $18$
@@ -470,14 +470,14 @@ the relative $3$-rank of the kernel zero and gives $\delta_A(N)\leq1$,
 while trivial signs make the kernel a $3$-group. So $A$ is a $3$-group.
 
 In degree $27$, let $r$ be the size of the blocks of a minimal block
-system, $s$ their number, $d=\delta_A(N)$ and $t=\delta_T(\bar N)$. Then the
+system, $\ell$ their number, $d=\delta_A(N)$ and $t=\delta_T(\bar N)$. Then the
 inequality $20d>81$ and~\eqref{eq:ternary-block-recurrence} give
 
 \[
- r=3,\qquad s=9,\qquad d=5,\qquad t=2.
+ r=3,\qquad \ell=9,\qquad d=5,\qquad t=2.
 \]
 
-Indeed $rs=27$ leaves $(r,s)=(3,9)$ or $(9,3)$.  In the second case
+Indeed $r\ell=27$ leaves $(r,\ell)=(3,9)$ or $(9,3)$.  In the second case
 $v\leq3$, $B(3)=1$ and $t\leq1$, so $d\leq4$, a contradiction.
 In the first case $v\leq1$, $B(9)=3$ and $t\leq2$, and $20d>81$ forces
 equality throughout. The argument in degree nine then shows that $T$ is

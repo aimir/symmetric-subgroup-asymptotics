@@ -1,14 +1,14 @@
 \subsection{Two, three or four blocks of size five}\label{subsec:local-five}
 
 \begin{theorem}[Affine blocks of size five]\label{thm:five-affine-exceptions}
-Let $U$ be a transitive group preserving $s\in\{2,3,4\}$ blocks of size
+Let $U$ be a transitive group preserving $\ell\in\{2,3,4\}$ blocks of size
 five, on each of which the block stabilizer acts as a primitive affine
-group. Then $U$ gives a transfer estimate.
+group. Then $U$ gives a recurrence bound.
 \end{theorem}
 \begin{proof}
-Write $M=\F_5^s$ for the group of translations, $E=U\cap M$, and
-$R=U/E\leq C_4\wr T$, where $T\leq S_s$ is the action on the blocks.
-Since $s\leq4$, the order of $R$ is prime to five, and $E\ne1$, since
+Write $M=\F_5^\ell$ for the group of translations, $E=U\cap M$, and
+$R=U/E\leq C_4\wr T$, where $T\leq S_\ell$ is the action on the blocks.
+Since $\ell\leq4$, the order of $R$ is prime to five, and $E\ne1$, since
 otherwise $5\nmid|U|$, contradicting transitivity. By the
 Schur--Zassenhaus theorem $U=E\rtimes R$, and the complement can be
 conjugated into the monomial complement of $M\rtimes(C_4\wr T)$; this
@@ -20,10 +20,10 @@ Let $D=\ker(R\to T)$ and, for $W\ne0$, $K=\ker(R\to\GL(W))$. By
 transitivity every coordinate projection of $W$ is nonzero, so a diagonal
 element acting trivially on $W$ is trivial. Thus $K\cap D=1$, and $K$
 embeds as a normal subgroup of $T$. Its orbits on the coordinates have a
-common size $q$ dividing $s$, and $W\leq M^K$ has dimension at most $s/q$,
+common size $q$ dividing $\ell$, and $W\leq M^K$ has dimension at most $\ell/q$,
 since a $K$-fixed vector of $M$ is determined by one coordinate on each
-orbit. So $K=1$ if $\dim W\geq2$ and $s\leq3$, or if $\dim W\geq3$ and
-$s=4$. The only other possibility is $s=4$, $\dim W=2$ and $q=2$; then
+orbit. So $K=1$ if $\dim W\geq2$ and $\ell\leq3$, or if $\dim W\geq3$ and
+$\ell=4$. The only other possibility is $\ell=4$, $\dim W=2$ and $q=2$; then
 $K\leq C_2^2$ and $T\leq D_8$, so $R$ is a $2$-group, and $K$ has a normal
 series with at most two factors of order two, each central in the
 corresponding quotient of $R$. The same holds after factoring out any
@@ -55,21 +55,21 @@ Now fix $N\lhd U$ and put $I=N\cap E$. The normal subgroups with $I=E$
 contribute exactly $Z_J(R)$. If $\dim E/I=1$, let $\chi:R\to\F_5^\times$
 be the action on this line; the map $(\chi,\pi_T)$ is injective since
 $K\cap D=1$, so $U/I$ embeds in $\operatorname{AGL}_1(5)\times T$ and has
-a faithful action of degree $5+s\leq4s$. If $\dim E/I\geq2$, then $N/I$
+a faithful action of degree $5+\ell\leq4\ell$. If $\dim E/I\geq2$, then $N/I$
 meets $W=E/I$ trivially, so it centralizes $W$, lies in $W\times K$, and
 projects injectively into $K$; hence $N/I$ is a normal subgroup $K_0\leq
 K$ of $R$, and \eqref{eq:five-cyclic-onto} applies to $U/N$, after the
 central steps if $K\ne1$. Therefore
 \[
- Z_J(U)\leq\sum_{Q\in\mathcal Q_U}Z_J(Q)+C_U2^{\eta_sb},
- \qquad C_U=\nu(U)\,5^s|\GL_s(5)|,
+ Z_J(U)\leq\sum_{Q\in\mathcal Q_U}Z_J(Q)+C_U2^{\eta_\ell b},
+ \qquad C_U=\nu(U)\,5^\ell|\GL_\ell(5)|,
 \]
 where $\mathcal Q_U$ consists of $R$ and the quotients $U/I$ with
 $\dim E/I=1$, $\nu(U)$ is the number of normal subgroups of $U$,
-$\eta_2=\eta_3=(\log_25)/5$ and $\eta_4=1+(\log_25)/5$. Different
+$\eta_2=\eta_3=(\log_2(5))/5$ and $\eta_4=1+(\log_2(5))/5$. Different
 subgroups $I$ give different members of $\mathcal Q_U$, even when the
 quotients are isomorphic. Each member has a faithful action of degree at
-most $v=4s$.
+most $v=4\ell$.
 
 Theorem~\ref{M-thm:finite-comparator} extends to such a list. Let
 $m=|\mathcal Q_U|$ and $S_U(J)=m^{-1}\sum_{Q\in\mathcal Q_U}Z_J(Q)$. By
@@ -81,7 +81,7 @@ $q\geq1$,
 \]
 The proof of Theorem~\ref{M-thm:finite-comparator} uses only this moment
 inequality and positivity, so it applies with $S_U$ in place of
-$Z_J(R_U)$ and with the factor $m$. Here $w=5s$, $\bar w=10,14,20$ and
-$v=8,12,16$, so $v<\bar w$ and $\eta_s<\bar w/8$. The finitely many
+$Z_J(R_U)$ and with the factor $m$. Here $w=5\ell$, $\bar w=10,14,20$ and
+$v=8,12,16$, so $v<\bar w$ and $\eta_\ell<\bar w/8$. The finitely many
 estimates combine into one.
 \end{proof}

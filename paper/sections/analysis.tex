@@ -1,10 +1,11 @@
 \section{Asymptotic evaluation of the main term}\label{sec:analysis}
 In this section we estimate $L_n$. By Theorem~\ref{thm:main}, the
 results apply to $s_n$ with an additional relative error $O(2^{-cn})$.
+The last subsection proves Corollary~\ref{cor:random}.
 Throughout, $m=\lfloor n/2\rfloor$.
 
 \subsection{The Galois numbers}
-Recall $\varphi=\prod_{i\geq1}(1-2^{-i})$ and put
+Recall $\varphi=\prod_{i=1}^\infty(1-2^{-i})$ and put
 \begin{equation}\label{eq:theta-constants}
  \kappa_0=\varphi^{-1}\sum_{j\in\Z}2^{-j^2},\qquad
  \kappa_1=\varphi^{-1}\sum_{j\in\Z}2^{-j(j-1)}.
@@ -55,8 +56,8 @@ Moreover $c_{m-1}/c_m=\rho(1+O(m^{-1}))$.
 \end{theorem}
 
 \begin{proof}
-Let $a(y)=1$ if $n$ is even and $a(y)=1+y/6$ if $n$ is odd, so that
-$L_n=n!\,G_m[y^m]a(y)e^{P(y)}$. Put $\lambda_1=\rho/2$,
+Let $a(x)=1$ if $n$ is even and $a(x)=1+x/6$ if $n$ is odd, so that
+$L_n=n!\,G_m[x^m]a(x)e^{P(x)}$. Put $\lambda_1=\rho/2$,
 $\lambda_2=\rho^2/6$ and $\lambda_4=\rho^4/384$, so that
 $m=\sum_kk\lambda_k$ and $\sigma^2=\sum_kk^2\lambda_k$, with
 $k\in\{1,2,4\}$; thus $m\leq\sigma^2\leq4m$. Define
@@ -69,9 +70,9 @@ so that $P(\rho e^{i\theta})-P(\rho)-im\theta=-A+iB$. For $d\in[0,1]$ set
  F_d(\theta)=(1-d)\cos B(\theta)+d\cos(\theta+B(\theta)),\qquad
  H_d(\theta)=e^{-A(\theta)}F_d(\theta).
 \]
-Taking real parts in Cauchy's formula on the circle $|y|=\rho$ gives
+Taking real parts in Cauchy's formula on the circle $|x|=\rho$ gives
 \[
- \frac{\rho^m[y^m]a(y)e^{P(y)}}{a(\rho)e^{P(\rho)}}
+ \frac{\rho^m[x^m]a(x)e^{P(x)}}{a(\rho)e^{P(\rho)}}
  =\frac1{2\pi}\int_{-\pi}^{\pi}H_d(\theta)\,d\theta,
 \]
 with $d=0$ if $n$ is even and $d=\rho/(6+\rho)$ if $n$ is odd. We estimate
@@ -133,52 +134,52 @@ As $n\to\infty$,
 
 \begin{proof}
 Let $\iota=1$ if $n$ is odd and $\iota=0$ if $n$ is even. Put
-$x=(96m)^{1/4}$ and $v=x(x-\rho)$. The equation~\eqref{eq:saddle} reads
-$\rho^4+32\rho^2+48\rho=x^4$. For large $x$ its positive root lies in
-$[x/2,x]$; substituting $x-8/x$ leaves a residual $O(x)$, while the
-derivative is of order $x^3$ on this interval. Hence
+$\xi=(96m)^{1/4}$ and $v=\xi(\xi-\rho)$. The equation~\eqref{eq:saddle} reads
+$\rho^4+32\rho^2+48\rho=\xi^4$. For large $\xi$ its positive root lies in
+$[\xi/2,\xi]$; substituting $\xi-8/\xi$ leaves a residual $O(\xi)$, while the
+derivative is of order $\xi^3$ on this interval. Hence
 \begin{equation}\label{eq:rho-expansion}
- \rho=x-8x^{-1}+O(x^{-2}),\qquad v=8+O(x^{-1}).
+ \rho=\xi-8\xi^{-1}+O(\xi^{-2}),\qquad v=8+O(\xi^{-1}).
 \end{equation}
-Expanding $\ln\rho=\ln x+\ln(1-v/x^2)$ to second order, with remainder
-$O(x^{-6})$ multiplied by $m=x^4/96$, gives
+Expanding $\ln(\rho)=\ln(\xi)+\ln(1-v/\xi^2)$ to second order, with remainder
+$O(\xi^{-6})$ multiplied by $m=\xi^4/96$, gives
 \begin{align*}
- P(\rho)-m\ln\rho
- &=\frac m4-m\ln x+\frac{x^2}6+\frac x2+\frac{v^2}{48}-\frac v3
-   -\frac{v}{2x}+O(x^{-2})\\
- &=\frac m4-m\ln x+\frac{x^2}6+\frac x2-\frac43-\frac4x+O(x^{-2}),
+ P(\rho)-m\ln(\rho)
+ &=\frac m4-m\ln(\xi)+\frac{\xi^2}6+\frac \xi2+\frac{v^2}{48}-\frac v3
+   -\frac{v}{2\xi}+O(\xi^{-2})\\
+ &=\frac m4-m\ln(\xi)+\frac{\xi^2}6+\frac \xi2-\frac43-\frac4\xi+O(\xi^{-2}),
 \end{align*}
-using $v^2/48-v/3=-4/3+(v-8)^2/48$. Also $\sigma^2/(4m)=1+O(x^{-2})$.
+using $v^2/48-v/3=-4/3+(v-8)^2/48$. Also $\sigma^2/(4m)=1+O(\xi^{-2})$.
 Define
 \[
- T_m=\frac1{\sqrt{8\pi m}}\exp\Bigl(-\frac m4\ln m+\frac{1-\ln96}4m
- +\frac{2\sqrt6}3\sqrt m+\frac x2-\frac43\Bigr).
+ T_m=\frac1{\sqrt{8\pi m}}\exp\Bigl(-\frac m4\ln(m)+\frac{1-\ln(96)}4m
+ +\frac{2\sqrt6}3\sqrt m+\frac \xi2-\frac43\Bigr).
 \]
 Theorem~\ref{thm:saddle} and the expansion above give
-$\ln(c_m/T_m)=-4/x+O(x^{-2})$, and for odd $n$ also
-$\ln\bigl((1+\rho/6)/(x/6)\bigr)=6/x+O(x^{-2})$.
+$\ln(c_m/T_m)=-4/\xi+O(\xi^{-2})$, and for odd $n$ also
+$\ln\bigl((1+\rho/6)/(\xi/6)\bigr)=6/\xi+O(\xi^{-2})$.
 
-Put $y=(48n)^{1/4}$ and
+Put $\zeta=(48n)^{1/4}$ and
 \begin{align*}
- \Lambda_n={}&\bigl(n+\tfrac12\bigr)\ln n-n+\tfrac12\ln(2\pi)
-   +\lfloor m^2/4\rfloor\ln2+\ln\kappa_{m\bmod2}\\
- &+\ln T_m+\iota\ln(x/6)+(6\iota-4)/x.
+ \Lambda_n={}&\bigl(n+\tfrac12\bigr)\ln(n)-n+\tfrac12\ln(2\pi)
+   +\lfloor m^2/4\rfloor\ln(2)+\ln(\kappa_{m\bmod2})\\
+ &+\ln(T_m)+\iota\ln(\xi/6)+(6\iota-4)/\xi.
 \end{align*}
 Stirling's formula, Lemma~\ref{lem:Gaussian-asymptotic} and the two
-expansions give $\ln L_n=\Lambda_n+O(n^{-1/2})$. Let $M^*(n)$ be the
+expansions give $\ln(L_n)=\Lambda_n+O(n^{-1/2})$. Let $M^*(n)$ be the
 right-hand side of the theorem without the bracketed factor, that is,
 $C_jM(n)$ for even $n$ and $C_jn^{3/8}2^{-n/8}M(n)$ for odd $n$.
 Substituting $m=(n-\iota)/2$ and the values of the $C_j$, a direct
 computation gives
 \begin{align*}
- \Lambda_n-\ln M^*(n)-\frac{6\iota-4}{y}
- ={}&\frac{n-3\iota+4}{8}\ln\frac{n}{n-\iota}-\frac{\iota}8\\
- &+\frac{x^2-y^2}{6}+\frac{x-y}2+(6\iota-4)\Bigl(\frac1x-\frac1y\Bigr).
+ \Lambda_n-\ln(M^*(n))-\frac{6\iota-4}{\zeta}
+ ={}&\frac{n-3\iota+4}{8}\ln\Bigl(\frac{n}{n-\iota}\Bigr)-\frac{\iota}8\\
+ &+\frac{\xi^2-\zeta^2}{6}+\frac{\xi-\zeta}2+(6\iota-4)\Bigl(\frac1\xi-\frac1\zeta\Bigr).
 \end{align*}
-For even $n$ we have $x=y$ and this vanishes. For odd $n$ the first line
-is $O(n^{-1})$, and $y^4-x^4=48$ bounds the other three terms by
+For even $n$ we have $\xi=\zeta$ and this vanishes. For odd $n$ the first line
+is $O(n^{-1})$, and $\zeta^4-\xi^4=48$ bounds the other three terms by
 $O(n^{-1/2})$, $O(n^{-3/4})$ and $O(n^{-5/4})$. Hence
-$\ln(L_n/M^*(n))=(6\iota-4)y^{-1}+O(n^{-1/2})$, which is the claim.
+$\ln(L_n/M^*(n))=(6\iota-4)\zeta^{-1}+O(n^{-1/2})$, which is the claim.
 \end{proof}
 
 Together with Theorem~\ref{thm:main}, Theorem~\ref{thm:elementary}
@@ -194,17 +195,17 @@ Let $j\in\{0,1,2,3\}$ be the residue of $n$ modulo $4$. Then
    &n\text{ odd}.
  \end{cases}
 \]
-In particular $\log_2s_n=n^2/16+\tfrac78n\log_2n+O(n)$.
+In particular $\log_2(s_n)=n^2/16+\tfrac78n\log_2(n)+O(n)$.
 \end{corollary}
 
 The last statement follows by taking logarithms, since
-$\log_2M(n)=n^2/16+\tfrac78n\log_2n+O(n)$. So
-$s_n\leq2^{n^2/16+\gamma n\log_2n}$ holds for all large $n$ if
+$\log_2(M(n))=n^2/16+\tfrac78n\log_2(n)+O(n)$. So
+$s_n\leq2^{n^2/16+\gamma n\log_2(n)}$ holds for all large $n$ if
 $\gamma>7/8$ and fails for all large $n$ if $\gamma<7/8$.
 
 The three approximations have different errors: $s_n/L_n=1+O(2^{-cn})$;
 the saddle-point expression approximates $L_n$ with relative error
-$O(1/n)$; and the elementary expression $M^*(n)$ has relative error of
+$O(n^{-1})$; and the elementary expression $M^*(n)$ has relative error of
 order $n^{-1/4}$, which becomes $O(n^{-1/2})$ after the correction term
 is included.
 
@@ -226,3 +227,66 @@ $s_n/L_n$ & 1.00 & 0.75 & 0.69 & 0.92 & 1.22 & 1.45 & 1.74 & 1.90 & 1.95\\
 \caption{The ratio $s_n/L_n$ for $n\leq18$, rounded to two
 decimals.}\label{tab:small-ratios}
 \end{table}
+
+\subsection{Random subgroups}\label{subsec:random}
+\begin{proof}[Proof of Corollary~\ref{cor:random}]
+By Theorem~\ref{thm:almost-all-critical}, the subgroups of $S_n$ that
+are not critical number $O(2^{-cn}s_n)$, and by Theorem~\ref{thm:main}
+we may replace $s_n$ by $L_n$ in such error terms. So it suffices to
+count the critical subgroups with the properties in question.
+
+(a) Every orbit of a critical subgroup has length $1$, $2$, $3$, $4$ or
+$8$, so it remains to bound the number of critical subgroups without an
+orbit of length eight. First let $n=2m$ be even. For a fixed product
+$D$ of critical actions on the $n$ points, the critical subgroups with
+orbit actions $D$ are the subdirect products of $D$, and by
+Lemma~\ref{lem:canonical} and Proposition~\ref{prop:extra-lifts} there
+are $O(G_m)$ of them, uniformly in $D$. As in the proof of
+Theorem~\ref{thm:critical-intro}, the number of products $D$ without a
+factor $2^{1+4}_+$ is $n!\,[x^m]e^{Q(x)}$, where
+$Q(x)=x/2+x^2/6=P(x)-x^4/384$. Let $\rho=\rho_m$. Since the
+coefficients of $e^{Q}$ are nonnegative,
+$[x^m]e^{Q(x)}\leq e^{Q(\rho)}\rho^{-m}$, while
+$c_m\gg e^{P(\rho)}\rho^{-m}m^{-1/2}$ by Theorem~\ref{thm:saddle}.
+Since $\rho^4\geq48m$ for large $m$, we obtain
+\[
+ \frac{[x^m]e^{Q(x)}}{c_m}\ll\sqrt m\,e^{-\rho^4/384}
+ \leq\sqrt m\,e^{-m/8}.
+\]
+So the critical subgroups without an orbit of length eight number
+$O(n!\,G_mc_m\sqrt m\,e^{-m/8})=O(2^{-cn}L_n)$.
+
+Now let $n=2m+1$ be odd. The critical subgroups with a fixed point
+correspond to the pairs consisting of a point and a critical subgroup of
+the symmetric group on the other $2m$ points. By the even case, at most
+$n\cdot O(2^{-cn}L_{2m})=O(2^{-cn}L_n)$ of them have no orbit of length
+eight. By the proof of Theorem~\ref{thm:critical-intro}, the critical
+subgroups with a given orbit of length three correspond to the
+subdirect products of $C_2\times D$, where $D$ is a product of critical
+actions on the other $2m-2$ points, and Lemma~\ref{lem:canonical} and
+Proposition~\ref{prop:extra-lifts} again give $O(G_m)$ of them for each
+$D$. The orbit of length three and the products $D$ without a factor
+$2^{1+4}_+$ can be chosen in $\tfrac16n!\,[x^{m-1}]e^{Q(x)}$ ways, and
+the estimate above with $m-1$ in place of $m$ shows that this is
+$O(2^{-cn}n!\,c_{m-1})$. Since $L_n\geq\tfrac16n!\,G_mc_{m-1}$, these
+subgroups also number $O(2^{-cn}L_n)$.
+
+(b) If $n$ is even, every critical subgroup of $S_n$ lies in a product
+of $2$-groups and is therefore a $2$-group. Now let $n=2m+1$ be odd. A
+critical subgroup with an orbit of length three has $S_3$ as a quotient,
+so it is not nilpotent. A critical subgroup with a fixed point is a
+$2$-group, and by Theorem~\ref{thm:critical-intro} there are
+$nL_{2m}(1+O(2^{-cn}))=n!\,G_mc_m(1+O(2^{-cn}))$ of them. Hence the
+number of nilpotent subgroups of $S_n$ is
+$n!\,G_mc_m+O(2^{-cn}L_n)$, while
+$s_n=n!\,G_m(c_m+c_{m-1}/6)(1+O(2^{-cn}))$ by Theorem~\ref{thm:main}.
+By the last statement of Theorem~\ref{thm:saddle},
+$c_{m-1}/c_m=\rho_m(1+O(m^{-1}))$, so $H$ is nilpotent with probability
+\[
+ \frac{6c_m}{6c_m+c_{m-1}}+O(2^{-cn})
+ =\frac6{6+\rho_m}\bigl(1+O(m^{-1})\bigr).
+\]
+Finally, $\rho_m=(96m)^{1/4}+O(m^{-1/4})$
+by~\eqref{eq:rho-expansion}, and $96m=48(n-1)$, so
+$6/(6+\rho_m)=6(48n)^{-1/4}(1+O(n^{-1/4}))$.
+\end{proof}

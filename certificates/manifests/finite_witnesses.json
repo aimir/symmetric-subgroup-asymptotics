@@ -632,19 +632,19 @@
       "sha256": "9c883afa186dea74be4bbbf994449ec6c341d0219bc59ff496234217c023cfdf"
     },
     {
-      "bytes": 7613,
+      "bytes": 7593,
       "path": "docs/blueprint/FINITE_CERTIFICATES.md",
-      "sha256": "e6700d06f8db5d9339d7e290951521854193aa8848ecfccdbf8c3ca51e73524c"
+      "sha256": "0b218ddf891ee38c6075e236a7a42cac0ab7806b6a43d712f4f61a309bd24e09"
     },
     {
-      "bytes": 9978,
+      "bytes": 10404,
       "path": "paper/references.bib",
-      "sha256": "aaf884ef14a1e4c6a5e65b01ddf5f49aa961a053585505b2ac8ade97d33a6b5e"
+      "sha256": "5e761f1a1defa64e72e0c08eafc67de53368cb7877e6cb5afe1cee972b5d1c80"
     },
     {
-      "bytes": 32535,
+      "bytes": 32532,
       "path": "provenance/LITERATURE.md",
-      "sha256": "b32740630710a02df5e085e6bd031e813e98718b089bd340971a5ebf9de83f5c"
+      "sha256": "c2cb0d593393b4e335c3db7e2c30a32d4746f082f5797014dd6f79c08a32e858"
     },
     {
       "bytes": 37371,

@@ -92,12 +92,12 @@ of them.
 regular $V_4$, natural $D_8$ or $2^{1+4}_+$ (degree 8), with one extra fixed
 point or $S_3$ orbit when $n$ is odd, number $L_n(1 + O(2^{-cn}))$.
 
-**Section bound (T4).** Let $T \le S_s$ be transitive and not a 2-group, with
-$s \ge 24$ even. Let $A$ be a section of the permutation module
-$\mathbb F_2^s$ on which $T$ acts through a quotient $B$. Then there is a
+**Section bound (T4).** Let $T \le S_w$ be transitive and not a 2-group, with
+$w \ge 24$ even. Let $A$ be a section of the permutation module
+$\mathbb F_2^w$ on which $T$ acts through a quotient $B$. Then there is a
 subspace $C \le A^B$ with
 
-$$2 \dim C + 4\, r(A/C) \le \tfrac{47}{48} s,
+$$2 \dim C + 4\, r(A/C) \le \tfrac{47}{48} w,
 \qquad r(M) = \max_X \frac{m_X(\operatorname{Soc} M)}{\dim_{\operatorname{End}_B X} X},$$
 
 the maximum over simple $\mathbb F_2 B$-modules $X$, with $r(0) = 0$.

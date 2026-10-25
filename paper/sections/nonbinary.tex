@@ -3,46 +3,46 @@
 In this section we bound the subgroups having an orbit whose action is
 neither a $2$-group nor one of the natural actions of $C_3$, $A_4$ and
 $S_3$. The proof sorts the transitive actions into finitely many classes
-and verifies, for each class, the hypotheses of one of the transfer
+and verifies, for each class, the hypotheses of one of the
 theorems of Section~\ref{sec:transfer}. Most of these verifications are
 in the supplement; here we give the main application of the section
 bound, and the case analysis that shows that every action is covered.
 
 \subsection{Actions with blocks of size two}
-Let $U\leq S_{2s}$ be transitive, with a system of $s$ blocks of size
-two. Let $K\leq C_2^s$ be the kernel of the action on the blocks and
-$T=U/K\leq S_s$ the action on the blocks. For $N\lhd U$ put
+Let $U\leq S_{2\ell}$ be transitive, with a system of $\ell$ blocks of size
+two. Let $K\leq C_2^\ell$ be the kernel of the action on the blocks and
+$T=U/K\leq S_\ell$ the action on the blocks. For $N\lhd U$ put
 \[
  A=KN/N\cong K/(K\cap N),\qquad B=U/KN.
 \]
 Then $U/N$ is an extension of the $\F_2B$-module $A$ by $B$, and $T$
 maps onto $B$. Inflated along $T\to B$, the module $A$ is a section of
-the permutation module $\F_2^s$ of $T$.
+the permutation module $\F_2^\ell$ of $T$.
 
 \begin{corollary}\label{cor:pair-fusion}
-Suppose that $T$ is not a $2$-group and that $s\geq24$ is even. Then
+Suppose that $T$ is not a $2$-group and that $\ell\geq24$ is even. Then
 every pair $(U,N)$ with $N\lhd U$ satisfies the hypotheses of
-Theorem~\ref{thm:fusion} with $g\geq s/48$. In particular, for every
+Theorem~\ref{thm:fusion} with $g\geq \ell/48$. In particular, for every
 finite list of such actions $U$, the subgroups having an orbit of one
-of these types satisfy a transfer estimate.
+of these types satisfy a recurrence bound.
 \end{corollary}
 
 \begin{proof}
 Theorem~\ref{thm:capacity-intro}, applied to $T$, the section $A$ and
-the quotient $B$, gives $C\leq A^B$ with $2\dim C+4r(A/C)\leq47s/48$.
+the quotient $B$, gives $C\leq A^B$ with $2\dim C+4r(A/C)\leq47\ell/48$.
 Proposition~\ref{prop:prefix}, applied with the cover $T\to B$, gives
-the hypotheses of Theorem~\ref{thm:fusion} with $v=s+2\dim C$ and
+the hypotheses of Theorem~\ref{thm:fusion} with $v=\ell+2\dim C$ and
 $\lambda=r(A/C)/2$. Hence
 \[
- g=2s-(s+2\dim C)-4r(A/C)\geq s-\tfrac{47s}{48}=\tfrac{s}{48}.\qedhere
+ g=2\ell-(\ell+2\dim C)-4r(A/C)\geq \ell-\tfrac{47\ell}{48}=\tfrac{\ell}{48}.\qedhere
 \]
 \end{proof}
 
 \subsection{The case analysis}
 \begin{theorem}\label{thm:nonbinary-alphabet}
 The subgroups of $S_n$ having an orbit whose action is not a $2$-group
-and is not the natural action of $C_3$, $A_4$ or $S_3$ satisfy a transfer
-estimate.
+and is not the natural action of $C_3$, $A_4$ or $S_3$ satisfy a recurrence
+bound.
 \end{theorem}
 
 \begin{proof}
@@ -64,16 +64,16 @@ groups are $A_4$ and $S_4$; the latter is covered by the same
 proposition. In degrees two and three only the allowed actions remain.
 
 \emph{Imprimitive actions.} Choose a block system with blocks of minimal
-size $r>1$, and let $s$ be the number of blocks. The setwise stabilizer
+size $r>1$, and let $\ell$ be the number of blocks. The setwise stabilizer
 of a block acts on it as a primitive group $L\leq S_r$, because a block
 for this action would give a smaller block for $U$. Hence
-$U\leq L\wr T$, where $T\leq S_s$ is the action on the blocks.
+$U\leq L\wr T$, where $T\leq S_\ell$ is the action on the blocks.
 \begin{itemize}
 \item If $L$ has nonabelian socle, use
 Theorem~\ref{S-thm:semisimple-compression}.
 \item If $L$ is affine and $r\notin\{2,3,4,5,8,9,16\}$, use
 Theorem~\ref{S-thm:affine-local-capacity}. For $r\in\{5,8,9,16\}$,
-Theorem~\ref{S-thm:small-affine-capacity} covers all values of $s$ except
+Theorem~\ref{S-thm:small-affine-capacity} covers all values of $\ell$ except
 finitely many, and these are covered by
 Theorems~\ref{S-thm:five-affine-exceptions},
 \ref{S-thm:binary-affine-exceptions}
@@ -83,24 +83,24 @@ Theorem~\ref{S-thm:prime-s3-capacity}, together with
 Proposition~\ref{S-prop:bounded-c3} for $L=C_3$ and
 Theorem~\ref{S-thm:bounded-s3} for $L=S_3$.
 \item If $r=4$, then $L$ is $A_4$ or $S_4$.
-Theorem~\ref{S-thm:four-local-capacity} covers all $s$ except finitely
+Theorem~\ref{S-thm:four-local-capacity} covers all $\ell$ except finitely
 many values, all at most $3072$. For these, write
-$E=U\cap(\F_2^2)^s$ and $D=(U/E)\cap C_3^s$. If $D\ne1$, use
+$E=U\cap(\F_2^2)^\ell$ and $D=(U/E)\cap C_3^\ell$. If $D\ne1$, use
 Theorem~\ref{S-thm:four-nonzero-core}. If $D=1$,
-Theorem~\ref{S-thm:zero-ternary-capacity} covers all $s$ except
-$4,8,16$ (the values $s=2,3$ cannot occur); use
-Theorem~\ref{S-thm:degree-sixteen-nonbinary} for $s=4$ and
-Theorem~\ref{S-thm:zero-ternary-small-frames} for $s=8,16$.
+Theorem~\ref{S-thm:zero-ternary-capacity} covers all $\ell$ except
+$4,8,16$ (the values $\ell=2,3$ cannot occur); use
+Theorem~\ref{S-thm:degree-sixteen-nonbinary} for $\ell=4$ and
+Theorem~\ref{S-thm:zero-ternary-small-frames} for $\ell=8,16$.
 \item If $r=2$, then $L=C_2$, so $K$ is a $2$-group and $T$ is not a
-$2$-group. Theorem~\ref{S-thm:prime-s3-capacity} covers all $s$ except
-$s\in\{2^a:1\leq a\leq8\}\cup\{3\cdot2^a:0\leq a\leq10\}$. For $s=2$ the
-action would be a $2$-group. The values $s=3,4,6$ are
+$2$-group. Theorem~\ref{S-thm:prime-s3-capacity} covers all $\ell$ except
+$\ell\in\{2^a:1\leq a\leq8\}\cup\{3\cdot2^a:0\leq a\leq10\}$. For $\ell=2$ the
+action would be a $2$-group. The values $\ell=3,4,6$ are
 Propositions~\ref{S-prop:three-pair-actions}, \ref{S-prop:four-pairs}
-and~\ref{S-prop:six-pairs}; $s=8$ is
-Theorem~\ref{S-thm:degree-sixteen-nonbinary}; and $s=12,16$ are
+and~\ref{S-prop:six-pairs}; $\ell=8$ is
+Theorem~\ref{S-thm:degree-sixteen-nonbinary}; and $\ell=12,16$ are
 Theorems~\ref{S-thm:twelve-pairs} and~\ref{S-thm:sixteen-pairs}. The
 remaining values
-$s\in\{24,32,48,64,96,128,192,256,384,768,1536,3072\}$ are even and at
+$\ell\in\{24,32,48,64,96,128,192,256,384,768,1536,3072\}$ are even and at
 least $24$, so Corollary~\ref{cor:pair-fusion} applies. This holds for
 every $N\lhd U$, also when $B$ is a $2$-group.
 \end{itemize}
@@ -110,7 +110,7 @@ actions above, all of which consist of actions outside the list, and
 assign each subgroup with an orbit outside the list to the first class
 that contains the action of one of its orbits. The families so obtained
 are disjoint. The finitely many classes of bounded degree satisfy
-transfer estimates by Theorems~\ref{thm:fusion}
+recurrence bounds by Theorems~\ref{thm:fusion}
 and~\ref{thm:finite-comparator}. For the classes of unbounded degree,
 Theorem~\ref{thm:parametric} applies once the sum
 \eqref{eq:parametric-menu-mass} over all actions of a given degree has
@@ -119,5 +119,5 @@ Proposition~\ref{S-prop:pre-e7-owner-cell-transfer} and
 Lemma~\ref{S-lem:concrete-menu-mass} (Section~\ref{S-sec:general-transfer}).
 In every case the complement $J$ is an arbitrary subgroup of $S_b$, so the
 coefficients multiply $A_b$, and no bound on $A_b$ is used. A finite sum
-of transfer estimates is a transfer estimate.
+of recurrence bounds is a recurrence bound.
 \end{proof}

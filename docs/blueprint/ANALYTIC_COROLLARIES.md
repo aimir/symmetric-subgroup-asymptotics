@@ -34,7 +34,7 @@ and explicitly $c_k = \sum_{a+2b+4d=k} 1/(2^a a!\,6^b b!\,384^d d!)$. All
 $c_k$ are positive and $c_{k-1} \le 2k\,c_k$, so $c_{k-h} \le (2k)^h c_k$.
 These crude ratio bounds are what the counting argument uses; it never needs
 the saddle-point asymptotics, except for the comparison
-$\widetilde c_m/c_m = O(2^{-m/32})$ in the proof of Theorem 1.2. That
+$\widetilde c_m/c_m = O(2^{-m/32})$ in the proof of Theorem 1.3. That
 comparison uses only the saddle-point bound of Theorem 11.2 for $c_m$ itself.
 
 ## Saddle point (ANA-SADDLE)

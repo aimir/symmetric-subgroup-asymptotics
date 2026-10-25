@@ -71,10 +71,19 @@ The manuscript also gives the first correction term and a saddle-point
 formula with relative error $O(1/n)$. [SPEC.md](SPEC.md) states all three
 results precisely.
 
-**Background.** Pyber (1993) conjectured that $s_n=2^{(1+o(1))n^2/16}$.
-Roney-Dougal and Tracey (2025) proved that
-$2^{n^2/16+\alpha n\log n}\le s_n\le 2^{n^2/16+\beta n^{3/2}}$. The theorem
-above determines $s_n$ itself, not only its logarithm.
+**Background.** Erdős and Turán asked for an asymptotic formula for $s_n$
+([Erdős Problem #1162](https://www.erdosproblems.com/1162)). Pyber (1993)
+conjectured that $s_n=2^{(1+o(1))n^2/16}$, and Roney-Dougal and Tracey (2025)
+proved that
+$2^{n^2/16+\alpha n\log(n)}\le s_n\le 2^{n^2/16+\beta n^{3/2}}$. The theorem
+above determines $s_n$ itself, not only its logarithm. It also answers three
+questions of Roney-Dougal and Tracey: $\log_2(s_n)=n^2/16+\tfrac78n\log_2(n)+O(n)$;
+with probability $1-O(2^{-cn})$ a random subgroup of $S_n$ has all its orbits
+of length at most 8 and some orbit of length 8; and a random subgroup is a
+2-group with probability $1-O(2^{-cn})$ when $n$ is even, but is nilpotent
+with probability only about $6(48n)^{-1/4}$ when $n$ is odd. The last two
+statements are proved in the manuscript (Corollary 1.4) but are not part of
+the Lean statement.
 
 The convergence is slow at small $n$: for $14\le n\le 18$, $s_n$ is 1.9 to
 2.3 times the main term, and $n=18$ is the largest value in OEIS A005432.

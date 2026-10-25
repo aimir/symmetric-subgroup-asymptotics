@@ -64,12 +64,12 @@ product of the kernels, and $V = D/K \cong \mathbb F_2^m$ (Section 4).
   the latter case it contains $A_3$ on that orbit, and the count reduces to
   the even case with an extra factor $C_2$.
 
-This gives Theorem 1.2: the critical subgroups number
+This gives Theorem 1.3: the critical subgroups number
 $L_n(1 + O(2^{-cn}))$.
 
-## Transfer estimates (CNT-LIFT, CNT-GRAPH, CNT-FUSION)
+## Recurrence bounds (CNT-LIFT, CNT-GRAPH, CNT-FUSION)
 
-A family of subgroups satisfies a *transfer estimate* if its normalized size
+A family of subgroups satisfies a *recurrence bound* if its normalized size
 is at most $\eta(n) + \sum_{b<n} K(n,b) A_b$, with $\eta(n) = O(2^{-an^2})$
 and $\sum_b K(n,b) = O(2^{-a'n})$. The tools are the following.
 
@@ -82,7 +82,7 @@ and $\sum_b K(n,b) = O(2^{-a'n})$. The tools are the following.
   same $J$ to groups with faithful actions of degree $v$ can be encoded, $q$
   at a time, as one subgroup of $S_{b+qv}$. Hence
   $\sum_J Z_J(R)^q \le s_{b+qv}$.
-* **Transfer theorems** (Theorems 5.6–5.9). Suppose that $U$ has even
+* **Recurrence bounds from one orbit** (Theorems 5.6–5.9). Suppose that $U$ has even
   degree $w$, that $|\Epi(J, U/N)| \le D\,2^{\lambda b}\Phi(J)$ with
   $\sum_J \Phi(J)^q \le s_{b+qv}$, and that $g = w - v - 8\lambda > 0$
   (Theorem 5.6). Then the groups $J$ with $\Phi(J)$ below a threshold
@@ -108,9 +108,9 @@ Theorem 10.1 partitions the noncritical subgroups into four classes:
    $u_k E_k + v_k E_{k-1}$ for $n = 2k+1$ (Proposition 9.3). Theorem 8.1
    bounds $E_k$ in terms of the $A_b$.
 
-Adding the four transfer estimates gives
+Adding the four recurrence bounds gives
 $R_n \le \eta(n) + \sum_{b<n} K(n,b)A_b$ with exponentially small total mass.
 Lemma 2.1 shows that this recurrence forces $A_n$ to be bounded, and then
-$R_n = O(2^{-cn})$. Together with Theorem 1.2 this proves Theorem 1.1. No
+$R_n = O(2^{-cn})$. Together with Theorem 1.3 this proves Theorem 1.2. No
 bound on $A_n$ is used to prove the recurrence.
 

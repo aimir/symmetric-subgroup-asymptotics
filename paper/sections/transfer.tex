@@ -4,14 +4,14 @@ of Section~\ref{sec:overview}. Throughout, $U\leq S_w$ is a transitive
 group, $n=b+w$, and $J$ ranges over all subgroups of $S_b$. Write
 $\bar w=2\lfloor w/2\rfloor$ for the largest even integer at most $w$.
 A family $\mathcal H$ of subgroups of $S_n$ is said to satisfy a
-\emph{transfer estimate} with rates $a,a'>0$ if there are nonnegative
+\emph{recurrence bound} with rates $a,a'>0$ if there are nonnegative
 numbers $\eta(n)$ and $K(n,b)$, $0\leq b<n$, such that for all large $n$
 \begin{equation}\label{eq:transfer-estimate}
  \frac{|\mathcal H\cap\Sub(S_n)|}{L_n}\leq\eta(n)+\sum_{b<n}K(n,b)A_b,
  \qquad \eta(n)=O(2^{-an^2}),\quad\sum_{b<n}K(n,b)=O(2^{-a'n}).
 \end{equation}
-We call $\eta$ the error term and $K$ the coefficients of the estimate.
-A finite union of families satisfying transfer estimates satisfies one.
+We call $\eta$ the error term and $K$ the coefficients of the bound.
+A finite union of families satisfying recurrence bounds satisfies one.
 
 \subsection{Homomorphisms into extensions}
 \begin{lemma}\label{lem:binary-permutation-rank}
@@ -108,11 +108,11 @@ injective.
 
 \begin{proposition}\label{prop:prefix}
 Let $1\to A\to Q\to B\to1$ with $A$ an elementary abelian $2$-group,
-and let $C\leq A^B$, $c=\dim C$. Suppose that $T\leq S_s$ is a group
+and let $C\leq A^B$, $c=\dim C$. Suppose that $T\leq S_\ell$ is a group
 with an epimorphism $\pi:T\to B$. Put
 \[
  D_C=|A/C|\,|H^1(B,A/C)|,\qquad \lambda=\tfrac12r(A/C),\qquad
- v=s+2c,\qquad \Phi(J)=|\Epi(J,B)|\,2^{c\,d_2(J)}.
+ v=\ell+2c,\qquad \Phi(J)=|\Epi(J,B)|\,2^{c\,d_2(J)}.
 \]
 Then for every $b$, every $J\leq S_b$ and every $q\geq1$,
 \begin{equation}\label{eq:prefix}
@@ -158,7 +158,7 @@ $S_{b+2aq}$, realizing each $C_2$ on a new pair of points, as in the
 proof of Proposition~\ref{prop:prefix}.
 \end{proof}
 
-\subsection{Transfer theorems}
+\subsection{From one orbit to the recurrence}
 The next theorem is the basic tool for a fixed finite list of actions.
 A normal subgroup $N\lhd U$ arises from a subgroup $H$ with an orbit $O$
 of type $U$ as follows: embed $U\leq\Sym(O)$ in $\Sym(n)$ by fixing the
@@ -178,7 +178,7 @@ for all $b$ and all $J\leq S_b$,
 \]
 Then the family of subgroups of $S_n$ that have an orbit of some type
 $U$ in the list, with Goursat kernel one of the listed $N$, satisfies a
-transfer estimate.
+recurrence bound.
 \end{theorem}
 
 \begin{proof}
@@ -218,17 +218,17 @@ contribute at most
 \[
  K(n,b)=\Delta(n,b)\,\frac{D}{|N(U)|}\,2^{(w/8-g/16)b}
 \]
-times $A_b$. By Lemma~\ref{lem:uniform-delta}, $\log K(n,b)\leq
+times $A_b$. By Lemma~\ref{lem:uniform-delta}, $\log(K(n,b))\leq
 -gb/16+O(\log(n+2))$. Summing over the finite list proves the theorem.
 \end{proof}
 
 When only the first moment is available, the same argument gives a
-transfer estimate with zero error term, provided the degree drops.
+recurrence bound with zero error term, provided the degree drops.
 
 \begin{proposition}\label{prop:direct-first-moment-fusion}
 In Theorem~\ref{thm:fusion}, replace the moment hypothesis by
 $\sum_{J\leq S_b}\Phi(J)\leq s_{b+v}$ with $v$ even and $v<w$, and keep
-$g=w-v-8\lambda>0$. Then the family satisfies a transfer estimate with
+$g=w-v-8\lambda>0$. Then the family satisfies a recurrence bound with
 $\eta=0$ and with coefficients $K(n,m)$ supported on $m=n-w+v$. The same
 holds for every subfamily.
 \end{proposition}
@@ -242,7 +242,7 @@ subgroups with an orbit of type $U$ and Goursat kernel $N$ is at most
  \qquad b=n-w,\ m=b+v.
 \]
 Write $w-v=2k$. By Lemma~\ref{lem:uniform-delta},
-$\log\Delta(n,m)\leq-km/4-k^2/4+O(\log n)$, and $m!/b!\leq m^v$. Since
+$\log(\Delta(n,m))\leq-km/4-k^2/4+O(\log(n))$, and $m!/b!\leq m^v$. Since
 $\lambda-k/4=-g/8$ and $m\geq b$, the coefficient is at most
 $C(n+1)^{O(1)}2^{-gb/8}$. Summing over the finite list proves the claim.
 \end{proof}
@@ -259,7 +259,7 @@ $\eta<\bar w/8$ such that, for all $J\leq S_b$,
  Z_J(U)\leq B\,Z_J(R_U)+C\,2^{\eta b}.
 \]
 Then the family of subgroups having an orbit of one of these types
-satisfies a transfer estimate.
+satisfies a recurrence bound.
 \end{theorem}
 
 \begin{proof}
@@ -278,7 +278,7 @@ in~\eqref{eq:hot-square}, the resulting exponent is
   +\frac{v^2}{16}(q-q_*)^2,
 \]
 which is $-\Omega(n^2)$, while~\eqref{eq:coarse} and the factorials cost
-$O(n^{3/2}+n\log n)$.
+$O(n^{3/2}+n\log(n))$.
 \end{proof}
 
 For actions of unbounded degree we need uniform versions of these
@@ -305,8 +305,8 @@ and all $w_0\leq w\leq n$,
  \sum_{\sigma\in\Sigma_w}\frac{D_\sigma(n-w)}{|N(U_\sigma)|}
  \leq2^{\gamma wn}.
 \end{equation}
-Then the union of the families $\mathcal H_\sigma$ satisfies a transfer
-estimate with, for all large $n$,
+Then the union of the families $\mathcal H_\sigma$ satisfies a recurrence
+bound with, for all large $n$,
 \begin{equation}\label{eq:parametric-rates}
  K(n,n-w)\leq2^{-\rho wn/8},\qquad
  \sum_bK(n,b)\leq2\cdot2^{-\rho w_0n/8},\qquad
@@ -335,7 +335,7 @@ the coefficient
  \frac{D_\sigma(b)}{|N(U_\sigma)|}2^{(\bar w/8-\delta/2)b},\qquad w=n-b.
 \]
 By Lemma~\ref{lem:uniform-delta} and $\delta\geq\rho w/2$, the logarithm of
-each summand is at most $-\rho wb/4-w^2/16+O(w\log n)$, and
+each summand is at most $-\rho wb/4-w^2/16+O(w\log(n))$, and
 $-\rho wb/4-w^2/16\leq-\rho wn/4-w^2/32$ because $\rho\leq1/8$.
 Taking $\gamma=\rho/16$ in~\eqref{eq:parametric-menu-mass} gives the first
 bound in~\eqref{eq:parametric-rates}, and summing over $w\geq w_0$ the second.
@@ -354,7 +354,7 @@ main exponent is
 using $\delta\geq\rho w/2$, $v'\leq(1-4\rho)w$, $0\leq q-q_*\leq1$ and
 $\rho\leq1/8$. Since $M\leq(1+1/(2\rho))b+w$, the error
 in~\eqref{eq:coarse} is $O_\rho(n^{3/2})$, and the normalization
-$n!/(b!\,L_n)\leq2^{-n^2/16+O(n\log n)}$ costs $O(n\log n)$.
+$n!/(b!\,L_n)\leq2^{-n^2/16+O(n\log(n))}$ costs $O(n\log(n))$.
 Taking $\gamma=\rho^2/16$ in~\eqref{eq:parametric-menu-mass} and summing
 over at most $n$ values of $w$ proves the last bound.
 \end{proof}

@@ -27,7 +27,7 @@ For a finite $2$-group $H$ set
 \[
  d(H)=\dim H/\Phi(H),\qquad
  \rho(H)=\max_{M\lhd H,\,M\leq H'}d_H(M),\qquad
- d_H(M)=\log|M:M^2[M,H]|.
+ d_H(M)=\log(|M:M^2[M,H]|).
 \]
 Thus $d_H(M)$ is the number of generators of $M$ as a normal subgroup of
 $H$. The invariant $\tau(H)$ is the one in~\eqref{eq:tau}; the five-term
@@ -37,7 +37,7 @@ exact sequence identifies it with $d_H(\Phi(H))$.
 Let $K\leq L\times G$ be a subdirect product and let $N=K\cap G$.
 Put
 \[
- k=d_G(N),\quad n=\log|N|,\quad
+ k=d_G(N),\quad n=\log(|N|),\quad
  m=\max_{M\lhd G,\,M\leq N\cap G'}d_G(M),\quad
  R_N=N^2[N,G],\quad a_2=d_G(R_N).
 \]
@@ -51,7 +51,7 @@ $\epsilon=\max(0,\rho(K)-\rho(L))$ satisfy
 \end{lemma}
 \begin{proof}
 The map on Frattini quotients is onto, and
-$\delta=\log|N:N\cap\Phi(K)|$. Since $K$ projects onto $G$,
+$\delta=\log(|N:N\cap\Phi(K)|)$. Since $K$ projects onto $G$,
 $[N,K]=[N,G]$, so $R_N\leq N\cap\Phi(K)$ and $\delta\leq k$.
 For $M\lhd K$ with $M\leq K'$, let $M_0$ be its projection to $L$
 and $M_1=M\cap N$. Lifting normal generators gives
@@ -116,7 +116,7 @@ which proves the remaining assertions.
 \begin{lemma}[A bound by a centralizer]
 \label{lem:carrier-centralizer-head}
 Let $G$ be a finite group, $p$ a prime, $N\lhd G$, and $u\in G$.
-Write $R=N^p[N,G]$ and $d_{G,p}(N)=\log_p|N:R|$. Then
+Write $R=N^p[N,G]$ and $d_{G,p}(N)=\log_p(|N:R|)$. Then
 \[
  p^{d_{G,p}(N)}\leq |C_N(u)|.
 \]
@@ -317,7 +317,7 @@ with $x\in N$, we have $L_H=J_W$, and the hypothesis on pairs makes its
 dimension at most one. Since $0\ne L_B\leq L_H$, these spaces are equal,
 and Lemma~\ref{lem:carrier-annihilator-center} gives $H=B$. Every square
 of an element of $N$ lies in $N\cap D$, since $G/D$ has exponent two;
-this proves $N^2[N,G]=B$, and then $d_G(N)=\log|N:B|=\dim(ND/D)$.
+this proves $N^2[N,G]=B$, and then $d_G(N)=\log(|N:B|)=\dim(ND/D)$.
 
 If $M\leq D$ and $M\not\leq R$, saturation gives
 $R\leq[M,G]\leq M^2[M,G]\leq R$. For such $M\leq B$, the inclusion
@@ -405,11 +405,11 @@ The image of $D$ in $G/N$ has order $|D:B|=2^g$.
 \begin{lemma}[The other normal subgroups]
 \label{lem:carrier-normal-branches}
 For each of the five exceptional actions $G$ of degree sixteen put $D=G'$,
-$R=D^2[D,G]$, $d=\log|D|$, $s=\log|G/D|$ and $e=d_G(D)$.
+$R=D^2[D,G]$, $d=\log(|D|)$, $s=\log(|G/D|)$ and $e=d_G(D)$.
 Their parameters are
 \[
 \begin{array}{c|rrrr}
-G&d&s&e&\log|R|\\\hline
+G&d&s&e&\log(|R|)\\\hline
 16T1082,\ 16T1083,\ 16T1084&4&6&3&1\\
 16T1332&6&5&4&2\\
 16T1547&6&6&3&3.
@@ -487,8 +487,8 @@ $h_r(x,y)$ is at most the corresponding value for the larger row for all
 $x$, also negative, and all $y\geq0$; the same holds for the coefficients
 $c$ and $g$ and for $k$ and $q_r$.
 
-For $Q=G/N$ take $(c,g)=(\log|Q|,0)$ if $Q$ is abelian, and
-$(c,g)=(\log|Z(Q)|,\log|Q'|)$ otherwise. For every finite $2$-group
+For $Q=G/N$ take $(c,g)=(\log(|Q|),0)$ if $Q$ is abelian, and
+$(c,g)=(\log(|Z(Q)|),\log(|Q'|))$ otherwise. For every finite $2$-group
 $L$,
 \begin{equation}\label{eq:carrier-epi}
  |\Epi(L,Q)|\leq C(d(L)+2)^C2^{c d(L)+g\rho(L)}.
@@ -498,7 +498,7 @@ proposition.
 
 \begin{proposition}[Epimorphisms between $2$-groups]\label{prop:structured-epi}
 Let $G,Q$ be finite $2$-groups, and put $d=d(G)$,
-$\rho=\rho(G)$ and $q=\log|Q|$. Then
+$\rho=\rho(G)$ and $q=\log(|Q|)$. Then
 \begin{equation}\label{eq:structured-epi-explicit}
  |\Epi(G,Q)|\leq
  (d+1)^q\,|Q'|^{\rho}\,|Q|^{|Q'|^q}\,|Z(Q)|^d.
@@ -506,7 +506,7 @@ $\rho=\rho(G)$ and $q=\log|Q|$. Then
 In particular, \eqref{eq:carrier-epi} holds with
 \[
  C=C_Q=\max\{q,|Q|^{|Q'|^q}\}\geq1,\qquad
- c=\log|Z(Q)|,\qquad g=\log|Q'|.
+ c=\log(|Z(Q)|),\qquad g=\log(|Q'|).
 \]
 These choices also give the stated abelian case.
 \end{proposition}
@@ -626,7 +626,7 @@ $B$.
 
 \begin{lemma}[The recurrence]\label{lem:carrier-recurrence}
 For every product $\boldsymbol G$ of masters,
-$\log\operatorname{SD}(D,\boldsymbol G)$ is at most the maximum, over
+$\log(\operatorname{SD}(D,\boldsymbol G))$ is at most the maximum, over
 $0\leq j\leq R$, $0\leq\ell\leq R/2$ and the possible $p$, of
 \begin{equation}\label{eq:carrier-E}
  \mathcal E=\ell(R/2-\ell)+(j-\ell)(R-j)
@@ -677,7 +677,7 @@ constants and the sum over $(j,\ell)$ contribute $O(R+\log(R+2))$.
 Uniformly over all products $\boldsymbol G$ of exceptional actions of
 weight $T\geq1$,
 \begin{equation}\label{eq:carrier-cross}
- \log\operatorname{SD}(D,\boldsymbol G)
+ \log(\operatorname{SD}(D,\boldsymbol G))
  \leq\frac{(R+4T)^2}{4}-\frac{25}{82}RT-\frac{29}{164}T^2
            +O((R+T)\log(R+T+2)).
 \end{equation}
@@ -729,7 +729,7 @@ For any finite $2$-group $B$ of order $2^u$,
  \operatorname{SD}(D,C_4^a,B)
  &\leq\sum_{k=0}^{2a}\binom{2a}{k}
                  \operatorname{SD}(D,C_2^k,B),\\
- \log|\operatorname{Sub}(C_2^R\times C_4^a\times B)|
+ \log(|\operatorname{Sub}(C_2^R\times C_4^a\times B)|)
  &\leq\frac{u^2+(R+a+u)^2+a^2}{4}
        +O((a+u)\log(a+u+2)+\log(R+2)).\label{eq:Hall-mixture}
 \end{align}
@@ -777,7 +777,7 @@ dimension of the annihilator in its notation,
     \sum_{k=0}^{r+a-j}\gauss{r+a-j}k2\,2^{jk}.
 \]
 Use $\gauss nk2\leq\varphi^{-1}2^{k(n-k)}$, where
-$\varphi=\prod_{i\geq1}(1-2^{-i})$. The exponent of each summand is at most
+$\varphi=\prod_{i=1}^\infty(1-2^{-i})$. The exponent of each summand is at most
 \[
  j(a-j)+k(r+a-j-k)+jk
  =j(a-j)+k(r+a-k)\leq\frac{a^2+(r+a)^2}{4}.
@@ -809,13 +809,13 @@ uniformly:
 \end{align}
 \end{theorem}
 \begin{proof}
-The product $B$ of the exceptional actions has $u=\log|B|\leq7T$. Use
+The product $B$ of the exceptional actions has $u=\log(|B|)\leq7T$. Use
 the comparison of Lemma~\ref{lem:mixture-Hall} and the regrouping of the
 factors $C_2$ described in its proof. Theorem~\ref{thm:carrier-cross},
 applied with critical rank $R+2a$, gives
 \[
  \begin{aligned}
- \log\operatorname{SD}(D,C_4^a,B)
+ \log(\operatorname{SD}(D,C_4^a,B))
  &\leq N^2/4-\frac{25}{82}(R+2a)T-\frac{29}{164}T^2
                   +O(N\log(N+2))\\
  &\leq N^2/4-\frac{29}{656}TN+O(N\log(N+2)).
@@ -841,7 +841,7 @@ Proposition~\ref{prop:terminal-bound}, with the nonnegative $\delta$
 and $d/2$ dropped, gives
 \[
  N_D(H)\leq X_R(d(H))
- 2^{h_R(a+u+\log72)+O(\log(R+2))},\qquad
+ 2^{h_R(a+u+\log(72))+O(\log(R+2))},\qquad
  h_R(x)=\max_{0\leq\ell\leq R/2}(x\ell-3\ell^2/4)\leq x^2/3.
 \]
 The graph identity
@@ -855,7 +855,7 @@ $N_0^2/4$ leaves
 \]
 If $T\leq a/140$, then $u\leq a/20$, so this is at least
 $(19/40)aR+(17/160)a^2\geq aN_0/20\geq aN/25$;
-here $N\leq71N_0/70$. The fixed $\log72$ correction costs $O(a+1)$,
+here $N\leq71N_0/70$. The fixed $\log(72)$ correction costs $O(a+1)$,
 and all profile and coefficient costs are $O(a\log(N+2))$.
 This proves the first bound, including the case $T=0$.
 

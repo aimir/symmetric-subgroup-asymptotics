@@ -26,32 +26,32 @@ by which a noncritical $2$-group action falls short of being critical
 must be extracted carefully. We distinguish orbits by their length.
 
 \paragraph{Orbits of length at least $64$.} Let $U$ be a transitive
-$2$-group of degree $w=2s$ and $N\lhd U$. Every transitive $2$-group
+$2$-group of degree $w=2\ell$ and $N\lhd U$. Every transitive $2$-group
 preserves a system of blocks of size two, and as in
 Section~\ref{sec:nonbinary-alphabet} the quotient $U/N$ is an extension
-of a section $A$ of the permutation module $\F_2^s$ of the action $T$ on
+of a section $A$ of the permutation module $\F_2^\ell$ of the action $T$ on
 the blocks. For a $2$-group every simple module over $\F_2$ is trivial,
 so the relevant quantity is $\dim(A/C)^B$. The analogue of
 Theorem~\ref{thm:capacity-intro} for $2$-groups
 (Theorems~\ref{S-thm:binary32-capacity}
 and~\ref{S-thm:binary-large-capacity}, and
-Lemma~\ref{S-lem:binary-zero-cut} for $s\geq2048$) gives a subspace
+Lemma~\ref{S-lem:binary-zero-cut} for $\ell\geq2048$) gives a subspace
 $C\leq A^B$ with
 \[
- 2\dim C+4\dim(A/C)^B\leq\tfrac{15}{16}s\qquad(s\geq32),
+ 2\dim C+4\dim(A/C)^B\leq\tfrac{15}{16}\ell\qquad(\ell\geq32),
 \]
 using Tracey's bound $B_a=\binom a{\lfloor a/2\rfloor}$ for the number of
 generators of submodules of the permutation module of a transitive
 $2$-group of degree $2^a$. By Proposition~\ref{prop:prefix} this gives
 the hypotheses of Theorem~\ref{thm:fusion} with $g\geq w/32$. To sum over
 all transitive $2$-groups of a given degree, we bound their number and the
-number of their normal subgroups by $2^{O(w^2/\sqrt{\log w})}$
+number of their normal subgroups by $2^{O(w^2/\sqrt{\log(w)})}$
 (Lemma~\ref{S-lem:binary-normal-heads}). Theorem~\ref{S-thm:binary-unbounded}
 then shows that the subgroups with an orbit of length at least $64$
 contribute an error term $2^{-\Omega(k^2)}$ and coefficients
 $2^{-\Omega(k)}$ on the numbers $F_j$, $j<k$, and hence on the $A_b$.
 
-\paragraph{Orbits of length $32$.} At $s=16$ the general bound is not
+\paragraph{Orbits of length $32$.} At $\ell=16$ the general bound is not
 strong enough. Theorem~\ref{S-thm:binary16-cover} replaces it by a joint
 choice of the subspace $C$ and of a permutation representation of $B$ of
 degree $8$ or $16$, which gives $g\geq2$.

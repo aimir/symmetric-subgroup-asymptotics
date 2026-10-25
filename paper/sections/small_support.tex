@@ -64,8 +64,8 @@ $D_8$. Hence
 \]
 Stirling's inequalities imply, for $L=o(R)$ and $N-R=o(R)$,
 \begin{equation}\label{eq:low-defect}
- \log\frac{c_R^{(<L)}}{c_N}
- \leq-\frac R4\log R+O(R+L\log(R+2)+(N-R)\log(R+2)).
+ \log\Bigl(\frac{c_R^{(<L)}}{c_N}\Bigr)
+ \leq-\frac R4\log(R)+O(R+L\log(R+2)+(N-R)\log(R+2)).
 \end{equation}
 
 Let $\mathcal Y_b$ be the set of subgroups of $S_b$ all of whose orbits
@@ -79,7 +79,7 @@ noncritical orbits gives
 Here $Y_b\leq s_b\leq2^{b^2/16+O(b^{3/2})}$ by~\eqref{M-eq:coarse}. The
 choice of the $b$ points is accounted for by the factorials.
 
-Choose $L=b+\log72+\log(R+2)$. For $\delta\geq L$,
+Choose $L=b+\log(72)+\log(R+2)$. For $\delta\geq L$,
 Lemma~\ref{lem:permutation-terminal-parameters} and
 Proposition~\ref{prop:terminal-bound} give
 $N_D(J)\leq(R+2)^{O(1)}X_R(b/2-1)$.
@@ -109,9 +109,9 @@ gives the factor
 The remaining factor satisfies $X_R(b/2-1)\leq G_N$.
 Equation~\eqref{eq:low-defect} bounds its normalized contribution by
 \[
- 2^{-R\log R/4+O(R+b^2+b^{3/2}+(b+\log(R+2))\log(R+2))}.
+ 2^{-R\log(R)/4+O(R+b^2+b^{3/2}+(b+\log(R+2))\log(R+2))}.
 \]
-For $b=O(\sqrt R)$ this is $2^{-\Omega(R\log R)}$.
+For $b=O(\sqrt R)$ this is $2^{-\Omega(R\log(R))}$.
 Finally, only $O(\sqrt n)$ values of $b$ occur, which changes the
-logarithm by $O(\log n)$.
+logarithm by $O(\log(n))$.
 \end{proof}
