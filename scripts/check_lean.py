@@ -266,7 +266,13 @@ def main():
     parser.add_argument("--rss-limit-mb", type=int, default=16384)
     parser.add_argument("--seconds", type=int, default=900)
     parser.add_argument("--log-limit-mb", type=int, default=16)
+    parser.add_argument("--native-emit-c", action="store_true",
+                        help="Opt in: emit C with the checked object under the same supervisor")
+    parser.add_argument("--native-plugin-manifest", type=Path,
+                        help="Opt in: exact guarded native plugin inputs (no build scheduling)")
     args = parser.parse_args()
+    if args.execute_main and args.native_emit_c:
+        parser.error("native C emission requires proof-check mode")
     if args.run_arg and not args.execute_main:
         parser.error("--run-arg requires --execute-main")
     if not 64 <= args.memory_mb <= 16384:
@@ -352,7 +358,8 @@ def main():
                             previous.get("source_sha256") != dependency_sources[str(dep_source)] or
                             any(previous.get("output_hashes", {}).get(p) != h for p, h in hashes.items()) or
                             not fingerprints_unchanged(previous.get("import_olean_hashes", {})) or
-                            not fingerprints_unchanged(previous.get("dependency_source_sha256", {}))):
+                            not fingerprints_unchanged(previous.get("dependency_source_sha256", {})) or
+                            not fingerprints_unchanged(previous.get("native_plugin_inputs", {}))):
                         raise ValueError(f"stale or unsuccessful checked dependency: {module}")
                 else:
                     legacy.append(module)
@@ -361,10 +368,43 @@ def main():
                                                "lakefile.lean", "lakefile.toml")] if p.is_file()}
             receipt.update(import_olean_hashes=imports, dependency_source_sha256=dependency_sources,
                            legacy_unverified_dependencies=legacy, toolchain_fingerprints=toolchain)
+            native_inputs, native_plugins = {}, []
+            if args.native_plugin_manifest:
+                manifest_path = args.native_plugin_manifest.resolve()
+                manifest = json.loads(manifest_path.read_text())
+                if manifest.get("schema") != "selected-native-plugins-v1":
+                    raise ValueError("unsupported native plugin manifest")
+                native_inputs[str(manifest_path)] = digest(manifest_path)
+                seen_plugins = set()
+                for item in manifest["plugins"]:
+                    plugin = Path(item["path"]).resolve()
+                    if not plugin.is_file() or digest(plugin) != item["sha256"]:
+                        raise ValueError("missing or mismatched native plugin")
+                    if str(plugin) in seen_plugins:
+                        raise ValueError("duplicate native plugin")
+                    seen_plugins.add(str(plugin))
+                    if not item.get("input_hashes"):
+                        raise ValueError("native plugin requires nonempty provenance")
+                    init = item["initializer"]
+                    if not re.fullmatch(r"initialize_[A-Za-z_0-9]+", init):
+                        raise ValueError("invalid explicit native initializer")
+                    native_inputs[str(plugin)] = item["sha256"]
+                    for name, expected in item["input_hashes"].items():
+                        p = Path(name).resolve()
+                        if not p.is_file() or digest(p) != expected:
+                            raise ValueError("stale native input: " + str(p))
+                        if str(p) in native_inputs and native_inputs[str(p)] != expected:
+                            raise ValueError("conflicting native input fingerprint")
+                        native_inputs[str(p)] = expected
+                    native_plugins.append("--plugin=" + str(plugin) + "=" + init)
+                receipt["native_plugin_inputs"] = native_inputs
             with tempfile.TemporaryDirectory(prefix="lean-check-", dir=output.parent) as temp:
                 temporary = Path(temp) / output.name
                 command = [args.lake, "--no-cache", "env", "lean", "-M", str(args.memory_mb),
                            "-j", "1"]
+                command += native_plugins
+                if args.native_emit_c:
+                    command += ["-c", str(Path(temp) / output.with_suffix(".c").name)]
                 command += (["--run", str(relative), *args.run_arg] if args.execute_main else
                             [str(relative), "-o", str(temporary)])
                 def started(pid):
@@ -376,14 +416,15 @@ def main():
                     log_limit_bytes=receipt["log_limit_bytes"], cancellation=cancellation,
                     lock_fd=lock.fileno(), on_started=started))
                 unchanged = fingerprints_unchanged({str(source): receipt["source_sha256"],
-                                                    **imports, **dependency_sources, **toolchain})
+                                                    **imports, **dependency_sources, **toolchain, **native_inputs})
                 receipt["inputs_unchanged"] = unchanged
                 if cancellation.signum:
                     receipt["reason"] = f"interrupted by signal {cancellation.signum}"
                 if not unchanged:
                     receipt["reason"] = "input fingerprint changed during check"
                 success = (receipt.get("returncode") == 0 and not receipt["reason"] and unchanged
-                           and (args.execute_main or temporary.is_file()))
+                           and (args.execute_main or temporary.is_file())
+                           and (not args.native_emit_c or (Path(temp) / output.with_suffix(".c").name).is_file()))
                 if success and not args.execute_main:
                     artifacts = sorted(Path(temp).iterdir(), key=lambda p: p == temporary)
                     for artifact in artifacts:
