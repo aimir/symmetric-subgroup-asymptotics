@@ -4,7 +4,7 @@ normalized number $R_n=A_n-C_n$ of noncritical subgroups.
 
 \begin{theorem}\label{thm:global-counting}
 There are nonnegative numbers $\eta(n)$ and $K(n,b)$, $0\leq b<n$, and
-constants $a,C>0$ such that for all large $n$
+constants $a,C>0$ and $n_0$ such that, for all $n\geq n_0$,
 \begin{equation}\label{eq:master}
  R_n\leq\eta(n)+\sum_{b<n}K(n,b)A_b,\qquad
  \eta(n)+\sum_{b<n}K(n,b)\leq C2^{-an}.
@@ -12,30 +12,29 @@ constants $a,C>0$ such that for all large $n$
 \end{theorem}
 
 \begin{proof}
-We partition the noncritical subgroups $H\leq S_n$ into four classes and
-bound each by a recurrence bound.
+Let $g$ and $f$ be the numbers of orbits of type $S_3$ and of fixed
+points of a subgroup $H\leq S_n$. We partition the noncritical subgroups
+$H\leq S_n$ into the following four classes.
+\begin{enumerate}[label=Class~\arabic*:,leftmargin=*]
+\item some orbit action of $H$ is neither a $2$-group nor natural $C_3$,
+$S_3$, or $A_4$.
+\item $H$ is not in class~1, and some orbit action of $H$ is natural
+$C_3$ or $A_4$.
+\item $H$ is not in classes~1 and~2, and $g+f\geq2$ if $n$ is even, and
+$g+f\geq3$ if $n$ is odd.
+\item all other noncritical subgroups.
+\end{enumerate}
+Theorems~\ref{thm:nonbinary-alphabet}, \ref{thm:packets},
+and~\ref{thm:markers} give recurrence bounds for classes~1, 2, and~3. In
+classes~3 and~4, every orbit action is a $2$-group of degree at least two,
+natural $S_3$, or a fixed point, so $g+f$ has the parity of $n$.
 
-\emph{Class 1: some orbit action is neither a $2$-group nor natural
-$C_3$, $S_3$ or $A_4$.} Theorem~\ref{thm:nonbinary-alphabet}.
-
-\emph{Class 2: not in class 1, and some orbit action is natural $C_3$ or
-$A_4$.} Theorem~\ref{thm:packets}.
-
-In the remaining classes every orbit action is a $2$-group of degree at
-least two, natural $S_3$, or a fixed point. Let $g$ and $f$ be the
-numbers of orbits of type $S_3$ and of fixed points, so that $g+f$ has
-the parity of $n$.
-
-\emph{Class 3: $g+f\geq2$ if $n$ is even, and $g+f\geq3$ if $n$ is
-odd.} Theorem~\ref{thm:markers}.
-
-\emph{Class 4: the rest.} If $n=2k$ is even then $g=f=0$, so $H$ is a
+Consider class~4. If $n=2k$ is even, then $g=f=0$, so $H$ is a
 $2$-group without fixed points, and since $H$ is not critical, the
 normalized number of these subgroups is $E_k$. If $n=2k+1$ is odd, then
 $H$ has exactly one fixed point or one orbit of type $S_3$, and
 Proposition~\ref{prop:odd-binary} bounds the normalized number of these
 noncritical subgroups by $u_kE_k+v_kE_{k-1}$.
-
 Theorem~\ref{thm:binary-recurrence} applied to $E_k$ and, for odd $n$,
 also to $E_{k-1}$, bounds the normalized number of subgroups in class~4 by
 \[
@@ -47,16 +46,26 @@ $K_B'(n,b)=u_kK_B(k,b)+v_kK_B(k-1,b)$. Since $u_k$ and $v_k$ are
 bounded by polynomials in $k$, these are exponentially small. All
 coefficients are nonnegative and vanish for $b\geq n$.
 
-The four classes are disjoint and cover all noncritical subgroups. Adding
-the four estimates gives~\eqref{eq:master}, with $a$ the smallest of the
-rates involved. No bound on the numbers $A_b$ was used.
+The four classes are disjoint, and together they cover all noncritical
+subgroups. Adding the four estimates gives~\eqref{eq:master}, with $a$
+the smallest of the rates involved and $n_0$ the largest of the
+thresholds. No bound on the numbers $A_b$ was used.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-By Theorem~\ref{thm:critical-intro}, $C_n=1+O(2^{-a'n})$; in particular
-$C_n$ is bounded. Lemma~\ref{lem:boundedness-first} and
-Theorem~\ref{thm:global-counting} give $R_n=O(2^{-an})$, and therefore
-$|A_n-1|\leq|C_n-1|+R_n=O(2^{-cn})$ with $c=\min(a,a')$. Since $A_n$ is
-bounded for small $n$ as well, the constant $C$ in Theorem~\ref{thm:main}
-can be chosen to cover all $n\geq1$.
+By Theorem~\ref{thm:critical-intro}, there are constants $a',C'>0$ such
+that $|C_n-1|\leq C'2^{-a'n}$ for all $n\geq1$. In particular, $C_n$ is
+bounded, which is the hypothesis of Lemma~\ref{lem:boundedness-first}.
+By Theorem~\ref{thm:global-counting}, the
+recurrence~\eqref{eq:overview-recurrence} holds for all $n\geq n_0$, so
+Lemma~\ref{lem:boundedness-first} gives a constant $C''$ such that
+$R_n\leq C''2^{-an}$ for all $n\geq n_0$. Since $A_n=C_n+R_n$, we obtain,
+for all $n\geq n_0$,
+\[
+ |A_n-1|\leq|C_n-1|+R_n\leq(C'+C'')2^{-cn},\qquad c=\min(a,a').
+\]
+For each of the finitely many $n$ with $1\leq n<n_0$, the number
+$|A_n-1|\,2^{cn}$ is finite. So Theorem~\ref{thm:main} holds for all
+$n\geq1$ with
+$C=\max\bigl(C'+C'',\max_{1\leq n<n_0}|A_n-1|\,2^{cn}\bigr)$.
 \end{proof}

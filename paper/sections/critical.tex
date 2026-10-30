@@ -1,5 +1,5 @@
 \section{The critical subgroups}\label{sec:critical}
-In this section we prove Theorem~\ref{thm:critical-intro}. The
+In this section, we prove Theorem~\ref{thm:critical-intro}. The
 normalizer orders in Table~\ref{tab:critical} and the quadratic forms
 below are finite calculations, recorded in Appendix~\ref{sec:certificates}.
 
@@ -12,7 +12,7 @@ $D\to K$, $x\mapsto x^2$, induces a quadratic map $q:V\to K$, whose
 polarization is the commutator map. A subspace $U\leq V$ is
 \emph{full} if it projects onto each of the quotients $U_i/(U_i\cap K)$.
 A critical subgroup of $S_{2m}$ whose orbit actions are $U_1,\ldots,U_r$
-is a subdirect product of $D$; we call it \emph{canonical} if it
+is a subdirect product of $D$, and we call it \emph{canonical} if it
 contains $K$.
 
 \begin{lemma}\label{lem:canonical}
@@ -61,7 +61,7 @@ Let $Q$ be a quadratic form on a vector space over $\F_2$, and let
 $q_0$ be a nonsingular quadratic form of plus type on $\F_2^h$, where
 $h\in\{2,4\}$. The surjective linear maps $f$ with $q_0\circ f=Q$ are
 either none or a single orbit under the orthogonal group $O^+(h,2)$,
-acting freely. In particular there are at most $72$ such maps.
+acting freely. In particular, there are at most $72$ such maps.
 \end{lemma}
 
 \begin{proof}
@@ -69,7 +69,7 @@ If such an $f$ exists, then $\ker f$ is the radical of the polar form of
 $Q$, because the polar form of $q_0$ is nonsingular and $f$ is onto. So
 all such maps have the same kernel and induce isometries from the same
 quotient onto $(\F_2^h,q_0)$, and two of them differ by a unique element
-of $O^+(h,2)$. Finally $|O^+(2,2)|=2$ and $|O^+(4,2)|=72$.
+of $O^+(h,2)$. Finally, $|O^+(2,2)|=2$ and $|O^+(4,2)|=72$.
 \end{proof}
 
 \begin{proposition}\label{prop:extra-lifts}
@@ -82,7 +82,7 @@ By Lemma~\ref{lem:critical-lifts}, a noncanonical subdirect product
 corresponds to a full subspace $U$ together with a subspace
 $B\leq\mathcal A(U)$ of dimension $\ell\geq1$. Fix $B\leq K^*$. The
 restrictions to $B$ of the coordinate functionals of the factors $D_8$
-and $2^{1+4}_+$ span $B^*$; choose $\ell$ of them forming a basis, and
+and $2^{1+4}_+$ span $B^*$. Choose $\ell$ of them forming a basis, and
 call the corresponding factors the pivots. We count ordered bases
 $(u_1,\ldots,u_k)$ of full subspaces $U$ with $B\leq\mathcal A(U)$, that is,
 injective linear maps $\F_2^k\to V$ that are full on every coordinate.
@@ -104,7 +104,7 @@ gives
 \]
 There are at most $\varphi^{-1}2^{\ell(t-\ell)}$ choices of $B$, and each
 contributes the weight $2^{k\ell}$ of~\eqref{eq:critical-lifts}.
-Hence the number of noncanonical subdirect products with $\dim U=k$ is at
+Hence, the number of noncanonical subdirect products with $\dim U=k$ is at
 most
 \[
  \varphi^{-2}\gauss mk2\sum_{\ell=1}^\infty72^\ell2^{-\ell(k-t+\ell)}.
@@ -120,7 +120,7 @@ total is $O(G_m2^{-\delta})$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:critical-intro}]
-First let $n=2m$ be even. Let the product $D$ contain $k_1,k_2,k_3,k_4$
+First, let $n=2m$ be even. Let the product $D$ contain $k_1,k_2,k_3,k_4$
 factors $C_2$, $V_4$, $D_8$ and $2^{1+4}_+$, so that
 $m=k_1+2k_2+2k_3+4k_4$, $t=k_3+k_4$ and
 $\delta=m/2-t=k_1/2+k_2+k_4$. By~\eqref{eq:weights}, the number of
@@ -160,13 +160,13 @@ $n!\,c_mG_m(1+O(2^{-cm}))$. Suppose the odd orbit has length three
 with action $S_3$, and let $H$ be a critical subgroup. An element of $H$
 whose projection to this orbit is a $3$-cycle has a power, of
 $2$-power exponent, that is a $3$-cycle on this orbit and the identity
-elsewhere. Hence $H$ contains the group $A_3$ on this orbit, and the
+elsewhere. Hence, $H$ contains the group $A_3$ on this orbit, and the
 subgroups $H$ correspond to the subdirect products of
 $C_2\times D$, where $C_2=S_3/A_3$ and $D$ is a product of critical
 actions on the other $2m-2$ points. This is the situation above with one
 additional factor $C_2$, of rank one, so the rank is again $m$. The number
 of choices of orbits and actions is $n!\,c_{m-1}/6$, and the same
-argument gives $n!\,G_m\,c_{m-1}(1+O(2^{-cm}))/6$; the factor $2^{-\delta}$
+argument gives $n!\,G_m\,c_{m-1}(1+O(2^{-cm}))/6$. The factor $2^{-\delta}$
 for the $S_3$ orbit is $2^{-1/2}$, which only helps. Adding the two
 cases gives $L_n(1+O(2^{-cn}))$.
 \end{proof}

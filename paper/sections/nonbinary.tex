@@ -1,12 +1,12 @@
 \section{Orbits that are not \texorpdfstring{$2$}{2}-groups}
 \label{sec:nonbinary-alphabet}
-In this section we bound the subgroups having an orbit whose action is
+In this section, we bound the subgroups having an orbit whose action is
 neither a $2$-group nor one of the natural actions of $C_3$, $A_4$ and
 $S_3$. The proof sorts the transitive actions into finitely many classes
 and verifies, for each class, the hypotheses of one of the
 theorems of Section~\ref{sec:transfer}. Most of these verifications are
-in the supplement; here we give the main application of the section
-bound, and the case analysis that shows that every action is covered.
+in the supplement. Here we give the main application of
+Theorem~\ref{thm:capacity-intro}, and the case analysis that shows that every action is covered.
 
 \subsection{Actions with blocks of size two}
 Let $U\leq S_{2\ell}$ be transitive, with a system of $\ell$ blocks of size
@@ -32,7 +32,7 @@ Theorem~\ref{thm:capacity-intro}, applied to $T$, the section $A$ and
 the quotient $B$, gives $C\leq A^B$ with $2\dim C+4r(A/C)\leq47\ell/48$.
 Proposition~\ref{prop:prefix}, applied with the cover $T\to B$, gives
 the hypotheses of Theorem~\ref{thm:fusion} with $v=\ell+2\dim C$ and
-$\lambda=r(A/C)/2$. Hence
+$\lambda=r(A/C)/2$. Hence,
 \[
  g=2\ell-(\ell+2\dim C)-4r(A/C)\geq \ell-\tfrac{47\ell}{48}=\tfrac{\ell}{48}.\qedhere
 \]
@@ -60,13 +60,13 @@ Theorems~\ref{S-thm:soluble-primitive-consumer}
 and~\ref{S-thm:nonsoluble-primitive-consumer}, except the Frobenius
 group of order $20$ in degree five, which is covered by
 Proposition~\ref{S-prop:s4-f20-consumers}. In degree four the primitive
-groups are $A_4$ and $S_4$; the latter is covered by the same
+groups are $A_4$ and $S_4$, and the latter is covered by the same
 proposition. In degrees two and three only the allowed actions remain.
 
 \emph{Imprimitive actions.} Choose a block system with blocks of minimal
 size $r>1$, and let $\ell$ be the number of blocks. The setwise stabilizer
 of a block acts on it as a primitive group $L\leq S_r$, because a block
-for this action would give a smaller block for $U$. Hence
+for this action would give a smaller block for $U$. Hence,
 $U\leq L\wr T$, where $T\leq S_\ell$ is the action on the blocks.
 \begin{itemize}
 \item If $L$ has nonabelian socle, use
@@ -88,7 +88,7 @@ many values, all at most $3072$. For these, write
 $E=U\cap(\F_2^2)^\ell$ and $D=(U/E)\cap C_3^\ell$. If $D\ne1$, use
 Theorem~\ref{S-thm:four-nonzero-core}. If $D=1$,
 Theorem~\ref{S-thm:zero-ternary-capacity} covers all $\ell$ except
-$4,8,16$ (the values $\ell=2,3$ cannot occur); use
+$4,8,16$ (the values $\ell=2,3$ cannot occur). Use
 Theorem~\ref{S-thm:degree-sixteen-nonbinary} for $\ell=4$ and
 Theorem~\ref{S-thm:zero-ternary-small-frames} for $\ell=8,16$.
 \item If $r=2$, then $L=C_2$, so $K$ is a $2$-group and $T$ is not a
@@ -96,8 +96,8 @@ $2$-group. Theorem~\ref{S-thm:prime-s3-capacity} covers all $\ell$ except
 $\ell\in\{2^a:1\leq a\leq8\}\cup\{3\cdot2^a:0\leq a\leq10\}$. For $\ell=2$ the
 action would be a $2$-group. The values $\ell=3,4,6$ are
 Propositions~\ref{S-prop:three-pair-actions}, \ref{S-prop:four-pairs}
-and~\ref{S-prop:six-pairs}; $\ell=8$ is
-Theorem~\ref{S-thm:degree-sixteen-nonbinary}; and $\ell=12,16$ are
+and~\ref{S-prop:six-pairs}, the case $\ell=8$ is
+Theorem~\ref{S-thm:degree-sixteen-nonbinary}, and the cases $\ell=12,16$ are
 Theorems~\ref{S-thm:twelve-pairs} and~\ref{S-thm:sixteen-pairs}. The
 remaining values
 $\ell\in\{24,32,48,64,96,128,192,256,384,768,1536,3072\}$ are even and at
@@ -114,7 +114,7 @@ recurrence bounds by Theorems~\ref{thm:fusion}
 and~\ref{thm:finite-comparator}. For the classes of unbounded degree,
 Theorem~\ref{thm:parametric} applies once the sum
 \eqref{eq:parametric-menu-mass} over all actions of a given degree has
-been bounded; this is done in
+been bounded. This is done in
 Proposition~\ref{S-prop:pre-e7-owner-cell-transfer} and
 Lemma~\ref{S-lem:concrete-menu-mass} (Section~\ref{S-sec:general-transfer}).
 In every case the complement $J$ is an arbitrary subgroup of $S_b$, so the

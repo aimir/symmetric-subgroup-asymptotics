@@ -5,7 +5,7 @@ $\F_2T$-module. For a group $B$ and a finite $\F_2B$-module $M$ put
  r(M)=\max_X\frac{m_X(M)}{\dim_{\End_BX}X},\qquad r(0)=0,
 \]
 where $X$ runs over the simple $\F_2B$-modules and $m_X(M)$ is the
-multiplicity of $X$ in the socle of $M$. In this section we prove the
+multiplicity of $X$ in the socle of $M$. In this section, we prove the
 following theorem.
 
 \begin{theorem}\label{thm:capacity-intro}
@@ -19,14 +19,14 @@ such that
 \end{theorem}
 
 Here $r(A/C)$ is computed for the quotient module $A/C$, so it includes
-simple submodules of $A/C$ that are not submodules of $A$; the same
+simple submodules of $A/C$ that are not submodules of $A$. The same
 subspace $C$ controls both terms.
 
 \subsection{Generators of submodules of permutation modules}
 For a positive integer $u$ write $u_2$ for the largest power of $2$
 dividing $u$, and $\lpp(u)$ for the largest prime power dividing $u$,
 with $\lpp(1)=1$. Let $T$ be transitive of degree $u$ and $L$ a
-submodule of $\F_2^u$; we write $d_T(L)$ for the minimal number of
+submodule of $\F_2^u$. We write $d_T(L)$ for the minimal number of
 generators of $L$ as an $\F_2T$-module. Tracey's induced-module
 theorem~\cite{Tracey2018} gives $d_T(L)\leq E(u)$, where
 \[
@@ -72,7 +72,7 @@ coinvariants of the submodule is at most the sum over the $k$ layers.
 
 \begin{lemma}\label{lem:five-sixteenths}
 If $T$ is transitive of even degree $w\geq24$, every submodule $L$ of
-$\F_2^w$ satisfies $d_T(L)\leq5w/16$. Consequently every section $A$ of
+$\F_2^w$ satisfies $d_T(L)\leq5w/16$. Consequently, every section $A$ of
 $\F_2^w$ satisfies $\dim A^T\leq\lfloor5w/16\rfloor$.
 \end{lemma}
 
@@ -122,7 +122,7 @@ from~\eqref{eq:E-consequences}, and for $u\in\{3,5,6,7\}$ the odd part of
 $u$ is nontrivial and the bound is $u/3$.
 
 Let $u=4$. The action of $H$ on an orbit is not a $2$-group, since
-otherwise $H$, and then $T$, would be a $2$-group; so it contains a
+otherwise $H$, and then $T$, would be a $2$-group. So it contains a
 $3$-cycle. Suppose a submodule $V$ of the four-point permutation module
 has a trivial quotient of dimension two. The fixed vectors and the
 coinvariants of the whole permutation module are one-dimensional, so
@@ -150,7 +150,7 @@ simple modules. Then
 
 \begin{proof}
 By~\eqref{eq:E-consequences} we have $t\leq11w/32$, which proves the
-claim if there is no nontrivial simple submodule. Otherwise choose $X$
+claim if there is no nontrivial simple submodule. Otherwise, choose $X$
 attaining the maximum, and write $h=\dim_{\F_2}X$,
 $\End_TX=\F_{2^f}$, $d=h/f$, $m=m_X(M)$ and $H=\ker(T\to\GL(X))$. The
 fixed vectors and the $X$-isotypic part of the socle intersect trivially,
@@ -163,7 +163,7 @@ Lemma~\ref{lem:orbit-filtration} gives $\ell\leq w/2$. If $hd\geq3$, then
  2t+\frac{4m}{d}=\frac4{hd}\ell+\Bigl(2-\frac4{hd}\Bigr)t
  \leq\frac{11w}{16}+\frac{5w}{8hd}\leq\frac{43w}{48}.
 \]
-Otherwise $h=2$ and $d=1$, so $X$ is one-dimensional over $\F_4$ and $T$
+Otherwise, $h=2$ and $d=1$, so $X$ is one-dimensional over $\F_4$ and $T$
 acts on it through a nontrivial subgroup of $\F_4^\times$, that is,
 through $C_3$. Then $H$ has one or three orbits, each of length at least
 eight, so $\ell\leq3w/8$ by~\eqref{eq:E-consequences}, and
@@ -172,7 +172,7 @@ $2t+4m\leq2\ell\leq3w/4$.
 If $H=1$, then $T$ embeds in $\GL_d(\F_{2^f})$. Since $w$ is even,
 $d\ne1$. If $hd=fd^2<9$, then $hd\in\{4,8\}$. The value $4$ gives
 $|T|\leq6<w$, which is impossible. The value $8$ gives
-$T\leq\GL_2(\F_4)$, of order $180$, so $w\in\{30,36,60,90,180\}$; then
+$T\leq\GL_2(\F_4)$, of order $180$, so $w\in\{30,36,60,90,180\}$. Then
 $\lpp$ of the odd part of $w$ is at least five, $t\leq w/5$, and with
 $\ell\leq w$ we get $2t+4m/d\leq w/2+3t/2\leq4w/5$. Finally, if
 $hd\geq9$, the computation above with $\ell\leq w$ gives
@@ -206,7 +206,7 @@ trivial module this reads
 Let $t=\dim S$, $\mathcal L_1=\ker(H^1(B,S)\to H^1(B,A))$ and
 $\ell=\dim\mathcal L_1$. The long exact sequence identifies
 $\mathcal L_1$ with $(A/S)^B$, whose preimage in $A$ is the space $U$ of
-Lemma~\ref{lem:unipotent}; it has dimension $t+\ell$. By
+Lemma~\ref{lem:unipotent}, which has dimension $t+\ell$. By
 Lemmas~\ref{lem:five-sixteenths} and~\ref{lem:unipotent},
 \begin{equation}\label{eq:two-budgets}
  t\leq\lfloor5w/16\rfloor,\qquad t+\ell\leq3w/8.

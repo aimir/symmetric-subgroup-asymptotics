@@ -20,7 +20,7 @@ $d_2(P)\leq\lfloor b/2\rfloor$.
 \end{lemma}
 
 \begin{proof}
-Induct on $b$; the cases $b\leq1$ are trivial. If the action is
+Induct on $b$. The cases $b\leq1$ are trivial. If the action is
 intransitive, let $O$ be an orbit of size $a<b$. The image of $P$ in
 $\Sym(O)$ acts faithfully on $O$, and the kernel of $P\to\Sym(O)$ acts
 faithfully on the other $b-a$ points. Since $d_2$ is subadditive on
@@ -28,8 +28,8 @@ extensions, $d_2(P)\leq\lfloor a/2\rfloor+\lfloor(b-a)/2\rfloor$.
 
 If the action is transitive and $b>1$, let $z$ be an involution in the
 centre of $P$. The set of points fixed by $z$ is $P$-invariant, and it is
-not the whole set since $z\neq1$ acts faithfully; by transitivity it is
-empty. So the orbits of $z$ have size two, and since $z$ is central, $P$
+not the whole set since $z\neq1$ acts faithfully, so by transitivity it
+is empty. So the orbits of $z$ have size two, and since $z$ is central, $P$
 permutes them: $P$ preserves a system of $b/2$ blocks of size two. Let
 $Q$ be the action of $P$ on the blocks
 and $K$ its kernel. Then $K$ is a $P$-invariant subspace of $\F_2^{b/2}$,
@@ -37,7 +37,7 @@ and
 \[
  d_2(P)\leq d_2(Q)+\dim\Hom(K,\F_2)^P.
 \]
-If $b=2$ then $\dim K\leq1$ and $Q=1$. Otherwise $Q$ is a nontrivial
+If $b=2$ then $\dim K\leq1$ and $Q=1$. Otherwise, $Q$ is a nontrivial
 transitive $2$-group, so it has a central involution, which acts without
 fixed points on the blocks. Let $g\in P$ map to it. Every $P$-invariant
 linear form on $K$ vanishes on $(g-1)K$, so
@@ -45,7 +45,7 @@ linear form on $K$ vanishes on $(g-1)K$, so
  \dim\Hom(K,\F_2)^P\leq\dim K/(g-1)K=\dim\ker\bigl((g-1)|_K\bigr)
  \leq\dim\ker\bigl((g-1)|_{\F_2^{b/2}}\bigr)=b/4.
 \]
-By induction $d_2(Q)\leq\lfloor b/4\rfloor$, so $d_2(P)\leq b/2$.
+By induction, $d_2(Q)\leq\lfloor b/4\rfloor$, so $d_2(P)\leq b/2$.
 \end{proof}
 
 For an extension $1\to A\to Q\to B\to1$ with $A$ elementary abelian of
@@ -75,13 +75,13 @@ $|B^1(J,A)|\leq|A|$,
 Let $P$ be a Sylow $p$-subgroup of $F$ and $D=N_J(P)$. By the Frattini
 argument $J=FD$, so $D$ maps onto $B$. Every homomorphism $F\to A$ is
 determined by its restriction to $P$, since $P$ maps onto every
-$p$-group quotient of $F$. Hence restriction embeds $\Hom(F,A)^J$ into
+$p$-group quotient of $F$. Hence, restriction embeds $\Hom(F,A)^J$ into
 $\Hom_D(W,A)$, where $W=P/\Phi(P)$. Filtering $W$ by a composition
 series of $\F_pD$-modules gives
 \[
  \dim\Hom_D(W,A)\leq\sum_X[W:X]\,m_X(A)\dim\End_DX\leq r(A)\dim W,
 \]
-where only simple modules inflated from $B$ contribute. Finally
+where only simple modules inflated from $B$ contribute. Finally,
 $\dim W\leq b/p$ by the theorem of Kov\'acs and Praeger.
 \end{proof}
 
@@ -101,8 +101,8 @@ of them, $H_1,\ldots,H_q$, consider the fibre product
  \{(r_1,\ldots,r_q,j)\in R^q\times J:(r_i,j)\in H_i\text{ for all }i\},
 \]
 a subgroup of $S_{b+qv}$. Its projection to the last $b$ points is $J$,
-and its projection to the $i$th copy of $R$ together with $J$ is $H_i$.
-Hence the map from $(J,H_1,\ldots,H_q)$ to subgroups of $S_{b+qv}$ is
+and its projection to the $i^{\mathrm{th}}$ copy of $R$ together with $J$ is $H_i$.
+Hence, the map from $(J,H_1,\ldots,H_q)$ to subgroups of $S_{b+qv}$ is
 injective.
 \end{proof}
 
@@ -152,7 +152,7 @@ all $b,q\geq0$,
 \begin{proof}
 Let $C\leq Z(Q)$ have order two. The lifts of a homomorphism
 $J\to Q/C$ to $Q$ are none or a torsor under $\Hom(J,C)$, which has
-$2^{d_2(J)}$ elements; induction on $a$ gives the first inequality. For
+$2^{d_2(J)}$ elements, and induction on $a$ gives the first inequality. For
 the second, encode $aq$ homomorphisms $J\to C_2$ as one subgroup of
 $S_{b+2aq}$, realizing each $C_2$ on a new pair of points, as in the
 proof of Proposition~\ref{prop:prefix}.
@@ -265,10 +265,10 @@ satisfies a recurrence bound.
 \begin{proof}
 Put $\alpha=(v+\bar w)/16$, $e=(\bar w-v)/16$ and
 $\chi=\bar w/8-\max(\alpha,\eta)>0$, and split according to whether
-$Z_J(R_U)\leq2^{\alpha b}$. In the first case the contribution is at most
+$Z_J(R_U)\leq2^{\alpha b}$. In the first case, the contribution is at most
 $\Delta(n,b)(B2^{\alpha b}+C2^{\eta b})A_b/|N(U)|$, and
 Lemma~\ref{lem:uniform-delta} gives an exponentially small coefficient.
-In the second case put $d=\max(\eta-\alpha,0)$; then
+In the second case, put $d=\max(\eta-\alpha,0)$. Then
 $Z_J(U)\leq(B+C)2^{db}Z_J(R_U)$. Apply Lemma~\ref{lem:quotient-moment}
 with $q=\max(1,\lceil q_*\rceil)$, $q_*=8eb/v^2$. As
 in~\eqref{eq:hot-square}, the resulting exponent is
@@ -317,14 +317,14 @@ bound with, for all large $n$,
 \begin{proof}
 Fix $\sigma\in\Sigma_w$ and drop the index $\sigma$. Adding fixed points
 to the action of $R$ preserves the moment bound of
-Lemma~\ref{lem:quotient-moment}, since $s_n$ is increasing; so we may
+Lemma~\ref{lem:quotient-moment}, since $s_n$ is increasing, so we may
 replace $v$ by $v'=\max(v,\lfloor4\rho\bar w\rfloor)$. Put
 \[
  \delta=\frac{\bar w-v'}{8}-\eta,\qquad \alpha=\frac{v'}{8}+\frac\delta2.
 \]
 The hypothesis gives $v\leq\bar w-8\rho w$, and with
 $\lfloor4\rho\bar w\rfloor\leq4\rho w$ and $\rho\leq1/8$ this implies
-$v'\leq(1-4\rho)w$ and $\delta\geq\rho w/2$. Moreover $\eta+\alpha=\bar w/8-\delta/2$.
+$v'\leq(1-4\rho)w$ and $\delta\geq\rho w/2$. Moreover, $\eta+\alpha=\bar w/8-\delta/2$.
 If $R\neq1$ then $v'\geq\rho w$: either $\rho w\leq1<2\leq v$, or
 $\lfloor4\rho\bar w\rfloor\geq4\rho w-4\rho-1>\rho w$.
 

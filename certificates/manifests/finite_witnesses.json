@@ -637,14 +637,14 @@
       "sha256": "0b218ddf891ee38c6075e236a7a42cac0ab7806b6a43d712f4f61a309bd24e09"
     },
     {
-      "bytes": 10404,
+      "bytes": 10779,
       "path": "paper/references.bib",
-      "sha256": "5e761f1a1defa64e72e0c08eafc67de53368cb7877e6cb5afe1cee972b5d1c80"
+      "sha256": "b06ca982f660c4f0e0a905c80f175ac07c6e4e9b302ab1db2abdb9943b3e0bb4"
     },
     {
-      "bytes": 32532,
+      "bytes": 32519,
       "path": "provenance/LITERATURE.md",
-      "sha256": "c2cb0d593393b4e335c3db7e2c30a32d4746f082f5797014dd6f79c08a32e858"
+      "sha256": "d3ab4a7921946361395524ff4933c5cd2705edb6d3b9daedf93a282dc081e79d"
     },
     {
       "bytes": 37371,

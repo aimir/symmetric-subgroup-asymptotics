@@ -1,15 +1,15 @@
 \section{Notation and preliminaries}\label{sec:prelim}
 
 \subsection{Conventions}
-Logarithms are to base $2$; $\ln$ is the natural logarithm. For integers
-$k\geq j\geq0$ the Gaussian binomial coefficient $\gauss kj2$ is the
+Logarithms are to base $2$, and $\ln$ denotes the natural logarithm. For
+integers $k\geq j\geq0$, the Gaussian binomial coefficient $\gauss kj2$ is the
 number of $j$-dimensional subspaces of $\F_2^k$, and
 $G_k=\sum_{j=0}^k\gauss kj2$ is the number of all subspaces.
 
 Let $J$ be a finite group. We write $\Hom(J,X)$ and $\Epi(J,X)$ for the
 sets of homomorphisms and epimorphisms from $J$ to a group $X$, $J'$ for
 the derived subgroup, $\Phi(J)$ for the Frattini subgroup and $O^2(J)$
-for the smallest normal subgroup with quotient a $2$-group. For a prime
+for the smallest normal subgroup with a $2$-group quotient. For a prime
 $p$,
 \[
  d_p(J)=\dim_{\F_p}J/J'J^p=\dim_{\F_p}\Hom(J,\F_p)
@@ -20,13 +20,23 @@ of $J$. For a normal subgroup $N$ of a finite group $A$, we write
 $d_A(N)$ for the minimal number of elements whose normal closure in $A$
 is $N$.
 
-For a group $B$ and a finite $\F_pB$-module $M$, $M^B$ is the space of
-fixed vectors, $\Soc M$ is the socle, and $m_X(M)$ is the multiplicity
-of a simple module $X$ in $\Soc M$. A section of $M$ is a quotient
-$K/D$ of submodules $D\leq K\leq M$.
+A \emph{section} of a group is a quotient of one of its subgroups. The
+theorem of Kov\'acs and Praeger~\cite{KovacsPraeger1989} states that if
+a Sylow $p$-subgroup of $G\leq S_b$ moves $m_p$ points, then the largest
+abelian $p$-quotient of $G$ has order at most $p^{m_p/p}$. In particular,
+every elementary abelian $p$-section of a subgroup of $S_b$ has rank at
+most $b/p$, and $d_p(J)\leq b/p$ for $J\leq S_b$. We use this bound
+throughout.
+
+For a group $B$, an $\F_pB$-module is a module over the group algebra
+$\F_pB$, that is, a vector space over $\F_p$ on which $B$ acts linearly.
+For a finite $\F_pB$-module $M$, $M^B$ is the space of fixed vectors,
+$\Soc M$ is the socle, and $m_X(M)$ is the multiplicity of a simple
+module $X$ in $\Soc M$. A section of $M$ is a quotient $K/D$ of
+submodules $D\leq K\leq M$.
 
 \paragraph{Permutation groups.} If $H\leq S_n$ and $O$ is an orbit of
-$H$, the action of $H$ on $O$ is the image of $H$ in $\Sym(O)$; it is a
+$H$, the action of $H$ on $O$ is the image of $H$ in $\Sym(O)$---a
 transitive group. For a transitive group $U\leq S_w$ we write $N(U)$ for
 its normalizer in $S_w$. The \emph{degree} of a transitive group is the
 number of points it acts on. A $2$-group action is \emph{critical} if it is
@@ -37,10 +47,10 @@ actions of $C_3$ and $S_3$ on three points and of $A_4$ on four points.
 $H\leq X\times Y$ is a subdirect product if it projects onto both factors.
 Goursat's lemma states that the subdirect products of $X\times Y$
 correspond bijectively to the triples $(M,N,\theta)$ with $M\lhd X$,
-$N\lhd Y$ and $\theta:Y/N\to X/M$ an isomorphism; here $M=H\cap X$ and
+$N\lhd Y$ and $\theta:Y/N\to X/M$ an isomorphism, where $M=H\cap X$ and
 $N=H\cap Y$. Equivalently, a subdirect product is determined by
 $M=H\cap X$ and the epimorphism $Y\to X/M$, $y\mapsto xM$ for any
-$(x,y)\in H$. Hence the number of subdirect products of $X\times J$ is
+$(x,y)\in H$. Hence, the number of subdirect products of $X\times J$ is
 \begin{equation}\label{eq:Z}
  Z_J(X)=\sum_{M\lhd X}|\Epi(J,X/M)|.
 \end{equation}
@@ -76,14 +86,14 @@ is at most
  \qquad
  \Delta(n,b)=\frac{n!\,L_b}{b!\,L_n}.
 \end{equation}
-In particular, if $z_U(J)\leq2^{\lambda b}$ for every $J\leq S_b$, the
-bound is
+In particular, if $z_U(J)\leq2^{\lambda b}$ for some constant $\lambda$
+and every $J\leq S_b$, the bound is
 \begin{equation}\label{eq:delta}
  \frac{\Delta(n,b)\,2^{\lambda b}}{|N(U)|}\,A_b,\qquad A_b=\frac{s_b}{L_b}.
 \end{equation}
 We refer to this as \emph{distinguishing an orbit of type $U$}. The
-complement $J$ is an arbitrary subgroup of $S_b$; it contains all other
-orbits of $H$, with all their correlations.
+complement $J$ is an arbitrary subgroup of $S_b$, which contains all
+other orbits of $H$, with all their correlations.
 
 \subsection{The main term}
 Write $P(x)=x/2+x^2/6+x^4/384$, so that $\sum_{k=0}^\infty c_kx^k=e^{P(x)}$.
@@ -123,25 +133,3 @@ $m+k\geq b+w/2-1$, so $(k^2-m^2)/4\leq-wb/8-w^2/16+w/8$. If $w$ is odd
 the same computation with $m-k\geq(w-1)/2$ gives
 $-(w-1)b/8-(w-1)^2/16+O(w)$.
 \end{proof}
-
-\subsection{Published results}
-Besides standard facts about finite groups and their cohomology
-(Goursat's lemma, Burnside's basis theorem, the inflation--restriction
-sequence and the classification of extensions by $H^2$), we use the
-following published results.
-\begin{enumerate}
-\item The upper bound in~\eqref{eq:coarse}, due to Roney-Dougal and
-Tracey~\cite{RoneyDougalTracey2025}. We use it only to show that certain
-sets of subgroups are negligible; we never use Theorem~\ref{thm:main} or
-its consequences for that purpose.
-\item The theorem of Kov\'acs and Praeger~\cite{KovacsPraeger1989}: if a
-Sylow $p$-subgroup of $G\leq S_b$ moves $m_p$ points, then the largest
-abelian $p$-quotient of $G$ has order at most $p^{m_p/p}$. In particular
-every elementary abelian $p$-section of a subgroup of $S_b$ has rank at
-most $b/p$, and $d_2(J)\leq b/2$ for $J\leq S_b$.
-\item Tracey's bounds~\cite{Tracey2018} for the number of generators of
-submodules of permutation modules, used in Section~\ref{sec:capacity}.
-\end{enumerate}
-Further results, used in specific cases, are cited where they are used.
-The file \url{provenance/LITERATURE.md} in the accompanying repository
-lists every published input with its exact statement and location.
