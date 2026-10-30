@@ -60,14 +60,14 @@ of permutation groups applies.
 
 \begin{theorem}[Affine local actions of degrees $8$ and $16$]
 \label{thm:binary-affine-exceptions}
-Let the local action of $U$ be a primitive affine group of degree $r=2^d$,
-on $\ell$ blocks, where $(r,\ell)$ is one of
+Let the local action of $U$ be a primitive affine group of degree $u=2^d$,
+on $\ell$ blocks, where $(u,\ell)$ is one of
 \[
  (8,2),(8,4),(8,6),(16,2),(16,4).
 \]
 Put $E=U\cap(\F_2^d)^\ell$ and $R=U/E$. For every $N\lhd U$ with $E\not\leq N$, the quotient $U/N$ has a faithful
-tuple of at most $t=\ell$ irreducible complex characters when $r=8$,
-and at most $t=2\ell$ when $r=16$. Consequently, all these actions
+tuple of at most $t=\ell$ irreducible complex characters when $u=8$,
+and at most $t=2\ell$ when $u=16$. Consequently, all these actions
 give recurrence bounds.
 \end{theorem}
 \begin{proof}
@@ -132,11 +132,11 @@ character.
 The normal subgroups containing $E$ contribute $Z_J(R)$. Choosing one
 such tuple for each of the other quotients gives
 \[
- Z_J(U)\leq Z_J(R)+C_U5^{tb/3},\qquad
+ Z_J(U)\leq Z_J(R)+C_U5^{tr/3},\qquad
  C_U=\sum_{N\lhd U,\ E\not\leq N}|\operatorname{Aut}(U/N)|.
 \]
 The action on the nonzero vectors of each block gives $R$ a faithful
-action of degree $(r-1)\ell<r\ell$, and the exponents satisfy $\ell\log(5)/3<\ell$ and
+action of degree $(u-1)\ell<u\ell$, and the exponents satisfy $\ell\log(5)/3<\ell$ and
 $2\ell\log(5)/3<2\ell$, respectively. So Theorem~\ref{M-thm:finite-comparator}
 applies. If $E=1$, the second term is absent.
 \end{proof}
@@ -185,12 +185,12 @@ prime factors two and three. Theorem~\ref{thm:character-feasibility} gives
 a faithful tuple of at most $\ell$ characters for every quotient with
 $E\not\leq N$. Thus
 \[
- Z_J(U)\leq Z_J(R)+C_U5^{\ell b/3}.
+ Z_J(U)\leq Z_J(R)+C_U5^{\ell r/3}.
 \]
 The action on the nonzero vectors of the blocks represents $R$ faithfully
 in degree $8\ell$. For each of the five values of $\ell$, $8\ell<\overline{9\ell}$ and
 $\ell\log(5)/3<\overline{9\ell}/8$, so Theorem~\ref{M-thm:finite-comparator}
-applies; for the odd degree $27$, $\bar w=26$.
+applies; for the odd degree $27$, $\bar k=26$.
 
 If $D=1$, the linear block kernel $K=R\cap R_0^\ell$ is trivial.
 For $2$-group $R_0$ this is immediate. Otherwise, $K$ embeds in
@@ -252,7 +252,7 @@ tuple is determined by one coordinate. Odd-order invariants are
 exact in characteristic two. All of $X^m$ is fixed by $y$, so
 $2m\leq2$. Thus the simple modules in $M$ have Schur demand at most
 \[
- k(\ell)=1\quad(\ell=2,3),\qquad k(\ell)=\lceil \ell/2\rceil\quad(\ell\geq4).
+ h(\ell)=1\quad(\ell=2,3),\qquad h(\ell)=\lceil \ell/2\rceil\quad(\ell\geq4).
 \]
 
 Every simple $\F_2$-module in the socle on which $\bar B$ acts nontrivially
@@ -269,10 +269,10 @@ For odd $p$, the whole $p$-socle intersects $\bar B$ trivially:
 for $p=3$ use $O_3(\bar B)=1$, and otherwise use orders. It
 injects a quotient of $R/D\leq C_2\wr T$, then a quotient
 of $T$, so has rank at most $\lfloor \ell/p\rfloor$. So
-Theorem~\ref{thm:character-feasibility} gives a faithful tuple of $k(\ell)$
+Theorem~\ref{thm:character-feasibility} gives a faithful tuple of $h(\ell)$
 characters for every quotient with $E\not\leq N$.
 
-Thus $Z_J(U)\leq Z_J(R)+C_U5^{k(\ell)b/3}$, where $Z_J(R)$ accounts for the
+Thus $Z_J(U)\leq Z_J(R)+C_U5^{h(\ell)r/3}$, where $Z_J(R)$ accounts for the
 normal subgroups containing $E$. The group $R$ has a faithful action of
 degree $3\ell<4\ell$, and the exponent is less than $4\ell/8$: for even $\ell$ use $5^{32}<2^{75}$, and for odd
 $\ell\geq5$ use $75(\ell+1)\leq96\ell-3$; the cases $\ell=2,3$ are immediate. There

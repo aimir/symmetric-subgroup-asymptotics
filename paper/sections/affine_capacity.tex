@@ -2,7 +2,7 @@
 \label{sec:affine-capacity}
 This section treats the imprimitive actions whose local action, on a
 system of minimal blocks, is a primitive affine group of degree
-$r\notin\{2,3,4,5,8,9,16\}$; the top is arbitrary. The bound comes from
+$u\notin\{2,3,4,5,8,9,16\}$; the top is arbitrary. The bound comes from
 Theorem~\ref{thm:affine-chief}, with the following bounds for the number of
 generators of submodules of induced modules.
 
@@ -20,9 +20,9 @@ and of its dual:
 If the block action contains a soluble transitive subgroup, two more
 bounds are $\lfloor a\widetilde\omega(\ell)\rfloor$ and $a\ell_p$, where
 \[
- k(\ell)=\sum_{q\mid \ell}\nu_q(\ell)(q-1),\qquad
- \widetilde\omega(\ell)=\frac{\ell}{2^{k(\ell)}}
-                   \binom{k(\ell)}{\lfloor k(\ell)/2\rfloor}.
+ \theta(\ell)=\sum_{q\mid \ell}\nu_q(\ell)(q-1),\qquad
+ \widetilde\omega(\ell)=\frac{\ell}{2^{\theta(\ell)}}
+                   \binom{\theta(\ell)}{\lfloor \theta(\ell)/2\rfloor}.
 \]
 The minimum of these bounds and
 $\lceil4a\ell/\sqrt{\log(\ell)}\rceil$ may be used in
@@ -36,8 +36,8 @@ The dual is induced from the dual local module. If $\ell$ is not a
 pure $p$-power, the prime-to-$p$ denominator is at least two.
 If $\ell$ is a $p$-power, a Sylow $p$-subgroup containing a Sylow
 subgroup of a point stabilizer is transitive, by orbit--stabilizer.
-Thus the conditional estimate applies. Since $k(\ell)\geq1$ and
-$2^{-k}\binom{k}{\lfloor k/2\rfloor}\leq1/2$, it gives the
+Thus the conditional estimate applies. Since $\theta(\ell)\geq1$ and
+$2^{-j}\binom{j}{\lfloor j/2\rfloor}\leq1/2$ for $j\geq1$, it gives the
 same half bound, and since the number of generators is an integer, its
 floor. Finally, the bound $\lceil4a\ell/\sqrt{\log(\ell)}\rceil$ is the one used in
 Theorem~\ref{thm:affine-chief}, and replacing it by a smaller bound
@@ -48,11 +48,11 @@ preserves the estimates proved there.
 \label{thm:affine-local-capacity}
 In Theorem~\ref{thm:affine-chief}, suppose
 \[
- r\notin\{2,3,4,5,8,9,16\}.
+ u\notin\{2,3,4,5,8,9,16\}.
 \]
 With the bounds $H_i$ of Lemma~\ref{lem:refined-induced-capacity},
 \[
- \frac{\bar w-\ell}{8}-\eta_U\geq\frac{w}{8192}.
+ \frac{\bar k-\ell}{8}-\eta_U\geq\frac{k}{8192}.
 \]
 Consequently, all these actions together give a recurrence bound,
 with exponentially small coefficients and a quadratic-exponentially
@@ -66,24 +66,24 @@ The half bound of Lemma~\ref{lem:refined-induced-capacity} gives
 \[
  \eta_U\leq\frac \ell2\kappa(L)<\frac{53}{200}c\ell.
 \]
-Since $\bar w\geq r\ell-1$ and $\ell\geq2$, the claim follows from
+Since $\bar k\geq u\ell-1$ and $\ell\geq2$, the claim follows from
 \begin{equation}\label{eq:affine-integer-charge}
- 54272c+38400\leq25575r,
+ 54272c+38400\leq25575u,
 \end{equation}
-which is equivalent to $(53/200)c+r/8192+1/16\leq(r-1)/8$.
+which is equivalent to $(53/200)c+u/8192+1/16\leq(u-1)/8$.
 
 We bound $c$ by $\Omega(|L|)$, the number of prime factors of $|L|$
-counted with multiplicity. For $25\leq r=p^d<1024$ with $d\geq2$ and
-$r\neq32$, $L$ embeds in $\F_p^d\rtimes\GL_d(p)$, and
+counted with multiplicity. For $25\leq u=p^d<1024$ with $d\geq2$ and
+$u\neq32$, $L$ embeds in $\F_p^d\rtimes\GL_d(p)$, and
 \eqref{eq:affine-integer-charge} with $c\leq\Omega(p^d|\GL_d(p)|)$ is
 checked directly for these finitely many pairs $(p,d)$; the closest case
-is $r=27$. For a prime $r\geq29$, $c\leq\Omega(r(r-1))\leq1+\log(r)$,
-which is small enough. At $r=32$, Lemma~\ref{lem:gl5-gl6} gives at most
+is $u=27$. For a prime $u\geq29$, $c\leq\Omega(u(u-1))\leq1+\log(u)$,
+which is small enough. At $u=32$, Lemma~\ref{lem:gl5-gl6} gives at most
 three composition factors of prime order in the point stabilizer, so
-$c\leq8$. Finally, for $r\geq1024$, $|L|<p^{d^2+d}$ gives
-$c<(\log(r))^2+\log(r)<L_r^2+L_r$ with $L_r=\lfloor\log(r)\rfloor+1\geq11$,
-and $54272(L_r^2+L_r)+38400\leq25575\cdot2^{L_r-1}$. This proves the claim
-for $r\geq25$.
+$c\leq8$. Finally, for $u\geq1024$, $|L|<p^{d^2+d}$ gives
+$c<(\log(u))^2+\log(u)<L_u^2+L_u$ with $L_u=\lfloor\log(u)\rfloor+1\geq11$,
+and $54272(L_u^2+L_u)+38400\leq25575\cdot2^{L_u-1}$. This proves the claim
+for $u\geq25$.
 
 The remaining degrees are the primes $7,11,13,17,19,23$.
 For prime local degree $p$, the stabilizer is cyclic of order
@@ -108,9 +108,9 @@ $\log(p)/p<1/2$, so the margin exceeds
 The last inequality holds already at $p=17$. This exhausts the
 prime powers outside the seven stated degrees.
 
-The top $T$ acts on $\ell\leq\bar w/2$ points, and $w\geq14$. For each action
+The top $T$ acts on $\ell\leq\bar k/2$ points, and $k\geq14$. For each action
 choose one block system and one chief series of $L$.
-In~\eqref{eq:affine-chief-fibre}, $\beta_U=o(w^2)$ and
-$\log(\Psi_U(b))\leq Cw\log^2(w+b+1)$, so Theorem~\ref{M-thm:parametric}
-applies with $R_U=T$, $\rho=1/8192$ and $w_0=14$.
+In~\eqref{eq:affine-chief-fibre}, $\beta_U=o(k^2)$ and
+$\log(\Psi_U(r))\leq Ck\log^2(k+r+1)$, so Theorem~\ref{M-thm:parametric}
+applies with $R_U=T$, $\rho=1/8192$ and $k_0=14$.
 \end{proof}

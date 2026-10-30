@@ -6,19 +6,19 @@ described in [certificates/README.md](../../certificates/README.md).
 
 ## What Lemma S18.7 claims
 
-Lemma S18.7 is a statement about every transitive 2-group $U\le S_w$ with
-$w\in\{2,4,8,16\}$ outside the list $\mathcal A$ of Section 8, and every normal
+Lemma S18.7 is a statement about every transitive 2-group $U\le S_k$ with
+$k\in\{2,4,8,16\}$ outside the list $\mathcal A$ of Section 8, and every normal
 subgroup $N$ of $U$. For each such pair one of the following holds, with
 $Q=U/N$:
 
 1. there are a system of blocks of size two, with kernel $K$, and a subspace
    $C\le(KN/N)^B$, where $B=U/(KN)$, such that
-   $v_B+2\dim C+4\dim((KN/N)/C)^B<w$, with $v_B$ the degree of a permutation
+   $v_B+2\dim C+4\dim((KN/N)/C)^B<k$, with $v_B$ the degree of a permutation
    group mapping onto $B$;
-2. $Q$ has a faithful permutation representation of degree $v<w$;
-3. $z=\dim\Omega_1Z(Q)$ satisfies $38^{8z}<2^w25^{8z}$;
+2. $Q$ has a faithful permutation representation of degree $v<k$;
+3. $z=\dim\Omega_1Z(Q)$ satisfies $38^{8z}<2^k25^{8z}$;
 4. there are a subdirect product $P$ of actions in $\mathcal A$, of total degree
-   $w$, and an epimorphism $P\to Q$, such that at least a quarter of the points
+   $k$, and an epimorphism $P\to Q$, such that at least a quarter of the points
    of $P$ lie in noncritical orbits.
 
 Each alternative is a certificate in the sense of the supplement: it verifies
@@ -36,15 +36,15 @@ The claim has several parts, which are established differently.
 
 An action is specified by its permutations, not by its degree or its
 isomorphism type: two actions of the same abstract group are different actions
-if they are not conjugate in $S_w$. The four critical actions and the regular
+if they are not conjugate in $S_k$. The four critical actions and the regular
 action of $C_4$ belong to $\mathcal A$, so they need no certificate; the 2-groups
 of degree 2 and 4 are $C_2$, $C_4$, $V_4$ and $D_8$.
 
 ## Completeness
 
 Lemma S18.5 proves that it suffices to check two closure properties. A Sylow
-2-subgroup of $S_w$ is an iterated wreath product, and every transitive
-2-group of degree $w$ is conjugate to a subgroup of it. A 2-group has a chain of
+2-subgroup of $S_k$ is an iterated wreath product, and every transitive
+2-group of degree $k$ is conjugate to a subgroup of it. A 2-group has a chain of
 subgroups of index two down to any subgroup, and the overgroups of a transitive
 subgroup are transitive. So a list that contains the Sylow subgroup and is
 closed under transitive subgroups of index two, up to conjugacy, contains every

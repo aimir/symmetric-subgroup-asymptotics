@@ -409,7 +409,7 @@ and prime degrees to the lists of primitive groups. The paper uses:
 
 | Use | Degrees |
 |---|---|
-| The bound $\rho_N(N)\le3w/8$ in Section S3 | 2–23, 25, 26, 28, 29, 31, 34, 37 (7,259 groups, among them 1,954 of degree 16, 983 of degree 18, 1,117 of degree 20 and 1,854 of degree 28) |
+| The bound $\rho_N(N)\le3k/8$ in Section S3 | 2–23, 25, 26, 28, 29, 31, 34, 37 (7,259 groups, among them 1,954 of degree 16, 983 of degree 18, 1,117 of degree 20 and 1,854 of degree 28) |
 | Relative 3-ranks in Section S3 | 6, 9, 12 and 18 (in degrees 6, 12 and 18, 1,300 groups with 20,410 normal subgroups), and the 91 nonsoluble groups of degree 18 |
 | Section S11 | 12 |
 | Lists in Appendix A that are not generated constructively | 2, 4, 8 |

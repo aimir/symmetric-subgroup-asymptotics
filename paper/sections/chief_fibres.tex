@@ -1,15 +1,15 @@
 \section{Chief factors and the number of quotient maps}
 \label{sec:chief-fibres}
 This section bounds $Z_J(G)=\sum_{N\lhd G}|\Epi(J,G/N)|$ by peeling off one
-chief factor of $G$ at a time. Put $h_b=b\log(b+1)$, with $h_0=0$.
+chief factor of $G$ at a time. Put $h_r=r\log(r+1)$, with $h_0=0$.
 
 \begin{lemma}[A semisimple normal subgroup]\label{lem:semisimple-fibre}
 Let $E=S_1\times\cdots\times S_t$ be a normal subgroup of an
 arbitrary finite group $G$, with each $S_i$ nonabelian simple. Then,
-for every $J\leq S_b$,
+for every $J\leq S_r$,
 \[
  Z_J(G)\leq Z_J(G/E)
-   \prod_{i=1}^t\left(1+\frac{|\Aut S_i|h_b}{\log(|S_i|)}\right).
+   \prod_{i=1}^t\left(1+\frac{|\Aut S_i|h_r}{\log(|S_i|)}\right).
 \]
 The empty product is one.
 \end{lemma}
@@ -21,16 +21,16 @@ $C_{G/I}(E/I)$ to $G/E$ is injective, since $E/I$ is centreless.
 Thus $I,D$ determine $N$ whenever it exists.
 
 Fix an onto map $\theta:J\to(G/E)/D$ and its kernel
-$F\leq S_b$. An onto lift restricts to an onto map $F\to E/I$.
+$F\leq S_r$. An onto lift restricts to an onto map $F\to E/I$.
 After that restriction is fixed, a lift is unique: two lifts have
 pointwise difference in $E/I$ centralizing the onto image of $F$,
 and hence have trivial difference.
 
 Distinct kernels of maps $F$ onto one nonabelian simple $S$ give
-a quotient $S^k$. Indeed, inductively a proper subdirect subgroup
-of $S^k\times S$ identifies the last coordinate with one of the
+a quotient $S^j$. Indeed, inductively a proper subdirect subgroup
+of $S^j\times S$ identifies the last coordinate with one of the
 preceding coordinates, and would give a repeated kernel. Therefore,
-$k\log(|S|)\leq\log(|F|)\leq h_b$. Each kernel supports exactly
+$j\log(|S|)\leq\log(|F|)\leq h_r$. Each kernel supports exactly
 $|\Aut S|$ epimorphisms. Bound the maps to $E/I$ by the product
 of these coordinate bounds, and then sum over the subgroups $I$, allowing
 all products of factors. This gives the displayed product, while the sum
@@ -47,7 +47,7 @@ with multiplicity. Nonabelian composition factors have weight zero.
 For every fixed finite $G$ there are $C_G\geq1$ and an integer
 $D_G\geq0$ such that
 \[
- Z_J(G)\leq C_G(1+h_b)^{D_G}2^{\kappa(G)b}\qquad(J\leq S_b).
+ Z_J(G)\leq C_G(1+h_r)^{D_G}2^{\kappa(G)r}\qquad(J\leq S_r).
 \]
 One may take $D_G$ to be the number of nonabelian composition
 factors.
@@ -59,34 +59,34 @@ put $Q=G/E$ and $q=\lfloor\log(|Q|)\rfloor$. For each $N\lhd G$, put
 $I=N\cap E$, $D=NE/E$. A lift of an onto
 $\theta:J\to Q/D$ restricts on $F=\ker\theta$ to a map
 $F\to E/I$. There are at most
-$p^{a d_p(F)}\leq p^{ab/p}$ such restrictions. A fixed generating
+$p^{a d_p(F)}\leq p^{ar/p}$ such restrictions. A fixed generating
 tuple of $Q/D$ has length at most $q$; choose its preimages in $J$.
 Their images, together with the restriction to $F$, determine the
 lift and have at most $|E|^q$ choices; this holds whether or not the
 extension splits. If $\nu(G)$ is the number of normal subgroups of $G$, then
 \[
- Z_J(G)\leq\nu(G)|E|^q p^{ab/p}Z_J(Q).
+ Z_J(G)\leq\nu(G)|E|^q p^{ar/p}Z_J(Q).
 \]
 Thus take $C_G=\nu(G)|E|^qC_Q$ and $D_G=D_Q$.
 For a semisimple minimal normal $E=\prod_iS_i$, use
 Lemma~\ref{lem:semisimple-fibre}, taking
 $C_G=C_Q\prod_i(1+|\Aut S_i|)$ and $D_G=D_Q+t$.
 The abelian exponents add to $\kappa(G)$ by the Jordan--H\"older theorem.
-All rank bounds are applied to the permutation group $F\leq S_b$.
+All rank bounds are applied to the permutation group $F\leq S_r$.
 \end{proof}
 
 \begin{proposition}[Primitive affine groups]\label{prop:irreducible-affine}
 Let $U=V\rtimes R$ be a fixed primitive affine action of degree
-$w=p^d$, with $R\ne1$ faithful and irreducible on $V$.
+$k=p^d$, with $R\ne1$ faithful and irreducible on $V$.
 Write $\End_R(V)=\F_{p^f}$ and $A_U=|Z^1(R,V)|$. Then
 \[
- Z_J(U)\leq(1+A_U)2^{fb\log(p)/(dp)}Z_J(R).
+ Z_J(U)\leq(1+A_U)2^{fr\log(p)/(dp)}Z_J(R).
 \]
 If $R$ is nonabelian, then $f/d\leq1/2$. In particular, this
 proposition and Theorem~\ref{thm:composition-fibre} give a recurrence
 bound with zero error term for every fixed finite list satisfying
 \[
- \kappa(R)+\frac{f\log(p)}{dp}<\frac{w-(w\bmod2)}8.
+ \kappa(R)+\frac{f\log(p)}{dp}<\frac{k-(k\bmod2)}8.
 \]
 \end{proposition}
 \begin{proof}
@@ -95,7 +95,7 @@ irreducibility makes every other normal subgroup contain $V$.
 Thus $Z_J(U)=Z_J(R)+|\Epi(J,U)|$ exactly. Fix an onto
 $\theta:J\to R$ and $F=\ker\theta$. If $V$ has multiplicity
 $m$ in the semisimple head of $H_1(F,\F_p)$, then
-$dm\leq d_p(F)\leq b/p$ and the space of equivariant
+$dm\leq d_p(F)\leq r/p$ and the space of equivariant
 restrictions to $V$ has size $p^{fm}$. Restriction of cocycles
 has kernel precisely the inflated $Z^1(R,V)$; each nonempty
 fibre therefore has size $A_U$. This proves the claimed bound.
@@ -106,30 +106,30 @@ Lemma~\ref{M-lem:uniform-delta}.
 \end{proof}
 
 \begin{theorem}[Affine blocks]\label{thm:affine-chief}
-Let $U\leq S_w$ be transitive with $\ell\geq2$ blocks of size
-$r=p^a\geq2$, on each of which the block stabilizer acts as a primitive
-affine group $L$, and let $T\leq S_\ell$ be the action on the blocks. Put $w=r\ell$ and
-$g(w)=\lceil w/\sqrt{\log(w)}\rceil$. Choose a chief series
+Let $U\leq S_k$ be transitive with $\ell\geq2$ blocks of size
+$u=p^a\geq2$, on each of which the block stabilizer acts as a primitive
+affine group $L$, and let $T\leq S_\ell$ be the action on the blocks. Put $k=u\ell$ and
+$g(k)=\lceil k/\sqrt{\log(k)}\rceil$. Choose a chief series
 $1=N_0<\cdots<N_e=L$ and write $K_i=U\cap N_i^\ell$.
 For each abelian local chief factor $\F_{p_i}^{a_i}$, let $H_i$
 bound the number of module generators of every submodule of the module
 induced from a block stabilizer, and of its dual. Then
 \begin{equation}\label{eq:affine-chief-fibre}
- Z_J(U)\leq2^{\eta_Ub+\beta_U}\Psi_U(b)Z_J(T),
+ Z_J(U)\leq2^{\eta_Ur+\beta_U}\Psi_U(r)Z_J(T),
 \end{equation}
 where
 \begin{align*}
  \eta_U&=\sum_iH_i\log(p_i)/p_i,\\
  \beta_U&=\sum_i\log(p_i)
-    [a_i\ell H_i+H_iw/p_i+a_i\ell(g(w)+1)],
+    [a_i\ell H_i+H_ik/p_i+a_i\ell(g(k)+1)],
 \end{align*}
 and $\Psi_U$ is the product in Lemma~\ref{lem:semisimple-fibre}
 over the simple factors of the nonabelian layers $K_i/K_{i-1}$.
 With $H_i\leq\lceil4a_i\ell/\sqrt{\log(\ell)}\rceil$ these satisfy,
-uniformly as $r\ell\to\infty$,
+uniformly as $u\ell\to\infty$,
 \[
- \eta_U=o(w),\qquad \beta_U=o(w^2),\qquad
- \log(\Psi_U(b))\leq Cw\log^2(w+b+1).
+ \eta_U=o(k),\qquad \beta_U=o(k^2),\qquad
+ \log(\Psi_U(r))\leq Ck\log^2(k+r+1).
 \]
 \end{theorem}
 \begin{proof}
@@ -160,17 +160,17 @@ exists, all others are its graphs of equivariant homomorphisms
 $D/[D,D]D^p\to M$. Here $D$ acts trivially on $M$: its normal
 lift centralizes $M$. So these complements, if there are any, form a
 torsor under this group of homomorphisms.
-The preimage $\widetilde D\leq U\leq S_w$ gives
-$d_p(D)\leq d_p(\widetilde D)\leq w/p$, so the graph count
-is at most $p^{Hw/p}$.
+The preimage $\widetilde D\leq U\leq S_k$ gives
+$d_p(D)\leq d_p(\widetilde D)\leq k/p$, so the graph count
+is at most $p^{Hk/p}$.
 
 Fix now an onto $\theta:J\to R/D$ and its kernel
-$F\leq S_b$. Restrictions of compatible lifts to $F$ have at
-most $p^{Hb/p}$ choices. Once a restriction is fixed, differences
+$F\leq S_r$. Restrictions of compatible lifts to $F$ have at
+most $p^{Hr/p}$ choices. Once a restriction is fixed, differences
 descend to cocycles of $R/D$ on $M$. Every quotient of $U$ has
-at most $g(w)$ generators, by
+at most $g(k)$ generators, by
 \cite[Theorem~1.1(1)]{Tracey2018}; hence the lift torsor has
-size at most $|M|^{g(w)}\leq p^{a\ell g(w)}$. Summing over $I$, the
+size at most $|M|^{g(k)}\leq p^{a\ell g(k)}$. Summing over $I$, the
 complements and the lifts, and leaving the sum over $D$ and $\theta$ as
 $Z_J(R)$, gives the stated factor for this layer (with an extra term
 $a\ell\log(p)$ in $\beta_U$ to spare).
@@ -186,14 +186,14 @@ $\sqrt{\log(\ell)}<4$. Put $L_0=\log(|L|)$ and $q_\ell=\sqrt{\log(\ell)}$.
 Since the orders of the chief factors of $L$ multiply to $|L|$,
 \begin{align*}
  \eta_U&\leq2\ell L_0/q_\ell+L_0/2,\\
- \beta_U&\leq4\ell^2L_0^2/q_\ell+2\ell wL_0/q_\ell
-       +\ell wL_0/\sqrt{\log(w)}+3\ell L_0+wL_0/2.
+ \beta_U&\leq4\ell^2L_0^2/q_\ell+2\ell kL_0/q_\ell
+       +\ell kL_0/\sqrt{\log(k)}+3\ell L_0+kL_0/2.
 \end{align*}
-Since $L$ is affine, $L_0\leq\log(r)+(\log(r))^2$.
-Divide the displayed bounds by $r\ell$ and $r^2\ell^2$, respectively.
-For large $r$ their terms tend uniformly to zero; for bounded $r$
+Since $L$ is affine, $L_0\leq\log(u)+(\log(u))^2$.
+Divide the displayed bounds by $u\ell$ and $u^2\ell^2$, respectively.
+For large $u$ their terms tend uniformly to zero; for bounded $u$
 they tend uniformly to zero as $\ell$ increases. This proves the two
-estimates $\eta_U=o(w)$ and $\beta_U=o(w^2)$.
+estimates $\eta_U=o(k)$ and $\beta_U=o(k^2)$.
 
 Every simple factor $S$ in these layers has
 $\log(|\Aut S|)\leq(\log(|S|))^2$, since a generating tuple
@@ -201,9 +201,9 @@ of length at most $\log(|S|)$ determines an automorphism.
 The total of $\log(|S|)$ is at most $\ell L_0$, and each such term
 is at most $L_0$. Therefore,
 \[
- \log(\Psi_U(b))\leq\ell L_0^2+2\ell L_0\log(b+1)
-                    \leq Cw\log^2(w+b+1).
+ \log(\Psi_U(r))\leq\ell L_0^2+2\ell L_0\log(r+1)
+                    \leq Ck\log^2(k+r+1).
 \]
-The last bound follows since $L_0/r$ and $L_0^2/r$ are bounded
-for all $r\geq2$.
+The last bound follows since $L_0/u$ and $L_0^2/u$ are bounded
+for all $u\geq2$.
 \end{proof}

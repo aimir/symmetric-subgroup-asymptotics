@@ -92,28 +92,28 @@ of them.
 regular $V_4$, natural $D_8$ or $2^{1+4}_+$ (degree 8), with one extra fixed
 point or $S_3$ orbit when $n$ is odd, number $L_n(1 + O(2^{-cn}))$.
 
-**Section bound (T4).** Let $T \le S_w$ be transitive and not a 2-group, with
-$w \ge 24$ even. Let $A$ be a section of the permutation module
-$\mathbb F_2^w$ on which $T$ acts through a quotient $B$. Then there is a
+**Sections of permutation modules (T4).** Let $T \le S_k$ be transitive and not a 2-group, with
+$k \ge 24$ even. Let $A$ be a section of the permutation module
+$\mathbb F_2^k$ on which $T$ acts through a quotient $B$. Then there is a
 subspace $C \le A^B$ with
 
-$$2 \dim C + 4\, r(A/C) \le \tfrac{47}{48} w,
-\qquad r(M) = \max_X \frac{m_X(\operatorname{Soc} M)}{\dim_{\operatorname{End}_B X} X},$$
+$$2 \dim C + 4\, \mu(A/C) \le \tfrac{47}{48} k,
+\qquad \mu(M) = \max_X \frac{m_X(\operatorname{Soc} M)}{\dim_{\operatorname{End}_B X} X},$$
 
-the maximum over simple $\mathbb F_2 B$-modules $X$, with $r(0) = 0$.
+the maximum over simple $\mathbb F_2 B$-modules $X$, with $\mu(0) = 0$.
 
-**2-group error (T5).** Let $E_k$ be the number of 2-subgroups of $S_{2k}$
+**2-group error (T5).** Let $E_m$ be the number of 2-subgroups of $S_{2m}$
 without fixed points and with an orbit whose action is not one of the four
-critical actions, divided by $L_{2k}$. Then
-$E_k \le \eta(k) + \sum_{b < 2k} K(k,b)\, s_b/L_b$, with
-$\eta(k) + \sum_b K(k,b) = O(2^{-ak})$. Together with T1 this gives
-$E_k = O(2^{-ak})$.
+critical actions, divided by $L_{2m}$. Then
+$E_m \le \eta(m) + \sum_{r < 2m} K(m,r)\, s_r/L_r$, with
+$\eta(m) + \sum_r K(m,r) = O(2^{-am})$. Together with T1 this gives
+$E_m = O(2^{-am})$.
 
 **Closing the recurrence (T6).** Suppose $A_n = C_n + R_n$ with $C_n$ bounded,
 $R_n \ge 0$, and for large $n$
 
-$$R_n \le \eta(n) + \sum_{b < n} K(n,b) A_b, \qquad K \ge 0, \quad
-\eta(n) + \sum_b K(n,b) \le C\, 2^{-an}.$$
+$$R_n \le \eta(n) + \sum_{r < n} K(n,r) A_r, \qquad K \ge 0, \quad
+\eta(n) + \sum_r K(n,r) \le C\, 2^{-an}.$$
 
 Then $A_n$ is bounded and $R_n = O(2^{-an})$. In the proof, the bound on
 $A_n$ is a consequence of the recurrence and is not assumed while

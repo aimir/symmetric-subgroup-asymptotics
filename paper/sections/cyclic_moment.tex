@@ -1,31 +1,31 @@
 \section{Moments of the number of homomorphisms to \texorpdfstring{$C_4$}{C4}}\label{sec:cyclic-moment}
 This section bounds the moments of $|\Hom(J,C_4)|$ over the subgroups
-$J\leq S_b$; they are used in the proof of
+$J\leq S_r$; they are used in the proof of
 Proposition~\ref{prop:s4-f20-consumers}.
 For a finite group $J$, write the $2$-part of $J^{\rm ab}$ as a product of
 cyclic groups, and let $d(J)$ be the number of factors and $c(J)$ the
 number of factors of order at least four. Put
 \[
  q(J)=d(J)+c(J)=\log(|\Hom(J,C_4)|),\qquad
- M_4(b,r)=\sum_{J\leq S_b}2^{rq(J)},\qquad
- F(b,r)=\frac{b^2}{16}+\frac{br}{4}+\frac{r^2}{2}.
+ M_4(r,u)=\sum_{J\leq S_r}2^{uq(J)},\qquad
+ F(r,u)=\frac{r^2}{16}+\frac{ru}{4}+\frac{u^2}{2}.
 \]
 We bound $d$ and $d+c$ together, since $c$ alone is not subadditive in
 extensions: $c(C_4)=1$, while $c(C_2)=0$.
 
 \begin{theorem}\label{thm:C4-moment}
-As $b\to\infty$,
+As $r\to\infty$,
 \[
- \log(M_4(b,r))\leq F(b,r)+o((b+r)^2),
+ \log(M_4(r,u))\leq F(r,u)+o((r+u)^2),
 \]
-uniformly for $r/b$ in any fixed bounded interval. For $r\geq b/2$ the
-bound holds without an upper bound on $r/b$.
+uniformly for $u/r$ in any fixed bounded interval. For $u\geq r/2$ the
+bound holds without an upper bound on $u/r$.
 \end{theorem}
 
 \subsection{Two columns of the abelianization}
 We follow the counting argument of
 \cite[Sections 3--5 and Proposition 7.4]{RoneyDougalTracey2025} and
-describe the changes needed for the weight $2^{rq(J)}$. Fix a bound $C$ on
+describe the changes needed for the weight $2^{uq(J)}$. Fix a bound $C$ on
 the orbit lengths. In Case~I of the proof of
 \cite[Proposition 7.4]{RoneyDougalTracey2025}, the $Q_i$ are quotients of
 transitive $2$-groups of degrees $n_i<C$ such that every normal subgroup of
@@ -71,12 +71,12 @@ integral over the level $t$, \eqref{eq:tableau-input} implies
 \end{equation}
 For example, the first integral without the factor $1/4$ is
 $\sum_{j<i}(c_i-c_j)n_in_j$. It follows that
-$E+rq(L)\leq n^2/16+nr/4+r^2/2$, by maximizing separately on
+$E+uq(L)\leq n^2/16+nu/4+u^2/2$, by maximizing separately on
 $0<t<1/2$ and $1/2<t<1$.
 
 \subsection{Abelian quotients}
 Let $A$ be the product of the factors $Q_i$ that are abelian, of total
-degree $a$, and put $B=A\times C_4^r$. The bound for abelian quotients
+degree $a$, and put $B=A\times C_4^u$. The bound for abelian quotients
 gives $\log(|A|)\leq a/2$. For a fixed projection $L$ onto the other
 factors, the number of subgroups of $B\times L$ that project onto $L$ is
 \begin{equation}\label{eq:abelian-packet}
@@ -89,7 +89,7 @@ $B$. Hall's formula for the number of subgroups of an abelian $p$-group,
 with the condition that the column lengths of the quotient decrease
 dropped, bounds the logarithm of~\eqref{eq:abelian-packet} by
 \[
- \sum_j\Psi(B_j,x_j)+O_C(\log(a+r+2)),\qquad
+ \sum_j\Psi(B_j,x_j)+O_C(\log(a+u+2)),\qquad
  \Psi(v,x)=\max_{0\leq y\leq v}y(v-y+x)
  =\begin{cases}vx&v\leq x,\\(v+x)^2/4&v\geq x.\end{cases}
 \]
@@ -102,8 +102,8 @@ arguments. Since $B_1\geq B_j$ and $x_1\geq x_j$, moving each unit
 of the original $A$-column mass into the first column can only increase
 the bound. Increasing the first column of $A$ to $a/2$ gives
 \begin{equation}\label{eq:packet-columns}
- \log(X_B(L))\leq\Psi(a/2+r,d(L))+\Psi(r,c(L))
-                              +O_C(\log(a+r+2)).
+ \log(X_B(L))\leq\Psi(a/2+u,d(L))+\Psi(u,c(L))
+                              +O_C(\log(a+u+2)).
 \end{equation}
 Let $\alpha\geq\beta$ be the values of $y$ attaining the two maxima;
 they can be so ordered because the columns of $B$ and of $L$ decrease.
@@ -123,7 +123,7 @@ The number of subgroups with a given tableau and the factor
 from~\eqref{eq:packet-columns} together have logarithm at most
 \[
  \frac14g_n(\alpha)+\frac14g_n(\beta)+\frac12g_n(0)
-       +\alpha(a/2+r-\alpha)+\beta(r-\beta).
+       +\alpha(a/2+u-\alpha)+\beta(u-\beta).
 \]
 Direct differentiation on the two branches proves
 \[
@@ -135,35 +135,35 @@ $x=(v+n/4)/2$ otherwise. Dropping the condition $\alpha\geq\beta$ gives
 the upper bound
 \begin{equation}\label{eq:joint-splice}
  \frac{n^2}{32}
- +\frac{(a/2+r+n/4)^2+(r+n/4)^2}{4}
- =F(n+a,r)-\frac{na}{16}\leq F(n+a,r).
+ +\frac{(a/2+u+n/4)^2+(u+n/4)^2}{4}
+ =F(n+a,u)-\frac{na}{16}\leq F(n+a,u).
 \end{equation}
 This bounds the abelian and nonabelian factors together.
 
 \subsection{Quotients with excess}
 For a product $D$ of transitive $2$-groups of degree less than $C$, of
-total degree $b$, we claim
+total degree $r$, we claim
 \begin{equation}\label{eq:bounded-C4}
- \log(|\Sub(D\times C_4^r)|)
-       \leq F(b,r)+\log(\mathcal P(r))+O_C(b\log(b+r+2)),
- \qquad \mathcal P(r)=16(r+1)^2.
+ \log(|\Sub(D\times C_4^u)|)
+       \leq F(r,u)+\log(\mathcal P(u))+O_C(r\log(r+u+2)),
+ \qquad \mathcal P(u)=16(u+1)^2.
 \end{equation}
 First, fix the projections onto the factors, splitting an intransitive
-projection into its orbits; this costs $2^{O_C(b)}$ and does not increase
+projection into its orbits; this costs $2^{O_C(r)}$ and does not increase
 the degree. Follow the proof of \cite[Proposition 7.4]{RoneyDougalTracey2025}
-on the factors of $D$, keeping the factor $C_4^r$ throughout. Passing to
+on the factors of $D$, keeping the factor $C_4^u$ throughout. Passing to
 the quotient by the product of the Goursat kernels is injective on
 subgroups, because this product lies in the subgroup. These kernels lie in
-the kernel of every coordinate in $C_4^r$, so no homomorphism is lost.
+the kernel of every coordinate in $C_4^u$, so no homomorphism is lost.
 Case~I is~\eqref{eq:joint-splice}.
 
-In Case~II choose a factor of degree $w$ as in cases (IIa)--(IIc) of that
+In Case~II choose a factor of degree $k$ as in cases (IIa)--(IIc) of that
 proof. Its nonabelian quotient $Q$ has, by
 \cite[Theorem 5.7]{RoneyDougalTracey2025}, a normal subgroup $F_0$ and
 parameters $e,z,g$ satisfying
 \[
  z=\log(|C_Q(F_0)|),\quad g=\log(|[F_0,Q]|),
- \qquad ez+g\leq w/2,\qquad z\leq w/4.
+ \qquad ez+g\leq k/2,\qquad z\leq k/4.
 \]
 The three values of $e$ are $3$ for the degree-eight excess-two case,
 $1$ for excess one, and $5/4$ for the remaining excess-two case;
@@ -171,32 +171,32 @@ for excess one we use the hypothesis of that theorem on the number of
 generators.
 
 In the projection onto the other nonabelian factors choose, as in that
-proof, a maximal set of independent factors. Let $b_3$ be the total degree
-of the other factors, $b_{\mathrm{ind}}$ that of the independent factors
-and $b_{\mathrm{ab}}$ that of the abelian factors, and put
-$b_4=b_{\mathrm{ind}}+b_{\mathrm{ab}}$, so that $b_3+b_4=b-w$. Without the
-factor $C_4^r$, the bounds of \cite[Theorem 5.5]{RoneyDougalTracey2025}
-give at most $eb_3/4+b_4/2$ generators, and at most $b_3/4$ normal
+proof, a maximal set of independent factors. Let $r_3$ be the total degree
+of the other factors, $r_{\mathrm{ind}}$ that of the independent factors
+and $r_{\mathrm{ab}}$ that of the abelian factors, and put
+$r_4=r_{\mathrm{ind}}+r_{\mathrm{ab}}$, so that $r_3+r_4=r-k$. Without the
+factor $C_4^u$, the bounds of \cite[Theorem 5.5]{RoneyDougalTracey2025}
+give at most $er_3/4+r_4/2$ generators, and at most $r_3/4$ normal
 generators for the normal subgroup in the epimorphism estimate. The
-factor $C_4^r$ changes only the first bound, to $eb_3/4+b_4/2+r$. Indeed,
+factor $C_4^u$ changes only the first bound, to $er_3/4+r_4/2+u$. Indeed,
 the projection onto the nonabelian factors needs at most
-$eb_3/4+b_{\mathrm{ind}}/2$ generators by the same theorem, and its kernel
-lies in the product of the abelian factors and $C_4^r$, so it needs at
-most $b_{\mathrm{ab}}/2+r$ generators. Commutators have trivial
-coordinates in the abelian factors and in $C_4^r$, so the derived
+$er_3/4+r_{\mathrm{ind}}/2$ generators by the same theorem, and its kernel
+lies in the product of the abelian factors and $C_4^u$, so it needs at
+most $r_{\mathrm{ab}}/2+u$ generators. Commutators have trivial
+coordinates in the abelian factors and in $C_4^u$, so the derived
 subgroup projects isomorphically onto the derived subgroup of the
 nonabelian projection. Passing to quotients does not increase these
 bounds. We do not assume that $Q$ acts faithfully on
-$w$ points.
+$k$ points.
 
 The epimorphism estimate \cite[Theorem 4.6]{RoneyDougalTracey2025} then
 gives
 \[
  \log(|\Epi(\text{source},Q)|)
-       \leq\frac{w(b_3+b_4)}8+\frac{wr}{4}
-                                     +O_C(\log(b+r+2)).
+       \leq\frac{k(r_3+r_4)}8+\frac{ku}{4}
+                                     +O_C(\log(r+u+2)).
 \]
-This is at most $F(b,r)-F(b-w,r)=w(b-w)/8+wr/4+w^2/16$, up to the
+This is at most $F(r,u)-F(r-k,u)=k(r-k)/8+ku/4+k^2/16$, up to the
 logarithmic term. To avoid paying the final cost at every step of the
 induction, fix an ordering of the factors and, in each factor, the
 increasing chain of normal subgroups that occurs. If there are $t$ factors, each has order at most
@@ -211,18 +211,18 @@ on the current normal subgroup and its factor, so the same choice applies
 to every subgroup with that history and to its successive projections onto
 the remaining factors.
 
-Keep the initial degree $b$ fixed in the induction. Each step costs at
-most $A_C(b+r+2)^{k_C}$ in addition to the difference of the values of
+Keep the initial degree $r$ fixed in the induction. Each step costs at
+most $A_C(r+u+2)^{h_C}$ in addition to the difference of the values of
 $F$, with constants depending only on $C$. When the induction stops,
-Case~I contributes $T_C(b)=2^{O_C(b\log(b+2))}$ once. The subgroups of
-$C_4^r$, reached when no degree remains, contribute at most
-$\mathcal P(r)2^{F(0,r)}$. Hence, the bound for a fixed history is
+Case~I contributes $T_C(r)=2^{O_C(r\log(r+2))}$ once. The subgroups of
+$C_4^u$, reached when no degree remains, contribute at most
+$\mathcal P(u)2^{F(0,u)}$. Hence, the bound for a fixed history is
 \[
- \mathcal P(r)\,T_C(b)
-       \bigl(A_C(b+r+2)^{k_C}\bigr)^t2^{F(b,r)}.
+ \mathcal P(u)\,T_C(r)
+       \bigl(A_C(r+u+2)^{h_C}\bigr)^t2^{F(r,u)}.
 \]
 The differences of $F$ telescope. Summing over the histories, and using
-$t\leq b$, gives~\eqref{eq:bounded-C4}.
+$t\leq r$, gives~\eqref{eq:bounded-C4}.
 
 \subsection{Generators of soluble groups}
 In this subsection $\mu(G)$ is the smallest number of elements that generate
@@ -245,21 +245,21 @@ have lengths $n_1,\ldots,n_k$. Then
 \]
 \end{lemma}
 \begin{proof}
-A soluble primitive group $P$ of degree $r$ has a regular normal subgroup
-$\F_p^e$, with $p^e=r$, and a point stabilizer embeds in $\GL_e(p)$. So
-$|P|\leq r\,p^{e^2}\leq r^{1+\log(r)}$. Hence, every subgroup of $P$ is
-generated by at most $c(r)=(\log(r))^2+\log(r)$ elements, and $P$ has at most
-$c(r)$ composition factors.
+A soluble primitive group $P$ of degree $h$ has a regular normal subgroup
+$\F_p^e$, with $p^e=h$, and a point stabilizer embeds in $\GL_e(p)$. So
+$|P|\leq h\,p^{e^2}\leq h^{1+\log(h)}$. Hence, every subgroup of $P$ is
+generated by at most $c(h)=(\log(h))^2+\log(h)$ elements, and $P$ has at most
+$c(h)$ composition factors.
 
 We induct on the sum of the orbit lengths; fixed points may be removed. Let
 $\Omega$ be an orbit of length $n_1$. Suppose first that $G$ acts
 primitively on $\Omega$. The kernel $K$ of the action of $G$ on the other
 orbits acts faithfully on $\Omega$, so $\mu(K)\leq c(n_1)$, and
 $\mu(G)\leq\mu(G/K)+\mu(K)$. By induction applied to $G/K$ it suffices that
-$c(r)\leq1280r/\sqrt{\log(r)}$ for $r\geq2$, which is clear.
+$c(h)\leq1280h/\sqrt{\log(h)}$ for $h\geq2$, which is clear.
 
 Suppose next that $G$ acts imprimitively on $\Omega$. Choose a system of
-$\ell\geq2$ minimal blocks, of size $r\geq2$, so that a block stabilizer acts
+$\ell\geq2$ minimal blocks, of size $h\geq2$, so that a block stabilizer acts
 on its block as a soluble primitive group $P$, and let $N$ be the kernel of
 the action of $G$ on the blocks and on the other orbits. Fix a chief series
 $1=P_0<\cdots<P_c=P$, and transport it to every block by elements of $G$;
@@ -268,19 +268,19 @@ subgroup of elements of $N$ that act on every block through the
 corresponding copy of $P_j$. Then the $N_j$ are normal in $G$, $N_c=N$, and
 $N_j/N_{j-1}$ is a submodule of the module induced from a block stabilizer
 of the chief factor $P_j/P_{j-1}$, of dimension $a_j$ say, with
-$\sum_ja_j\leq c(r)$, since $\sum_ja_j$ is the composition length of
+$\sum_ja_j\leq c(h)$, since $\sum_ja_j$ is the composition length of
 $P$. By \cite[Corollary~4.27(iii)]{Tracey2018} it is
 generated as a normal subgroup by at most
 $\lceil4a_j\ell/\sqrt{\log(\ell)}\rceil\leq a_jB(\ell)$ elements, where
 $B(\ell)=\lceil4\ell/\sqrt{\log(\ell)}\rceil$. Applying
 \eqref{eq:abelian-normal-generation} $c$ times gives
-$\mu(G)\leq\mu(G/N)+B(\ell)c(r)$. The group $G/N$ acts faithfully on the
+$\mu(G)\leq\mu(G/N)+B(\ell)c(h)$. The group $G/N$ acts faithfully on the
 blocks and on the other orbits, so by induction it suffices that
 \[
- B(\ell)c(r)+\frac{1280\ell}{\sqrt{\log(\ell)}}\leq\frac{1280r\ell}{\sqrt{\log(r\ell)}}
- \qquad(r,\ell\geq2).
+ B(\ell)c(h)+\frac{1280\ell}{\sqrt{\log(\ell)}}\leq\frac{1280h\ell}{\sqrt{\log(h\ell)}}
+ \qquad(h,\ell\geq2).
 \]
-Put $a=\log(r)$ and $\beta=\log(\ell)\geq1$. Then $B(\ell)\leq5\ell/\sqrt\beta$, so
+Put $a=\log(h)$ and $\beta=\log(\ell)\geq1$. Then $B(\ell)\leq5\ell/\sqrt\beta$, so
 the left side is at most $(1280\ell/\sqrt\beta)(1+(a^2+a)/256)$. Since
 $(a+\beta)/\beta\leq1+a$, it suffices that
 $\sqrt{1+a}\,(1+(a^2+a)/256)\leq2^a$. This holds because
@@ -340,7 +340,7 @@ generators of $V_s$. So $H\cap V=V$ and $H=G$.
 If $G=\langle K,x_1,\ldots,x_l\rangle$, a homomorphism $G\to C_4$ is
 determined by its restriction to $K$ and its values on the $x_i$. Thus
 \begin{equation}\label{eq:marked-generation}
- |\Hom(G,C_4)|^r\leq4^{rl}|\Hom(K,C_4)|^r.
+ |\Hom(G,C_4)|^u\leq4^{ul}|\Hom(K,C_4)|^u.
 \end{equation}
 We choose one such generating set for each $G$ and bound the sum over
 $G$ by the sum over all choices of $K$ and $x_1,\ldots,x_l$.
@@ -354,45 +354,45 @@ $G$-modules, so the socle series of $G$ has length less than $\log(C!)$. By
 the Jordan--H\"older theorem, every chief factor of a subgroup of $G$ is a
 section of the action on one orbit, so it has order less than $C!$. An
 abelian section $A/B$ of $G$ is a quotient of $A^{\rm ab}$, so
-$|A/B|\leq3^{b/3}<2^b$ by \cite[Theorem 2.8]{RoneyDougalTracey2025}. By
-Lemma~\ref{lem:bounded-core}, with $M=b$, $G$ is generated by a nilpotent
-subgroup and $O_C(\sqrt b)$ further elements. The product has order
-$2^{O_C(b)}$, so the choices of these elements
-and~\eqref{eq:marked-generation} cost $2^{O_C(b^{3/2}+r\sqrt b)}$. A
+$|A/B|\leq3^{r/3}<2^r$ by \cite[Theorem 2.8]{RoneyDougalTracey2025}. By
+Lemma~\ref{lem:bounded-core}, with $M=r$, $G$ is generated by a nilpotent
+subgroup and $O_C(\sqrt r)$ further elements. The product has order
+$2^{O_C(r)}$, so the choices of these elements
+and~\eqref{eq:marked-generation} cost $2^{O_C(r^{3/2}+u\sqrt r)}$. A
 nilpotent group with orbits of length less than $C$ is the product of its
 Sylow $2$-subgroup and its Hall $2'$-subgroup, and by
 \cite[Lemma 2.7]{RoneyDougalTracey2025} these can be taken to act on
-degrees $m$ and $d$ with $m+d\leq b$, at a cost of
-$2^{O_C(b\log(b+2))}$. The $2'$-part has no nontrivial homomorphism to
+degrees $m$ and $d$ with $m+d\leq r$, at a cost of
+$2^{O_C(r\log(r+2))}$. The $2'$-part has no nontrivial homomorphism to
 $C_4$. By~\eqref{eq:bounded-C4}, the moment over the $2$-parts is at most
-$2^{F(m,r)+o_C(b^2)}$ for $r=O(b)$, and~\eqref{M-eq:coarse} bounds the
+$2^{F(m,u)+o_C(r^2)}$ for $u=O(r)$, and~\eqref{M-eq:coarse} bounds the
 number of $2'$-parts by $2^{d^2/16+O(d^{3/2})}$. Since
-$F(m,r)+d^2/16\leq F(b,r)$, this proves the theorem for these groups.
+$F(m,u)+d^2/16\leq F(r,u)$, this proves the theorem for these groups.
 
 Now let $G$ be soluble and fix $\eta>0$. Let $\delta=(\log(24))/3$ be the
 constant in the order bound for soluble permutation groups. By
 Lemma~\ref{lem:soluble-orbit-generation} there is a $C$ such that the
 projection of $G$ onto its orbits of length at least $C$ is generated by
-at most $1280b/\sqrt{\log(C)}\leq\eta b/\delta$ elements. The kernel of
+at most $1280r/\sqrt{\log(C)}\leq\eta r/\delta$ elements. The kernel of
 this projection acts on the shorter orbits. Working in a product of
 maximal soluble transitive groups, the choices of lifts of these
-generators and their values cost at most $2^{\eta b^2+2\eta rb/\delta}$
+generators and their values cost at most $2^{\eta r^2+2\eta ur/\delta}$
 by~\eqref{eq:marked-generation}. The number of transitive subgroups of
 $S_m$ is $2^{o(m^2)}$ \cite{LucchiniMenegazzoMorigi2000}, so for each
 $\varepsilon>0$ it is at most $A_\varepsilon2^{\varepsilon m^2}$ for a
 constant $A_\varepsilon$. Hence, the choices of the orbits and of the
-transitive groups number at most $b^bA_\varepsilon^b2^{\varepsilon b^2}$.
-The bound for the kernel is at most $F(b,r)$ since $F$ increases with the
-degree. Letting $b\to\infty$ with $\eta$, $\varepsilon$ and $C$ fixed, and
+transitive groups number at most $r^rA_\varepsilon^r2^{\varepsilon r^2}$.
+The bound for the kernel is at most $F(r,u)$ since $F$ increases with the
+degree. Letting $r\to\infty$ with $\eta$, $\varepsilon$ and $C$ fixed, and
 then $\eta,\varepsilon\to0$, proves the theorem for soluble groups,
-uniformly for $0\leq r\leq K_0b$. The error term is
-$o(b^2)$, but not uniformly $O(b^{3/2})$, since $C$ depends on $\eta$.
+uniformly for $0\leq u\leq K_0r$. The error term is
+$o(r^2)$, but not uniformly $O(r^{3/2})$, since $C$ depends on $\eta$.
 
 Finally, by \cite[Theorem 8.4]{RoneyDougalTracey2025}, every subgroup
-of $S_b$ is generated by a soluble subgroup and one further element. The
-additional factors $b!$ and $4^r$ are $2^{o(b^2)}$ in this range.
-For $r\geq b/2$, the direct bound $q(J)\leq b/2$ gives
-$\log(M_4(b,r))\leq b^2/16+br/2+O(b^{3/2})$.
-Its leading expression is at most $F(b,r)$ because their difference
-is $r(2r-b)/4\geq0$.
+of $S_r$ is generated by a soluble subgroup and one further element. The
+additional factors $r!$ and $4^u$ are $2^{o(r^2)}$ in this range.
+For $u\geq r/2$, the direct bound $q(J)\leq r/2$ gives
+$\log(M_4(r,u))\leq r^2/16+ru/2+O(r^{3/2})$.
+Its leading expression is at most $F(r,u)$ because their difference
+is $u(2u-r)/4\geq0$.
 \end{proof}

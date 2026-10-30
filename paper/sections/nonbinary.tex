@@ -29,12 +29,12 @@ of these types satisfy a recurrence bound.
 
 \begin{proof}
 Theorem~\ref{thm:capacity-intro}, applied to $T$, the section $A$ and
-the quotient $B$, gives $C\leq A^B$ with $2\dim C+4r(A/C)\leq47\ell/48$.
+the quotient $B$, gives $C\leq A^B$ with $2\dim C+4\mu(A/C)\leq47\ell/48$.
 Proposition~\ref{prop:prefix}, applied with the cover $T\to B$, gives
 the hypotheses of Theorem~\ref{thm:fusion} with $v=\ell+2\dim C$ and
-$\lambda=r(A/C)/2$. Hence,
+$\lambda=\mu(A/C)/2$. Hence,
 \[
- g=2\ell-(\ell+2\dim C)-4r(A/C)\geq \ell-\tfrac{47\ell}{48}=\tfrac{\ell}{48}.\qedhere
+ g=2\ell-(\ell+2\dim C)-4\mu(A/C)\geq \ell-\tfrac{47\ell}{48}=\tfrac{\ell}{48}.\qedhere
 \]
 \end{proof}
 
@@ -64,25 +64,25 @@ groups are $A_4$ and $S_4$, and the latter is covered by the same
 proposition. In degrees two and three only the allowed actions remain.
 
 \emph{Imprimitive actions.} Choose a block system with blocks of minimal
-size $r>1$, and let $\ell$ be the number of blocks. The setwise stabilizer
-of a block acts on it as a primitive group $L\leq S_r$, because a block
+size $u>1$, and let $\ell$ be the number of blocks. The setwise stabilizer
+of a block acts on it as a primitive group $L\leq S_u$, because a block
 for this action would give a smaller block for $U$. Hence,
 $U\leq L\wr T$, where $T\leq S_\ell$ is the action on the blocks.
 \begin{itemize}
 \item If $L$ has nonabelian socle, use
 Theorem~\ref{S-thm:semisimple-compression}.
-\item If $L$ is affine and $r\notin\{2,3,4,5,8,9,16\}$, use
-Theorem~\ref{S-thm:affine-local-capacity}. For $r\in\{5,8,9,16\}$,
+\item If $L$ is affine and $u\notin\{2,3,4,5,8,9,16\}$, use
+Theorem~\ref{S-thm:affine-local-capacity}. For $u\in\{5,8,9,16\}$,
 Theorem~\ref{S-thm:small-affine-capacity} covers all values of $\ell$ except
 finitely many, and these are covered by
 Theorems~\ref{S-thm:five-affine-exceptions},
 \ref{S-thm:binary-affine-exceptions}
 and~\ref{S-thm:nine-affine-exceptions}.
-\item If $r=3$, then $L$ is $C_3$ or $S_3$. These cases are covered by
+\item If $u=3$, then $L$ is $C_3$ or $S_3$. These cases are covered by
 Theorem~\ref{S-thm:prime-s3-capacity}, together with
 Proposition~\ref{S-prop:bounded-c3} for $L=C_3$ and
 Theorem~\ref{S-thm:bounded-s3} for $L=S_3$.
-\item If $r=4$, then $L$ is $A_4$ or $S_4$.
+\item If $u=4$, then $L$ is $A_4$ or $S_4$.
 Theorem~\ref{S-thm:four-local-capacity} covers all $\ell$ except finitely
 many values, all at most $3072$. For these, write
 $E=U\cap(\F_2^2)^\ell$ and $D=(U/E)\cap C_3^\ell$. If $D\ne1$, use
@@ -91,7 +91,7 @@ Theorem~\ref{S-thm:zero-ternary-capacity} covers all $\ell$ except
 $4,8,16$ (the values $\ell=2,3$ cannot occur). Use
 Theorem~\ref{S-thm:degree-sixteen-nonbinary} for $\ell=4$ and
 Theorem~\ref{S-thm:zero-ternary-small-frames} for $\ell=8,16$.
-\item If $r=2$, then $L=C_2$, so $K$ is a $2$-group and $T$ is not a
+\item If $u=2$, then $L=C_2$, so $K$ is a $2$-group and $T$ is not a
 $2$-group. Theorem~\ref{S-thm:prime-s3-capacity} covers all $\ell$ except
 $\ell\in\{2^a:1\leq a\leq8\}\cup\{3\cdot2^a:0\leq a\leq10\}$. For $\ell=2$ the
 action would be a $2$-group. The values $\ell=3,4,6$ are
@@ -117,7 +117,7 @@ Theorem~\ref{thm:parametric} applies once the sum
 been bounded. This is done in
 Proposition~\ref{S-prop:pre-e7-owner-cell-transfer} and
 Lemma~\ref{S-lem:concrete-menu-mass} (Section~\ref{S-sec:general-transfer}).
-In every case the complement $J$ is an arbitrary subgroup of $S_b$, so the
-coefficients multiply $A_b$, and no bound on $A_b$ is used. A finite sum
+In every case the complement $J$ is an arbitrary subgroup of $S_r$, so the
+coefficients multiply $A_r$, and no bound on $A_r$ is used. A finite sum
 of recurrence bounds is a recurrence bound.
 \end{proof}

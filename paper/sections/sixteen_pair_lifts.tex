@@ -298,7 +298,7 @@ The pair actions with sixteen pairs whose top is not a $2$-group give a
 recurrence bound.
 \end{theorem}
 \begin{proof}
-Here $w=32$ and $\bar w/8=4$. If $T$ preserves eight pairs,
+Here $k=32$ and $\bar k/8=4$. If $T$ preserves eight pairs,
 Lemma~\ref{lem:paired-eight} gives faithful tuples of profile $(0,0,2,4)$,
 with exponent $2\gamma_5+4\beta<4-1/32$. If $T$ is one of the twenty
 primitive affine groups of degree sixteen, Lemma~\ref{lem:small-pair-data}(iv)
@@ -308,7 +308,7 @@ and $1$. In these cases Corollary~\ref{cor:character-forward} applies.
 
 It remains to treat tops with two blocks of size eight, and tops with
 four quartets but no system of eight pairs. Put $a=51/200$ and
-$\theta=39/10$, and call $J\leq S_b$ typical if $d_2(F)\leq ab$ for every
+$\theta=39/10$, and call $J\leq S_r$ typical if $d_2(F)\leq ar$ for every
 normal subgroup $F$ of $J$ of index at most $|T|$, including $F=J$. For
 $N\lhd U$ put $Q=U/N$, $V=EN/N$ and $R=U/EN$, and fix a surjection
 $\theta':J\to R$ with kernel $F$. As in the proof of
@@ -324,11 +324,11 @@ $|\Epi(J,Q)|\leq2^{15d_2(J)}$, with exponent $15a$. All three exponents
 are less than $\theta$. As in the proof of
 Proposition~\ref{prop:uniform-eight-pair-source}, the atypical $J$ are
 counted by Lemma~\ref{lem:complete-binary-rank-tail}(i), since
-$|T|\leq2^{32}$ and $|U|\leq2^{48}$. So there are constants $A_U,B_U,k$
+$|T|\leq2^{32}$ and $|U|\leq2^{48}$. So there are constants $A_U,B_U,c$
 with
 \[
- \sum_{J\leq S_b}Z_J(U)\leq A_U2^{\theta b}s_b
- +B_U(b!)^k2^{-51br_b/200}s_{b+2r_b},
+ \sum_{J\leq S_r}Z_J(U)\leq A_U2^{\theta r}s_r
+ +B_U(r!)^c2^{-51rv_r/200}s_{r+2v_r},
 \]
 and Lemma~\ref{lem:sum-to-transfer} applies, since $\theta<4$. The
 finitely many estimates combine into one.

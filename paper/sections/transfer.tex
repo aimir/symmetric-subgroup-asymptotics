@@ -1,66 +1,66 @@
 \section{Counting by distinguished orbits}\label{sec:transfer}
 This section turns bounds for the numbers $Z_J(U)$ into the recurrence
-of Section~\ref{sec:overview}. Throughout, $U\leq S_w$ is a transitive
-group, $n=b+w$, and $J$ ranges over all subgroups of $S_b$. Write
-$\bar w=2\lfloor w/2\rfloor$ for the largest even integer at most $w$.
+of Section~\ref{sec:overview}. Throughout, $U\leq S_k$ is a transitive
+group, $n=r+k$, and $J$ ranges over all subgroups of $S_r$. Write
+$\bar k=2\lfloor k/2\rfloor$ for the largest even integer at most $k$.
 A family $\mathcal H$ of subgroups of $S_n$ is said to satisfy a
 \emph{recurrence bound} with rates $a,a'>0$ if there are nonnegative
-numbers $\eta(n)$ and $K(n,b)$, $0\leq b<n$, such that for all large $n$
+numbers $\eta(n)$ and $K(n,r)$, $0\leq r<n$, such that for all large $n$
 \begin{equation}\label{eq:transfer-estimate}
- \frac{|\mathcal H\cap\Sub(S_n)|}{L_n}\leq\eta(n)+\sum_{b<n}K(n,b)A_b,
- \qquad \eta(n)=O(2^{-an^2}),\quad\sum_{b<n}K(n,b)=O(2^{-a'n}).
+ \frac{|\mathcal H\cap\Sub(S_n)|}{L_n}\leq\eta(n)+\sum_{r<n}K(n,r)A_r,
+ \qquad \eta(n)=O(2^{-an^2}),\quad\sum_{r<n}K(n,r)=O(2^{-a'n}).
 \end{equation}
 We call $\eta$ the error term and $K$ the coefficients of the bound.
 A finite union of families satisfying recurrence bounds satisfies one.
 
 \subsection{Homomorphisms into extensions}
 \begin{lemma}\label{lem:binary-permutation-rank}
-If a finite $2$-group $P$ acts faithfully on $b$ points, then
-$d_2(P)\leq\lfloor b/2\rfloor$.
+If a finite $2$-group $P$ acts faithfully on $r$ points, then
+$d_2(P)\leq\lfloor r/2\rfloor$.
 \end{lemma}
 
 \begin{proof}
-Induct on $b$. The cases $b\leq1$ are trivial. If the action is
-intransitive, let $O$ be an orbit of size $a<b$. The image of $P$ in
+Induct on $r$. The cases $r\leq1$ are trivial. If the action is
+intransitive, let $O$ be an orbit of size $a<r$. The image of $P$ in
 $\Sym(O)$ acts faithfully on $O$, and the kernel of $P\to\Sym(O)$ acts
-faithfully on the other $b-a$ points. Since $d_2$ is subadditive on
-extensions, $d_2(P)\leq\lfloor a/2\rfloor+\lfloor(b-a)/2\rfloor$.
+faithfully on the other $r-a$ points. Since $d_2$ is subadditive on
+extensions, $d_2(P)\leq\lfloor a/2\rfloor+\lfloor(r-a)/2\rfloor$.
 
-If the action is transitive and $b>1$, let $z$ be an involution in the
+If the action is transitive and $r>1$, let $z$ be an involution in the
 centre of $P$. The set of points fixed by $z$ is $P$-invariant, and it is
 not the whole set since $z\neq1$ acts faithfully, so by transitivity it
 is empty. So the orbits of $z$ have size two, and since $z$ is central, $P$
-permutes them: $P$ preserves a system of $b/2$ blocks of size two. Let
+permutes them: $P$ preserves a system of $r/2$ blocks of size two. Let
 $Q$ be the action of $P$ on the blocks
-and $K$ its kernel. Then $K$ is a $P$-invariant subspace of $\F_2^{b/2}$,
+and $K$ its kernel. Then $K$ is a $P$-invariant subspace of $\F_2^{r/2}$,
 and
 \[
  d_2(P)\leq d_2(Q)+\dim\Hom(K,\F_2)^P.
 \]
-If $b=2$ then $\dim K\leq1$ and $Q=1$. Otherwise, $Q$ is a nontrivial
+If $r=2$ then $\dim K\leq1$ and $Q=1$. Otherwise, $Q$ is a nontrivial
 transitive $2$-group, so it has a central involution, which acts without
 fixed points on the blocks. Let $g\in P$ map to it. Every $P$-invariant
 linear form on $K$ vanishes on $(g-1)K$, so
 \[
  \dim\Hom(K,\F_2)^P\leq\dim K/(g-1)K=\dim\ker\bigl((g-1)|_K\bigr)
- \leq\dim\ker\bigl((g-1)|_{\F_2^{b/2}}\bigr)=b/4.
+ \leq\dim\ker\bigl((g-1)|_{\F_2^{r/2}}\bigr)=r/4.
 \]
-By induction, $d_2(Q)\leq\lfloor b/4\rfloor$, so $d_2(P)\leq b/2$.
+By induction, $d_2(Q)\leq\lfloor r/4\rfloor$, so $d_2(P)\leq r/2$.
 \end{proof}
 
 For an extension $1\to A\to Q\to B\to1$ with $A$ elementary abelian of
 exponent $p$, regarded as an $\F_pB$-module, put
 \[
- r(A)=\max_X\frac{m_X(A)}{\dim_{\End_BX}X},\qquad r(0)=0,
+ \mu(A)=\max_X\frac{m_X(A)}{\dim_{\End_BX}X},\qquad \mu(0)=0,
 \]
 where $X$ runs over the simple $\F_pB$-modules.
 
 \begin{lemma}\label{lem:cocycle}
-Let $1\to A\to Q\to B\to1$ be as above, let $J\leq S_b$, and fix an
+Let $1\to A\to Q\to B\to1$ be as above, let $J\leq S_r$, and fix an
 epimorphism $\beta:J\to B$. The number of epimorphisms $J\to Q$ lifting
 $\beta$ is at most
 \begin{equation}\label{eq:cocycle}
- |A|\,|H^1(B,A)|\,p^{r(A)b/p}.
+ |A|\,|H^1(B,A)|\,p^{\mu(A)r/p}.
 \end{equation}
 \end{lemma}
 
@@ -79,10 +79,10 @@ $p$-group quotient of $F$. Hence, restriction embeds $\Hom(F,A)^J$ into
 $\Hom_D(W,A)$, where $W=P/\Phi(P)$. Filtering $W$ by a composition
 series of $\F_pD$-modules gives
 \[
- \dim\Hom_D(W,A)\leq\sum_X[W:X]\,m_X(A)\dim\End_DX\leq r(A)\dim W,
+ \dim\Hom_D(W,A)\leq\sum_X[W:X]\,m_X(A)\dim\End_DX\leq \mu(A)\dim W,
 \]
 where only simple modules inflated from $B$ contribute. Finally,
-$\dim W\leq b/p$ by the theorem of Kov\'acs and Praeger.
+$\dim W\leq r/p$ by the theorem of Kov\'acs and Praeger.
 \end{proof}
 
 \subsection{Moment bounds}
@@ -90,7 +90,7 @@ $\dim W\leq b/p$ by the theorem of Kov\'acs and Praeger.
 Let $R$ be a finite group with a faithful permutation representation of
 degree $v$. Then for every $q\geq1$
 \[
- \sum_{J\leq S_b}Z_J(R)^q\leq s_{b+qv}.
+ \sum_{J\leq S_r}Z_J(R)^q\leq s_{r+qv}.
 \]
 \end{lemma}
 
@@ -98,11 +98,11 @@ degree $v$. Then for every $q\geq1$
 $Z_J(R)$ is the number of subdirect products of $R\times J$. Given $q$
 of them, $H_1,\ldots,H_q$, consider the fibre product
 \[
- \{(r_1,\ldots,r_q,j)\in R^q\times J:(r_i,j)\in H_i\text{ for all }i\},
+ \{(x_1,\ldots,x_q,j)\in R^q\times J:(x_i,j)\in H_i\text{ for all }i\},
 \]
-a subgroup of $S_{b+qv}$. Its projection to the last $b$ points is $J$,
+a subgroup of $S_{r+qv}$. Its projection to the last $r$ points is $J$,
 and its projection to the $i^{\mathrm{th}}$ copy of $R$ together with $J$ is $H_i$.
-Hence, the map from $(J,H_1,\ldots,H_q)$ to subgroups of $S_{b+qv}$ is
+Hence, the map from $(J,H_1,\ldots,H_q)$ to subgroups of $S_{r+qv}$ is
 injective.
 \end{proof}
 
@@ -111,13 +111,13 @@ Let $1\to A\to Q\to B\to1$ with $A$ an elementary abelian $2$-group,
 and let $C\leq A^B$, $c=\dim C$. Suppose that $T\leq S_\ell$ is a group
 with an epimorphism $\pi:T\to B$. Put
 \[
- D_C=|A/C|\,|H^1(B,A/C)|,\qquad \lambda=\tfrac12r(A/C),\qquad
+ D_C=|A/C|\,|H^1(B,A/C)|,\qquad \lambda=\tfrac12\mu(A/C),\qquad
  v=\ell+2c,\qquad \Phi(J)=|\Epi(J,B)|\,2^{c\,d_2(J)}.
 \]
-Then for every $b$, every $J\leq S_b$ and every $q\geq1$,
+Then for every $r$, every $J\leq S_r$ and every $q\geq1$,
 \begin{equation}\label{eq:prefix}
- |\Epi(J,Q)|\leq D_C\,2^{\lambda b}\,\Phi(J),\qquad
- \sum_{J\leq S_b}\Phi(J)^q\leq s_{b+qv}.
+ |\Epi(J,Q)|\leq D_C\,2^{\lambda r}\,\Phi(J),\qquad
+ \sum_{J\leq S_r}\Phi(J)^q\leq s_{r+qv}.
 \end{equation}
 \end{proposition}
 
@@ -136,16 +136,16 @@ choice by the subgroup
  \bigl\{(t_1,e_1,\ldots,t_q,e_q,j):\pi(t_i)=\beta_i(j),\
  e_i=\chi_i(j)\text{ for all }i\bigr\}\leq(T\times C_2^c)^q\times J,
 \]
-of $S_{b+qv}$. Its projections recover $J$ and all $\beta_i,\chi_i$, so
+of $S_{r+qv}$. Its projections recover $J$ and all $\beta_i,\chi_i$, so
 the encoding is injective.
 \end{proof}
 
 \begin{proposition}\label{prop:target-order-fusion}
 Let $Q$ be a $2$-group of order $2^a$. For every finite group $J$ and
-all $b,q\geq0$,
+all $r,q\geq0$,
 \[
  |\Hom(J,Q)|\leq2^{a\,d_2(J)},\qquad
- \sum_{J\leq S_b}\bigl(2^{a\,d_2(J)}\bigr)^q\leq s_{b+2aq}.
+ \sum_{J\leq S_r}\bigl(2^{a\,d_2(J)}\bigr)^q\leq s_{r+2aq}.
 \]
 \end{proposition}
 
@@ -154,7 +154,7 @@ Let $C\leq Z(Q)$ have order two. The lifts of a homomorphism
 $J\to Q/C$ to $Q$ are none or a torsor under $\Hom(J,C)$, which has
 $2^{d_2(J)}$ elements, and induction on $a$ gives the first inequality. For
 the second, encode $aq$ homomorphisms $J\to C_2$ as one subgroup of
-$S_{b+2aq}$, realizing each $C_2$ on a new pair of points, as in the
+$S_{r+2aq}$, realizing each $C_2$ on a new pair of points, as in the
 proof of Proposition~\ref{prop:prefix}.
 \end{proof}
 
@@ -167,14 +167,14 @@ that act trivially outside $O$. It is normal in $U$, and we call it the
 \emph{Goursat kernel} of the orbit.
 
 \begin{theorem}\label{thm:fusion}
-Fix a finite list of pairs $(U,N)$ with $U\leq S_w$ transitive, $w$
+Fix a finite list of pairs $(U,N)$ with $U\leq S_k$ transitive, $k$
 even, and $N\lhd U$. Suppose that for each pair there are constants
 $D,v,\lambda\geq0$ and a function $\Phi\geq0$ on finite groups such that,
-for all $b$ and all $J\leq S_b$,
+for all $r$ and all $J\leq S_r$,
 \[
- |\Epi(J,U/N)|\leq D\,2^{\lambda b}\,\Phi(J),\qquad
- \sum_{J\leq S_b}\Phi(J)^q\leq s_{b+qv}\quad(q\geq1),\qquad
- g=w-v-8\lambda>0.
+ |\Epi(J,U/N)|\leq D\,2^{\lambda r}\,\Phi(J),\qquad
+ \sum_{J\leq S_r}\Phi(J)^q\leq s_{r+qv}\quad(q\geq1),\qquad
+ g=k-v-8\lambda>0.
 \]
 Then the family of subgroups of $S_n$ that have an orbit of some type
 $U$ in the list, with Goursat kernel one of the listed $N$, satisfies a
@@ -186,40 +186,40 @@ Replacing the listed kernels of each $U$ by their orbit under $N(U)$
 changes nothing: an isomorphism of quotients transports the hypotheses.
 By~\eqref{eq:pointing}, the normalized size of the family is at most
 \[
- \sum_{(U,N)}\frac{n!}{b!\,|N(U)|\,L_n}\sum_{J\leq S_b}|\Epi(J,U/N)|,
- \qquad b=n-w.
+ \sum_{(U,N)}\frac{n!}{r!\,|N(U)|\,L_n}\sum_{J\leq S_r}|\Epi(J,U/N)|,
+ \qquad r=n-k.
 \]
 Fix a pair and put $e=g/16$ and $\alpha=v/8+e$. Split the sum over $J$
-according to whether $\Phi(J)\leq2^{\alpha b}$.
+according to whether $\Phi(J)\leq2^{\alpha r}$.
 
-If $v=0$, then $\sum_J\Phi(J)^q\leq s_b$ for all $q$ forces
+If $v=0$, then $\sum_J\Phi(J)^q\leq s_r$ for all $q$ forces
 $\Phi(J)\leq1$, so only the first part occurs. Otherwise, for the
-groups $J$ with $\Phi(J)>2^{\alpha b}$ and any $q\geq1$,
+groups $J$ with $\Phi(J)>2^{\alpha r}$ and any $q\geq1$,
 \[
- \sum_{J:\,\Phi(J)>2^{\alpha b}}|\Epi(J,U/N)|
- \leq D\,2^{\lambda b-(q-1)\alpha b}\,s_{b+qv}.
+ \sum_{J:\,\Phi(J)>2^{\alpha r}}|\Epi(J,U/N)|
+ \leq D\,2^{\lambda r-(q-1)\alpha r}\,s_{r+qv}.
 \]
-Choose $q=\max(1,\lceil q_*\rceil)$ with $q_*=8eb/v^2$. A direct
-expansion, using $\lambda=(w-v-16e)/8$, gives the identity
+Choose $q=\max(1,\lceil q_*\rceil)$ with $q_*=8er/v^2$. A direct
+expansion, using $\lambda=(k-v-16e)/8$, gives the identity
 \begin{equation}\label{eq:hot-square}
- \frac{(b+qv)^2}{16}-(q-1)\alpha b+\lambda b-\frac{(b+w)^2}{16}
- =-\frac{4e^2b^2}{v^2}-eb-\frac{w^2}{16}+\frac{v^2}{16}(q-q_*)^2,
+ \frac{(r+qv)^2}{16}-(q-1)\alpha r+\lambda r-\frac{(r+k)^2}{16}
+ =-\frac{4e^2r^2}{v^2}-er-\frac{k^2}{16}+\frac{v^2}{16}(q-q_*)^2,
 \end{equation}
-whose right-hand side is at most $-4e^2b^2/v^2+v^2/16$. Since
-$c_m\geq1/(2^mm!)$ for $m=\lfloor n/2\rfloor\leq b$ and
+whose right-hand side is at most $-4e^2r^2/v^2+v^2/16$. Since
+$c_m\geq1/(2^mm!)$ for $m=\lfloor n/2\rfloor\leq r$ and
 $G_m\geq2^{m^2/4-1/4}$, we have
-$n!/(b!\,L_n)\leq2^{-n^2/16+5n/8+1/4}$. Together with~\eqref{eq:coarse}
-for $s_{b+qv}$, this shows that these groups contribute
+$n!/(r!\,L_n)\leq2^{-n^2/16+5n/8+1/4}$. Together with~\eqref{eq:coarse}
+for $s_{r+qv}$, this shows that these groups contribute
 $2^{-\Omega(n^2)}$ to the error term.
 
-For the groups $J$ with $\Phi(J)\leq2^{\alpha b}$ we have
-$|\Epi(J,U/N)|\leq D\,2^{(w/8-e)b}$, so by~\eqref{eq:delta} they
+For the groups $J$ with $\Phi(J)\leq2^{\alpha r}$ we have
+$|\Epi(J,U/N)|\leq D\,2^{(k/8-e)r}$, so by~\eqref{eq:delta} they
 contribute at most
 \[
- K(n,b)=\Delta(n,b)\,\frac{D}{|N(U)|}\,2^{(w/8-g/16)b}
+ K(n,r)=\Delta(n,r)\,\frac{D}{|N(U)|}\,2^{(k/8-g/16)r}
 \]
-times $A_b$. By Lemma~\ref{lem:uniform-delta}, $\log(K(n,b))\leq
--gb/16+O(\log(n+2))$. Summing over the finite list proves the theorem.
+times $A_r$. By Lemma~\ref{lem:uniform-delta}, $\log(K(n,r))\leq
+-gr/16+O(\log(n+2))$. Summing over the finite list proves the theorem.
 \end{proof}
 
 When only the first moment is available, the same argument gives a
@@ -227,9 +227,9 @@ recurrence bound with zero error term, provided the degree drops.
 
 \begin{proposition}\label{prop:direct-first-moment-fusion}
 In Theorem~\ref{thm:fusion}, replace the moment hypothesis by
-$\sum_{J\leq S_b}\Phi(J)\leq s_{b+v}$ with $v$ even and $v<w$, and keep
-$g=w-v-8\lambda>0$. Then the family satisfies a recurrence bound with
-$\eta=0$ and with coefficients $K(n,m)$ supported on $m=n-w+v$. The same
+$\sum_{J\leq S_r}\Phi(J)\leq s_{r+v}$ with $v$ even and $v<k$, and keep
+$g=k-v-8\lambda>0$. Then the family satisfies a recurrence bound with
+$\eta=0$ and with coefficients $K(n,m)$ supported on $m=n-k+v$. The same
 holds for every subfamily.
 \end{proposition}
 
@@ -237,44 +237,44 @@ holds for every subfamily.
 By~\eqref{eq:pointing} and the first moment, the normalized number of
 subgroups with an orbit of type $U$ and Goursat kernel $N$ is at most
 \[
- \frac{n!}{b!\,|N(U)|\,L_n}\,D\,2^{\lambda b}\,s_m
- =\frac{D}{|N(U)|}\,\frac{m!}{b!}\,2^{\lambda b}\,\Delta(n,m)\,A_m,
- \qquad b=n-w,\ m=b+v.
+ \frac{n!}{r!\,|N(U)|\,L_n}\,D\,2^{\lambda r}\,s_m
+ =\frac{D}{|N(U)|}\,\frac{m!}{r!}\,2^{\lambda r}\,\Delta(n,m)\,A_m,
+ \qquad r=n-k,\ m=r+v.
 \]
-Write $w-v=2k$. By Lemma~\ref{lem:uniform-delta},
-$\log(\Delta(n,m))\leq-km/4-k^2/4+O(\log(n))$, and $m!/b!\leq m^v$. Since
-$\lambda-k/4=-g/8$ and $m\geq b$, the coefficient is at most
-$C(n+1)^{O(1)}2^{-gb/8}$. Summing over the finite list proves the claim.
+Write $k-v=2h$. By Lemma~\ref{lem:uniform-delta},
+$\log(\Delta(n,m))\leq-hm/4-h^2/4+O(\log(n))$, and $m!/r!\leq m^v$. Since
+$\lambda-h/4=-g/8$ and $m\geq r$, the coefficient is at most
+$C(n+1)^{O(1)}2^{-gr/8}$. Summing over the finite list proves the claim.
 \end{proof}
 
 For a group $R$ with a faithful action, the following variant compares
 $Z_J(U)$ with $Z_J(R)$ instead of a single quotient.
 
 \begin{theorem}\label{thm:finite-comparator}
-Fix a finite list of transitive actions $U$ of degrees $w$. Suppose that
+Fix a finite list of transitive actions $U$ of degrees $k$. Suppose that
 each $U$ has a finite group $R_U$ with a faithful action of degree
-$v$, where $0<v<\bar w$, and constants $B>0$, $C\geq0$ and
-$\eta<\bar w/8$ such that, for all $J\leq S_b$,
+$v$, where $0<v<\bar k$, and constants $B>0$, $C\geq0$ and
+$\eta<\bar k/8$ such that, for all $J\leq S_r$,
 \[
- Z_J(U)\leq B\,Z_J(R_U)+C\,2^{\eta b}.
+ Z_J(U)\leq B\,Z_J(R_U)+C\,2^{\eta r}.
 \]
 Then the family of subgroups having an orbit of one of these types
 satisfies a recurrence bound.
 \end{theorem}
 
 \begin{proof}
-Put $\alpha=(v+\bar w)/16$, $e=(\bar w-v)/16$ and
-$\chi=\bar w/8-\max(\alpha,\eta)>0$, and split according to whether
-$Z_J(R_U)\leq2^{\alpha b}$. In the first case, the contribution is at most
-$\Delta(n,b)(B2^{\alpha b}+C2^{\eta b})A_b/|N(U)|$, and
+Put $\alpha=(v+\bar k)/16$, $e=(\bar k-v)/16$ and
+$\chi=\bar k/8-\max(\alpha,\eta)>0$, and split according to whether
+$Z_J(R_U)\leq2^{\alpha r}$. In the first case, the contribution is at most
+$\Delta(n,r)(B2^{\alpha r}+C2^{\eta r})A_r/|N(U)|$, and
 Lemma~\ref{lem:uniform-delta} gives an exponentially small coefficient.
 In the second case, put $d=\max(\eta-\alpha,0)$. Then
-$Z_J(U)\leq(B+C)2^{db}Z_J(R_U)$. Apply Lemma~\ref{lem:quotient-moment}
-with $q=\max(1,\lceil q_*\rceil)$, $q_*=8eb/v^2$. As
+$Z_J(U)\leq(B+C)2^{dr}Z_J(R_U)$. Apply Lemma~\ref{lem:quotient-moment}
+with $q=\max(1,\lceil q_*\rceil)$, $q_*=8er/v^2$. As
 in~\eqref{eq:hot-square}, the resulting exponent is
 \[
- \frac{(b+qv)^2}{16}-(q-1)\alpha b+db-\frac{(b+w)^2}{16}
- =-\frac{4e^2b^2}{v^2}-\chi b-\frac{(w-\bar w)b}{8}-\frac{w^2}{16}
+ \frac{(r+qv)^2}{16}-(q-1)\alpha r+dr-\frac{(r+k)^2}{16}
+ =-\frac{4e^2r^2}{v^2}-\chi r-\frac{(k-\bar k)r}{8}-\frac{k^2}{16}
   +\frac{v^2}{16}(q-q_*)^2,
 \]
 which is $-\Omega(n^2)$, while~\eqref{eq:coarse} and the factorials cost
@@ -282,79 +282,79 @@ $O(n^{3/2}+n\log(n))$.
 \end{proof}
 
 For actions of unbounded degree we need uniform versions of these
-arguments. For each $w$, let $\Sigma_w$ be a finite index set. Each
-$\sigma\in\Sigma_w$ comes with a transitive group $U_\sigma\leq S_w$, a
+arguments. For each $k$, let $\Sigma_k$ be a finite index set. Each
+$\sigma\in\Sigma_k$ comes with a transitive group $U_\sigma\leq S_k$, a
 family $\mathcal H_\sigma$ of subgroups, invariant under conjugation in
 the symmetric groups and each having an orbit with action $U_\sigma$, a
 finite group $R_\sigma$ with a faithful action of degree $v_\sigma$, and a
-number $\eta_\sigma\geq0$. For $J\leq S_b$ let $Z_{J,\sigma}$ be the
+number $\eta_\sigma\geq0$. For $J\leq S_r$ let $Z_{J,\sigma}$ be the
 number of subgroups in $\mathcal H_\sigma$ with a given orbit $O$ of size
-$w$, action $U_\sigma$ on $O$, and action $J$ on the complement of $O$.
+$k$, action $U_\sigma$ on $O$, and action $J$ on the complement of $O$.
 
 \begin{theorem}\label{thm:parametric}
-Fix $w_0\geq3$ and $0<\rho\leq1/8$. With the notation above, suppose
-that for all $w\geq w_0$ and $\sigma\in\Sigma_w$
+Fix $k_0\geq3$ and $0<\rho\leq1/8$. With the notation above, suppose
+that for all $k\geq k_0$ and $\sigma\in\Sigma_k$
 \begin{equation}\label{eq:parametric-fibre}
- \frac{\bar w-v_\sigma}{8}-\eta_\sigma\geq\rho w,\qquad
- Z_{J,\sigma}\leq D_\sigma(b)\,2^{\eta_\sigma b}\,Z_J(R_\sigma)
- \quad(J\leq S_b),
+ \frac{\bar k-v_\sigma}{8}-\eta_\sigma\geq\rho k,\qquad
+ Z_{J,\sigma}\leq D_\sigma(r)\,2^{\eta_\sigma r}\,Z_J(R_\sigma)
+ \quad(J\leq S_r),
 \end{equation}
-with $D_\sigma(b)\geq0$, and that for every $\gamma>0$, for all large $n$
-and all $w_0\leq w\leq n$,
+with $D_\sigma(r)\geq0$, and that for every $\gamma>0$, for all large $n$
+and all $k_0\leq k\leq n$,
 \begin{equation}\label{eq:parametric-menu-mass}
- \sum_{\sigma\in\Sigma_w}\frac{D_\sigma(n-w)}{|N(U_\sigma)|}
- \leq2^{\gamma wn}.
+ \sum_{\sigma\in\Sigma_k}\frac{D_\sigma(n-k)}{|N(U_\sigma)|}
+ \leq2^{\gamma kn}.
 \end{equation}
 Then the union of the families $\mathcal H_\sigma$ satisfies a recurrence
 bound with, for all large $n$,
 \begin{equation}\label{eq:parametric-rates}
- K(n,n-w)\leq2^{-\rho wn/8},\qquad
- \sum_bK(n,b)\leq2\cdot2^{-\rho w_0n/8},\qquad
+ K(n,n-k)\leq2^{-\rho kn/8},\qquad
+ \sum_rK(n,r)\leq2\cdot2^{-\rho k_0n/8},\qquad
  \eta(n)\leq2^{-\rho^2n^2/8}.
 \end{equation}
 \end{theorem}
 
 \begin{proof}
-Fix $\sigma\in\Sigma_w$ and drop the index $\sigma$. Adding fixed points
+Fix $\sigma\in\Sigma_k$ and drop the index $\sigma$. Adding fixed points
 to the action of $R$ preserves the moment bound of
 Lemma~\ref{lem:quotient-moment}, since $s_n$ is increasing, so we may
-replace $v$ by $v'=\max(v,\lfloor4\rho\bar w\rfloor)$. Put
+replace $v$ by $v'=\max(v,\lfloor4\rho\bar k\rfloor)$. Put
 \[
- \delta=\frac{\bar w-v'}{8}-\eta,\qquad \alpha=\frac{v'}{8}+\frac\delta2.
+ \delta=\frac{\bar k-v'}{8}-\eta,\qquad \alpha=\frac{v'}{8}+\frac\delta2.
 \]
-The hypothesis gives $v\leq\bar w-8\rho w$, and with
-$\lfloor4\rho\bar w\rfloor\leq4\rho w$ and $\rho\leq1/8$ this implies
-$v'\leq(1-4\rho)w$ and $\delta\geq\rho w/2$. Moreover, $\eta+\alpha=\bar w/8-\delta/2$.
-If $R\neq1$ then $v'\geq\rho w$: either $\rho w\leq1<2\leq v$, or
-$\lfloor4\rho\bar w\rfloor\geq4\rho w-4\rho-1>\rho w$.
+The hypothesis gives $v\leq\bar k-8\rho k$, and with
+$\lfloor4\rho\bar k\rfloor\leq4\rho k$ and $\rho\leq1/8$ this implies
+$v'\leq(1-4\rho)k$ and $\delta\geq\rho k/2$. Moreover, $\eta+\alpha=\bar k/8-\delta/2$.
+If $R\neq1$ then $v'\geq\rho k$: either $\rho k\leq1<2\leq v$, or
+$\lfloor4\rho\bar k\rfloor\geq4\rho k-4\rho-1>\rho k$.
 
-Split according to whether $Z_J(R)\leq2^{\alpha b}$. The first part gives
+Split according to whether $Z_J(R)\leq2^{\alpha r}$. The first part gives
 the coefficient
 \[
- K(n,b)=\Delta(n,b)\sum_{\sigma\in\Sigma_w}
- \frac{D_\sigma(b)}{|N(U_\sigma)|}2^{(\bar w/8-\delta/2)b},\qquad w=n-b.
+ K(n,r)=\Delta(n,r)\sum_{\sigma\in\Sigma_k}
+ \frac{D_\sigma(r)}{|N(U_\sigma)|}2^{(\bar k/8-\delta/2)r},\qquad k=n-r.
 \]
-By Lemma~\ref{lem:uniform-delta} and $\delta\geq\rho w/2$, the logarithm of
-each summand is at most $-\rho wb/4-w^2/16+O(w\log(n))$, and
-$-\rho wb/4-w^2/16\leq-\rho wn/4-w^2/32$ because $\rho\leq1/8$.
+By Lemma~\ref{lem:uniform-delta} and $\delta\geq\rho k/2$, the logarithm of
+each summand is at most $-\rho kr/4-k^2/16+O(k\log(n))$, and
+$-\rho kr/4-k^2/16\leq-\rho kn/4-k^2/32$ because $\rho\leq1/8$.
 Taking $\gamma=\rho/16$ in~\eqref{eq:parametric-menu-mass} gives the first
-bound in~\eqref{eq:parametric-rates}, and summing over $w\geq w_0$ the second.
+bound in~\eqref{eq:parametric-rates}, and summing over $k\geq k_0$ the second.
 
 For the second part we may assume $R\ne1$. Let $q=\max(1,\lceil q_*\rceil)$
-with $q_*=4\delta b/v'^2$, and $M=b+qv'$. Lemma~\ref{lem:quotient-moment}
-gives $\sum_JZ_J(R)\leq2^{-(q-1)\alpha b}s_M$ over these $J$, and the
+with $q_*=4\delta r/v'^2$, and $M=r+qv'$. Lemma~\ref{lem:quotient-moment}
+gives $\sum_JZ_J(R)\leq2^{-(q-1)\alpha r}s_M$ over these $J$, and the
 main exponent is
 \begin{align*}
- \frac{M^2}{16}-(q-1)\alpha b+\eta b-\frac{n^2}{16}
- &=-\frac{\delta^2b^2}{v'^2}+\Bigl(\eta+\alpha-\frac w8\Bigr)b
-   -\frac{w^2}{16}+\frac{v'^2}{16}(q-q_*)^2\\
- &\leq-\frac{\rho^2b^2}{4}-\frac{\rho wb}{4}-\Bigl(\frac\rho2-\rho^2\Bigr)w^2
+ \frac{M^2}{16}-(q-1)\alpha r+\eta r-\frac{n^2}{16}
+ &=-\frac{\delta^2r^2}{v'^2}+\Bigl(\eta+\alpha-\frac k8\Bigr)r
+   -\frac{k^2}{16}+\frac{v'^2}{16}(q-q_*)^2\\
+ &\leq-\frac{\rho^2r^2}{4}-\frac{\rho kr}{4}-\Bigl(\frac\rho2-\rho^2\Bigr)k^2
  \leq-\frac{\rho^2n^2}{4},
 \end{align*}
-using $\delta\geq\rho w/2$, $v'\leq(1-4\rho)w$, $0\leq q-q_*\leq1$ and
-$\rho\leq1/8$. Since $M\leq(1+1/(2\rho))b+w$, the error
+using $\delta\geq\rho k/2$, $v'\leq(1-4\rho)k$, $0\leq q-q_*\leq1$ and
+$\rho\leq1/8$. Since $M\leq(1+1/(2\rho))r+k$, the error
 in~\eqref{eq:coarse} is $O_\rho(n^{3/2})$, and the normalization
-$n!/(b!\,L_n)\leq2^{-n^2/16+O(n\log(n))}$ costs $O(n\log(n))$.
+$n!/(r!\,L_n)\leq2^{-n^2/16+O(n\log(n))}$ costs $O(n\log(n))$.
 Taking $\gamma=\rho^2/16$ in~\eqref{eq:parametric-menu-mass} and summing
-over at most $n$ values of $w$ proves the last bound.
+over at most $n$ values of $k$ proves the last bound.
 \end{proof}

@@ -23,11 +23,11 @@ demand} of a homogeneous module $X^m$; by the next theorem it is the number
 of general characters a faithful tuple needs on $X^m$.
 
 \begin{theorem}[Existence of faithful character tuples]\label{thm:character-feasibility}
-A faithful tuple with $r$ entries that are linear characters of $2$-power
+A faithful tuple with $q$ entries that are linear characters of $2$-power
 order, $l$ entries that are linear characters, and $t$ \emph{general}
 entries, which may be any irreducible characters, exists if and only if
 \begin{equation}\label{eq:character-feasibility}
- t\geq T,\qquad l+t\geq M_o,\qquad r+l+t\geq m_2.
+ t\geq T,\qquad l+t\geq M_o,\qquad q+l+t\geq m_2.
 \end{equation}
 The trivial group permits the empty tuple.
 \end{theorem}
@@ -57,7 +57,7 @@ For sufficiency, choose bases of each central $p$-socle adapted to its
 derived-central subspace. Assign its first $f_p$ dual coordinates to
 the general entries, and as many remaining coordinates as those entries
 can hold. At odd $p$, put the remaining coordinates in the $l$ linear
-entries; at $p=2$, use the $r+l$ linear entries. The inequalities guarantee
+entries; at $p=2$, use the $q+l$ linear entries. The inequalities guarantee
 room. The functionals assigned to linear entries vanish on the entire
 intersection of the abelian socle with $Q'$. They extend first to its
 image in $Q^{\rm ab}$ and then to complex linear characters of
@@ -89,47 +89,47 @@ The resulting tuple is faithful on $Q$.
 For the counting bounds below, the cheapest feasible profile is
 \begin{equation}\label{eq:cheapest-character-profile}
  t=T,\qquad l=\max(M_o-T,0),\qquad
- r=\max(m_2-\max(M_o,T),0).
+ q=\max(m_2-\max(M_o,T),0).
 \end{equation}
 Indeed, replacing a linear entry by a general one increases
 its coefficient from $(\log(3))/3$ to $(\log(5))/3$, and replacing a
 entry for a linear character of $2$-power order by either type also
 increases its coefficient.
-For fixed $t$ choose the least feasible $l$ and then the least $r$;
+For fixed $t$ choose the least feasible $l$ and then the least $q$;
 increasing $t$ cannot improve that cost.
 
 \subsection{Counting kernels}
 \begin{proposition}\label{prop:character-count}
-If $Q$ has a specified faithful tuple with profile $(r,l,t)$, then
-for every $J\leq S_b$,
+If $Q$ has a specified faithful tuple with profile $(q,l,t)$, then
+for every $J\leq S_r$,
 \begin{equation}\label{eq:character-count}
- |\Epi(J,Q)|\leq|\Aut Q|\,2^{rb/2}3^{lb/3}5^{tb/3}.
+ |\Epi(J,Q)|\leq|\Aut Q|\,2^{qr/2}3^{lr/3}5^{tr/3}.
 \end{equation}
 \end{proposition}
 \begin{proof}
 For each onto kernel choose one epimorphism and inflate the fixed
 tuple. Its joint kernel is that original kernel, so distinct kernels
 give distinct ordered tuples of characters of the same $J$.
-There are at most $2^{b/2}$ linear characters of $2$-power order: a Sylow
+There are at most $2^{r/2}$ linear characters of $2$-power order: a Sylow
 $2$-subgroup of $J$ maps onto the $2$-component of $J^{\rm ab}$,
-and its abelianization has order at most $2^{b/2}$.
-The total number of linear characters is $|J^{\rm ab}|\leq3^{b/3}$
+and its abelianization has order at most $2^{r/2}$.
+The total number of linear characters is $|J^{\rm ab}|\leq3^{r/3}$
 by \cite[Theorem 2.8]{RoneyDougalTracey2025} (with the perfect case
 immediate). The number of all irreducibles is
-$k(J)\leq5^{b/3}$ by \cite[Theorem 1.1]{GaronziMaroti2015}, including
-$b\leq3$ by direct inspection. Enlarge the joint tuple set to the
+$k(J)\leq5^{r/3}$ by \cite[Theorem 1.1]{GaronziMaroti2015}, including
+$r\leq3$ by direct inspection. Enlarge the joint tuple set to the
 product of these three lists. Finally, each onto kernel has exactly
 $|\Aut Q|$ maps.
 \end{proof}
 
 \begin{proposition}[Counting epimorphisms with anchors]\label{prop:anchor-count}
-In a specified faithful tuple of profile $(r,l,t)$ choose an anchor
+In a specified faithful tuple of profile $(q,l,t)$ choose an anchor
 subtuple whose joint kernel $K$ is a $p$-group. Let $u$ be the number
 of general entries among the anchors, $g=t-u$, and $d=[Q:O_p(Q)]$.
 Then
 \begin{equation}\label{eq:anchor-count}
  |\Epi(J,Q)|\leq|\Aut Q|d^g
-        2^{rb/2}3^{lb/3}5^{ub/3}(38/25)^{gb}.
+        2^{qr/2}3^{lr/3}5^{ur/3}(38/25)^{gr}.
 \end{equation}
 If $Q$ itself is a $p$-group the empty anchor is allowed, with
 $u=0,d=1$.
@@ -143,7 +143,7 @@ Each remaining general character, restricted to $F$, has constituents
 with $p$-group image. All such constituents factor through the canonical
 maximal $p$-quotient of $F$. An Sylow $p$-subgroup $P\leq F$
 maps onto that quotient, so its irreducible list has size at most
-$k(P)\leq(38/25)^b$ by the nilpotent class bound
+$k(P)\leq(38/25)^r$ by the nilpotent class bound
 \cite[Theorem 1.5]{Maroti2005Classes}. No faithful degree is assigned
 to the abstract quotient. Frobenius reciprocity bounds the number of
 irreducibles of $J$ above a fixed constituent by $[J:F]=d$:
@@ -159,8 +159,8 @@ For a $p$-group target $F=J$ is already known and no anchor is needed.
 \begin{corollary}[Finite lists of actions]\label{cor:character-forward}
 Fix a finite list of transitive actions $U$. For each $N\lhd U$ choose a
 faithful tuple of characters of $U/N$, with or without an anchor, whose
-coefficient of $b$ in \eqref{eq:character-count} or
-\eqref{eq:anchor-count} is at most $\bar w/8-\delta$, where $w=\deg U$
+coefficient of $r$ in \eqref{eq:character-count} or
+\eqref{eq:anchor-count} is at most $\bar k/8-\delta$, where $k=\deg U$
 and $\delta>0$ is common to the list. Then the subgroups having an orbit
 with one of these actions satisfy a recurrence bound with zero error
 term.
@@ -168,10 +168,10 @@ term.
 \begin{proof}
 Sum the chosen bounds over the normal subgroups of each $U$,
 using~\eqref{M-eq:Z}. Their constants have a finite sum $D_U$, so
-$Z_J(U)\leq D_U2^{(\bar w/8-\delta)b}$. Distinguishing an orbit gives the
+$Z_J(U)\leq D_U2^{(\bar k/8-\delta)r}$. Distinguishing an orbit gives the
 coefficient
-$\Delta(n,b)\sum_{\deg U=n-b}D_U2^{(\bar w/8-\delta)b}/|N(U)|$.
+$\Delta(n,r)\sum_{\deg U=n-r}D_U2^{(\bar k/8-\delta)r}/|N(U)|$.
 By Lemma~\ref{M-lem:uniform-delta} its logarithm is at most
-$-\delta b+O_W(\log(n+2))$, and $b\geq n-W$ for a fixed width cap
+$-\delta r+O_W(\log(n+2))$, and $r\geq n-W$ for a fixed width cap
 $W$. So the coefficients are exponentially small.
 \end{proof}

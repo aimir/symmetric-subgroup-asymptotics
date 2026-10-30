@@ -33,7 +33,7 @@ We need a bound for epimorphisms onto such groups. If $X=W\rtimes S$,
 where $S$ has order prime to five and acts faithfully on $W=\F_5^d$ with
 $W^*$ cyclic, then
 \begin{equation}\label{eq:five-cyclic-onto}
- |\Epi(J,X)|\leq5^d|\GL_d(5)|\,5^{b/5}\qquad(J\leq S_b).
+ |\Epi(J,X)|\leq5^d|\GL_d(5)|\,5^{r/5}\qquad(J\leq S_r).
 \end{equation}
 Indeed, let $F$ be the smallest normal subgroup of $J$ with quotient of
 order prime to five, and $B=J/F$. Every epimorphism onto $X$ maps $F$
@@ -46,10 +46,10 @@ determines the homomorphism $B\to S$. So the homomorphisms to $S$ and the
 restrictions to $F$ together have at most $|\GL_d(5)|\,|A^*|$
 possibilities. The extensions of a restriction are absent or form a
 torsor under $Z^1(B,W)$, and averaging gives $|Z^1(B,W)|\leq|W|$.
-Finally, $d_5(F)\leq b/5$, since $F$ is a permutation group of degree at
-most $b$. For a central subgroup of order two, the lifts over a fixed
-homomorphism number at most $|\Hom(J,C_2)|\leq2^{b/2}$, so the two
-central steps above cost at most $2^b$.
+Finally, $d_5(F)\leq r/5$, since $F$ is a permutation group of degree at
+most $r$. For a central subgroup of order two, the lifts over a fixed
+homomorphism number at most $|\Hom(J,C_2)|\leq2^{r/2}$, so the two
+central steps above cost at most $2^r$.
 
 Now fix $N\lhd U$ and put $I=N\cap E$. The normal subgroups with $I=E$
 contribute exactly $Z_J(R)$. If $\dim E/I=1$, let $\chi:R\to\F_5^\times$
@@ -61,7 +61,7 @@ projects injectively into $K$; hence $N/I$ is a normal subgroup $K_0\leq
 K$ of $R$, and \eqref{eq:five-cyclic-onto} applies to $U/N$, after the
 central steps if $K\ne1$. Therefore,
 \[
- Z_J(U)\leq\sum_{Q\in\mathcal Q_U}Z_J(Q)+C_U2^{\eta_\ell b},
+ Z_J(U)\leq\sum_{Q\in\mathcal Q_U}Z_J(Q)+C_U2^{\eta_\ell r},
  \qquad C_U=\nu(U)\,5^\ell|\GL_\ell(5)|,
 \]
 where $\mathcal Q_U$ consists of $R$ and the quotients $U/I$ with
@@ -76,12 +76,12 @@ $m=|\mathcal Q_U|$ and $S_U(J)=m^{-1}\sum_{Q\in\mathcal Q_U}Z_J(Q)$. By
 convexity and Lemma~\ref{M-lem:quotient-moment}, for every integer
 $q\geq1$,
 \[
- \sum_{J\leq S_b}S_U(J)^q
- \leq m^{-1}\sum_Q\sum_JZ_J(Q)^q\leq s_{b+qv}.
+ \sum_{J\leq S_r}S_U(J)^q
+ \leq m^{-1}\sum_Q\sum_JZ_J(Q)^q\leq s_{r+qv}.
 \]
 The proof of Theorem~\ref{M-thm:finite-comparator} uses only this moment
 inequality and positivity, so it applies with $S_U$ in place of
-$Z_J(R_U)$ and with the factor $m$. Here $w=5\ell$, $\bar w=10,14,20$ and
-$v=8,12,16$, so $v<\bar w$ and $\eta_\ell<\bar w/8$. The finitely many
+$Z_J(R_U)$ and with the factor $m$. Here $k=5\ell$, $\bar k=10,14,20$ and
+$v=8,12,16$, so $v<\bar k$ and $\eta_\ell<\bar k/8$. The finitely many
 estimates combine into one.
 \end{proof}

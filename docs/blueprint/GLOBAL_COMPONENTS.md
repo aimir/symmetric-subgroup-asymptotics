@@ -11,9 +11,9 @@ Let $t$ be the number of orbits with action $A_4$ and $c$ the number with
 action $C_3$.
 
 * **Many $A_4$ orbits** (Theorem S24.1). The number of subgroups of
-  $S_b \times C_3^c \times A_4^t$ that project onto every factor $C_3$ and $A_4$,
-  and whose image in $S_b$ has no $C_3$ or $A_4$ orbit, is at most
-  $2^{n^2/16 - 43t^2/450 + O(b^{3/2} + t + \log(c+2))}$, with $n = b + 3c + 4t$.
+  $S_r \times C_3^c \times A_4^t$ that project onto every factor $C_3$ and $A_4$,
+  and whose image in $S_r$ has no $C_3$ or $A_4$ orbit, is at most
+  $2^{n^2/16 - 43t^2/450 + O(r^{3/2} + t + \log(c+2))}$, with $n = r + 3c + 4t$.
   For $t \ge n/1000$ this is $2^{-\Omega(n^2)}$ times $L_n$.
 * **Few $A_4$ orbits** (Theorem S25.1). The orbits with action $C_3$ are
   removed first, using the number of characters $J \to C_3$, which is
@@ -40,8 +40,8 @@ and each $S_3$ orbit gives a nonzero character of $B$.
   allowed in a critical subgroup, the resulting coefficients sum to at most
   $2^{-\lfloor n/2 \rfloor/10}$.
 * **Odd degree** (Proposition 9.3). With exactly one fixed point or $S_3$
-  orbit, the count reduces to $E_k$ and to the number of orbits of length two
-  in the groups counted by $E_k$. The latter is bounded in
+  orbit, the count reduces to $E_m$ and to the number of orbits of length two
+  in the groups counted by $E_m$. The latter is bounded in
   Proposition S22.1. Four orbits of length two with independent characters
   can be merged into one orbit with action $2^{1+4}_+$, and two orbits with
   equal characters into one.
@@ -66,12 +66,12 @@ These estimates are used in the joint count of Theorem S20.15.
 
 ## Summing over actions of growing degree (Section S1)
 
-Theorem 5.9 needs, for each degree $w$, a bound
-$\sum_\sigma D_\sigma(n-w)/|N(U_\sigma)| \le 2^{\gamma w n}$ for every
-$\gamma > 0$, where the sum runs over the certificates $\sigma$ of degree $w$.
+Theorem 5.9 needs, for each degree $k$, a bound
+$\sum_\sigma D_\sigma(n-k)/|N(U_\sigma)| \le 2^{\gamma k n}$ for every
+$\gamma > 0$, where the sum runs over the certificates $\sigma$ of degree $k$.
 Lemmas S1.1 and S1.2 reduce this to a bound for the number of certificates
 and for each constant $D_\sigma$. Proposition S1.4 shows how certificates from
-an earlier case and certificates from the section bound are combined.
+an earlier case and certificates from Theorem 6.1 are combined.
 The subgroups are assigned to the first applicable case of a fixed ordered
 list, so the families are disjoint. Each subgroup is counted through an orbit
 whose action is outside the list of Theorem 7.2, which the case analysis

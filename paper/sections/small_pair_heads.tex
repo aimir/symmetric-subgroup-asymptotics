@@ -8,7 +8,7 @@ eight pairs or with four blocks of size four
 blocks of size five (Section~\ref{subsec:local-five}). We use the
 terminology of Section~\ref{sec:exceptional-pairs} for pair actions. For a
 finite group $J$ and a prime $p$ we write $d_p(J)=\dim_{\F_p}J/J'J^p$, and
-we put $r_b=\lceil b/100\rceil$.
+we put $v_r=\lceil r/100\rceil$.
 
 \subsection{Tools}
 
@@ -23,14 +23,14 @@ where $C_3$ acts on each copy of $\F_4$ by multiplication by a primitive
 cube root of unity and $S_3$ acts naturally on each copy of $\F_2^2$.
 Suppose that $Q$ has a central elementary abelian $2$-subgroup $C$ of rank
 $c$ with $Q/C\cong R_d^A$ or $R_d^S$, where $d\geq1$. Then for every
-$J\leq S_b$,
+$J\leq S_r$,
 \[
- |\Epi(J,Q)|\leq B\,2^{\max(c,d)b/2},
+ |\Epi(J,Q)|\leq B\,2^{\max(c,d)r/2},
 \]
 with $B=2\cdot4^d$ in the first case and $B=6\cdot4^d$ in the second.
 \end{proposition}
 \begin{proof}
-Put $r=d_2(J)$. Let $F=J'$ in the first case and $F=J''$ in the second,
+Put $h=d_2(J)$. Let $F=J'$ in the first case and $F=J''$ in the second,
 and put $B=J/F$ and $D=H_1(F,\F_2)$, a $B$-module. For a surjection
 $\theta$ of $J$ onto $C_3$ or $S_3$, let $V_\theta$ be the corresponding
 natural two-dimensional module over $\F_2$. In the first case, the odd part
@@ -63,8 +63,8 @@ A term is zero when $a_I<d$.
 
 We claim that
 \begin{equation}\label{eq:joint-natural-facets}
- r+2A\leq\lfloor b/2\rfloor\quad(\text{first case}),\qquad
- r+A\leq\lfloor b/2\rfloor\quad(\text{second case}).
+ h+2A\leq\lfloor r/2\rfloor\quad(\text{first case}),\qquad
+ h+A\leq\lfloor r/2\rfloor\quad(\text{second case}).
 \end{equation}
 Choosing bases of all the spaces $\Hom_B(D,V_I)$ gives a surjection from
 $D$ onto $V_{\rm all}=\bigoplus_IV_I^{a_I}$. Lifting it as above gives a
@@ -72,20 +72,20 @@ homomorphism from $J$ onto $V_{\rm all}\rtimes R$, where $R$ is the joint
 image of the maps $\theta$. In the first case, $R\leq C_3^I$ has odd order
 and has no trivial composition factors on $V_{\rm all}$, so
 $V_{\rm all}\rtimes R$ has no quotient of order two. By Goursat's lemma,
-$J$ maps onto $(V_{\rm all}\rtimes R)\times C_2^r$, and the preimage of
-$V_{\rm all}\times C_2^r$ is a subgroup of $S_b$ with an elementary
-abelian $2$-quotient of rank $2A+r$. The bound
+$J$ maps onto $(V_{\rm all}\rtimes R)\times C_2^h$, and the preimage of
+$V_{\rm all}\times C_2^h$ is a subgroup of $S_r$ with an elementary
+abelian $2$-quotient of rank $2A+h$. The bound
 \cite[Theorem 2.8]{RoneyDougalTracey2025} for elementary abelian quotients
 of permutation groups gives the first inequality. In the second case, put
 $N=R\cap C_3^I$ and $K=R/N\leq C_2^I$. The sign characters on the
 coordinates of $N$ are nontrivial, so $[N,K]=N$, and a complement to the
 normal Hall subgroup $N$ gives $R=N\rtimes K$ with $K$ elementary
 abelian. The largest $2$-quotient of $V_{\rm all}\rtimes R$ is $K$, so
-$J$ maps onto $(V_{\rm all}\rtimes R)\times C_2^{r-u}$, where $u=\dim K$.
-Take the preimage of $(V_{\rm all}\rtimes K)\times C_2^{r-u}$. Each natural
+$J$ maps onto $(V_{\rm all}\rtimes R)\times C_2^{h-u}$, where $u=\dim K$.
+Take the preimage of $(V_{\rm all}\rtimes K)\times C_2^{h-u}$. Each natural
 module restricted to $K$ is a nontrivial transvection module with
 one-dimensional coinvariants, so the largest elementary abelian
-$2$-quotient of this preimage has rank $A+u+r-u=A+r$. This gives the
+$2$-quotient of this preimage has rank $A+u+h-u=A+h$. This gives the
 second inequality.
 
 For $q=4$ or $2$,
@@ -96,27 +96,27 @@ For $q=4$ or $2$,
 \]
 when the sum is nonempty. Over a fixed homomorphism to $Q/C$, the lifts
 to $Q$ are either absent or form a torsor under $\Hom(J,C)$, which has
-$2^{cr}$ elements. So the logarithms of the two counts are at most
-$cr+2dA+\log_2(B)$ and $cr+dA+\log_2(B)$, and by
-\eqref{eq:joint-natural-facets} both $cr+2dA$ and $cr+dA$ are at most
-$\max(c,d)\lfloor b/2\rfloor$ in the respective cases.
+$2^{ch}$ elements. So the logarithms of the two counts are at most
+$ch+2dA+\log_2(B)$ and $ch+dA+\log_2(B)$, and by
+\eqref{eq:joint-natural-facets} both $ch+2dA$ and $ch+dA$ are at most
+$\max(c,d)\lfloor r/2\rfloor$ in the respective cases.
 \end{proof}
 
 \begin{corollary}[Finite lists with repeated natural quotients]
 \label{cor:repeated-head-forward}
-Fix a finite list of transitive actions $U$ of degree $w$. Suppose that
+Fix a finite list of transitive actions $U$ of degree $k$. Suppose that
 for every $N\lhd U$, the quotient $U/N$ has either a faithful tuple of
 characters whose exponent in Proposition~\ref{prop:character-count} is
-less than $\bar w/8$, or a central subgroup as in
-Proposition~\ref{prop:central-repeat} with $\max(c,d)/2<\bar w/8$. Then the
+less than $\bar k/8$, or a central subgroup as in
+Proposition~\ref{prop:central-repeat} with $\max(c,d)/2<\bar k/8$. Then the
 subgroups having an orbit with one of these actions satisfy a recurrence
 bound with zero error term.
 \end{corollary}
 \begin{proof}
 Choose one alternative for each $N$. Summing the bounds of
 Propositions~\ref{prop:character-count} and~\ref{prop:central-repeat} over
-the normal subgroups gives $Z_J(U)\leq D_U2^{\theta b}$ for all $J$, with
-a constant $D_U$ and $\theta<\bar w/8$ common to the list. Distinguishing
+the normal subgroups gives $Z_J(U)\leq D_U2^{\theta r}$ for all $J$, with
+a constant $D_U$ and $\theta<\bar k/8$ common to the list. Distinguishing
 an orbit and Lemma~\ref{M-lem:uniform-delta} give exponentially small
 coefficients, as in the proof of Corollary~\ref{cor:character-forward}.
 \end{proof}
@@ -124,66 +124,66 @@ coefficients, as in the proof of Corollary~\ref{cor:character-forward}.
 \begin{lemma}[Groups of large $2$-rank]\label{lem:complete-binary-rank-tail}
 \leavevmode
 \begin{enumerate}[label=(\roman*)]
-\item For integers $b,r\geq0$ and real $a>0$, the number of subgroups
-$F\leq S_b$ with $d_2(F)>ab$ is at most $2^{-abr}s_{b+2r}$.
+\item For integers $r,e\geq0$ and real $a>0$, the number of subgroups
+$F\leq S_r$ with $d_2(F)>ar$ is at most $2^{-are}s_{r+2e}$.
 \item For each fixed $\epsilon>0$,
 \[
- \#\{J\leq S_b:d_2(J)>(1/4+\epsilon)b\}
- \leq2^{b^2/16-\epsilon^2b^2+O_\epsilon(b^{3/2})}.
+ \#\{J\leq S_r:d_2(J)>(1/4+\epsilon)r\}
+ \leq2^{r^2/16-\epsilon^2r^2+O_\epsilon(r^{3/2})}.
 \]
-The same bound, with an additional $O(b\log(b+2))$ in the exponent,
-holds for the number of $J\leq S_b$ having a normal subgroup $F$ of index
-three with $d_2(F)>(1/4+\epsilon)b$.
+The same bound, with an additional $O(r\log(r+2))$ in the exponent,
+holds for the number of $J\leq S_r$ having a normal subgroup $F$ of index
+three with $d_2(F)>(1/4+\epsilon)r$.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-Let $C_2^r$ act on $r$ further disjoint pairs of points. The graphs of
-the homomorphisms $F\to C_2^r$ are subgroups of $S_{b+2r}$, and $F$ is
+Let $C_2^e$ act on $e$ further disjoint pairs of points. The graphs of
+the homomorphisms $F\to C_2^e$ are subgroups of $S_{r+2e}$, and $F$ is
 recovered from each of its graphs by projection. A group $F$ with
-$d_2(F)>ab$ has more than $2^{abr}$ such homomorphisms, which proves (i).
+$d_2(F)>ar$ has more than $2^{are}$ such homomorphisms, which proves (i).
 For (ii), apply (i) with $a=1/4+\epsilon$ and the bound~\eqref{M-eq:coarse},
-with $r$ within one of $2\epsilon b$:
+with $e$ within one of $2\epsilon r$:
 \[
- \frac{(b+2r)^2}{16}-\Bigl(\frac14+\epsilon\Bigr)br
- =\frac{b^2}{16}-\epsilon^2b^2+\frac{(r-2\epsilon b)^2}{4}.
+ \frac{(r+2e)^2}{16}-\Bigl(\frac14+\epsilon\Bigr)re
+ =\frac{r^2}{16}-\epsilon^2r^2+\frac{(e-2\epsilon r)^2}{4}.
 \]
 A group having a normal subgroup $F$ of index three is generated by $F$
-and one permutation, so for each $F$ there are at most $b!$ such groups.
+and one permutation, so for each $F$ there are at most $r!$ such groups.
 \end{proof}
 
 \begin{lemma}[From a sum over complements to a recurrence bound]
 \label{lem:sum-to-transfer}
-Let $U$ be a transitive group of degree $w$, and suppose there are
-constants $A,B,k\geq0$ and $\theta<\bar w/8$ such that for all $b\geq0$
+Let $U$ be a transitive group of degree $k$, and suppose there are
+constants $A,B,e\geq0$ and $\theta<\bar k/8$ such that for all $r\geq0$
 \[
- \sum_{J\leq S_b}Z_J(U)\leq A\,2^{\theta b}s_b
- +B\,(b!)^k\,2^{-51br_b/200}s_{b+2r_b}.
+ \sum_{J\leq S_r}Z_J(U)\leq A\,2^{\theta r}s_r
+ +B\,(r!)^e\,2^{-51rv_r/200}s_{r+2v_r}.
 \]
 Then the subgroups having an orbit with action $U$ satisfy a recurrence
 bound.
 \end{lemma}
 \begin{proof}
-Put $n=b+w$ and distinguish an orbit of type $U$, as
+Put $n=r+k$ and distinguish an orbit of type $U$, as
 in~\eqref{M-eq:pointing}. The first term contributes the coefficient
-$K(n,b)=A\,\Delta(n,b)2^{\theta b}/|N(U)|$, which is exponentially small in
+$K(n,r)=A\,\Delta(n,r)2^{\theta r}/|N(U)|$, which is exponentially small in
 $n$ by Lemma~\ref{M-lem:uniform-delta}. The second term contributes at
 most
 \[
- \frac{\Delta(n,b)}{|N(U)|\,L_b}\,B\,(b!)^k\,2^{-51br_b/200}s_{b+2r_b}
- \leq\frac{n!}{L_n}\,B\,(b!)^k\,2^{-51br_b/200}s_{b+2r_b}.
+ \frac{\Delta(n,r)}{|N(U)|\,L_r}\,B\,(r!)^e\,2^{-51rv_r/200}s_{r+2v_r}
+ \leq\frac{n!}{L_n}\,B\,(r!)^e\,2^{-51rv_r/200}s_{r+2v_r}.
 \]
 With $m=\lfloor n/2\rfloor$ we have $L_n\geq n!\,G_mc_m$,
 $G_m\geq2^{\lfloor m^2/4\rfloor}$ and $c_m\geq2^{-m}/m!$, so
 \[
  n!/L_n\leq2^{-n^2/16+O(n\log(n))},\qquad
- s_{b+2r_b}\leq2^{(b+2r_b)^2/16+O(b^{3/2})},
+ s_{r+2v_r}\leq2^{(r+2v_r)^2/16+O(r^{3/2})},
 \]
-the latter by~\eqref{M-eq:coarse}. Since $n\geq b$ and $b/100\leq r_b\leq b/100+1$,
+the latter by~\eqref{M-eq:coarse}. Since $n\geq r$ and $r/100\leq v_r\leq r/100+1$,
 the logarithm of the second term is at most
 \[
- \frac{br_b}{4}+\frac{r_b^2}{4}-\frac{51br_b}{200}+O(b^{3/2})
- =-\frac{br_b}{200}+\frac{r_b^2}{4}+O(b^{3/2})
- \leq-\frac{b^2}{40000}+O(b^{3/2}).
+ \frac{rv_r}{4}+\frac{v_r^2}{4}-\frac{51rv_r}{200}+O(r^{3/2})
+ =-\frac{rv_r}{200}+\frac{v_r^2}{4}+O(r^{3/2})
+ \leq-\frac{r^2}{40000}+O(r^{3/2}).
 \]
 So the error term is $O(2^{-cn^2})$ for some $c>0$.
 \end{proof}
@@ -192,9 +192,9 @@ So the error term is $O(2^{-cn^2})$ for some $c>0$.
 Let $X=V\rtimes R$, where $V$ is a vector space of dimension $d$ over
 $\F_2$, $R$ acts faithfully, and $V^*$ is a cyclic $R$-module. Suppose
 that, for $\ell=1$ or $2$, $R^{(\ell)}=1$ and the odd part of
-$R^{(\ell-1)}$ has no nonzero fixed vectors on $V$. Then for $J\leq S_b$,
+$R^{(\ell-1)}$ has no nonzero fixed vectors on $V$. Then for $J\leq S_r$,
 \[
- |\Epi(J,X)|\leq2^d|\GL_d(2)|\,2^{b/2}.
+ |\Epi(J,X)|\leq2^d|\GL_d(2)|\,2^{r/2}.
 \]
 \end{lemma}
 \begin{proof}
@@ -209,7 +209,7 @@ identifications of this submodule with $V^*$, and since $R$ acts
 faithfully each identification determines the map to $R$. Hence, the
 maps to $R$ and the restrictions to $F$ together have at most
 $|\GL_d(2)|\,2^{d_2(F)}$ possibilities. Each restriction has at most
-$|V|$ extensions, and $d_2(F)\leq b/2$.
+$|V|$ extensions, and $d_2(F)\leq r/2$.
 \end{proof}
 
 \begin{lemma}[Coprime cyclic quotients]
@@ -264,8 +264,8 @@ central $C_2$. The normal subgroups containing $V$ contribute
 $Z_J(C_2\times(L/V))$, and $C_2\times(L/V)$ has a faithful action of
 degree five. The remaining two quotients are $L$ and $C_2\times L$, and
 Proposition~\ref{prop:central-repeat}, with $d=1$ and $c\leq1$, bounds
-their epimorphism counts by a constant times $2^{b/2}$. Thus
-$Z_J(U)\leq Z_J(C_2\times(L/V))+C_U2^{b/2}$, with $1/2<6/8$, and
+their epimorphism counts by a constant times $2^{r/2}$. Thus
+$Z_J(U)\leq Z_J(C_2\times(L/V))+C_U2^{r/2}$, with $1/2<6/8$, and
 Theorem~\ref{M-thm:finite-comparator} applies.
 \end{proof}
 
@@ -300,7 +300,7 @@ normal subgroup meeting the pair kernel trivially centralizes it and is
 therefore trivial, since the top acts faithfully on $I$ and on $M_4$. A
 character nontrivial on $C$, induced and then restricted to an
 irreducible constituent, is therefore faithful, so
-$|\Epi(J,Y_i)|\leq|\Aut Y_i|\,5^{b/3}$. The quotients by $C$ are
+$|\Epi(J,Y_i)|\leq|\Aut Y_i|\,5^{r/3}$. The quotients by $C$ are
 \[
  Y_1/C=R_2^A,\quad Y_2/C=X_c,\quad
  Y_3/C=Y_4/C=X_g,\quad Y_5/C=X_s,
@@ -324,7 +324,7 @@ $c^3=1$, and any two of them are complementary natural $S_3$-modules,
 with endomorphism field $\F_2$; the matrix algebra $\mathrm{Mat}_2(\F_2)$
 shows that the sum of two copies has a cyclic dual. So
 Lemma~\ref{lem:binary-cyclic-dual} applies, with $\ell=1$ for $X_c$ and
-$\ell=2$ for the other two, and gives $|\Epi(J,X)|\leq C_02^{b/2}$ with
+$\ell=2$ for the other two, and gives $|\Epi(J,X)|\leq C_02^{r/2}$ with
 $C_0=16|\GL_4(2)|$. The normal subgroups give
 \begin{align*}
  Z_J(X_c)&=|\Epi(J,X_c)|+Z_J(C_2\times A_4),\\
@@ -343,7 +343,7 @@ the Klein subgroup $V_4$ lies in the central $C_2$. With $z=2^{d_2(J)}$,
 the sum over these normal subgroups is $z|\Epi(J,A_4)|$ for $A_4$ and
 $(z-1)|\Epi(J,S_4)|$ for $S_4$, since in the latter case the central
 character must differ from the sign. The bounds~\eqref{eq:joint-natural-facets}
-with $d=1$ bound these sums by $8\cdot2^{b/2}$ and $24\cdot2^{b/2}$. The
+with $d=1$ bound these sums by $8\cdot2^{r/2}$ and $24\cdot2^{r/2}$. The
 other normal subgroups contribute $Z_J(C_2\times C_3)$ or
 $Z_J(C_2\times S_3)$, and these groups have faithful actions of degree
 five, so Theorem~\ref{M-thm:finite-comparator} applies. For
@@ -364,27 +364,27 @@ Averaging over $J/H\cong C_3$ gives
  H^1(J,\F_2)=H^1(H,\F_2)^{C_3},\qquad
  H^1(J,V_\theta)=\Hom_{C_3}(H_1(H,\F_2),V_\theta),
 \]
-so $H_1(H,\F_2)$ contains the trivial module $r$ times and $V_\theta$
+so $H_1(H,\F_2)$ contains the trivial module $h$ times and $V_\theta$
 exactly $a_I$ times, and
 \begin{equation}\label{eq:index-three-head}
- d_2(\ker\theta)=r+2a_I.
+ d_2(\ker\theta)=h+2a_I.
 \end{equation}
-At most $b/4$ modules $V_I$ occur, since $2\sum_Ia_I\leq d_2(J')\leq b/2$.
+At most $r/4$ modules $V_I$ occur, since $2\sum_Ia_I\leq d_2(J')\leq r/2$.
 
 Call $J$ exceptional if some normal subgroup of $J$ of index three has
-$2$-rank greater than $51b/200$. For the other $J$,
+$2$-rank greater than $51r/200$. For the other $J$,
 \eqref{eq:index-three-head} and~\eqref{eq:repeated-a} give
 \[
- 5|\Epi(J,A_4)|\leq10b\,2^{51b/200},\qquad
- |\Epi(J,R_2^A)|\leq8b\,2^{51b/100}.
+ 5|\Epi(J,A_4)|\leq10r\,2^{51r/200},\qquad
+ |\Epi(J,R_2^A)|\leq8r\,2^{51r/100}.
 \]
-Together with $Z_J(C_3)\leq3^{b/3}$ and the bound for $|\Epi(J,Y)|$ from
+Together with $Z_J(C_3)\leq3^{r/3}$ and the bound for $|\Epi(J,Y)|$ from
 a faithful character, \eqref{eq:y-one-full} has exponent at most
-$\gamma_5<1$, up to a factor linear in $b$. For all $J$ the sum is at
-most $C(1+b)2^b$, using $a_I\leq b/4$ in~\eqref{eq:repeated-a}.
+$\gamma_5<1$, up to a factor linear in $r$. For all $J$ the sum is at
+most $C(1+r)2^r$, using $a_I\leq r/4$ in~\eqref{eq:repeated-a}.
 Lemma~\ref{lem:complete-binary-rank-tail}(ii) with $\epsilon=1/200$ bounds
-the number of exceptional $J$ by $2^{b^2/16-b^2/40000+O(b^{3/2})}$.
-Distinguishing an orbit, with $n=b+8$ and $|N(Y)|=384$, the exceptional
+the number of exceptional $J$ by $2^{r^2/16-r^2/40000+O(r^{3/2})}$.
+Distinguishing an orbit, with $n=r+8$ and $|N(Y)|=384$, the exceptional
 $J$ contribute a quadratic-exponentially small error term, and the other
 $J$ contribute exponentially small coefficients by
 Lemma~\ref{M-lem:uniform-delta}. The finitely many estimates for the ten
@@ -463,27 +463,27 @@ element suffices.
 \begin{proposition}[Uniform bound for six pairs]
 \label{prop:uniform-six-pair-source}
 Let $U$ be a pair action with six pairs whose top is imprimitive. There are
-constants $A_U,B_U$ such that for all $b\geq0$
+constants $A_U,B_U$ such that for all $r\geq0$
 \[
- \sum_{J\leq S_b}Z_J(U)\leq A_U2^{43b/30}s_b
- +B_U(b!)^{736}2^{-51br_b/200}s_{b+2r_b}.
+ \sum_{J\leq S_r}Z_J(U)\leq A_U2^{43r/30}s_r
+ +B_U(r!)^{736}2^{-51rv_r/200}s_{r+2v_r}.
 \]
 \end{proposition}
 \begin{proof}
-Let $E$ be the pair kernel and $T=U/E$. Call $J\leq S_b$ \emph{typical} if
-$d_2(F)\leq51b/200$ for every normal subgroup $F$ of $J$ of index at most
+Let $E$ be the pair kernel and $T=U/E$. Call $J\leq S_r$ \emph{typical} if
+$d_2(F)\leq51r/200$ for every normal subgroup $F$ of $J$ of index at most
 $720$, including $F=J$. For $N\lhd U$ put $Q=U/N$, $V=EN/N$ and $R=U/EN$.
 
 If $Q$ is a $2$-group, then $|Q|\leq32$ by
 Lemma~\ref{lem:six-pair-binary-quotient}, and every homomorphism from $J$
 to $Q$ factors through the largest $2$-quotient of $J$, which is generated
-by $d_2(J)$ elements. So $|\Epi(J,Q)|\leq2^{5d_2(J)}\leq2^{51b/40}$ for
+by $d_2(J)$ elements. So $|\Epi(J,Q)|\leq2^{5d_2(J)}\leq2^{51r/40}$ for
 typical $J$, and $51/40<43/30$.
 
 If $Q$ is not a $2$-group, neither is $R=Q/V$, which is a quotient of
 $T$. By Lemma~\ref{lem:six-point-nonbinary-socles} the socle of $R$ is
 normally generated by one element, so $R$ has a faithful irreducible
-character and there are at most $|\Aut R|\,5^{b/3}$ surjections
+character and there are at most $|\Aut R|\,5^{r/3}$ surjections
 $\theta:J\to R$ (Proposition~\ref{prop:character-count}). Fix one, with
 kernel $F$. The module $V$ is a section of $M_6$, which is self-dual, so
 by Lemma~\ref{lem:six-point-nonbinary-socles} its dual is generated by two
@@ -496,13 +496,13 @@ at most $|Q|^{\lfloor\log_2(|R|)\rfloor}2^{2d_2(F)}$ lifts. For typical $J$
 this gives the exponent $\gamma_5+51/100<43/30$.
 
 Summing over the finitely many $N$ gives the first term for typical $J$.
-For the other $J$, $Z_J(U)\leq\nu(U)(b!)^{16}$, where $\nu(U)$ is the
+For the other $J$, $Z_J(U)\leq\nu(U)(r!)^{16}$, where $\nu(U)$ is the
 number of normal subgroups of $U$: a homomorphism from $J$ is determined
-by the images of at most $\log_2(b!)$ generators, and $|U|<2^{16}$. Such
-a $J$ is generated by a normal subgroup $F$ with $d_2(F)>51b/200$ and by
+by the images of at most $\log_2(r!)$ generators, and $|U|<2^{16}$. Such
+a $J$ is generated by a normal subgroup $F$ with $d_2(F)>51r/200$ and by
 at most $720$ coset representatives, so by
 Lemma~\ref{lem:complete-binary-rank-tail}(i) there are at most
-$720\,(b!)^{720}2^{-51br_b/200}s_{b+2r_b}$ of them.
+$720\,(r!)^{720}2^{-51rv_r/200}s_{r+2v_r}$ of them.
 \end{proof}
 
 \begin{proposition}[Six pairs]\label{prop:six-pairs}

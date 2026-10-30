@@ -21,22 +21,22 @@ coordinate projection of $G$ is onto. Thus
 \end{equation}
 
 \begin{theorem}[First relative $2$-rank]\label{thm:first-head}
-For a faithful transitive $U\leq S_w$, $w\geq2$, and $N\lhd U$,
+For a faithful transitive $U\leq S_k$, $k\geq2$, and $N\lhd U$,
 \[
- \rho_U(N)\leq3w/8,
+ \rho_U(N)\leq3k/8,
 \]
 except when $N=U$ is one of the four critical actions of
 Table~\ref{M-tab:critical}, for which $\rho_U(U)=1,2,2,4$.
 \end{theorem}
 \begin{proof}
-We use strong induction on $w$. Tracey's induced-module theorem
+We use strong induction on $k$. Tracey's induced-module theorem
 \cite[Theorem~1.6]{Tracey2018} gives, for a submodule of an induced
 $\F_2$-module with fibre dimension $a$ and index $q\geq2$, at most
 $aE(q,2)\leq aq/2$ module generators. Indeed, if $q$ has odd part
 greater than one, the bound in terms of the largest prime power dividing
-$q$ is at most $q/3$; if $q=2^k$, the other bound is
-$\lfloor\sqrt{2/\pi}\,q/\sqrt{k}\rfloor$, which is at most $q/2$
-for $k\geq3$ and equals $1,2$ for $k=1,2$.
+$q$ is at most $q/3$; if $q=2^e$, the other bound is
+$\lfloor\sqrt{2/\pi}\,q/\sqrt{e}\rfloor$, which is at most $q/2$
+for $e\geq3$ and equals $1,2$ for $e=1,2$.
 
 Suppose first that $N$ is intransitive, with $q\geq2$ orbits of size
 $m$. Let $K$ be the kernel of $U$ on these orbits and let $H$ be its
@@ -68,12 +68,12 @@ All four bounds are at most $3mq/8$.
 If $N$ is transitive, then
 \[
  \rho_U(N)\leq d(N)\leq
- \left\lfloor\frac{\sqrt3\,w}{2\sqrt{\log_2(w)}}\right\rfloor
+ \left\lfloor\frac{\sqrt3\,k}{2\sqrt{\log_2(k)}}\right\rfloor
 \]
-by \cite[Theorem~1.1]{Tracey2021Sharp}. This is at most $3w/8$ for
-$w\geq38$, and also for
-\[w\in\{16,19,24,27,30,32,33,35,36\}.\]
-Since $\rho_U(N)\leq\rho_N(N)$, it remains to check $\rho_N(N)\leq3w/8$
+by \cite[Theorem~1.1]{Tracey2021Sharp}. This is at most $3k/8$ for
+$k\geq38$, and also for
+\[k\in\{16,19,24,27,30,32,33,35,36\}.\]
+Since $\rho_U(N)\leq\rho_N(N)$, it remains to check $\rho_N(N)\leq3k/8$
 for the transitive groups $N$ of degrees
 \[
  2,3,\ldots,23,25,26,28,29,31,34,37.
@@ -82,7 +82,7 @@ A computer check of the $7{,}259$ groups in these degrees
 \cite{HoltRoyle2020,TransGrp365} shows that this holds except for the four
 critical actions. For those, a check of all $233$ pairs $(U,N)$ with
 $N\lhd U$ transitive of degree $2$, $4$ or $8$ shows that
-$\rho_U(N)>3w/8$ only when $U=N$. Appendix~\ref{M-sec:certificates}
+$\rho_U(N)>3k/8$ only when $U=N$. Appendix~\ref{M-sec:certificates}
 describes the data. Together with the induction this proves the
 assertion in all degrees.
 \end{proof}
@@ -95,9 +95,9 @@ $9T2,9T6,9T7,9T17$, of orders $9,27,27,81$.
 \begin{lemma}[Invariant forms on induced modules of $p$-groups]
 \label{lem:ordered-transversal-head}
 Let $P$ be a finite $p$-group, $H\leq P$, $[P:H]=p^t$, and let
-$V$ be an $a$-dimensional representation of $H$ over a field $k$. For every submodule $M\leq\operatorname{Ind}_H^P V$,
+$V$ be an $a$-dimensional representation of $H$ over a field $F$. For every submodule $M\leq\operatorname{Ind}_H^P V$,
 \[
- \dim_k\operatorname{Hom}_P(M,k)\leq
+ \dim_F\operatorname{Hom}_P(M,F)\leq
  a\,\operatorname{width}(\{0,\ldots,p-1\}^t).
 \]
 The order defining width is componentwise. For $p=3$ its width is at
@@ -157,7 +157,7 @@ Choose an ordered basis of $V$ and order the pairs $(b,j)$ of a position
 and a basis index by $aL(b)+j$. Work in the largest quotient of $M$ on
 which $P$ acts trivially,
 \[
- Q=M/\langle g\cdot u-u:g\in P,\ u\in M\rangle_k.
+ Q=M/\langle g\cdot u-u:g\in P,\ u\in M\rangle_F.
 \]
 Among lifts to $M$ of bases of $Q$, choose one minimizing the sum of the
 labels of the leading terms. Such lifts exist, and the sum is a natural
@@ -219,17 +219,17 @@ of this action. Then for $N\lhd A$,
 \begin{proof}
 We first prove $20\delta_R(N)<3r$ for $r\geq34$ from the order of $R$.
 Write $E=\operatorname{Soc}(R)$, $v_3(m)$ for the exponent of $3$ in $m$,
-and $L=\lfloor\log_2(r)\rfloor+1$. If $R$ is not affine, then $E=S^k$ with
+and $L=\lfloor\log_2(r)\rfloor+1$. If $R$ is not affine, then $E=S^e$ with
 $S$ nonabelian simple. Since $E$ is perfect, the argument for the bounded
 range below gives $\delta_R(N)\leq v_3(|R/E|)$, and $R/E$ embeds in
-$\operatorname{Out}(S)\wr S_k$. Let $\lambda\geq5$ be the least proper
+$\operatorname{Out}(S)\wr S_e$. Let $\lambda\geq5$ be the least proper
 subgroup index of $S$ and $q=|\operatorname{Out}(S)|$. Then
 $q\leq3\log(\lambda)$ by
 \cite[Theorem~A(4)]{BallesterBolinchesEstebanRomeroJimenezSeral2022} and
-$\lambda^k\leq r$ by Lemma~\ref{lem:simple-power-index}, so
-$\delta_R(N)\leq kv_3(q)+v_3(k!)$. For $r<1024$ we have $k\leq4$, and
-this is at most $3$, $4$, $7$ and $5$ for $k=1,2,3,4$, while $r$ is at
-least $34$, $34$, $125$ and $625$. For $r\geq1024$, $k<L$ and $q\leq3L$
+$\lambda^e\leq r$ by Lemma~\ref{lem:simple-power-index}, so
+$\delta_R(N)\leq ev_3(q)+v_3(e!)$. For $r<1024$ we have $e\leq4$, and
+this is at most $3$, $4$, $7$ and $5$ for $e=1,2,3,4$, while $r$ is at
+least $34$, $34$, $125$ and $625$. For $r\geq1024$, $e<L$ and $q\leq3L$
 give $\delta_R(N)\leq L^2+2L$.
 
 If $R$ is affine, then $r=p^d$, $E\cong\F_p^d$ and $R=E\rtimes R_0$ with
@@ -353,13 +353,13 @@ ternary fibre dimensions sum to $a_3(R)$, proving
 \end{proof}
 
 \begin{theorem}[Relative $3$-ranks of transitive groups]\label{thm:rank3-stability}
-Let $A$ be transitive of degree $w$ and $N\lhd A$. Then
+Let $A$ be transitive of degree $k$ and $N\lhd A$. Then
 \[
- \delta_A(N)\leq\lfloor5w/27\rfloor,
+ \delta_A(N)\leq\lfloor5k/27\rfloor,
 \]
 except when $N=A$ is the natural $C_3$, the natural $A_4$, or one of the
-four groups in $\mathcal E_9$. Consequently, $\delta_A(N)\leq w/4$ unless
-$N=A$ is the natural $C_3$, and $\delta_A(N)\leq2w/9$ unless $N=A$ is the
+four groups in $\mathcal E_9$. Consequently, $\delta_A(N)\leq k/4$ unless
+$N=A$ is the natural $C_3$, and $\delta_A(N)\leq2k/9$ unless $N=A$ is the
 natural $C_3$ or $A_4$. In the first bound, equality with $\delta_A(N)>0$
 holds only for the natural $A_4$; in the second, equality holds exactly for
 the four groups in $\mathcal E_9$ with $N=A$.
@@ -398,7 +398,7 @@ $a_3(R)\leq1$ for $r=4$, and $r/3+1\leq5r/9$ for $r\geq5$; the case $r=2$
 is immediate. Since $\delta_A(N)$ is an integer, the floors follow.
 
 The other bounds follow by comparing $5/27<2/9<1/4$ and inspecting the
-six exceptions. Apply the bound $2w/9$ in~\eqref{eq:orbit-relative-head}:
+six exceptions. Apply the bound $2k/9$ in~\eqref{eq:orbit-relative-head}:
 an orbit with action $C_3$ contributes $1=(2\cdot3+3)/9$ and an orbit with
 action $A_4$ contributes $1=(2\cdot4+1)/9$. This
 proves~\eqref{eq:rank3-pattern}. In particular, $d_3(G)\leq2m/9$ if $G$ has
@@ -407,7 +407,7 @@ no orbit with action $C_3$ or $A_4$.
 
 \begin{theorem}[Transitive groups with large relative $3$-rank]
 \label{thm:three-twentieths}
-Let $A$ be transitive of degree $w$ and $N\lhd A$ with $20\delta_A(N)>3w$.
+Let $A$ be transitive of degree $k$ and $N\lhd A$ with $20\delta_A(N)>3k$.
 Then $A$ is one of the following:
 \begin{enumerate}
 \item natural $C_3$ or natural $A_4$;
@@ -421,7 +421,7 @@ Not every normal subgroup of these groups has large relative $3$-rank.
 Primitive groups are covered by Lemma~\ref{lem:ternary-block}. In degrees
 $6$, $12$ and $18$, a computer check of the $1{,}300$ transitive groups and
 their $20{,}410$ normal subgroups shows that the groups with
-$20\delta_A(N)>3w$ are exactly those in items 2 and 3; in particular
+$20\delta_A(N)>3k$ are exactly those in items 2 and 3; in particular
 $\delta_A(N)\leq2$ in degree eighteen.
 
 Use a minimal block system and put $v=a_3(R)$ in

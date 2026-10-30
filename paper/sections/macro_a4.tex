@@ -3,33 +3,33 @@
 This section bounds the subgroups with many orbits with the natural
 action of $A_4$; the bound is used in the proof of
 Theorem~\ref{M-thm:packets}. Write $A_4=(\F_4,+)\rtimes C_3$ in its
-natural action on four points. Let $Z_{b,c,t}$ be the number of subgroups
-of $S_b\times C_3^c\times A_4^t$ that project onto each factor $C_3$ and
-$A_4$ and whose projection to $S_b$ has no orbit with the natural action of
-$C_3$ or $A_4$. Put $n=b+3c+4t$.
+natural action on four points. Let $Z_{r,c,t}$ be the number of subgroups
+of $S_r\times C_3^c\times A_4^t$ that project onto each factor $C_3$ and
+$A_4$ and whose projection to $S_r$ has no orbit with the natural action of
+$C_3$ or $A_4$. Put $n=r+3c+4t$.
 
 \begin{theorem}[Many orbits with action $A_4$]
 \label{thm:macro-a4}
-Uniformly for $b,c\geq0$ and $t\geq1$,
+Uniformly for $r,c\geq0$ and $t\geq1$,
 \begin{equation}\label{eq:macro-a4}
- \log(Z_{b,c,t})\leq\frac{n^2}{16}-\frac{43t^2}{450}
-                         +O(b^{3/2}+t+\log(c+2)).
+ \log(Z_{r,c,t})\leq\frac{n^2}{16}-\frac{43t^2}{450}
+                         +O(r^{3/2}+t+\log(c+2)).
 \end{equation}
 Consequently, for large $n$ the normalized number of subgroups of $S_n$
 with $t\geq n/1000$ orbits with the natural action of $A_4$ is at most
 $2^{-43n^2/(900\cdot10^6)}$.
 \end{theorem}
 \begin{proof}
-Fix the projection $J\leq S_b$. Put
-$F=J'J^3$, $E=J/F=\F_3^r$, $r=d_3(J)$, and
+Fix the projection $J\leq S_r$. Put
+$F=J'J^3$, $E=J/F=\F_3^q$, $q=d_3(J)$, and
 $T=\F_3^t$. Conjugation makes $M=H_1(F,\F_2)$ a
 semisimple $\F_2E$-module. Since $\F_4$ contains all third
 roots of unity, its nontrivial simple modules have dimension two,
 are indexed by $h\in(E^*\setminus\{0\})/\{\pm1\}$,
 and have endomorphism field $\F_4$. Write their multiplicities in $M$ as
-$a_h$, and $A=\sum_h a_h$. Since $F\leq S_b$, $d_2(F)\leq b/2$, so
-$A\leq d_2(F)/2\leq b/4$, and~\eqref{eq:rank3-pattern} gives
-$r\leq2b/9$.
+$a_h$, and $A=\sum_h a_h$. Since $F\leq S_r$, $d_2(F)\leq r/2$, so
+$A\leq d_2(F)/2\leq r/4$, and~\eqref{eq:rank3-pattern} gives
+$q\leq2r/9$.
 
 If $K\lhd J$ and $J/K$ is an elementary abelian $3$-group, then $K/F=D$
 for a subspace $D\leq E$. Since $D$ has odd order,
@@ -57,7 +57,7 @@ functionals of $T$, $S=\{i:e_i\in C_T\}$, $s=|S|$, $u=t-s$ and
 $a=\dim C_T-s$. Since $L$ projects onto the $i^{\mathrm{th}}$ coordinate of $T$,
 $\Gamma(e_i)\ne0$ for $i\in S$. Moreover,
 \[
- d_3(L)=r+u-a.
+ d_3(L)=q+u-a.
 \]
 For $i\in S$ the $i^{\mathrm{th}}$ coordinate of $L$ is determined by the projection
 to $J$, through $\Gamma(e_i)$; we say that it has type
@@ -89,25 +89,25 @@ $\gauss mx4<2\cdot4^{x(m-x)}$ and the $m+1$ values of $x$.
 
 Fix $C_T$ and extend the functionals $e_i$, $i\in S$, to a basis of
 $C_T$. The values of $\Gamma$ on the other $a$ basis vectors give at most
-$3^{ra}$ choices. If $m_h$ of the values $\Gamma(e_i)$, $i\in S$, have type
+$3^{qa}$ choices. If $m_h$ of the values $\Gamma(e_i)$, $i\in S$, have type
 $h$, the coordinates in $S$ contribute at most
 $2^{2\sum_h a_hm_h+s^2/2+4s}$. Summing over the values
 $\Gamma(e_i)\in E^*\setminus\{0\}$ gives
 \[
  2^{s^2/2+4s}\Bigl(2\sum_h4^{a_h}\Bigr)^s.
 \]
-Since there are $(3^r-1)/2$ types $h$ and $\sum_ha_h=A$, convexity and
-the bounds $r\leq2b/9$ and $A\leq b/4$ give
+Since there are $(3^q-1)/2$ types $h$ and $\sum_ha_h=A$, convexity and
+the bounds $q\leq2r/9$ and $A\leq r/4$ give
 \[
  2\sum_h4^{a_h}
- \leq 2\left(\frac{3^r-1}{2}+4^A-1\right)
- \leq2^{b/2+2}.
+ \leq 2\left(\frac{3^q-1}{2}+4^A-1\right)
+ \leq2^{r/2+2}.
 \]
 The coordinates outside $S$ have $\alpha=0$, by the remark above, and
 contribute at most $2^{u^2/2+4u}$. So for fixed $C_T$ the count is at
 most
 \[
- 2^{bs/2+(s^2+u^2)/2+(\log_2(3))ra+O(t)}.
+ 2^{rs/2+(s^2+u^2)/2+(\log_2(3))qa+O(t)}.
 \]
 For each $S$, the number of possible $C_T$ of dimension $s+a$ is at most
 $\gauss ua3$: pass to the quotient by the span of the $e_i$, $i\in S$, and
@@ -121,13 +121,13 @@ $\binom ts$ choices of $S$. Defining
 and $\lambda=\log_2(3)$, the number of subgroups with projection $J$ is at
 most
 \begin{equation}\label{eq:a4-joint-fibre}
- 2^{\max_{s+u=t}\{bs/2+(s^2+u^2)/2+\lambda J_*(r,u)\}+O(t)}.
+ 2^{\max_{s+u=t}\{rs/2+(s^2+u^2)/2+\lambda J_*(q,u)\}+O(t)}.
 \end{equation}
 This includes the choices of $L$, $W$ and the cocycle.
 
 We claim that the exponent in~\eqref{eq:a4-joint-fibre} is at most
-$bt/2+t^2-\delta_0t^2$, with $\delta_0=(2-\lambda)/4$. Put $x=b/t$ and
-$v=u/t$. Using $r\leq2b/9$, the difference divided by $t^2$ is at least
+$rt/2+t^2-\delta_0t^2$, with $\delta_0=(2-\lambda)/4$. Put $x=r/t$ and
+$v=u/t$. Using $q\leq2r/9$, the difference divided by $t^2$ is at least
 \[
  d(x,v)=1/2+v-v^2+xv/2-\lambda J_*(2x/9,v).
 \]
@@ -138,24 +138,24 @@ $x=9v/2$. At zero it is $1/2+v-(1+\lambda/4)v^2$, a concave
 quadratic whose minimum on $[0,1]$ is $\delta_0$.
 
 Now add the $c$ factors $C_3$. Let $X$ be the projection of the subgroup
-to $S_b\times A_4^t$. Since $V^t$ is a $2$-group, $d_3(X)=d_3(L)\leq
-P=2b/9+t$, and the number of subgroups of $X\times C_3^c$ that project
+to $S_r\times A_4^t$. Since $V^t$ is a $2$-group, $d_3(X)=d_3(L)\leq
+P=2r/9+t$, and the number of subgroups of $X\times C_3^c$ that project
 onto $X$ and onto each factor $C_3$ is at most
 $2^{\lambda J_*(P,c)+O(\log(c+2))}$. Adding these factors increases
-$n^2/16$ by $3bc/8+3tc/2+9c^2/16$. If $c\leq P$, the difference is
+$n^2/16$ by $3rc/8+3tc/2+9c^2/16$. If $c\leq P$, the difference is
 \[
- (3/8-2\lambda/9)bc+(3/2-\lambda)tc+9c^2/16
+ (3/8-2\lambda/9)rc+(3/2-\lambda)tc+9c^2/16
              \geq-\frac49(\lambda-3/2)^2t^2>-t^2/225.
 \]
 If $c\geq P$, the difference increases in $c$ and at $c=P$ is
-$P[(1/2-2\lambda/9)b+(33/16-\lambda)t]>0$.
-Summing over $J$ uses $s_b\leq2^{b^2/16+O(b^{3/2})}$,
+$P[(1/2-2\lambda/9)r+(33/16-\lambda)t]>0$.
+Summing over $J$ uses $s_r\leq2^{r^2/16+O(r^{3/2})}$,
 from~\eqref{M-eq:coarse}, once. Since $\delta_0-1/225>43/450$, this
 proves~\eqref{eq:macro-a4}.
 
 A subgroup of $S_n$ determines its orbits with the natural actions of
 $C_3$ and $A_4$, and choosing these orbits and the actions on them gives
-the factor $n!/(b!\,6^cc!\,24^tt!)$ of~\eqref{M-eq:weights}. Since $J$ has
+the factor $n!/(r!\,6^cc!\,24^tt!)$ of~\eqref{M-eq:weights}. Since $J$ has
 no such orbits, each subgroup is counted once. Dividing by $L_n$ costs
 $O(n\log(n+2))$ beyond the term $n^2/16$. For $t\geq n/1000$ the term
 $-43t^2/450$ dominates this, the error $O(n^{3/2})$ and the factor $O(n^2)$

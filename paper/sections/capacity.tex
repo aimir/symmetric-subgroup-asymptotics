@@ -1,24 +1,24 @@
 \section{Sections of permutation modules}\label{sec:capacity}
-Let $T\leq S_w$ be transitive. The permutation module $\F_2^w$ is an
+Let $T\leq S_k$ be transitive. The permutation module $\F_2^k$ is an
 $\F_2T$-module. For a group $B$ and a finite $\F_2B$-module $M$ put
 \[
- r(M)=\max_X\frac{m_X(M)}{\dim_{\End_BX}X},\qquad r(0)=0,
+ \mu(M)=\max_X\frac{m_X(M)}{\dim_{\End_BX}X},\qquad \mu(0)=0,
 \]
 where $X$ runs over the simple $\F_2B$-modules and $m_X(M)$ is the
 multiplicity of $X$ in the socle of $M$. In this section, we prove the
 following theorem.
 
 \begin{theorem}\label{thm:capacity-intro}
-Let $T\leq S_w$ be transitive and not a $2$-group, where $w\geq24$ is
-even. Let $A$ be a section of the permutation module $\F_2^w$ on which
+Let $T\leq S_k$ be transitive and not a $2$-group, where $k\geq24$ is
+even. Let $A$ be a section of the permutation module $\F_2^k$ on which
 $T$ acts through a quotient $B$. Then there is a subspace $C\leq A^B$
 such that
 \begin{equation}\label{eq:capacity-intro}
- 2\dim C+4r(A/C)\leq\frac{47w}{48}.
+ 2\dim C+4\mu(A/C)\leq\frac{47k}{48}.
 \end{equation}
 \end{theorem}
 
-Here $r(A/C)$ is computed for the quotient module $A/C$, so it includes
+Here $\mu(A/C)$ is computed for the quotient module $A/C$, so it includes
 simple submodules of $A/C$ that are not submodules of $A$. The same
 subspace $C$ controls both terms.
 
@@ -55,57 +55,57 @@ from Pascal's recurrence, which propagates
 $32\binom a{\lfloor a/2\rfloor}\leq11\cdot2^a$ from $a=5$.
 
 \begin{lemma}\label{lem:orbit-filtration}
-Let $H\lhd T$ have $k$ orbits of length $u\geq2$, where $T$ is
-transitive of degree $w=ku$. Every section of $\F_2^w$ on which $H$ acts
-trivially has dimension at most $kE(u)$.
+Let $H\lhd T$ have $q$ orbits of length $u\geq2$, where $T$ is
+transitive of degree $k=qu$. Every section of $\F_2^k$ on which $H$ acts
+trivially has dimension at most $qE(u)$.
 \end{lemma}
 
 \begin{proof}
 A trivial quotient of an $\F_2H$-module factors through its
-$H$-coinvariants. Filter a submodule of $\F_2^w$ by its intersections
+$H$-coinvariants. Filter a submodule of $\F_2^k$ by its intersections
 with the sums of the permutation modules of the first $i$ orbits of $H$.
 Each layer embeds in the permutation module of one orbit, so its
 coinvariants have dimension at most its number of generators, which is at
 most $E(u)$. Coinvariants are right exact, so the dimension of the
-coinvariants of the submodule is at most the sum over the $k$ layers.
+coinvariants of the submodule is at most the sum over the $q$ layers.
 \end{proof}
 
 \begin{lemma}\label{lem:five-sixteenths}
-If $T$ is transitive of even degree $w\geq24$, every submodule $L$ of
-$\F_2^w$ satisfies $d_T(L)\leq5w/16$. Consequently, every section $A$ of
-$\F_2^w$ satisfies $\dim A^T\leq\lfloor5w/16\rfloor$.
+If $T$ is transitive of even degree $k\geq24$, every submodule $L$ of
+$\F_2^k$ satisfies $d_T(L)\leq5k/16$. Consequently, every section $A$ of
+$\F_2^k$ satisfies $\dim A^T\leq\lfloor5k/16\rfloor$.
 \end{lemma}
 
 \begin{proof}
-Write $w=2^ao$ with $o$ odd. If $o\notin\{1,3\}$ then $\lpp(o)\geq5$, and
-both alternatives give $d_T(L)\leq w/5$. If $o=1$, a Sylow $2$-subgroup of
+Write $k=2^ao$ with $o$ odd. If $o\notin\{1,3\}$ then $\lpp(o)\geq5$, and
+both alternatives give $d_T(L)\leq k/5$. If $o=1$, a Sylow $2$-subgroup of
 $T$ is transitive and $a\geq5$. If $o=3$ and $T$ has a soluble transitive
-subgroup, then $a\geq3$ and $\kappa(w)=a+2\geq5$. In these two cases
-$d_T(L)\leq w\binom\kappa{\lfloor\kappa/2\rfloor}2^{-\kappa}\leq
-w\binom52/2^5=5w/16$, since the central binomial proportion is
+subgroup, then $a\geq3$ and $\kappa(k)=a+2\geq5$. In these two cases
+$d_T(L)\leq k\binom\kappa{\lfloor\kappa/2\rfloor}2^{-\kappa}\leq
+k\binom52/2^5=5k/16$, since the central binomial proportion is
 nonincreasing.
 
-It remains to consider $w=3\cdot2^a$ when $T$ has no soluble transitive
+It remains to consider $k=3\cdot2^a$ when $T$ has no soluble transitive
 subgroup. By~\cite[Corollary 3.12]{Tracey2018}, applied to a minimal
 transitive subgroup, there are a Mersenne prime $p=2^h-1$ with $h\geq3$
 and integers $e\geq1$ and $u\geq u_1\geq0$ with $a=eh+u$, and a soluble
 subgroup having, for $0\leq j\leq e$, exactly $\binom ej2^{u_1}$ orbits of
 length $3p^j2^{u-u_1}$. Filtering by the permutation modules of these
 orbits and bounding each layer by the $2$-part of its length gives
-$d_T(L)\leq2^{e+u_1}2^{u-u_1}=2^{e+u}\leq w/12$, because the number of
+$d_T(L)\leq2^{e+u_1}2^{u-u_1}=2^{e+u}\leq k/12$, because the number of
 generators can only increase under restriction and is subadditive on
 filtrations. Finally, a section $A$ with $\dim A^T=d$ lifts to a
-submodule of $\F_2^w$ with a trivial quotient of dimension $d$, which
+submodule of $\F_2^k$ with a trivial quotient of dimension $d$, which
 needs at least $d$ generators.
 \end{proof}
 
 \begin{lemma}\label{lem:unipotent}
-Let $T\leq S_w$ be transitive and not a $2$-group. Let $A$ be a section
-of $\F_2^w$, put $S=A^T$, and let
+Let $T\leq S_k$ be transitive and not a $2$-group. Let $A$ be a section
+of $\F_2^k$, put $S=A^T$, and let
 \[
  U=\{a\in A:(g-1)a\in S\text{ for all }g\in T\}.
 \]
-Then $\dim U\leq3w/8$.
+Then $\dim U\leq3k/8$.
 \end{lemma}
 
 \begin{proof}
@@ -139,17 +139,17 @@ dimension at most one, which is at most $3u/8$.
 
 \subsection{Simple modules and fixed vectors together}
 \begin{proposition}\label{prop:coupled}
-Let $T\leq S_w$ be transitive of even degree $w\geq24$, and let $M$ be a
-section of $\F_2^w$. Put $t=\dim M^T$ and
-$r'(M)=\max_{X\ne1}m_X(M)/\dim_{\End_TX}X$, the maximum over nontrivial
+Let $T\leq S_k$ be transitive of even degree $k\geq24$, and let $M$ be a
+section of $\F_2^k$. Put $t=\dim M^T$ and
+$\mu'(M)=\max_{X\ne1}m_X(M)/\dim_{\End_TX}X$, the maximum over nontrivial
 simple modules. Then
 \begin{equation}\label{eq:coupled}
- 2t+4r'(M)\leq\frac{47w}{48}.
+ 2t+4\mu'(M)\leq\frac{47k}{48}.
 \end{equation}
 \end{proposition}
 
 \begin{proof}
-By~\eqref{eq:E-consequences} we have $t\leq11w/32$, which proves the
+By~\eqref{eq:E-consequences} we have $t\leq11k/32$, which proves the
 claim if there is no nontrivial simple submodule. Otherwise, choose $X$
 attaining the maximum, and write $h=\dim_{\F_2}X$,
 $\End_TX=\F_{2^f}$, $d=h/f$, $m=m_X(M)$ and $H=\ker(T\to\GL(X))$. The
@@ -158,26 +158,26 @@ so $M$ contains a submodule of dimension $\ell=t+hm$ on which $H$ acts
 trivially.
 
 If $H\ne1$, its orbits have length at least two and
-Lemma~\ref{lem:orbit-filtration} gives $\ell\leq w/2$. If $hd\geq3$, then
+Lemma~\ref{lem:orbit-filtration} gives $\ell\leq k/2$. If $hd\geq3$, then
 \[
  2t+\frac{4m}{d}=\frac4{hd}\ell+\Bigl(2-\frac4{hd}\Bigr)t
- \leq\frac{11w}{16}+\frac{5w}{8hd}\leq\frac{43w}{48}.
+ \leq\frac{11k}{16}+\frac{5k}{8hd}\leq\frac{43k}{48}.
 \]
 Otherwise, $h=2$ and $d=1$, so $X$ is one-dimensional over $\F_4$ and $T$
 acts on it through a nontrivial subgroup of $\F_4^\times$, that is,
 through $C_3$. Then $H$ has one or three orbits, each of length at least
-eight, so $\ell\leq3w/8$ by~\eqref{eq:E-consequences}, and
-$2t+4m\leq2\ell\leq3w/4$.
+eight, so $\ell\leq3k/8$ by~\eqref{eq:E-consequences}, and
+$2t+4m\leq2\ell\leq3k/4$.
 
-If $H=1$, then $T$ embeds in $\GL_d(\F_{2^f})$. Since $w$ is even,
+If $H=1$, then $T$ embeds in $\GL_d(\F_{2^f})$. Since $k$ is even,
 $d\ne1$. If $hd=fd^2<9$, then $hd\in\{4,8\}$. The value $4$ gives
-$|T|\leq6<w$, which is impossible. The value $8$ gives
-$T\leq\GL_2(\F_4)$, of order $180$, so $w\in\{30,36,60,90,180\}$. Then
-$\lpp$ of the odd part of $w$ is at least five, $t\leq w/5$, and with
-$\ell\leq w$ we get $2t+4m/d\leq w/2+3t/2\leq4w/5$. Finally, if
-$hd\geq9$, the computation above with $\ell\leq w$ gives
+$|T|\leq6<k$, which is impossible. The value $8$ gives
+$T\leq\GL_2(\F_4)$, of order $180$, so $k\in\{30,36,60,90,180\}$. Then
+$\lpp$ of the odd part of $k$ is at least five, $t\leq k/5$, and with
+$\ell\leq k$ we get $2t+4m/d\leq k/2+3t/2\leq4k/5$. Finally, if
+$hd\geq9$, the computation above with $\ell\leq k$ gives
 \[
- 2t+\frac{4m}d\leq\frac{11w}{16}+\frac{21w}{8hd}\leq\frac{47w}{48}.\qedhere
+ 2t+\frac{4m}d\leq\frac{11k}{16}+\frac{21k}{8hd}\leq\frac{47k}{48}.\qedhere
 \]
 \end{proof}
 
@@ -209,7 +209,7 @@ $\mathcal L_1$ with $(A/S)^B$, whose preimage in $A$ is the space $U$ of
 Lemma~\ref{lem:unipotent}, which has dimension $t+\ell$. By
 Lemmas~\ref{lem:five-sixteenths} and~\ref{lem:unipotent},
 \begin{equation}\label{eq:two-budgets}
- t\leq\lfloor5w/16\rfloor,\qquad t+\ell\leq3w/8.
+ t\leq\lfloor5k/16\rfloor,\qquad t+\ell\leq3k/8.
 \end{equation}
 
 Identify $H^1(B,S)=H^1(B,\F_2)\otimes S$ with $\Hom(S^*,H^1(B,\F_2))$,
@@ -228,13 +228,13 @@ By~\eqref{eq:fixed-quotient}, $\dim(A/C)^B=t-c$.
 Proposition~\ref{prop:coupled}, applied to $A/C$, bounds the nontrivial
 simple modules:
 \[
- 2c+4r'(A/C)\leq\frac{47w}{48}-2(t-c)+2c\leq\frac{47w}{48}.
+ 2c+4\mu'(A/C)\leq\frac{47k}{48}-2(t-c)+2c\leq\frac{47k}{48}.
 \]
 For the trivial module the cost is
 $2c+4(t-c)=4t-2c\leq\max\{3t+1,2(t+\ell)\}$, as one checks according to
 which term attains the minimum defining $c$. By~\eqref{eq:two-budgets},
-$3t+1\leq15w/16+1\leq47w/48$ (using $w\geq24$) and
-$2(t+\ell)\leq3w/4$. This proves~\eqref{eq:capacity-intro}.
+$3t+1\leq15k/16+1\leq47k/48$ (using $k\geq24$) and
+$2(t+\ell)\leq3k/4$. This proves~\eqref{eq:capacity-intro}.
 \end{proof}
 
 The theorem uses that $A$ is a section of a permutation module. For an

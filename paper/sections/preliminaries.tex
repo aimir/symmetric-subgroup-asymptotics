@@ -2,9 +2,9 @@
 
 \subsection{Conventions}
 Logarithms are to base $2$, and $\ln$ denotes the natural logarithm. For
-integers $k\geq j\geq0$, the Gaussian binomial coefficient $\gauss kj2$ is the
-number of $j$-dimensional subspaces of $\F_2^k$, and
-$G_k=\sum_{j=0}^k\gauss kj2$ is the number of all subspaces.
+integers $t\geq j\geq0$, the Gaussian binomial coefficient $\gauss tj2$ is the
+number of $j$-dimensional subspaces of $\F_2^t$, and
+$G_t=\sum_{j=0}^t\gauss tj2$ is the number of all subspaces.
 
 Let $J$ be a finite group. We write $\Hom(J,X)$ and $\Epi(J,X)$ for the
 sets of homomorphisms and epimorphisms from $J$ to a group $X$, $J'$ for
@@ -22,10 +22,10 @@ is $N$.
 
 A \emph{section} of a group is a quotient of one of its subgroups. The
 theorem of Kov\'acs and Praeger~\cite{KovacsPraeger1989} states that if
-a Sylow $p$-subgroup of $G\leq S_b$ moves $m_p$ points, then the largest
+a Sylow $p$-subgroup of $G\leq S_r$ moves $m_p$ points, then the largest
 abelian $p$-quotient of $G$ has order at most $p^{m_p/p}$. In particular,
-every elementary abelian $p$-section of a subgroup of $S_b$ has rank at
-most $b/p$, and $d_p(J)\leq b/p$ for $J\leq S_b$. We use this bound
+every elementary abelian $p$-section of a subgroup of $S_r$ has rank at
+most $r/p$, and $d_p(J)\leq r/p$ for $J\leq S_r$. We use this bound
 throughout.
 
 For a group $B$, an $\F_pB$-module is a module over the group algebra
@@ -37,8 +37,8 @@ submodules $D\leq K\leq M$.
 
 \paragraph{Permutation groups.} If $H\leq S_n$ and $O$ is an orbit of
 $H$, the action of $H$ on $O$ is the image of $H$ in $\Sym(O)$---a
-transitive group. For a transitive group $U\leq S_w$ we write $N(U)$ for
-its normalizer in $S_w$. The \emph{degree} of a transitive group is the
+transitive group. For a transitive group $U\leq S_k$ we write $N(U)$ for
+its normalizer in $S_k$. The \emph{degree} of a transitive group is the
 number of points it acts on. A $2$-group action is \emph{critical} if it is
 one of the four actions in Table~\ref{tab:critical}. We use the natural
 actions of $C_3$ and $S_3$ on three points and of $A_4$ on four points.
@@ -59,77 +59,77 @@ and over all epimorphisms, not over automorphism classes of them.
 
 \subsection{Labelled orbit data}
 Every subgroup $H\leq S_n$ is a subdirect product of its actions on its
-orbits. Fix transitive groups $U$ of degrees $w_U$ and multiplicities
-$m_U$ with $\sum_Um_Uw_U=n$. The number of ways to partition
-$\{1,\ldots,n\}$ into blocks, $m_U$ of them of size $w_U$, and to choose
-on each block of size $w_U$ a conjugate of the corresponding $U$ is
+orbits. Fix transitive groups $U$ of degrees $k_U$ and multiplicities
+$m_U$ with $\sum_Um_Uk_U=n$. The number of ways to partition
+$\{1,\ldots,n\}$ into blocks, $m_U$ of them of size $k_U$, and to choose
+on each block of size $k_U$ a conjugate of the corresponding $U$ is
 \begin{equation}\label{eq:weights}
  \frac{n!}{\prod_U|N(U)|^{m_U}\,m_U!}.
 \end{equation}
-Indeed, the partitions number $n!/\prod_U(w_U!)^{m_U}m_U!$, and the
-symmetric group on a block of size $w$ contains $w!/|N(U)|$ conjugates
+Indeed, the partitions number $n!/\prod_U(k_U!)^{m_U}m_U!$, and the
+symmetric group on a block of size $k$ contains $k!/|N(U)|$ conjugates
 of $U$. A subgroup whose
 actions on these blocks are the chosen ones determines the blocks and
 the actions, so these data are not overcounted.
 
-Fix a transitive $U\leq S_w$ and write $b=n-w$. Choosing a block of
-size $w$ and a conjugate of $U$ on it can be done in
-$n!/(b!\,|N(U)|)$ ways. Suppose that for each $J\leq S_b$ we have a bound
+Fix a transitive $U\leq S_k$ and write $r=n-k$. Choosing a block of
+size $k$ and a conjugate of $U$ on it can be done in
+$n!/(r!\,|N(U)|)$ ways. Suppose that for each $J\leq S_r$ we have a bound
 $z_U(J)$ for the number of subgroups $H$ with a given orbit $O$, given
 action $U$ on $O$, and given action $J$ on the complement of $O$. By
 Goursat's lemma we may take $z_U(J)=Z_J(U)$. Then the number of subgroups
 of $S_n$ having an orbit with action conjugate to $U$, divided by $L_n$,
 is at most
 \begin{equation}\label{eq:pointing}
- \frac{n!}{b!\,|N(U)|\,L_n}\sum_{J\leq S_b}z_U(J)
- =\frac{\Delta(n,b)}{|N(U)|}\cdot\frac1{L_b}\sum_{J\leq S_b}z_U(J),
+ \frac{n!}{r!\,|N(U)|\,L_n}\sum_{J\leq S_r}z_U(J)
+ =\frac{\Delta(n,r)}{|N(U)|}\cdot\frac1{L_r}\sum_{J\leq S_r}z_U(J),
  \qquad
- \Delta(n,b)=\frac{n!\,L_b}{b!\,L_n}.
+ \Delta(n,r)=\frac{n!\,L_r}{r!\,L_n}.
 \end{equation}
-In particular, if $z_U(J)\leq2^{\lambda b}$ for some constant $\lambda$
-and every $J\leq S_b$, the bound is
+In particular, if $z_U(J)\leq2^{\lambda r}$ for some constant $\lambda$
+and every $J\leq S_r$, the bound is
 \begin{equation}\label{eq:delta}
- \frac{\Delta(n,b)\,2^{\lambda b}}{|N(U)|}\,A_b,\qquad A_b=\frac{s_b}{L_b}.
+ \frac{\Delta(n,r)\,2^{\lambda r}}{|N(U)|}\,A_r,\qquad A_r=\frac{s_r}{L_r}.
 \end{equation}
 We refer to this as \emph{distinguishing an orbit of type $U$}. The
-complement $J$ is an arbitrary subgroup of $S_b$, which contains all
+complement $J$ is an arbitrary subgroup of $S_r$, which contains all
 other orbits of $H$, with all their correlations.
 
 \subsection{The main term}
-Write $P(x)=x/2+x^2/6+x^4/384$, so that $\sum_{k=0}^\infty c_kx^k=e^{P(x)}$.
+Write $P(x)=x/2+x^2/6+x^4/384$, so that $\sum_{t=0}^\infty c_tx^t=e^{P(x)}$.
 Differentiating gives $(e^{P})'=P'e^P$, that is,
 \begin{equation}\label{eq:coefficient-recurrence}
- kc_k=\frac12c_{k-1}+\frac13c_{k-2}+\frac1{96}c_{k-4}\qquad(k\geq1),
+ tc_t=\frac12c_{t-1}+\frac13c_{t-2}+\frac1{96}c_{t-4}\qquad(t\geq1),
 \end{equation}
-with $c_j=0$ for $j<0$. All $c_k$ are positive, $c_{k-1}\leq2kc_k$,
-and hence $c_{k-h}\leq(2k)^hc_k$ for $0\leq h\leq k$.
+with $c_j=0$ for $j<0$. All $c_t$ are positive, $c_{t-1}\leq2tc_t$,
+and hence $c_{t-h}\leq(2t)^hc_t$ for $0\leq h\leq t$.
 
 The product formula for Gaussian binomial coefficients gives
 \begin{equation}\label{eq:gaussian-bounds}
- 2^{j(k-j)}\leq\gauss kj2\leq\varphi^{-1}2^{j(k-j)},\qquad
+ 2^{j(t-j)}\leq\gauss tj2\leq\varphi^{-1}2^{j(t-j)},\qquad
  \varphi=\prod_{i=1}^\infty(1-2^{-i}),
 \end{equation}
-and therefore $G_k\asymp2^{\lfloor k^2/4\rfloor}$ and
-$G_{k-1}/G_k=O(2^{-k/2})$. Lemma~\ref{lem:Gaussian-asymptotic}
+and therefore $G_t\asymp2^{\lfloor t^2/4\rfloor}$ and
+$G_{t-1}/G_t=O(2^{-t/2})$. Lemma~\ref{lem:Gaussian-asymptotic}
 gives the precise asymptotic.
 
 \begin{lemma}\label{lem:uniform-delta}
-Uniformly for $n=b+w$ with $w\geq1$,
+Uniformly for $n=r+k$ with $k\geq1$,
 \begin{equation}\label{eq:uniform-delta}
- \log(\Delta(n,b))\leq-\frac{\lfloor w/2\rfloor b}{4}-\frac{w^2}{16}
- +O\bigl(w\log(n+2)\bigr).
+ \log(\Delta(n,r))\leq-\frac{\lfloor k/2\rfloor r}{4}-\frac{k^2}{16}
+ +O\bigl(k\log(n+2)\bigr).
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-Let $k=\lfloor b/2\rfloor$ and $m=\lfloor n/2\rfloor$. By definition,
-$L_b/b!=G_kc_k'$ and $L_n/n!=G_mc_m''$, where $c_k'$ is $c_k$ or
-$c_k+c_{k-1}/6$, and similarly for $c_m''$. Thus
-$c_k'\leq(1+b/6)c_k$ and $c_m''\geq c_m$, while
-$c_k/c_m\leq(2m)^{m-k}$ with $m-k\leq(w+1)/2$. These factors contribute
-$O(w\log(n+2))$ to the logarithm. By~\eqref{eq:gaussian-bounds},
-$\log(G_k/G_m)=(k^2-m^2)/4+O(1)$. If $w$ is even then $m-k=w/2$ and
-$m+k\geq b+w/2-1$, so $(k^2-m^2)/4\leq-wb/8-w^2/16+w/8$. If $w$ is odd
-the same computation with $m-k\geq(w-1)/2$ gives
-$-(w-1)b/8-(w-1)^2/16+O(w)$.
+Let $t=\lfloor r/2\rfloor$ and $m=\lfloor n/2\rfloor$. By definition,
+$L_r/r!=G_tc_t'$ and $L_n/n!=G_mc_m''$, where $c_t'$ is $c_t$ or
+$c_t+c_{t-1}/6$, and similarly for $c_m''$. Thus
+$c_t'\leq(1+r/6)c_t$ and $c_m''\geq c_m$, while
+$c_t/c_m\leq(2m)^{m-t}$ with $m-t\leq(k+1)/2$. These factors contribute
+$O(k\log(n+2))$ to the logarithm. By~\eqref{eq:gaussian-bounds},
+$\log(G_t/G_m)=(t^2-m^2)/4+O(1)$. If $k$ is even then $m-t=k/2$ and
+$m+t\geq r+k/2-1$, so $(t^2-m^2)/4\leq-kr/8-k^2/16+k/8$. If $k$ is odd
+the same computation with $m-t\geq(k-1)/2$ gives
+$-(k-1)r/8-(k-1)^2/16+O(k)$.
 \end{proof}

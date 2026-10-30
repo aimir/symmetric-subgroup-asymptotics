@@ -3,11 +3,11 @@ We now prove the recurrence~\eqref{eq:overview-recurrence} for the
 normalized number $R_n=A_n-C_n$ of noncritical subgroups.
 
 \begin{theorem}\label{thm:global-counting}
-There are nonnegative numbers $\eta(n)$ and $K(n,b)$, $0\leq b<n$, and
+There are nonnegative numbers $\eta(n)$ and $K(n,r)$, $0\leq r<n$, and
 constants $a,C>0$ and $n_0$ such that, for all $n\geq n_0$,
 \begin{equation}\label{eq:master}
- R_n\leq\eta(n)+\sum_{b<n}K(n,b)A_b,\qquad
- \eta(n)+\sum_{b<n}K(n,b)\leq C2^{-an}.
+ R_n\leq\eta(n)+\sum_{r<n}K(n,r)A_r,\qquad
+ \eta(n)+\sum_{r<n}K(n,r)\leq C2^{-an}.
 \end{equation}
 \end{theorem}
 
@@ -29,27 +29,27 @@ and~\ref{thm:markers} give recurrence bounds for classes~1, 2, and~3. In
 classes~3 and~4, every orbit action is a $2$-group of degree at least two,
 natural $S_3$, or a fixed point, so $g+f$ has the parity of $n$.
 
-Consider class~4. If $n=2k$ is even, then $g=f=0$, so $H$ is a
+Consider class~4. If $n=2m$ is even, then $g=f=0$, so $H$ is a
 $2$-group without fixed points, and since $H$ is not critical, the
-normalized number of these subgroups is $E_k$. If $n=2k+1$ is odd, then
+normalized number of these subgroups is $E_m$. If $n=2m+1$ is odd, then
 $H$ has exactly one fixed point or one orbit of type $S_3$, and
 Proposition~\ref{prop:odd-binary} bounds the normalized number of these
-noncritical subgroups by $u_kE_k+v_kE_{k-1}$.
-Theorem~\ref{thm:binary-recurrence} applied to $E_k$ and, for odd $n$,
-also to $E_{k-1}$, bounds the normalized number of subgroups in class~4 by
+noncritical subgroups by $u_mE_m+v_mE_{m-1}$.
+Theorem~\ref{thm:binary-recurrence} applied to $E_m$ and, for odd $n$,
+also to $E_{m-1}$, bounds the normalized number of subgroups in class~4 by
 \[
- \eta_B'(n)+\sum_{b<n}K_B'(n,b)A_b,
+ \eta_B'(n)+\sum_{r<n}K_B'(n,r)A_r,
 \]
 where for even $n$ we take $\eta_B'=\eta_B$ and $K_B'=K_B$, and for odd
-$n$ we take $\eta_B'(n)=u_k\eta_B(k)+v_k\eta_B(k-1)$ and
-$K_B'(n,b)=u_kK_B(k,b)+v_kK_B(k-1,b)$. Since $u_k$ and $v_k$ are
-bounded by polynomials in $k$, these are exponentially small. All
-coefficients are nonnegative and vanish for $b\geq n$.
+$n$ we take $\eta_B'(n)=u_m\eta_B(m)+v_m\eta_B(m-1)$ and
+$K_B'(n,r)=u_mK_B(m,r)+v_mK_B(m-1,r)$. Since $u_m$ and $v_m$ are
+bounded by polynomials in $m$, these are exponentially small. All
+coefficients are nonnegative and vanish for $r\geq n$.
 
 The four classes are disjoint, and together they cover all noncritical
 subgroups. Adding the four estimates gives~\eqref{eq:master}, with $a$
 the smallest of the rates involved and $n_0$ the largest of the
-thresholds. No bound on the numbers $A_b$ was used.
+thresholds. No bound on the numbers $A_r$ was used.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]

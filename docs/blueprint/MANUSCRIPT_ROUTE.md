@@ -10,12 +10,12 @@ The [proof map](README.md) summarizes how they fit together.
    distinguish one orbit, bound the ways to attach it, and close the
    resulting recurrence by induction (Lemma 2.1).
 2. **Section 3.** Notation, the count of labelled orbit data, and the
-   estimate for $\Delta(n,b)$ that makes long orbits expensive.
+   estimate for $\Delta(n,r)$ that makes long orbits expensive.
 3. **Section 4.** The count of critical subgroups. It is self-contained and
    gives the lower bound.
 4. **Section 5.** Recurrence bounds from one orbit. Theorem 5.6 is the model argument:
    split the groups $J$ on the remaining points into typical ones, which
-   contribute an exponentially small multiple of $A_b$, and exceptional ones,
+   contribute an exponentially small multiple of $A_r$, and exceptional ones,
    which are rare by a moment bound.
 5. **Section 10.** How the estimates combine into the recurrence for the
    noncritical subgroups.
@@ -28,7 +28,7 @@ the method, and a part of the supplement with the details.
 | Orbits | Paper | Supplement |
 |---|---|---|
 | Not a 2-group, and not $C_3$, $A_4$ or $S_3$ | Sections 6–7 | Part I: tools (S2–S4), primitive actions (S5, S6), affine blocks (S7, S8, S10), blocks of size three (S9), small numbers of blocks (S11–S13), the $C_4$ moment (S14) |
-| 2-groups | Section 8 | Part II: attachments to critical products (S15, S16), section bounds for 2-groups (S17), proof of the recurrence (S18), reconstruction from quotients (S19), the joint count with the exceptional actions (S20, S21) |
+| 2-groups | Section 8 | Part II: attachments to critical products (S15, S16), sections of permutation modules of 2-groups (S17), proof of the recurrence (S18), reconstruction from quotients (S19), the joint count with the exceptional actions (S20, S21) |
 | $C_3$, $A_4$, $S_3$ and fixed points | Section 9 | Part III: $S_3$ orbits (S22, S23), $A_4$ orbits (S24, S25) |
 
 Propositions S12.11 and S12.13 bound all actions with six or eight blocks

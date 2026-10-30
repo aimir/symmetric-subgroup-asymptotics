@@ -1,14 +1,14 @@
 \section{Subgroups with few noncritical points}\label{sec:small-support}
 This section bounds the subgroups of $S_n$, $n$ even, whose noncritical
-orbits together have few points. Write $n=m+b$ with $m$ and $b$ even, and
-let $M_{n,b}$ be the number of subgroups of $S_n$ whose noncritical orbits
-together have exactly $b$ points; the other orbits have critical actions.
+orbits together have few points. Write $n=m+r$ with $m$ and $r$ even, and
+let $M_{n,r}$ be the number of subgroups of $S_n$ whose noncritical orbits
+together have exactly $r$ points; the other orbits have critical actions.
 
 \begin{lemma}\label{lem:permutation-terminal-parameters}
-For $J\leq S_b$, the invariant $\tau=\tau(J)$ of~\eqref{eq:tau}
-satisfies $\tau(J)\leq\lfloor b/2\rfloor$.
-If $b$ is even and some orbit of $J$ is noncritical, then
-$d_2(J)\leq b/2-1$.
+For $J\leq S_r$, the invariant $\tau=\tau(J)$ of~\eqref{eq:tau}
+satisfies $\tau(J)\leq\lfloor r/2\rfloor$.
+If $r$ is even and some orbit of $J$ is noncritical, then
+$d_2(J)\leq r/2-1$.
 \end{lemma}
 \begin{proof}
 Let $U=J'J^2$. In the five-term sequence for $1\to U\to J\to A_2(J)\to1$,
@@ -17,42 +17,42 @@ $H^2(A_2(J),\F_2)\to H^2(J,\F_2)$ with
 \[
  H^1(U,\F_2)^J\cong\Hom(U/(U'[J,U]U^2),\F_2).
 \]
-This is dual to an elementary abelian section of $U\leq S_b$, so its
-dimension is at most $b/2$.
+This is dual to an elementary abelian section of $U\leq S_r$, so its
+dimension is at most $r/2$.
 
-The same bound for elementary abelian sections gives $d_2(J)\leq b/2$.
+The same bound for elementary abelian sections gives $d_2(J)\leq r/2$.
 Suppose that equality holds. Then a Sylow $2$-subgroup of $J$ moves all
-$b$ points, and the description of the case of equality
+$r$ points, and the description of the case of equality
 in~\cite{KovacsPraeger1989} shows that its orbits have actions $C_2$,
 regular $C_4$, regular $V_4$, $D_8$, the central product of two copies of
 $D_8$ of degree eight, or certain affine groups of odd degree. A $2$-group
 acting on an odd number of points fixes a point, and the regular $C_4$ has
 $d_2=1$ rather than $2$. So every orbit of $J$ has one of the four
 critical actions of Table~\ref{M-tab:critical}. Hence, if some orbit is
-noncritical, $d_2(J)<b/2$, and so $d_2(J)\leq b/2-1$ since $b$ is even.
+noncritical, $d_2(J)<r/2$, and so $d_2(J)\leq r/2-1$ since $r$ is even.
 \end{proof}
 
 \begin{theorem}[Few noncritical points]\label{thm:small-support}
-Fix $0<\eps<2$. Uniformly for even $b\geq2$ with
-$b\leq(2-\eps)\sqrt m$,
+Fix $0<\eps<2$. Uniformly for even $r\geq2$ with
+$r\leq(2-\eps)\sqrt m$,
 \[
- \frac{M_{n,b}}{L_n}\leq
+ \frac{M_{n,r}}{L_n}\leq
  2^{-\eps(4-\eps)m/16+o_\eps(m)}.
 \]
-The sum of $M_{n,b}$ over this range of $b$ is exponentially small
+The sum of $M_{n,r}$ over this range of $r$ is exponentially small
 compared with $L_n$.
 \end{theorem}
 \begin{proof}
 Put $R=m/2$ and $N=n/2$. Consider a critical product with $a$ factors
 $C_2$, $v$ factors $V_4$, $d$ factors $D_8$ and $e$ factors $2^{1+4}_+$.
 In the notation of Section~\ref{sec:terminal}, its rank is
-$r=a+2v+2d+4e$ and $\delta=a/2+v+e$, and its weight
+$q=a+2v+2d+4e$ and $\delta=a/2+v+e$, and its weight
 in~\eqref{M-eq:weights} is
 \[
  W=\frac1{2^aa!24^vv!8^dd!384^ee!}.
 \]
 Let $c_R^{(<L)}$ be the sum of these weights over the products with
-$r=R$ and $\delta<L$. Then $a+2v+4e<4L$, so $d>R/2-2L$. There are at most
+$q=R$ and $\delta<L$. Then $a+2v+4e<4L$, so $d>R/2-2L$. There are at most
 $(R+1)^4$ such products, and each weight is at most $1/d!$. On the other
 hand, $c_N$ is at least the weight of the product with $\lfloor
 N/4\rfloor$ factors $2^{1+4}_+$ and at most one factor each of $C_2$ and
@@ -68,50 +68,50 @@ Stirling's inequalities imply, for $L=o(R)$ and $N-R=o(R)$,
  \leq-\frac R4\log(R)+O(R+L\log(R+2)+(N-R)\log(R+2)).
 \end{equation}
 
-Let $\mathcal Y_b$ be the set of subgroups of $S_b$ all of whose orbits
-are noncritical, and $Y_b=|\mathcal Y_b|$. Taking the projection onto the
+Let $\mathcal Y_r$ be the set of subgroups of $S_r$ all of whose orbits
+are noncritical, and $Y_r=|\mathcal Y_r|$. Taking the projection onto the
 noncritical orbits gives
 \begin{equation}\label{eq:projection-first}
- \frac{M_{n,b}}{n!}\leq\frac{Y_b}{b!}
+ \frac{M_{n,r}}{n!}\leq\frac{Y_r}{r!}
  \sum_{\gamma:\,\operatorname{rank}\gamma=R}W(\gamma)
-       \max_{J\in\mathcal Y_b}N_{D_\gamma}(J).
+       \max_{J\in\mathcal Y_r}N_{D_\gamma}(J).
 \end{equation}
-Here $Y_b\leq s_b\leq2^{b^2/16+O(b^{3/2})}$ by~\eqref{M-eq:coarse}. The
-choice of the $b$ points is accounted for by the factorials.
+Here $Y_r\leq s_r\leq2^{r^2/16+O(r^{3/2})}$ by~\eqref{M-eq:coarse}. The
+choice of the $r$ points is accounted for by the factorials.
 
-Choose $L=b+\log(72)+\log(R+2)$. For $\delta\geq L$,
+Choose $L=r+\log(72)+\log(R+2)$. For $\delta\geq L$,
 Lemma~\ref{lem:permutation-terminal-parameters} and
 Proposition~\ref{prop:terminal-bound} give
-$N_D(J)\leq(R+2)^{O(1)}X_R(b/2-1)$.
+$N_D(J)\leq(R+2)^{O(1)}X_R(r/2-1)$.
 The number $X_R(t)$ counts the subspaces of $\F_2^{R}\oplus\F_2^t$ that
 meet $\F_2^t$ trivially, since such a subspace is the graph of a linear
 map from its projection in $\F_2^R$ to $\F_2^t$. Thus
 \[
- \frac{X_R(b/2-1)}{G_N}\leq\frac{G_{N-1}}{G_N}
+ \frac{X_R(r/2-1)}{G_N}\leq\frac{G_{N-1}}{G_N}
               \leq2^{-N/2+O(1)}.
 \]
 Also \eqref{M-eq:coefficient-recurrence} gives
-$c_R/c_N\leq(2N)^{b/2}$. So the logarithm of the normalized contribution
+$c_R/c_N\leq(2N)^{r/2}$. So the logarithm of the normalized contribution
 of the products with $\delta\geq L$ is at most
 \[
- -N/2+b^2/16+O(b^{3/2}+(b+1)\log(n+2)).
+ -N/2+r^2/16+O(r^{3/2}+(r+1)\log(n+2)).
 \]
-Since $b\leq(2-\eps)\sqrt m$,
-$N/2-b^2/16\geq\eps(4-\eps)m/16+b/4$.
+Since $r\leq(2-\eps)\sqrt m$,
+$N/2-r^2/16\geq\eps(4-\eps)m/16+r/4$.
 The error is uniformly $o_\eps(m)$.
 
 For $\delta<L$, bound each term of the sum over $\ell$
-in~\eqref{eq:terminal-ratio} using $\tau\leq b/2$; the maximum over $\ell$
+in~\eqref{eq:terminal-ratio} using $\tau\leq r/2$; the maximum over $\ell$
 gives the factor
 \[
- 2^{b^2/12+O(b+\log(R+2))}.
+ 2^{r^2/12+O(r+\log(R+2))}.
 \]
-The remaining factor satisfies $X_R(b/2-1)\leq G_N$.
+The remaining factor satisfies $X_R(r/2-1)\leq G_N$.
 Equation~\eqref{eq:low-defect} bounds its normalized contribution by
 \[
- 2^{-R\log(R)/4+O(R+b^2+b^{3/2}+(b+\log(R+2))\log(R+2))}.
+ 2^{-R\log(R)/4+O(R+r^2+r^{3/2}+(r+\log(R+2))\log(R+2))}.
 \]
-For $b=O(\sqrt R)$ this is $2^{-\Omega(R\log(R))}$.
-Finally, only $O(\sqrt n)$ values of $b$ occur, which changes the
+For $r=O(\sqrt R)$ this is $2^{-\Omega(R\log(R))}$.
+Finally, only $O(\sqrt n)$ values of $r$ occur, which changes the
 logarithm by $O(\log(n))$.
 \end{proof}

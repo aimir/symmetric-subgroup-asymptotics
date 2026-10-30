@@ -11,40 +11,40 @@ Theorem~\ref{M-thm:nonbinary-alphabet}
 
 \begin{lemma}[A sufficient condition for the weight bound]
 \label{lem:concrete-menu-mass}
-Suppose $w_0\geq1$ and that there are a function $h$ with $h(w)=o(w^2)$
-and a constant $C$ such that, for $w_0\leq w\leq n$,
+Suppose $k_0\geq1$ and that there are a function $h$ with $h(k)=o(k^2)$
+and a constant $C$ such that, for $k_0\leq k\leq n$,
 \[
- \log\Bigl(\sum_{\sigma\in\Sigma_w}\frac{D_\sigma(n-w)}{|N(U_\sigma)|}\Bigr)
- \leq h(w)+Cw\log^2(n+1).
+ \log\Bigl(\sum_{\sigma\in\Sigma_k}\frac{D_\sigma(n-k)}{|N(U_\sigma)|}\Bigr)
+ \leq h(k)+Ck\log^2(n+1).
 \]
 Then~\eqref{M-eq:parametric-menu-mass} holds.
 \end{lemma}
 \begin{proof}
-Let $\gamma>0$. Since $h(w)=o(w^2)$, there is $H_\gamma$ with
-$h(w)\leq\gamma w^2/2+H_\gamma$ for all $w$. Dividing the right side by
-$wn$ and using $1\leq w\leq n$ gives at most
+Let $\gamma>0$. Since $h(k)=o(k^2)$, there is $H_\gamma$ with
+$h(k)\leq\gamma k^2/2+H_\gamma$ for all $k$. Dividing the right side by
+$kn$ and using $1\leq k\leq n$ gives at most
 $\gamma/2+H_\gamma/n+C\log^2(n+1)/n$, which is at most $\gamma$ for all
-large $n$, uniformly in $w$.
+large $n$, uniformly in $k$.
 \end{proof}
 
 \begin{lemma}[Counting the actions]
 \label{lem:index-entry-menu-mass}
-Suppose that $\log(|\Sigma_w|)\leq h_1(w)$ and that, for $w_0\leq w\leq n$
-and $\sigma\in\Sigma_w$,
+Suppose that $\log(|\Sigma_k|)\leq h_1(k)$ and that, for $k_0\leq k\leq n$
+and $\sigma\in\Sigma_k$,
 \[
- \log\Bigl(\frac{D_\sigma(n-w)}{|N(U_\sigma)|}\Bigr)\leq h_2(w)+Cw\log^2(n+1),
+ \log\Bigl(\frac{D_\sigma(n-k)}{|N(U_\sigma)|}\Bigr)\leq h_2(k)+Ck\log^2(n+1),
 \]
-where $h_1(w)$ and $h_2(w)$ are $o(w^2)$. Then the hypothesis of
+where $h_1(k)$ and $h_2(k)$ are $o(k^2)$. Then the hypothesis of
 Lemma~\ref{lem:concrete-menu-mass} holds with $h=h_1+h_2$.
 \end{lemma}
 \begin{proof}
-Sum the bound for one $\sigma$ over $\Sigma_w$.
+Sum the bound for one $\sigma$ over $\Sigma_k$.
 \end{proof}
 
 These are the forms in which the estimates for growing degree are proved:
 for example Theorems~\ref{thm:affine-chief} and~\ref{thm:semisimple-compression}
-give $\log(D_U(b))\leq\beta_U+Cw\log^2(w+b+1)$ with $\beta_U=o(w^2)$, and
-$w+b+1=n+1$ for $b=n-w$.
+give $\log(D_U(r))\leq\beta_U+Ck\log^2(k+r+1)$ with $\beta_U=o(k^2)$, and
+$k+r+1=n+1$ for $r=n-k$.
 
 \begin{lemma}[Encoding by quotient maps]\label{lem:retained-cell-incidence}
 For a group $J$ and a finite group $R$, let $\mathcal Q_J(R)$ be the
@@ -56,7 +56,7 @@ fibres have at most $L$ elements. Then
  |\mathcal E|\leq |A|\,L\,Z_J(R).
 \end{equation}
 In particular, if $\mathcal E$ is the set of subgroups counted by
-$Z_{J,\sigma}$ and $|A|L\leq D(b)2^{\eta b}$,
+$Z_{J,\sigma}$ and $|A|L\leq D(r)2^{\eta r}$,
 then~\eqref{M-eq:parametric-fibre} holds.
 \end{lemma}
 \begin{proof}
@@ -85,7 +85,7 @@ the remaining lifts number at most $|B^1_\ell|\,|H^1_\ell|\leq
 |A_\ell|\,|H^1_\ell|$. So one may take for $A$ the product of the images of
 the restriction maps and $L=\prod_\ell|A_\ell|\,|H^1_\ell|$.
 
-The index sets $\Sigma_w$ in Theorem~\ref{M-thm:parametric} may contain
+The index sets $\Sigma_k$ in Theorem~\ref{M-thm:parametric} may contain
 the same action several times, with different certificates. This is used
 to make the families disjoint: fix a finite ordered list of conditions on
 subgroups, each invariant under conjugation, and assign each subgroup to
@@ -107,10 +107,10 @@ of quotient maps to a group $R$ with a faithful action of smaller degree
 $\kappa$ as in Lemma~\ref{lem:retained-cell-incidence}, with set $A_N$ and
 fibre bound $L_N$ satisfying
 \[
- |A_N|L_N\leq C_N(b)2^{\eta b}.
+ |A_N|L_N\leq C_N(r)2^{\eta r}.
 \]
-Give a normal subgroup of the first kind the coefficient $2^{-\eta b}$, and
-one of the second kind the coefficient $C_N(b)$. Suppose that for each
+Give a normal subgroup of the first kind the coefficient $2^{-\eta r}$, and
+one of the second kind the coefficient $C_N(r)$. Suppose that for each
 action the sum of these coefficients over its normal subgroups, divided by
 $|N(U)|$, satisfies the hypothesis of Lemma~\ref{lem:index-entry-menu-mass},
 and that the parameters satisfy the hypotheses of
@@ -121,10 +121,10 @@ one of these actions satisfy the bounds~\eqref{M-eq:parametric-rates}.
 \begin{proof}
 For a normal subgroup of the first kind, the earlier case bounds the
 epimorphisms by the number of quotient maps, and multiplying by
-$2^{\eta b}$ cancels the coefficient $2^{-\eta b}$. For one of the second
+$2^{\eta r}$ cancels the coefficient $2^{-\eta r}$. For one of the second
 kind, Lemma~\ref{lem:retained-cell-incidence} gives the coefficient
-$C_N(b)2^{\eta b}$. Sum over the normal subgroups and divide by
-$|N(U)|$. The number of transitive groups of degree $w$ is $2^{o(w^2)}$
+$C_N(r)2^{\eta r}$. Sum over the normal subgroups and divide by
+$|N(U)|$. The number of transitive groups of degree $k$ is $2^{o(k^2)}$
 \cite{LucchiniMenegazzoMorigi2000}, and the list of earlier cases adds only
 a constant factor. Lemma~\ref{lem:index-entry-menu-mass} therefore gives
 the hypothesis of Lemma~\ref{lem:concrete-menu-mass}, which

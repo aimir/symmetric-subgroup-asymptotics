@@ -8,11 +8,11 @@ degree, and Theorem~\ref{M-thm:parametric} applies.
 
 \begin{lemma}[Degrees of primitive groups with nonabelian socle]
 \label{lem:simple-power-index}
-Let a primitive group of degree $r$ that is not affine have socle $S^a$,
+Let a primitive group of degree $h$ that is not affine have socle $S^a$,
 where $S$ is nonabelian simple and $\lambda$ is its least proper subgroup
-index. Then either $r=[S:H]^a$ for a proper subgroup $H<S$, or
-$r=|S|^d$ with $a\leq2d$. In particular, $\lambda\geq5$ and
-$r\geq\lambda^a$.
+index. Then either $h=[S:H]^a$ for a proper subgroup $H<S$, or
+$h=|S|^d$ with $a\leq2d$. In particular, $\lambda\geq5$ and
+$h\geq\lambda^a$.
 \end{lemma}
 \begin{proof}
 Use the structural cases in \cite[\S1 and the theorem on
@@ -24,18 +24,18 @@ actions give $d=a$. Thus the full socle, including both minimal
 normal subgroups when present, satisfies the stated alternatives.
 
 An index below five would embed $S$ in the soluble group $S_4$,
-so $\lambda\geq5$. The first form gives $r\geq\lambda^a$ directly.
+so $\lambda\geq5$. The first form gives $h\geq\lambda^a$ directly.
 In the second, use $\lambda^2<|S|$ from
 \cite[Theorem~A(4)]{BallesterBolinchesEstebanRomeroJimenezSeral2022}
-to obtain $\lambda^a\leq\lambda^{2d}\leq|S|^d=r$.
+to obtain $\lambda^a\leq\lambda^{2d}\leq|S|^d=h$.
 \end{proof}
 
 \begin{theorem}[Quotients by the socle]\label{thm:primitive-compression}
-If $L\leq S_r$ is primitive and not affine, its socle $E$ is semisimple
+If $L\leq S_h$ is primitive and not affine, its socle $E$ is semisimple
 and $L/E$ has a faithful action of positive degree $u$ with
-$2u\leq\bar r$. Apart from the O'Nan--Scott theorem, the proof
+$2u\leq\bar h$. Apart from the O'Nan--Scott theorem, the proof
 uses the classification of primitive groups only in degrees
-$5\leq r\leq29$.
+$5\leq h\leq29$.
 \end{theorem}
 \begin{proof}
 Every nontrivial normal subgroup of a primitive group is transitive.
@@ -55,7 +55,7 @@ product a faithful action of degree $aq$, including $q=1$.
 
 Theorem~A(4) of the cited paper gives $q\leq3\log(\lambda)$, where
 $\lambda\geq5$ is the least proper subgroup index of $S$.
-Lemma~\ref{lem:simple-power-index} gives $r\geq\lambda^a$.
+Lemma~\ref{lem:simple-power-index} gives $h\geq\lambda^a$.
 For $a\geq2$, $2aq\leq\lambda^a$: at $a=2,\lambda=5$, integrality
 gives $q\leq6$ and $4q\leq24<25$; for $\lambda\geq6$ use
 $12\log(\lambda)\leq\lambda^2$. Increasing $a$ multiplies the right side
@@ -63,21 +63,21 @@ by at least five and the left side by at most $3/2$.
 For $a=1,\lambda\geq30$, use $6\log(\lambda)\leq\lambda$ instead.
 
 In the remaining case $a=1$ and $\lambda<30$, use the regular action of
-$L/E$, of degree $|L/E|\leq q$. If $2|L/E|>r$, then $r<2q\leq6\log(\lambda)<30$,
-so it suffices to check $2|L/E|\leq r$ for the primitive groups of degrees
+$L/E$, of degree $|L/E|\leq q$. If $2|L/E|>h$, then $h<2q\leq6\log(\lambda)<30$,
+so it suffices to check $2|L/E|\leq h$ for the primitive groups of degrees
 $5$ to $29$ with nonabelian simple socle. There are $116$ of them
 \cite{RoneyDougal2005Primitive,PrimGrp344}; for each, a computer check of
-the orders of $L$ and $E$ gives $2|L/E|\leq r$. The four primitive
+the orders of $L$ and $E$ gives $2|L/E|\leq h$. The four primitive
 groups in this range whose socle is a product of at least two simple
-groups are covered by the case $a\geq2$. Thus $2u\leq r$, and since $2u$ is
-even, $2u\leq\bar r$.
+groups are covered by the case $a\geq2$. Thus $2u\leq h$, and since $2u$ is
+even, $2u\leq\bar h$.
 \end{proof}
 
 \begin{theorem}[Actions with a semisimple normal subgroup]
 \label{thm:semisimple-compression}
-Suppose a transitive $U\leq S_w$, $w\geq5$, has a normal subgroup $E$
+Suppose a transitive $U\leq S_k$, $k\geq5$, has a normal subgroup $E$
 that is a product of nonabelian simple groups, possibly trivial, such
-that $U/E$ has a faithful action of degree $v_0\leq\bar w/2$. The family
+that $U/E$ has a faithful action of degree $v_0\leq\bar k/2$. The family
 of these actions satisfies the hypotheses of Theorem~\ref{M-thm:parametric},
 with $\eta_U=0$ and $\rho=1/20$. Every transitive action in which a block
 stabilizer acts on its block as a primitive group that is not affine has
@@ -90,20 +90,20 @@ $\lambda_i\geq5$ be the least proper subgroup index of $S_i$. By
 $|\operatorname{Out}(S_i)|\leq3\log(\lambda_i)<\lambda_i^2<|S_i|$. Since $S_i$
 has trivial centre,
 $|\operatorname{Aut}(S_i)|=|S_i|\,|\operatorname{Out}(S_i)|\leq|S_i|^2$.
-Since $\sum_i\log(|S_i|)\leq\log(w!)\leq w\log(w)$, the product in
+Since $\sum_i\log(|S_i|)\leq\log(k!)\leq k\log(k)$, the product in
 Lemma~\ref{lem:semisimple-fibre} has logarithm at most
-$Cw\log^2(w+b+1)$ for an absolute $C$, and this bounds $D_U(b)$. The
-margin is $(\bar w-v_0)/8\geq\bar w/16\geq w/20$ for $w\geq5$, so
+$Ck\log^2(k+r+1)$ for an absolute $C$, and this bounds $D_U(r)$. The
+margin is $(\bar k-v_0)/8\geq\bar k/16\geq k/20$ for $k\geq5$, so
 Theorem~\ref{M-thm:parametric} applies. Note that
 Lemma~\ref{lem:semisimple-fibre} bounds the whole sum $Z_J(U)$ over the
 normal subgroups of $U$ at once.
 
-For the last assertion, take a system of $\ell$ blocks of size $r$, let $L$
+For the last assertion, take a system of $\ell$ blocks of size $h$, let $L$
 be the action of a block stabilizer on its block, and put
 $E_0=\operatorname{Soc}(L)$ and $E=U\cap E_0^\ell$. Each coordinate projection
 of $E$ is normal in $L$, hence a product of some of the simple factors of
 $E_0$, so $E$ is a product of nonabelian simple groups. Moreover, $U/E$
 embeds in $(L/E_0)\wr T$, which has a faithful action of degree $v_0=u\ell$,
 and Theorem~\ref{thm:primitive-compression} gives
-$2v_0\leq\bar r\ell\leq\overline{r\ell}$. Primitive actions are the case $\ell=1$.
+$2v_0\leq\bar h\ell\leq\overline{h\ell}$. Primitive actions are the case $\ell=1$.
 \end{proof}

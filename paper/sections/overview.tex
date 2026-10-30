@@ -13,28 +13,28 @@ Theorem~\ref{thm:critical-intro} states that $C_n=1+O(2^{-cn})$, so
 Theorem~\ref{thm:main} is equivalent to $R_n=O(2^{-cn})$: the
 noncritical subgroups are an exponentially small fraction of $L_n$.
 The main term grows like $2^{n^2/16}$, and the ratio of consecutive
-main terms behaves like a Gaussian. For $b<n$, put
+main terms behaves like a Gaussian. For $r<n$, put
 \[
- \Delta(n,b)=\frac{n!\,L_b}{b!\,L_n}.
+ \Delta(n,r)=\frac{n!\,L_r}{r!\,L_n}.
 \]
-It measures how fast the main term grows when $w=n-b$ points are added.
+It measures how fast the main term grows when $k=n-r$ points are added.
 Lemma~\ref{lem:uniform-delta} shows that
 \begin{equation}\label{eq:overview-delta}
- \Delta(n,b)\leq2^{-wb/8-w^2/16+O(w\log(n))}\qquad(n=b+w,\ w\text{ even}),
+ \Delta(n,r)\leq2^{-kr/8-k^2/16+O(k\log(n))}\qquad(n=r+k,\ k\text{ even}),
 \end{equation}
-with a similar bound for odd $w$.
+with a similar bound for odd $k$.
 
 \subsection{Counting subgroups by one orbit}
 We now explain the basic estimate behind all the upper bounds: a bound
 for the number of subgroups of $S_n$ with an orbit on which they act as
 a given transitive group $U$, in terms of the numbers of subgroups of
-$S_b$ for $b<n$. Section~\ref{sec:prelim} states it precisely
+$S_r$ for $r<n$. Section~\ref{sec:prelim} states it precisely
 in~\eqref{eq:pointing}.
 
 Every subgroup $H\leq S_n$ is a subdirect product of its actions on
-its orbits. Fix an orbit $O$ of $H$, of length $w$, let $U\leq\Sym(O)$
+its orbits. Fix an orbit $O$ of $H$, of length $k$, let $U\leq\Sym(O)$
 be the action of $H$ on $O$, and let $J$ be the action of $H$ on the
-remaining $b=n-w$ points. By Goursat's lemma, $H$ is uniquely determined by $U$,
+remaining $r=n-k$ points. By Goursat's lemma, $H$ is uniquely determined by $U$,
 $J$, the normal subgroup $N=H\cap U$ of $U$, and an epimorphism
 $J\to U/N$. So the number of possible $H$ with given $O$, $U$ and $J$
 is
@@ -42,56 +42,56 @@ is
  Z_J(U)=\sum_{N\lhd U}|\Epi(J,U/N)|,
 \]
 the number of subdirect products of $U\times J$. There are
-$\binom nw\,w!/|N_{S_w}(U)|$ ways to choose an orbit of $w$ points
+$\binom nk\,k!/|N_{S_k}(U)|$ ways to choose an orbit of $k$ points
 together with a conjugate of $U$ on it. Hence, the number of subgroups
 of $S_n$ with an orbit on which they act as a conjugate of $U$ is at most
 \[
- \frac{n!}{b!\,|N_{S_w}(U)|}\sum_{J\leq S_b}Z_J(U).
+ \frac{n!}{r!\,|N_{S_k}(U)|}\sum_{J\leq S_r}Z_J(U).
 \]
 Divided by $L_n$, this is at most
 \begin{equation}\label{eq:overview-pointing}
- \frac{\Delta(n,b)}{|N_{S_w}(U)|}\cdot
- \frac{1}{L_b}\sum_{J\leq S_b}Z_J(U).
+ \frac{\Delta(n,r)}{|N_{S_k}(U)|}\cdot
+ \frac{1}{L_r}\sum_{J\leq S_r}Z_J(U).
 \end{equation}
-If there is a constant $\lambda$ such that $Z_J(U)\leq2^{\lambda b}$ for
-every $J\leq S_b$, then~\eqref{eq:overview-pointing} is at most
-$\Delta(n,b)\,2^{\lambda b}A_b/|N_{S_w}(U)|$. By~\eqref{eq:overview-delta},
-this is exponentially small compared with $A_b$ as soon as
-$\lambda\leq w/8-\delta$ for some $\delta>0$. The question for each
+If there is a constant $\lambda$ such that $Z_J(U)\leq2^{\lambda r}$ for
+every $J\leq S_r$, then~\eqref{eq:overview-pointing} is at most
+$\Delta(n,r)\,2^{\lambda r}A_r/|N_{S_k}(U)|$. By~\eqref{eq:overview-delta},
+this is exponentially small compared with $A_r$ as soon as
+$\lambda\leq k/8-\delta$ for some $\delta>0$. The question for each
 transitive action $U$ is therefore whether the number of ways to attach
-$U$ to a subgroup of $S_b$ grows more slowly than $2^{wb/8}$.
+$U$ to a subgroup of $S_r$ grows more slowly than $2^{kr/8}$.
 
 For the critical actions, it does not. For example,
 $Z_J(C_2)=2^{d_2(J)}$,
 where $d_2(J)$ is the rank of the largest elementary abelian $2$-quotient
-of $J$. For a typical critical $J$ this rank is about $b/4$, so
-$Z_J(C_2)$ is about $2^{b/4}=2^{wb/8}$. The same balance holds for the
+of $J$. For a typical critical $J$ this rank is about $r/4$, so
+$Z_J(C_2)$ is about $2^{r/4}=2^{kr/8}$. The same balance holds for the
 other three critical actions, and this is why they make up the main
 term. No other transitive action of even degree achieves this balance:
-indeed, such an action $U$ has $d_2(U)\leq w/2-1$, by the case of equality in
+indeed, such an action $U$ has $d_2(U)\leq k/2-1$, by the case of equality in
 the theorem of Kov\'acs and Praeger
 (Lemma~\ref{S-lem:permutation-terminal-parameters}), so the epimorphisms
 from a typical $J$ onto elementary abelian quotients of $U$ number only
-about $2^{(w/2-1)b/4}=2^{(w/8-1/4)b}$. The other quotients of $U$, and
+about $2^{(k/2-1)r/4}=2^{(k/8-1/4)r}$. The other quotients of $U$, and
 the groups $J$ that are not typical, are treated in the next subsection
 and in Sections~\ref{sec:nonbinary-alphabet}--\ref{sec:small-orbits}.
 
 \subsection{Typical and exceptional complements}
 For most noncritical actions $U$, no uniform bound
-$Z_J(U)\leq2^{(w/8-\delta)b}$ holds, because a few groups $J$ have very
+$Z_J(U)\leq2^{(k/8-\delta)r}$ holds, because a few groups $J$ have very
 many quotients. We handle these groups with moment bounds. Suppose that
-$Z_J(U)\leq D\,\Phi(J)\,2^{\lambda b}$ for some function $\Phi$ satisfying
+$Z_J(U)\leq D\,\Phi(J)\,2^{\lambda r}$ for some function $\Phi$ satisfying
 \[
- \sum_{J\leq S_b}\Phi(J)^q\leq s_{b+qv}\qquad(q\geq1).
+ \sum_{J\leq S_r}\Phi(J)^q\leq s_{r+qv}\qquad(q\geq1).
 \]
 Typically, $\Phi(J)$ counts homomorphisms from $J$ to a fixed group $R$
 with a faithful action of degree $v$, and the moment bound holds because
 $q$ such homomorphisms can be encoded as a single subgroup of
-$S_{b+qv}$. We split the sum in~\eqref{eq:overview-pointing}
-according to whether $\Phi(J)\leq2^{\alpha b}$ for a suitable $\alpha$.
-The groups $J$ with $\Phi(J)\leq2^{\alpha b}$ give a term of the form
-$K(n,b)A_b$ with $K(n,b)$ exponentially small. The remaining groups are
-few: by the moment bound with $q$ proportional to $b$ and the coarse
+$S_{r+qv}$. We split the sum in~\eqref{eq:overview-pointing}
+according to whether $\Phi(J)\leq2^{\alpha r}$ for a suitable $\alpha$.
+The groups $J$ with $\Phi(J)\leq2^{\alpha r}$ give a term of the form
+$K(n,r)A_r$ with $K(n,r)$ exponentially small. The remaining groups are
+few: by the moment bound with $q$ proportional to $r$ and the coarse
 bound~\eqref{eq:coarse}, their contribution is $2^{-\Omega(n^2)}$. This
 is the only way in which~\eqref{eq:coarse} is used: to show that certain
 sets of subgroups are negligible.
@@ -101,19 +101,19 @@ Theorem~\ref{thm:parametric} for actions of growing degree.
 
 \subsection{The recurrence}
 Each of these estimates bounds the normalized number of subgroups with a
-given kind of orbit by a combination of the numbers $A_b$, coming from
+given kind of orbit by a combination of the numbers $A_r$, coming from
 the typical complements, plus an error term, coming from the exceptional
 ones. Applying them to every noncritical subgroup, and collecting the
-coefficients of $A_b$ into numbers $K(n,b)$ and the error terms into
+coefficients of $A_r$ into numbers $K(n,r)$ and the error terms into
 numbers $\eta(n)$, gives the following inequality
 (Theorem~\ref{thm:global-counting}): there are nonnegative numbers
-$\eta(n)$ and $K(n,b)$, for $b<n$, and constants $a,C>0$ and $n_0$ such
+$\eta(n)$ and $K(n,r)$, for $r<n$, and constants $a,C>0$ and $n_0$ such
 that, for all $n\geq n_0$,
 \begin{equation}\label{eq:overview-recurrence}
- R_n\leq\eta(n)+\sum_{b<n}K(n,b)A_b,\qquad
- \eta(n)+\sum_{b<n}K(n,b)\leq C2^{-an}.
+ R_n\leq\eta(n)+\sum_{r<n}K(n,r)A_r,\qquad
+ \eta(n)+\sum_{r<n}K(n,r)\leq C2^{-an}.
 \end{equation}
-This is a recurrence for $A_n$, because $A_b=C_b+R_b$ with $b<n$. It
+This is a recurrence for $A_n$, because $A_r=C_r+R_r$ with $r<n$. It
 implies Theorem~\ref{thm:main}.
 
 \begin{lemma}\label{lem:boundedness-first}
@@ -124,9 +124,9 @@ all $n\geq n_0$.
 \end{lemma}
 
 \begin{proof}
-Choose $n_1\geq n_0$ such that $\sum_{b<n}K(n,b)\leq1/2$ and
-$\eta(n)\leq1$ for $n\geq n_1$, and let $M$ be at least $A_b$ for all
-$b<n_1$ and at least $2(1+\sup_nC_n)$. If $A_b\leq M$ for all $b<n$,
+Choose $n_1\geq n_0$ such that $\sum_{r<n}K(n,r)\leq1/2$ and
+$\eta(n)\leq1$ for $n\geq n_1$, and let $M$ be at least $A_r$ for all
+$r<n_1$ and at least $2(1+\sup_nC_n)$. If $A_r\leq M$ for all $r<n$,
 where $n\geq n_1$, then $A_n\leq C_n+1+M/2\leq M$. By induction,
 $A_n\leq M$ for all $n$. Substituting this bound
 into~\eqref{eq:overview-recurrence} gives $R_n\leq(1+M)C2^{-an}$ for
@@ -151,13 +151,13 @@ contribute an exponentially small coefficient and a term $2^{-\Omega(n^2)}$
 to~\eqref{eq:overview-recurrence}. The proof goes through the primitive
 and imprimitive cases. The hardest actions are those with blocks of size
 two. If $U$ has such a block system with kernel $K$, then
-$K\leq C_2^{w/2}$ is a module for the action on the blocks, and the
+$K\leq C_2^{k/2}$ is a module for the action on the blocks, and the
 quotients of $U$ are extensions by sections of this module. The bound
 for sections of permutation modules, Theorem~\ref{thm:capacity-intro},
 shows that, apart from
 the rare groups $J$ described above, these extensions contribute at most
-$2^{(w/8-w/1536)b}$, provided that the action on the $w/2$ blocks is not
-a $2$-group and $w/2\geq24$ is even (Corollary~\ref{cor:pair-fusion}).
+$2^{(k/8-k/1536)r}$, provided that the action on the $k/2$ blocks is not
+a $2$-group and $k/2\geq24$ is even (Corollary~\ref{cor:pair-fusion}).
 The other actions are treated by explicit calculation, with computer
 assistance for a finite list of affine and pair actions.
 
@@ -173,13 +173,13 @@ cost an exponentially small factor (Theorem~\ref{thm:markers}).
 \paragraph{Orbits that are $2$-groups.}
 The remaining subgroups are $2$-groups, possibly together with $S_3$
 orbits and fixed points. Here the margin is smallest, since every
-transitive $2$-group of degree $w$ has an elementary abelian quotient of
-rank at most $w/2$ (Lemma~\ref{lem:binary-permutation-rank}), which is the
-critical value. Let $E_k$ be the normalized number of $2$-subgroups of
-$S_{2k}$ without fixed points that have a noncritical orbit.
+transitive $2$-group of degree $k$ has an elementary abelian quotient of
+rank at most $k/2$ (Lemma~\ref{lem:binary-permutation-rank}), which is the
+critical value. Let $E_m$ be the normalized number of $2$-subgroups of
+$S_{2m}$ without fixed points that have a noncritical orbit.
 Theorem~\ref{thm:binary-recurrence} proves
 \[
- E_k\leq\eta_B(k)+\sum_{b<2k}K_B(k,b)A_b
+ E_m\leq\eta_B(m)+\sum_{r<2m}K_B(m,r)A_r
 \]
 with exponentially small $\eta_B$ and $K_B$. Orbits of length at
 least $64$ are handled by a version of Theorem~\ref{thm:capacity-intro} for $2$-groups
