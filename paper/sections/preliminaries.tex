@@ -104,7 +104,7 @@ together.
 Write $P(x)=x/2+x^2/6+x^4/384$, so that $\sum_{t=0}^\infty c_tx^t=e^{P(x)}$.
 Differentiating gives $(e^{P})'=P'e^P$, that is,
 \begin{equation}\label{eq:coefficient-recurrence}
- tc_t=\frac12c_{t-1}+\frac13c_{t-2}+\frac1{96}c_{t-4}\qquad(t\geq1),
+ tc_t=\frac12c_{t-1}+\frac13c_{t-2}+\frac1{96}c_{t-4},
 \end{equation}
 with $c_j=0$ for $j<0$. All $c_t$ are positive, $c_{t-1}\leq2tc_t$,
 and hence $c_{t-h}\leq(2t)^hc_t$ for $0\leq h\leq t$.
@@ -119,7 +119,7 @@ $G_{t-1}/G_t=O(2^{-t/2})$. Lemma~\ref{lem:Gaussian-asymptotic}
 gives the precise asymptotic.
 
 \begin{lemma}\label{lem:uniform-delta}
-Uniformly for $n=r+k$ with $k\geq1$,
+Uniformly for $n=r+k$,
 \begin{equation}\label{eq:uniform-delta}
  \log(\Delta(n,r))\leq-\frac{\lfloor k/2\rfloor r}{4}-\frac{k^2}{16}
  +O\bigl(k\log(n)\bigr).
