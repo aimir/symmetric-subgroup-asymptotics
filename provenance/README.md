@@ -12,7 +12,10 @@ This directory records where the inputs of the proof come from.
   used to prove another; it is not a proof.
 * [CFSG_SOURCE.md](CFSG_SOURCE.md) and the directory `CFSG/` record the source
   and licences of the statement of the classification of finite simple groups
-  used by the Lean project.
+  used by the Lean project, and of the code taken for the Mathieu groups.
+* [CFSG_COMPATIBILITY.md](CFSG_COMPATIBILITY.md) compares the optional work on
+  the classification with the formalization AxiomMath/CFSG, and records the
+  code and data taken from it and from other projects.
 
 The finite data, their schemas and the checking programs are listed, with
 their sizes and checksums, in

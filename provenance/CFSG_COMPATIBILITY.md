@@ -1,250 +1,212 @@
-# Compatibility with the completed AxiomMath CFSG formalization
+# Comparison with AxiomMath/CFSG
 
-The compatibility sources use [AxiomMath/CFSG](https://github.com/AxiomMath/CFSG)
-revision `69cb972f587a3ecc035e092253167ff2e303c962` and its TauCeti dependency,
-revision `6e0c6acab5f4c6f42e5f5bab9bd5e4e84f74c380`. The upstream environment
-is Lean `4.35.0-rc3` with mathlib
-`b63f6e8a68d220e3b3bc4f3792bb53650d375f24`. This project's environment and
-the concrete classification statement described in [CFSG_SOURCE.md](CFSG_SOURCE.md)
-remain pinned independently. No proof object is imported across Lean versions.
+[AxiomMath/CFSG](https://github.com/AxiomMath/CFSG) is a Lean formalization of
+the classification of finite simple groups. This page records how the optional
+work on the classification in this project (see
+[formal/README.md](../formal/README.md#optional-work-on-the-classification-of-finite-simple-groups))
+relates to it, and which code and data were taken from it and from two other
+projects. None of this is used by the final theorems.
 
-The upstream classification concludes in TauCeti's concrete catalogue. It is
-not definitionally this project's `CFSG.CFSGClassification`: the latter uses
-the older concrete models. Reusing the completed classification requires an
-actual common-toolchain proof and a transport of the concrete models, or a
-replacement backend with the required quantitative theorems proved for its
-own models. These compatibility modules do not assert that this integration
-has been completed.
+## Versions
 
-Selected checks in the pinned upstream toolchain now prove transports
-for the actual cyclic and alternating carriers and all valid untwisted-A,
-type-C and type-D carriers. The type-B rank-two and characteristic-two
-route maps to a literal old type-C entry of the non-disjoint historical
-catalogue. It uses the actual spin fixed-point comparison and symplectic
-perfectness, followed by the proved original-C equivalence; its 18 audited
-exports use only `propext`, `Classical.choice`, and `Quot.sound`.
-The remaining odd-characteristic, rank-at-least-three type-B route is also
-checked. It preserves the actual Frobenius fixed field, root subgroups,
-quadratic frame and full-center quotients through the literal original
-B-transpose projective Serre group. Its selected closure has 1,150 checked
-source modules, 32 standard-axiom audit exports and 6,339 verified unique
-source, object, dependency and toolchain fingerprints. It assumes no
-source simplicity, order or model-recognition statement.
-These selected comparisons have not yet been composed with the full
-completed-classification theorem or the T1 endpoint, and no cross-version
-proof object is reused.
+The comparison uses AxiomMath/CFSG at revision
+`69cb972f587a3ecc035e092253167ff2e303c962` and its dependency TauCeti at
+revision `6e0c6acab5f4c6f42e5f5bab9bd5e4e84f74c380`, with Lean `4.35.0-rc3` and
+mathlib `b63f6e8a68d220e3b3bc4f3792bb53650d375f24`. This project's Lean
+version and its statement of the classification
+([CFSG_SOURCE.md](CFSG_SOURCE.md)) are fixed separately. No proof is
+imported from one Lean version to the other.
 
-The E6 original signed integral-source comparison and intrinsic retraction
-now pass their complete 199-source selected closure, with 83 standard-axiom
-audit exports and 841 verified fingerprints. This is the linear prerequisite;
-the subsequent group-level model equivalence remains unchecked.
+## What would be needed to use it
 
-The actual native Higman–Sims numerical leaf also passes: 1,403 selected
-sources, four standard-axiom audit exports and 8,425 verified fingerprints.
-It proves a faithful degree-3,850 action, the strict square/order inequality
-and the outer-order bound of two. Transporting this payload to the original
-model and installing its T1 consumer are separate obligations.
+The classification proved there ends in TauCeti's list of concrete groups.
+That is not this project's `CFSG.CFSGClassification`, which uses older models
+of the groups. Using the proved classification here needs either a proof, in a
+common Lean version, that the two lists of models agree, or a replacement for
+this project's models with the needed bounds proved for the new ones. Neither
+has been done.
 
-In the publication toolchain, the original odd-characteristic B and D
-projective equivalences and the actual integral/tensor Lie structures
-are now proved. Their common source-spanning and doubled-coordinate
-arguments require no old-model simplicity or source-recognition input.
-The type-D continuation now proves the original-model equivalence over
-EVERY field, using the actual intrinsic integral parity lattice, a proved
-basis, centrality of the possible ambient kernel, and source perfectness.
-Its 54 audited exports use only the three standard axioms above; it does
-not assume original-model simplicity or source faithfulness. These results
-provide the original-model side of further concrete transports. The actual
-upstream type-D comparison now also passes over every valid coefficient
-field: its selected closure has 1,172 checked source modules, with two
-standard-axiom audit exports and current source, object, dependency and
-toolchain fingerprints. It retains the actual validated constructor and
-coefficient field. The other remaining family comparisons and the full
-classification/T1 composition still require their own checks.
+## Comparisons checked in the newer Lean version
 
-## Definition and presentation ports
+Each check below was run on a selected set of source files in the Lean version
+of AxiomMath/CFSG. "Exports" are the theorems whose axioms were printed; in each
+case they use only `propext`, `Classical.choice` and `Quot.sound`. None of
+these comparisons has been combined with the whole classification or with the
+theorem T1.
 
-`Axiom69NativeMatrixDefinitionPort.lean` retains the formulas for
-`asciiWhitespace`, `decode`, and `seedMonoid` from
-[`CFSG/Blueprint/NativeSporadic.lean`](https://github.com/AxiomMath/CFSG/blob/69cb972f587a3ecc035e092253167ff2e303c962/CFSG/Blueprint/NativeSporadic.lean).
-Only imports, namespace packaging, and module visibility syntax are adapted.
-It ports definitions, not upstream classification, order, simplicity, or
-recognition proofs. The implementation is Apache-2.0, as specified by the
-[upstream license](https://github.com/AxiomMath/CFSG/blob/69cb972f587a3ecc035e092253167ff2e303c962/LICENSE).
+* The models agree for the cyclic and alternating groups and for all groups of
+  types $A$, $C$ and $D$. For type $D$ over every field, the check uses 1,172
+  source files and has two exports.
+* Type $B$ of rank two and type $B$ in characteristic two correspond to entries
+  of type $C$ in the older list, whose families overlap. The proof compares
+  fixed points of the spin representation, uses that the symplectic group is
+  perfect, and then applies the equivalence of the models of type $C$; it has
+  18 exports.
+* Type $B$ of rank at least three in odd characteristic is also checked. The
+  proof keeps the fixed field of the Frobenius map, the root subgroups, the
+  quadratic form and the quotients by the full centre, through the projective
+  Serre group of type $B$. It uses 1,150 source files and has 32 exports, and
+  it records 6,339 checksums of sources, compiled files, dependencies and
+  toolchain. It assumes no statement about simplicity, orders or the
+  identification of models.
+* For $E_6$, the comparison of the signed integral bases and its retraction
+  pass, with 199 source files, 83 exports and 841 checksums. This is the
+  linear algebra needed first; the comparison of the groups is not checked.
+* For the Higman–Sims group, a faithful action of degree 3,850, the inequality
+  $\ell^2<|HS|$ and the bound $|\mathrm{Out}(HS)|\le2$ are proved for the
+  AxiomMath model, with 1,403 source files, four exports and 8,425 checksums.
+  Transferring these to this project's model and using them in T1 are not
+  done.
+* For $Co_3$, both generating matrices of this project's model are proved
+  equal to the matrices decoded from AxiomMath's data, which gives an
+  isomorphism of the two matrix groups (four exports). This identifies the
+  matrix group, not yet TauCeti's presentation, and assumes nothing about its
+  order, simplicity or identity.
 
-`CFSGCoTwoTauCetiPresentationCore.lean` is a narrow Apache-2.0 port of
-TauCeti's `GroupTheory/Presentation/Relator.lean`,
-`GroupTheory/Presentation/GroupPresentation.lean`, and
-`GroupTheory/SpecificGroups/CFSG/Sporadic/Conway/Two.lean` at the revision
-above. The source preserves the attribution header. It retains the relator
-syntax, its interpretation and compiler correctness, the presentation
-carrier, and the literal Co₂ presentation. It omits unrelated algorithms,
-metadata checks, and theorems about the order and recognition of Co₂.
+In this project's own Lean version, the models of types $B$ and $D$ in odd
+characteristic are proved isomorphic to the groups generated by elementary
+matrices, and the integral and tensor Lie structures they use are proved. The
+model of type $D$ is identified in the same way over every field (54 exports),
+using its integral lattice, a proved basis, the fact that a possible kernel is
+central, and perfectness. These do not assume that the models are simple or
+faithful, and they supply this project's side of further comparisons.
 
-`CFSGJankoThreeTauCetiPresentationCore.lean` adds the literal J3 row
-from TauCeti's `GroupTheory/SpecificGroups/CFSG/Sporadic/Janko/Three.lean`
-at the same revision, reusing that checked presentation compiler. Its
-metadata and attribution are retained. The companion
-`CFSGJankoThreeTauCetiPresentationEquiv.lean` proves equality of all eight
-interpreted and compiled relators and gives a generator-preserving
-isomorphism from the original presentation. This is a presentation
-transport, not a port of J3's order or outer-automorphism theorems.
+## Code taken from AxiomMath/CFSG and TauCeti
 
-The same checked compiler is reused by the narrow presentation cores for
-J1, J4, HS, McL, He, M23 and M24. Each records the literal corresponding
-TauCeti row at the same pinned revision and retains its Apache-2.0
-attribution. Their companion `*TauCetiPresentationEquiv.lean` modules
-prove generator-preserving equivalences to the original project
-presentations, without finiteness or simplicity hypotheses. For He, the
-same seven relation words have a different order; an explicit list
-permutation proves equality of their defining sets. These ports do not
-import the actual TauCeti package alongside duplicate local definitions,
-and do not by themselves import its numerical sporadic theorems.
+Both projects are under the Apache License 2.0
+([licence](https://github.com/AxiomMath/CFSG/blob/69cb972f587a3ecc035e092253167ff2e303c962/LICENSE)).
+The adapted files keep their attribution headers. The licence covers the code;
+it does not cover the matrix data that the code reads, which come from the
+ATLAS of Group Representations, as explained in [CFSG/NOTICE.md](CFSG/NOTICE.md).
 
-`CFSGCoTwoTauCetiPresentationEquiv.lean` proves equality of the interpreted
-relator lists and defining sets, then constructs an equivalence from the
-original project Co₂ presentation to this port of the TauCeti presentation.
-It fixes both displayed generators. This equivalence does not require an
-assumption identifying two groups by their conventional names or orders.
+* `Axiom69NativeMatrixDefinitionPort.lean` copies the definitions
+  `asciiWhitespace`, `decode` and `seedMonoid` from
+  [`CFSG/Blueprint/NativeSporadic.lean`](https://github.com/AxiomMath/CFSG/blob/69cb972f587a3ecc035e092253167ff2e303c962/CFSG/Blueprint/NativeSporadic.lean),
+  changing only imports, namespaces and visibility. It takes definitions, not
+  theorems about classification, orders, simplicity or identification.
+* `CFSGCoTwoTauCetiPresentationCore.lean` takes from TauCeti
+  `GroupTheory/Presentation/Relator.lean`,
+  `GroupTheory/Presentation/GroupPresentation.lean` and
+  `GroupTheory/SpecificGroups/CFSG/Sporadic/Conway/Two.lean`: the syntax of
+  relators, their interpretation and the correctness of their compiler, the
+  group defined by a presentation, and the presentation of $Co_2$. It leaves
+  out the other algorithms, the metadata checks and the theorems about the
+  order and identification of $Co_2$.
+  `CFSGCoTwoTauCetiPresentationEquiv.lean` proves that the relators agree and
+  gives an isomorphism from this project's presentation of $Co_2$ that fixes
+  both generators. It does not identify groups by their names or orders.
+* `CFSGJankoThreeTauCetiPresentationCore.lean` adds the presentation of $J_3$
+  from `GroupTheory/SpecificGroups/CFSG/Sporadic/Janko/Three.lean`, with its
+  metadata. `CFSGJankoThreeTauCetiPresentationEquiv.lean` proves that the eight
+  relators agree and gives an isomorphism from this project's presentation that
+  preserves the generators. The order and automorphisms of $J_3$ are not taken.
+* The same compiler is used for the presentations of $J_1$, $J_4$, $HS$,
+  $McL$, $He$, $M_{23}$ and $M_{24}$, each taken from TauCeti at the same
+  revision with its attribution. The corresponding
+  `*TauCetiPresentationEquiv.lean` files give isomorphisms from this project's
+  presentations that preserve the generators, without assuming that the groups
+  are finite or simple. For $He$ the seven relators are listed in another
+  order, and a permutation of the list proves that the two sets agree. The
+  TauCeti package itself is not imported, and none of its numerical theorems
+  about sporadic groups are taken.
+* `PSLTwoLiteralNonsplitNormalizerStructure.lean` adapts the elementary matrix
+  calculations of
+  `CFSG/CharacterTheory/PSL2Table/{Basic,Conjugacy}.lean` to this project's
+  mathlib and torus, with fewer imports. It keeps the hypothesis that the torus
+  element is not central, and it does not assume a classification of the
+  subgroups of $\mathrm{PSL}_2$. The companion
+  `PSLTwoLiteralNonsplitTorusCyclic.lean`, a proof of this project, shows that
+  the nonsplit torus of $\mathrm{PSL}_2$ is cyclic, using mathlib's
+  $\mathrm{SL}_2$ and $\mathrm{PSL}_2$ and an embedding into the norm-one
+  elements of a quadratic algebra.
 
-## Shared matrix bridge
+## Matrices and words from AxiomMath/CFSG
+
+These are checked in Lean on this project's models. What AxiomMath/CFSG proves
+about them, such as orders of words or groups, is not assumed.
+
+* $Co_1$: `CFSGCoOneSelectedUpstreamPositiveWord.lean` uses a positive word
+  found from the signed word in `Certificates/Data/CFSGNative/Co1/Data.lean`,
+  and proves its period directly on this project's matrices.
+* $Co_2$: the two $22$-dimensional matrices over $\mathbb F_2$ in
+  `CFSG/Blueprint/Data/Co2G1-f2r22B0.m1` and `.m2`. Every entry and all ten
+  relations of the presentation are checked
+  (`CFSGCoTwoNativeTwentyTwoRelatorIdentities.lean`). For the word
+  `A * B^3 * A * B * A * B^2`,
+  `CFSGCoTwoSelectedWordTwentyThreePrimeDivisor.lean` proves the consequence
+  for the presented group from a homomorphism and the period of a vector,
+  without claiming that the matrices generate the whole group or using its
+  order.
+* $J_2$: the $14$-dimensional matrices over $\mathbb F_5$ and the program of 24
+  steps in `Certificates/Data/CFSGNative/SectionRank/J2Local.lean`.
+  `CFSGJankoTwoSelectedMatrixIdentities.lean` checks the five relations and the
+  Heisenberg and Singer identities through 100 matrix products, and
+  `CFSGJankoTwoActualHeisenbergFrame.lean` transfers the configuration to the
+  presented group through a nontrivial homomorphism.
+  `CFSGJankoTwoBinaryRecoveryMatrixEquality.lean` checks a further word through
+  32 products, and `CFSGJankoTwoDihedralBinaryGoodSylow.lean` transfers it,
+  using simplicity: a dihedral $2$-subgroup and one of its conjugates recover
+  the second generator. No other data are used.
 
 `FiniteMonoidGeneratedUnitsEquivalence.lean` and
-`MatrixSeedMonoidUnitsEquivalence.lean` are project proofs. In a finite
-ambient monoid, the units of a submonoid generated by given seeds correspond
-to the subgroup generated by units whose values are seeds. The matrix
-specialization applies this to the two actual decoded matrices and retains
-the underlying matrix values. It does not assume that arbitrary supplied
-seeds are invertible.
+`MatrixSeedMonoidUnitsEquivalence.lean`, proofs of this project, connect such
+data to groups: in a finite monoid, the units of the submonoid generated by
+some elements form the subgroup generated by those elements that are units.
+They do not assume that the given matrices are invertible. Using them requires
+proving that both decoded matrices are equal to the intended ones; equal file
+names, checksums, dimensions or group names are not such a proof.
 
-A concrete application must prove equality of both decoded matrices. An
-equality of filenames, file hashes, dimensions, or conventional group names
-is not that proof. The existing notice concerning the provenance of the
-external matrix data in [CFSG/NOTICE.md](CFSG/NOTICE.md) continues to apply;
-the implementation license is not a claim of a blanket license over ATLAS
-data.
+## Permutations from KitaKen1/finite-simple-groups-lean
 
-## Selected finite witnesses
+`CFSGJankoOnePerm266Pilot.lean` uses two permutations derived from
+[`FiniteSimpleGroups/Sporadic/J1/Permutations.lean`](https://github.com/KitaKen1/finite-simple-groups-lean/blob/7f09e33a9ceef6b59ce03e34cd4f0558c763e325/FiniteSimpleGroups/Sporadic/J1/Permutations.lean)
+by Kenta, at revision `7f09e33a9ceef6b59ce03e34cd4f0558c763e325` (Apache
+License 2.0, attribution kept), through fixed words and a translation between
+left and right actions. Lean checks both inverse tables and the five relations
+of $J_1$ at every point. The action gives a proper subgroup of index at most
+266. Neither the order of the group nor its identification with $J_1$ is
+assumed. This gives the index bound only, not the full bounds that the theorem
+needs for $J_1$.
 
-The Co1 positive word used in
-`CFSGCoOneSelectedUpstreamPositiveWord.lean` is motivated by the literal
-signed word in `Certificates/Data/CFSGNative/Co1/Data.lean` at the AxiomMath
-revision above. The certificate proves the positive word's selected
-period directly on the original project matrices. It does not assume the
-upstream whole-word order or the intermediate inverse reductions.
+The same project is the source of the permutation models of the Mathieu
+groups; the files taken, and how they were changed, are listed in
+`m11-certificates.json` to `m24-certificates.json` in [CFSG/](CFSG/).
 
-The Co2 certificate uses the two explicit binary 22-dimensional seeds from
-`CFSG/Blueprint/Data/Co2G1-f2r22B0.m1` and `.m2` at that revision. Every
-coefficient and all ten original presentation relations are checked by
-`CFSGCoTwoNativeTwentyTwoRelatorIdentities.lean` and its imported finite
-certificates. The selected word is `A * B^3 * A * B * A * B^2`.
-`CFSGCoTwoSelectedWordTwentyThreePrimeDivisor.lean` proves its consequence
-for the original presented group from an actual homomorphism and selected
-vector period, without asserting equality with the whole matrix group or
-using its claimed order. The external-data notice above applies here too.
+## Proofs of this project used in the comparison
 
-The J2 certificate uses the explicit 14-dimensional seeds over `F₅`
-and the fixed 24-instruction local program in
-`Certificates/Data/CFSGNative/SectionRank/J2Local.lean` at the AxiomMath
-revision above. `CFSGJankoTwoSelectedMatrixIdentities.lean` retains all
-five original relators and the exact Heisenberg/Singer identities through
-100 checked matrix products. `CFSGJankoTwoActualHeisenbergFrame.lean`
-pulls the configuration back through a nontrivial homomorphism from the
-original simple presentation. It assumes no target recognition, whole
-group order, or order of the normalizing element. The external-data notice
-above continues to apply.
-
-`CFSGJankoTwoBinaryRecoveryMatrixEquality.lean` reuses these same original
-J2 seeds and proves a further fixed recovery word through 32 whole
-14-by-14 matrix products. `CFSGJankoTwoDihedralBinaryGoodSylow.lean`
-pulls this equality back to the original presentation using inherited
-simplicity. Its binary dihedral subgroup and actual conjugate recover
-the original second generator. This uses no additional external matrix
-dataset, group-order assertion, or named-model recognition hypothesis.
-
-`CFSGJankoOnePerm266Pilot.lean` records two permutations derived from Kenta's
-[`FiniteSimpleGroups/Sporadic/J1/Permutations.lean`](https://github.com/KitaKen1/finite-simple-groups-lean/blob/7f09e33a9ceef6b59ce03e34cd4f0558c763e325/FiniteSimpleGroups/Sporadic/J1/Permutations.lean),
-at revision `7f09e33a9ceef6b59ce03e34cd4f0558c763e325`, using fixed words
-and an opposite-action translation. The Apache-2.0
-attribution is retained. The new reflection certificates check the two
-inverse tables and all five original J1 presentation relations at every
-point. The induced action yields a proper point stabilizer of index at
-most 266. Neither its order nor recognition as the whole J1 group is
-assumed. This supplies only the stated index bound, not J1's complete
-numerical callback.
-
-## Project bridge proofs
-
-The uniform symplectic root-coordinate, integral splitting, saturation,
-and primitive-image lemmas are project proofs for the original rational
-Serre quotient and its integral lattice. They do not import a source-basis
-or faithfulness assertion from a similarly named matrix model.
-`CFSGSymplecticOriginalFirstActionSpan.lean` proves spanning of that
-actual lattice and injectivity after every commutative base change.
-`CFSGSymplecticOriginalProjectiveEquivalence.lean` then identifies the
-original projective Serre group with the independent natural elementary
-symplectic projective group, without an old-model simplicity premise.
-These checked results do not assert that the full common-toolchain CFSG
-bridge has been completed.
-
-`SolubleSylowNormalizerPrime.lean` and its semisimple and Suzuki
-assemblers are also project proofs. They replace the stronger requirement
-of generation by two Sylow conjugates with generation by two conjugates
-of a soluble Sylow normalizer. The accompanying maximality and
-two-overgroup criteria require actual Sylow normalizers and actual
-overgroup data. The strongest T1 endpoint still explicitly takes the
-concrete classification and the twelve remaining sporadic witnesses.
-
-## Literal nonsplit-torus lemmas
-
-`PSLTwoLiteralNonsplitTorusCyclic.lean` uses the actual Mathlib SL₂ and PSL₂
-carriers and a norm-one quadratic-algebra embedding. It proves cyclicity
-without a classification assumption.
-
-`PSLTwoLiteralNonsplitNormalizerStructure.lean` adapts the elementary matrix
-calculations in AxiomMath/CFSG's
-`CFSG/CharacterTheory/PSL2Table/{Basic,Conjugacy}.lean` at the revision above,
-under Apache-2.0. Imports are narrowed and the proof is adapted to this
-project's Mathlib APIs and literal torus. Its normalizer statement retains
-the explicit noncentral torus-element hypothesis. It does not assume a
-classification of PSL₂ subgroups or import the full CFSG proof.
-
-## Reusable original ADE source proofs
-
-The publication toolchain checks the original norm-two source construction,
-its signed involution, primitive-image induction and weight support. The
-seven-module continuation ending in
-`CFSGNormTwoNativePositiveSourceStability.lean` and
-`CFSGNormTwoSignedSourceSpan.lean` has 26 audited exports with only the
-standard three axioms. It derives the source action and spanning statements
-from an actual target basis and primitive image data; it assumes neither
-source faithfulness nor an action table. Concrete exceptional installers
-and the final common-toolchain group comparisons remain separate checks.
-
-A selected common-toolchain check also proves equality of both literal
-original Co3 matrices with the actual native decoder outputs, giving the
-matrix-group equivalence with four audited exports using the standard three
-axioms. This identifies the actual native matrix carrier, not yet the
-classified TauCeti presentation. No order, simplicity or model-recognition
-premise enters the matrix equivalence, and no T1 callback is removed by it.
-
-## Internal extended-catalogue assembly
-
-`CFSGCatalogueWithAxiomMonster.lean` defines an internal construction target:
-historical non-Monster carriers together with the actual raw Y443-derived
-carrier. It does not construct classification or identify the historical
-Monster with that carrier. The checked
-`ExtendedCatalogueSolubleNormalizerGeneration.lean` derives its soluble
-normalizer assembly from this internal target and the unchanged twelve-case
-callback, using internally derived odd-order solvability and the already
-proved literal binary-model certificates. Its five new modules have 24
-standard-axiom audit exports. No public T1 assumption is discharged by this
-conditional internal assembly.
-
-`CFSGSerreLiteralSupportBaseChange.lean` and
-`CFSGSerreQuadraticImageFaithfulness.lean` supply checked generic support and
-perfect-source central-kernel tools for the remaining exceptional-family
-comparisons. Literal integer zero entries survive base change without
-field-eigenvalue separation in small characteristic. The three-module
-prerequisite packet has six standard-axiom audit exports; the concrete E6
-installer still needs its own checks.
+* For the symplectic groups, the lemmas on root coordinates, integral
+  splitting, saturation and primitive images are proved for the rational Serre
+  quotient and its integral lattice.
+  `CFSGSymplecticOriginalFirstActionSpan.lean` proves that this lattice is
+  spanned as needed and that the action stays injective after every change of
+  base ring, and `CFSGSymplecticOriginalProjectiveEquivalence.lean` then
+  identifies the projective Serre group with the group generated by elementary
+  symplectic matrices, without assuming simplicity.
+* `SolubleSylowNormalizerPrime.lean`, with its assembly for semisimple groups
+  and its induction, replaces generation by two conjugate Sylow subgroups by
+  generation by two conjugates of a soluble Sylow normalizer. The criteria by
+  maximality and by two overgroups use actual Sylow normalizers and overgroups.
+  The current theorem still takes the classification and the condition for the
+  12 remaining sporadic groups as hypotheses.
+* For the groups of types $E_6$, $E_7$ and $E_8$, the construction from norm-two
+  vectors, its signed involution, the induction on primitive images and the
+  support of the weights are checked. The seven files ending with
+  `CFSGNormTwoNativePositiveSourceStability.lean` and
+  `CFSGNormTwoSignedSourceSpan.lean` have 26 exports. They derive the action
+  and the spanning statements from a basis of the target and primitive image
+  data, and assume neither faithfulness nor a table of the action.
+* `CFSGSerreLiteralSupportBaseChange.lean` and
+  `CFSGSerreQuadraticImageFaithfulness.lean` give tools for the remaining
+  comparisons of exceptional groups: integer entries that are zero stay zero
+  after a change of base ring, without separating eigenvalues in small
+  characteristic, and central kernels of perfect groups are controlled. These
+  three files have six exports; the comparison for $E_6$ needs its own checks.
+* `CFSGCatalogueWithAxiomMonster.lean` defines a list of groups consisting of
+  the older models other than the Monster, together with the model of the
+  Monster obtained from the group $Y_{443}$, as in AxiomMath/CFSG; the older
+  model, from a centralizer in $Y_{555}$, is left out. The file does not prove
+  a classification, and it does not identify the two models of the Monster. `ExtendedCatalogueSolubleNormalizerGeneration.lean` proves the Sylow
+  condition for this list from the twelve-group hypothesis, the proved
+  solubility of groups of odd order and the checked matrix certificates; its
+  five files have 24 exports. It does not remove a hypothesis of the current
+  theorem.

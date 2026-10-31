@@ -129,11 +129,13 @@ table with 527 entries is not needed.
 ### The classification of finite simple groups in Lean
 
 Another part of the Lean project, which the final theorems do not need,
-proves the first and seventh hypotheses for some families of finite simple
-groups from an explicit statement of the classification. Its current theorem still has
-five of the published hypotheses and two hypotheses about the families not
-yet done, so it is not a proof from the classification alone. Its status is
-summarized in
+works towards proving the hypotheses from an explicit statement of the
+classification. Its current theorem replaces the first, second, fifth and
+seventh hypotheses by the classification and two hypotheses about sporadic
+groups: a condition on Sylow subgroups for 12 of them, and a weaker form of
+the seventh hypothesis for the 21 that are not Mathieu groups. The third, fourth and sixth
+hypotheses remain. So it is not a proof from the classification alone. Its
+status is summarized in
 [formal/README.md](formal/README.md#optional-work-on-the-classification-of-finite-simple-groups).
 
 ## Finite computations

@@ -26,3 +26,16 @@ from the ATLAS of Finite Group Representations are in
 [CFSG/atlas.json](CFSG/atlas.json). The notice records the separate origin of
 those data and of the permutations adapted for $M_{22}$; it does not claim a
 licence for external databases.
+
+The files `m11-certificates.json`, `m11-conjugacy-certificates.json`,
+`m12-certificates.json`, `m22-certificates.json`, `m23-certificates.json` and
+`m24-certificates.json` in [CFSG/](CFSG/) record the Lean files taken from
+KitaKen1/finite-simple-groups-lean at revision
+`7f09e33a9ceef6b59ce03e34cd4f0558c763e325`, under the Apache License 2.0, for
+the permutation models of the Mathieu groups. For each group they list the
+files, the changes made (imports, namespaces and added notices), the files
+left out and, where there is one, the theorem giving the order of the
+permutation group. They do not identify these permutation groups with the
+models in the statement of the classification. The comparison with the
+formalization AxiomMath/CFSG, and the code taken from it, are described in
+[CFSG_COMPATIBILITY.md](CFSG_COMPATIBILITY.md).

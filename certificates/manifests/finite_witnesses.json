@@ -47,9 +47,9 @@
   },
   "files": [
     {
-      "bytes": 11312,
+      "bytes": 11471,
       "path": "ASSUMPTIONS.md",
-      "sha256": "89b0d2ca6c24fa144a64be88729a3bc602aafd0b0d37c6ae39afda8b6377f54a"
+      "sha256": "07a9e13c3fb470b30ca11fae3529275bdef057490da0c9369b09559c6a187091"
     },
     {
       "bytes": 13515,
@@ -642,9 +642,9 @@
       "sha256": "e9f943d07633d5303affb173d0c90bd255f1d5c76615e8b2294c8cabdbd35555"
     },
     {
-      "bytes": 32519,
+      "bytes": 33950,
       "path": "provenance/LITERATURE.md",
-      "sha256": "485a18d87251a87d2b1fbd52129407c36439e1cf5b2deeecb0c97d27dde53ccc"
+      "sha256": "773d59fb8033753a5e9ef92cb7a234f9fbe8eed6c4b707d3f695ae9c85190f33"
     },
     {
       "bytes": 37371,
