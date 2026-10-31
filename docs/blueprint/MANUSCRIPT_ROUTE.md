@@ -8,7 +8,7 @@ The [proof map](README.md) summarizes how they fit together.
 
 1. **Sections 1–2.** The result, the critical subgroups, and the strategy:
    distinguish one orbit, bound the ways to attach it, and close the
-   resulting recurrence by induction (Lemma 2.1).
+   resulting recurrence by induction (Section 10).
 2. **Section 3.** Notation, the count of labelled orbit data, and the
    estimate for $\Delta(n,r)$ that makes long orbits expensive.
 3. **Section 4.** The count of critical subgroups. It is self-contained and

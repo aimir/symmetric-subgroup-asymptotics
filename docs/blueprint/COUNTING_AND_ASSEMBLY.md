@@ -64,7 +64,7 @@ product of the kernels, and $V = D/K \cong \mathbb F_2^m$ (Section 4).
   the latter case it contains $A_3$ on that orbit, and the count reduces to
   the even case with an extra factor $C_2$.
 
-This gives Theorem 1.3: the critical subgroups number
+This gives Theorem 1.2: the critical subgroups number
 $L_n(1 + O(2^{-cn}))$.
 
 ## Recurrence bounds (CNT-LIFT, CNT-GRAPH, CNT-FUSION)
@@ -110,7 +110,8 @@ Theorem 10.1 partitions the noncritical subgroups into four classes:
 
 Adding the four recurrence bounds gives
 $R_n \le \eta(n) + \sum_{r<n} K(n,r)A_r$ with exponentially small total mass.
-Lemma 2.1 shows that this recurrence forces $A_n$ to be bounded, and then
-$R_n = O(2^{-cn})$. Together with Theorem 1.3 this proves Theorem 1.2. No
+An induction on $n$ (Section 10) shows that this recurrence forces $A_n$ to
+be bounded, and then $R_n = O(2^{-cn})$. Together with Theorem 1.2 this
+proves Theorems 1.1 and 1.3. No
 bound on $A_n$ is used to prove the recurrence.
 

@@ -81,9 +81,13 @@ questions of Roney-Dougal and Tracey: $\log_2(s_n)=n^2/16+\tfrac78n\log_2(n)+O(n
 with probability $1-O(2^{-cn})$ a random subgroup of $S_n$ has all its orbits
 of length at most 8 and some orbit of length 8; and a random subgroup is a
 2-group with probability $1-O(2^{-cn})$ when $n$ is even, but is nilpotent
-with probability only about $6(48n)^{-1/4}$ when $n$ is odd. The last two
-statements are proved in the manuscript (Corollary 1.4) but are not part of
-the Lean statement.
+with probability only about $6(48n)^{-1/4}$ when $n$ is odd. Erdős and Turán
+also asked for a statistical theorem on the orders of the subgroups: for a
+random subgroup $H$ of $S_n$, $\log_2|H|$ has mean
+$3n/8+\sqrt{n/12}+O(n^{1/4})$ and variance $\sqrt{n/12}+O(n^{1/4})$, and for
+even $n$ almost all subgroups are 2-groups of exponent 4 and nilpotency
+class 2. The statements about random subgroups are proved in the manuscript
+(Corollaries 1.4 and 1.5) but are not part of the Lean statement.
 
 The convergence is slow at small $n$: for $14\le n\le 18$, $s_n$ is 1.9 to
 2.3 times the main term, and $n=18$ is the largest value in OEIS A005432.

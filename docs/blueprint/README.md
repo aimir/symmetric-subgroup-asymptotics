@@ -29,7 +29,7 @@ organization, described in
    is the number of points. A subgroup is critical if it acts on every orbit
    by one of these actions, allowing one fixed point or one $S_3$ orbit when
    $n$ is odd. The critical
-   subgroups number $L_n(1 + O(2^{-cn}))$ (Theorem 1.3). This gives the lower
+   subgroups number $L_n(1 + O(2^{-cn}))$ (Theorem 1.2). This gives the lower
    bound.
 2. **One orbit at a time** (Sections 2 and 5). A subgroup with an orbit of
    type $U$ is determined by $U$, its action $J$ on the other $r$ points, and
@@ -54,8 +54,9 @@ organization, described in
    Theorems 9.1–9.3 (Supplement Part III).
 5. **Induction** (Section 10). Steps 3 and 4 give
    $R_n \le \eta(n) + \sum_{r<n} K(n,r) A_r$ with $\eta(n) + \sum_r K(n,r)$
-   exponentially small (Theorem 10.1). By Lemma 2.1, $A_n$ is bounded, and
-   then $R_n = O(2^{-cn})$. No bound on $A_n$ is assumed beforehand.
+   exponentially small (Theorem 10.1). By induction on $n$ (proof of
+   Theorems 1.1 and 1.3 in Section 10), $A_n$ is bounded, and then
+   $R_n = O(2^{-cn})$. No bound on $A_n$ is assumed beforehand.
 
 Section 11 evaluates $L_n$ by a saddle-point estimate and gives the
 elementary asymptotic formula.
@@ -64,7 +65,7 @@ elementary asymptotic formula.
 
 ```mermaid
 flowchart TD
-  W[Labelled orbit weights and Goursat's lemma] --> C[Critical subgroups: Theorem 1.3]
+  W[Labelled orbit weights and Goursat's lemma] --> C[Critical subgroups: Theorem 1.2]
   G[Galois numbers and coefficient estimates] --> C
   W --> T[Recurrence bounds: Section 5]
   M[Moment bounds and the Roney-Dougal-Tracey bound] --> T
@@ -80,7 +81,7 @@ flowchart TD
   B --> R
   P --> R
   C --> R
-  R --> MT[Main theorem, by Lemma 2.1]
+  R --> MT[Main theorem, by induction: Section 10]
   G --> A[Saddle point and elementary formula: Section 11]
   MT --> A
 ```
@@ -113,11 +114,12 @@ explain it.
 | BIN-ERROR | Recurrence for the 2-group error $E_m$ | Theorem 8.1 |
 | ASM-OLD | Sum of the estimates over all actions that are not 2-groups | Proof of Theorem 7.2, Section S1 |
 | ASM-MAIN | Recurrence for $R_n$ | Theorem 10.1 |
-| THM-MAIN | $s_n = L_n(1 + O(2^{-cn}))$; all but $O(2^{-cn}s_n)$ subgroups are critical | Theorems 1.1, 1.2 |
+| THM-MAIN | $s_n = L_n(1 + O(2^{-cn}))$; all but $O(2^{-cn}s_n)$ subgroups are critical | Theorems 1.1, 1.3 |
 | ANA-SADDLE | Saddle-point formula for $L_n$ | Theorem 11.2 |
 | ANA-EXPLICIT | Elementary formula for $L_n$ and its first correction | Theorem 11.3 |
 | THM-EXPLICIT | Saddle-point and elementary formulas for $s_n$ | Corollary 11.4 |
 | THM-RANDOM | Orbit lengths and nilpotency of a random subgroup (not formalized) | Corollary 1.4, Section 11.4 |
+| THM-ORDER | Structure and order of a random subgroup (not formalized) | Corollary 1.5, Section 11.4 |
 
 The component pages give more detail:
 

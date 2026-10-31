@@ -1,7 +1,8 @@
 \section{Asymptotic evaluation of the main term}\label{sec:analysis}
 In this section, we estimate $L_n$. By Theorem~\ref{thm:main}, the
 results apply to $s_n$ with an additional relative error $O(2^{-cn})$.
-The last subsection proves Corollary~\ref{cor:random}.
+The last subsection proves Corollaries~\ref{cor:random}
+and~\ref{cor:order}.
 Throughout, $m=\lfloor n/2\rfloor$.
 
 \subsection{The Galois numbers}
@@ -52,7 +53,7 @@ As $m\to\infty$,
  \bigl(1+O(m^{-1})\bigr)\times
  \begin{cases}1,&n=2m,\\1+\rho/6,&n=2m+1.\end{cases}
 \end{equation}
-Moreover, $c_{m-1}/c_m=\rho(1+O(m^{-1}))$.
+Moreover, $c_{m-h}/c_m=\rho^h(1+O(m^{-1}))$ for each fixed $h\geq0$.
 \end{theorem}
 
 \begin{proof}
@@ -94,14 +95,17 @@ $0\leq e^{-A}-e^{-Q}\leq e^{-A}(Q-A)$ this gives
 whose integral is $O(m^{-3/2})$. On $\pi/4\leq|\theta|\leq\pi$ we have
 $A(\theta)\geq\tfrac\rho2(1-\cos\tfrac\pi4)\geq\rho/16$, so
 $|H_d|\leq e^{-\rho/16}$, which is smaller than any power of $m$ because
-$\rho\asymp m^{1/4}$. Hence,
+$\rho=\Theta(m^{1/4})$. Hence,
 \[
  \int_{-\pi}^{\pi}H_d(\theta)\,d\theta
  =\sqrt{\frac{2\pi}{\sigma^2}}\bigl(1+O(m^{-1})\bigr),
 \]
-which proves~\eqref{eq:saddle-formula}. Finally, Cauchy's formula for
-$c_{m-1}\rho^{m-1}/e^{P(\rho)}$ gives the integral of $H_1$, so
-$c_{m-1}/(\rho c_m)=\int H_1/\int H_0=1+O(m^{-1})$.
+which proves~\eqref{eq:saddle-formula}. Finally, let $h\geq1$ be fixed.
+Cauchy's formula for $c_{m-h}\rho^{m-h}/e^{P(\rho)}$ gives the integral
+of $e^{-A(\theta)}\cos(h\theta+B(\theta))$ over $[-\pi,\pi]$, divided by
+$2\pi$. Since $1-\cos(h\theta+B)\leq h^2\theta^2+B^2$, the estimates
+above hold for this integrand as well, with constants depending on $h$.
+So $c_{m-h}/(\rho^hc_m)=1+O(m^{-1})$.
 \end{proof}
 
 \subsection{The elementary formula}
@@ -268,4 +272,153 @@ $c_{m-1}/c_m=\rho_m(1+O(m^{-1}))$, so $H$ is nilpotent with probability
 Finally, $\rho_m=(96m)^{1/4}+O(m^{-1/4})$
 by~\eqref{eq:rho-expansion}, and $96m=48(n-1)$, so
 $6/(6+\rho_m)=6(48n)^{-1/4}(1+O(n^{-1/4}))$.
+\end{proof}
+
+We now prove Corollary~\ref{cor:order}. Let $n\geq2$ and
+$m=\lfloor n/2\rfloor$. By the \emph{orbit data} of a critical subgroup we
+mean its orbits together with its actions on them, and we write $D$ for
+the product of these actions, as in Section~\ref{sec:critical}. There
+are $b_n$ possible orbit data, and for each of them the quotient
+$V\cong\F_2^m$ of Section~\ref{sec:intro} has dimension $m$. The proof of
+Theorem~\ref{thm:critical-intro} shows that a canonical critical subgroup
+$H$ is the preimage of its image $W\leq V$, which is full, and that every
+full subspace arises. For such $H$ let $t$ be the number of orbits with
+action $D_8$ or $2^{1+4}_+$, and let $\eps=1$ if $H$ has an orbit of
+length three and $\eps=0$ otherwise. The subgroup $H$ contains the
+kernels of the maps from its orbit actions to the summands of $V$, which
+are trivial for $C_2$ and $V_4$, of order two for $D_8$ and $2^{1+4}_+$,
+and $A_3$ for $S_3$. Hence,
+\begin{equation}\label{eq:random-order}
+ |H|=3^\eps\,2^{t+\dim W}.
+\end{equation}
+
+Let $\Omega$ be the set of pairs $(D,W)$ of an orbit data and an arbitrary
+subspace $W\leq V$, so that $|\Omega|=b_nG_m$, and let $\Omega_0$ be the
+set of pairs with $W$ full. By Lemma~\ref{lem:canonical},
+$|\Omega_0|=b_nG_m(1+O(m2^{-m/2}))$. By the proof of
+Theorem~\ref{thm:critical-intro}, the canonical critical subgroups are in
+bijection with $\Omega_0$, so by Theorem~\ref{thm:main} they are all but
+$O(2^{-cn}s_n)$ of the subgroups of $S_n$. Hence, the pair $(D,W)$ of
+the random subgroup $H$ is within total variation distance $O(2^{-cn})$
+of a uniform random element of $\Omega$, and we write $\mathbb P$ and
+$\mathbb E$ for this uniform model. In it, $D$ is uniform among the $b_n$
+orbit data and $W$ is uniform among the $G_m$ subspaces of $V$,
+independently of $D$. Since $\log_2|H|\leq\log_2(n!)\leq n^2$ for every
+$H\leq S_n$ and $\eps\log_2(3)+t+\dim W\leq2n$, the first two moments of $\log_2|H|$ differ from those of
+$\eps\log_2(3)+t+\dim W$ under $\mathbb P$ by $O(n^42^{-cn})$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:order}(a)]
+Let $n=2m$ be even. By Corollary~\ref{cor:random}(a) and the
+reduction above, it suffices to show that the pairs $(D,W)\in\Omega_0$,
+where $D$ has a factor $2^{1+4}_+$, for which the preimage $H$ of $W$
+does not have the stated structure, are a proportion $O(2^{-cm})$ of
+$\Omega$. Fix $D$, let $K$ and $q$ be as in Section~\ref{sec:critical},
+and write $V=\bigoplus_iV_i$, where $V_i$ is the quotient of the
+$i^{\mathrm{th}}$ factor $U_i$. The kernel $K$ is central in $D$, and the
+commutator map $V\times V\to K$ is the polarization of $q$. For each
+factor $U_i$ isomorphic to $D_8$ or $2^{1+4}_+$, the $i^{\mathrm{th}}$
+coordinate of this map is an alternating form $\beta_i$ on $V_i$, and it
+is nondegenerate because the kernel of $U_i\to V_i$ is the centre of
+$U_i$. Let $H$ be the preimage of a full subspace $W$. Then $H/K\cong W$
+is elementary abelian and $K\leq Z(H)$, so the derived subgroup $H'$ is
+the span of the commutators, that is, of the vectors
+$(\beta_i(u_i,w_i))_i$ for $u,w\in W$.
+
+First, suppose that $H'\neq K$. Then some nonzero linear functional on
+$K$ vanishes on $H'$. So there is a nonempty set $S$ of factors $D_8$ or
+$2^{1+4}_+$ such that the projection of $W$ to $V_S=\bigoplus_{i\in S}V_i$
+is totally isotropic for the nondegenerate form $\sum_{i\in S}\beta_i$.
+Let $\dim V_S=2a$, so that $|S|\leq a\leq m/2$. The projection lies in
+one of the $\prod_{i=1}^a(2^i+1)\leq3\cdot2^{a(a+1)/2}$ maximal totally
+isotropic subspaces $L\leq V_S$, and then $W$ lies in the sum of $L$ and
+the other summands $V_i$, which has dimension $m-a$. By
+\eqref{eq:gaussian-bounds}, $G_{m-a}/G_m=O(2^{((m-a)^2-m^2)/4})$, so for
+each $S$ the proportion of such subspaces $W$ is
+\[
+ O\bigl(2^{a(a+1)/2+(a^2-2am)/4}\bigr)
+ =O\bigl(2^{-a(m/2-3a/4-1/2)}\bigr)
+ =O\bigl(2^{-|S|(m/8-1/2)}\bigr).
+\]
+There are at most $m^s$ sets $S$ of size $s$, so the sum over $S$ is
+$O(m2^{-m/8})$.
+
+Second, $K\leq Z(H)$. Let $x\in Z(H)$ have image $w\in W$. For each
+factor $U_i$ isomorphic to $D_8$ or $2^{1+4}_+$, the vector $w_i$ is
+orthogonal under $\beta_i$ to the projection of $W$ to $V_i$, which is
+$V_i$ because $W$ is full. So $w_i=0$, and $w$ lies in the sum $V_0$ of
+the summands of the factors $C_2$ and $V_4$. Hence, $Z(H)=K$ unless $W$
+meets $V_0$ nontrivially. Each nonzero vector lies in $G_{m-1}$
+subspaces of $V$, and $G_{m-1}/G_m=O(2^{-m/2})$, so this happens for a
+proportion $O(2^{\dim V_0-m/2})$ of the subspaces $W$. If $D$ has $k_1$
+factors $C_2$ and $k_2$ factors $V_4$, then $\dim V_0=k_1+2k_2$. As in the
+proof of Theorem~\ref{thm:critical-intro},
+\[
+ \sum_D2^{k_1+2k_2}=n!\,[x^m]e^{P(x)+x/2+x^2/8}
+ \leq n!\,e^{P(\rho)+\rho/2+\rho^2/8}\rho^{-m},
+\]
+where $\rho=\rho_m$, while $b_n=n!\,c_m\gg n!\,e^{P(\rho)}\rho^{-m}m^{-1/2}$
+by Theorem~\ref{thm:saddle}. Since $\rho=O(m^{1/4})$, the pairs with
+$Z(H)\neq K$ are a proportion $2^{-m/2+O(\sqrt m)}$ of $\Omega$.
+
+Now let $H'=K=Z(H)$, and let $D$ have a factor $2^{1+4}_+$. Then $H$ maps
+onto $2^{1+4}_+$, which is nonabelian of exponent $4$, and $D$ has
+exponent $4$. So $H$ is a nonabelian $2$-group of exponent $4$, and of
+nilpotency class $2$, since $H'\leq Z(H)$. Its Frattini subgroup is
+generated by $H'$ and the squares, so it contains $H'=K$, and it is
+contained in $K$ because $H/K$ is elementary abelian. Hence, the derived
+subgroup, the Frattini subgroup, and the centre of $H$ are all equal to
+$K$, and $d(H)=\dim W$. The expectations in~(a) follow from the
+computation of $\mathbb E[\dim W]$ and $\mathbb E[t]$ below, since
+$d(H)$ and $\log_2|Z(H)|$ are at most $n^2$ for every $H\leq S_n$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:order}(b)]
+By the reduction above, it suffices to compute the mean and variance of
+$\eps\log_2(3)+t+\dim W$ under $\mathbb P$. The map $W\mapsto W^\perp$ is
+a bijection from the $j$-dimensional to the $(m-j)$-dimensional
+subspaces of $V$, so $\mathbb E[\dim W]=m/2$. By~\eqref{eq:gaussian-bounds},
+$\mathbb P(\dim W=m/2+x)\leq\varphi^{-1}2^{1/4-x^2}$, so
+$\operatorname{Var}(\dim W)=O(1)$.
+
+Let $n=2m$ be even, and let $k_1,k_2,k_3,k_4$ be the numbers of factors
+$C_2$, $V_4$, $D_8$, and $2^{1+4}_+$ of $D$. Put
+$(w_1,w_2,w_3,w_4)=(1/2,1/24,1/8,1/384)$ and $(h_1,h_2,h_3,h_4)=(1,2,2,4)$,
+so that $P(x)=\sum_iw_ix^{h_i}$. Giving each factor of the
+$i^{\mathrm{th}}$ type a weight $y_i$ replaces $w_i$ by $w_iy_i$ in the
+exponential formula of the proof of Theorem~\ref{thm:critical-intro}.
+Differentiating at $y_1=\cdots=y_4=1$ gives
+\[
+ \mathbb E[k_i]=w_i\frac{c_{m-h_i}}{c_m},\qquad
+ \mathbb E[k_ik_j]-\delta_{ij}\mathbb E[k_i]=w_iw_j\frac{c_{m-h_i-h_j}}{c_m}.
+\]
+By Theorem~\ref{thm:saddle}, $c_{m-h}/c_m=\rho^h(1+O(m^{-1}))$ for
+$h\leq4$, and $\rho^4=O(m)$. So, for $i,j\leq3$, we have
+$\mathbb E[k_i]=w_i\rho^{h_i}+O(m^{-1/2})$ and
+$\operatorname{Cov}(k_i,k_j)=\delta_{ij}\mathbb E[k_i]+O(1)$. Since
+$m=k_1+2k_2+2k_3+4k_4$ and $t=k_3+k_4$, we have
+\[
+ t=\frac m4-\frac{k_1}4-\frac{k_2}2+\frac{k_3}2.
+\]
+Hence,
+\[
+ \mathbb E[t]=\frac m4+\frac{\rho^2}{24}-\frac\rho8+O(m^{-1/2}),\qquad
+ \operatorname{Var}(t)=\frac{\mathbb E[k_1]}{16}+\frac{\mathbb E[k_2]}4
+ +\frac{\mathbb E[k_3]}4+O(1)=\frac{\rho^2}{24}+O(\rho).
+\]
+By~\eqref{eq:rho-expansion}, $\rho^2=\sqrt{96m}+O(1)$, and
+$\sqrt{96m}/24=\sqrt{m/6}$. So $\mathbb E[t]=m/4+\sqrt{m/6}+O(m^{1/4})$
+and $\operatorname{Var}(t)=\sqrt{m/6}+O(m^{1/4})$. Since $\dim W$ is
+independent of $t$ and $\eps=0$, the mean of $\log_2|H|$ is
+$3m/4+\sqrt{m/6}+O(m^{1/4})$ and its variance is $\sqrt{m/6}+O(m^{1/4})$.
+With $m=n/2$, this is the claim.
+
+Now let $n=2m+1$ be odd. With probability $c_m/(c_m+c_{m-1}/6)$ the
+orbit data consist of a fixed point and uniform orbit data on the other
+$2m$ points, and otherwise they consist of an orbit of length three and
+uniform orbit data on the other $2m-2$ points. In each case, the even
+case with $m$ or $m-1$ in place of $m$ gives the conditional mean and
+variance of $t$, and the conditional means of $\eps\log_2(3)+t$ differ by
+$O(1)$. By the law of total variance, $\eps\log_2(3)+t+\dim W$ has mean
+$3m/4+\sqrt{m/6}+O(m^{1/4})$ and variance $\sqrt{m/6}+O(m^{1/4})$. With
+$m=(n-1)/2$, this is again the claim.
 \end{proof}

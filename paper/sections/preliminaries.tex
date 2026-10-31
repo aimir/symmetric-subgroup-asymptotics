@@ -1,7 +1,8 @@
 \section{Notation and preliminaries}\label{sec:prelim}
 
 \subsection{Conventions}
-Logarithms are to base $2$, and $\ln$ denotes the natural logarithm. For
+Logarithms are generally base $2$, with $\ln$ denoting the natural
+logarithm. For
 integers $t\geq j\geq0$, the Gaussian binomial coefficient $\gauss tj2$ is the
 number of $j$-dimensional subspaces of $\F_2^t$, and
 $G_t=\sum_{j=0}^t\gauss tj2$ is the number of all subspaces.
@@ -20,8 +21,8 @@ of $J$. For a normal subgroup $N$ of a finite group $A$, we write
 $d_A(N)$ for the minimal number of elements whose normal closure in $A$
 is $N$.
 
-A \emph{section} of a group is a quotient of one of its subgroups. The
-theorem of Kov\'acs and Praeger~\cite{KovacsPraeger1989} states that if
+A \emph{section} of a group, or of a module, is a quotient of one of its
+subgroups, or submodules. A theorem of Kov\'acs and Praeger~\cite{KovacsPraeger1989} states that if
 a Sylow $p$-subgroup of $G\leq S_r$ moves $m_p$ points, then the largest
 abelian $p$-quotient of $G$ has order at most $p^{m_p/p}$. In particular,
 every elementary abelian $p$-section of a subgroup of $S_r$ has rank at
@@ -32,25 +33,22 @@ For a group $B$, an $\F_pB$-module is a module over the group algebra
 $\F_pB$, that is, a vector space over $\F_p$ on which $B$ acts linearly.
 For a finite $\F_pB$-module $M$, $M^B$ is the space of fixed vectors,
 $\Soc M$ is the socle, and $m_X(M)$ is the multiplicity of a simple
-module $X$ in $\Soc M$. A section of $M$ is a quotient $K/D$ of
-submodules $D\leq K\leq M$.
+module $X$ in $\Soc M$.
 
 \paragraph{Permutation groups.} If $H\leq S_n$ and $O$ is an orbit of
 $H$, the action of $H$ on $O$ is the image of $H$ in $\Sym(O)$---a
 transitive group. For a transitive group $U\leq S_k$ we write $N(U)$ for
 its normalizer in $S_k$. The \emph{degree} of a transitive group is the
 number of points it acts on. A $2$-group action is \emph{critical} if it is
-one of the four actions in Table~\ref{tab:critical}. We use the natural
-actions of $C_3$ and $S_3$ on three points and of $A_4$ on four points.
+one of the four actions in Table~\ref{tab:critical}.
 
 \paragraph{Subdirect products and Goursat's lemma.} A subgroup
 $H\leq X\times Y$ is a subdirect product if it projects onto both factors.
-Goursat's lemma states that the subdirect products of $X\times Y$
-correspond bijectively to the triples $(M,N,\theta)$ with $M\lhd X$,
-$N\lhd Y$ and $\theta:Y/N\to X/M$ an isomorphism, where $M=H\cap X$ and
-$N=H\cap Y$. Equivalently, a subdirect product is determined by
-$M=H\cap X$ and the epimorphism $Y\to X/M$, $y\mapsto xM$ for any
-$(x,y)\in H$. Hence, the number of subdirect products of $X\times J$ is
+Goursat's lemma~\cite{Goursat1889} states that the subdirect products
+$H$ of $X\times Y$ correspond bijectively to the pairs $(M,\theta)$ of a
+normal subgroup $M\lhd X$ and an epimorphism $\theta:Y\to X/M$, via
+$H=\{(x,y):xM=\theta(y)\}$. In particular, $M=H\cap X$. Hence, the
+number of subdirect products of $X\times J$ is
 \begin{equation}\label{eq:Z}
  Z_J(X)=\sum_{M\lhd X}|\Epi(J,X/M)|.
 \end{equation}
@@ -59,7 +57,8 @@ and over all epimorphisms, not over automorphism classes of them.
 
 \subsection{Labelled orbit data}
 Every subgroup $H\leq S_n$ is a subdirect product of its actions on its
-orbits. Fix transitive groups $U$ of degrees $k_U$ and multiplicities
+orbits. How these actions are tied together is described by Goursat's
+lemma. Fix transitive groups $U$ of degrees $k_U$ and multiplicities
 $m_U$ with $\sum_Um_Uk_U=n$. The number of ways to partition
 $\{1,\ldots,n\}$ into blocks, $m_U$ of them of size $k_U$, and to choose
 on each block of size $k_U$ a conjugate of the corresponding $U$ is
@@ -83,19 +82,20 @@ is at most
 \begin{equation}\label{eq:pointing}
  \frac{n!}{r!\,|N(U)|\,L_n}\sum_{J\leq S_r}z_U(J)
  =\frac{\Delta(n,r)}{|N(U)|}\cdot\frac1{L_r}\sum_{J\leq S_r}z_U(J),
- \qquad
- \Delta(n,r)=\frac{n!\,L_r}{r!\,L_n}.
 \end{equation}
+where $\Delta(n,r)=n!\,L_r/(r!\,L_n)$, as in Section~\ref{sec:overview}.
 In particular, if $z_U(J)\leq2^{\lambda r}$ for some constant $\lambda$
 and every $J\leq S_r$, the bound is
 \begin{equation}\label{eq:delta}
  \frac{\Delta(n,r)\,2^{\lambda r}}{|N(U)|}\,A_r,\qquad A_r=\frac{s_r}{L_r}.
 \end{equation}
-We refer to this as \emph{distinguishing an orbit of type $U$}. The
-complement $J$ is an arbitrary subgroup of $S_r$, which contains all
-other orbits of $H$, with all their correlations.
+Bounding the number of subgroups with an orbit of type $U$ in this way
+is called \emph{distinguishing an orbit of type $U$}. The complement $J$
+is an arbitrary subgroup of $S_r$: it is the action of $H$ on all its
+other orbits, and so it records how the actions on these orbits are tied
+together.
 
-\subsection{The main term}
+\subsection{The ratio \texorpdfstring{$\Delta(n,r)$}{Delta(n,r)}}
 Write $P(x)=x/2+x^2/6+x^4/384$, so that $\sum_{t=0}^\infty c_tx^t=e^{P(x)}$.
 Differentiating gives $(e^{P})'=P'e^P$, that is,
 \begin{equation}\label{eq:coefficient-recurrence}
@@ -109,7 +109,7 @@ The product formula for Gaussian binomial coefficients gives
  2^{j(t-j)}\leq\gauss tj2\leq\varphi^{-1}2^{j(t-j)},\qquad
  \varphi=\prod_{i=1}^\infty(1-2^{-i}),
 \end{equation}
-and therefore $G_t\asymp2^{\lfloor t^2/4\rfloor}$ and
+and therefore $G_t=\Theta(2^{\lfloor t^2/4\rfloor})$ and
 $G_{t-1}/G_t=O(2^{-t/2})$. Lemma~\ref{lem:Gaussian-asymptotic}
 gives the precise asymptotic.
 
@@ -117,17 +117,18 @@ gives the precise asymptotic.
 Uniformly for $n=r+k$ with $k\geq1$,
 \begin{equation}\label{eq:uniform-delta}
  \log(\Delta(n,r))\leq-\frac{\lfloor k/2\rfloor r}{4}-\frac{k^2}{16}
- +O\bigl(k\log(n+2)\bigr).
+ +O\bigl(k\log(n)\bigr).
 \end{equation}
 \end{lemma}
 
 \begin{proof}
 Let $t=\lfloor r/2\rfloor$ and $m=\lfloor n/2\rfloor$. By definition,
-$L_r/r!=G_tc_t'$ and $L_n/n!=G_mc_m''$, where $c_t'$ is $c_t$ or
-$c_t+c_{t-1}/6$, and similarly for $c_m''$. Thus
-$c_t'\leq(1+r/6)c_t$ and $c_m''\geq c_m$, while
-$c_t/c_m\leq(2m)^{m-t}$ with $m-t\leq(k+1)/2$. These factors contribute
-$O(k\log(n+2))$ to the logarithm. By~\eqref{eq:gaussian-bounds},
+\[
+ \Delta(n,r)=\frac{G_t}{G_m}\cdot\frac{b_r/r!}{b_n/n!}.
+\]
+Here $b_n/n!\geq c_m$ and $b_r/r!\leq c_t+c_{t-1}/6\leq(1+r/6)c_t$,
+while $c_t/c_m\leq(2m)^{m-t}$ with $m-t\leq(k+1)/2$. These factors
+contribute $O(k\log(n))$ to the logarithm. By~\eqref{eq:gaussian-bounds},
 $\log(G_t/G_m)=(t^2-m^2)/4+O(1)$. If $k$ is even then $m-t=k/2$ and
 $m+t\geq r+k/2-1$, so $(t^2-m^2)/4\leq-kr/8-k^2/16+k/8$. If $k$ is odd
 the same computation with $m-t\geq(k-1)/2$ gives

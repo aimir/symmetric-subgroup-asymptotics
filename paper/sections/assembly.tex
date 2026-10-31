@@ -52,20 +52,30 @@ the smallest of the rates involved and $n_0$ the largest of the
 thresholds. No bound on the numbers $A_r$ was used.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\begin{proof}[Proof of Theorems~\ref{thm:almost-all-critical} and~\ref{thm:main}]
 By Theorem~\ref{thm:critical-intro}, there are constants $a',C'>0$ such
-that $|C_n-1|\leq C'2^{-a'n}$ for all $n\geq1$. In particular, $C_n$ is
-bounded, which is the hypothesis of Lemma~\ref{lem:boundedness-first}.
-By Theorem~\ref{thm:global-counting}, the
-recurrence~\eqref{eq:overview-recurrence} holds for all $n\geq n_0$, so
-Lemma~\ref{lem:boundedness-first} gives a constant $C''$ such that
-$R_n\leq C''2^{-an}$ for all $n\geq n_0$. Since $A_n=C_n+R_n$, we obtain,
-for all $n\geq n_0$,
+that $|C_n-1|\leq C'2^{-a'n}$ for all $n\geq1$, and in particular
+$C_n\leq1+C'$. By Theorem~\ref{thm:global-counting},
+the recurrence~\eqref{eq:overview-recurrence} holds for all $n\geq n_0$.
+Choose $n_1\geq n_0$ such that $\sum_{r<n}K(n,r)\leq1/2$ and
+$\eta(n)\leq1$ for $n\geq n_1$, and let $M\geq2(2+C')$ be at least $A_r$
+for all $r<n_1$. If $n\geq n_1$ and $A_r\leq M$ for all $r<n$, then
 \[
- |A_n-1|\leq|C_n-1|+R_n\leq(C'+C'')2^{-cn},\qquad c=\min(a,a').
+ A_n=C_n+R_n\leq1+C'+1+M/2\leq M.
+\]
+By induction, $A_n\leq M$ for all $n$, and~\eqref{eq:overview-recurrence}
+gives $R_n\leq(1+M)C2^{-an}$ for all $n\geq n_0$. Since $A_n=C_n+R_n$,
+we obtain, for all $n\geq n_0$,
+\[
+ |A_n-1|\leq|C_n-1|+R_n\leq\bigl(C'+(1+M)C\bigr)2^{-cn},\qquad
+ c=\min(a,a').
 \]
 For each of the finitely many $n$ with $1\leq n<n_0$, the number
 $|A_n-1|\,2^{cn}$ is finite. So Theorem~\ref{thm:main} holds for all
-$n\geq1$ with
-$C=\max\bigl(C'+C'',\max_{1\leq n<n_0}|A_n-1|\,2^{cn}\bigr)$.
+$n\geq1$ with the constant
+$\max\bigl(C'+(1+M)C,\max_{1\leq n<n_0}|A_n-1|\,2^{cn}\bigr)$.
+
+The proportion of noncritical subgroups of $S_n$ is $R_n/A_n$. For
+$n\geq n_0$ it is at most $(1+M)C2^{-an}/A_n$, and $A_n\to1$, so it is
+$O(2^{-an})$. This proves Theorem~\ref{thm:almost-all-critical}.
 \end{proof}
