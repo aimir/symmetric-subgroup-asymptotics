@@ -28,12 +28,12 @@ overcounted.
 
 **Distinguishing an orbit.** For one orbit of type $U \le S_k$ and
 $r = n - k$, the orbit and the action on it can be chosen in
-$n!/(r!\,|N(U)|)$ ways. If $z_U(J)$ bounds the number of subgroups with a
+$n!/(r!\,|N(U)|)$ ways. If $w_U(J)$ bounds the number of subgroups with a
 given orbit, action $U$ on it, and action $J \le S_r$ on the other points
-(by Goursat's lemma one may take $z_U(J) = Z_J(U)$), then the normalized
+(by Goursat's lemma one may take $w_U(J) = \mathrm{sd}_J(U)$, the number of subdirect products of $U\times J$), then the normalized
 number of subgroups with an orbit of type $U$ is at most
 
-$$\frac{\Delta(n,r)}{|N(U)|}\cdot\frac{1}{L_r}\sum_{J \le S_r} z_U(J),
+$$\frac{\Delta(n,r)}{|N(U)|}\cdot\frac{1}{L_r}\sum_{J \le S_r} w_U(J),
 \qquad \Delta(n,r) = \frac{n!\,L_r}{r!\,L_n}.$$
 
 Lemma 3.1 gives
@@ -81,7 +81,7 @@ and $\sum_r K(n,r) = O(2^{-a'n})$. The tools are the following.
 * **Moments** (Lemma 5.3, Propositions 5.4 and 5.5). Homomorphisms from the
   same $J$ to groups with faithful actions of degree $v$ can be encoded, $q$
   at a time, as one subgroup of $S_{r+qv}$. Hence
-  $\sum_J Z_J(R)^q \le s_{r+qv}$.
+  $\sum_J \mathrm{sd}_J(R)^q \le s_{r+qv}$.
 * **Recurrence bounds from one orbit** (Theorems 5.6–5.9). Suppose that $U$ has even
   degree $k$, that $|\Epi(J, U/N)| \le D\,2^{\lambda r}\Phi(J)$ with
   $\sum_J \Phi(J)^q \le s_{r+qv}$, and that $g = k - v - 8\lambda > 0$

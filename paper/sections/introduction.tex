@@ -1,8 +1,8 @@
 \section{Introduction}\label{sec:intro}
 Let $s_n$ be the number of subgroups of the symmetric group $S_n$. We
-count all subgroups, not their conjugacy classes: for example, $s_3=6$,
-since the three subgroups of order $2$ of $S_3$ are counted separately.
-The sequence $(s_n)_{n\geq1}$ starts $1,2,6,30,156,1455,\ldots$.
+count labelled subgroups, not their conjugacy classes: for example,
+$s_3=6$, since the three subgroups of order $2$ of $S_3$ are counted
+separately. The sequence $s_n$ starts $1,2,6,30,156,1455,\ldots$.
 Erd\H{o}s and Tur\'an asked for an asymptotic formula for $s_n$, and
 whether there is a statistical theorem on the orders of the subgroups
 \cite[Problem~5.73]{ErdosFavorite1999}.
@@ -26,10 +26,10 @@ Pyber~\cite{Pyber1993} proved that
 $s_n\leq2^{(\frac16\log_2(24)+o(1))n^2}$, and conjectured that
 $s_n=2^{(1+o(1))n^2/16}$. Recently, Roney-Dougal and
 Tracey~\cite{RoneyDougalTracey2025} proved a strong form of this
-conjecture: there are constants $\alpha>0$ and $\beta$ such that
+conjecture: there are constants $\alpha>0$ and $\beta$ such that, for
+large $n$,
 \begin{equation}\label{eq:coarse}
- 2^{n^2/16+\alpha n\log(n)}\leq s_n\leq2^{n^2/16+\beta n^{3/2}}
- \qquad(n>1).
+ 2^{n^2/16+\alpha n\log(n)}\leq s_n\leq2^{n^2/16+\beta n^{3/2}}.
 \end{equation}
 They asked whether $s_n\leq2^{n^2/16+\gamma n\log_2(n)}$ for some
 constant $\gamma$.
@@ -38,13 +38,13 @@ We determine $s_n$ up to a multiplicative $1+O(2^{-cn})$ factor
 (Theorem~\ref{thm:main}), which answers the first question of Erd\H{o}s
 and Tur\'an. In particular,
 $\log_2(s_n)=n^2/16+\tfrac78n\log_2(n)+O(n)$, which answers the question
-of Roney-Dougal and Tracey. Corollary~\ref{cor:random} answers two
-further questions of theirs, on the orbits of a random subgroup of
-$S_n$, and on the probability that it is nilpotent.
-Corollary~\ref{cor:order} describes the structure of a random subgroup
-and answers the second question of Erd\H{o}s and Tur\'an: the logarithm
-of its order has mean $3n/8+\sqrt{n/12}+O(n^{1/4})$ and variance
-$\sqrt{n/12}+O(n^{1/4})$.
+of Roney-Dougal and Tracey. Corollaries~\ref{cor:random}
+and~\ref{cor:nilpotent} answer two further questions of theirs, on the
+orbits of a random subgroup of $S_n$, and on the probability that it is
+nilpotent. Corollary~\ref{cor:structure} describes the structure of a
+random subgroup, and Corollary~\ref{cor:order} answers the second
+question of Erd\H{o}s and Tur\'an: the logarithm of the order of a
+random subgroup is asymptotically normal.
 
 \subsection{The main result}
 Each of the four transitive permutation groups $U\leq S_k$ in
@@ -170,60 +170,72 @@ nilpotent with probability tending to $1$: they showed that this
 probability is bounded away from $1$ when $n\equiv3\pmod4$. They asked
 whether it can even tend to $0$, and whether there is a constant $C$
 such that, with probability tending to $1$, a random subgroup of $S_n$
-has no orbit of length greater than $C$. The following corollary,
-proved in Section~\ref{subsec:random}, answers both questions.
+has no orbit of length greater than $C$. The next two corollaries answer
+both questions. In this subsection, $H$ is a random subgroup of $S_n$,
+chosen uniformly among all $s_n$ subgroups, and $c>0$ is a constant.
+Section~\ref{sec:random} proves the four corollaries.
 
 \begin{corollary}\label{cor:random}
-Let $H$ be a random subgroup of $S_n$, chosen uniformly among all $s_n$
-subgroups. There is a constant $c>0$ such that the following hold.
-\begin{enumerate}[label=(\alph*)]
-\item With probability $1-O(2^{-cn})$, every orbit of $H$ has length at
-most $8$, and some orbit of $H$ has length $8$.
-\item If $n$ is even, then $H$ is a $2$-group, and therefore
-nilpotent, with probability $1-O(2^{-cn})$. If $n$ is odd, then $H$ is
-nilpotent with probability $6(48n)^{-1/4}\bigl(1+O(n^{-1/4})\bigr)$.
-\end{enumerate}
+With probability $1-O(2^{-cn})$, every orbit of $H$ has length at most
+$8$, and some orbit of $H$ has length $8$.
 \end{corollary}
 
-So the constant $C=8$ works and cannot be lowered. The probability that
-$H$ is nilpotent does not tend to $0$, but it does tend to $0$ along the
-odd integers.
+So the constant $C=8$ works and cannot be lowered.
+
+\begin{corollary}\label{cor:nilpotent}
+If $n$ is even, then $H$ is a $2$-group, and therefore nilpotent, with
+probability $1-O(2^{-cn})$. If $n$ is odd, then $H$ is nilpotent with
+probability $6(48n)^{-1/4}\bigl(1+O(n^{-1/4})\bigr)$.
+\end{corollary}
+
+So the probability that $H$ is nilpotent does not tend to $0$, but it
+does tend to $0$ along the odd integers.
 
 Since almost all subgroups are critical, a random subgroup has a simple
-structure, and its order is concentrated. Write $d(H)$ for the minimal
-number of generators of a group $H$.
+structure. Write $d(H)$ for the minimal number of generators of a group
+$H$.
 
-\begin{corollary}\label{cor:order}
-Let $H$ be a random subgroup of $S_n$, chosen uniformly among all $s_n$
-subgroups. There is a constant $c>0$ such that the following hold.
-\begin{enumerate}[label=(\alph*)]
-\item If $n$ is even, then with probability $1-O(2^{-cn})$, $H$ is a
-$2$-group of exponent $4$ and nilpotency class $2$, and its derived
-subgroup, its Frattini subgroup, and its centre $Z(H)$ are equal, so that
+\begin{corollary}\label{cor:structure}
+Let $n$ be even. With probability $1-O(2^{-cn})$, $H$ is a $2$-group of
+exponent $4$ and nilpotency class $2$, and its derived subgroup, its
+Frattini subgroup, and its centre $Z(H)$ are equal, so that
 $|H|=2^{d(H)}|Z(H)|$. Moreover,
 \[
  \mathbb E\bigl[d(H)\bigr]=\frac n4+O(2^{-cn}),\qquad
- \mathbb E\bigl[\log_2|Z(H)|\bigr]=\frac n8+\sqrt{\frac n{12}}+O(n^{1/4}).
+ \mathbb E\bigl[\log_2|Z(H)|\bigr]=\frac n8+\sqrt{\frac n{12}}
+ -\frac{(48n)^{1/4}}8-\frac23+O(n^{-1/4}).
 \]
-\item For all $n$,
-\[
- \mathbb E\bigl[\log_2|H|\bigr]=\frac{3n}8+\sqrt{\frac n{12}}+O(n^{1/4}),
- \qquad
- \operatorname{Var}\bigl(\log_2|H|\bigr)=\sqrt{\frac n{12}}+O(n^{1/4}).
-\]
-\end{enumerate}
 \end{corollary}
 
-By Chebyshev's inequality, for every $\omega\geq1$ we have
-$|\log_2|H|-3n/8-\sqrt{n/12}|\leq\omega n^{1/4}$ with probability
-$1-O(\omega^{-2})$. So a typical subgroup of $S_n$ has order
-$2^{3n/8+\sqrt{n/12}+O(n^{1/4})}$.
+Erd\H{o}s and Tur\'an~\cite{ErdosTuran1967} proved that the logarithm of
+the order of a random permutation in $S_n$ is asymptotically normal, with
+mean $\frac12\ln(n)^2$ and variance $\frac13\ln(n)^3$. The answer to their
+question for subgroups is again a normal law. Put $\gamma_n=-2/3$ if $n$
+is even and $\gamma_n=\log_2(3)-31/24$ if $n$ is odd.
+
+\begin{corollary}\label{cor:order}
+As $n\to\infty$,
+\[
+ \mathbb E\bigl[\log_2|H|\bigr]=\frac{3n}8+\sqrt{\frac n{12}}
+ -\frac{(48n)^{1/4}}8+\gamma_n+O(n^{-1/4}),\qquad
+ \operatorname{Var}\bigl(\log_2|H|\bigr)=\sqrt{\frac n{12}}+O(n^{1/4}),
+\]
+and $\bigl(\log_2|H|-\mathbb E[\log_2|H|]\bigr)/(n/12)^{1/4}$ converges in
+distribution to a standard normal random variable.
+\end{corollary}
+
+The constant $\gamma_n$ depends on the parity of $n$ because, for odd
+$n$, almost every subgroup has an orbit of length three with action
+$S_3$, by Corollary~\ref{cor:nilpotent}.
 
 \subsection{Strategy}
-By Theorem~\ref{thm:critical-intro}, the critical subgroups give the
-lower bound $s_n\geq L_n(1+O(2^{-cn}))$. The main part of the paper is the
-proof of Theorem~\ref{thm:almost-all-critical}, that is, of an upper
-bound for the number of noncritical subgroups. We prove it by induction
+Section~\ref{sec:critical} proves Theorem~\ref{thm:critical-intro} by
+making the count above precise: apart from an exponentially small
+proportion, the critical subgroups with given orbit actions are the
+preimages of the subspaces of $V$ that map onto every summand. This gives
+the lower bound $s_n\geq L_n(1+O(2^{-cn}))$. The main part of the paper
+is the proof of Theorem~\ref{thm:almost-all-critical}, that is, of a
+matching upper bound for the number of noncritical subgroups. We prove it by induction
 on $n$, following the plan below, which Section~\ref{sec:overview}
 explains in more detail.
 
@@ -238,14 +250,16 @@ actions this number is about $2^{kr/8}$, which is why they make up the
 main term. We prove the required bounds for the other actions in three
 ways.
 \begin{enumerate}
-\item Orbits of large degree. The hardest orbits are those with a system
-of blocks of size two. The kernel of the action of $U$ on the blocks is
-then a vector space over $\F_2$, whose coordinates are permuted by the
-action on the blocks, and the quotients of $U$ are built from the
-invariant subspaces of this vector space and their quotients.
-Theorem~\ref{thm:capacity-intro} bounds these, and gives the required
-bound when there are at least $24$ blocks and the action on them is not
-a $2$-group. An analogue for $2$-groups applies to orbits of length at
+\item Orbits of large degree. The hardest orbits are those whose
+points can be grouped into pairs that $U$ permutes, that is, orbits with
+a block system with blocks of size two (Section~\ref{sec:prelim}). The
+elements of $U$ that map every pair to itself then form a subspace of
+$\F_2^{k/2}$, with one coordinate for each pair, and the action of $U$
+on the pairs permutes the coordinates and preserves this subspace. The
+quotients of $U$ are built from the invariant subspaces of this vector
+space and their quotients. Theorem~\ref{thm:capacity-intro} bounds these,
+and gives the required bound when there are at least $24$ pairs and the
+action on them is not a $2$-group. An analogue for $2$-groups applies to orbits of length at
 least $64$, and the remaining orbits of large degree are treated by more
 direct estimates.
 \item Moment bounds. For a fixed action $U$, the required bound can fail
@@ -271,7 +285,7 @@ bounds the number of homomorphisms from a subgroup of $S_r$ to an
 elementary abelian $2$-group, and the case of equality singles out the
 critical actions.
 
-\subsection{Formal verification}
+\subsection{Formal verification}\label{subsec:formal}
 Theorem~\ref{thm:main} and the two formulas of Section~\ref{sec:analysis}
 have been proved in the proof assistant Lean~4~\cite{Lean4}, using the
 mathlib library~\cite{Mathlib2020}. The formal proof takes seven
@@ -293,9 +307,10 @@ of size two. Sections~\ref{sec:nonbinary-alphabet}--\ref{sec:small-orbits}
 then bound the number of noncritical subgroups according to their orbit
 actions: actions that are not $2$-groups, actions that are $2$-groups,
 and orbits of length three and four together with fixed points. Section~\ref{sec:assembly} completes the
-proofs of Theorems~\ref{thm:almost-all-critical} and~\ref{thm:main}, and
-Section~\ref{sec:analysis} proves the two approximations of $L_n$ and
-Corollaries~\ref{cor:random} and~\ref{cor:order}.
+proofs of Theorems~\ref{thm:almost-all-critical} and~\ref{thm:main}.
+Section~\ref{sec:analysis} proves the two approximations of $L_n$, and
+Section~\ref{sec:random} proves
+Corollaries~\ref{cor:random}--\ref{cor:order} on random subgroups.
 
 The accompanying supplement contains the detailed case analyses behind
 Sections~\ref{sec:nonbinary-alphabet}--\ref{sec:small-orbits}: the bounds for the individual classes of orbit actions, such as

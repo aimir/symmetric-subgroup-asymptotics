@@ -18,13 +18,13 @@ central in $U$ and embeds in $C_2^c$, where $c,d\leq3$, and suppose that
 an element of $U$ mapping to an element of order three acts on $a(K)$ by
 multiplication by a primitive cube root of unity. Then
 \[
- \sum_{J\leq S_r}Z_J(U)\leq 2^{512}2^{381r/192}s_r
+ \sum_{J\leq S_r}\sd_J(U)\leq 2^{512}2^{381r/192}s_r
  +2^{256}(r!)^{e}2^{-51rv_r/200}s_{r+2v_r},
 \]
 with $e=19$ if $T=C_3$ and $e=22$ if $T=S_3$. If instead $Z$ embeds in
 $C_4^c$, with $K$ possibly nonabelian, then
 \[
- \sum_{J\leq S_r}Z_J(U)\leq 2^{512}2^{381r/192}s_r
+ \sum_{J\leq S_r}\sd_J(U)\leq 2^{512}2^{381r/192}s_r
  +2^{256}(r!)^7 2^{-51rv_r/200}s_{r+2v_r}
  +2^{256}(r!)^{22}2^{-51rt_r/200}M_4(r,t_r).
 \]
@@ -41,19 +41,19 @@ Let $U$ be a pair action with six pairs that acts transitively on three
 blocks of size four, each consisting of two pairs, and let $D$ be its
 kernel on the three blocks. If $D=D_8^3$, then
 \[
- \sum_{J\leq S_r}Z_J(U)\leq 2^{289}2^{43r/30}s_r
+ \sum_{J\leq S_r}\sd_J(U)\leq 2^{289}2^{43r/30}s_r
        +2^{81}(r!)^{15}2^{-51rv_r/200}s_{r+2v_r}.
 \]
 If $|D|\leq8$, then
 \[
- \sum_{J\leq S_r}Z_J(U)\leq 2^{100}2^{43r/30}s_r
+ \sum_{J\leq S_r}\sd_J(U)\leq 2^{100}2^{43r/30}s_r
        +2^{36}(r!)^{12}2^{-51rv_r/200}s_{r+2v_r}.
 \]
 \end{proposition}
 
 \begin{lemma}[Monolithic groups]\label{lem:monolithic-quotient-reduction}
 If $Z\lhd G$ is contained in every nontrivial normal subgroup of $G$, then
-$Z_J(G)\leq|\Epi(J,G)|+Z_J(G/Z)$ for every finite group $J$.
+$\sd_J(G)\leq|\Epi(J,G)|+\sd_J(G/Z)$ for every finite group $J$.
 \end{lemma}
 \begin{proof}
 The term $N=1$ of~\eqref{M-eq:Z} is $|\Epi(J,G)|$, and the other normal
@@ -63,7 +63,7 @@ subgroups contain $Z$ and correspond to the normal subgroups of $G/Z$.
 \begin{corollary}[The group $16T1542$]\label{cor:literal-1542-source}
 For the transitive group $G=16T1542$ of degree sixteen,
 \[
- \sum_{J\leq S_r}Z_J(G)\leq 2^{322}2^{381r/192}s_r
+ \sum_{J\leq S_r}\sd_J(G)\leq 2^{322}2^{381r/192}s_r
        +2^{256}(r!)^{19}2^{-51rv_r/200}s_{r+2v_r}.
 \]
 \end{corollary}

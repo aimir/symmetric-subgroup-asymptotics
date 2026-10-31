@@ -52,7 +52,7 @@ homomorphism number at most $|\Hom(J,C_2)|\leq2^{r/2}$, so the two
 central steps above cost at most $2^r$.
 
 Now fix $N\lhd U$ and put $I=N\cap E$. The normal subgroups with $I=E$
-contribute exactly $Z_J(R)$. If $\dim E/I=1$, let $\chi:R\to\F_5^\times$
+contribute exactly $\sd_J(R)$. If $\dim E/I=1$, let $\chi:R\to\F_5^\times$
 be the action on this line; the map $(\chi,\pi_T)$ is injective since
 $K\cap D=1$, so $U/I$ embeds in $\operatorname{AGL}_1(5)\times T$ and has
 a faithful action of degree $5+\ell\leq4\ell$. If $\dim E/I\geq2$, then $N/I$
@@ -61,7 +61,7 @@ projects injectively into $K$; hence $N/I$ is a normal subgroup $K_0\leq
 K$ of $R$, and \eqref{eq:five-cyclic-onto} applies to $U/N$, after the
 central steps if $K\ne1$. Therefore,
 \[
- Z_J(U)\leq\sum_{Q\in\mathcal Q_U}Z_J(Q)+C_U2^{\eta_\ell r},
+ \sd_J(U)\leq\sum_{Q\in\mathcal Q_U}\sd_J(Q)+C_U2^{\eta_\ell r},
  \qquad C_U=\nu(U)\,5^\ell|\GL_\ell(5)|,
 \]
 where $\mathcal Q_U$ consists of $R$ and the quotients $U/I$ with
@@ -72,16 +72,16 @@ quotients are isomorphic. Each member has a faithful action of degree at
 most $v=4\ell$.
 
 Theorem~\ref{M-thm:finite-comparator} extends to such a list. Let
-$m=|\mathcal Q_U|$ and $S_U(J)=m^{-1}\sum_{Q\in\mathcal Q_U}Z_J(Q)$. By
+$m=|\mathcal Q_U|$ and $S_U(J)=m^{-1}\sum_{Q\in\mathcal Q_U}\sd_J(Q)$. By
 convexity and Lemma~\ref{M-lem:quotient-moment}, for every integer
 $q\geq1$,
 \[
  \sum_{J\leq S_r}S_U(J)^q
- \leq m^{-1}\sum_Q\sum_JZ_J(Q)^q\leq s_{r+qv}.
+ \leq m^{-1}\sum_Q\sum_J\sd_J(Q)^q\leq s_{r+qv}.
 \]
 The proof of Theorem~\ref{M-thm:finite-comparator} uses only this moment
 inequality and positivity, so it applies with $S_U$ in place of
-$Z_J(R_U)$ and with the factor $m$. Here $k=5\ell$, $\bar k=10,14,20$ and
+$\sd_J(R_U)$ and with the factor $m$. Here $k=5\ell$, $\bar k=10,14,20$ and
 $v=8,12,16$, so $v<\bar k$ and $\eta_\ell<\bar k/8$. The finitely many
 estimates combine into one.
 \end{proof}

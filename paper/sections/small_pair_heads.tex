@@ -115,7 +115,7 @@ bound with zero error term.
 \begin{proof}
 Choose one alternative for each $N$. Summing the bounds of
 Propositions~\ref{prop:character-count} and~\ref{prop:central-repeat} over
-the normal subgroups gives $Z_J(U)\leq D_U2^{\theta r}$ for all $J$, with
+the normal subgroups gives $\sd_J(U)\leq D_U2^{\theta r}$ for all $J$, with
 a constant $D_U$ and $\theta<\bar k/8$ common to the list. Distinguishing
 an orbit and Lemma~\ref{M-lem:uniform-delta} give exponentially small
 coefficients, as in the proof of Corollary~\ref{cor:character-forward}.
@@ -156,7 +156,7 @@ and one permutation, so for each $F$ there are at most $r!$ such groups.
 Let $U$ be a transitive group of degree $k$, and suppose there are
 constants $A,B,e\geq0$ and $\theta<\bar k/8$ such that for all $r\geq0$
 \[
- \sum_{J\leq S_r}Z_J(U)\leq A\,2^{\theta r}s_r
+ \sum_{J\leq S_r}\sd_J(U)\leq A\,2^{\theta r}s_r
  +B\,(r!)^e\,2^{-51rv_r/200}s_{r+2v_r}.
 \]
 Then the subgroups having an orbit with action $U$ satisfy a recurrence
@@ -261,11 +261,11 @@ applies to them with $R_U=U$ and $C=0$. For $U=C_2\times L$ with $L=A_4$
 or $S_4$, let $V\cong V_4$ be the normal Klein subgroup of $L$. A normal
 subgroup not containing $V$ centralizes $V$ and therefore lies in the
 central $C_2$. The normal subgroups containing $V$ contribute
-$Z_J(C_2\times(L/V))$, and $C_2\times(L/V)$ has a faithful action of
+$\sd_J(C_2\times(L/V))$, and $C_2\times(L/V)$ has a faithful action of
 degree five. The remaining two quotients are $L$ and $C_2\times L$, and
 Proposition~\ref{prop:central-repeat}, with $d=1$ and $c\leq1$, bounds
 their epimorphism counts by a constant times $2^{r/2}$. Thus
-$Z_J(U)\leq Z_J(C_2\times(L/V))+C_U2^{r/2}$, with $1/2<6/8$, and
+$\sd_J(U)\leq \sd_J(C_2\times(L/V))+C_U2^{r/2}$, with $1/2<6/8$, and
 Theorem~\ref{M-thm:finite-comparator} applies.
 \end{proof}
 
@@ -314,7 +314,7 @@ coordinates, and
  X_s=V\rtimes\langle a,t,s\rangle.
 \]
 Since every nontrivial normal subgroup contains $C$,
-$Z_J(Y_i)=|\Epi(J,Y_i)|+Z_J(Y_i/C)$.
+$\sd_J(Y_i)=|\Epi(J,Y_i)|+\sd_J(Y_i/C)$.
 
 For $X_c$ and $X_s$, the module $V$ is cyclic over $\F_4[s]$, with the
 diagonal line as its unique proper nonzero submodule, and the invariant
@@ -327,9 +327,9 @@ Lemma~\ref{lem:binary-cyclic-dual} applies, with $\ell=1$ for $X_c$ and
 $\ell=2$ for the other two, and gives $|\Epi(J,X)|\leq C_02^{r/2}$ with
 $C_0=16|\GL_4(2)|$. The normal subgroups give
 \begin{align*}
- Z_J(X_c)&=|\Epi(J,X_c)|+Z_J(C_2\times A_4),\\
- Z_J(X_g)&=|\Epi(J,X_g)|+3|\Epi(J,S_4)|+Z_J(S_3),\\
- Z_J(X_s)&=|\Epi(J,X_s)|+Z_J(C_2\times S_4).
+ \sd_J(X_c)&=|\Epi(J,X_c)|+\sd_J(C_2\times A_4),\\
+ \sd_J(X_g)&=|\Epi(J,X_g)|+3|\Epi(J,S_4)|+\sd_J(S_3),\\
+ \sd_J(X_s)&=|\Epi(J,X_s)|+\sd_J(C_2\times S_4).
 \end{align*}
 Indeed, for $X_c$ and $X_s$ every nontrivial normal subgroup contains the
 diagonal line, and for $X_g$ the three lines give three quotients $S_4$
@@ -344,8 +344,8 @@ the sum over these normal subgroups is $z|\Epi(J,A_4)|$ for $A_4$ and
 $(z-1)|\Epi(J,S_4)|$ for $S_4$, since in the latter case the central
 character must differ from the sign. The bounds~\eqref{eq:joint-natural-facets}
 with $d=1$ bound these sums by $8\cdot2^{r/2}$ and $24\cdot2^{r/2}$. The
-other normal subgroups contribute $Z_J(C_2\times C_3)$ or
-$Z_J(C_2\times S_3)$, and these groups have faithful actions of degree
+other normal subgroups contribute $\sd_J(C_2\times C_3)$ or
+$\sd_J(C_2\times S_3)$, and these groups have faithful actions of degree
 five, so Theorem~\ref{M-thm:finite-comparator} applies. For
 $\operatorname{SL}_2(3)$ and $\operatorname{GL}_2(3)$ the centre is the
 unique minimal normal subgroup, and the same argument gives comparators
@@ -355,7 +355,7 @@ $S_4$ on eight points has the comparator $S_4$ of degree four.
 It remains to treat $Y=Y_1$. Its quotient $R_2^A$ has five
 $\F_4$-lines as kernels, so
 \begin{equation}\label{eq:y-one-full}
- Z_J(Y)=|\Epi(J,Y)|+|\Epi(J,R_2^A)|+5|\Epi(J,A_4)|+Z_J(C_3).
+ \sd_J(Y)=|\Epi(J,Y)|+|\Epi(J,R_2^A)|+5|\Epi(J,A_4)|+\sd_J(C_3).
 \end{equation}
 With the notation of the proof of Proposition~\ref{prop:central-repeat}
 in the first case, let $\theta:J\to C_3$ be surjective and $H=\ker\theta$.
@@ -378,7 +378,7 @@ $2$-rank greater than $51r/200$. For the other $J$,
  5|\Epi(J,A_4)|\leq10r\,2^{51r/200},\qquad
  |\Epi(J,R_2^A)|\leq8r\,2^{51r/100}.
 \]
-Together with $Z_J(C_3)\leq3^{r/3}$ and the bound for $|\Epi(J,Y)|$ from
+Together with $\sd_J(C_3)\leq3^{r/3}$ and the bound for $|\Epi(J,Y)|$ from
 a faithful character, \eqref{eq:y-one-full} has exponent at most
 $\gamma_5<1$, up to a factor linear in $r$. For all $J$ the sum is at
 most $C(1+r)2^r$, using $a_I\leq r/4$ in~\eqref{eq:repeated-a}.
@@ -465,7 +465,7 @@ element suffices.
 Let $U$ be a pair action with six pairs whose top is imprimitive. There are
 constants $A_U,B_U$ such that for all $r\geq0$
 \[
- \sum_{J\leq S_r}Z_J(U)\leq A_U2^{43r/30}s_r
+ \sum_{J\leq S_r}\sd_J(U)\leq A_U2^{43r/30}s_r
  +B_U(r!)^{736}2^{-51rv_r/200}s_{r+2v_r}.
 \]
 \end{proposition}
@@ -496,7 +496,7 @@ at most $|Q|^{\lfloor\log_2(|R|)\rfloor}2^{2d_2(F)}$ lifts. For typical $J$
 this gives the exponent $\gamma_5+51/100<43/30$.
 
 Summing over the finitely many $N$ gives the first term for typical $J$.
-For the other $J$, $Z_J(U)\leq\nu(U)(r!)^{16}$, where $\nu(U)$ is the
+For the other $J$, $\sd_J(U)\leq\nu(U)(r!)^{16}$, where $\nu(U)$ is the
 number of normal subgroups of $U$: a homomorphism from $J$ is determined
 by the images of at most $\log_2(r!)$ generators, and $|U|<2^{16}$. Such
 a $J$ is generated by a normal subgroup $F$ with $d_2(F)>51r/200$ and by

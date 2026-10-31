@@ -18,7 +18,7 @@ organization, described in
   $n = 2m+1$. The main theorem is $s_n = L_n(1 + O(2^{-cn}))$.
 * $A_n = s_n/L_n$. $C_n$ is the number of critical subgroups divided by $L_n$
   (critical subgroups are defined below), and $R_n = A_n - C_n$.
-* For a transitive $U \le S_k$ and $J \le S_r$, $Z_J(U)$ is the number of
+* For a transitive $U \le S_k$ and $J \le S_r$, $\mathrm{sd}_J(U)$ is the number of
   subdirect products of $U \times J$.
 
 ## The argument in five steps
@@ -34,12 +34,12 @@ organization, described in
 2. **One orbit at a time** (Sections 2 and 5). A subgroup with an orbit of
    type $U$ is determined by $U$, its action $J$ on the other $r$ points, and
    a subdirect product of $U \times J$. Distinguishing that orbit bounds the
-   normalized count by $\Delta(n,r)\,|N(U)|^{-1}\,L_r^{-1}\sum_J Z_J(U)$, where
+   normalized count by $\Delta(n,r)\,|N(U)|^{-1}\,L_r^{-1}\sum_J \mathrm{sd}_J(U)$, where
    $\Delta(n,r) \approx 2^{-kr/8 - k^2/16}$. A uniform bound
-   $Z_J(U) \le 2^{(k/8-\delta)r}$ would make this an exponentially small
+   $\mathrm{sd}_J(U) \le 2^{(k/8-\delta)r}$ would make this an exponentially small
    multiple of $A_r$. The theorems of Section 5.3 (Theorems 5.6–5.9) prove such
    estimates when the bound holds except for a few groups $J$. The exceptions
-   are controlled by moment bounds $\sum_J Z_J(R)^q \le s_{r+qv}$ and the
+   are controlled by moment bounds $\sum_J \mathrm{sd}_J(R)^q \le s_{r+qv}$ and the
    Roney-Dougal–Tracey bound $s_n \le 2^{n^2/16 + O(n^{3/2})}$.
 3. **Orbits that are not 2-groups** (Sections 6 and 7). The bound for sections
    of permutation modules (Theorem 6.1) handles actions with blocks of size two.
@@ -59,7 +59,8 @@ organization, described in
    $R_n = O(2^{-cn})$. No bound on $A_n$ is assumed beforehand.
 
 Section 11 evaluates $L_n$ by a saddle-point estimate and gives the
-elementary asymptotic formula.
+elementary asymptotic formula. Section 12 derives the results on random
+subgroups.
 
 ## Dependencies
 
@@ -118,8 +119,8 @@ explain it.
 | ANA-SADDLE | Saddle-point formula for $L_n$ | Theorem 11.2 |
 | ANA-EXPLICIT | Elementary formula for $L_n$ and its first correction | Theorem 11.3 |
 | THM-EXPLICIT | Saddle-point and elementary formulas for $s_n$ | Corollary 11.4 |
-| THM-RANDOM | Orbit lengths and nilpotency of a random subgroup (not formalized) | Corollary 1.4, Section 11.4 |
-| THM-ORDER | Structure and order of a random subgroup (not formalized) | Corollary 1.5, Section 11.4 |
+| THM-RANDOM | Orbit lengths and nilpotency of a random subgroup (not formalized) | Corollaries 1.4 and 1.5, Section 12 |
+| THM-ORDER | Structure and order of a random subgroup (not formalized) | Corollaries 1.6 and 1.7, Section 12 |
 
 The component pages give more detail:
 

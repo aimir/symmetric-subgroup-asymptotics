@@ -1,5 +1,5 @@
 \section{Counting by distinguished orbits}\label{sec:transfer}
-This section turns bounds for the numbers $Z_J(U)$ into the recurrence
+This section turns bounds for the numbers $\sd_J(U)$ into the recurrence
 of Section~\ref{sec:overview}. Throughout, $U\leq S_k$ is a transitive
 group, $n=r+k$, and $J$ ranges over all subgroups of $S_r$. Write
 $\bar k=2\lfloor k/2\rfloor$ for the largest even integer at most $k$.
@@ -90,12 +90,12 @@ $\dim W\leq r/p$ by the theorem of Kov\'acs and Praeger.
 Let $R$ be a finite group with a faithful permutation representation of
 degree $v$. Then for every $q\geq1$
 \[
- \sum_{J\leq S_r}Z_J(R)^q\leq s_{r+qv}.
+ \sum_{J\leq S_r}\sd_J(R)^q\leq s_{r+qv}.
 \]
 \end{lemma}
 
 \begin{proof}
-$Z_J(R)$ is the number of subdirect products of $R\times J$. Given $q$
+$\sd_J(R)$ is the number of subdirect products of $R\times J$. Given $q$
 of them, $H_1,\ldots,H_q$, consider the fibre product
 \[
  \{(x_1,\ldots,x_q,j)\in R^q\times J:(x_i,j)\in H_i\text{ for all }i\},
@@ -248,7 +248,7 @@ $C(n+1)^{O(1)}2^{-gr/8}$. Summing over the finite list proves the claim.
 \end{proof}
 
 For a group $R$ with a faithful action, the following variant compares
-$Z_J(U)$ with $Z_J(R)$ instead of a single quotient.
+$\sd_J(U)$ with $\sd_J(R)$ instead of a single quotient.
 
 \begin{theorem}\label{thm:finite-comparator}
 Fix a finite list of transitive actions $U$ of degrees $k$. Suppose that
@@ -256,7 +256,7 @@ each $U$ has a finite group $R_U$ with a faithful action of degree
 $v$, where $0<v<\bar k$, and constants $B>0$, $C\geq0$ and
 $\eta<\bar k/8$ such that, for all $J\leq S_r$,
 \[
- Z_J(U)\leq B\,Z_J(R_U)+C\,2^{\eta r}.
+ \sd_J(U)\leq B\,\sd_J(R_U)+C\,2^{\eta r}.
 \]
 Then the family of subgroups having an orbit of one of these types
 satisfies a recurrence bound.
@@ -265,11 +265,11 @@ satisfies a recurrence bound.
 \begin{proof}
 Put $\alpha=(v+\bar k)/16$, $e=(\bar k-v)/16$ and
 $\chi=\bar k/8-\max(\alpha,\eta)>0$, and split according to whether
-$Z_J(R_U)\leq2^{\alpha r}$. In the first case, the contribution is at most
+$\sd_J(R_U)\leq2^{\alpha r}$. In the first case, the contribution is at most
 $\Delta(n,r)(B2^{\alpha r}+C2^{\eta r})A_r/|N(U)|$, and
 Lemma~\ref{lem:uniform-delta} gives an exponentially small coefficient.
 In the second case, put $d=\max(\eta-\alpha,0)$. Then
-$Z_J(U)\leq(B+C)2^{dr}Z_J(R_U)$. Apply Lemma~\ref{lem:quotient-moment}
+$\sd_J(U)\leq(B+C)2^{dr}\sd_J(R_U)$. Apply Lemma~\ref{lem:quotient-moment}
 with $q=\max(1,\lceil q_*\rceil)$, $q_*=8er/v^2$. As
 in~\eqref{eq:hot-square}, the resulting exponent is
 \[
@@ -287,7 +287,7 @@ $\sigma\in\Sigma_k$ comes with a transitive group $U_\sigma\leq S_k$, a
 family $\mathcal H_\sigma$ of subgroups, invariant under conjugation in
 the symmetric groups and each having an orbit with action $U_\sigma$, a
 finite group $R_\sigma$ with a faithful action of degree $v_\sigma$, and a
-number $\eta_\sigma\geq0$. For $J\leq S_r$ let $Z_{J,\sigma}$ be the
+number $\eta_\sigma\geq0$. For $J\leq S_r$ let $\sd_{J,\sigma}$ be the
 number of subgroups in $\mathcal H_\sigma$ with a given orbit $O$ of size
 $k$, action $U_\sigma$ on $O$, and action $J$ on the complement of $O$.
 
@@ -296,7 +296,7 @@ Fix $k_0\geq3$ and $0<\rho\leq1/8$. With the notation above, suppose
 that for all $k\geq k_0$ and $\sigma\in\Sigma_k$
 \begin{equation}\label{eq:parametric-fibre}
  \frac{\bar k-v_\sigma}{8}-\eta_\sigma\geq\rho k,\qquad
- Z_{J,\sigma}\leq D_\sigma(r)\,2^{\eta_\sigma r}\,Z_J(R_\sigma)
+ \sd_{J,\sigma}\leq D_\sigma(r)\,2^{\eta_\sigma r}\,\sd_J(R_\sigma)
  \quad(J\leq S_r),
 \end{equation}
 with $D_\sigma(r)\geq0$, and that for every $\gamma>0$, for all large $n$
@@ -328,7 +328,7 @@ $v'\leq(1-4\rho)k$ and $\delta\geq\rho k/2$. Moreover, $\eta+\alpha=\bar k/8-\de
 If $R\neq1$ then $v'\geq\rho k$: either $\rho k\leq1<2\leq v$, or
 $\lfloor4\rho\bar k\rfloor\geq4\rho k-4\rho-1>\rho k$.
 
-Split according to whether $Z_J(R)\leq2^{\alpha r}$. The first part gives
+Split according to whether $\sd_J(R)\leq2^{\alpha r}$. The first part gives
 the coefficient
 \[
  K(n,r)=\Delta(n,r)\sum_{\sigma\in\Sigma_k}
@@ -342,7 +342,7 @@ bound in~\eqref{eq:parametric-rates}, and summing over $k\geq k_0$ the second.
 
 For the second part we may assume $R\ne1$. Let $q=\max(1,\lceil q_*\rceil)$
 with $q_*=4\delta r/v'^2$, and $M=r+qv'$. Lemma~\ref{lem:quotient-moment}
-gives $\sum_JZ_J(R)\leq2^{-(q-1)\alpha r}s_M$ over these $J$, and the
+gives $\sum_J\sd_J(R)\leq2^{-(q-1)\alpha r}s_M$ over these $J$, and the
 main exponent is
 \begin{align*}
  \frac{M^2}{16}-(q-1)\alpha r+\eta r-\frac{n^2}{16}

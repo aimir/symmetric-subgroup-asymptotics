@@ -2,24 +2,22 @@
 
 \subsection{Conventions}
 Logarithms are generally base $2$, with $\ln$ denoting the natural
-logarithm. For
-integers $t\geq j\geq0$, the Gaussian binomial coefficient $\gauss tj2$ is the
+logarithm. All groups are finite. For integers $t\geq j\geq0$, the Gaussian binomial coefficient $\gauss tj2$ is the
 number of $j$-dimensional subspaces of $\F_2^t$, and
 $G_t=\sum_{j=0}^t\gauss tj2$ is the number of all subspaces.
 
-Let $J$ be a finite group. We write $\Hom(J,X)$ and $\Epi(J,X)$ for the
-sets of homomorphisms and epimorphisms from $J$ to a group $X$, $J'$ for
-the derived subgroup, $\Phi(J)$ for the Frattini subgroup and $O^2(J)$
-for the smallest normal subgroup with a $2$-group quotient. For a prime
-$p$,
+For groups $X$ and $Y$, we write $\Hom(X,Y)$ and $\Epi(X,Y)$ for the
+sets of homomorphisms and epimorphisms from $X$ to $Y$. For a group $X$,
+we write $X'$ for the derived subgroup, $\Phi(X)$ for the Frattini
+subgroup and $O^2(X)$ for the smallest normal subgroup with a $2$-group
+quotient. For a prime $p$,
 \[
- d_p(J)=\dim_{\F_p}J/J'J^p=\dim_{\F_p}\Hom(J,\F_p)
+ d_p(X)=\dim_{\F_p}X/X'X^p=\dim_{\F_p}\Hom(X,\F_p)
 \]
-is the rank of the largest elementary abelian $p$-quotient of $J$. If
-$J$ is a $p$-group, then $d_p(J)$ is the minimal number of generators
-of $J$. For a normal subgroup $N$ of a finite group $A$, we write
-$d_A(N)$ for the minimal number of elements whose normal closure in $A$
-is $N$.
+is the rank of the largest elementary abelian $p$-quotient of $X$. If
+$X$ is a $p$-group, then $d_p(X)$ is the minimal number of generators
+of $X$. For a normal subgroup $N$ of $X$, we write $d_X(N)$ for the
+minimal number of elements whose normal closure in $X$ is $N$.
 
 A \emph{section} of a group, or of a module, is a quotient of one of its
 subgroups, or submodules. A theorem of Kov\'acs and Praeger~\cite{KovacsPraeger1989} states that if
@@ -40,25 +38,31 @@ $H$, the action of $H$ on $O$ is the image of $H$ in $\Sym(O)$---a
 transitive group. For a transitive group $U\leq S_k$ we write $N(U)$ for
 its normalizer in $S_k$. The \emph{degree} of a transitive group is the
 number of points it acts on. A $2$-group action is \emph{critical} if it is
-one of the four actions in Table~\ref{tab:critical}.
+one of the four actions in Table~\ref{tab:critical}. A \emph{block
+system} of a transitive group $U\leq\Sym(O)$ is a partition of $O$ into
+sets of equal size, the \emph{blocks}, such that every element of $U$
+maps each block onto a block. Then $U$ acts on the set of blocks, and
+the kernel of this action consists of the elements of $U$ that map every
+block to itself.
 
-\paragraph{Subdirect products and Goursat's lemma.} A subgroup
-$H\leq X\times Y$ is a subdirect product if it projects onto both factors.
-Goursat's lemma~\cite{Goursat1889} states that the subdirect products
-$H$ of $X\times Y$ correspond bijectively to the pairs $(M,\theta)$ of a
-normal subgroup $M\lhd X$ and an epimorphism $\theta:Y\to X/M$, via
-$H=\{(x,y):xM=\theta(y)\}$. In particular, $M=H\cap X$. Hence, the
-number of subdirect products of $X\times J$ is
+\subsection{Subdirect products and orbit data}
+A subgroup $H\leq X\times Y$ is a \emph{subdirect product} if it projects
+onto both factors. Goursat's lemma~\cite{Goursat1889} states that the
+subdirect products $H$ of $X\times Y$ correspond bijectively to the pairs
+$(M,\theta)$ of a normal subgroup $M\lhd X$ and an epimorphism
+$\theta:Y\to X/M$, via $H=\{(x,y):xM=\theta(y)\}$. Here $M\times1$ is the
+intersection of $H$ with $X\times1$, and $\theta(y)$ is the set of $x$
+with $(x,y)\in H$. Hence, for groups $X$ and $J$, the number of subdirect
+products of $X\times J$ is
 \begin{equation}\label{eq:Z}
- Z_J(X)=\sum_{M\lhd X}|\Epi(J,X/M)|.
+ \sd_J(X)=\sum_{M\lhd X}|\Epi(J,X/M)|.
 \end{equation}
 The sum runs over all normal subgroups $M$ of $X$, including $M=X$,
 and over all epimorphisms, not over automorphism classes of them.
 
-\subsection{Labelled orbit data}
 Every subgroup $H\leq S_n$ is a subdirect product of its actions on its
-orbits. How these actions are tied together is described by Goursat's
-lemma. Fix transitive groups $U$ of degrees $k_U$ and multiplicities
+orbits, and Goursat's lemma describes how these actions are tied
+together. Fix transitive groups $U$ of degrees $k_U$ and multiplicities
 $m_U$ with $\sum_Um_Uk_U=n$. The number of ways to partition
 $\{1,\ldots,n\}$ into blocks, $m_U$ of them of size $k_U$, and to choose
 on each block of size $k_U$ a conjugate of the corresponding $U$ is
@@ -74,17 +78,18 @@ the actions, so these data are not overcounted.
 Fix a transitive $U\leq S_k$ and write $r=n-k$. Choosing a block of
 size $k$ and a conjugate of $U$ on it can be done in
 $n!/(r!\,|N(U)|)$ ways. Suppose that for each $J\leq S_r$ we have a bound
-$z_U(J)$ for the number of subgroups $H$ with a given orbit $O$, given
-action $U$ on $O$, and given action $J$ on the complement of $O$. By
-Goursat's lemma we may take $z_U(J)=Z_J(U)$. Then the number of subgroups
-of $S_n$ having an orbit with action conjugate to $U$, divided by $L_n$,
+$w_U(J)$ for the number of subgroups $H$, in a family of subgroups
+that we want to count, with a given orbit $O$, given action $U$ on $O$,
+and given action $J$ on the complement of $O$. By Goursat's lemma we may
+always take $w_U(J)=\sd_J(U)$. Then the number of subgroups in the
+family having an orbit with action conjugate to $U$, divided by $L_n$,
 is at most
 \begin{equation}\label{eq:pointing}
- \frac{n!}{r!\,|N(U)|\,L_n}\sum_{J\leq S_r}z_U(J)
- =\frac{\Delta(n,r)}{|N(U)|}\cdot\frac1{L_r}\sum_{J\leq S_r}z_U(J),
+ \frac{n!}{r!\,|N(U)|\,L_n}\sum_{J\leq S_r}w_U(J)
+ =\frac{\Delta(n,r)}{|N(U)|}\cdot\frac1{L_r}\sum_{J\leq S_r}w_U(J),
 \end{equation}
 where $\Delta(n,r)=n!\,L_r/(r!\,L_n)$, as in Section~\ref{sec:overview}.
-In particular, if $z_U(J)\leq2^{\lambda r}$ for some constant $\lambda$
+In particular, if $w_U(J)\leq2^{\lambda r}$ for some constant $\lambda$
 and every $J\leq S_r$, the bound is
 \begin{equation}\label{eq:delta}
  \frac{\Delta(n,r)\,2^{\lambda r}}{|N(U)|}\,A_r,\qquad A_r=\frac{s_r}{L_r}.
