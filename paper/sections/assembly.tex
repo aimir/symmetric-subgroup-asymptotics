@@ -1,13 +1,13 @@
 \section{Proof of the main theorem}\label{sec:assembly}
 We now prove the recurrence~\eqref{eq:overview-recurrence} for the
-normalized number $R_n=A_n-C_n$ of noncritical subgroups.
+normalized number $\nu_n$ of noncritical subgroups.
 
 \begin{theorem}\label{thm:global-counting}
-There are nonnegative numbers $\eta(n)$ and $K(n,r)$, $0\leq r<n$, and
-constants $a,C>0$ and $n_0$ such that, for all $n\geq n_0$,
+There are nonnegative numbers $\eta(n)$ and $\kappa(n,r)$, $0\leq r<n$, and
+constants $\epsilon,C>0$ and $n_0$ such that, for all $n\geq n_0$,
 \begin{equation}\label{eq:master}
- R_n\leq\eta(n)+\sum_{r<n}K(n,r)A_r,\qquad
- \eta(n)+\sum_{r<n}K(n,r)\leq C2^{-an}.
+ \nu_n\leq\eta(n)+\sum_{r<n}\kappa(n,r)a_r,\qquad
+ \eta(n)+\sum_{r<n}\kappa(n,r)\leq C2^{-\epsilon n}.
 \end{equation}
 \end{theorem}
 
@@ -31,51 +31,56 @@ natural $S_3$, or a fixed point, so $g+f$ has the parity of $n$.
 
 Consider class~4. If $n=2m$ is even, then $g=f=0$, so $H$ is a
 $2$-group without fixed points, and since $H$ is not critical, the
-normalized number of these subgroups is $E_m$. If $n=2m+1$ is odd, then
+normalized number of these subgroups is $e_m$. If $n=2m+1$ is odd, then
 $H$ has exactly one fixed point or one orbit of type $S_3$, and
 Proposition~\ref{prop:odd-binary} bounds the normalized number of these
-noncritical subgroups by $u_mE_m+v_mE_{m-1}$.
-Theorem~\ref{thm:binary-recurrence} applied to $E_m$ and, for odd $n$,
-also to $E_{m-1}$, bounds the normalized number of subgroups in class~4 by
+noncritical subgroups by $u_me_m+v_me_{m-1}$.
+Theorem~\ref{thm:binary-recurrence} applied to $e_m$ and, for odd $n$,
+also to $e_{m-1}$, bounds the normalized number of subgroups in class~4 by
 \[
- \eta_B'(n)+\sum_{r<n}K_B'(n,r)A_r,
+ \eta_B'(n)+\sum_{r<n}\kappa_B'(n,r)a_r,
 \]
-where for even $n$ we take $\eta_B'=\eta_B$ and $K_B'=K_B$, and for odd
+where for even $n$ we take $\eta_B'=\eta_B$ and $\kappa_B'=\kappa_B$, and for odd
 $n$ we take $\eta_B'(n)=u_m\eta_B(m)+v_m\eta_B(m-1)$ and
-$K_B'(n,r)=u_mK_B(m,r)+v_mK_B(m-1,r)$. Since $u_m$ and $v_m$ are
+$\kappa_B'(n,r)=u_m\kappa_B(m,r)+v_m\kappa_B(m-1,r)$. Since $u_m$ and $v_m$ are
 bounded by polynomials in $m$, these are exponentially small. All
 coefficients are nonnegative and vanish for $r\geq n$.
 
 The four classes are disjoint, and together they cover all noncritical
-subgroups. Adding the four estimates gives~\eqref{eq:master}, with $a$
+subgroups. Adding the four estimates gives~\eqref{eq:master}, with $\epsilon$
 the smallest of the rates involved and $n_0$ the largest of the
-thresholds. No bound on the numbers $A_r$ was used.
+thresholds. No bound on the numbers $a_r$ was used.
 \end{proof}
 
 \begin{proof}[Proof of Theorems~\ref{thm:almost-all-critical} and~\ref{thm:main}]
-By Theorem~\ref{thm:critical-intro}, there are constants $a',C'>0$ such
-that $|C_n-1|\leq C'2^{-a'n}$ for all $n\geq1$, and in particular
-$C_n\leq1+C'$. By Theorem~\ref{thm:global-counting},
-the recurrence~\eqref{eq:overview-recurrence} holds for all $n\geq n_0$.
-Choose $n_1\geq n_0$ such that $\sum_{r<n}K(n,r)\leq1/2$ and
-$\eta(n)\leq1$ for $n\geq n_1$, and let $M\geq2(2+C')$ be at least $A_r$
-for all $r<n_1$. If $n\geq n_1$ and $A_r\leq M$ for all $r<n$, then
+By Theorem~\ref{thm:critical-intro}, there are constants $\epsilon',C'>0$
+such that, for all $n\geq1$, the number of critical subgroups of $S_n$
+differs from $s_n^*$ by at most $C'2^{-\epsilon'n}s_n^*$. Since $s_n$ is
+the number of critical subgroups plus $\nu_ns_n^*$, this gives
 \[
- A_n=C_n+R_n\leq1+C'+1+M/2\leq M.
+ |a_n-1-\nu_n|\leq C'2^{-\epsilon'n}\qquad(n\geq1).
 \]
-By induction, $A_n\leq M$ for all $n$, and~\eqref{eq:overview-recurrence}
-gives $R_n\leq(1+M)C2^{-an}$ for all $n\geq n_0$. Since $A_n=C_n+R_n$,
-we obtain, for all $n\geq n_0$,
+By Theorem~\ref{thm:global-counting}, the
+recurrence~\eqref{eq:overview-recurrence} holds for all $n\geq n_0$.
+Choose $n_1\geq n_0$ such that $\sum_{r<n}\kappa(n,r)\leq1/2$ and
+$\eta(n)\leq1$ for $n\geq n_1$, and let $M\geq2(2+C')$ be at least $a_r$
+for all $r<n_1$. If $n\geq n_1$ and $a_r\leq M$ for all $r<n$, then
 \[
- |A_n-1|\leq|C_n-1|+R_n\leq\bigl(C'+(1+M)C\bigr)2^{-cn},\qquad
- c=\min(a,a').
+ a_n\leq1+C'+\nu_n\leq1+C'+1+M/2\leq M.
+\]
+By induction, $a_n\leq M$ for all $n$, and~\eqref{eq:overview-recurrence}
+gives $\nu_n\leq(1+M)C2^{-\epsilon n}$ for all $n\geq n_0$. Hence, for
+all $n\geq n_0$,
+\[
+ |a_n-1|\leq C'2^{-\epsilon'n}+\nu_n\leq\bigl(C'+(1+M)C\bigr)2^{-cn},\qquad
+ c=\min(\epsilon,\epsilon').
 \]
 For each of the finitely many $n$ with $1\leq n<n_0$, the number
-$|A_n-1|\,2^{cn}$ is finite. So Theorem~\ref{thm:main} holds for all
+$|a_n-1|\,2^{cn}$ is finite. So Theorem~\ref{thm:main} holds for all
 $n\geq1$ with the constant
-$\max\bigl(C'+(1+M)C,\max_{1\leq n<n_0}|A_n-1|\,2^{cn}\bigr)$.
+$\max\bigl(C'+(1+M)C,\max_{1\leq n<n_0}|a_n-1|\,2^{cn}\bigr)$.
 
-The proportion of noncritical subgroups of $S_n$ is $R_n/A_n$. For
-$n\geq n_0$ it is at most $(1+M)C2^{-an}/A_n$, and $A_n\to1$, so it is
-$O(2^{-an})$. This proves Theorem~\ref{thm:almost-all-critical}.
+The proportion of noncritical subgroups of $S_n$ is $\nu_n/a_n$. For
+$n\geq n_0$ it is at most $(1+M)C2^{-\epsilon n}/a_n$, and $a_n\to1$, so it is
+$O(2^{-\epsilon n})$. This proves Theorem~\ref{thm:almost-all-critical}.
 \end{proof}

@@ -48,7 +48,7 @@ Consider the subgroups of $S_n$ whose orbit actions are
 $2$-groups of degree at least two, natural $S_3$, and $f$ fixed points,
 with $g$ orbits of type $S_3$ and with $g+f\geq2$ if $n$ is even and
 $g+f\geq3$ if $n$ is odd. Their normalized number is at most
-$\sum_{r<n}K(n,r)A_r$ with $\sum_{r<n}K(n,r)\leq2^{-\lfloor n/2\rfloor/10}$
+$\sum_{r<n}\kappa(n,r)a_r$ with $\sum_{r<n}\kappa(n,r)\leq2^{-\lfloor n/2\rfloor/10}$
 for all large $n$.
 \end{theorem}
 
@@ -66,19 +66,19 @@ with a given $Y$ are counted exactly: for a class of $a$ orbits with the
 same sign, they correspond to subspaces of $\F_3^a$ with full coordinate
 projections, each with a cocycle fibre. The resulting coefficients are summed in
 Theorem~\ref{S-thm:complete-marker-row}, and the Gaussian factor
-$G_{\lfloor j/2\rfloor}/G_{\lfloor n/2\rfloor}$ gives the decay.
+$g_{\lfloor j/2\rfloor}/g_{\lfloor n/2\rfloor}$ gives the decay.
 \end{proof}
 
 When $n=2m+1$ is odd, the remaining case is a subgroup with exactly one
 fixed point or one orbit of type $S_3$, all other orbits being $2$-group
 orbits of length at least two. If all these are critical, the subgroup is
 critical. Otherwise, removing the fixed point, or replacing the $S_3$
-orbit by an orbit of length two, gives a $2$-group counted by $E_m$.
+orbit by an orbit of length two, gives a $2$-group counted by $e_m$.
 Put
 \[
  \alpha_m=\frac{c_m}{c_m+c_{m-1}/6},\qquad
  \beta_m=\frac{\alpha_m}3,\qquad
- \gamma_m=\frac{m-1}{4}\,\frac{c_{m-1}G_{m-1}}{c_mG_m},
+ \gamma_m=\frac{m-1}{4}\,\frac{c_{m-1}g_{m-1}}{c_mg_m},
 \]
 \begin{equation}\label{eq:odd-uv}
  u_m=\alpha_m+\beta_m\bigl(7+(6m)^{1/4}\bigr),\qquad v_m=\beta_m\gamma_m.
@@ -88,18 +88,18 @@ Put
 Let $n=2m+1$. The normalized number of noncritical subgroups of $S_n$ with
 exactly one fixed point or exactly one orbit of type $S_3$, all other
 orbits being $2$-group orbits of length at least two, is at most
-$u_mE_m+v_mE_{m-1}$. Moreover, $u_m\leq4(m+1)$ and
+$u_me_m+v_me_{m-1}$. Moreover, $u_m\leq4(m+1)$ and
 $v_m\leq2\varphi^{-2}(m+1)^3$.
 \end{proposition}
 
 \begin{proof}
-The subgroups with a fixed point contribute exactly $\alpha_mE_m$, by
-the definition of $L_n$. Replacing an orbit of length two by an orbit of
+The subgroups with a fixed point contribute exactly $\alpha_me_m$, by
+the definition of $s_n^*$. Replacing an orbit of length two by an orbit of
 type $S_3$ multiplies the weight~\eqref{eq:weights} by $(1/6)/(1/2)=1/3$,
 so the subgroups with an $S_3$ orbit contribute $\beta_m$ times the
-normalized number of pairs consisting of a subgroup counted by $E_m$ and
+normalized number of pairs consisting of a subgroup counted by $e_m$ and
 one of its orbits of length two. Proposition~\ref{S-prop:binary-moment}
-bounds the latter by $(7+(6m)^{1/4})E_m+\gamma_mE_{m-1}$. The bounds for $u_m$
+bounds the latter by $(7+(6m)^{1/4})e_m+\gamma_me_{m-1}$. The bounds for $u_m$
 and $v_m$ follow from~\eqref{eq:coefficient-recurrence}
 and~\eqref{eq:gaussian-bounds}.
 \end{proof}

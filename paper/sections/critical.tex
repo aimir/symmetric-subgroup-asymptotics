@@ -41,7 +41,7 @@ $V_i$. A subdirect product of $D$ is \emph{canonical} if it contains $K$.
 \begin{lemma}\label{lem:canonical}
 The canonical subdirect products of $D$ are the preimages $\pi^{-1}(W)$
 of the full subspaces $W\leq V$. Their number is
-$G_m\bigl(1+O(m2^{-m/2})\bigr)$, uniformly in $D$.
+$g_m\bigl(1+O(m2^{-m/2})\bigr)$, uniformly in $D$.
 \end{lemma}
 
 \begin{proof}
@@ -58,7 +58,7 @@ in the preimage of this hyperplane in $V$, which is a hyperplane of $V$.
 Each $V_i$ has dimension at most four, and so at most $2^4-1=15$
 hyperplanes, and there are $\ell\leq m$ summands. So all subspaces that
 are not full lie in at most $15m$ hyperplanes of $V$. Each hyperplane
-contains $G_{m-1}$ subspaces, and $G_{m-1}/G_m=O(2^{-m/2})$
+contains $g_{m-1}$ subspaces, and $g_{m-1}/g_m=O(2^{-m/2})$
 by~\eqref{eq:gaussian-bounds}.
 \end{proof}
 
@@ -108,7 +108,7 @@ $|O^+(2,2)|=2$ and $|O^+(4,2)|=72$.
 
 \begin{proposition}\label{prop:extra-lifts}
 Let $\delta=m/2-t\geq0$. The number of subdirect products of $D$ that
-are not canonical is $O(G_m2^{-\delta})$, uniformly in $D$.
+are not canonical is $O(g_m2^{-\delta})$, uniformly in $D$.
 \end{proposition}
 
 \begin{proof}
@@ -154,14 +154,14 @@ that are not canonical and have $\dim\pi(H)=j$ number at most
 \]
 
 Finally, we sum over $j$. Put $x=j-m/2$. By~\eqref{eq:gaussian-bounds},
-$\gauss mj2\leq\varphi^{-1}2^{m^2/4-x^2}=O(G_m2^{-x^2})$. In the
+$\gauss mj2\leq\varphi^{-1}2^{m^2/4-x^2}=O(g_m2^{-x^2})$. In the
 resulting sum, the exponent of $2$ is
 \[
  -x^2-e(x+m/2-t+e)=-(x+e/2)^2-e\delta-3e^2/4.
 \]
 The sum of $2^{-(x+e/2)^2}$ over $x$ is bounded,
 $\sum_{e\geq1}72^e2^{-3e^2/4}<\infty$, and $2^{-e\delta}\leq2^{-\delta}$
-because $e\geq1$ and $\delta\geq0$. So the total is $O(G_m2^{-\delta})$.
+because $e\geq1$ and $\delta\geq0$. So the total is $O(g_m2^{-\delta})$.
 \end{proof}
 
 \subsection{Summing over the orbit actions}
@@ -181,10 +181,10 @@ the actions on them, summed over all $(k_1,\ldots,k_4)$, is
  =n!\,c_m.
 \]
 By Lemma~\ref{lem:canonical}, the canonical subdirect products, summed
-over all $D$, number $n!\,c_m\,G_m(1+O(m2^{-m/2}))=L_n(1+O(m2^{-m/2}))$.
+over all $D$, number $n!\,c_m\,g_m(1+O(m2^{-m/2}))=s_n^*(1+O(m2^{-m/2}))$.
 
 By Proposition~\ref{prop:extra-lifts}, the other subdirect products
-number at most a constant times $n!\,G_m\widetilde c_m$, where
+number at most a constant times $n!\,g_m\widetilde c_m$, where
 $\widetilde c_m=[x^m]e^{\widetilde P(x)}$ is obtained by giving each
 factor its share of the weight $2^{-\delta}$, that is, $2^{-1/2}$ for
 $C_2$, $2^{-1}$ for $V_4$ and $2^{1+4}_+$, and $1$ for $D_8$:
@@ -202,13 +202,13 @@ $m$, we obtain
  \frac{\widetilde c_m}{c_m}\ll\sqrt m\,e^{\widetilde P(\rho)-P(\rho)}
  \ll\sqrt m\,e^{-m/16}=O(2^{-m/16}).
 \end{equation}
-So the critical subgroups of $S_n$ number $L_n(1+O(2^{-cn}))$.
+So the critical subgroups of $S_n$ number $s_n^*(1+O(2^{-cn}))$.
 
 Now let $n=2m+1$ be odd. A critical subgroup $H$ has exactly one orbit
 of odd length. If it is a fixed point, which can be chosen in $n$ ways,
 then $H$ is a critical subgroup of the symmetric group on the other $2m$
 points. By the even case, these subgroups number
-$n\,L_{2m}(1+O(2^{-cm}))=n!\,c_mG_m(1+O(2^{-cm}))$.
+$n\,s_{2m}^*(1+O(2^{-cm}))=n!\,c_mg_m(1+O(2^{-cm}))$.
 
 Otherwise, the odd orbit $O$ has length three and action $S_3$. Let
 $h\in H$ act on $O$ as a $3$-cycle. The other orbit actions are
@@ -221,6 +221,6 @@ above with one more factor $C_2$, so $V$ again has dimension $m$, and
 Lemma~\ref{lem:canonical} and Proposition~\ref{prop:extra-lifts} apply.
 The additional factor $2^{-1/2}$ in $2^{-\delta}$ only helps. The orbit
 $O$ and the actions can be chosen in $\binom n3(2m-2)!\,c_{m-1}=n!\,c_{m-1}/6$
-ways, so these subgroups number $n!\,G_mc_{m-1}(1+O(2^{-cm}))/6$. Adding
-the two cases gives $L_n(1+O(2^{-cn}))$.
+ways, so these subgroups number $n!\,g_mc_{m-1}(1+O(2^{-cm}))/6$. Adding
+the two cases gives $s_n^*(1+O(2^{-cn}))$.
 \end{proof}

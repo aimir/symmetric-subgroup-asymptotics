@@ -165,17 +165,17 @@ bound.
 \begin{proof}
 Put $n=r+k$ and distinguish an orbit of type $U$, as
 in~\eqref{M-eq:pointing}. The first term contributes the coefficient
-$K(n,r)=A\,\Delta(n,r)2^{\theta r}/|N(U)|$, which is exponentially small in
+$\kappa(n,r)=A\,\omega(n,r)2^{\theta r}/|N(U)|$, which is exponentially small in
 $n$ by Lemma~\ref{M-lem:uniform-delta}. The second term contributes at
 most
 \[
- \frac{\Delta(n,r)}{|N(U)|\,L_r}\,B\,(r!)^e\,2^{-51rv_r/200}s_{r+2v_r}
- \leq\frac{n!}{L_n}\,B\,(r!)^e\,2^{-51rv_r/200}s_{r+2v_r}.
+ \frac{\omega(n,r)}{|N(U)|\,s_r^*}\,B\,(r!)^e\,2^{-51rv_r/200}s_{r+2v_r}
+ \leq\frac{n!}{s_n^*}\,B\,(r!)^e\,2^{-51rv_r/200}s_{r+2v_r}.
 \]
-With $m=\lfloor n/2\rfloor$ we have $L_n\geq n!\,G_mc_m$,
-$G_m\geq2^{\lfloor m^2/4\rfloor}$ and $c_m\geq2^{-m}/m!$, so
+With $m=\lfloor n/2\rfloor$ we have $s_n^*\geq n!\,g_mc_m$,
+$g_m\geq2^{\lfloor m^2/4\rfloor}$ and $c_m\geq2^{-m}/m!$, so
 \[
- n!/L_n\leq2^{-n^2/16+O(n\log(n))},\qquad
+ n!/s_n^*\leq2^{-n^2/16+O(n\log(n))},\qquad
  s_{r+2v_r}\leq2^{(r+2v_r)^2/16+O(r^{3/2})},
 \]
 the latter by~\eqref{M-eq:coarse}. Since $n\geq r$ and $r/100\leq v_r\leq r/100+1$,
@@ -305,7 +305,7 @@ $|\Epi(J,Y_i)|\leq|\Aut Y_i|\,5^{r/3}$. The quotients by $C$ are
  Y_1/C=R_2^A,\quad Y_2/C=X_c,\quad
  Y_3/C=Y_4/C=X_g,\quad Y_5/C=X_s,
 \]
-where, on $V=\F_4^2$, $a$ is multiplication by $\omega$ on both
+where, on $V=\F_4^2$, $a$ is multiplication by $\zeta$ on both
 coordinates, $t$ is the Frobenius on both coordinates and $s$ swaps the
 coordinates, and
 \[

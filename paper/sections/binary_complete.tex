@@ -1,9 +1,9 @@
 \section{Orbit actions that are \texorpdfstring{$2$}{2}-groups: proofs}
 \label{sec:binary-complete}
 This section proves Theorem~\ref{M-thm:binary-recurrence}. We use the
-notation of Section~\ref{M-sec:binary}: $F_N$ and $E_N$ are the
+notation of Section~\ref{M-sec:binary}: $f_N$ and $e_N$ are the
 normalized numbers of $2$-subgroups of $S_{2N}$ without fixed points,
-respectively with a noncritical orbit, and $A_m=s_m/L_m$. We also use the
+respectively with a noncritical orbit, and $a_m=s_m/s_m^*$. We also use the
 notation $B_a=\binom a{\lfloor a/2\rfloor}$ and Tracey's bound of
 Section~\ref{sec:binary-capacity}.
 
@@ -53,9 +53,9 @@ $g=32-v-8\lambda\geq2$. Theorem~\ref{M-thm:fusion}, applied to the finitely
 many such pairs $(U,N)$ with the complements $J$ restricted to
 $2$-groups without fixed points, gives
 \begin{equation}\label{eq:binary32-fusion}
- T_{32}(N)\leq\eta_{32}(N)+K_{32}(N,N-16)F_{N-16},\qquad
+ T_{32}(N)\leq\eta_{32}(N)+\kappa_{32}(N,N-16)f_{N-16},\qquad
  \eta_{32}(N)=2^{-\Omega(N^2)},\quad
- K_{32}(N,N-16)=2^{-\Omega(N)},
+ \kappa_{32}(N,N-16)=2^{-\Omega(N)},
 \end{equation}
 where $T_{32}(N)$ is the normalized number of $2$-subgroups of $S_{2N}$
 without fixed points that have an orbit of length $32$ and none longer.
@@ -64,7 +64,7 @@ may have fixed points, so the moment is bounded by $s_{r+qv}$; only the
 typical complements are $2$-groups without fixed points. For this degree
 the actions, normal subgroups, block systems and subspaces $C$ form a
 finite list. The coefficient is the sum of
-$\Delta(2N,2N-32)D_C2^{(4-g/16)(2N-32)}/|N(U)|$ over this list, and its
+$\omega(2N,2N-32)D_C2^{(4-g/16)(2N-32)}/|N(U)|$ over this list, and its
 logarithm is at most $-g(2N-32)/16+O(\log(N+2))$.
 
 \subsection{Orbits of length at least 64}
@@ -108,7 +108,7 @@ top $T\leq S_\ell$ and $C=0$, applies with
  g=k-v-4\mu(A)\geq k/128>0\quad(j\geq9),
 \]
 and $g\geq k/32$ for $j\geq11$. Here $D=|A|\,|H^1(B,A)|$ and
-$\Phi(J)=|\Epi(J,B)|$.
+$h(J)=|\Epi(J,B)|$.
 \end{lemma}
 \begin{proof}
 The preimage of $A^B$ in $K$ is a submodule of the permutation module of
@@ -116,7 +116,7 @@ $T$ with a trivial quotient of dimension $\dim A^B$, so $\dim A^B\leq B_j$
 by Tracey's bound. Every simple $\F_2B$-module is trivial, so
 $\mu(A)=\dim A^B$. The top $T$ maps onto $B$, so
 Proposition~\ref{M-prop:prefix} applies with this $T$ and $C=0$, and gives
-the stated $D$ and $\Phi$.
+the stated $D$ and $h$.
 
 Pascal's identity gives $B_{j+1}\leq2B_j$. The values $B_9=126$ and
 $B_{11}=462$ therefore give $256B_j\leq63\cdot2^j$ for $j\geq9$ and
@@ -131,10 +131,10 @@ Theorems~\ref{thm:binary32-capacity} and~\ref{thm:binary-large-capacity}.
 \begin{theorem}[Orbits of length at least $64$]\label{thm:binary-unbounded}
 Let $T_{64}(N)$ be the normalized number of $2$-subgroups of $S_{2N}$
 without fixed points that have an orbit of length at least $64$. There are
-nonnegative $\eta_{64}$ and $K_{64}$, with $K_{64}(N,M)=0$ unless
+nonnegative $\eta_{64}$ and $K_{64}$, with $\kappa_{64}(N,M)=0$ unless
 $M\leq N-32$, such that for large $N$
 \begin{equation}\label{eq:binary-unbounded}
- T_{64}(N)\leq\eta_{64}(N)+\sum_{M<N}K_{64}(N,M)F_M,
+ T_{64}(N)\leq\eta_{64}(N)+\sum_{M<N}\kappa_{64}(N,M)f_M,
  \qquad \eta_{64}(N)\leq2^{-(2N)^2/2^{22}},\quad
  \sum_MK_{64}(N,M)\leq2^{-(2N)/512}.
 \end{equation}
@@ -158,8 +158,8 @@ $C\leq S$ with $2c+4\mu(A/C)\leq15\ell/16$, where $c=\dim C$, is nonempty; we
 sum over all of them, and this set is invariant under $N(U)$. The top
 $T\leq S_\ell$ maps onto $B$, so Proposition~\ref{M-prop:prefix} gives
 \[
- |\Epi(J,Q)|\leq D_C2^{\lambda r}\Phi_C(J),\qquad
- \Phi_C(J)=|\Epi(J,B)|\,2^{c\, d_2(J)},
+ |\Epi(J,Q)|\leq D_C2^{\lambda r}h_C(J),\qquad
+ h_C(J)=|\Epi(J,B)|\,2^{c\, d_2(J)},
 \]
 where $D_C=|A/C|\,|H^1(B,A/C)|$ and $\lambda=\mu(A/C)/2$.
 Tracey's bound gives $t=\dim S\leq B_{\log(\ell)}\leq5\ell/16$. Therefore,
@@ -194,11 +194,11 @@ These bounds give
 \end{equation}
 
 In the proof of Proposition~\ref{M-prop:prefix}, the subgroup encoding a
-term of $\Phi_C(J)^q$ is a $2$-group when $J$ is, but it may have fixed
+term of $h_C(J)^q$ is a $2$-group when $J$ is, but it may have fixed
 points; so we use the bound
-$\sum_{J}\Phi_C(J)^q\leq s_{r+qv}$, with the sum over the $2$-subgroups
+$\sum_{J}h_C(J)^q\leq s_{r+qv}$, with the sum over the $2$-subgroups
 $J\leq S_r$. Put $e=g/16$ and $a_0=v/8+e$, and call $J$ exceptional for
-$(U,N,C)$ if $\Phi_C(J)>2^{a_0r}$. Take $q=\max(1,\lceil8er/v^2\rceil)$
+$(U,N,C)$ if $h_C(J)>2^{a_0r}$. Take $q=\max(1,\lceil8er/v^2\rceil)$
 in~\eqref{M-eq:hot-square}. For $r>0$ the last term there is at most
 $v^2/16$, while~\eqref{eq:binary-wide-parameters} gives
 \[
@@ -211,7 +211,7 @@ So the left side of~\eqref{M-eq:hot-square} is at most
 For $r=0$ no $J$ is exceptional. The normalized contribution of the
 exceptional $J$ is at most
 \[
- \frac{D_C}{r!\,|N(U)|\,c_{n/2}G_{n/2}}
+ \frac{D_C}{r!\,|N(U)|\,c_{n/2}g_{n/2}}
        2^{\lambda r-(q-1)a_0r}s_{r+qv}.
 \]
 In its logarithm, \eqref{M-eq:coarse} for $s_{r+qv}$ contributes
@@ -227,11 +227,11 @@ least $64$ whose complement $J$ is exceptional for some choice of the
 frame and of $C$. For the other subgroups, distinguishing an orbit of
 length $k\geq64$ gives, for $r=n-k$, the coefficient
 \[
- \Delta(n,r)\sum_{[U],\deg U=k}\frac1{|N(U)|}
+ \omega(n,r)\sum_{[U],\deg U=k}\frac1{|N(U)|}
        \sum_{\text{frames},N,C}D_C2^{(k/8-g/16)r}.
 \]
 The bounds $c_{r/2}/c_{n/2}\leq(2N)^{k/2}$ and
-$\log(G_{r/2}/G_{n/2})=-kr/8-k^2/16+O(1)$ show that its logarithm is at
+$\log(g_{r/2}/g_{n/2})=-kr/8-k^2/16+O(1)$ show that its logarithm is at
 most
 \[
  h(k)+(k/2)\log(n)+O(1)-kr/512-k^2/16.
@@ -241,8 +241,8 @@ $kn/8192$ for large $n$, uniformly for $64\leq k\leq n$, the result is at
 most $-kn/1024$. Summing over at most $n$ values of $k$
 proves~\eqref{eq:binary-unbounded}. The complement of an orbit of a
 $2$-group without fixed points is again a $2$-group without fixed points,
-so the coefficients are on the numbers $F_{r/2}$. No bound on the numbers
-$F_M$ is used.
+so the coefficients are on the numbers $f_{r/2}$. No bound on the numbers
+$f_M$ is used.
 \end{proof}
 
 \subsection{Orbits of length at most 16}
@@ -313,10 +313,10 @@ the case $z=0$ is immediate.
 
 If $2a<k$, Proposition~\ref{M-prop:target-order-fusion} gives the
 hypotheses of Theorem~\ref{M-thm:fusion} with $D=1$, $v=2a$, $\lambda=0$
-and $\Phi(J)=2^{a\,d_2(J)}$; this does not require a faithful action of $Q$
+and $h(J)=2^{a\,d_2(J)}$; this does not require a faithful action of $Q$
 on $2a$ points. If $38^{8z}<2^k25^{8z}$, the
 bound~\eqref{eq:binary-character-entry} below gives them with
-$D=|\Aut Q|$, $v=0$, $\Phi(J)=1$ and $\lambda=z\log(38/25)<k/8$. That bound
+$D=|\Aut Q|$, $v=0$, $h(J)=1$ and $\lambda=z\log(38/25)<k/8$. That bound
 holds for every $J\leq S_r$, not only for $2$-groups: if $P$ is a Sylow
 $2$-subgroup of $J$, restriction to $P$ maps $\Epi(J,Q)$ injectively to
 $\Epi(P,Q)$, since for $f,g\in\Epi(J,Q)$ the image of $J$ in $Q\times Q$
@@ -435,22 +435,22 @@ form a direct pair.
 \end{enumerate}
 
 \emph{Case (a).} Theorem~\ref{thm:binary-unbounded} and~\eqref{eq:binary32-fusion}
-give a recurrence bound whose targets are the numbers $F_M\leq A_{2M}$
+give a recurrence bound whose targets are the numbers $f_M\leq a_{2M}$
 with $M<N$.
 
 \emph{Cases (b) and (c).} A direct pair $(U,N)$ of degree $k$ satisfies
-$|\Epi(J,U/N)|\leq D2^{\lambda r}\Phi(J)$ with
-$\sum_{J\leq S_r}\Phi(J)\leq s_{r+v}$, where $v<k$ is even and
+$|\Epi(J,U/N)|\leq D2^{\lambda r}h(J)$ with
+$\sum_{J\leq S_r}h(J)\leq s_{r+v}$, where $v<k$ is even and
 $g=k-v-8\lambda>0$. For the first two certificates this follows from
 Proposition~\ref{M-prop:prefix}, Lemma~\ref{M-lem:quotient-moment} and
 Proposition~\ref{M-prop:target-order-fusion}; the degree $v$ is even because
 a faithful action of a $2$-group without fixed points has orbits of even
-length. For the third certificate $v=0$ and $\Phi=1$,
+length. For the third certificate $v=0$ and $h=1$,
 by~\eqref{eq:binary-character-entry}.
 Proposition~\ref{M-prop:direct-first-moment-fusion} applies to the finite list
 of direct pairs, and gives a recurrence bound with zero error term. Its
 coefficients are supported on degrees $2N-k+v$, that is, on the numbers
-$A_{2M}$ with $N-8\leq M\leq N-1$. Restricting to the subgroups not covered
+$a_{2M}$ with $N-8\leq M\leq N-1$. Restricting to the subgroups not covered
 by an earlier case only decreases the count.
 
 \emph{Case (d).} Every orbit of $H$ has length at most $16$. By
@@ -482,7 +482,7 @@ the at most $(N+1)^3$ values of the profile parameters, the normalized
 number of subgroups in case~(d) is at most $2^{-(29/2980864)N}$ for large
 $N$. This is part of the error term.
 
-The four cases cover all subgroups counted by $E_N$. Adding the four
+The four cases cover all subgroups counted by $e_N$. Adding the four
 estimates gives~\eqref{M-eq:proved-binary-recurrence}. No bound on the
-numbers $A_M$ was used.
+numbers $a_M$ was used.
 \end{proof}

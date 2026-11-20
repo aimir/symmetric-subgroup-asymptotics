@@ -101,7 +101,7 @@ equality.
 \label{thm:complete-marker-row}
 Write $N=\lfloor n/2\rfloor$. For even $m=2M<n$, define
 \begin{equation}\label{eq:complete-marker-kernel}
- K_{\rm mark}(n,m)=\frac{n!\,c_MG_M}{L_n}
+ \kappa_{\rm mark}(n,m)=\frac{n!\,c_MG_M}{s_n^*}
  \sum_{g,f,q}\frac{2^qH_{g,q}}{6^gf!}\binom Mq,
 \end{equation}
 where the sum is over the nonnegative integers with
@@ -113,17 +113,17 @@ where the sum is over the nonnegative integers with
 \]
 For all sufficiently large $N$, for both parities of $n$,
 \begin{equation}\label{eq:complete-marker-row}
- \sum_{\substack{m<n\\m\ \mathrm{even}}}K_{\rm mark}(n,m)
+ \sum_{\substack{m<n\\m\ \mathrm{even}}}\kappa_{\rm mark}(n,m)
                   \leq2^{-N/10}.
 \end{equation}
 For sets $\mathcal Y_m$ as in Proposition~\ref{prop:complete-marker-collapse},
 the normalized number of the subgroups of that proposition with $D\geq1$
-is at most $\sum_mK_{\rm mark}(n,m)|\mathcal Y_m|/L_m$.
+is at most $\sum_mK_{\rm mark}(n,m)|\mathcal Y_m|/s_m^*$.
 \end{theorem}
 \begin{proof}
 The last statement follows from
 Proposition~\ref{prop:complete-marker-collapse} and
-$t_q(Y)\leq\binom Mq$; it does not use a bound for the numbers $A_m$.
+$t_q(Y)\leq\binom Mq$; it does not use a bound for the numbers $a_m$.
 
 Put $\lambda=\log_2(3)$ and $k=g-q$. Counting ordered bases bounds the
 number of $d$-dimensional subspaces of $\F_3^a$ by $3^{d(a-d+1)}$: there
@@ -180,4 +180,4 @@ $N2^{-N/5}\leq2^{-N/10}$ for all sufficiently large $N$.
 
 In the proof of Theorem~\ref{M-thm:markers} we take $\mathcal Y_m$ to be
 the set of all $2$-subgroups of $S_m$ without fixed points, so that
-$|\mathcal Y_m|/L_m\leq A_m$.
+$|\mathcal Y_m|/s_m^*\leq a_m$.

@@ -36,11 +36,11 @@ noncritical, $d_2(J)<r/2$, and so $d_2(J)\leq r/2-1$ since $r$ is even.
 Fix $0<\eps<2$. Uniformly for even $r\geq2$ with
 $r\leq(2-\eps)\sqrt m$,
 \[
- \frac{M_{n,r}}{L_n}\leq
+ \frac{M_{n,r}}{s_n^*}\leq
  2^{-\eps(4-\eps)m/16+o_\eps(m)}.
 \]
 The sum of $M_{n,r}$ over this range of $r$ is exponentially small
-compared with $L_n$.
+compared with $s_n^*$.
 \end{theorem}
 \begin{proof}
 Put $R=m/2$ and $N=n/2$. Consider a critical product with $a$ factors
@@ -87,7 +87,7 @@ The number $X_R(t)$ counts the subspaces of $\F_2^{R}\oplus\F_2^t$ that
 meet $\F_2^t$ trivially, since such a subspace is the graph of a linear
 map from its projection in $\F_2^R$ to $\F_2^t$. Thus
 \[
- \frac{X_R(r/2-1)}{G_N}\leq\frac{G_{N-1}}{G_N}
+ \frac{X_R(r/2-1)}{g_N}\leq\frac{g_{N-1}}{g_N}
               \leq2^{-N/2+O(1)}.
 \]
 Also \eqref{M-eq:coefficient-recurrence} gives
@@ -106,7 +106,7 @@ gives the factor
 \[
  2^{r^2/12+O(r+\log(R+2))}.
 \]
-The remaining factor satisfies $X_R(r/2-1)\leq G_N$.
+The remaining factor satisfies $X_R(r/2-1)\leq g_N$.
 Equation~\eqref{eq:low-defect} bounds its normalized contribution by
 \[
  2^{-R\log(R)/4+O(R+r^2+r^{3/2}+(r+\log(R+2))\log(R+2))}.

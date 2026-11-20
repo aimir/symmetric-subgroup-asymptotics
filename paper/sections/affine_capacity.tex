@@ -61,10 +61,10 @@ small error term, uniformly in the local degree and the number of blocks.
 \begin{proof}
 Put $\gamma=(\log(3))/3$. Then $\log(p)/p\leq\gamma$ for every prime $p$,
 and $\gamma<53/100$ since $3^{100}<2^{159}$. Let $c$ be the number of
-composition factors of $L$ of prime order, so that $\kappa(L)\leq\gamma c$.
+composition factors of $L$ of prime order, so that $\alpha(L)\leq\gamma c$.
 The half bound of Lemma~\ref{lem:refined-induced-capacity} gives
 \[
- \eta_U\leq\frac \ell2\kappa(L)<\frac{53}{200}c\ell.
+ \eta_U\leq\frac \ell2\alpha(L)<\frac{53}{200}c\ell.
 \]
 Since $\bar k\geq u\ell-1$ and $\ell\geq2$, the claim follows from
 \begin{equation}\label{eq:affine-integer-charge}
@@ -89,16 +89,16 @@ The remaining degrees are the primes $7,11,13,17,19,23$.
 For prime local degree $p$, the stabilizer is cyclic of order
 dividing $p-1$, all chief factors have dimension one, and
 \[
- \eta_U\leq\lfloor \ell/2\rfloor\kappa(L),\qquad
- \kappa(L)\leq\log(p)/p+\kappa(C_{p-1}).
+ \eta_U\leq\lfloor \ell/2\rfloor\alpha(L),\qquad
+ \alpha(L)\leq\log(p)/p+\alpha(C_{p-1}).
 \]
-At $p=7$, $\kappa(L)<3/7+1/2+17/32=327/224$.
+At $p=7$, $\alpha(L)<3/7+1/2+17/32=327/224$.
 For even $\ell$, the margin exceeds $9\ell/448>7\ell/1024$;
 for odd $\ell$, the floor gives $(9\ell+271)/448$ instead.
-For a cyclic group, $\kappa(C_m)\leq\log(m)/2$.
-At $p=11$, use $10^3<2^{10}$ to get $\kappa(L)<13/6$;
+For a cyclic group, $\alpha(C_m)\leq\log(m)/2$.
+At $p=11$, use $10^3<2^{10}$ to get $\alpha(L)<13/6$;
 the margin is then greater than $\ell/6-1/8\geq5\ell/48$.
-At $p=13$, $\kappa(L)<5/2$ gives margin
+At $p=13$, $\alpha(L)<5/2$ gives margin
 $\ell/4-1/8\geq3\ell/16$. Both exceed $p\ell/1024$.
 For $p\geq17$, $\log(p-1)\leq(p-1)/4$ and
 $\log(p)/p<1/2$, so the margin exceeds

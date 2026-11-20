@@ -1,19 +1,19 @@
 \section{Asymptotic evaluation of the main term}\label{sec:analysis}
-In this section, we estimate $L_n$. By Theorem~\ref{thm:main}, the
+In this section, we estimate $s_n^*$. By Theorem~\ref{thm:main}, the
 results apply to $s_n$ with an additional relative error $O(2^{-cn})$.
 Throughout, $m=\lfloor n/2\rfloor$.
 
 \subsection{The Galois numbers}
 Recall $\varphi=\prod_{i=1}^\infty(1-2^{-i})$ and put
 \begin{equation}\label{eq:theta-constants}
- \kappa_0=\varphi^{-1}\sum_{j\in\Z}2^{-j^2},\qquad
- \kappa_1=\varphi^{-1}\sum_{j\in\Z}2^{-j(j-1)}.
+ \beta_0=\varphi^{-1}\sum_{j\in\Z}2^{-j^2},\qquad
+ \beta_1=\varphi^{-1}\sum_{j\in\Z}2^{-j(j-1)}.
 \end{equation}
 
 \begin{lemma}\label{lem:Gaussian-asymptotic}
 As $k\to\infty$,
 \[
- G_k=\kappa_{k\bmod2}\,2^{\lfloor k^2/4\rfloor}\bigl(1+O(k2^{-k/2})\bigr).
+ g_k=\beta_{k\bmod2}\,2^{\lfloor k^2/4\rfloor}\bigl(1+O(k2^{-k/2})\bigr).
 \]
 \end{lemma}
 
@@ -47,7 +47,7 @@ $\sigma^2\sim4m$.
 \begin{theorem}\label{thm:saddle}
 As $m\to\infty$,
 \begin{equation}\label{eq:saddle-formula}
- L_n=n!\,G_m\,\frac{e^{P(\rho)}}{\rho^m\sqrt{2\pi\sigma^2}}
+ s_n^*=n!\,g_m\,\frac{e^{P(\rho)}}{\rho^m\sqrt{2\pi\sigma^2}}
  \bigl(1+O(m^{-1})\bigr)\times
  \begin{cases}1,&n=2m,\\1+\rho/6,&n=2m+1.\end{cases}
 \end{equation}
@@ -56,7 +56,7 @@ Moreover, $c_{m-h}/c_m=\rho^h(1+O(m^{-1}))$ for each fixed $h\geq0$.
 
 \begin{proof}
 Let $a(x)=1$ if $n$ is even and $a(x)=1+x/6$ if $n$ is odd, so that
-$L_n=n!\,G_m[x^m]a(x)e^{P(x)}$. Put $\lambda_1=\rho/2$,
+$s_n^*=n!\,g_m[x^m]a(x)e^{P(x)}$. Put $\lambda_1=\rho/2$,
 $\lambda_2=\rho^2/6$ and $\lambda_4=\rho^4/384$, so that
 $m=\sum_kk\lambda_k$ and $\sigma^2=\sum_kk^2\lambda_k$, with
 $k\in\{1,2,4\}$. Thus $m\leq\sigma^2\leq4m$. Define
@@ -107,12 +107,12 @@ So $c_{m-h}/(\rho^hc_m)=1+O(m^{-1})$.
 \end{proof}
 
 \subsection{The elementary formula}
-With $\kappa_0$ and $\kappa_1$ as in~\eqref{eq:theta-constants}, put
+With $\beta_0$ and $\beta_1$ as in~\eqref{eq:theta-constants}, put
 \[
- C_0=\frac{\kappa_0}{e^{4/3}\sqrt2},\qquad
- C_1=\frac{48^{3/8}\kappa_0}{6e^{4/3}2^{7/16}},\qquad
- C_2=\frac{\kappa_1}{e^{4/3}2^{3/4}},\qquad
- C_3=\frac{48^{3/8}\kappa_1}{6e^{4/3}2^{11/16}},
+ C_0=\frac{\beta_0}{e^{4/3}\sqrt2},\qquad
+ C_1=\frac{48^{3/8}\beta_0}{6e^{4/3}2^{7/16}},\qquad
+ C_2=\frac{\beta_1}{e^{4/3}2^{3/4}},\qquad
+ C_3=\frac{48^{3/8}\beta_1}{6e^{4/3}2^{11/16}},
 \]
 and
 \[
@@ -120,13 +120,13 @@ and
  \exp\Bigl(2\sqrt{n/3}+\tfrac12(48n)^{1/4}\Bigr).
 \]
 In the following estimate $j$ is the residue of $n$ modulo $4$. The four
-constants $C_j$ reflect the dependence of $G_m$ on the parity of $m$ in
+constants $C_j$ reflect the dependence of $g_m$ on the parity of $m$ in
 Lemma~\ref{lem:Gaussian-asymptotic}.
 
 \begin{theorem}\label{thm:elementary}
 As $n\to\infty$,
 \[
- L_n=\begin{cases}
+ s_n^*=\begin{cases}
  C_j\,M(n)\bigl(1-4(48n)^{-1/4}+O(n^{-1/2})\bigr),&n\text{ even},\\
  C_j\,n^{3/8}2^{-n/8}M(n)\bigl(1+2(48n)^{-1/4}+O(n^{-1/2})\bigr),
    &n\text{ odd}.
@@ -164,11 +164,11 @@ $\ln\bigl((1+\rho/6)/(\xi/6)\bigr)=6/\xi+O(\xi^{-2})$.
 Put $\zeta=(48n)^{1/4}$ and
 \begin{align*}
  \Lambda_n={}&\bigl(n+\tfrac12\bigr)\ln(n)-n+\tfrac12\ln(2\pi)
-   +\lfloor m^2/4\rfloor\ln(2)+\ln(\kappa_{m\bmod2})\\
+   +\lfloor m^2/4\rfloor\ln(2)+\ln(\beta_{m\bmod2})\\
  &+\ln(T_m)+\iota\ln(\xi/6)+(6\iota-4)/\xi.
 \end{align*}
 Stirling's formula, Lemma~\ref{lem:Gaussian-asymptotic}, and the two
-expansions give $\ln(L_n)=\Lambda_n+O(n^{-1/2})$. Let $M^*(n)$ be the
+expansions give $\ln(s_n^*)=\Lambda_n+O(n^{-1/2})$. Let $M^*(n)$ be the
 right-hand side of the theorem without the bracketed factor, that is,
 $C_jM(n)$ for even $n$ and $C_jn^{3/8}2^{-n/8}M(n)$ for odd $n$.
 Substituting $m=(n-\iota)/2$ and the values of the $C_j$, a direct
@@ -181,7 +181,7 @@ computation gives
 For even $n$ we have $\xi=\zeta$ and this vanishes. For odd $n$ the first line
 is $O(n^{-1})$, and $\zeta^4-\xi^4=48$ bounds the other three terms by
 $O(n^{-1/2})$, $O(n^{-3/4})$ and $O(n^{-5/4})$. Hence,
-$\ln(L_n/M^*(n))=(6\iota-4)\zeta^{-1}+O(n^{-1/2})$, which is the claim.
+$\ln(s_n^*/M^*(n))=(6\iota-4)\zeta^{-1}+O(n^{-1/2})$, which is the claim.
 \end{proof}
 
 Together with Theorem~\ref{thm:main}, Theorem~\ref{thm:elementary}
@@ -203,8 +203,8 @@ In particular, $\log_2(s_n)=n^2/16+\tfrac78n\log_2(n)+O(n)$.
 The last statement follows by taking logarithms, since
 $\log_2(M(n))=n^2/16+\tfrac78n\log_2(n)+O(n)$.
 
-The three approximations have different errors. The ratio $s_n/L_n$ is
-$1+O(2^{-cn})$, the saddle-point expression approximates $L_n$ with
+The three approximations have different errors. The ratio $s_n/s_n^*$ is
+$1+O(2^{-cn})$, the saddle-point expression approximates $s_n^*$ with
 relative error $O(n^{-1})$, and the elementary expression $M^*(n)$ has
 relative error of order $n^{-1/4}$, which becomes $O(n^{-1/2})$ after the
 correction term is included.

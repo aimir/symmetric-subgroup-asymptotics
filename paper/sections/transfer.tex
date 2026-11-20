@@ -4,13 +4,13 @@ of Section~\ref{sec:overview}. Throughout, $U\leq S_k$ is a transitive
 group, $n=r+k$, and $J$ ranges over all subgroups of $S_r$. Write
 $\bar k=2\lfloor k/2\rfloor$ for the largest even integer at most $k$.
 A family $\mathcal H$ of subgroups of $S_n$ is said to satisfy a
-\emph{recurrence bound} with rates $a,a'>0$ if there are nonnegative
-numbers $\eta(n)$ and $K(n,r)$, $0\leq r<n$, such that for all large $n$
+\emph{recurrence bound} with rates $\epsilon,\epsilon'>0$ if there are nonnegative
+numbers $\eta(n)$ and $\kappa(n,r)$, $0\leq r<n$, such that for all large $n$
 \begin{equation}\label{eq:transfer-estimate}
- \frac{|\mathcal H\cap\Sub(S_n)|}{L_n}\leq\eta(n)+\sum_{r<n}K(n,r)A_r,
- \qquad \eta(n)=O(2^{-an^2}),\quad\sum_{r<n}K(n,r)=O(2^{-a'n}).
+ \frac{|\mathcal H\cap\Sub(S_n)|}{s_n^*}\leq\eta(n)+\sum_{r<n}\kappa(n,r)a_r,
+ \qquad \eta(n)=O(2^{-\epsilon n^2}),\quad\sum_{r<n}\kappa(n,r)=O(2^{-\epsilon'n}).
 \end{equation}
-We call $\eta$ the error term and $K$ the coefficients of the bound.
+We call $\eta$ the error term and $\kappa$ the coefficients of the bound.
 A finite union of families satisfying recurrence bounds satisfies one.
 
 \subsection{Homomorphisms into extensions}
@@ -112,12 +112,12 @@ and let $C\leq A^B$, $c=\dim C$. Suppose that $T\leq S_\ell$ is a group
 with an epimorphism $\pi:T\to B$. Put
 \[
  D_C=|A/C|\,|H^1(B,A/C)|,\qquad \lambda=\tfrac12\mu(A/C),\qquad
- v=\ell+2c,\qquad \Phi(J)=|\Epi(J,B)|\,2^{c\,d_2(J)}.
+ v=\ell+2c,\qquad h(J)=|\Epi(J,B)|\,2^{c\,d_2(J)}.
 \]
 Then for every $r$, every $J\leq S_r$ and every $q\geq1$,
 \begin{equation}\label{eq:prefix}
- |\Epi(J,Q)|\leq D_C\,2^{\lambda r}\,\Phi(J),\qquad
- \sum_{J\leq S_r}\Phi(J)^q\leq s_{r+qv}.
+ |\Epi(J,Q)|\leq D_C\,2^{\lambda r}\,h(J),\qquad
+ \sum_{J\leq S_r}h(J)^q\leq s_{r+qv}.
 \end{equation}
 \end{proposition}
 
@@ -128,7 +128,7 @@ $2^{c\,d_2(J)}$ elements. Applying Lemma~\ref{lem:cocycle} to the
 extension $1\to A/C\to Q/C\to B\to1$ and summing over $\Epi(J,B)$ gives
 the first inequality.
 
-A term of $\Phi(J)^q$ corresponds to a choice of $q$ pairs
+A term of $h(J)^q$ corresponds to a choice of $q$ pairs
 $(\beta_i,\chi_i)$ with $\beta_i\in\Epi(J,B)$ and $\chi_i\in\Hom(J,C_2^c)$.
 Realize each $C_2^c$ on $c$ disjoint pairs of points, and encode the
 choice by the subgroup
@@ -169,11 +169,11 @@ that act trivially outside $O$. It is normal in $U$, and we call it the
 \begin{theorem}\label{thm:fusion}
 Fix a finite list of pairs $(U,N)$ with $U\leq S_k$ transitive, $k$
 even, and $N\lhd U$. Suppose that for each pair there are constants
-$D,v,\lambda\geq0$ and a function $\Phi\geq0$ on finite groups such that,
+$D,v,\lambda\geq0$ and a function $h\geq0$ on finite groups such that,
 for all $r$ and all $J\leq S_r$,
 \[
- |\Epi(J,U/N)|\leq D\,2^{\lambda r}\,\Phi(J),\qquad
- \sum_{J\leq S_r}\Phi(J)^q\leq s_{r+qv}\quad(q\geq1),\qquad
+ |\Epi(J,U/N)|\leq D\,2^{\lambda r}\,h(J),\qquad
+ \sum_{J\leq S_r}h(J)^q\leq s_{r+qv}\quad(q\geq1),\qquad
  g=k-v-8\lambda>0.
 \]
 Then the family of subgroups of $S_n$ that have an orbit of some type
@@ -186,17 +186,17 @@ Replacing the listed kernels of each $U$ by their orbit under $N(U)$
 changes nothing: an isomorphism of quotients transports the hypotheses.
 By~\eqref{eq:pointing}, the normalized size of the family is at most
 \[
- \sum_{(U,N)}\frac{n!}{r!\,|N(U)|\,L_n}\sum_{J\leq S_r}|\Epi(J,U/N)|,
+ \sum_{(U,N)}\frac{n!}{r!\,|N(U)|\,s_n^*}\sum_{J\leq S_r}|\Epi(J,U/N)|,
  \qquad r=n-k.
 \]
 Fix a pair and put $e=g/16$ and $\alpha=v/8+e$. Split the sum over $J$
-according to whether $\Phi(J)\leq2^{\alpha r}$.
+according to whether $h(J)\leq2^{\alpha r}$.
 
-If $v=0$, then $\sum_J\Phi(J)^q\leq s_r$ for all $q$ forces
-$\Phi(J)\leq1$, so only the first part occurs. Otherwise, for the
-groups $J$ with $\Phi(J)>2^{\alpha r}$ and any $q\geq1$,
+If $v=0$, then $\sum_Jh(J)^q\leq s_r$ for all $q$ forces
+$h(J)\leq1$, so only the first part occurs. Otherwise, for the
+groups $J$ with $h(J)>2^{\alpha r}$ and any $q\geq1$,
 \[
- \sum_{J:\,\Phi(J)>2^{\alpha r}}|\Epi(J,U/N)|
+ \sum_{J:\,h(J)>2^{\alpha r}}|\Epi(J,U/N)|
  \leq D\,2^{\lambda r-(q-1)\alpha r}\,s_{r+qv}.
 \]
 Choose $q=\max(1,\lceil q_*\rceil)$ with $q_*=8er/v^2$. A direct
@@ -207,18 +207,18 @@ expansion, using $\lambda=(k-v-16e)/8$, gives the identity
 \end{equation}
 whose right-hand side is at most $-4e^2r^2/v^2+v^2/16$. Since
 $c_m\geq1/(2^mm!)$ for $m=\lfloor n/2\rfloor\leq r$ and
-$G_m\geq2^{m^2/4-1/4}$, we have
-$n!/(r!\,L_n)\leq2^{-n^2/16+5n/8+1/4}$. Together with~\eqref{eq:coarse}
+$g_m\geq2^{m^2/4-1/4}$, we have
+$n!/(r!\,s_n^*)\leq2^{-n^2/16+5n/8+1/4}$. Together with~\eqref{eq:coarse}
 for $s_{r+qv}$, this shows that these groups contribute
 $2^{-\Omega(n^2)}$ to the error term.
 
-For the groups $J$ with $\Phi(J)\leq2^{\alpha r}$ we have
+For the groups $J$ with $h(J)\leq2^{\alpha r}$ we have
 $|\Epi(J,U/N)|\leq D\,2^{(k/8-e)r}$, so by~\eqref{eq:delta} they
 contribute at most
 \[
- K(n,r)=\Delta(n,r)\,\frac{D}{|N(U)|}\,2^{(k/8-g/16)r}
+ \kappa(n,r)=\omega(n,r)\,\frac{D}{|N(U)|}\,2^{(k/8-g/16)r}
 \]
-times $A_r$. By Lemma~\ref{lem:uniform-delta}, $\log(K(n,r))\leq
+times $a_r$. By Lemma~\ref{lem:uniform-delta}, $\log(\kappa(n,r))\leq
 -gr/16+O(\log(n))$. Summing over the finite list proves the theorem.
 \end{proof}
 
@@ -227,9 +227,9 @@ recurrence bound with zero error term, provided the degree drops.
 
 \begin{proposition}\label{prop:direct-first-moment-fusion}
 In Theorem~\ref{thm:fusion}, replace the moment hypothesis by
-$\sum_{J\leq S_r}\Phi(J)\leq s_{r+v}$ with $v$ even and $v<k$, and keep
+$\sum_{J\leq S_r}h(J)\leq s_{r+v}$ with $v$ even and $v<k$, and keep
 $g=k-v-8\lambda>0$. Then the family satisfies a recurrence bound with
-$\eta=0$ and with coefficients $K(n,m)$ supported on $m=n-k+v$. The same
+$\eta=0$ and with coefficients $\kappa(n,m)$ supported on $m=n-k+v$. The same
 holds for every subfamily.
 \end{proposition}
 
@@ -237,12 +237,12 @@ holds for every subfamily.
 By~\eqref{eq:pointing} and the first moment, the normalized number of
 subgroups with an orbit of type $U$ and Goursat kernel $N$ is at most
 \[
- \frac{n!}{r!\,|N(U)|\,L_n}\,D\,2^{\lambda r}\,s_m
- =\frac{D}{|N(U)|}\,\frac{m!}{r!}\,2^{\lambda r}\,\Delta(n,m)\,A_m,
+ \frac{n!}{r!\,|N(U)|\,s_n^*}\,D\,2^{\lambda r}\,s_m
+ =\frac{D}{|N(U)|}\,\frac{m!}{r!}\,2^{\lambda r}\,\omega(n,m)\,a_m,
  \qquad r=n-k,\ m=r+v.
 \]
 Write $k-v=2h$. By Lemma~\ref{lem:uniform-delta},
-$\log(\Delta(n,m))\leq-hm/4-h^2/4+O(\log(n))$, and $m!/r!\leq m^v$. Since
+$\log(\omega(n,m))\leq-hm/4-h^2/4+O(\log(n))$, and $m!/r!\leq m^v$. Since
 $\lambda-h/4=-g/8$ and $m\geq r$, the coefficient is at most
 $C(n+1)^{O(1)}2^{-gr/8}$. Summing over the finite list proves the claim.
 \end{proof}
@@ -266,7 +266,7 @@ satisfies a recurrence bound.
 Put $\alpha=(v+\bar k)/16$, $e=(\bar k-v)/16$ and
 $\chi=\bar k/8-\max(\alpha,\eta)>0$, and split according to whether
 $\sd_J(R_U)\leq2^{\alpha r}$. In the first case, the contribution is at most
-$\Delta(n,r)(B2^{\alpha r}+C2^{\eta r})A_r/|N(U)|$, and
+$\omega(n,r)(B2^{\alpha r}+C2^{\eta r})a_r/|N(U)|$, and
 Lemma~\ref{lem:uniform-delta} gives an exponentially small coefficient.
 In the second case, put $d=\max(\eta-\alpha,0)$. Then
 $\sd_J(U)\leq(B+C)2^{dr}\sd_J(R_U)$. Apply Lemma~\ref{lem:quotient-moment}
@@ -308,8 +308,8 @@ and all $k_0\leq k\leq n$,
 Then the union of the families $\mathcal H_\sigma$ satisfies a recurrence
 bound with, for all large $n$,
 \begin{equation}\label{eq:parametric-rates}
- K(n,n-k)\leq2^{-\rho kn/8},\qquad
- \sum_rK(n,r)\leq2\cdot2^{-\rho k_0n/8},\qquad
+ \kappa(n,n-k)\leq2^{-\rho kn/8},\qquad
+ \sum_r\kappa(n,r)\leq2\cdot2^{-\rho k_0n/8},\qquad
  \eta(n)\leq2^{-\rho^2n^2/8}.
 \end{equation}
 \end{theorem}
@@ -331,7 +331,7 @@ $\lfloor4\rho\bar k\rfloor\geq4\rho k-4\rho-1>\rho k$.
 Split according to whether $\sd_J(R)\leq2^{\alpha r}$. The first part gives
 the coefficient
 \[
- K(n,r)=\Delta(n,r)\sum_{\sigma\in\Sigma_k}
+ \kappa(n,r)=\omega(n,r)\sum_{\sigma\in\Sigma_k}
  \frac{D_\sigma(r)}{|N(U_\sigma)|}2^{(\bar k/8-\delta/2)r},\qquad k=n-r.
 \]
 By Lemma~\ref{lem:uniform-delta} and $\delta\geq\rho k/2$, the logarithm of
@@ -354,7 +354,7 @@ main exponent is
 using $\delta\geq\rho k/2$, $v'\leq(1-4\rho)k$, $0\leq q-q_*\leq1$ and
 $\rho\leq1/8$. Since $M\leq(1+1/(2\rho))r+k$, the error
 in~\eqref{eq:coarse} is $O_\rho(n^{3/2})$, and the normalization
-$n!/(r!\,L_n)\leq2^{-n^2/16+O(n\log(n))}$ costs $O(n\log(n))$.
+$n!/(r!\,s_n^*)\leq2^{-n^2/16+O(n\log(n))}$ costs $O(n\log(n))$.
 Taking $\gamma=\rho^2/16$ in~\eqref{eq:parametric-menu-mass} and summing
 over at most $n$ values of $k$ proves the last bound.
 \end{proof}

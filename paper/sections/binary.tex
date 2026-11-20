@@ -1,20 +1,19 @@
 \section{Orbit actions that are \texorpdfstring{$2$}{2}-groups}\label{sec:binary}
-For $m\geq0$ let $F_m$ be the number of $2$-subgroups of $S_{2m}$ without
-fixed points, divided by $L_{2m}$, and let $E_m$ be the same normalized
+For $m\geq0$ let $f_m$ be the number of $2$-subgroups of $S_{2m}$ without
+fixed points, divided by $s_{2m}^*$, and let $e_m$ be the same normalized
 number restricted to subgroups with at least one noncritical orbit. Every
 critical subgroup of $S_{2m}$ is a $2$-group without fixed points, so
-\begin{equation}\label{eq:binary-partition}
- F_m=C_{2m}+E_m.
-\end{equation}
+$f_m-e_m$ is the number of critical subgroups of $S_{2m}$ divided by
+$s_{2m}^*$, which is $1+O(2^{-cm})$ by Theorem~\ref{thm:critical-intro}.
 This section explains the proof of the following theorem. The proof
 itself is in Section~\ref{S-sec:binary-complete} of the supplement.
 
 \begin{theorem}\label{thm:binary-recurrence}
-There are nonnegative numbers $\eta_B(m)$ and $K_B(m,r)$, $0\leq r<2m$,
-and constants $a_B,C_B>0$, such that for all large $m$
+There are nonnegative numbers $\eta_B(m)$ and $\kappa_B(m,r)$, $0\leq r<2m$,
+and constants $\epsilon_B,C_B>0$, such that for all large $m$
 \begin{equation}\label{eq:proved-binary-recurrence}
- E_m\leq\eta_B(m)+\sum_{r<2m}K_B(m,r)A_r,\qquad
- \eta_B(m)+\sum_{r<2m}K_B(m,r)\leq C_B2^{-a_Bm}.
+ e_m\leq\eta_B(m)+\sum_{r<2m}\kappa_B(m,r)a_r,\qquad
+ \eta_B(m)+\sum_{r<2m}\kappa_B(m,r)\leq C_B2^{-\epsilon_Bm}.
 \end{equation}
 \end{theorem}
 
@@ -49,7 +48,7 @@ number of their normal subgroups by $2^{O(k^2/\sqrt{\log(k)})}$
 (Lemma~\ref{S-lem:binary-normal-heads}). Theorem~\ref{S-thm:binary-unbounded}
 then shows that the subgroups with an orbit of length at least $64$
 contribute an error term $2^{-\Omega(m^2)}$ and coefficients
-$2^{-\Omega(m)}$ on the numbers $F_j$, $j<m$, and hence on the $A_r$.
+$2^{-\Omega(m)}$ on the numbers $f_j$, $j<m$, and hence on the $a_r$.
 
 \paragraph{Orbits of length $32$.} At $\ell=16$ the general bound is not
 strong enough. Theorem~\ref{S-thm:binary16-cover} replaces it by a joint

@@ -4,7 +4,7 @@
 Logarithms are generally base $2$, with $\ln$ denoting the natural
 logarithm. All groups are finite. For integers $t\geq j\geq0$, the Gaussian binomial coefficient $\gauss tj2$ is the
 number of $j$-dimensional subspaces of $\F_2^t$, and
-$G_t=\sum_{j=0}^t\gauss tj2$ is the number of all subspaces.
+$g_t=\sum_{j=0}^t\gauss tj2$ is the number of all subspaces.
 
 For groups $X$ and $Y$, we write $\Hom(X,Y)$ and $\Epi(X,Y)$ for the
 sets of homomorphisms and epimorphisms from $X$ to $Y$. For a group $X$,
@@ -82,17 +82,17 @@ $w_U(J)$ for the number of subgroups $H$, in a family of subgroups
 that we want to count, with a given orbit $O$, given action $U$ on $O$,
 and given action $J$ on the complement of $O$. By Goursat's lemma we may
 always take $w_U(J)=\sd_J(U)$. Then the number of subgroups in the
-family having an orbit with action conjugate to $U$, divided by $L_n$,
+family having an orbit with action conjugate to $U$, divided by $s_n^*$,
 is at most
 \begin{equation}\label{eq:pointing}
- \frac{n!}{r!\,|N(U)|\,L_n}\sum_{J\leq S_r}w_U(J)
- =\frac{\Delta(n,r)}{|N(U)|}\cdot\frac1{L_r}\sum_{J\leq S_r}w_U(J),
+ \frac{n!}{r!\,|N(U)|\,s_n^*}\sum_{J\leq S_r}w_U(J)
+ =\frac{\omega(n,r)}{|N(U)|}\cdot\frac1{s_r^*}\sum_{J\leq S_r}w_U(J),
 \end{equation}
-where $\Delta(n,r)=n!\,L_r/(r!\,L_n)$, as in Section~\ref{sec:overview}.
+where $\omega(n,r)=n!\,s_r^*/(r!\,s_n^*)$, as in Section~\ref{sec:overview}.
 In particular, if $w_U(J)\leq2^{\lambda r}$ for some constant $\lambda$
 and every $J\leq S_r$, the bound is
 \begin{equation}\label{eq:delta}
- \frac{\Delta(n,r)\,2^{\lambda r}}{|N(U)|}\,A_r,\qquad A_r=\frac{s_r}{L_r}.
+ \frac{\omega(n,r)\,2^{\lambda r}}{|N(U)|}\,a_r,\qquad a_r=\frac{s_r}{s_r^*}.
 \end{equation}
 Bounding the number of subgroups with an orbit of type $U$ in this way
 is called \emph{distinguishing an orbit of type $U$}. The complement $J$
@@ -100,7 +100,7 @@ is an arbitrary subgroup of $S_r$: it is the action of $H$ on all its
 other orbits, and so it records how the actions on these orbits are tied
 together.
 
-\subsection{The ratio \texorpdfstring{$\Delta(n,r)$}{Delta(n,r)}}
+\subsection{The ratio \texorpdfstring{$\omega(n,r)$}{omega(n,r)}}
 Write $P(x)=x/2+x^2/6+x^4/384$, so that $\sum_{t=0}^\infty c_tx^t=e^{P(x)}$.
 Differentiating gives $(e^{P})'=P'e^P$, that is,
 \begin{equation}\label{eq:coefficient-recurrence}
@@ -114,14 +114,14 @@ The product formula for Gaussian binomial coefficients gives
  2^{j(t-j)}\leq\gauss tj2\leq\varphi^{-1}2^{j(t-j)},\qquad
  \varphi=\prod_{i=1}^\infty(1-2^{-i}),
 \end{equation}
-and therefore $G_t=\Theta(2^{\lfloor t^2/4\rfloor})$ and
-$G_{t-1}/G_t=O(2^{-t/2})$. Lemma~\ref{lem:Gaussian-asymptotic}
+and therefore $g_t=\Theta(2^{\lfloor t^2/4\rfloor})$ and
+$g_{t-1}/g_t=O(2^{-t/2})$. Lemma~\ref{lem:Gaussian-asymptotic}
 gives the precise asymptotic.
 
 \begin{lemma}\label{lem:uniform-delta}
 Uniformly for $n=r+k$,
 \begin{equation}\label{eq:uniform-delta}
- \log(\Delta(n,r))\leq-\frac{\lfloor k/2\rfloor r}{4}-\frac{k^2}{16}
+ \log(\omega(n,r))\leq-\frac{\lfloor k/2\rfloor r}{4}-\frac{k^2}{16}
  +O\bigl(k\log(n)\bigr).
 \end{equation}
 \end{lemma}
@@ -129,12 +129,12 @@ Uniformly for $n=r+k$,
 \begin{proof}
 Let $t=\lfloor r/2\rfloor$ and $m=\lfloor n/2\rfloor$. By definition,
 \[
- \Delta(n,r)=\frac{G_t}{G_m}\cdot\frac{b_r/r!}{b_n/n!}.
+ \omega(n,r)=\frac{g_t}{g_m}\cdot\frac{b_r/r!}{b_n/n!}.
 \]
 Here $b_n/n!\geq c_m$ and $b_r/r!\leq c_t+c_{t-1}/6\leq(1+r/6)c_t$,
 while $c_t/c_m\leq(2m)^{m-t}$ with $m-t\leq(k+1)/2$. These factors
 contribute $O(k\log(n))$ to the logarithm. By~\eqref{eq:gaussian-bounds},
-$\log(G_t/G_m)=(t^2-m^2)/4+O(1)$. If $k$ is even then $m-t=k/2$ and
+$\log(g_t/g_m)=(t^2-m^2)/4+O(1)$. If $k$ is even then $m-t=k/2$ and
 $m+t\geq r+k/2-1$, so $(t^2-m^2)/4\leq-kr/8-k^2/16+k/8$. If $k$ is odd
 the same computation with $m-t\geq(k-1)/2$ gives
 $-(k-1)r/8-(k-1)^2/16+O(k)$.

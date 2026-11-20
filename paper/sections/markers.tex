@@ -1,24 +1,24 @@
 \section{Orbits of length two}
 \label{sec:markers}
 This section bounds the number of orbits of length two in the
-$2$-subgroups counted by $E_N$. The bound is used in the proof of
+$2$-subgroups counted by $e_N$. The bound is used in the proof of
 Proposition~\ref{M-prop:odd-binary}, where an orbit of length two is
 replaced by an orbit with action $S_3$.
 
 Let $\mathcal E_N$ be the set of $2$-subgroups of $S_{2N}$ without fixed
 points that have a noncritical orbit, and put
 \[
- E_N=\frac{|\mathcal E_N|}{L_{2N}},\qquad
- pE_N=\frac1{L_{2N}}\sum_{Y\in\mathcal E_N}t(Y),
+ e_N=\frac{|\mathcal E_N|}{s_{2N}^*},\qquad
+ \hat e_N=\frac1{s_{2N}^*}\sum_{Y\in\mathcal E_N}t(Y),
 \]
 where $t(Y)$ is the number of orbits of length two of $Y$. Set
-$E_0=pE_0=0$.
+$e_0=\hat e_0=0$.
 
 \begin{proposition}[Orbits of length two]\label{prop:binary-moment}
 For $N\geq2$,
 \begin{equation}\label{eq:binary-moment}
- pE_N\leq[7+(6N)^{1/4}]E_N+\gamma_NE_{N-1},\qquad
- \gamma_N=\frac{N-1}{4}\frac{c_{N-1}G_{N-1}}{c_NG_N}.
+ \hat e_N\leq[7+(6N)^{1/4}]e_N+\gamma_Ne_{N-1},\qquad
+ \gamma_N=\frac{N-1}{4}\frac{c_{N-1}g_{N-1}}{c_Ng_N}.
 \end{equation}
 The same bound holds with $\mathcal E_N$ replaced by the set of all
 $2$-subgroups of $S_{2N}$ without fixed points.
@@ -77,5 +77,5 @@ Thus
  =\frac{1}{4(2N-2)!}\sum_{Y\in\mathcal E_{N-1}}t(Y)
  \leq\frac{N-1}{4(2N-2)!}|\mathcal E_{N-1}|.
 \]
-Divide by $c_NG_N$ and combine the two bounds.
+Divide by $c_Ng_N$ and combine the two bounds.
 \end{proof}

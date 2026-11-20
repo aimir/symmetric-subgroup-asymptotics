@@ -5,22 +5,22 @@ Theorem~\ref{thm:main}. Precise statements are given in later sections.
 \subsection{Normalized counts}
 Put
 \[
- A_n=\frac{s_n}{L_n},\qquad
- C_n=\frac{\#\{\text{critical subgroups of }S_n\}}{L_n},\qquad
- R_n=A_n-C_n\geq0.
+ a_n=\frac{s_n}{s_n^*},\qquad
+ \nu_n=\frac{\#\{\text{noncritical subgroups of }S_n\}}{s_n^*}.
 \]
-Theorem~\ref{thm:critical-intro} states that $C_n=1+O(2^{-cn})$, so
-Theorem~\ref{thm:main} is equivalent to $R_n=O(2^{-cn})$: the
-noncritical subgroups are an exponentially small fraction of $L_n$.
+Theorem~\ref{thm:critical-intro} states that the critical subgroups
+number $s_n^*(1+O(2^{-cn}))$, so $a_n=1+\nu_n+O(2^{-cn})$, and
+Theorem~\ref{thm:main} is equivalent to $\nu_n=O(2^{-cn})$: the
+noncritical subgroups are an exponentially small fraction of $s_n^*$.
 The main term grows like $2^{n^2/16}$, and the ratio of consecutive
 main terms behaves like a Gaussian. For $r<n$, put
 \[
- \Delta(n,r)=\frac{n!\,L_r}{r!\,L_n}.
+ \omega(n,r)=\frac{n!\,s_r^*}{r!\,s_n^*}.
 \]
 It measures how fast the main term shrinks when $k=n-r$ points are
 removed. Lemma~\ref{lem:uniform-delta} shows that, for even $k$,
 \begin{equation}\label{eq:overview-delta}
- \Delta(n,r)\leq2^{-kr/8-k^2/16+O(k\log(n))},
+ \omega(n,r)\leq2^{-kr/8-k^2/16+O(k\log(n))},
 \end{equation}
 with a similar bound for odd $k$.
 
@@ -55,15 +55,15 @@ of $S_n$ with an orbit on which they act as a conjugate of $U$ is at most
 \[
  \frac{n!}{r!\,|N_{S_k}(U)|}\sum_{J\leq S_r}\sd_J(U).
 \]
-Divided by $L_n$, this is at most
+Divided by $s_n^*$, this is at most
 \begin{equation}\label{eq:overview-pointing}
- \frac{\Delta(n,r)}{|N_{S_k}(U)|}\cdot
- \frac{1}{L_r}\sum_{J\leq S_r}\sd_J(U).
+ \frac{\omega(n,r)}{|N_{S_k}(U)|}\cdot
+ \frac{1}{s_r^*}\sum_{J\leq S_r}\sd_J(U).
 \end{equation}
 If there is a constant $\lambda$ such that $\sd_J(U)\leq2^{\lambda r}$ for
 every $J\leq S_r$, then~\eqref{eq:overview-pointing} is at most
-$\Delta(n,r)\,2^{\lambda r}A_r/|N_{S_k}(U)|$. By~\eqref{eq:overview-delta},
-this is exponentially small compared with $A_r$ as soon as
+$\omega(n,r)\,2^{\lambda r}a_r/|N_{S_k}(U)|$. By~\eqref{eq:overview-delta},
+this is exponentially small compared with $a_r$ as soon as
 $\lambda\leq k/8-\delta$ for some $\delta>0$. The question for each
 transitive action $U$ is therefore whether the number of ways to attach
 $U$ to a subgroup of $S_r$ grows more slowly than $2^{kr/8}$.
@@ -93,21 +93,21 @@ much larger than $2^{kr/8}$. So for many noncritical actions $U$, no
 bound $\sd_J(U)\leq2^{(k/8-\delta)r}$ holds for all $J\leq S_r$.
 
 We handle the exceptional groups $J$ with moment bounds. Suppose that
-$\sd_J(U)\leq C\,\Phi(J)\,2^{\lambda r}$ for all $J\leq S_r$, where $C$ is
-a constant and $\Phi(J)$ is the number of homomorphisms from $J$ to a
+$\sd_J(U)\leq C\,h(J)\,2^{\lambda r}$ for all $J\leq S_r$, where $C$ is
+a constant and $h(J)$ is the number of homomorphisms from $J$ to a
 fixed group $R$ that acts faithfully on $v$ points. Then $q$ such
 homomorphisms can be encoded as a single subgroup of $S_{r+qv}$, so
 \[
- \sum_{J\leq S_r}\Phi(J)^q\leq s_{r+qv}\qquad\text{for all integers }q\geq1.
+ \sum_{J\leq S_r}h(J)^q\leq s_{r+qv}\qquad\text{for all integers }q\geq1.
 \]
 Suppose also that $\lambda+v/8<k/8-\delta$ for some $\delta>0$. We split
 the sum in~\eqref{eq:overview-pointing} according to whether the
 exponential estimate $\sd_J(U)\leq2^{(k/8-\delta)r}$ holds. By the
 argument of Section~\ref{subsec:overview-one-orbit}, the groups $J$ for
-which it holds contribute an exponentially small multiple of $A_r$.
+which it holds contribute an exponentially small multiple of $a_r$.
 
 The moment bound is needed only for the groups $J$ for which the
-exponential estimate fails. These satisfy $\Phi(J)>2^{\alpha r}/C$ with
+exponential estimate fails. These satisfy $h(J)>2^{\alpha r}/C$ with
 $\alpha=k/8-\delta-\lambda>v/8$, so by the moment bound with $q$
 proportional to $r$ they are few. Indeed, $s_{r+qv}$ exceeds $s_r$ by a
 factor of about $2^{qvr/8}$, while each of these groups contributes a
@@ -122,23 +122,23 @@ every degree.
 
 \subsection{The recurrence}\label{subsec:overview-recurrence}
 Each of these estimates bounds the normalized number of subgroups with an
-orbit of a given type $U$, of degree $k$, by a multiple of $A_{n-k}$,
+orbit of a given type $U$, of degree $k$, by a multiple of $a_{n-k}$,
 coming from the typical complements, plus an error term, coming from the
 exceptional ones. We sum these bounds over all the ways in which a
 subgroup can fail to be critical. For each $r<n$, we collect into a
-number $K(n,r)$ the coefficients of $A_r$ from all actions $U$ of degree
+number $\kappa(n,r)$ the coefficients of $a_r$ from all actions $U$ of degree
 $n-r$, and we collect the error terms into a number $\eta(n)$. This gives
 the following inequality (Theorem~\ref{thm:global-counting}): there are
-nonnegative numbers $\eta(n)$ and $K(n,r)$, for $r<n$, and constants
-$a,C>0$ such that, for all sufficiently large $n$,
+nonnegative numbers $\eta(n)$ and $\kappa(n,r)$, for $r<n$, and constants
+$\epsilon,C>0$ such that, for all sufficiently large $n$,
 \begin{equation}\label{eq:overview-recurrence}
- R_n\leq\eta(n)+\sum_{r<n}K(n,r)A_r,\qquad\text{with}\qquad
- \eta(n)+\sum_{r<n}K(n,r)\leq C2^{-an}.
+ \nu_n\leq\eta(n)+\sum_{r<n}\kappa(n,r)a_r,\qquad\text{with}\qquad
+ \eta(n)+\sum_{r<n}\kappa(n,r)\leq C2^{-\epsilon n}.
 \end{equation}
-This provides a recurrence for $A_n$, because $A_r=C_r+R_r$ with $r<n$.
-Since $C_n$ is bounded, and $\sum_rK(n,r)<1/2$ for large $n$, induction
-on $n$ shows that $A_n$ is bounded. Then~\eqref{eq:overview-recurrence}
-gives $R_n\leq C2^{-an}$ for all $n$, after enlarging $C$. Together
+This provides a recurrence for $a_n$, because $a_r=1+\nu_r+O(2^{-cr})$
+with $r<n$. Since $\sum_r\kappa(n,r)<1/2$ for large $n$, induction on $n$
+shows that $a_n$ is bounded. Then~\eqref{eq:overview-recurrence} gives
+$\nu_n\leq C2^{-\epsilon n}$ for all $n$, after enlarging $C$. Together
 with Theorem~\ref{thm:critical-intro}, this proves
 Theorems~\ref{thm:almost-all-critical} and~\ref{thm:main}.
 
@@ -219,7 +219,7 @@ quotients are built from sections of the permutation module on a block
 system of $U$ with blocks of size two, and these sections are much
 smaller than the critical value.
 Section~\ref{sec:binary} bounds the normalized number of subgroups in
-class~3 by an exponentially small combination of the numbers $A_r$ plus
+class~3 by an exponentially small combination of the numbers $a_r$ plus
 an exponentially small error term
 (Theorem~\ref{thm:binary-recurrence}). Orbits of length at
 least $64$ are handled by a version of Theorem~\ref{thm:capacity-intro} for $2$-groups

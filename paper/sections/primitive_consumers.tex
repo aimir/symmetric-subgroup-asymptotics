@@ -59,11 +59,11 @@ $\sd_J(U)$ and the bound.
 All transitive non-$2$-group actions of degree $k\geq64$ with
 $\log(|U|)\leq k/8$ give a recurrence bound with coefficients
 \[
- K_{\rm so}(n,r)=\Delta(n,r)
+ \kappa_{\rm so}(n,r)=\omega(n,r)
  \sum_{\substack{[U]:\deg U=n-r\geq64\\\log(|U|)\leq(n-r)/8}}
  \frac{2^{(\log(|U|))^2+(\log(|U|))(r/2+1)}}{|N(U)|},
 \]
-with $\sum_rK(n,r)\leq2\cdot2^{-n}$ eventually and zero error term.
+with $\sum_r\kappa(n,r)\leq2\cdot2^{-n}$ eventually and zero error term.
 In particular, this covers every primitive affine action of
 degree at least $1024$.
 \end{theorem}
@@ -78,7 +78,7 @@ displayed coefficients.
 
 Lemma~\ref{M-lem:uniform-delta} gives
 \[
- \log(\Delta(n,r))\leq-\frac{(k-(k\bmod2))r}{8}
+ \log(\omega(n,r))\leq-\frac{(k-(k\bmod2))r}{8}
              -\frac{k^2}{16}+O(k\log(n+2)).
 \]
 The bound for $\sd_J(U)$ costs at most $k^2/64+kr/16+k/8$. The number of
@@ -86,7 +86,7 @@ transitive groups of degree $k$ is $2^{o(k^2)}$
 \cite{LucchiniMenegazzoMorigi2000}. For $k\geq64$, the negative terms are
 at most $-kn/32-k^2/64$; the number of groups is absorbed in
 $k^2/128+O(k)$ and the remaining terms in $kn/64$.
-Hence, $K_{\rm so}(n,n-k)\leq2^{-kn/64}$. Sum over all
+Hence, $\kappa_{\rm so}(n,n-k)\leq2^{-kn/64}$. Sum over all
 $k\geq64$.
 For affine degree $k=p^d$, $\log(|U|)<(d+1)\log(k)
 \leq(\log(k))^2+\log(k)\leq k/8$ when $k\geq1024$.
@@ -175,7 +175,7 @@ case is $k=49$, where $49^8<2^{48}$. At $k=81$ use
 Proposition~\ref{prop:irreducible-affine} instead. Since $|R|$ divides
 $|\GL_4(3)|=2^93^6\cdot5\cdot13$, $R$ has at most $17$ composition
 factors. As $\gamma=(\log(3))/3$ is the largest value of $\log(p)/p$, this
-gives $\kappa(R)\leq17\gamma$, and also $f\log(p)/(dp)\leq\gamma$. The
+gives $\alpha(R)\leq17\gamma$, and also $f\log(p)/(dp)\leq\gamma$. The
 sum is at most $18\gamma<9.6<\bar{81}/8=10$. This argument does not use
 the solubility of $R$.
 
@@ -203,7 +203,7 @@ The same lemma gives $\sd_J(U)\leq z(J)+5\cdot2^{\eta r}$.
 Call $J$ typical if $z(J)\leq2^{3r/8}$. The typical $J$ give the
 coefficient
 \[
- \frac{\Delta(n,n-5)}{20}
+ \frac{\omega(n,n-5)}{20}
        \left(2^{3(n-5)/8}+5\cdot2^{\eta(n-5)}\right),
 \]
 whose gap is positive since $\eta<15/32<1/2$.
@@ -217,7 +217,7 @@ exponent is
  =-r^2/128+(u-r/8)^2/2+(\eta-5/8)r-25/16.
 \]
 after distinguishing an orbit, which contributes the factor
-$1/(20\,r!\,p_nG_{\lfloor n/2\rfloor})$ at a cost of $O(n\log(n+2))$ in the
+$1/(20\,r!\,p_ng_{\lfloor n/2\rfloor})$ at a cost of $O(n\log(n+2))$ in the
 exponent; the error in Theorem~\ref{thm:C4-moment} is $o(n^2)$. So the
 error term is at most $2^{-n^2/512}$ eventually. For $r=0$ every $J$ is
 typical.
@@ -307,7 +307,7 @@ By Theorem~\ref{thm:composition-fibre} and
 Proposition~\ref{prop:irreducible-affine},
 \[
  \sd_J(U)\leq(1+A_U)C_R(1+r\log(r+1))^{D_R}
-              2^{(\kappa(R)+\eta_U)r},
+              2^{(\alpha(R)+\eta_U)r},
 \]
 where $A_U=|Z^1(R,\F_p^d)|$,
 $\eta_U=f\log(p)/(dp)$, and $\F_{p^f}=\End_R(\F_p^d)$.
@@ -317,23 +317,23 @@ field. Thus $d\geq2$ and $\eta_U\leq\log(p)/(2p)$.
 Write $\gamma=\log(3)/3<17/32$. Since $\log(p)/p\leq\gamma$ and
 $\log(p)/p\leq(\log(p))/2$ for every prime $p$,
 \[
- \kappa(R)\leq\gamma\,c_{\rm ab}(R),\qquad
- \kappa(R)\leq\tfrac12\log(|R|).
+ \alpha(R)\leq\gamma\,c_{\rm ab}(R),\qquad
+ \alpha(R)\leq\tfrac12\log(|R|).
 \]
-We show that $\bar k/8-\kappa(R)-\eta_U>1/4$ in every case. There is no
+We show that $\bar k/8-\alpha(R)-\eta_U>1/4$ in every case. There is no
 nonsoluble $R$ in prime degrees or in degrees $4$ and $9$, since
 $\GL_1(p)$, $\GL_2(2)$ and $\GL_2(3)$ are soluble. For $k\geq343$, the
-second bound and $|R|<p^{d^2}$ give $\kappa(R)<(\log(k))^2/2$, and
+second bound and $|R|<p^{d^2}$ give $\alpha(R)<(\log(k))^2/2$, and
 $(\log(k))^2/2+3/4<\bar k/8$. The second bound with $|R|\leq|\GL_d(p)|$
 also suffices for $k=49,121,125,169,243,256,289$; the smallest gap is
 about $0.31$, at $k=49$. At $k=32$ and $k=64$,
 Lemma~\ref{lem:gl5-gl6} and the first bound give
-$\kappa(R)+\eta_U\leq3\gamma+1/4$ and $13\gamma+1/4$, below $4-1/4$
+$\alpha(R)+\eta_U\leq3\gamma+1/4$ and $13\gamma+1/4$, below $4-1/4$
 and $8-1/4$. At $k=128$, $R$ has a composition factor that is not of
 prime order, so $c_{\rm ab}(R)<\Omega(|\GL_7(2)|)=30$ and
-$\kappa(R)+\eta_U<29\cdot17/32+1/4<16-1/4$. At $k=81$, the proof of
+$\alpha(R)+\eta_U<29\cdot17/32+1/4<16-1/4$. At $k=81$, the proof of
 Theorem~\ref{thm:soluble-primitive-consumer} gives
-$\kappa(R)+\eta_U\leq18\gamma<10-1/4$. This leaves the degrees $8$, $16$,
+$\alpha(R)+\eta_U\leq18\gamma<10-1/4$. This leaves the degrees $8$, $16$,
 $25$ and $27$.
 
 At $k=25$, quotient the scalar subgroup of order dividing four.
@@ -356,7 +356,7 @@ gives the following data for the point stabilizers:
 \begin{center}
 \begin{tabular}{cclc}
 \toprule
-degree&primitive indices&abelian factors of $R$&bound on $\kappa(R)$\\
+degree&primitive indices&abelian factors of $R$&bound on $\alpha(R)$\\
 \midrule
 8&3&none&0\\
 16&11--20&at most two&$17/16$\\
@@ -379,9 +379,9 @@ degrees; the other degrees are handled without it.
 
 Finally, distinguishing an orbit gives the coefficients
 \[
- \Delta(n,r)\sum_{\substack{[U]\ \mathrm{in\ this\ family}\\k=n-r}}
+ \omega(n,r)\sum_{\substack{[U]\ \mathrm{in\ this\ family}\\k=n-r}}
  \frac{(1+A_U)C_R(1+r\log(r+1))^{D_R}
-                  2^{(\kappa(R)+\eta_U)r}}{|N(U)|}.
+                  2^{(\alpha(R)+\eta_U)r}}{|N(U)|}.
 \]
 The family is finite, so the constants and the exponents of the
 polynomial factors are bounded, and the coefficients sum to
