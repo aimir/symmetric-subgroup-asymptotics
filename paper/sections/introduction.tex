@@ -184,23 +184,31 @@ So the constant $C=8$ works and cannot be lowered.
 \begin{corollary}\label{cor:nilpotent}
 If $n$ is even, then $H$ is a $2$-group, and therefore nilpotent, with
 probability $1-O(2^{-cn})$. If $n$ is odd, then $H$ is nilpotent with
-probability $6(48n)^{-1/4}\bigl(1+O(n^{-1/4})\bigr)$.
+probability $6(48n)^{-1/4}\bigl(1+O(n^{-1/4})\bigr)$, and with probability
+$1-O(2^{-cn})$ it is either a $2$-group or has a nilpotent normal
+subgroup of index $2$.
 \end{corollary}
 
 So the probability that $H$ is nilpotent does not tend to $0$, but it
-does tend to $0$ along the odd integers.
+does tend to $0$ along the odd integers. A group that is not nilpotent
+has no nilpotency class, but for odd $n$ a random subgroup is close to
+nilpotent: apart from an exponentially small proportion, the subgroups
+that are not nilpotent are the semidirect products $A_3\rtimes P$ of
+the alternating group on an orbit of length three by a $2$-group $P$,
+which acts on $A_3$ by inversion through a quotient of order two.
 
 Since almost all subgroups are critical, a random subgroup has a simple
-structure. Write $d(H)$ for the minimal number of generators of a group
-$H$.
+structure. Write $d_2(H)$ for the rank of the largest elementary abelian
+$2$-group that is a quotient of a group $H$. For a $2$-group $H$, this is
+the minimal number of generators of $H$.
 
 \begin{corollary}\label{cor:structure}
 Let $n$ be even. With probability $1-O(2^{-cn})$, $H$ is a $2$-group of
 exponent $4$ and nilpotency class $2$, and its derived subgroup, its
 Frattini subgroup, and its centre $Z(H)$ are equal, so that
-$|H|=2^{d(H)}|Z(H)|$. Moreover,
+$|H|=2^{d_2(H)}|Z(H)|$. Moreover,
 \[
- \mathbb E\bigl[d(H)\bigr]=\frac n4+O(2^{-cn}),\qquad
+ \mathbb E\bigl[d_2(H)\bigr]=\frac n4+O(2^{-cn}),\qquad
  \mathbb E\bigl[\log_2|Z(H)|\bigr]=\frac n8+\sqrt{\frac n{12}}
  -\frac{(48n)^{1/4}}8-\frac23+O(n^{-1/4}).
 \]
@@ -209,11 +217,11 @@ $|H|=2^{d(H)}|Z(H)|$. Moreover,
 Erd\H{o}s and Tur\'an~\cite{ErdosTuran1967} proved that the logarithm of
 the order of a random permutation in $S_n$ is asymptotically normal, with
 mean $\frac12\ln(n)^2$ and variance $\frac13\ln(n)^3$. The answer to their
-question for subgroups is again a normal law. Put $\gamma_n=-2/3$ if $n$
-is even and $\gamma_n=\log_2(3)-31/24$ if $n$ is odd.
+question for subgroups is again a normal law.
 
 \begin{corollary}\label{cor:order}
-As $n\to\infty$,
+Put $\gamma_n=-2/3$ if $n$ is even and $\gamma_n=\log_2(3)-31/24$ if $n$
+is odd. Then, as $n\to\infty$,
 \[
  \mathbb E\bigl[\log_2|H|\bigr]=\frac{3n}8+\sqrt{\frac n{12}}
  -\frac{(48n)^{1/4}}8+\gamma_n+O(n^{-1/4}),\qquad
@@ -232,7 +240,7 @@ Section~\ref{sec:critical} proves Theorem~\ref{thm:critical-intro} by
 making the count above precise: apart from an exponentially small
 proportion, the critical subgroups with given orbit actions are the
 preimages of the subspaces of $V$ that map onto every summand. This gives
-the lower bound $s_n\geq L_n(1+O(2^{-cn}))$. The main part of the paper
+the lower bound $s_n\geq L_n(1+O(2^{-cn}))$. The rest of the paper
 is the proof of Theorem~\ref{thm:almost-all-critical}, that is, of a
 matching upper bound for the number of noncritical subgroups. We prove it by induction
 on $n$, following the plan below, which Section~\ref{sec:overview}
@@ -241,42 +249,58 @@ explains in more detail.
 We bound the number of noncritical subgroups of $S_n$ by choosing one
 orbit of each, on which it acts as a transitive group $U$ of degree $k$,
 and counting the ways to attach this orbit to the action $J\leq S_r$ of
-the subgroup on the other $r=n-k$ points. This gives a recursive bound
-for the number of noncritical subgroups, with exponentially small
-coefficients, as soon as the number of ways to attach $U$ to $J$ grows
-more slowly than $2^{kr/8}$ for most $J\leq S_r$. For the critical
-actions this number is about $2^{kr/8}$, which is why they make up the
-main term. We prove the required bounds for the other actions in three
-ways.
+the subgroup on the other $r=n-k$ points. For the critical actions, this
+number is about $2^{kr/8}$ for most $J$, which is why they make up the
+main term. For every other action $U$, we prove two estimates: the
+number of ways to attach $U$ to $J$ grows more slowly than $2^{kr/8}$
+for most $J\leq S_r$, and the groups $J$ for which this fails are rare.
+Together, they give a recursive bound for the number of noncritical
+subgroups, with exponentially small coefficients.
+
+The first estimate depends on the action $U$. We sort the actions that
+are not critical into three kinds.
 \begin{enumerate}
-\item Orbits of large degree. The hardest orbits are those whose
-points can be grouped into pairs that $U$ permutes, that is, orbits with
-a block system with blocks of size two (Section~\ref{sec:prelim}). The
-elements of $U$ that map every pair to itself then form a subspace of
+\item Actions that are not $2$-groups, other than the natural actions of
+$C_3$ and $S_3$ on three points and of $A_4$ on four points. Primitive
+actions, and actions whose smallest blocks have at least three points,
+are handled by direct estimates of their quotients, with computer checks
+for finitely many small cases. The remaining actions have blocks of size
+two: their orbit can be divided into pairs of points such that every
+element of $U$ maps each pair to a pair. The elements of $U$ that fix
+every pair, possibly swapping its two points, form a subspace of
 $\F_2^{k/2}$, with one coordinate for each pair, and the action of $U$
 on the pairs permutes the coordinates and preserves this subspace. The
 quotients of $U$ are built from the invariant subspaces of this vector
 space and their quotients. Theorem~\ref{thm:capacity-intro} bounds these,
-and gives the required bound when there are at least $24$ pairs and the
-action on them is not a $2$-group. An analogue for $2$-groups applies to orbits of length at
-least $64$, and the remaining orbits of large degree are treated by more
-direct estimates.
-\item Moment bounds. For a fixed action $U$, the required bound can fail
-for a few groups $J$ with unusually many homomorphisms to some fixed
-group $R$. To show that these groups are rare, we bound the moments of
-the number of such homomorphisms, summed over all $J\leq S_r$, by the
-number of subgroups of a larger symmetric group: if $R$ acts faithfully
-on $v$ points, then $q$ homomorphisms from the same group $J$ to $R$ can
-be encoded as a single subgroup of $S_{r+qv}$
-(Lemma~\ref{lem:quotient-moment}). Together with~\eqref{eq:coarse}, this
-shows that the groups $J$ with many such homomorphisms are negligible.
-\item Finite certificates. For the finitely many small actions that
-remain, in particular the transitive $2$-groups of degree at most~$16$,
-the required estimates are checked by computer
-(Appendix~\ref{sec:certificates}). A few of these actions, the regular
-action of $C_4$ and twelve actions of degrees $8$ and $16$, are counted
-together with the critical actions in one joint estimate.
+and gives the required estimate when the number of pairs is even and at
+least $24$. The other numbers of pairs are again handled by direct
+estimates.
+\item Actions that are $2$-groups. A transitive $2$-group of degree at
+least four always has blocks of size two. An analogue of
+Theorem~\ref{thm:capacity-intro} for $2$-groups gives the required
+estimate for degree at least $64$, and a finer analysis of the quotients
+of degree $16$ handles degree $32$. For degree at most $16$, the
+estimates are checked by computer (Appendix~\ref{sec:certificates}). A
+few of these actions, the regular action of $C_4$ and twelve actions of
+degrees $8$ and $16$, are counted together with the critical actions in
+one joint estimate.
+\item Orbits of length three and four, and fixed points. Orbits with
+action $C_3$ or $A_4$ are handled directly. An orbit with action $S_3$
+behaves like an orbit of length two, since $S_3/A_3\cong C_2$. A critical
+subgroup has at most one fixed point or orbit with action $S_3$, and two
+or more of them cost an exponentially small factor.
 \end{enumerate}
+The second estimate is proved in the same way for every action $U$. The
+groups $J$ for which the first estimate fails have unusually many
+homomorphisms to some fixed group $R$. To show that these groups are
+rare, we bound the moments of the number of such homomorphisms, summed
+over all $J\leq S_r$, by the number of subgroups of a larger symmetric
+group: if $R$ acts faithfully on $v$ points, then $q$ homomorphisms from
+the same group $J$ to $R$ can be encoded as a single subgroup of
+$S_{r+qv}$ (Lemma~\ref{lem:quotient-moment}). Together with the upper
+bound of Roney-Dougal and Tracey for $s_n$, this shows that the groups
+$J$ with many such homomorphisms are negligible.
+
 Throughout, we use the theorem of Kov\'acs and
 Praeger~\cite{KovacsPraeger1989} that every elementary abelian $2$-group
 that is a quotient of a subgroup of $S_r$ has rank at most $r/2$. It
@@ -306,8 +330,9 @@ of size two. Sections~\ref{sec:nonbinary-alphabet}--\ref{sec:small-orbits}
 then bound the number of noncritical subgroups according to their orbit
 actions: actions that are not $2$-groups, actions that are $2$-groups,
 and orbits of length three and four together with fixed points. Section~\ref{sec:assembly} completes the
-proofs of Theorems~\ref{thm:almost-all-critical} and~\ref{thm:main}.
-Section~\ref{sec:analysis} proves the two approximations of $L_n$, and
+proof of Theorem~\ref{thm:almost-all-critical}, which, together with
+Theorem~\ref{thm:critical-intro}, also proves Theorem~\ref{thm:main}.
+Section~\ref{sec:analysis} then proves the two approximations of $L_n$, and
 Section~\ref{sec:random} proves
 Corollaries~\ref{cor:random}--\ref{cor:order} on random subgroups.
 
