@@ -1,0 +1,56 @@
+% Section-by-section rewrite of the main paper. The current version in
+% ../main.tex stays the reference until the rewrite replaces it. Sections
+% that are not yet rewritten are placeholders that carry the labels the
+% finished sections refer to. Build with scripts/build_rewrite.py.
+\documentclass[11pt]{article}
+\input{preamble}
+\hypersetup{pdftitle={The number of subgroups of the symmetric group}}
+\externaldocument[S-]{supplement}
+\emergencystretch=1em
+\newcommand{\notyet}[1]{\par\medskip\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+ \textit{Not yet rewritten.} #1}}\par\medskip}
+\title{The number of subgroups of the symmetric group}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $s_n$ be the number of subgroups of the symmetric group $S_n$.
+We give an exact formula that determines
+$s_n$ up to a multiplicative $1+O(2^{-cn})$ factor, for some absolute
+constant $c>0$, and so answer a question of Erd\H{o}s and Tur\'an, who
+asked for an asymptotic formula for $s_n$. The formula counts the
+subgroups that act on each orbit as one of four $2$-groups of degree
+$2$, $4$ or $8$, together with one orbit of size $1$ or $3$ when $n$ is
+odd. We bound the number of all other subgroups by an exponentially
+small combination of the corresponding normalized counts for smaller
+$n$, and conclude by induction on $n$.
+
+The formula has several consequences:
+$\log_2(s_n)=n^2/16+\tfrac78n\log_2(n)+O(n)$, almost all subgroups of
+$S_n$ have only orbits of length at most $8$, and the proportion of
+nilpotent subgroups of $S_n$ tends to $1$ along the even integers and to
+$0$ along the odd integers. This answers three questions of Roney-Dougal
+and Tracey. Erd\H{o}s and Tur\'an also asked for a statistical theorem on
+the orders of the subgroups. We show that the logarithm of the order of a
+random subgroup of $S_n$ is asymptotically normal, and we determine its
+mean and variance.
+\end{abstract}
+\input{sections/introduction}
+\input{sections/counting}
+\input{sections/critical}
+\input{sections/one_orbit}
+\input{sections/classes}
+\input{sections/nonbinary}
+\input{sections/binary}
+\input{sections/small_orbits}
+\input{sections/analysis}
+\input{sections/random}
+\begingroup
+\small
+\bibliographystyle{alpha}
+\bibliography{references}
+\endgroup
+\appendix
+\input{sections/certificates}
+\end{document}
