@@ -65,7 +65,7 @@ $D_8$. Hence,
 Stirling's inequalities imply, for $L=o(R)$ and $N-R=o(R)$,
 \begin{equation}\label{eq:low-defect}
  \log\Bigl(\frac{c_R^{(<L)}}{c_N}\Bigr)
- \leq-\frac R4\log(R)+O(R+L\log(R+2)+(N-R)\log(R+2)).
+ \leq-\frac R4\log(R)+\mathcal{O}(R+L\log(R+2)+(N-R)\log(R+2)).
 \end{equation}
 
 Let $\mathcal Y_r$ be the set of subgroups of $S_r$ all of whose orbits
@@ -76,25 +76,25 @@ noncritical orbits gives
  \sum_{\gamma:\,\operatorname{rank}\gamma=R}W(\gamma)
        \max_{J\in\mathcal Y_r}N_{D_\gamma}(J).
 \end{equation}
-Here $Y_r\leq s_r\leq2^{r^2/16+O(r^{3/2})}$ by~\eqref{M-eq:coarse}. The
+Here $Y_r\leq s_r\leq2^{r^2/16+\mathcal{O}(r^{3/2})}$ by~\eqref{M-eq:coarse}. The
 choice of the $r$ points is accounted for by the factorials.
 
 Choose $L=r+\log(72)+\log(R+2)$. For $\delta\geq L$,
 Lemma~\ref{lem:permutation-terminal-parameters} and
 Proposition~\ref{prop:terminal-bound} give
-$N_D(J)\leq(R+2)^{O(1)}X_R(r/2-1)$.
+$N_D(J)\leq(R+2)^{\mathcal{O}(1)}X_R(r/2-1)$.
 The number $X_R(t)$ counts the subspaces of $\F_2^{R}\oplus\F_2^t$ that
 meet $\F_2^t$ trivially, since such a subspace is the graph of a linear
 map from its projection in $\F_2^R$ to $\F_2^t$. Thus
 \[
  \frac{X_R(r/2-1)}{g_N}\leq\frac{g_{N-1}}{g_N}
-              \leq2^{-N/2+O(1)}.
+              \leq2^{-N/2+\mathcal{O}(1)}.
 \]
 Also \eqref{M-eq:coefficient-recurrence} gives
 $c_R/c_N\leq(2N)^{r/2}$. So the logarithm of the normalized contribution
 of the products with $\delta\geq L$ is at most
 \[
- -N/2+r^2/16+O(r^{3/2}+(r+1)\log(n+2)).
+ -N/2+r^2/16+\mathcal{O}(r^{3/2}+(r+1)\log(n+2)).
 \]
 Since $r\leq(2-\eps)\sqrt m$,
 $N/2-r^2/16\geq\eps(4-\eps)m/16+r/4$.
@@ -104,14 +104,14 @@ For $\delta<L$, bound each term of the sum over $\ell$
 in~\eqref{eq:terminal-ratio} using $\tau\leq r/2$; the maximum over $\ell$
 gives the factor
 \[
- 2^{r^2/12+O(r+\log(R+2))}.
+ 2^{r^2/12+\mathcal{O}(r+\log(R+2))}.
 \]
 The remaining factor satisfies $X_R(r/2-1)\leq g_N$.
 Equation~\eqref{eq:low-defect} bounds its normalized contribution by
 \[
- 2^{-R\log(R)/4+O(R+r^2+r^{3/2}+(r+\log(R+2))\log(R+2))}.
+ 2^{-R\log(R)/4+\mathcal{O}(R+r^2+r^{3/2}+(r+\log(R+2))\log(R+2))}.
 \]
-For $r=O(\sqrt R)$ this is $2^{-\Omega(R\log(R))}$.
-Finally, only $O(\sqrt n)$ values of $r$ occur, which changes the
-logarithm by $O(\log(n))$.
+For $r=\mathcal{O}(\sqrt R)$ this is $2^{-\Omega(R\log(R))}$.
+Finally, only $\mathcal{O}(\sqrt n)$ values of $r$ occur, which changes the
+logarithm by $\mathcal{O}(\log(n))$.
 \end{proof}

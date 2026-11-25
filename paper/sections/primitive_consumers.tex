@@ -79,13 +79,13 @@ displayed coefficients.
 Lemma~\ref{M-lem:uniform-delta} gives
 \[
  \log(\omega(n,r))\leq-\frac{(k-(k\bmod2))r}{8}
-             -\frac{k^2}{16}+O(k\log(n+2)).
+             -\frac{k^2}{16}+\mathcal{O}(k\log(n+2)).
 \]
 The bound for $\sd_J(U)$ costs at most $k^2/64+kr/16+k/8$. The number of
 transitive groups of degree $k$ is $2^{o(k^2)}$
 \cite{LucchiniMenegazzoMorigi2000}. For $k\geq64$, the negative terms are
 at most $-kn/32-k^2/64$; the number of groups is absorbed in
-$k^2/128+O(k)$ and the remaining terms in $kn/64$.
+$k^2/128+\mathcal{O}(k)$ and the remaining terms in $kn/64$.
 Hence, $\kappa_{\rm so}(n,n-k)\leq2^{-kn/64}$. Sum over all
 $k\geq64$.
 For affine degree $k=p^d$, $\log(|U|)<(d+1)\log(k)
@@ -217,7 +217,7 @@ exponent is
  =-r^2/128+(u-r/8)^2/2+(\eta-5/8)r-25/16.
 \]
 after distinguishing an orbit, which contributes the factor
-$1/(20\,r!\,p_ng_{\lfloor n/2\rfloor})$ at a cost of $O(n\log(n+2))$ in the
+$1/(20\,r!\,p_ng_{\lfloor n/2\rfloor})$ at a cost of $\mathcal{O}(n\log(n+2))$ in the
 exponent; the error in Theorem~\ref{thm:C4-moment} is $o(n^2)$. So the
 error term is at most $2^{-n^2/512}$ eventually. For $r=0$ every $J$ is
 typical.
@@ -385,5 +385,5 @@ Finally, distinguishing an orbit gives the coefficients
 \]
 The family is finite, so the constants and the exponents of the
 polynomial factors are bounded, and the coefficients sum to
-$O(n^D)2^{-n/4}\leq2^{-n/8}$ eventually.
+$\mathcal{O}(n^D)2^{-n/4}\leq2^{-n/8}$ eventually.
 \end{proof}

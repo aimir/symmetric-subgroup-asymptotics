@@ -131,7 +131,7 @@ $F\leq S_r$ with $d_2(F)>ar$ is at most $2^{-are}s_{r+2e}$.
  \#\{J\leq S_r:d_2(J)>(1/4+\epsilon)r\}
  \leq2^{r^2/16-\epsilon^2r^2+O_\epsilon(r^{3/2})}.
 \]
-The same bound, with an additional $O(r\log(r+2))$ in the exponent,
+The same bound, with an additional $\mathcal{O}(r\log(r+2))$ in the exponent,
 holds for the number of $J\leq S_r$ having a normal subgroup $F$ of index
 three with $d_2(F)>(1/4+\epsilon)r$.
 \end{enumerate}
@@ -175,17 +175,17 @@ most
 With $m=\lfloor n/2\rfloor$ we have $s_n^*\geq n!\,g_mc_m$,
 $g_m\geq2^{\lfloor m^2/4\rfloor}$ and $c_m\geq2^{-m}/m!$, so
 \[
- n!/s_n^*\leq2^{-n^2/16+O(n\log(n))},\qquad
- s_{r+2v_r}\leq2^{(r+2v_r)^2/16+O(r^{3/2})},
+ n!/s_n^*\leq2^{-n^2/16+\mathcal{O}(n\log(n))},\qquad
+ s_{r+2v_r}\leq2^{(r+2v_r)^2/16+\mathcal{O}(r^{3/2})},
 \]
 the latter by~\eqref{M-eq:coarse}. Since $n\geq r$ and $r/100\leq v_r\leq r/100+1$,
 the logarithm of the second term is at most
 \[
- \frac{rv_r}{4}+\frac{v_r^2}{4}-\frac{51rv_r}{200}+O(r^{3/2})
- =-\frac{rv_r}{200}+\frac{v_r^2}{4}+O(r^{3/2})
- \leq-\frac{r^2}{40000}+O(r^{3/2}).
+ \frac{rv_r}{4}+\frac{v_r^2}{4}-\frac{51rv_r}{200}+\mathcal{O}(r^{3/2})
+ =-\frac{rv_r}{200}+\frac{v_r^2}{4}+\mathcal{O}(r^{3/2})
+ \leq-\frac{r^2}{40000}+\mathcal{O}(r^{3/2}).
 \]
-So the error term is $O(2^{-cn^2})$ for some $c>0$.
+So the error term is $\mathcal{O}(2^{-cn^2})$ for some $c>0$.
 \end{proof}
 
 \begin{lemma}[Targets with a cyclic dual module]\label{lem:binary-cyclic-dual}
@@ -383,7 +383,7 @@ a faithful character, \eqref{eq:y-one-full} has exponent at most
 $\gamma_5<1$, up to a factor linear in $r$. For all $J$ the sum is at
 most $C(1+r)2^r$, using $a_I\leq r/4$ in~\eqref{eq:repeated-a}.
 Lemma~\ref{lem:complete-binary-rank-tail}(ii) with $\epsilon=1/200$ bounds
-the number of exceptional $J$ by $2^{r^2/16-r^2/40000+O(r^{3/2})}$.
+the number of exceptional $J$ by $2^{r^2/16-r^2/40000+\mathcal{O}(r^{3/2})}$.
 Distinguishing an orbit, with $n=r+8$ and $|N(Y)|=384$, the exceptional
 $J$ contribute a quadratic-exponentially small error term, and the other
 $J$ contribute exponentially small coefficients by

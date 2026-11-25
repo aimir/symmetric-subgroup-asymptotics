@@ -13,7 +13,7 @@ $C_3$ or $A_4$. Put $n=r+3c+4t$.
 Uniformly for $r,c\geq0$ and $t\geq1$,
 \begin{equation}\label{eq:macro-a4}
  \log(s_{r,c,t})\leq\frac{n^2}{16}-\frac{43t^2}{450}
-                         +O(r^{3/2}+t+\log(c+2)).
+                         +\mathcal{O}(r^{3/2}+t+\log(c+2)).
 \end{equation}
 Consequently, for large $n$ the normalized number of subgroups of $S_n$
 with $t\geq n/1000$ orbits with the natural action of $A_4$ is at most
@@ -107,7 +107,7 @@ The coordinates outside $S$ have $\alpha=0$, by the remark above, and
 contribute at most $2^{u^2/2+4u}$. So for fixed $C_T$ the count is at
 most
 \[
- 2^{rs/2+(s^2+u^2)/2+(\log_2(3))qa+O(t)}.
+ 2^{rs/2+(s^2+u^2)/2+(\log_2(3))qa+\mathcal{O}(t)}.
 \]
 For each $S$, the number of possible $C_T$ of dimension $s+a$ is at most
 $\gauss ua3$: pass to the quotient by the span of the $e_i$, $i\in S$, and
@@ -121,7 +121,7 @@ $\binom ts$ choices of $S$. Defining
 and $\lambda=\log_2(3)$, the number of subgroups with projection $J$ is at
 most
 \begin{equation}\label{eq:a4-joint-fibre}
- 2^{\max_{s+u=t}\{rs/2+(s^2+u^2)/2+\lambda J_*(q,u)\}+O(t)}.
+ 2^{\max_{s+u=t}\{rs/2+(s^2+u^2)/2+\lambda J_*(q,u)\}+\mathcal{O}(t)}.
 \end{equation}
 This includes the choices of $L$, $W$ and the cocycle.
 
@@ -141,7 +141,7 @@ Now add the $c$ factors $C_3$. Let $X$ be the projection of the subgroup
 to $S_r\times A_4^t$. Since $V^t$ is a $2$-group, $d_3(X)=d_3(L)\leq
 P=2r/9+t$, and the number of subgroups of $X\times C_3^c$ that project
 onto $X$ and onto each factor $C_3$ is at most
-$2^{\lambda J_*(P,c)+O(\log(c+2))}$. Adding these factors increases
+$2^{\lambda J_*(P,c)+\mathcal{O}(\log(c+2))}$. Adding these factors increases
 $n^2/16$ by $3rc/8+3tc/2+9c^2/16$. If $c\leq P$, the difference is
 \[
  (3/8-2\lambda/9)rc+(3/2-\lambda)tc+9c^2/16
@@ -149,7 +149,7 @@ $n^2/16$ by $3rc/8+3tc/2+9c^2/16$. If $c\leq P$, the difference is
 \]
 If $c\geq P$, the difference increases in $c$ and at $c=P$ is
 $P[(1/2-2\lambda/9)r+(33/16-\lambda)t]>0$.
-Summing over $J$ uses $s_r\leq2^{r^2/16+O(r^{3/2})}$,
+Summing over $J$ uses $s_r\leq2^{r^2/16+\mathcal{O}(r^{3/2})}$,
 from~\eqref{M-eq:coarse}, once. Since $\delta_0-1/225>43/450$, this
 proves~\eqref{eq:macro-a4}.
 
@@ -157,7 +157,7 @@ A subgroup of $S_n$ determines its orbits with the natural actions of
 $C_3$ and $A_4$, and choosing these orbits and the actions on them gives
 the factor $n!/(r!\,6^cc!\,24^tt!)$ of~\eqref{M-eq:weights}. Since $J$ has
 no such orbits, each subgroup is counted once. Dividing by $s_n^*$ costs
-$O(n\log(n+2))$ beyond the term $n^2/16$. For $t\geq n/1000$ the term
-$-43t^2/450$ dominates this, the error $O(n^{3/2})$ and the factor $O(n^2)$
+$\mathcal{O}(n\log(n+2))$ beyond the term $n^2/16$. For $t\geq n/1000$ the term
+$-43t^2/450$ dominates this, the error $\mathcal{O}(n^{3/2})$ and the factor $\mathcal{O}(n^2)$
 for the values of $(c,t)$, which proves the second statement.
 \end{proof}

@@ -634,7 +634,7 @@ $0\leq j\leq R$, $0\leq\ell\leq R/2$ and the possible $p$, of
    +\sum_i p_i\{\ell(\alpha_i+\beta_i)
                        +\alpha_i\max(j-2\ell,0)\},
 \end{equation}
-plus $O((R+T)\log(R+T+2))$.
+plus $\mathcal{O}((R+T)\log(R+T+2))$.
 \end{lemma}
 \begin{proof}
 Let $H$ be the projection of the subgroup onto $\boldsymbol G$.
@@ -668,9 +668,9 @@ The domination of rows gives the last term of~\eqref{eq:carrier-E}.
 Finally, use $\gauss c\ell2\leq\varphi^{-1}2^{\ell(c-\ell)}$.
 
 Each factor has a bounded number of normal subgroups, so there are at
-most $2^{O(T)}$ choices of all the Goursat kernels. The polynomial factors
-in~\eqref{eq:carrier-epi} contribute $O(T\log(T+2))$, and $72^\ell$, the
-constants and the sum over $(j,\ell)$ contribute $O(R+\log(R+2))$.
+most $2^{\mathcal{O}(T)}$ choices of all the Goursat kernels. The polynomial factors
+in~\eqref{eq:carrier-epi} contribute $\mathcal{O}(T\log(T+2))$, and $72^\ell$, the
+constants and the sum over $(j,\ell)$ contribute $\mathcal{O}(R+\log(R+2))$.
 \end{proof}
 
 \begin{theorem}[Products of exceptional actions]\label{thm:carrier-cross}
@@ -679,7 +679,7 @@ weight $T\geq1$,
 \begin{equation}\label{eq:carrier-cross}
  \log(\operatorname{SD}(D,\boldsymbol G))
  \leq\frac{(R+4T)^2}{4}-\frac{25}{82}RT-\frac{29}{164}T^2
-           +O((R+T)\log(R+T+2)).
+           +\mathcal{O}((R+T)\log(R+T+2)).
 \end{equation}
 The sum over these products of the weights~\eqref{M-eq:weights} is
 \begin{equation}\label{eq:carrier-colours}
@@ -731,7 +731,7 @@ For any finite $2$-group $B$ of order $2^u$,
                  \operatorname{SD}(D,C_2^k,B),\\
  \log(|\operatorname{Sub}(C_2^R\times C_4^a\times B)|)
  &\leq\frac{u^2+(R+a+u)^2+a^2}{4}
-       +O((a+u)\log(a+u+2)+\log(R+2)).\label{eq:Hall-mixture}
+       +\mathcal{O}((a+u)\log(a+u+2)+\log(R+2)).\label{eq:Hall-mixture}
 \end{align}
 In the first inequality $B$ may be a product, with projection onto each
 factor required.
@@ -790,7 +790,7 @@ stronger explicit bound
        2^{((R+a+u)^2+a^2)/4}.
 \end{equation}
 The logarithm of the prefactor is
-$O((a+u)\log(a+u+2)+\log(R+2))$, uniformly also when $a=u=0$.
+$\mathcal{O}((a+u)\log(a+u+2)+\log(R+2))$, uniformly also when $a=u=0$.
 Adding the nonnegative $u^2/4$ recovers \eqref{eq:Hall-mixture}
 with the stated constants.
 \end{proof}
@@ -803,9 +803,9 @@ parameters $(R,a,T)$ and a noncritical orbit, the following bounds hold
 uniformly:
 \begin{align}\label{eq:proved-mixture-envelopes}
  T\leq a/140,\ a\geq1:&\quad
- 2^{-aN/25+O(a\log(N+2))},\notag\\
+ 2^{-aN/25+\mathcal{O}(a\log(N+2))},\notag\\
  T>a/140:&\quad
- 2^{-(29/656)TN+O(N\log(N+2))}.
+ 2^{-(29/656)TN+\mathcal{O}(N\log(N+2))}.
 \end{align}
 \end{theorem}
 \begin{proof}
@@ -817,8 +817,8 @@ applied with critical rank $R+2a$, gives
  \begin{aligned}
  \log(\operatorname{SD}(D,C_4^a,B))
  &\leq N^2/4-\frac{25}{82}(R+2a)T-\frac{29}{164}T^2
-                  +O(N\log(N+2))\\
- &\leq N^2/4-\frac{29}{656}TN+O(N\log(N+2)).
+                  +\mathcal{O}(N\log(N+2))\\
+ &\leq N^2/4-\frac{29}{656}TN+\mathcal{O}(N\log(N+2)).
  \end{aligned}
 \]
 The weights of the profiles of noncritical orbits have a bounded sum. If
@@ -841,7 +841,7 @@ Proposition~\ref{prop:terminal-bound}, with the nonnegative $\delta$
 and $d/2$ dropped, gives
 \[
  N_D(H)\leq X_R(d(H))
- 2^{h_R(a+u+\log(72))+O(\log(R+2))},\qquad
+ 2^{h_R(a+u+\log(72))+\mathcal{O}(\log(R+2))},\qquad
  h_R(x)=\max_{0\leq\ell\leq R/2}(x\ell-3\ell^2/4)\leq x^2/3.
 \]
 The graph identity
@@ -855,8 +855,8 @@ $N_0^2/4$ leaves
 \]
 If $T\leq a/140$, then $u\leq a/20$, so this is at least
 $(19/40)aR+(17/160)a^2\geq aN_0/20\geq aN/25$;
-here $N\leq71N_0/70$. The fixed $\log(72)$ correction costs $O(a+1)$,
-and all profile and coefficient costs are $O(a\log(N+2))$.
+here $N\leq71N_0/70$. The fixed $\log(72)$ correction costs $\mathcal{O}(a+1)$,
+and all profile and coefficient costs are $\mathcal{O}(a\log(N+2))$.
 This proves the first bound, including the case $T=0$.
 
 Let $C=2a+4T$, half the number of points in noncritical orbits. The
@@ -892,7 +892,7 @@ with their weights as above. The logarithm of the normalized number for
 this $C$ is at most
 \[
  -\frac N2+\frac12+\frac{211}{192}C^2+\frac{14}{3}C+\frac{49}{3}
-   +C\log(2N)+O(\log(N+2)).
+   +C\log(2N)+\mathcal{O}(\log(N+2)).
 \]
 For $C\leq\sqrt N/4$ the quadratic terms leave at most $-1325N/3072$,
 and the remaining error is uniformly $o(N)$. So this range, including the

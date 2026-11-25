@@ -58,7 +58,7 @@ orbits of $H'$ make up the image of each replaced orbit, the
 identification of the points of each replaced orbit with those of the
 corresponding $P_i$, and the choice of $U_i$, $N_i$, $P_i$, $\alpha_i$ and
 $\beta_i$ from the finite lists. Indeed, these data determine $\alpha$ and
-$\beta$, and~\eqref{eq:transport-inverse} recovers $H$. There are $O(b)$
+$\beta$, and~\eqref{eq:transport-inverse} recovers $H$. There are $\mathcal{O}(b)$
 replaced orbits, each described by a bounded number of points and labels
 from the finite lists; allowing $n+2$ values for each gives at most
 $(n+2)^{Kb}$ possibilities. The bound counts subgroups of $S_n$, not
@@ -87,9 +87,9 @@ Suppose that, for each profile $(R,a,T)$, the normalized number of
 subgroups $H'$ with that profile and a noncritical orbit is at most
 \begin{align}\label{eq:mixture-envelopes}
  T\leq a/140,\quad a\geq1:\quad&
- 2^{-aN/25+O(a\log(N+2))},\notag\\
+ 2^{-aN/25+\mathcal{O}(a\log(N+2))},\notag\\
  T>a/140:\quad&
- 2^{-(29/656)TN+O(N\log(N+2))}.
+ 2^{-(29/656)TN+\mathcal{O}(N\log(N+2))}.
 \end{align}
 Under the assumptions of Proposition~\ref{prop:decoration}, and
 with~\eqref{eq:support-transport}, the subgroups $H\leq S_{2N}$ with a
@@ -101,14 +101,14 @@ First, consider $0<C_{\rm new}\leq\sqrt N/4$. Theorem~\ref{thm:small-support}
 bounds the normalized number of these $H'$ by $2^{-N/4}$ for large $N$. By
 \eqref{eq:support-transport}, $C_{\rm old}\leq C_{\rm new}/\delta$, so the
 factor from Proposition~\ref{prop:decoration} is only
-$2^{O_\delta(\sqrt N\log(N+2))}$, and this range contributes an
+$2^{\mathcal{O}_\delta(\sqrt N\log(N+2))}$, and this range contributes an
 exponentially small amount. In the remaining range $C_{\rm new}>\sqrt
 N/4$, and after summing over $C_{\rm old}$ the factor from
-Proposition~\ref{prop:decoration} is $2^{O_\delta(C_{\rm new}\log(N+2))}$.
+Proposition~\ref{prop:decoration} is $2^{\mathcal{O}_\delta(C_{\rm new}\log(N+2))}$.
 
 If $T\leq a/140$, then $C_{\rm new}<3a$, so this factor is
-$2^{O(a\log(N+2))}$, and the first bound in~\eqref{eq:mixture-envelopes}
-gives $2^{-aN/25+O(a\log(N+2))}\leq2^{-N/26}$ for large $N$, since
+$2^{\mathcal{O}(a\log(N+2))}$, and the first bound in~\eqref{eq:mixture-envelopes}
+gives $2^{-aN/25+\mathcal{O}(a\log(N+2))}\leq2^{-N/26}$ for large $N$, since
 $a\geq1$. If $T>a/140$, then $C_{\rm new}<284T$, so $T>\sqrt N/1136$. The
 term $(29/656)TN$ in the second bound is then at least of order $N^{3/2}$
 and absorbs both its error term and the factor from
