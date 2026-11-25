@@ -22,6 +22,7 @@ $j$-dimensional subspace. Each factor of the product is at least
 $2^{m-j}$, so $\gauss mj2\geq2^{j(m-j)}$, and taking $j=\lfloor m/2\rfloor$
 shows that $E$ alone has at least $2^{\lfloor m^2/4\rfloor}=2^{n^2/16-\mathcal{O}(n)}$
 subgroups.
+
 Pyber~\cite{Pyber1993} proved that
 $s_n\leq2^{(\frac16\log_2(24)+o(1))n^2}$, and conjectured that
 $s_n=2^{(1+o(1))n^2/16}$. Recently, Roney-Dougal and
@@ -45,7 +46,7 @@ random subgroup, and Corollary~\ref{cor:order} answers the second
 question of Erd\H{o}s and Tur\'an: the logarithm of the order of a
 random subgroup is asymptotically normal.
 
-\subsection{The main result}
+\subsection{The main result}\label{subsec:main}
 Each of the four transitive permutation groups $U\leq S_k$ in
 Table~\ref{tab:critical}, of degree $k$, has a quotient isomorphic to
 $\F_2^{k/2}$. Here $V_4$ acts regularly, $D_8$ acts on the four vertices of a square, and
@@ -99,7 +100,7 @@ structures gives
 \]
 Thus $b_{2j}=(2j)!\,c_j$, where the rational numbers $c_j$ are defined by
 \begin{equation}\label{eq:normalization}
- \sum_{j=0}^\infty c_jx^j=\exp\Bigl(\frac x2+\frac{x^2}6+\frac{x^4}{384}\Bigr),
+ \sum_{j=0}^\infty c_jx^j=\exp\Bigl(\frac x2+\frac{x^2}6+\frac{x^4}{384}\Bigr).
 \end{equation}
 For odd $n=2m+1$, the orbit of odd length is
 either a fixed point, which can be chosen in $n$ ways, or an orbit of
@@ -134,7 +135,7 @@ is therefore asymptotically close to
 \[
  s_n^*=g_m\,b_n=\begin{cases}
  n!\,g_m\,c_m,&n=2m,\\[2pt]
- n!\,g_m\,\bigl(c_m+\tfrac16c_{m-1}\bigr),&n=2m+1,
+ n!\,g_m\,\bigl(c_m+\tfrac16c_{m-1}\bigr),&n=2m+1.
  \end{cases}
 \]
 Section~\ref{sec:critical} makes this precise.
@@ -192,10 +193,8 @@ subgroup of index $2$.
 Every $2$-group is nilpotent, so $H$ is nilpotent with probability
 tending to $1$ along the even integers, and with probability tending to
 $0$ along the odd integers. This answers the question of Roney-Dougal
-and Tracey. A group that is not nilpotent
-has no nilpotency class, but for odd $n$ a random subgroup is close to
-nilpotent: apart from an exponentially small proportion, the subgroups
-that are not nilpotent are the semidirect products $A_3\rtimes P$ for
+and Tracey. For odd $n$, apart from an exponentially small proportion,
+the subgroups that are not nilpotent are the semidirect products $A_3\rtimes P$ for
 some $2$-group $P$, acting on $A_3$ by inversion through a quotient of
 order $2$.
 
@@ -216,10 +215,12 @@ $|H|=2^{d_2(H)}|Z(H)|$. Moreover,
 \]
 \end{corollary}
 
-Erd\H{o}s and Tur\'an~\cite{ErdosTuran1967} proved that the logarithm of
-the order of a random permutation in $S_n$ is asymptotically normal, with
-mean $\frac12\ln(n)^2$ and variance $\frac13\ln(n)^3$. The answer to their
-question for subgroups is again a normal law.
+Erd\H{o}s and Tur\'an asked whether there is a statistical theorem on
+the orders of the subgroups of $S_n$. For permutations, they proved that
+the logarithm of the order of a random permutation in $S_n$ is
+asymptotically normal, with mean $\frac12\ln(n)^2$ and variance
+$\frac13\ln(n)^3$~\cite{ErdosTuran1967}. The next corollary shows that
+the answer for subgroups is again a normal law.
 
 \begin{corollary}\label{cor:order}
 Put $\gamma_n=-2/3$ if $n$ is even and $\gamma_n=\log_2(3)-31/24$ if $n$
@@ -258,70 +259,78 @@ a normal subgroup $N$ of $U$ and an epimorphism from $J$ onto $U/N$, so
 \]
 In particular, $\sigma(J,U)$ is the number of subgroups of $S_n$ with
 given $O$, $U$, and $J$.
-Hence, the number of subgroups of $S_n$ with an orbit of length $k$ on
-which they act as a conjugate of $U$ is at most
+
+Now fix $k$ and a transitive group $U\leq S_k$, and consider the
+subgroups of $S_n$ with at least one orbit of length $k$ on which they
+act as a conjugate of $U$. To bound their number, we count the pairs
+$(H,O)$, where $O$ is such an orbit of $H$, so that each subgroup is
+counted once for each of these orbits. There are $\binom nk$ choices
+for $O$, and $k!/|N_{S_k}(U)|$ choices for the action of $H$ on $O$, the
+number of conjugates of $U$ in $S_k$. Hence, the number of these
+subgroups is at most
 \begin{equation}\label{eq:intro-one-orbit}
  \frac{n!}{r!\,|N_{S_k}(U)|}\sum_{J\leq S_r}\sigma(J,U).
 \end{equation}
-When $k$ is even, $s_n^*$ is larger than $(n!/r!)\,s_r^*$ by a factor of
-about $2^{kr/8}$ (Lemma~\ref{lem:omega}). So the subgroups with an orbit
-with action $U$ are negligible if $\sigma(J,U)$ is much smaller than
-$2^{kr/8}$ for most groups $J\leq S_r$, and the other groups $J$ are
-rare.
+The sum has one term for each of the $s_r$ subgroups of $S_r$, and by
+induction on $n$, we may assume that $s_r$ is close to $s_r^*$. Moreover,
+$s_n^*$ is larger than $(n!/r!)\,s_r^*$ by a factor of at least about
+$2^{\lfloor k/2\rfloor r/4}$, which is $2^{kr/8}$ when $k$ is even
+(Lemma~\ref{lem:omega}). Therefore, the subgroups with an orbit with
+action $U$ are negligible if $\sigma(J,U)$ is much smaller than
+$2^{\lfloor k/2\rfloor r/4}$ for most groups $J\leq S_r$, as long as the
+exceptional groups $J$ are rare enough and do not have too large
+$\sigma(J,U)$.
 
-Consider first the quotients $U/N$ that are elementary abelian
+We start by considering the quotients $U/N$ that are elementary abelian
 $2$-groups. If $U/N\cong\F_2^d$, then
 $|\Epi(J,U/N)|\leq|\Hom(J,\F_2^d)|=2^{d\cdot d_2(J)}$, and $d\leq d_2(U)$.
 Heuristically, a random subgroup $J$ of $S_r$ is critical, and then
 $d_2(J)$ is about $r/4$, as Corollary~\ref{cor:structure} makes precise
-for even $r$. So these quotients contribute about $2^{d_2(U)r/4}$ to
-$\sigma(J,U)$, and an orbit with action $U$ costs a factor of about
+for even $r$. Thus, these quotients contribute at most about
+$2^{r\cdot d_2(U)/4}$ to $\sigma(J,U)$, and an orbit with action $U$
+costs a factor of at least about
 \[
- 2^{(d_2(U)/4-k/8)r}.
+ 2^{(\lfloor k/2\rfloor-d_2(U))r/4}.
 \]
 By the theorem of Kov\'acs and Praeger~\cite{KovacsPraeger1989},
-$d_2(U)\leq k/2$. Equality holds for the critical actions, so a critical
-orbit costs nothing, which is why the critical subgroups make up the main
-term. Every other transitive action of even degree has
-$d_2(U)\leq k/2-1$ (Lemma~\ref{S-lem:permutation-terminal-parameters}),
-so an orbit with such an action costs a factor of at most about
-$2^{-r/4}$. Among the orbits of odd length, an orbit with action $S_3$
-behaves like an orbit of length two, since $S_3/A_3\cong C_2$. A
-critical subgroup has at most one fixed point or orbit with action
-$S_3$, and two or more of them cost an exponentially small factor.
+$d_2(U)\leq k/2$, and so $d_2(U)\leq\lfloor k/2\rfloor$. For even $k$,
+equality holds precisely for the four critical actions described above
+(Lemma~\ref{S-lem:permutation-terminal-parameters}). So a critical orbit
+costs nothing, which is why the critical subgroups make up the main
+term, and an orbit with any other transitive action of even degree costs
+a factor of at least about $2^{r/4}$.
+
+Among the orbits of odd length, fixed points and orbits with action $S_3$
+also have $d_2(U)=\lfloor k/2\rfloor$, so they cost nothing in this
+heuristic: an orbit with action $S_3$ behaves like an orbit of length
+two, since $S_3/A_3\cong C_2$, and a fixed point behaves like no orbit at
+all. But each of them uses one point more than the orbit it behaves
+like. If the other orbits of a subgroup are critical, the quotients of
+its orbit actions form a vector space as in
+Section~\ref{subsec:main}, and two such orbits, or three if $n$ is odd,
+make its dimension at most $m-1$ instead of $m=\lfloor n/2\rfloor$.
+Since $g_{m-1}$ is smaller than $g_m$ by a factor of about $2^{m/2}$,
+these orbits cost a factor of about $2^{n/4}$. This is why a critical subgroup has at most one of
+them.
 
 Two things stand between this heuristic and a proof. First, $U$ can have
 quotients other than elementary abelian $2$-groups, and the epimorphisms
 from $J$ onto them must be bounded as well, for every transitive group
 $U$ and every normal subgroup $N$ of $U$. This is the case analysis of
 Sections~\ref{sec:classes}--\ref{sec:small-orbits} and of the
-supplement. Many actions have blocks of size two: their orbit can be
-divided into pairs of points such that every element of $U$ maps each
-pair to a pair. The elements of $U$ that fix every pair, possibly
-swapping its two points, form a subspace of $\F_2^{k/2}$, with one
-coordinate for each pair, and $U$ permutes the coordinates and preserves
-this subspace. The quotients of $U$ are built from the invariant
-subspaces of this vector space and their quotients, and bounds for these
-give the required estimates. The transitive $2$-groups need the most
-care. For a few of them, such as the regular action of $C_4$, the margin
-is too small to treat one orbit at a time, and
-Section~\ref{sec:binary} counts these orbits together with the critical
-orbits.
+supplement. Transitive $2$-groups need the most care. For a few of them,
+such as the regular action of $C_4$, the margin is too small to treat one
+orbit at a time, and Section~\ref{sec:binary} counts these orbits
+together with the critical orbits.
 
 Second, $d_2(J)$ is not always close to $r/4$. For example, the group
 $J$ generated by $\lfloor r/2\rfloor$ disjoint transpositions has
-$d_2(J)=\lfloor r/2\rfloor$, and if $d_2(U)>k/4$, then $J$ has far more
-than $2^{kr/8}$ epimorphisms onto $\F_2^{d_2(U)}$. Such groups $J$ are
-rare, and a moment bound shows that they do not matter. The groups $J$
-with many epimorphisms onto quotients of $U$ have many homomorphisms to
-some fixed group $R$. If $R$ acts faithfully on $v$ points, then $q$
-homomorphisms from the same group $J$ to $R$ can be encoded as a single
-subgroup of $S_{r+qv}$, so the $q$th moment of their number, summed over
-all $J\leq S_r$, is at most $s_{r+qv}$. Together with the upper bound of
-Roney-Dougal and Tracey for $s_n$, this shows that the groups $J$ with
-many such homomorphisms are negligible, provided that $v$ is
-sufficiently smaller than $k$. Section~\ref{sec:one-orbit} carries this
-out once, for all actions.
+$d_2(J)=\lfloor r/2\rfloor$, and if $k$ is even and $d_2(U)>k/4$, then
+$J$ has far more than $2^{kr/8}$ epimorphisms onto $\F_2^{d_2(U)}$.
+Fortunately, such groups $J$ are rare, and Section~\ref{sec:one-orbit}
+shows, once for all actions, that their total contribution is
+negligible, using a moment bound and the upper bound~\eqref{eq:coarse}
+of Roney-Dougal and Tracey.
 
 Finally, the sum in~\eqref{eq:intro-one-orbit} runs over all subgroups
 $J$ of $S_r$, not only the critical ones. So these estimates bound the
