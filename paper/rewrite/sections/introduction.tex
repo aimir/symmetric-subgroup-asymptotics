@@ -35,7 +35,7 @@ constant $\gamma$.
 
 We determine $s_n$ up to a multiplicative $1+\mathcal{O}(2^{-cn})$ factor
 (Theorem~\ref{thm:main}), which answers the first question of Erd\H{o}s
-and Tur\'an. In particular,
+and Tur\'an. In particular, we prove that
 $\log_2(s_n)=n^2/16+\tfrac78n\log_2(n)+\mathcal{O}(n)$, which answers the question
 of Roney-Dougal and Tracey. Corollaries~\ref{cor:random}
 and~\ref{cor:nilpotent} answer two further questions of theirs, on the
@@ -48,8 +48,7 @@ random subgroup is asymptotically normal.
 \subsection{The main result}
 Each of the four transitive permutation groups $U\leq S_k$ in
 Table~\ref{tab:critical}, of degree $k$, has a quotient isomorphic to
-$\F_2^{k/2}$. Here $V_4$ acts regularly, that is, on itself by
-translation, $D_8$ acts on the four vertices of a square, and
+$\F_2^{k/2}$. Here $V_4$ acts regularly, $D_8$ acts on the four vertices of a square, and
 $2^{1+4}_+$ is the extraspecial group of order $32$ and plus type, in
 its faithful transitive action on eight points. We call these four
 actions \emph{critical}.
@@ -87,8 +86,8 @@ critical subgroups. First, choose the orbits and the action on each
 orbit. A critical action $U\leq S_k$ can be realized on $k$ given points
 in $k!/|N_{S_k}(U)|$ ways, the number of subgroups of $S_k$ conjugate
 to $U$. This number is $1$ for $C_2$ and $V_4$, $3$ for $D_8$, and
-$8!/384=105$ for $2^{1+4}_+$, so there are $1$, $1+3=4$, and $105$
-critical actions on $2$, $4$, and $8$ given points.
+$8!/384=105$ for $2^{1+4}_+$, so there is one critical action on $2$
+points, $1+3=4$ critical actions on $4$ points, and $105$ on $8$ points.
 
 Let $b_n$ be the number of ways to partition $\{1,\ldots,n\}$ into
 orbits and to choose an action on each orbit as in the definition of a
@@ -102,10 +101,11 @@ Thus $b_{2j}=(2j)!\,c_j$, where the rational numbers $c_j$ are defined by
 \begin{equation}\label{eq:normalization}
  \sum_{j=0}^\infty c_jx^j=\exp\Bigl(\frac x2+\frac{x^2}6+\frac{x^4}{384}\Bigr),
 \end{equation}
-and we put $c_{-1}=0$. For odd $n=2m+1$, the orbit of odd length is
+For odd $n=2m+1$, the orbit of odd length is
 either a fixed point, which can be chosen in $n$ ways, or an orbit of
 length three, which can be chosen in $\binom n3$ ways. Hence,
-$b_n=n\,b_{2m}+\binom n3b_{2m-2}=n!\,(c_m+\tfrac16c_{m-1})$.
+$b_n=n\,b_{2m}+\binom n3b_{2m-2}=n!\,(c_m+\tfrac16c_{m-1})$, where we
+put $c_{-1}=0$.
 
 Now fix the orbits and the actions $U_1,U_2,\ldots$ on them, where
 $U_i$ has degree $k_i$. The quotients $\F_2^{k_i/2}$ of the critical
@@ -163,39 +163,41 @@ has the larger relative error $\mathcal{O}(n^{-1/2})$, but it only uses elementa
 functions of $n$, and it gives the estimate for $\log_2(s_n)$ above.
 
 \subsection{Random subgroups}
-Roney-Dougal and Tracey also disproved a conjecture of Kantor, that a
-random subgroup of $S_n$, chosen uniformly among all $s_n$ subgroups, is
-nilpotent with probability tending to $1$: they showed that this
-probability is bounded away from $1$ when $n\equiv3\pmod4$. They asked
-whether it can even tend to $0$, and whether there is a constant $C$
-such that, with probability tending to $1$, a random subgroup of $S_n$
-has no orbit of length greater than $C$. The next two corollaries answer
-both questions. In this subsection, $H$ is a random subgroup of $S_n$,
-chosen uniformly among all $s_n$ subgroups, and $c>0$ is a constant.
-Section~\ref{sec:random} proves the four corollaries.
+In this subsection, $H$ is a random subgroup of $S_n$, chosen uniformly
+among all $s_n$ subgroups, and $c>0$ is a constant.
+
+Roney-Dougal and Tracey asked whether there is a constant $C$ such that,
+with probability tending to $1$, a random subgroup of $S_n$ has no orbit
+of length greater than $C$. The next corollary shows that $C=8$ works and
+cannot be lowered.
 
 \begin{corollary}\label{cor:random}
 With probability $1-\mathcal{O}(2^{-cn})$, every orbit of $H$ has length at most
 $8$, and some orbit of $H$ has length $8$.
 \end{corollary}
 
-So the constant $C=8$ works and cannot be lowered.
+Roney-Dougal and Tracey also disproved a conjecture of Kantor, that $H$
+is nilpotent with probability tending to $1$: they showed that this
+probability is bounded away from $1$ when $n\equiv3\pmod4$. They asked
+whether it can even tend to $0$.
 
 \begin{corollary}\label{cor:nilpotent}
-If $n$ is even, then $H$ is a $2$-group, and therefore nilpotent, with
-probability $1-\mathcal{O}(2^{-cn})$. If $n$ is odd, then $H$ is nilpotent with
-probability $6(48n)^{-1/4}\bigl(1+\mathcal{O}(n^{-1/4})\bigr)$, and with probability
+If $n$ is even, then $H$ is a $2$-group with probability
+$1-\mathcal{O}(2^{-cn})$. If $n$ is odd, then $H$ is nilpotent with
+probability $6\cdot(48n)^{-1/4}\bigl(1+\mathcal{O}(n^{-1/4})\bigr)$, and with probability
 $1-\mathcal{O}(2^{-cn})$ it is either a $2$-group or has a nilpotent normal
 subgroup of index $2$.
 \end{corollary}
 
-So the probability that $H$ is nilpotent does not tend to $0$, but it
-does tend to $0$ along the odd integers. A group that is not nilpotent
+Every $2$-group is nilpotent, so $H$ is nilpotent with probability
+tending to $1$ along the even integers, and with probability tending to
+$0$ along the odd integers. This answers the question of Roney-Dougal
+and Tracey. A group that is not nilpotent
 has no nilpotency class, but for odd $n$ a random subgroup is close to
 nilpotent: apart from an exponentially small proportion, the subgroups
-that are not nilpotent are the semidirect products $A_3\rtimes P$ of
-the alternating group on an orbit of length three by a $2$-group $P$,
-which acts on $A_3$ by inversion through a quotient of order two.
+that are not nilpotent are the semidirect products $A_3\rtimes P$ for
+some $2$-group $P$, acting on $A_3$ by inversion through a quotient of
+order $2$.
 
 Since almost all subgroups are critical, a random subgroup has a simple
 structure. Write $d_2(H)$ for the rank of the largest elementary abelian
@@ -234,6 +236,8 @@ distribution to a standard normal random variable.
 The constant $\gamma_n$ depends on the parity of $n$ because, for odd
 $n$, almost every subgroup has an orbit of length three with action
 $S_3$, by Corollary~\ref{cor:nilpotent}.
+Section~\ref{sec:random} proves
+Corollaries~\ref{cor:random}--\ref{cor:order}.
 
 \subsection{The idea of the proof}\label{subsec:idea}
 Section~\ref{sec:critical} proves Theorem~\ref{thm:critical-intro} by
@@ -243,14 +247,17 @@ upper bound for the number of noncritical subgroups.
 
 Let $H$ be a subgroup of $S_n$. Choose an orbit $O$ of $H$, of length
 $k$, on which $H$ acts as a transitive group $U\leq S_k$, and let
-$J\leq S_r$ be the action of $H$ on the other $r=n-k$ points. By
-Goursat's lemma~\cite{Goursat1889}, $H$ is determined by a normal
-subgroup $N$ of $U$ and an epimorphism from $J$ onto $U/N$. So the
-number of subgroups of $S_n$ with given $O$, $U$, and $J$ is the number of
-subdirect products of $J\times U$,
+$J\leq S_r$ be the action of $H$ on the other $r=n-k$ points. Then $H$ is a
+subdirect product of $J\times U$, that is, a subgroup of $J\times U$
+that projects onto both factors. For finite groups $J$ and $U$, write
+$\sigma(J,U)$ for the number of subdirect products of $J\times U$. By
+Goursat's lemma~\cite{Goursat1889}, a subdirect product is determined by
+a normal subgroup $N$ of $U$ and an epimorphism from $J$ onto $U/N$, so
 \[
  \sigma(J,U)=\sum_{N\lhd U}|\Epi(J,U/N)|.
 \]
+In particular, $\sigma(J,U)$ is the number of subgroups of $S_n$ with
+given $O$, $U$, and $J$.
 Hence, the number of subgroups of $S_n$ with an orbit of length $k$ on
 which they act as a conjugate of $U$ is at most
 \begin{equation}\label{eq:intro-one-orbit}
@@ -264,7 +271,7 @@ rare.
 
 Consider first the quotients $U/N$ that are elementary abelian
 $2$-groups. If $U/N\cong\F_2^d$, then
-$|\Epi(J,U/N)|\leq|\Hom(J,\F_2^d)|=2^{d\,d_2(J)}$, and $d\leq d_2(U)$.
+$|\Epi(J,U/N)|\leq|\Hom(J,\F_2^d)|=2^{d\cdot d_2(J)}$, and $d\leq d_2(U)$.
 Heuristically, a random subgroup $J$ of $S_r$ is critical, and then
 $d_2(J)$ is about $r/4$, as Corollary~\ref{cor:structure} makes precise
 for even $r$. So these quotients contribute about $2^{d_2(U)r/4}$ to
@@ -328,7 +335,7 @@ Theorem~\ref{thm:almost-all-critical} by induction on $n$.
 Theorem~\ref{thm:main} and the two formulas of Section~\ref{sec:analysis}
 have been proved in the proof assistant Lean~4~\cite{Lean4}, using the
 mathlib library~\cite{Mathlib2020}. The formal proof takes seven
-published results as hypotheses. The formal proof and the precise
+results from the literature as hypotheses. The formal proof and the precise
 statements of its hypotheses are available at
 \url{https://github.com/aimir/symmetric-subgroup-asymptotics}.
 
@@ -350,7 +357,7 @@ $2$-groups, actions that are $2$-groups, and orbits of length three and
 four together with fixed points. Section~\ref{sec:analysis} proves the
 two approximations of $s_n^*$, and Section~\ref{sec:random} proves
 Corollaries~\ref{cor:random}--\ref{cor:order} on random subgroups.
-Appendix~\ref{sec:certificates} describes the computer checks.
+Appendix~\ref{sec:certificates} describes the finite computer checks.
 
 The accompanying supplement contains the detailed case analyses behind
 Sections~\ref{sec:nonbinary-alphabet}--\ref{sec:small-orbits}: the
