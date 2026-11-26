@@ -279,8 +279,8 @@ and the number of subgroups is at most this.
 The sum has one term for each of the $s_r$ subgroups of $S_r$, and by
 induction on $n$, we may assume that $s_r$ is close to $s_r^*$. By the
 formula for $s_n^*$, the ratio of $s_n^*$ to $(n!/r!)\,s_r^*$ is
-$g_m/g_{\lfloor r/2\rfloor}$, up to a factor of $n^{\mathcal{O}(k)}$. In
-this subsection, we ignore factors of $n^{\mathcal{O}(k)}$.
+$g_m/g_{\lfloor r/2\rfloor}$, up to a factor of $n^{\mathcal{O}(k)}$. We
+freely ignore such factors.
 Removing the $k$ points of $O$ lowers the dimension of the vector space
 $V$ from $m=\lfloor n/2\rfloor$ to $\lfloor r/2\rfloor$, that is, by
 $k/2$ if $k$ is even, and by $(k-1)/2$ or $(k+1)/2$ if $k$ is odd,
@@ -299,43 +299,54 @@ $|\Epi(J,U/N)|\leq|\Hom(J,\F_2^d)|=2^{d\cdot d_2(J)}$, and $d\leq d_2(U)$.
 Heuristically, a random subgroup $J$ of $S_r$ is critical, and then
 $d_2(J)$ is about $r/4$, as Corollary~\ref{cor:structure} makes precise
 for even $r$. Thus, these quotients contribute at most about
-$2^{r\cdot d_2(U)/4}$ to $\sigma(J,U)$, and an orbit with action $U$
-costs a factor of at least
+$2^{r\cdot d_2(U)/4}$ to $\sigma(J,U)$. Since $s_n^*$ is larger than
+$(n!/r!)\,s_r^*$ by a factor of at least $2^{\lfloor k/2\rfloor r/4}$, if
+most groups $J$ behave like this, then the
+bound~\eqref{eq:intro-one-orbit} is smaller than $s_n^*$ by a factor of
+at least
 \[
- 2^{(\lfloor k/2\rfloor-d_2(U))r/4},
+ 2^{r(\lfloor k/2\rfloor-d_2(U))/4},
 \]
-which is at least $1$, since $d_2(U)\leq k/2$ by the theorem of Kov\'acs
-and Praeger~\cite{KovacsPraeger1989}. Informally, the orbit takes up $k$ points, but it gives back only
-$d_2(U)$ of the dimensions it removes, as many as an orbit of
-$2d_2(U)$ points would. The other $k-2d_2(U)$ points of the orbit are
-``wasted'', and every two wasted points cost a factor of about $2^{r/4}$.
+and we say that an orbit with action $U$ costs this factor. This factor
+is at least $1$ since $d_2(U)\leq k/2$, by the theorem of Kov\'acs and
+Praeger~\cite{KovacsPraeger1989}.
 
-For even $k$, no point is wasted precisely for the four critical actions
-described above (Lemma~\ref{S-lem:permutation-terminal-parameters}).
-So a critical orbit costs nothing, which is why the critical subgroups
-make up the main term, and an orbit with any other transitive action of
-even degree wastes at least two points and costs a factor of at least
+Informally, every critical orbit contributes half a dimension to the
+vector space $V$ for each of its points. An orbit with action $U$ has
+the elementary abelian quotient $\F_2^{d_2(U)}$, so it contributes
+$d_2(U)$ dimensions, as many as critical orbits with $2d_2(U)$ points in
+total. We say that its other $k-2d_2(U)$ points are ``wasted''. Since
+$\lfloor k/2\rfloor-d_2(U)=\lfloor(k-2d_2(U))/2\rfloor$, an orbit costs a
+factor of $2^{r/4}$ for every two wasted points, rounded down. In
+particular, an orbit that wastes only one point costs nothing.
+
+For even $k$, the number $k-2d_2(U)$ of wasted points is even, and it is
+$0$ precisely for the four critical actions described above. So a
+critical orbit costs nothing, which is why the critical subgroups make
+up the main term, and an orbit with any other transitive action of even
+degree wastes at least two points and costs a factor of at least
 $2^{r/4}$.
 
-For odd $k$, at least one point must be wasted, and fixed points and
-orbits with action $S_3$ waste exactly one: since $S_3/A_3\cong C_2$, an
-orbit with action $S_3$ behaves like an orbit of length two with one
-more point. When $n$ is odd, some orbit has odd length, so one wasted point is unavoidable,
-and this is why a critical subgroup of $S_n$ for odd $n$ has a fixed
-point or an orbit with action $S_3$.
+For odd $k$, the number of wasted points is odd, so at least one point
+is wasted. Fixed points and orbits with action $S_3$ waste exactly one
+point, and so cost nothing: since $S_3/A_3\cong C_2$, an orbit with
+action $S_3$ behaves like an orbit of length two with one more point.
+When $n$ is odd, some orbit has odd length, so one wasted point is
+unavoidable, and this is why a critical subgroup of $S_n$ for odd $n$
+has a fixed point or an orbit with action $S_3$.
 
-Wasted points in different orbits add up. For example, a subgroup with
-two fixed points or orbits with action $S_3$, or three if $n$ is odd,
-wastes two points more than a critical subgroup of $S_n$. Indeed, if
-its other orbits are critical, the quotients of its orbit actions form a vector space as
-in Section~\ref{subsec:main}, of dimension $m-1$ instead of $m$. Since
-$g_{m-1}$ is smaller than $g_m$ by a factor of about $2^{m/2}$, this
-costs a factor of about $2^{n/4}$. However, the
-bound~\eqref{eq:intro-one-orbit} removes one orbit at a time, and for a
-fixed point or an orbit with action $S_3$, the exponent
-$(\lfloor k/2\rfloor-d_2(U))r/4$ above is $0$. So this bound does not
-see the cost of these orbits, and Section~\ref{sec:small-orbits} treats
-all of them at once.
+Wasted points in different orbits add up. For example, consider a
+subgroup whose orbits are critical, except for two fixed points or
+orbits with action $S_3$, or three if $n$ is odd. It wastes two points
+more than a critical subgroup of $S_n$: the quotients of its orbit
+actions form a vector space as in Section~\ref{subsec:main}, of
+dimension $m-1$ instead of $m$. Since $g_{m-1}$ is smaller than $g_m$ by
+a factor of about $2^{m/2}$, there are fewer such subgroups than
+critical subgroups by a factor of about $2^{n/4}$. However, the
+bound~\eqref{eq:intro-one-orbit} removes one orbit at a time, and each
+of these orbits wastes only one point, and so costs nothing. So this
+bound does not see that these orbits together are expensive, and
+Section~\ref{sec:small-orbits} treats all of them at once.
 
 Two things prevent this heuristic from being turned directly into a
 proof. First, $U$ can have
@@ -356,11 +367,12 @@ Fortunately, such groups $J$ are rare, and Section~\ref{sec:one-orbit}
 shows that their total contribution is negligible using a moment bound
 and the upper bound~\eqref{eq:coarse} of Roney-Dougal and Tracey.
 
-Finally, the sum in~\eqref{eq:intro-one-orbit} runs over all subgroups
-$J$ of $S_r$, not only the critical ones. So these estimates bound the
-number of noncritical subgroups of $S_n$, divided by $s_n^*$, by a
-combination of the ratios $s_r/s_r^*$, $r<n$, with exponentially small
-coefficients. Section~\ref{sec:counting} shows that such a bound,
+Once both are dealt with, these estimates bound the number of
+noncritical subgroups of $S_n$, divided by $s_n^*$, by a combination of
+the ratios $s_r/s_r^*$, $r<n$, with exponentially small coefficients.
+The ratios $s_r/s_r^*$ appear because the sum
+in~\eqref{eq:intro-one-orbit} runs over all subgroups $J$ of $S_r$, not
+only the critical ones. Section~\ref{sec:counting} shows that such a bound,
 together with Theorem~\ref{thm:critical-intro}, proves
 Theorem~\ref{thm:almost-all-critical} by induction on $n$.
 
