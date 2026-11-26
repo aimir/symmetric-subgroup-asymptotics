@@ -279,13 +279,14 @@ and the number of subgroups is at most this.
 The sum has one term for each of the $s_r$ subgroups of $S_r$, and by
 induction on $n$, we may assume that $s_r$ is close to $s_r^*$. By the
 formula for $s_n^*$, the ratio of $s_n^*$ to $(n!/r!)\,s_r^*$ is
-$g_m/g_{\lfloor r/2\rfloor}$, up to a factor of $n^{\mathcal{O}(k)}$.
+$g_m/g_{\lfloor r/2\rfloor}$, up to a factor of $n^{\mathcal{O}(k)}$. In
+this subsection, we ignore factors of $n^{\mathcal{O}(k)}$.
 Removing the $k$ points of $O$ lowers the dimension of the vector space
 $V$ from $m=\lfloor n/2\rfloor$ to $\lfloor r/2\rfloor$, that is, by
 $k/2$ if $k$ is even, and by $(k-1)/2$ or $(k+1)/2$ if $k$ is odd,
 depending on the parity of $n$. Since $g_t$ is about $2^{t^2/4}$, each
-dimension removed costs a factor of at least about $2^{r/4}$, and so
-$s_n^*$ is larger than $(n!/r!)\,s_r^*$ by a factor of at least about
+dimension removed costs a factor of at least $2^{r/4}$, and so
+$s_n^*$ is larger than $(n!/r!)\,s_r^*$ by a factor of at least
 $2^{\lfloor k/2\rfloor r/4}$ (Lemma~\ref{lem:omega}). Therefore, the
 subgroups with an orbit with action $U$ are negligible if $\sigma(J,U)$
 is much smaller than $2^{\lfloor k/2\rfloor r/4}$ for most groups
@@ -299,7 +300,7 @@ Heuristically, a random subgroup $J$ of $S_r$ is critical, and then
 $d_2(J)$ is about $r/4$, as Corollary~\ref{cor:structure} makes precise
 for even $r$. Thus, these quotients contribute at most about
 $2^{r\cdot d_2(U)/4}$ to $\sigma(J,U)$, and an orbit with action $U$
-costs a factor of at least about
+costs a factor of at least
 \[
  2^{(\lfloor k/2\rfloor-d_2(U))r/4},
 \]
@@ -314,7 +315,7 @@ described above (Lemma~\ref{S-lem:permutation-terminal-parameters}).
 So a critical orbit costs nothing, which is why the critical subgroups
 make up the main term, and an orbit with any other transitive action of
 even degree wastes at least two points and costs a factor of at least
-about $2^{r/4}$.
+$2^{r/4}$.
 
 For odd $k$, at least one point must be wasted, and fixed points and
 orbits with action $S_3$ waste exactly one: since $S_3/A_3\cong C_2$, an
