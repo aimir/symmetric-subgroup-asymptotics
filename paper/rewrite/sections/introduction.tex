@@ -264,22 +264,32 @@ Now fix $k$ and a transitive group $U\leq S_k$, and consider the
 subgroups of $S_n$ with at least one orbit of length $k$ on which they
 act as a conjugate of $U$. To bound their number, we count the pairs
 $(H,O)$, where $O$ is such an orbit of $H$, so that each subgroup is
-counted once for each of these orbits. There are $\binom nk$ choices
-for $O$, and $k!/|N_{S_k}(U)|$ choices for the action of $H$ on $O$, the
-number of conjugates of $U$ in $S_k$. Hence, the number of these
-subgroups is at most
+counted once for each of these orbits. The set $O$ can be any of the
+$\binom nk$ subsets of $\{1,\ldots,n\}$ of size $k$, and the action of
+$H$ on $O$ can be any of the $k!/|N_{S_k}(U)|$ conjugates of $U$ in
+$S_k$. These choices, together with the action $J$ of $H$ on the other
+$r$ points, leave $\sigma(J,U)$ choices for $H$. Hence, the number of
+pairs is
 \begin{equation}\label{eq:intro-one-orbit}
- \frac{n!}{r!\,|N_{S_k}(U)|}\sum_{J\leq S_r}\sigma(J,U).
+ \frac{n!}{r!\,|N_{S_k}(U)|}\sum_{J\leq S_r}\sigma(J,U),
 \end{equation}
+and the number of subgroups is at most this.
+
 The sum has one term for each of the $s_r$ subgroups of $S_r$, and by
-induction on $n$, we may assume that $s_r$ is close to $s_r^*$. Moreover,
+induction on $n$, we may assume that $s_r$ is close to $s_r^*$. By the
+formula for $s_n^*$, the ratio of $s_n^*$ to $(n!/r!)\,s_r^*$ is
+$g_m/g_{\lfloor r/2\rfloor}$, up to a factor of $n^{\mathcal{O}(k)}$.
+Removing the $k$ points of $O$ lowers the dimension of the vector space
+$V$ from $m=\lfloor n/2\rfloor$ to $\lfloor r/2\rfloor$, that is, by
+$k/2$ if $k$ is even, and by $(k-1)/2$ or $(k+1)/2$ if $k$ is odd,
+depending on the parity of $n$. Since $g_t$ is about $2^{t^2/4}$, each
+dimension removed costs a factor of at least about $2^{r/4}$, and so
 $s_n^*$ is larger than $(n!/r!)\,s_r^*$ by a factor of at least about
-$2^{\lfloor k/2\rfloor r/4}$, which is $2^{kr/8}$ when $k$ is even
-(Lemma~\ref{lem:omega}). Therefore, the subgroups with an orbit with
-action $U$ are negligible if $\sigma(J,U)$ is much smaller than
-$2^{\lfloor k/2\rfloor r/4}$ for most groups $J\leq S_r$, as long as the
-exceptional groups $J$ are rare enough and do not have too large
-$\sigma(J,U)$.
+$2^{\lfloor k/2\rfloor r/4}$ (Lemma~\ref{lem:omega}). Therefore, the
+subgroups with an orbit with action $U$ are negligible if $\sigma(J,U)$
+is much smaller than $2^{\lfloor k/2\rfloor r/4}$ for most groups
+$J\leq S_r$, as long as the exceptional groups $J$ are rare enough and
+do not have too large $\sigma(J,U)$.
 
 We start by considering the quotients $U/N$ that are elementary abelian
 $2$-groups. If $U/N\cong\F_2^d$, then
@@ -292,26 +302,35 @@ costs a factor of at least about
 \[
  2^{(\lfloor k/2\rfloor-d_2(U))r/4}.
 \]
-By the theorem of Kov\'acs and Praeger~\cite{KovacsPraeger1989},
-$d_2(U)\leq k/2$, and so $d_2(U)\leq\lfloor k/2\rfloor$. For even $k$,
-equality holds precisely for the four critical actions described above
-(Lemma~\ref{S-lem:permutation-terminal-parameters}). So a critical orbit
-costs nothing, which is why the critical subgroups make up the main
-term, and an orbit with any other transitive action of even degree costs
-a factor of at least about $2^{r/4}$.
+Informally, the orbit takes up $k$ points, but it gives back only
+$d_2(U)$ of the dimensions it removes, as many as an orbit of
+$2d_2(U)$ points would. The other $k-2d_2(U)$ points of the orbit are
+wasted, and every two wasted points cost a factor of about $2^{r/4}$.
 
-Among the orbits of odd length, fixed points and orbits with action $S_3$
-also have $d_2(U)=\lfloor k/2\rfloor$, so they cost nothing in this
-heuristic: an orbit with action $S_3$ behaves like an orbit of length
-two, since $S_3/A_3\cong C_2$, and a fixed point behaves like no orbit at
-all. But each of them uses one point more than the orbit it behaves
-like. If the other orbits of a subgroup are critical, the quotients of
-its orbit actions form a vector space as in
-Section~\ref{subsec:main}, and two such orbits, or three if $n$ is odd,
-make its dimension at most $m-1$ instead of $m=\lfloor n/2\rfloor$.
-Since $g_{m-1}$ is smaller than $g_m$ by a factor of about $2^{m/2}$,
-these orbits cost a factor of about $2^{n/4}$. This is why a critical subgroup has at most one of
-them.
+By the theorem of Kov\'acs and Praeger~\cite{KovacsPraeger1989},
+$d_2(U)\leq k/2$, so the number of wasted points is never negative. For
+even $k$, no point is wasted precisely for the four critical actions
+described above (Lemma~\ref{S-lem:permutation-terminal-parameters}).
+So a critical orbit costs nothing, which is why the critical subgroups
+make up the main term, and an orbit with any other transitive action of
+even degree wastes at least two points and costs a factor of at least
+about $2^{r/4}$. For odd $k$, at least one point is wasted, and fixed
+points and orbits with action $S_3$ waste exactly one: since
+$S_3/A_3\cong C_2$, an orbit with action $S_3$ behaves like an orbit of
+length two with one more point. One wasted point costs nothing. When $n$
+is odd, some orbit has odd length, so one wasted point is unavoidable,
+and this is why a critical subgroup of $S_n$ for odd $n$ has a fixed
+point or an orbit with action $S_3$.
+
+Wasted points in different orbits add up. For example, a subgroup with
+two fixed points or orbits with action $S_3$, or three if $n$ is odd,
+wastes two points more than a critical subgroup. If its other orbits
+are critical, the quotients of its orbit actions form a vector space as
+in Section~\ref{subsec:main}, of dimension $m-1$ instead of $m$. Since
+$g_{m-1}$ is smaller than $g_m$ by a factor of about $2^{m/2}$, this
+costs a factor of about $2^{n/4}$. Removing one orbit at a time does not
+show this, since each of these orbits wastes only one point, and so
+Section~\ref{sec:small-orbits} counts them together.
 
 Two things stand between this heuristic and a proof. First, $U$ can have
 quotients other than elementary abelian $2$-groups, and the epimorphisms
