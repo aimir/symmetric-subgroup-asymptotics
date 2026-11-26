@@ -9,8 +9,8 @@ $S_n$ divided by $s_n^*$.
 \end{definition}
 
 \begin{definition}\label{def:sigma}
-For finite groups $J$ and $U$, $\sigma(J,U)=\sum_{N\lhd U}|\Epi(J,U/N)|$
-is the number of subdirect products of $J\times U$.
+For finite groups $H$ and $K$, $\sigma(H,K)=\sum_{N\lhd K}|\Epi(H,K/N)|$
+is the number of subdirect products of $H\times K$.
 \end{definition}
 
 \begin{lemma}[one orbit]\label{lem:one-orbit}
@@ -18,9 +18,9 @@ Counting the subgroups with an orbit of a given type.
 \end{lemma}
 
 \begin{lemma}\label{lem:omega}
-Uniformly for $n=r+k$,
-$\log(\omega(n,r))\leq-\lfloor k/2\rfloor r/4-k^2/16+\mathcal{O}(k\log(n))$, where
-$\omega(n,r)=n!\,s_r^*/(r!\,s_n^*)$.
+Uniformly for $1\leq k\leq n$,
+$\log(\omega(n,k))\leq-\lfloor k/2\rfloor(n-k)/4-k^2/16+\mathcal{O}(k\log(n))$,
+where $\omega(n,k)=n!\,s_{n-k}^*/((n-k)!\,s_n^*)$.
 \end{lemma}
 
 \begin{definition}\label{def:rb}

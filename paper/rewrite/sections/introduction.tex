@@ -48,7 +48,7 @@ order of a random subgroup is asymptotically normal, and calculate its
 mean and variance.
 
 \subsection{The main result}\label{subsec:main}
-Each of the four transitive permutation groups $U\leq S_k$ in
+Each of the four transitive permutation groups $K\leq S_k$ in
 Table~\ref{tab:critical}, of degree $k$, has a quotient isomorphic to
 $\F_2^{k/2}$. Here $V_4$ acts regularly, $D_8$ acts on the four vertices of a square, and
 $2^{1+4}_+$ is the extraspecial group of order $32$ and plus type, in
@@ -59,7 +59,7 @@ actions \emph{critical}.
 \centering
 \begin{tabular}{lrrrr}
 \toprule
-Action & Degree & Kernel & Quotient & $|N_{S_k}(U)|$\\
+Action & Degree & Kernel & Quotient & $|N_{S_k}(K)|$\\
 \midrule
 $C_2$ & 2 & $1$ & $\F_2$ & 2\\
 $V_4$, regular & 4 & $1$ & $\F_2^2$ & 24\\
@@ -67,27 +67,20 @@ $D_8$, natural & 4 & $Z(D_8)\cong C_2$ & $\F_2^2$ & 8\\
 $2^{1+4}_+$ & 8 & $Z(2^{1+4}_+)\cong C_2$ & $\F_2^4$ & 384\\
 \bottomrule
 \end{tabular}
-\caption{The critical actions $U\leq S_k$. The quotient is $U$ modulo
-the indicated kernel, and $N_{S_k}(U)$ is the normalizer of $U$ in the
+\caption{The critical actions $K\leq S_k$. The quotient is $K$ modulo
+the indicated kernel, and $N_{S_k}(K)$ is the normalizer of $K$ in the
 symmetric group $S_k$.}\label{tab:critical}
 \end{table}
 
-A \emph{critical subgroup} of $S_n$ is a subgroup $H$ that acts on each
+A \emph{critical subgroup} of $S_n$ is a subgroup $G$ that acts on each
 of its orbits as one of the critical actions, except for at most one
 orbit of odd length, which is either a fixed point or an orbit of length
-three on which $H$ acts as $S_3$. Such an orbit exists exactly when $n$
-is odd. We prove that almost all subgroups of $S_n$ are critical.
-
-\begin{theorem}\label{thm:almost-all-critical}
-There is a constant $c>0$ such that all but an $\mathcal{O}(2^{-cn})$ fraction of
-the subgroups of $S_n$ are critical.
-\end{theorem}
-
-To count the subgroups of $S_n$, it therefore suffices to count the
-critical subgroups. First, choose the orbits and the action on each
-orbit. A critical action $U\leq S_k$ can be realized on $k$ given points
-in $k!/|N_{S_k}(U)|$ ways, the number of subgroups of $S_k$ conjugate
-to $U$. This number is $1$ for $C_2$ and $V_4$, $3$ for $D_8$, and
+three on which $G$ acts as $S_3$. Such an orbit exists exactly when $n$
+is odd. We will prove that almost all subgroups of $S_n$ are critical,
+so we start by counting the critical subgroups. First, choose the orbits and the action on each
+orbit. A critical action $K\leq S_k$ can be realized on $k$ given points
+in $k!/|N_{S_k}(K)|$ ways, the number of subgroups of $S_k$ conjugate
+to $K$. This number is $1$ for $C_2$ and $V_4$, $3$ for $D_8$, and
 $8!/384=105$ for $2^{1+4}_+$, so there is one critical action on $2$
 points, $1+3=4$ critical actions on $4$ points, and $105$ on $8$ points.
 
@@ -109,19 +102,19 @@ length three, which can be chosen in $\binom n3$ ways. Hence,
 $b_n=n\,b_{2m}+\binom n3b_{2m-2}=n!\,(c_m+\tfrac16c_{m-1})$, where we
 put $c_{-1}=0$.
 
-Now fix the orbits and the actions $U_1,U_2,\ldots$ on them, where
-$U_i$ has degree $k_i$. The quotients $\F_2^{k_i/2}$ of the critical
+Now fix the orbits and the actions $K_1,K_2,\ldots$ on them, where
+$K_i$ has degree $k_i$. The quotients $\F_2^{k_i/2}$ of the critical
 actions form the vector space
 \[
  V=\F_2^{k_1/2}\oplus\F_2^{k_2/2}\oplus\cdots,
 \]
 with one more summand $S_3/A_3\cong\F_2$ if there is an orbit of length
 three, so that $V\cong\F_2^m$. The full preimage in the product of the
-$U_i$ of a subspace $W$ of $V$ is a subgroup of $S_n$. It acts on the
-$i^{\mathrm{th}}$ orbit as $U_i$ exactly when $W$ maps onto the
+$K_i$ of a subspace $W$ of $V$ is a subgroup of $S_n$. It acts on the
+$i^{\mathrm{th}}$ orbit as $K_i$ exactly when $W$ maps onto the
 $i^{\mathrm{th}}$ summand of $V$. Section~\ref{sec:critical} shows that almost all
 subspaces $W$ of $V$ map onto every summand, so that their preimages are
-critical subgroups with orbit actions $U_1,U_2,\ldots$. Conversely, a
+critical subgroups with orbit actions $K_1,K_2,\ldots$. Conversely, a
 critical subgroup with these orbit actions is the preimage of a subspace
 of $V$ exactly when it contains the kernels in Table~\ref{tab:critical},
 and Section~\ref{sec:critical} shows that this fails only for an
@@ -146,8 +139,15 @@ There is a constant $c>0$ such that the number of critical subgroups
 of $S_n$ is $\bigl(1+\mathcal{O}(2^{-cn})\bigr)s_n^*$.
 \end{theorem}
 
-Together with Theorem~\ref{thm:almost-all-critical}, this gives our main
-result: $s_n^*$ is an asymptotic formula for $s_n$, with an exponentially
+Our second theorem shows that almost all subgroups of $S_n$ are critical.
+
+\begin{theorem}\label{thm:almost-all-critical}
+There is a constant $c>0$ such that all but an $\mathcal{O}(2^{-cn})$ fraction of
+the subgroups of $S_n$ are critical.
+\end{theorem}
+
+Together, Theorems~\ref{thm:critical-intro}
+and~\ref{thm:almost-all-critical} give our main result: $s_n^*$ is an asymptotic formula for $s_n$, with an exponentially
 small relative error.
 
 \begin{theorem}\label{thm:main}
@@ -165,7 +165,7 @@ has the larger relative error $\mathcal{O}(n^{-1/2})$, but it only uses elementa
 functions of $n$, and it gives the estimate for $\log_2(s_n)$ above.
 
 \subsection{Random subgroups}
-In this subsection, $H$ is a random subgroup of $S_n$, chosen uniformly
+In this subsection, $G$ is a random subgroup of $S_n$, chosen uniformly
 among all $s_n$ subgroups, and $c>0$ is a constant.
 
 Roney-Dougal and Tracey asked whether there is a constant $C$ such that,
@@ -174,24 +174,24 @@ of length greater than $C$. The next corollary shows that $C=8$ works and
 cannot be lowered.
 
 \begin{corollary}\label{cor:random}
-With probability $1-\mathcal{O}(2^{-cn})$, every orbit of $H$ has length at most
-$8$, and some orbit of $H$ has length $8$.
+With probability $1-\mathcal{O}(2^{-cn})$, every orbit of $G$ has length at most
+$8$, and some orbit of $G$ has length $8$.
 \end{corollary}
 
-Roney-Dougal and Tracey also disproved a conjecture of Kantor, that $H$
+Roney-Dougal and Tracey also disproved a conjecture of Kantor, that $G$
 is nilpotent with probability tending to $1$: they showed that this
 probability is bounded away from $1$ when $n\equiv3\pmod4$. They asked
 whether it can even tend to $0$.
 
 \begin{corollary}\label{cor:nilpotent}
-If $n$ is even, then $H$ is a $2$-group with probability
-$1-\mathcal{O}(2^{-cn})$. If $n$ is odd, then $H$ is nilpotent with
+If $n$ is even, then $G$ is a $2$-group with probability
+$1-\mathcal{O}(2^{-cn})$. If $n$ is odd, then $G$ is nilpotent with
 probability $6\cdot(48n)^{-1/4}\bigl(1+\mathcal{O}(n^{-1/4})\bigr)$, and with probability
 $1-\mathcal{O}(2^{-cn})$ it is either a $2$-group or has a nilpotent normal
 subgroup of index $2$.
 \end{corollary}
 
-Every $2$-group is nilpotent, so $H$ is nilpotent with probability
+Every $2$-group is nilpotent, so $G$ is nilpotent with probability
 tending to $1$ along the even integers, and with probability tending to
 $0$ along the odd integers. This answers the question of Roney-Dougal
 and Tracey. For odd $n$, apart from an exponentially small proportion,
@@ -200,18 +200,18 @@ some $2$-group $P$, acting on $A_3$ by inversion through a quotient of
 order $2$.
 
 Since almost all subgroups are critical, a random subgroup has a simple
-structure. Write $d_2(H)$ for the rank of the largest elementary abelian
-$2$-group that is a quotient of a group $H$. For a $2$-group $H$, this is
-the minimal number of generators of $H$.
+structure. Write $d_2(G)$ for the rank of the largest elementary abelian
+$2$-group that is a quotient of a group $G$. For a $2$-group $G$, this is
+the minimal number of generators of $G$.
 
 \begin{corollary}\label{cor:structure}
-Let $n$ be even. With probability $1-\mathcal{O}(2^{-cn})$, $H$ is a $2$-group of
+Let $n$ be even. With probability $1-\mathcal{O}(2^{-cn})$, $G$ is a $2$-group of
 exponent $4$ and nilpotency class $2$, and its derived subgroup, its
-Frattini subgroup, and its centre $Z(H)$ are equal, so that
-$|H|=2^{d_2(H)}|Z(H)|$. Moreover,
+Frattini subgroup, and its centre $Z(G)$ are equal, so that
+$|G|=2^{d_2(G)}|Z(G)|$. Moreover,
 \[
- \mathbb E\bigl[d_2(H)\bigr]=\frac n4+\mathcal{O}(2^{-cn}),\qquad
- \mathbb E\bigl[\log_2|Z(H)|\bigr]=\frac n8+\sqrt{\frac n{12}}
+ \mathbb E\bigl[d_2(G)\bigr]=\frac n4+\mathcal{O}(2^{-cn}),\qquad
+ \mathbb E\bigl[\log_2|Z(G)|\bigr]=\frac n8+\sqrt{\frac n{12}}
  -\frac{(48n)^{1/4}}8-\frac23+\mathcal{O}(n^{-1/4}).
 \]
 \end{corollary}
@@ -227,11 +227,11 @@ the answer for subgroups is again a normal law.
 Put $\gamma_n=-2/3$ if $n$ is even and $\gamma_n=\log_2(3)-31/24$ if $n$
 is odd. Then, as $n\to\infty$,
 \[
- \mathbb E\bigl[\log_2|H|\bigr]=\frac{3n}8+\sqrt{\frac n{12}}
+ \mathbb E\bigl[\log_2|G|\bigr]=\frac{3n}8+\sqrt{\frac n{12}}
  -\frac{(48n)^{1/4}}8+\gamma_n+\mathcal{O}(n^{-1/4}),\qquad
- \operatorname{Var}\bigl(\log_2|H|\bigr)=\sqrt{\frac n{12}}+\mathcal{O}(n^{1/4}),
+ \operatorname{Var}\bigl(\log_2|G|\bigr)=\sqrt{\frac n{12}}+\mathcal{O}(n^{1/4}),
 \]
-and $\bigl(\log_2|H|-\mathbb E[\log_2|H|]\bigr)/(n/12)^{1/4}$ converges in
+and $\bigl(\log_2|G|-\mathbb E[\log_2|G|]\bigr)/(n/12)^{1/4}$ converges in
 distribution to a standard normal random variable.
 \end{corollary}
 
@@ -247,85 +247,86 @@ making the count above precise. In particular,
 $s_n\geq s_n^*(1+\mathcal{O}(2^{-cn}))$, and the rest of the proof is a matching
 upper bound for the number of noncritical subgroups.
 
-Let $H$ be a subgroup of $S_n$. Choose an orbit $O$ of $H$, of length
-$k$, on which $H$ acts as a transitive group $U\leq S_k$, and let
-$J\leq S_r$ be the action of $H$ on the other $r=n-k$ points. Then $H$ is a
-subdirect product of $J\times U$, that is, a subgroup of $J\times U$
-that projects onto both factors. For finite groups $J$ and $U$, write
-$\sigma(J,U)$ for the number of subdirect products of $J\times U$. By
+Let $G$ be a subgroup of $S_n$. Choose an orbit $O$ of $G$, of length
+$k$, on which $G$ acts as a transitive group $K\leq S_k$, and let
+$H\leq S_{n-k}$ be the action of $G$ on the other $n-k$ points. Then $G$ is a
+subdirect product of $H\times K$, that is, a subgroup of $H\times K$
+that projects onto both factors. For finite groups $H$ and $K$, write
+$\sigma(H,K)$ for the number of subdirect products of $H\times K$. By
 Goursat's lemma~\cite{Goursat1889}, a subdirect product is determined by
-a normal subgroup $N$ of $U$ and an epimorphism from $J$ onto $U/N$, so
+a normal subgroup $N$ of $K$ and an epimorphism from $H$ onto $K/N$, so
 \[
- \sigma(J,U)=\sum_{N\lhd U}|\Epi(J,U/N)|.
+ \sigma(H,K)=\sum_{N\lhd K}|\Epi(H,K/N)|.
 \]
-In particular, $\sigma(J,U)$ is the number of subgroups of $S_n$ with
-given $O$, $U$, and $J$.
+In particular, $\sigma(H,K)$ is the number of subgroups of $S_n$ with
+given $O$, $K$, and $H$.
 
-Now, fix $k$ and a transitive group $U\leq S_k$, and consider the
+Now, fix $k$ and a transitive group $K\leq S_k$, and consider the
 subgroups of $S_n$ with at least one orbit of length $k$ on which they
-act as a conjugate of $U$. To bound their number, we count the pairs
-$(H,O)$, where $O$ is such an orbit of $H$, so that each subgroup is
+act as a conjugate of $K$. To bound their number, we count the pairs
+$(G,O)$, where $O$ is such an orbit of $G$, so that each subgroup is
 counted once for each of these orbits. The set $O$ can be any of the
 $\binom nk$ subsets of $\{1,\ldots,n\}$ of size $k$, and the action of
-$H$ on $O$ can be any of the $k!/|N_{S_k}(U)|$ conjugates of $U$ in
-$S_k$. These choices, together with the action $J$ of $H$ on the other
-$r$ points, leave $\sigma(J,U)$ choices for $H$. Hence, the number of
+$G$ on $O$ can be any of the $k!/|N_{S_k}(K)|$ conjugates of $K$ in
+$S_k$. These choices, together with the action $H$ of $G$ on the other
+$n-k$ points, leave $\sigma(H,K)$ choices for $G$. Hence, the number of
 pairs is
 \begin{equation}\label{eq:intro-one-orbit}
- \frac{n!}{r!\,|N_{S_k}(U)|}\sum_{J\leq S_r}\sigma(J,U),
+ \binom nk\frac{k!}{|N_{S_k}(K)|}\sum_{H\leq S_{n-k}}\sigma(H,K),
 \end{equation}
 and the number of subgroups is at most this.
 
-The sum has one term for each of the $s_r$ subgroups of $S_r$, and by
-induction on $n$, we may assume that $s_r$ is close to $s_r^*$. By the
-formula for $s_n^*$, the ratio of $s_n^*$ to $(n!/r!)\,s_r^*$ is
-$g_m/g_{\lfloor r/2\rfloor}$, up to a factor of $n^{\mathcal{O}(k)}$. We
-freely ignore such factors.
+The sum has one term for each of the $s_{n-k}$ subgroups of $S_{n-k}$,
+and by induction on $n$, we may assume that $s_{n-k}$ is close to
+$s_{n-k}^*$. By the
+formula for $s_n^*$, the ratio of $s_n^*$ to $\binom nk k!\,s_{n-k}^*$ is
+$g_m/g_{\lfloor(n-k)/2\rfloor}$, up to a factor of $n^{\mathcal{O}(k)}$. In
+this subsection, we freely ignore such factors.
 Removing the $k$ points of $O$ lowers the dimension of the vector space
-$V$ from $m=\lfloor n/2\rfloor$ to $\lfloor r/2\rfloor$, that is, by
+$V$ from $m=\lfloor n/2\rfloor$ to $\lfloor(n-k)/2\rfloor$, that is, by
 $k/2$ if $k$ is even, and by $(k-1)/2$ or $(k+1)/2$ if $k$ is odd,
 depending on the parity of $n$. Since $g_t$ is about $2^{t^2/4}$, each
-dimension removed costs a factor of at least $2^{r/4}$, and so
-$s_n^*$ is larger than $(n!/r!)\,s_r^*$ by a factor of at least
-$2^{\lfloor k/2\rfloor r/4}$ (Lemma~\ref{lem:omega}). Therefore, the
-subgroups with an orbit with action $U$ are negligible if $\sigma(J,U)$
-is much smaller than $2^{\lfloor k/2\rfloor r/4}$ for most groups
-$J\leq S_r$, as long as the exceptional groups $J$ are rare enough,
-and do not have too large $\sigma(J,U)$.
+dimension removed costs a factor of at least $2^{(n-k)/4}$, and so
+$s_n^*$ is larger than $\binom nk k!\,s_{n-k}^*$ by a factor of at least
+$2^{\lfloor k/2\rfloor(n-k)/4}$ (Lemma~\ref{lem:omega}). Therefore, the
+subgroups with an orbit with action $K$ are negligible if $\sigma(H,K)$
+is much smaller than $2^{\lfloor k/2\rfloor(n-k)/4}$ for most groups
+$H\leq S_{n-k}$, as long as the exceptional groups $H$ are rare enough,
+and do not have too large $\sigma(H,K)$.
 
-We start by considering the quotients $U/N$ that are elementary abelian
-$2$-groups. If $U/N\cong\F_2^d$, then
-$|\Epi(J,U/N)|\leq|\Hom(J,\F_2^d)|=2^{d\cdot d_2(J)}$, and $d\leq d_2(U)$.
-Heuristically, a random subgroup $J$ of $S_r$ is critical, and then
-$d_2(J)$ is about $r/4$, as Corollary~\ref{cor:structure} makes precise
-for even $r$. Thus, these quotients contribute at most about
-$2^{r\cdot d_2(U)/4}$ to $\sigma(J,U)$. Since $s_n^*$ is larger than
-$(n!/r!)\,s_r^*$ by a factor of at least $2^{\lfloor k/2\rfloor r/4}$, if
-most groups $J$ behave like this, then the
+We start by considering the quotients $K/N$ that are elementary abelian
+$2$-groups. If $K/N\cong\F_2^d$, then
+$|\Epi(H,K/N)|\leq|\Hom(H,\F_2^d)|=2^{d\cdot d_2(H)}$, and $d\leq d_2(K)$.
+Heuristically, a random subgroup $H$ of $S_{n-k}$ is critical, and then
+$d_2(H)$ is about $(n-k)/4$, as Corollary~\ref{cor:structure} makes
+precise when $n-k$ is even. Thus, these quotients contribute at most about
+$2^{(n-k)d_2(K)/4}$ to $\sigma(H,K)$. Since $s_n^*$ is larger than
+$\binom nk k!\,s_{n-k}^*$ by a factor of at least $2^{\lfloor k/2\rfloor(n-k)/4}$, if
+most groups $H$ behave like this, then the
 bound~\eqref{eq:intro-one-orbit} is smaller than $s_n^*$ by a factor of
 at least
 \[
- 2^{r(\lfloor k/2\rfloor-d_2(U))/4},
+ 2^{(n-k)(\lfloor k/2\rfloor-d_2(K))/4},
 \]
-and we say that an orbit with action $U$ costs this factor. This factor
-is at least $1$ since $d_2(U)\leq k/2$, by the theorem of Kov\'acs and
+and we say that an orbit with action $K$ costs this factor. This factor
+is at least $1$ since $d_2(K)\leq k/2$, by the theorem of Kov\'acs and
 Praeger~\cite{KovacsPraeger1989}.
 
 Informally, every critical orbit contributes half a dimension to the
-vector space $V$ for each of its points. An orbit with action $U$ has
-the elementary abelian quotient $\F_2^{d_2(U)}$, so it contributes
-$d_2(U)$ dimensions, as many as critical orbits with $2d_2(U)$ points in
-total. We say that its other $k-2d_2(U)$ points are ``wasted''. Since
-$\lfloor k/2\rfloor-d_2(U)=\lfloor(k-2d_2(U))/2\rfloor$, an orbit costs a
-factor of $2^{r/4}$ for every two wasted points, rounded down. In
+vector space $V$ for each of its points. An orbit with action $K$ has
+the elementary abelian quotient $\F_2^{d_2(K)}$, so it contributes
+$d_2(K)$ dimensions, as many as critical orbits with $2d_2(K)$ points in
+total. We say that its other $k-2d_2(K)$ points are ``wasted''. Since
+$\lfloor k/2\rfloor-d_2(K)=\lfloor(k-2d_2(K))/2\rfloor$, an orbit costs a
+factor of $2^{(n-k)/4}$ for every two wasted points, rounded down. In
 particular, an orbit that wastes only one point costs nothing.
 
-For even $k$, the number $k-2d_2(U)$ of wasted points is even, and it is
+For even $k$, the number $k-2d_2(K)$ of wasted points is even, and it is
 $0$ precisely for the four critical actions described above. So a
 critical orbit costs nothing, which is why the critical subgroups make
 up the main term, and an orbit with any other transitive action of even
 degree wastes at least two points and costs a factor of at least
-$2^{r/4}$.
+$2^{(n-k)/4}$.
 
 For odd $k$, the number of wasted points is odd, so at least one point
 is wasted. Fixed points and orbits with action $S_3$ waste exactly one
@@ -349,29 +350,29 @@ bound does not see that these orbits together are expensive, and
 Section~\ref{sec:small-orbits} treats all of them at once.
 
 Two things prevent this heuristic from being turned directly into a
-proof. First, $U$ can have
+proof. First, $K$ can have
 quotients other than elementary abelian $2$-groups, and the epimorphisms
-from $J$ onto them must be bounded as well, for every transitive group
-$U$ and every normal subgroup $N$ of $U$. This is the case analysis of
+from $H$ onto them must be bounded as well, for every transitive group
+$K$ and every normal subgroup $N$ of $K$. This is the case analysis of
 Sections~\ref{sec:classes}--\ref{sec:small-orbits} and of the
 supplement. Transitive $2$-groups need the most care. For a few of them,
 such as the regular action of $C_4$, the margin is too small to treat one
 orbit at a time, and Section~\ref{sec:binary} counts these orbits
 together with the critical orbits.
 
-Second, $d_2(J)$ is not always close to $r/4$. For example, the group
-$J$ generated by $\lfloor r/2\rfloor$ disjoint transpositions has
-$d_2(J)=\lfloor r/2\rfloor$, and if $k$ is even and $d_2(U)>k/4$, then
-$J$ has far more than $2^{kr/8}$ epimorphisms onto $\F_2^{d_2(U)}$.
-Fortunately, such groups $J$ are rare, and Section~\ref{sec:one-orbit}
+Second, $d_2(H)$ is not always close to $(n-k)/4$. For example, the
+group $H$ generated by $\lfloor(n-k)/2\rfloor$ disjoint transpositions
+has $d_2(H)=\lfloor(n-k)/2\rfloor$, and if $k$ is even and $d_2(K)>k/4$, then
+$H$ has far more than $2^{k(n-k)/8}$ epimorphisms onto $\F_2^{d_2(K)}$.
+Fortunately, such groups $H$ are rare, and Section~\ref{sec:one-orbit}
 shows that their total contribution is negligible using a moment bound
 and the upper bound~\eqref{eq:coarse} of Roney-Dougal and Tracey.
 
 Once both are dealt with, these estimates bound the number of
 noncritical subgroups of $S_n$, divided by $s_n^*$, by a combination of
-the ratios $s_r/s_r^*$, $r<n$, with exponentially small coefficients.
-The ratios $s_r/s_r^*$ appear because the sum
-in~\eqref{eq:intro-one-orbit} runs over all subgroups $J$ of $S_r$, not
+the ratios $s_{n-k}/s_{n-k}^*$, $1\leq k\leq n$, with exponentially
+small coefficients. These ratios appear because the sum
+in~\eqref{eq:intro-one-orbit} runs over all subgroups $H$ of $S_{n-k}$, not
 only the critical ones. Section~\ref{sec:counting} shows that such a bound,
 together with Theorem~\ref{thm:critical-intro}, proves
 Theorem~\ref{thm:almost-all-critical} by induction on $n$.
@@ -385,19 +386,21 @@ statements of its hypotheses are available at
 \url{https://github.com/aimir/symmetric-subgroup-asymptotics}.
 
 \subsection{Organization}
-Section~\ref{sec:counting} sets up the counting by one orbit and defines
-recurrence bounds. It also shows that Theorem~\ref{thm:critical-intro}
-and a recurrence bound for the noncritical subgroups,
-Theorem~\ref{thm:main-estimate}, imply Theorems~\ref{thm:almost-all-critical}
-and~\ref{thm:main}. Section~\ref{sec:critical} counts the critical
-subgroups, proving Theorem~\ref{thm:critical-intro}.
-Section~\ref{sec:one-orbit} turns a bound for the epimorphisms onto the
+Section~\ref{sec:critical} counts the critical subgroups, proving
+Theorem~\ref{thm:critical-intro}. Section~\ref{sec:counting} sets up the
+counting by one orbit and defines recurrence bounds. It states a
+recurrence bound for the noncritical subgroups,
+Theorem~\ref{thm:main-estimate}, and shows that this theorem and
+Theorem~\ref{thm:critical-intro} imply Theorems~\ref{thm:almost-all-critical}
+and~\ref{thm:main}. The rest of the proof,
+Sections~\ref{sec:one-orbit}--\ref{sec:small-orbits}, proves
+Theorem~\ref{thm:main-estimate}. Section~\ref{sec:one-orbit} turns a bound for the epimorphisms onto the
 quotients of one orbit action into a recurrence bound for the subgroups
 with an orbit of that type, and bounds the total contribution of the
-rare groups $J$. Section~\ref{sec:classes} sorts the noncritical subgroups into
+rare groups $H$. Section~\ref{sec:classes} sorts the noncritical subgroups into
 four classes, and states which result handles each orbit action.
-Sections~\ref{sec:nonbinary-alphabet}--\ref{sec:small-orbits} prove
-Theorem~\ref{thm:main-estimate} class by class: actions that are not
+Sections~\ref{sec:nonbinary-alphabet}--\ref{sec:small-orbits} treat the
+classes in turn: actions that are not
 $2$-groups, actions that are $2$-groups, and orbits of length three and
 four together with fixed points. Section~\ref{sec:analysis} proves the
 two approximations of $s_n^*$, and Section~\ref{sec:random} proves
