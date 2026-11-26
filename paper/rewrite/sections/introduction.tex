@@ -283,13 +283,10 @@ $g_m/g_{\lfloor r/2\rfloor}$, up to a factor of $n^{\mathcal{O}(k)}$.
 Removing the $k$ points of $O$ lowers the dimension of the vector space
 $V$ from $m=\lfloor n/2\rfloor$ to $\lfloor r/2\rfloor$, that is, by
 $k/2$ if $k$ is even, and by $(k-1)/2$ or $(k+1)/2$ if $k$ is odd,
-depending on the parity of $n$. Since $g_t=2^{t^2/4+\mathcal{O}(1)}$,
-each dimension removed costs a factor of at least $2^{r/4-\mathcal{O}(1)}$.
-Lemma~\ref{lem:omega} combines these estimates into
-\[
- s_n^*\geq2^{\lfloor k/2\rfloor r/4-\mathcal{O}(k\log(n))}\,\frac{n!}{r!}\,s_r^*.
-\]
-Therefore, the
+depending on the parity of $n$. Since $g_t$ is about $2^{t^2/4}$, each
+dimension removed costs a factor of at least about $2^{r/4}$, and so
+$s_n^*$ is larger than $(n!/r!)\,s_r^*$ by a factor of at least about
+$2^{\lfloor k/2\rfloor r/4}$ (Lemma~\ref{lem:omega}). Therefore, the
 subgroups with an orbit with action $U$ are negligible if $\sigma(J,U)$
 is much smaller than $2^{\lfloor k/2\rfloor r/4}$ for most groups
 $J\leq S_r$, as long as the exceptional groups $J$ are rare enough,
@@ -299,27 +296,25 @@ We start by considering the quotients $U/N$ that are elementary abelian
 $2$-groups. If $U/N\cong\F_2^d$, then
 $|\Epi(J,U/N)|\leq|\Hom(J,\F_2^d)|=2^{d\cdot d_2(J)}$, and $d\leq d_2(U)$.
 Heuristically, a random subgroup $J$ of $S_r$ is critical, and then
-$d_2(J)$ is close to $r/4$, as Corollary~\ref{cor:structure} makes
-precise for even $r$. If $d_2(J)\leq r/4+\mathcal{O}(\log(n))$, then
-these quotients contribute at most $2^{r\cdot d_2(U)/4+\mathcal{O}(k\log(n))}$
-to $\sigma(J,U)$, and so an orbit with action $U$ costs a factor of at
-least
+$d_2(J)$ is about $r/4$, as Corollary~\ref{cor:structure} makes precise
+for even $r$. Thus, these quotients contribute at most about
+$2^{r\cdot d_2(U)/4}$ to $\sigma(J,U)$, and an orbit with action $U$
+costs a factor of at least about
 \[
- 2^{(\lfloor k/2\rfloor-d_2(U))r/4-\mathcal{O}(k\log(n))}.
+ 2^{(\lfloor k/2\rfloor-d_2(U))r/4},
 \]
-The leading term $(\lfloor k/2\rfloor-d_2(U))r/4$ of the exponent is
-nonnegative, since $d_2(U)\leq k/2$ by the theorem of Kov\'acs and
-Praeger~\cite{KovacsPraeger1989}. Informally, the orbit takes up $k$ points, but it gives back only
+which is at least $1$, since $d_2(U)\leq k/2$ by the theorem of Kov\'acs
+and Praeger~\cite{KovacsPraeger1989}. Informally, the orbit takes up $k$ points, but it gives back only
 $d_2(U)$ of the dimensions it removes, as many as an orbit of
 $2d_2(U)$ points would. The other $k-2d_2(U)$ points of the orbit are
-``wasted'', and every two wasted points add $r/4$ to the leading term.
+``wasted'', and every two wasted points cost a factor of about $2^{r/4}$.
 
 For even $k$, no point is wasted precisely for the four critical actions
 described above (Lemma~\ref{S-lem:permutation-terminal-parameters}).
-So the leading term is $0$ for a critical orbit, which is why the
-critical subgroups make up the main term, and an orbit with any other transitive action of
+So a critical orbit costs nothing, which is why the critical subgroups
+make up the main term, and an orbit with any other transitive action of
 even degree wastes at least two points and costs a factor of at least
-$2^{r/4-\mathcal{O}(k\log(n))}$.
+about $2^{r/4}$.
 
 For odd $k$, at least one point must be wasted, and fixed points and
 orbits with action $S_3$ waste exactly one: since $S_3/A_3\cong C_2$, an
@@ -333,10 +328,10 @@ two fixed points or orbits with action $S_3$, or three if $n$ is odd,
 wastes two points more than a critical subgroup of $S_n$. Indeed, if
 its other orbits are critical, the quotients of its orbit actions form a vector space as
 in Section~\ref{subsec:main}, of dimension $m-1$ instead of $m$. Since
-$g_m/g_{m-1}=2^{m/2+\mathcal{O}(1)}$, this costs a factor of
-$2^{n/4-\mathcal{O}(\log(n))}$. However, the
+$g_{m-1}$ is smaller than $g_m$ by a factor of about $2^{m/2}$, this
+costs a factor of about $2^{n/4}$. However, the
 bound~\eqref{eq:intro-one-orbit} removes one orbit at a time, and for a
-fixed point or an orbit with action $S_3$, the leading term
+fixed point or an orbit with action $S_3$, the exponent
 $(\lfloor k/2\rfloor-d_2(U))r/4$ above is $0$. So this bound does not
 see the cost of these orbits, and Section~\ref{sec:small-orbits} treats
 all of them at once.
