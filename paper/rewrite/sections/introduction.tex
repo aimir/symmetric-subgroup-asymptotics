@@ -43,8 +43,9 @@ and~\ref{cor:nilpotent} answer two further questions of theirs, on the
 orbits of a random subgroup of $S_n$, and on the probability that it is
 nilpotent. Corollary~\ref{cor:structure} describes the structure of a
 random subgroup, and Corollary~\ref{cor:order} answers the second
-question of Erd\H{o}s and Tur\'an: the logarithm of the order of a
-random subgroup is asymptotically normal.
+question of Erd\H{o}s and Tur\'an: we prove that the logarithm of the
+order of a random subgroup is asymptotically normal, and calculate its
+mean and variance.
 
 \subsection{The main result}\label{subsec:main}
 Each of the four transitive permutation groups $U\leq S_k$ in
@@ -142,7 +143,7 @@ Section~\ref{sec:critical} makes this precise.
 
 \begin{theorem}\label{thm:critical-intro}
 There is a constant $c>0$ such that the number of critical subgroups
-of $S_n$ is $s_n^*\bigl(1+\mathcal{O}(2^{-cn})\bigr)$.
+of $S_n$ is $\bigl(1+\mathcal{O}(2^{-cn})\bigr)s_n^*$.
 \end{theorem}
 
 Together with Theorem~\ref{thm:almost-all-critical}, this gives our main
@@ -150,9 +151,9 @@ result: $s_n^*$ is an asymptotic formula for $s_n$, with an exponentially
 small relative error.
 
 \begin{theorem}\label{thm:main}
-There are constants $c,C>0$ such that
+There is a constant $c>0$ such that
 \[
- \left|\frac{s_n}{s_n^*}-1\right|\leq C2^{-cn}.
+ s_n=\bigl(1+\mathcal{O}(2^{-cn})\bigr)s_n^*.
 \]
 \end{theorem}
 
@@ -260,7 +261,7 @@ a normal subgroup $N$ of $U$ and an epimorphism from $J$ onto $U/N$, so
 In particular, $\sigma(J,U)$ is the number of subgroups of $S_n$ with
 given $O$, $U$, and $J$.
 
-Now fix $k$ and a transitive group $U\leq S_k$, and consider the
+Now, fix $k$ and a transitive group $U\leq S_k$, and consider the
 subgroups of $S_n$ with at least one orbit of length $k$ on which they
 act as a conjugate of $U$. To bound their number, we count the pairs
 $(H,O)$, where $O$ is such an orbit of $H$, so that each subgroup is
@@ -288,8 +289,8 @@ $s_n^*$ is larger than $(n!/r!)\,s_r^*$ by a factor of at least about
 $2^{\lfloor k/2\rfloor r/4}$ (Lemma~\ref{lem:omega}). Therefore, the
 subgroups with an orbit with action $U$ are negligible if $\sigma(J,U)$
 is much smaller than $2^{\lfloor k/2\rfloor r/4}$ for most groups
-$J\leq S_r$, as long as the exceptional groups $J$ are rare enough and
-do not have too large $\sigma(J,U)$.
+$J\leq S_r$, as long as the exceptional groups $J$ are rare enough,
+and do not have too large $\sigma(J,U)$.
 
 We start by considering the quotients $U/N$ that are elementary abelian
 $2$-groups. If $U/N\cong\F_2^d$, then
@@ -300,39 +301,43 @@ for even $r$. Thus, these quotients contribute at most about
 $2^{r\cdot d_2(U)/4}$ to $\sigma(J,U)$, and an orbit with action $U$
 costs a factor of at least about
 \[
- 2^{(\lfloor k/2\rfloor-d_2(U))r/4}.
+ 2^{(\lfloor k/2\rfloor-d_2(U))r/4},
 \]
-Informally, the orbit takes up $k$ points, but it gives back only
+which is at least $1$, since $d_2(U)\leq k/2$ by the theorem of Kov\'acs
+and Praeger~\cite{KovacsPraeger1989}. Informally, the orbit takes up $k$ points, but it gives back only
 $d_2(U)$ of the dimensions it removes, as many as an orbit of
 $2d_2(U)$ points would. The other $k-2d_2(U)$ points of the orbit are
-wasted, and every two wasted points cost a factor of about $2^{r/4}$.
+``wasted'', and every two wasted points cost a factor of about $2^{r/4}$.
 
-By the theorem of Kov\'acs and Praeger~\cite{KovacsPraeger1989},
-$d_2(U)\leq k/2$, so the number of wasted points is never negative. For
-even $k$, no point is wasted precisely for the four critical actions
+For even $k$, no point is wasted precisely for the four critical actions
 described above (Lemma~\ref{S-lem:permutation-terminal-parameters}).
 So a critical orbit costs nothing, which is why the critical subgroups
 make up the main term, and an orbit with any other transitive action of
 even degree wastes at least two points and costs a factor of at least
-about $2^{r/4}$. For odd $k$, at least one point is wasted, and fixed
-points and orbits with action $S_3$ waste exactly one: since
-$S_3/A_3\cong C_2$, an orbit with action $S_3$ behaves like an orbit of
-length two with one more point. One wasted point costs nothing. When $n$
-is odd, some orbit has odd length, so one wasted point is unavoidable,
+about $2^{r/4}$.
+
+For odd $k$, at least one point must be wasted, and fixed points and
+orbits with action $S_3$ waste exactly one: since $S_3/A_3\cong C_2$, an
+orbit with action $S_3$ behaves like an orbit of length two with one
+more point. When $n$ is odd, some orbit has odd length, so one wasted point is unavoidable,
 and this is why a critical subgroup of $S_n$ for odd $n$ has a fixed
 point or an orbit with action $S_3$.
 
 Wasted points in different orbits add up. For example, a subgroup with
 two fixed points or orbits with action $S_3$, or three if $n$ is odd,
-wastes two points more than a critical subgroup. If its other orbits
-are critical, the quotients of its orbit actions form a vector space as
+wastes two points more than a critical subgroup of $S_n$. Indeed, if
+its other orbits are critical, the quotients of its orbit actions form a vector space as
 in Section~\ref{subsec:main}, of dimension $m-1$ instead of $m$. Since
 $g_{m-1}$ is smaller than $g_m$ by a factor of about $2^{m/2}$, this
-costs a factor of about $2^{n/4}$. Removing one orbit at a time does not
-show this, since each of these orbits wastes only one point, and so
-Section~\ref{sec:small-orbits} counts them together.
+costs a factor of about $2^{n/4}$. However, the
+bound~\eqref{eq:intro-one-orbit} removes one orbit at a time, and for a
+fixed point or an orbit with action $S_3$, the exponent
+$(\lfloor k/2\rfloor-d_2(U))r/4$ above is $0$. So this bound does not
+see the cost of these orbits, and Section~\ref{sec:small-orbits} treats
+all of them at once.
 
-Two things stand between this heuristic and a proof. First, $U$ can have
+Two things prevent this heuristic from being turned directly into a
+proof. First, $U$ can have
 quotients other than elementary abelian $2$-groups, and the epimorphisms
 from $J$ onto them must be bounded as well, for every transitive group
 $U$ and every normal subgroup $N$ of $U$. This is the case analysis of
@@ -347,9 +352,8 @@ $J$ generated by $\lfloor r/2\rfloor$ disjoint transpositions has
 $d_2(J)=\lfloor r/2\rfloor$, and if $k$ is even and $d_2(U)>k/4$, then
 $J$ has far more than $2^{kr/8}$ epimorphisms onto $\F_2^{d_2(U)}$.
 Fortunately, such groups $J$ are rare, and Section~\ref{sec:one-orbit}
-shows, once for all actions, that their total contribution is
-negligible, using a moment bound and the upper bound~\eqref{eq:coarse}
-of Roney-Dougal and Tracey.
+shows that their total contribution is negligible using a moment bound
+and the upper bound~\eqref{eq:coarse} of Roney-Dougal and Tracey.
 
 Finally, the sum in~\eqref{eq:intro-one-orbit} runs over all subgroups
 $J$ of $S_r$, not only the critical ones. So these estimates bound the
@@ -376,8 +380,8 @@ and~\ref{thm:main}. Section~\ref{sec:critical} counts the critical
 subgroups, proving Theorem~\ref{thm:critical-intro}.
 Section~\ref{sec:one-orbit} turns a bound for the epimorphisms onto the
 quotients of one orbit action into a recurrence bound for the subgroups
-with an orbit of that type, and handles the rare groups $J$ once for all
-actions. Section~\ref{sec:classes} sorts the noncritical subgroups into
+with an orbit of that type, and bounds the total contribution of the
+rare groups $J$. Section~\ref{sec:classes} sorts the noncritical subgroups into
 four classes, and states which result handles each orbit action.
 Sections~\ref{sec:nonbinary-alphabet}--\ref{sec:small-orbits} prove
 Theorem~\ref{thm:main-estimate} class by class: actions that are not
