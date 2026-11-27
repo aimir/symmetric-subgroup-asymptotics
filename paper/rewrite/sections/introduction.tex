@@ -157,7 +157,7 @@ There is a constant $c>0$ such that
 \]
 \end{theorem}
 
-Finally, Section~\ref{sec:analysis} gives two explicit approximations of
+Finally, we give two explicit approximations of
 $s_n^*$, and hence of $s_n$. The first (Theorem~\ref{thm:saddle}) has
 relative error $\mathcal{O}(n^{-1})$, and is expressed through the positive root of
 an equation of degree four. The second (Corollary~\ref{cor:elementary})
@@ -238,8 +238,6 @@ distribution to a standard normal random variable.
 The constant $\gamma_n$ depends on the parity of $n$ because, for odd
 $n$, almost every subgroup has an orbit of length three with action
 $S_3$, by Corollary~\ref{cor:nilpotent}.
-Section~\ref{sec:random} proves
-Corollaries~\ref{cor:random}--\ref{cor:order}.
 
 \subsection{The idea of the proof}\label{subsec:idea}
 Section~\ref{sec:critical} proves Theorem~\ref{thm:critical-intro} by
@@ -272,65 +270,71 @@ $S_k$. These choices, together with the action $H$ of $G$ on the other
 $n-k$ points, leave $\sigma(H,K)$ choices for $G$. Hence, the number of
 pairs is
 \begin{equation}\label{eq:intro-one-orbit}
- \binom nk\frac{k!}{|N_{S_k}(K)|}\sum_{H\leq S_{n-k}}\sigma(H,K),
+ \frac{n!}{(n-k)!\,|N_{S_k}(K)|}\sum_{H\leq S_{n-k}}\sigma(H,K),
 \end{equation}
 and the number of subgroups is at most this.
 
 The sum has one term for each of the $s_{n-k}$ subgroups of $S_{n-k}$,
 and by induction on $n$, we may assume that $s_{n-k}$ is close to
 $s_{n-k}^*$. By the
-formula for $s_n^*$, the ratio of $s_n^*$ to $\binom nk k!\,s_{n-k}^*$ is
+formula for $s_n^*$, the ratio of $s_n^*$ to $n!\,s_{n-k}^*/(n-k)!$ is
 $g_m/g_{\lfloor(n-k)/2\rfloor}$, up to a factor of $n^{\mathcal{O}(k)}$. In
 this subsection, we freely ignore such factors.
-Removing the $k$ points of $O$ lowers the dimension of the vector space
-$V$ from $m=\lfloor n/2\rfloor$ to $\lfloor(n-k)/2\rfloor$, that is, by
-$k/2$ if $k$ is even, and by $(k-1)/2$ or $(k+1)/2$ if $k$ is odd,
-depending on the parity of $n$. Since $g_t$ is about $2^{t^2/4}$, each
+Here $g_m$ counts the subspaces of the vector space $V\cong\F_2^m$ of
+Section~\ref{subsec:main}, and removing the $k$ points of $O$ lowers its
+dimension from $m=\lfloor n/2\rfloor$ to $\lfloor(n-k)/2\rfloor$, that is,
+by at least $\lfloor k/2\rfloor$. Write $\delta=m-\lfloor(n-k)/2\rfloor$
+for this drop in dimension. Since $g_t$ is about $2^{t^2/4}$, each
 dimension removed costs a factor of at least $2^{(n-k)/4}$, and so
-$s_n^*$ is larger than $\binom nk k!\,s_{n-k}^*$ by a factor of at least
+$s_n^*$ is larger than $n!\,s_{n-k}^*/(n-k)!$ by a factor of at least
+$2^{\delta(n-k)/4}$, and in particular by at least
 $2^{\lfloor k/2\rfloor(n-k)/4}$ (Lemma~\ref{lem:omega}). Therefore, the
 subgroups with an orbit with action $K$ are negligible if $\sigma(H,K)$
-is much smaller than $2^{\lfloor k/2\rfloor(n-k)/4}$ for most groups
+is much smaller than $2^{\delta(n-k)/4}$ for most groups
 $H\leq S_{n-k}$, as long as the exceptional groups $H$ are rare enough,
 and do not have too large $\sigma(H,K)$.
 
 We start by considering the quotients $K/N$ that are elementary abelian
 $2$-groups. If $K/N\cong\F_2^d$, then
 $|\Epi(H,K/N)|\leq|\Hom(H,\F_2^d)|=2^{d\cdot d_2(H)}$, and $d\leq d_2(K)$.
-Heuristically, a random subgroup $H$ of $S_{n-k}$ is critical, and then
-$d_2(H)$ is about $(n-k)/4$, as Corollary~\ref{cor:structure} makes
-precise when $n-k$ is even. Thus, these quotients contribute at most about
+By induction on $n$, we may also assume that almost all subgroups $H$
+of $S_{n-k}$ are critical, and that $d_2(H)$ is then typically about
+$(n-k)/4$, as Corollary~\ref{cor:structure} makes precise when $n-k$ is
+even. Thus, these quotients contribute at most about
 $2^{(n-k)d_2(K)/4}$ to $\sigma(H,K)$. Since $s_n^*$ is larger than
-$\binom nk k!\,s_{n-k}^*$ by a factor of at least $2^{\lfloor k/2\rfloor(n-k)/4}$, if
+$n!\,s_{n-k}^*/(n-k)!$ by a factor of at least $2^{\delta(n-k)/4}$, if
 most groups $H$ behave like this, then the
 bound~\eqref{eq:intro-one-orbit} is smaller than $s_n^*$ by a factor of
 at least
 \[
- 2^{(n-k)(\lfloor k/2\rfloor-d_2(K))/4},
+ 2^{(n-k)(\delta-d_2(K))/4},
 \]
 and we say that an orbit with action $K$ costs this factor. This factor
-is at least $1$ since $d_2(K)\leq k/2$, by the theorem of Kov\'acs and
-Praeger~\cite{KovacsPraeger1989}.
+is at least $1$ since $d_2(K)\leq\lfloor k/2\rfloor\leq\delta$, by the
+theorem of Kov\'acs and Praeger~\cite{KovacsPraeger1989}.
 
-Informally, every critical orbit contributes half a dimension to the
-vector space $V$ for each of its points. An orbit with action $K$ has
+Informally, every critical orbit contributes half a dimension to $V$
+for each of its points. An orbit with action $K$ has
 the elementary abelian quotient $\F_2^{d_2(K)}$, so it contributes
 $d_2(K)$ dimensions, as many as critical orbits with $2d_2(K)$ points in
-total. We say that its other $k-2d_2(K)$ points are ``wasted''. Since
+total. We say that its other $k-2d_2(K)$ points are ``wasted''. If $n$
+is odd, then $\delta=\lfloor k/2\rfloor$, and since
 $\lfloor k/2\rfloor-d_2(K)=\lfloor(k-2d_2(K))/2\rfloor$, an orbit costs a
-factor of $2^{(n-k)/4}$ for every two wasted points, rounded down. In
-particular, an orbit that wastes only one point costs nothing.
+factor of $2^{(n-k)/4}$ for every two wasted points, rounded down. If $n$
+is even, then $\delta=\lceil k/2\rceil$, and the number of wasted points
+is rounded up instead.
 
-For even $k$, the number $k-2d_2(K)$ of wasted points is even, and it is
-$0$ precisely for the four critical actions described above. So a
-critical orbit costs nothing, which is why the critical subgroups make
-up the main term, and an orbit with any other transitive action of even
-degree wastes at least two points and costs a factor of at least
-$2^{(n-k)/4}$.
+For even $k$, the number $k-2d_2(K)$ of wasted points is even, so the
+parity of $n$ does not matter. It is $0$ precisely for the four critical
+actions described above. So a critical orbit costs nothing, which is why
+the critical subgroups make up the main term, and an orbit with any
+other transitive action of even degree wastes at least two points and
+costs a factor of at least $2^{(n-k)/4}$.
 
 For odd $k$, the number of wasted points is odd, so at least one point
-is wasted. Fixed points and orbits with action $S_3$ waste exactly one
-point, and so cost nothing: since $S_3/A_3\cong C_2$, an orbit with
+is wasted. If $n$ is even, this alone costs a factor of $2^{(n-k)/4}$.
+If $n$ is odd, fixed points and orbits with action $S_3$ waste exactly
+one point, and so cost nothing: since $S_3/A_3\cong C_2$, an orbit with
 action $S_3$ behaves like an orbit of length two with one more point.
 When $n$ is odd, some orbit has odd length, so one wasted point is
 unavoidable, and this is why a critical subgroup of $S_n$ for odd $n$
@@ -343,11 +347,15 @@ more than a critical subgroup of $S_n$: the quotients of its orbit
 actions form a vector space as in Section~\ref{subsec:main}, of
 dimension $m-1$ instead of $m$. Since $g_{m-1}$ is smaller than $g_m$ by
 a factor of about $2^{m/2}$, there are fewer such subgroups than
-critical subgroups by a factor of about $2^{n/4}$. However, the
-bound~\eqref{eq:intro-one-orbit} removes one orbit at a time, and each
-of these orbits wastes only one point, and so costs nothing. So this
-bound does not see that these orbits together are expensive, and
-Section~\ref{sec:small-orbits} treats all of them at once.
+critical subgroups by a factor of about $2^{n/4}$. If $n$ is even, each
+of these orbits costs a factor of $2^{(n-k)/4}$ on its own. If $n$ is
+odd, each of them costs nothing on its own, and the
+bound~\eqref{eq:intro-one-orbit}, which removes one orbit at a time, does
+not see that together they are expensive. After one of them is removed,
+the action $H$ on the other $n-k$ points is rare, since $n-k$ is even
+and $H$ still has two such orbits, but the sum
+in~\eqref{eq:intro-one-orbit} runs over all subgroups of $S_{n-k}$.
+Section~\ref{sec:small-orbits} treats all of these orbits at once.
 
 Two things prevent this heuristic from being turned directly into a
 proof. First, $K$ can have
@@ -368,7 +376,7 @@ Fortunately, such groups $H$ are rare, and Section~\ref{sec:one-orbit}
 shows that their total contribution is negligible using a moment bound
 and the upper bound~\eqref{eq:coarse} of Roney-Dougal and Tracey.
 
-Once both are dealt with, these estimates bound the number of
+Once both issues are dealt with, these estimates bound the number of
 noncritical subgroups of $S_n$, divided by $s_n^*$, by a combination of
 the ratios $s_{n-k}/s_{n-k}^*$, $1\leq k\leq n$, with exponentially
 small coefficients. These ratios appear because the sum
@@ -378,8 +386,8 @@ together with Theorem~\ref{thm:critical-intro}, proves
 Theorem~\ref{thm:almost-all-critical} by induction on $n$.
 
 \subsection{Formal verification}\label{subsec:formal}
-Theorem~\ref{thm:main} and the two formulas of Section~\ref{sec:analysis}
-have been proved in the proof assistant Lean~4~\cite{Lean4}, using the
+Theorems~\ref{thm:main} and~\ref{thm:saddle} and
+Corollary~\ref{cor:elementary} have been proved in the proof assistant Lean~4~\cite{Lean4}, using the
 mathlib library~\cite{Mathlib2020}. The formal proof takes seven
 results from the literature as hypotheses. The formal proof and the precise
 statements of its hypotheses are available at
@@ -392,7 +400,9 @@ counting by one orbit and defines recurrence bounds. It states a
 recurrence bound for the noncritical subgroups,
 Theorem~\ref{thm:main-estimate}, and shows that this theorem and
 Theorem~\ref{thm:critical-intro} imply Theorems~\ref{thm:almost-all-critical}
-and~\ref{thm:main}. The rest of the proof,
+and~\ref{thm:main}.
+
+The rest of the proof,
 Sections~\ref{sec:one-orbit}--\ref{sec:small-orbits}, proves
 Theorem~\ref{thm:main-estimate}. Section~\ref{sec:one-orbit} turns a bound for the epimorphisms onto the
 quotients of one orbit action into a recurrence bound for the subgroups
