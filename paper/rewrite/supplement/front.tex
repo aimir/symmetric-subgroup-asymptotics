@@ -1,0 +1,83 @@
+\begin{abstract}
+This is the supplement of the rewrite in progress. Part~I states the finite
+checks used in the proof, each proved by a program. Part~II contains the
+general results that are not yet in the rewritten paper; each of them will
+move into the section of the paper named in its first paragraph, and
+Part~II will then disappear. Results marked \newresult{} are new in this
+version and have not yet been checked by the author. References of the form
+``Theorem~5.6'' point to the current version of the paper, and numbers with
+the prefix S refer to this supplement, except where ``the previous
+supplement'' is named.
+\end{abstract}
+
+\section*{Notation}
+\addcontentsline{toc}{section}{Notation}
+We use the notation of the paper, in particular
+Section~\ref{M-sec:prelim}. Thus $a_n=s_n/s_n^*$,
+$\omega(n,r)=n!\,s_r^*/(r!\,s_n^*)$, $\sd_J(X)$ is the number of subdirect
+products of $X\times J$, $N(U)$ is the normalizer in $S_k$ of a
+transitive group $U\leq S_k$, and $\bar k=2\lfloor k/2\rfloor$. A
+\emph{recurrence bound} is an inequality of the form
+\eqref{M-eq:transfer-estimate}; a transitive action, or a class of them,
+\emph{gives a recurrence bound} if the subgroups having an orbit with such
+an action satisfy one. If a transitive group preserves a system of
+blocks, its \emph{local action} is the action of a block stabilizer on its
+block, and its \emph{top} is its action on the blocks; for a system of
+minimal blocks the local action is primitive. The \emph{Goursat kernel} of
+an orbit of a subgroup $H$ with action $U$ is $H\cap U$. For a group $F$ and
+a prime $p$, $d_p(F)=\dim_{\F_p}F/F^p[F,F]$. For $m=\lfloor n/2\rfloor$ we
+write $s_n^*=n!\,g_m\,p_n$, so that $p_n=c_m$ if $n$ is even and
+$p_n=c_m+c_{m-1}/6$ if $n$ is odd. In the parts on $2$-groups, $f_N$ and
+$e_N$ are the normalized numbers of $2$-subgroups of $S_{2N}$ without fixed
+points, respectively with a noncritical orbit, as in
+Section~\ref{M-sec:binary}.
+
+In the proofs of recurrence bounds the complements $J$ are split into
+\emph{typical} and \emph{exceptional} ones. The exceptional complements are
+few and contribute to the error term. In Section~\ref{sec:typical} the
+split is by the ranks of the subgroups of bounded index of $J$; elsewhere,
+as in the paper, it is by whether a weight $h(J)$ exceeds a threshold.
+
+\section*{What changed}
+\addcontentsline{toc}{section}{What changed}
+The previous supplement had Sections S1--S25. The table records where each
+of them went: the first column uses the previous numbering, the last one
+the numbering of this supplement. ``Typical'' refers to the method of
+Section~\ref{sec:typical}.
+
+\begin{center}
+\small
+\begin{longtable}{lp{5.2cm}p{7.2cm}}
+\toprule
+old & contents & now\\
+\midrule
+\endhead
+S1 & summing over actions of growing degree & condensed into Section~\ref{sec:menu-mass}\\
+S2 & faithful tuples of characters & removed: no longer used\\
+S3 & relative ranks & removed: no longer used\\
+S4 & chief factors & Section~\ref{sec:chief-fibres}, unchanged\\
+S5 & primitive blocks with nonabelian socle & Section~\ref{sec:primitive-compression}, unchanged; its computation is check F4\\
+S6 & affine primitive actions & Section~\ref{sec:primitive-consumers}, unchanged; the small degrees are to become check F5\\
+S7 & affine blocks & Section~\ref{sec:affine-capacity}, unchanged\\
+S8 & explicit margins in the number of blocks & Section~\ref{sec:block-capacities}, without the previous Theorem~S8.4\\
+S9 & blocks of size three & removed except the lemma on cyclic duals, now in Section~\ref{sec:exceptional-blocks}\\
+S10--S13 & small affine blocks, $12$ or $16$ pairs, few blocks, blocks of size four & removed: the exceptional block counts are typical (Section~\ref{sec:exceptional-blocks}, checks F2 and F3)\\
+S14 & moments of $|\Hom(J,C_4)|$ & Section~\ref{sec:cyclic-moment}, unchanged\\
+S15, S16 & attaching a group to critical actions, few noncritical points & removed; the case of equality in the previous Lemma~S16.1 is Lemma~\ref{lem:permutation-terminal-parameters}\\
+S17 & permutation modules of $2$-groups & removed: orbits of length $16$ to $2048$ are typical\\
+S18 & orbits that are $2$-groups & Section~\ref{sec:binary-orbits}: orbits of length at least $4096$ unchanged, a new proof of Theorem~\ref{M-thm:binary-recurrence}; the degree-$8$ certificates are check F1\\
+S19--S21 & the joint count of critical, $C_4$ and exceptional actions & removed: no longer needed\\
+S22 & orbits of length two & removed: Section~\ref{sec:odd-binary}\\
+S23 & collapsing orbits with action $S_3$ & Section~\ref{sec:marker-complete}, unchanged\\
+S24, S25 & many and few orbits with action $A_4$ & removed: Section~\ref{sec:class-two}\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+In the paper, Section~\ref{M-sec:capacity} and Corollary~\ref{M-cor:pair-fusion}
+are no longer needed: the actions with blocks of size two are covered by
+Theorem~\ref{thm:prime-s3-capacity} and Section~\ref{sec:exceptional-blocks}.
+The datasets of the exceptional actions, of the transitive $2$-groups of
+degree $16$, of the actions on $4$, $12$ or $16$ blocks of size two, and of
+the actions on $8$ or $16$ blocks of size four are no longer used; they have
+not been deleted.

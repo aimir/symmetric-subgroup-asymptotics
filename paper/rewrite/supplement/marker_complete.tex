@@ -1,0 +1,184 @@
+\section{Collapsing orbits with action \texorpdfstring{$S_3$}{S3}}\label{sec:marker-complete}
+This section belongs in Section~\ref{M-sec:small-orbits} of the paper.
+This section proves the bounds behind Theorem~\ref{M-thm:markers}, for the
+subgroups whose orbits are fixed points, orbits with the natural action of
+$S_3$, and orbits of length at least two whose actions are $2$-groups. We
+collapse the $S_3$ orbits to orbits of length two and delete the fixed
+points. The orbits whose actions are $2$-groups, critical or not, are kept
+as they are, so the bounds apply to complete subgroups.
+
+For $a\geq1$ let
+\[
+ L_3(a)=\sum_{\substack{K\leq\F_3^a\\
+                 \operatorname{pr}_iK=\F_3\ (1\leq i\leq a)}}
+                3^{a-\dim K},\qquad L_3(0)=1,
+\]
+the sum over the subspaces of $\F_3^a$ that project onto every
+coordinate. For $g\geq q\geq1$ put
+\[
+ H_{g,q}=\sum_{\substack{a_1+\cdots+a_q=g\\a_i\geq1}}
+                   \prod_{i=1}^q\frac{L_3(a_i)}{a_i!},
+ \qquad H_{0,0}=1,
+\]
+and put $H_{g,0}=0$ for $g>0$.
+
+\begin{proposition}[Collapsing orbits with action $S_3$]
+\label{prop:complete-marker-collapse}
+Let $\mathcal Y_m$ be a set of $2$-subgroups of $S_m$ without fixed
+points, closed under conjugation by $S_m$. For $Y\in\mathcal Y_m$ let
+$t_q(Y)$ be the number of sets of $q$ orbits of length two of $Y$ on which
+$Y$ acts through distinct homomorphisms $Y\to C_2$. Let $n=m+3g+f-2q$.
+The subgroups of $S_n$ obtained from some $Y\in\mathcal Y_m$ by replacing
+$q$ such orbits by $g$ orbits with the natural action of $S_3$, whose signs
+take $q$ distinct values, and adding $f$ fixed points, number exactly
+\begin{equation}\label{eq:complete-marker-collapse}
+ \frac{n!}{m!}\frac{2^qH_{g,q}}{6^gf!}
+                   \sum_{Y\in\mathcal Y_m}t_q(Y).
+\end{equation}
+Each such subgroup determines $Y$, the $q$ orbits and the partition of
+the $S_3$ orbits by sign.
+\end{proposition}
+\begin{proof}
+Let $X$ be such a subgroup, and write $X\leq T\times S_3^g$, with $T$ the
+projection onto the orbits of length at least two that are not $S_3$
+orbits. The image $B$ of $X$ in $T\times C_2^g$ is a $2$-group, and the
+signs of the $S_3$ orbits are nonzero homomorphisms $B\to C_2$. Group the
+$S_3$ orbits into classes, of sizes $a_1,\ldots,a_q$, with equal signs.
+Keeping one coordinate for each class maps $B$ isomorphically onto its
+image, and realizing each kept coordinate on an orbit of length two gives
+$Y\leq S_m$, with the $q$ new orbits as the selected set.
+
+Let $K=X\cap C_3^g$, a $B$-invariant subspace of $\F_3^g$, on which
+$b\in B$ acts on the $i^{\mathrm{th}}$ coordinate by the sign $\pm1\in\F_3$. Every
+$B$-invariant subspace is the sum of its intersections with the sums of
+the coordinates of each class. Indeed, for distinct signs $\chi$ and $\psi$
+choose $b\in B$ with $\chi(b)\ne\psi(b)$; the operator
+\[
+ (\chi(b)-\psi(b))^{-1}\bigl(b-\psi(b)I\bigr)
+\]
+preserves the subspace, is the identity on the coordinates with sign
+$\chi$ and vanishes on those with sign $\psi$. The product of these
+operators over all signs $\psi\neq\chi$ is the projection onto the
+coordinates with sign $\chi$, and these projections sum to the identity.
+In the class of size $a_i$, the intersection $K_i$ projects onto every
+coordinate: if $x\in X$ maps to a $3$-cycle on an $S_3$ orbit, a suitable
+power $x^{4^k}$ has trivial image in the $2$-group $B$ and still maps to
+that $3$-cycle. Conversely, if $K$ projects onto a coordinate, that
+coordinate and a nontrivial sign generate $S_3$, so $X$ projects onto
+every factor $S_3$.
+
+For a fixed invariant $K=\bigoplus_iK_i$, let $P$ be the preimage of $B$
+in $T\times S_3^g$. The subgroups of $P$ with image $B$ and intersection
+$K$ with $C_3^g$ correspond to the complements of $\F_3^g/K$ in $P/K$.
+Fixing a transposition in each factor $S_3$ gives one complement, so
+these subgroups correspond to the cocycles in $Z^1(B,\F_3^g/K)$. On
+$V_i=\F_3^{a_i}/K_i$, a cocycle $z$ vanishes on $\ker\chi_i$, since there
+it is a homomorphism from a $2$-group to a $3$-group. Choose $s_i\in B$
+with $\chi_i(s_i)=-1$. The cocycle identity gives
+\[
+ z(b)=\chi_i(b)z(s_i)-z(s_i)\qquad(b\in B),
+\]
+so $z$ is the coboundary of $z(s_i)$, since $-1-1=1$ in $\F_3$, and every
+$v\in V_i$ occurs as $z(s_i)$. The decomposition
+$\F_3^g/K=\bigoplus_iV_i$ therefore gives exactly
+$3^{g-\dim K}=\prod_i3^{a_i-\dim K_i}$ cocycles, and summing over the
+$K_i$ gives $\prod_iL_3(a_i)$ subgroups for each $Y$ and each choice of
+the classes.
+
+The weights~\eqref{M-eq:weights} of the $S_3$ orbits and fixed points are
+$1/(6^gg!f!)$. Distributing the $g$ orbits with action $S_3$ among the $q$
+selected orbits, in classes of sizes $a_i$, gives $g!/\prod_ia_i!$
+choices, and removing the $q$ selected orbits, each of weight $1/2$,
+multiplies by $2^q$. This gives the coefficient
+in~\eqref{eq:complete-marker-collapse}, and the change in the number of
+points gives $n!/m!$; here we use that $\mathcal Y_m$ is closed under
+conjugation. Ordering the selected orbits by their least points
+determines $(a_1,\ldots,a_q)$, so no factor $q!$ arises. Since $X$
+determines $Y$, the selected orbits and the classes, this proves the
+equality.
+\end{proof}
+
+\begin{theorem}[Many orbits with action $S_3$ or fixed points]
+\label{thm:complete-marker-row}
+Write $N=\lfloor n/2\rfloor$. For even $m=2M<n$, define
+\begin{equation}\label{eq:complete-marker-kernel}
+ \kappa_{\rm mark}(n,m)=\frac{n!\,c_MG_M}{s_n^*}
+ \sum_{g,f,q}\frac{2^qH_{g,q}}{6^gf!}\binom Mq,
+\end{equation}
+where the sum is over the nonnegative integers with
+\[
+ n=m+3g+f-2q,\quad
+ \begin{cases}q=0,&g=0,\\1\leq q\leq\min(g,M),&g>0,
+ \end{cases}\qquad
+ D=\frac{g+f-(n-2N)}{2}\geq1.
+\]
+For all sufficiently large $N$, for both parities of $n$,
+\begin{equation}\label{eq:complete-marker-row}
+ \sum_{\substack{m<n\\m\ \mathrm{even}}}\kappa_{\rm mark}(n,m)
+                  \leq2^{-N/10}.
+\end{equation}
+For sets $\mathcal Y_m$ as in Proposition~\ref{prop:complete-marker-collapse},
+the normalized number of the subgroups of that proposition with $D\geq1$
+is at most $\sum_mK_{\rm mark}(n,m)|\mathcal Y_m|/s_m^*$.
+\end{theorem}
+\begin{proof}
+The last statement follows from
+Proposition~\ref{prop:complete-marker-collapse} and
+$t_q(Y)\leq\binom Mq$; it does not use a bound for the numbers $a_m$.
+
+Put $\lambda=\log_2(3)$ and $k=g-q$. Counting ordered bases bounds the
+number of $d$-dimensional subspaces of $\F_3^a$ by $3^{d(a-d+1)}$: there
+are at most $3^{ad}$ ordered independent $d$-tuples, and each such
+subspace has at least $3^{d(d-1)}$ ordered bases. Dropping the condition
+on the coordinates therefore gives
+\[
+ L_3(a)\leq(a+1)3^{a^2/4+a}.
+\]
+For $a\geq2$, use $a+1\leq3^{a-1}$ to obtain
+\[
+ L_3(a)\leq3^{(a-1)^2/4+15(a-1)/4}
+       \leq2^{\lambda(a-1)^2/4+6(a-1)},
+\]
+where $\lambda<8/5$. The same bound holds for $a=1$, since $L_3(1)=1$.
+Consequently,
+\[
+ H_{g,q}\leq2^{\lambda k^2/4+6k+g},
+\]
+since $\sum_i(a_i-1)^2\leq k^2$, the number of compositions of $g$ is at
+most $2^g$, and we may drop $\prod_ia_i!$. For every term
+of~\eqref{eq:complete-marker-kernel},
+\[
+ M=N-D-k,\qquad 0\leq k\leq\min(2D,N-D),\qquad g\leq2D+1.
+\]
+The bounds for the Galois numbers leave the quadratic exponent
+\[
+ Q=-\frac{N(D+k)}2+\frac{(D+k)^2}4+\frac{\lambda k^2}4.
+\]
+We claim that $Q\leq-13ND/60$. Since $\lambda<8/5$,
+\[
+ 60Q+13ND\leq E:=15D^2+30Dk+39k^2-17ND-30Nk.
+\]
+If $3D\leq N$, then
+\[
+ E=-(17D+30k)(N-3D)-(2D-k)(39k+18D)\leq0.
+\]
+If $3D\geq N$, then
+\[
+ E=-(3D-N)(9N-8D)-(N-D-k)\bigl(39k+9(N-D)\bigr)\leq0.
+\]
+All factors here are nonnegative under the constraints above, including
+the case $M=0$.
+
+By~\eqref{M-eq:coefficient-recurrence}, $c_M/p_n\leq(2N)^{D+k}$. Also
+$\binom Mq\leq M^q\leq N^q$, $q\leq3D$ and $6k+g\leq15D$, and the factor
+$2^q/(6^gf!)$ is at most one. For fixed $D$ there are at most $(2D+2)^2$
+choices of $g,f,q$. So for fixed $D$ the logarithm is at most
+$-13ND/60+\mathcal{O}(D\log(N+2))$, with an absolute implied constant. For large $N$
+the error term is at most $ND/60$, uniformly in $D$, so the logarithm is at
+most $-ND/5$. There are at most $N$ values of $D$, so the sum is at most
+$N2^{-N/5}\leq2^{-N/10}$ for all sufficiently large $N$.
+\end{proof}
+
+In the proof of Theorem~\ref{M-thm:markers} we take $\mathcal Y_m$ to be
+the set of all $2$-subgroups of $S_m$ without fixed points, so that
+$|\mathcal Y_m|/s_m^*\leq a_m$.

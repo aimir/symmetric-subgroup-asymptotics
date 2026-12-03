@@ -1,0 +1,63 @@
+% Rebuilt supplement of the section-by-section rewrite. Part I holds the finite
+% checks, stated without proof, each proved by a program. Part II holds the
+% general results that will move into the paper as the rewrite reaches them,
+% grouped by the section of the rewrite they belong to. References with the
+% prefix M point to the current paper (../main.tex), whose labels the build
+% copies in as currentmain.aux. Build with scripts/build_rewrite.py.
+\documentclass[11pt]{article}
+\input{preamble}
+\hypersetup{pdftitle={The number of subgroups of the symmetric group: supplement (rewrite)}}
+\externaldocument[M-]{currentmain}
+\renewcommand{\thesection}{S\arabic{section}}
+\makeatletter
+\renewcommand*\l@section[2]{%
+  \ifnum\c@tocdepth>\z@
+    \addpenalty\@secpenalty
+    \addvspace{1.0em\@plus\p@}%
+    \setlength\@tempdima{2.6em}%
+    \begingroup
+      \parindent\z@ \rightskip\@pnumwidth
+      \parfillskip-\@pnumwidth
+      \leavevmode\bfseries
+      \advance\leftskip\@tempdima
+      \hskip-\leftskip
+      #1\nobreak\hfil
+      \nobreak\hb@xt@\@pnumwidth{\hss #2\kern-\p@\kern\p@}\par
+    \endgroup
+  \fi}
+\renewcommand*\l@subsection{\@dottedtocline{2}{2.6em}{3.4em}}
+\makeatother
+\newcommand{\newresult}{\textsuperscript{\textsf{new}}}
+\title{The number of subgroups of the symmetric group\\[2pt]
+\large Supplement (rewrite in progress)}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\input{supplement/front}
+\tableofcontents
+
+\part{Finite checks}
+\input{supplement/checks}
+
+\part{General results to be moved into the paper}
+\input{supplement/typical}
+\input{supplement/chief_fibres}
+\input{supplement/primitive_compression}
+\input{supplement/primitive_consumers}
+\input{supplement/affine_capacity}
+\input{supplement/block_capacities}
+\input{supplement/exceptional_blocks}
+\input{supplement/nonbinary_cases}
+\input{supplement/cyclic_moment}
+\input{supplement/binary}
+\input{supplement/small_orbits}
+\input{supplement/marker_complete}
+\input{supplement/odd_binary}
+
+\begingroup
+\small
+\bibliographystyle{alpha}
+\bibliography{references}
+\endgroup
+\end{document}

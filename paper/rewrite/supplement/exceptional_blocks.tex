@@ -1,0 +1,92 @@
+\section{Exceptional block counts}\label{sec:exceptional-blocks}
+This section belongs in Section~\ref{M-sec:nonbinary-alphabet} of the paper.
+Theorems~\ref{thm:prime-s3-capacity}, \ref{thm:four-local-capacity}
+and~\ref{thm:small-affine-capacity} give margins for the local actions
+$C_p$, $S_3$, $A_4$, $S_4$ and the primitive affine groups of degrees $5$,
+$8$, $9$ and $16$, except at finite lists of block counts $\ell$. This
+section handles those lists.
+
+\begin{theorem}\newresult\label{thm:exceptional-blocks}
+Let $U$ be a transitive action that is not a $2$-group, with local action a
+primitive affine group $L$ of degree $u\in\{2,3,4,5,8,9,16\}$ on $\ell$
+blocks, where $\ell$ is one of the block counts excluded for $L$ in
+Theorems~\ref{thm:prime-s3-capacity}, \ref{thm:four-local-capacity}
+and~\ref{thm:small-affine-capacity}. These finitely many actions give a
+recurrence bound.
+\end{theorem}
+
+\begin{proof}
+If $u\ell>24$, check~F3 and Corollary~\ref{cor:typical-blocks} apply. If
+$u\ell\leq24$ and the margin of Corollary~\ref{cor:typical-blocks} for $L$
+and $\ell$ is positive, that corollary applies as well; the program of
+check~F3 prints all these margins. The remaining pairs $(L,\ell)$, those
+with $u\ell\leq24$ and a nonpositive margin, are exactly those of
+check~F2. By that check, each quotient either has a
+chain of cost less than $\bar k$, and Corollary~\ref{cor:typical-fusion}
+applies, or satisfies the hypotheses of
+Lemma~\ref{lem:cyclic-dual-onto}. In the second case
+$|\Epi(J,U/N)|\leq C2^{\eta r}$ for all $J$, with $8\eta<\bar k$, which is
+the hypothesis of Theorem~\ref{M-thm:fusion} with $h=1$ and $v=0$, in the
+form of Lemma~\ref{lem:exceptional} for odd $k$. A finite union of families
+satisfying recurrence bounds satisfies one.
+\end{proof}
+
+The weight $3/8$ for $p=3$, and hence the $3$-rank part of
+Lemma~\ref{lem:tail}, is needed for three entries of degree above $47$: $S_4$
+with $\ell=12$, and the affine groups 9T23 and 9T26 with $\ell=6$. With the
+weight $\log(3)/3$ of Lemma~\ref{M-lem:cocycle} their margins are
+negative. The following lemma is Lemma~S9.5 of the previous supplement.
+
+\begin{lemma}[Two bounds for epimorphisms]\label{lem:cyclic-dual-onto}
+(i) Let $V$ be elementary abelian of order $3^e$, and $R$ a
+two-group acting faithfully with cyclic dual $V^*$. Then
+\[
+ |\Epi(J,V\rtimes R)|\leq3^e|\mathrm{GL}_e(3)|3^{r/3}.
+\]
+The same conclusion holds for $R=C_6$ acting faithfully on a single
+unipotent ternary block, with its involution acting as $-1$.
+
+(ii) If $X$ has a normal Sylow $p$-subgroup $P$ with cyclic center
+and $C_X(P)=Z(P)$, then
+\[
+ |\Epi(J,X)|\leq |Z(P)|\,|\operatorname{Aut}(P)|p^{r/(p-1)}.
+\]
+\end{lemma}
+\begin{proof}
+For (i), fix $F=O^2(J)$ in the two-group case and $F=J'$ in the
+$C_6$ case. These subgroups are preserved by surjections: the image of
+$O^2(J)$ under a surjection $J\to X$ is $O^2(X)$, and similarly for the
+derived subgroup. So every surjection under consideration sends $F$ onto
+$V$. Put $B=J/F$, $A=H_1(F,\F_3)$.
+The restriction is an onto $B$-map $A\to V_\theta$ and dualizes
+to an injection $\iota:V_\theta^*\to A^*$. Fix a cyclic vector
+$v_0\in V^*$. Its image $f$ determines the whole submodule
+$\langle Bf\rangle$. For each $f$, at most
+$|\mathrm{GL}_e(3)|$ identifications with $V^*$ are possible, and
+faithfulness determines the quotient map $\theta$ uniquely from
+each identification. Thus all quotient maps and onto restrictions
+together have at most $|\mathrm{GL}_e(3)|3^{\dim A}$ choices.
+For a fixed restriction the extensions to $J$ are absent or form a torsor
+under $Z^1(B,V_\theta)$. Averaging gives $H^1(B,V_\theta)=0$ when $B$ is a
+two-group. In the second case, $B$ is abelian and its two-primary
+Hall subgroup has zero invariants because it maps onto the scalar
+involution; averaging and inflation--restriction give the same
+conclusion. The torsor has size at most $|V|$. Finally,
+$\dim A=d_3(F)\leq r/3$.
+
+For (ii), fix $F=O^{p'}(J)$ and its largest $p$-group quotient
+$Q=F/O^p(F)$. Every onto map to $X$ sends $F$ onto $P$ and factors
+there through $Q$. Since $F\leq S_r$,
+$|Q|\leq p^{v_p(r!)}\leq p^{r/(p-1)}$.
+A faithful linear character of $Z(P)$ induces an irreducible
+constituent faithful on $P$: every nontrivial normal subgroup of a
+$p$-group meets its center. Fix its faithful character $\chi$.
+Pullback along onto maps $Q\to P$ gives irreducible characters of
+$Q$; one pulled-back character determines the kernel and therefore
+at most $|\operatorname{Aut}(P)|$ maps. The degree-square identity
+bounds their number by $|\operatorname{Aut}(P)||Q|$.
+For a fixed onto restriction, two extensions to $J$ differ in
+$C_X(P)=Z(P)$, so their quotient maps coincide. Their differences
+form a cocycle torsor on the $p'$-group $J/F$ with coefficients
+$Z(P)$. Coprime averaging bounds its size by $|Z(P)|$.
+\end{proof}

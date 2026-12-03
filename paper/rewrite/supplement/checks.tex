@@ -1,0 +1,128 @@
+\section{The finite checks}\label{sec:finite-checks}
+Each statement in this section is proved by a program; the proof names the
+program and says what it checks. The programs in
+\texttt{computations/gap/provisional} are provisional: they trust GAP's
+library functions and the MeatAxe, use floating-point weights, and print
+only a verdict. They are to be replaced by programs that write certificates,
+checked independently in exact arithmetic. A statement marked
+\emph{pending} has no program yet, and its proof by hand is still in
+Part~II.
+
+\paragraph{Chains.} Let $U\leq S_k$ be transitive and $N\lhd U$. A
+\emph{chain} for $U/N$ is a sequence $N=M_0<M_1<\cdots<M_s=M$ of normal
+subgroups of $U$ such that each $M_i/M_{i-1}$ is elementary abelian of
+exponent $p_i$, together with a permutation group $T\leq S_v$ and an
+epimorphism $T\to U/M$. In the checks, $T$ is the action of $U$ on the
+blocks of a block system whose kernel lies in $M$, or a faithful permutation
+representation of $U/M$. Its \emph{cost} is $v+8\lambda_0$, with
+$\lambda_0=\sum_i\mu_iw_0(p_i)$ as in
+Proposition~\ref{prop:typical-prefix}: $w_0(2)=1/4$, $w_0(3)=3/8$ and
+$w_0(p)=\log(p)/p$ for $p\geq5$, and $\mu_i$ is $\mu(M_i/M_{i-1})$ for the
+action of $U/M_i$. By Corollary~\ref{cor:typical-fusion}, a finite list of
+pairs $(U,N)$ whose quotients have chains of cost less than $\bar k$ gives a
+recurrence bound, also with the complements restricted to $2$-subgroups
+without fixed points.
+
+\begin{proposition}[F1: transitive $2$-groups of degree eight]\newresult
+\label{prop:F1}
+Let $U$ be a transitive $2$-group of degree $8$ other than the critical
+action $2^{1+4}_+$. For every $N\lhd U$, the quotient $U/N$ has a chain of
+cost at most $6$.
+\end{proposition}
+\begin{proof}
+\texttt{computations/gap/provisional/degree8.g} checks the $25$ transitive
+$2$-groups of degree $8$ other than 8T22 and all their normal subgroups.
+\end{proof}
+
+\begin{proposition}[F2: small blocks in degree at most $24$]\newresult
+\label{prop:F2}
+Let $U$ be a transitive action that is not a $2$-group, with local action $L$
+on $\ell$ blocks, where $(L,\ell)$ is one of
+\[
+ (C_2,4),\ (S_3,2),\ (S_3,3),\ (S_3,6),\ (A_4,2),\ (S_4,2),\ (S_4,3),\
+ (S_4,4),\ (S_4,6),\ (\mathrm{AGL}_2(3),2).
+\]
+For every $N\lhd U$, either $U/N$ has a chain of cost less than $\bar k$, or
+$U/N$ satisfies the hypotheses of part~(i) of
+Lemma~\ref{lem:cyclic-dual-onto} and $8\log(3)/3<\bar k$, or those of
+part~(ii) with $p=3$ and $8\log(3)/2<\bar k$. The second case occurs only for
+the faithful quotients of the actions 6T9 and 6T10, and the third only for
+the faithful quotients of 9T18, 9T22 and 9T24 and the quotient of 9T24
+by its normal subgroup of order three.
+\end{proposition}
+\begin{proof}
+\texttt{computations/gap/provisional/small\_blocks.g} finds these actions
+among the transitive groups of degrees $6$, $8$, $9$, $12$, $16$, $18$ and
+$24$, minimizes the cost of a chain for every quotient, and checks the
+hypotheses of Lemma~\ref{lem:cyclic-dual-onto} for the quotients without a
+chain of cost less than $\bar k$.
+\end{proof}
+
+\begin{proposition}[F3: exceptional block counts]\newresult
+\label{prop:F3}
+Let $L$ be a primitive affine group of degree $u\in\{2,3,4,5,8,9,16\}$, and
+let $\ell$ be one of the block counts excluded for $L$ in
+Theorems~\ref{thm:prime-s3-capacity}, \ref{thm:four-local-capacity}
+and~\ref{thm:small-affine-capacity}, with $u\ell>24$. Then the margin of
+Corollary~\ref{cor:typical-blocks} is positive, with $H_i$ the minimum of the
+bounds of Lemma~\ref{lem:refined-induced-capacity}, the two soluble bounds
+being used only when $\ell$ is a prime power; for $u=16$ the margin is the
+larger of the two in that corollary. Table~\ref{tab:exceptions} lists the
+smallest margins.
+\end{proposition}
+\begin{proof}
+\texttt{computations/gap/provisional/exceptions.py}, in exact arithmetic,
+with the chief factors of the groups $L$ in
+\texttt{chief\_factors.txt}, produced by \texttt{chief\_factors.g}. For
+$p\geq5$ the weight $\log(p)/p$ is replaced by a rational upper bound
+certified by $p^{1000}\leq2^m$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lp{11.6cm}}
+\toprule
+local action & $\ell$:\ $8$ times the margin\\
+\midrule
+$C_2$ & 3:\,1, 4:\,0, 6:\,2, 8:\,2, 12:\,4, 16:\,4, 24:\,8, 32:\,12, 48:\,16, 64:\,24, 96:\,32, 128:\,58, 192:\,64, 256:\,116, 384:\,148, 768:\,326, 1536:\,700, 3072:\,1486 \\
+$C_3$ & 2:\,1, 6:\,3 \\
+$S_3$ & 2:\,$-1$, 3:\,0, 4:\,1, 6:\,$-1$, 8:\,7, 12:\,7, 18:\,11 \\
+$A_4$ & 2:\,$-1$, 3:\,2, 4:\,1, 6:\,1, 8:\,9, 12:\,11, 16:\,21, 24:\,31 \\
+$S_4$ & 2:\,$-3$, 3:\,0, 4:\,$-3$, 5:\,6, 6:\,$-3$, 8:\,3, 10:\,12, 12:\,3, 15:\,18, 16:\,9, 20:\,24, 24:\,15, 30:\,36, 32:\,33, 48:\,39, 60:\,72, 64:\,69, 96:\,87, 128:\,171, 192:\,183, 256:\,345, 384:\,433, 768:\,967, 1536:\,2091, 3072:\,4449 \\
+degree 5 (3 groups) & 2:\,0.28, 3:\,3.28, 4:\,4.28 \\
+degree 8 (3 groups) & 2:\,1.79, 4:\,9.79, 6:\,14.58 \\
+degree 9 (7 groups) & 2:\,$-1$, 3:\,3, 4:\,7, 6:\,5, 12:\,37 \\
+degree 16 (20 groups) & 2:\,10, 4:\,26 \\
+\bottomrule
+\end{tabular}
+\caption{Typical margins on the exceptional block counts. Each entry is the
+smallest value over the local actions in the row; the nonpositive entries
+all have degree at most $24$ and are covered by check F2.}
+\label{tab:exceptions}
+\end{table}
+
+\begin{proposition}[F4: primitive groups with nonabelian socle of small degree]
+\label{prop:F4}
+For every primitive group $L$ of degree $5\leq h\leq29$ whose socle $E$ is a
+nonabelian simple group, $2|L/E|\leq h$.
+\end{proposition}
+\begin{proof}
+\texttt{computations/gap/primitive\_rank.py}, on the $116$ such groups of
+the library of primitive groups (the computer step of the proof of
+Theorem~\ref{thm:primitive-compression}).
+\end{proof}
+
+\paragraph{Pending checks.}
+\begin{itemize}
+\item[F5.] The primitive affine actions of degrees $5$ to $1023$, other than
+the Frobenius group of order $20$ and $S_4$, give recurrence bounds. The
+library of primitive groups lists them; the program and the criterion it
+checks remain to be written. Until then the proofs are
+Theorems~\ref{thm:soluble-primitive-consumer}
+and~\ref{thm:nonsoluble-primitive-consumer}.
+\item[F6.] The inequality~\eqref{eq:affine-integer-charge} for the finitely
+many pairs $(p,d)$ with $25\leq p^d<1024$, used in the proof of
+Theorem~\ref{thm:affine-local-capacity}, is checked there by hand; it is to
+be checked by a program.
+\end{itemize}

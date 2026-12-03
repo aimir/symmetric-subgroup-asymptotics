@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Build the section-by-section rewrite of the manuscript in paper/rewrite.
 
-The rewrite shares the preamble and bibliography of paper/ and refers to
-the current supplement, so the supplement is built first (with
-build_paper.py) unless --reference names a directory that already holds
-its supplement.aux. TeX intermediates stay in the build directory.
+The rewrite shares the preamble and bibliography of paper/. Its rebuilt
+supplement, paper/rewrite/supplement.tex, refers to the current paper, so
+the current paper is built first (with build_paper.py) unless --reference
+names a directory that already holds its main.aux and supplement.aux. The
+rebuilt supplement is built next, against the current paper's labels, and
+then the rewrite, which refers to the rebuilt supplement. TeX intermediates
+stay in the build directory.
 """
 
 from __future__ import annotations
@@ -24,8 +27,12 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True, help="PDF of the rewrite.")
     parser.add_argument("--build-dir", type=Path, help="Keep intermediates here.")
     parser.add_argument(
+        "--supplement-output", type=Path,
+        help="Also copy the PDF of the rebuilt supplement here.",
+    )
+    parser.add_argument(
         "--reference", type=Path,
-        help="Directory with a built supplement.aux (default: build it).",
+        help="Directory with a built main.aux and supplement.aux (default: build them).",
     )
     args = parser.parse_args()
     latexmk = shutil.which("latexmk")
@@ -43,19 +50,32 @@ def main() -> None:
                  "--output", str(reference / "main.pdf"), "--build-dir", str(reference)],
                 check=True,
             )
-        if not (reference / "supplement.aux").is_file():
-            raise RuntimeError(f"no supplement.aux in {reference}")
+        for name in ("main.aux", "supplement.aux"):
+            if not (reference / name).is_file():
+                raise RuntimeError(f"no {name} in {reference}")
         out = directory / "rewrite"
         out.mkdir(exist_ok=True)
+        # The rebuilt supplement refers to the current paper as currentmain.
+        shutil.copy2(reference / "main.aux", out / "currentmain.aux")
         env = os.environ.copy()
         # The rewrite's sections come first, so they shadow the old ones.
         env["TEXINPUTS"] = os.pathsep.join(
             (str(rewrite), str(paper), str(reference), os.environ.get("TEXINPUTS", ""))
         )
         env["BIBINPUTS"] = str(paper) + os.pathsep + os.environ.get("BIBINPUTS", "")
-        command = [latexmk, "-pdf", "-interaction=nonstopmode", "-halt-on-error",
-                   "-file-line-error", f"-outdir={out}", str(rewrite / "main.tex")]
-        subprocess.run(command, cwd=out, env=env, check=True)
+        def latex(source: Path) -> None:
+            command = [latexmk, "-pdf", "-interaction=nonstopmode", "-halt-on-error",
+                       "-file-line-error", f"-outdir={out}", str(source)]
+            subprocess.run(command, cwd=out, env=env, check=True)
+
+        # The supplement first, so that the rewrite finds its supplement.aux
+        # in the output directory before the old one in the reference.
+        latex(rewrite / "supplement.tex")
+        latex(rewrite / "main.tex")
+        if args.supplement_output is not None:
+            args.supplement_output.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(out / "supplement.pdf", args.supplement_output)
+            print(f"Rebuilt supplement: {args.supplement_output.resolve()}")
         result = out / "main.pdf"
         if not result.is_file():
             raise RuntimeError("TeX completed without producing main.pdf")

@@ -1,0 +1,55 @@
+\section{The case analysis for orbit actions that are not \texorpdfstring{$2$}{2}-groups}
+\label{sec:nonbinary-cases}
+This section belongs in Section~\ref{M-sec:nonbinary-alphabet} of the paper.
+It replaces the proof of Theorem~\ref{M-thm:nonbinary-alphabet} given there,
+which used Section~\ref{M-sec:capacity} and the casework of the previous
+supplement.
+
+\begin{proof}[New proof of Theorem~\ref{M-thm:nonbinary-alphabet}]
+\newresult We first show that every transitive action $U$ outside the list
+is covered by one of the estimates of this supplement. Each of them verifies
+the hypotheses of Theorem~\ref{M-thm:fusion},
+Theorem~\ref{M-thm:finite-comparator} or Theorem~\ref{M-thm:parametric},
+possibly for the typical complements only, as in
+Lemma~\ref{lem:exceptional}, for all normal subgroups $N\lhd U$.
+
+\emph{Primitive actions.} If the socle of $U$ is nonabelian, use
+Theorem~\ref{thm:semisimple-compression}. If $U$ is affine of degree at
+least $1024$, use Theorem~\ref{thm:small-order-consumer}. Affine actions of
+degree between $5$ and $1023$ are covered by
+Theorems~\ref{thm:soluble-primitive-consumer}
+and~\ref{thm:nonsoluble-primitive-consumer} (to become check~F5), except the
+Frobenius group of order $20$ in degree five, which is covered by
+Proposition~\ref{prop:s4-f20-consumers}. In degree four the primitive groups
+are $A_4$ and $S_4$, and the latter is covered by the same proposition. In
+degrees two and three only the allowed actions remain.
+
+\emph{Imprimitive actions.} Choose a block system with blocks of minimal
+size $u>1$, and let $\ell$ be the number of blocks. The setwise stabilizer of
+a block acts on it as a primitive group $L\leq S_u$, and $U\leq L\wr T$,
+where $T\leq S_\ell$ is the action on the blocks.
+\begin{itemize}
+\item If $L$ has nonabelian socle, use
+Theorem~\ref{thm:semisimple-compression}.
+\item If $L$ is affine and $u\notin\{2,3,4,5,8,9,16\}$, use
+Theorem~\ref{thm:affine-local-capacity}.
+\item If $L$ is affine and $u\in\{2,3,4,5,8,9,16\}$,
+Theorems~\ref{thm:prime-s3-capacity}, \ref{thm:four-local-capacity}
+and~\ref{thm:small-affine-capacity} cover all $\ell$ except finitely many,
+and Theorem~\ref{thm:exceptional-blocks} covers those. For $u=2$, the action
+$T$ is not a $2$-group, since $U$ is not, so $\ell\neq2$.
+\end{itemize}
+
+\emph{Summing the estimates.} Order the finitely many classes of actions
+above, and assign each subgroup with an orbit outside the list to the first
+class that contains the action of one of its orbits. The classes of bounded
+degree satisfy recurrence bounds by Theorems~\ref{M-thm:fusion}
+and~\ref{M-thm:finite-comparator}, Corollaries~\ref{cor:typical-fusion}
+and~\ref{cor:typical-blocks}, and Theorem~\ref{thm:exceptional-blocks}. For
+the classes of unbounded degree, Theorem~\ref{M-thm:parametric} applies,
+with~\eqref{M-eq:parametric-menu-mass} from
+Lemma~\ref{lem:concrete-menu-mass} and the remarks after it. In every case
+the complement $J$ is an arbitrary subgroup of $S_r$, so the coefficients
+multiply $a_r$, and no bound on $a_r$ is used. A finite sum of recurrence
+bounds is a recurrence bound.
+\end{proof}
