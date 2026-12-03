@@ -1,2 +1,281 @@
 \section{The critical subgroups}\label{sec:critical}
-\notyet{The current Section~4, unchanged.}
+In this section, we prove Theorem~\ref{thm:critical-intro}, which counts
+the critical subgroups of $S_n$. We first fix the orbits and the critical
+action on each of them. The subgroups with these orbits and orbit actions
+are the subdirect products of the product $D$ of the actions, and we show
+that almost all of them are the preimages of subspaces of the vector space
+$V$ of Section~\ref{subsec:main} (Lemma~\ref{lem:canonical} and
+Proposition~\ref{prop:extra-lifts}). Finally, we sum over the choices of
+the orbits and the actions.
+
+\subsection{Fixed orbit actions}
+Let $n=2m$ be even. We reduce the case of odd $n$ to this one at the end of
+the section. Fix a partition of $\{1,\ldots,n\}$ into orbits
+$O_1,\ldots,O_\ell$ and a critical action $K_i\leq\Sym(O_i)$ on each of
+them, of degree $k_i$, and put $D=K_1\times\cdots\times K_\ell\leq S_n$. A
+subgroup of $S_n$ with these orbits and orbit actions lies in $D$ and
+projects onto every factor $K_i$, and conversely, every subgroup of $D$
+that projects onto every factor has these orbits and orbit actions. As
+for two factors, we call such a subgroup of $D$ a \emph{subdirect product}
+of $D$. Therefore, the critical subgroups with orbits $O_i$ and actions
+$K_i$ are exactly the subdirect products of $D$.
+
+For a $2$-group, the Frattini subgroup is the smallest normal subgroup
+with an elementary abelian quotient. The kernels in
+Table~\ref{tab:critical} are the Frattini subgroups $\Phi(K_i)$: they are
+trivial for $C_2$ and $V_4$, and they are the centres, of order $2$, for
+$D_8$ and $2^{1+4}_+$. Thus, $V_i=K_i/\Phi(K_i)\cong\F_2^{k_i/2}$. The
+Frattini subgroup of $D$ is
+$\Phi(D)=\Phi(K_1)\times\cdots\times\Phi(K_\ell)\cong\F_2^t$, where $t$ is
+the number of factors $D_8$ and $2^{1+4}_+$, and
+\[
+ V=D/\Phi(D)=V_1\oplus\cdots\oplus V_\ell\cong\F_2^m
+\]
+is the vector space of Section~\ref{subsec:main}. Let $\pi:D\to V$ be the
+quotient map. We call a subspace $W$ of $V$ \emph{full} if it maps onto
+every summand $V_i$. The image of a subgroup $G\leq D$ in $V_i$ is the
+image of its projection to $K_i$, and by Burnside's basis theorem, a
+subgroup of $K_i$ that maps onto $K_i/\Phi(K_i)$ is $K_i$ itself. Hence, a
+subgroup $G\leq D$ is a subdirect product of $D$ exactly when $\pi(G)$ is
+full.
+
+We use two bounds for Gaussian binomial coefficients, which follow from
+the product formula in Section~\ref{sec:intro}. For integers $a\geq j\geq0$
+and $0\leq i<j$, the factor $(2^a-2^i)/(2^j-2^i)$ lies between $2^{a-j}$
+and $2^{a-j}/(1-2^{i-j})$, and $\prod_{s=1}^\infty(1-2^{-s})>1/4$, so
+\begin{equation}\label{eq:gaussian-bounds}
+ 2^{j(a-j)}\leq\gauss aj2\leq4\cdot2^{j(a-j)}.
+\end{equation}
+Summing over $j$ gives $g_a=\Theta(2^{\lfloor a^2/4\rfloor})$, and therefore
+$g_{a-1}/g_a=\mathcal{O}(2^{-a/2})$.
+
+\begin{lemma}\label{lem:canonical}
+The subdirect products of $D$ that contain $\Phi(D)$ are the preimages
+$\pi^{-1}(W)$ of the full subspaces $W\leq V$. Their number is
+$g_m\bigl(1+\mathcal{O}(m2^{-m/2})\bigr)$, uniformly in $D$.
+\end{lemma}
+
+\begin{proof}
+A subgroup of $D$ that contains $\Phi(D)$ is the preimage of its image in
+$V$, so the first statement follows from the remark on full subspaces. It
+remains to count the subspaces of $V$ that are not full. If $W$ is not
+full, its image in some summand $V_i$ is a proper subspace, and hence lies
+in a hyperplane of $V_i$. Then $W$ lies in the preimage of this hyperplane
+in $V$, which is a hyperplane of $V$. Each $V_i$ has dimension at most $4$,
+and so at most $2^4-1=15$ hyperplanes, and there are $\ell\leq m$ summands.
+Therefore, the subspaces that are not full lie in at most $15m$ hyperplanes
+of $V$. Each hyperplane contains $g_{m-1}$ subspaces, and
+$g_{m-1}/g_m=\mathcal{O}(2^{-m/2})$ by~\eqref{eq:gaussian-bounds}.
+\end{proof}
+
+It remains to count the subdirect products that do not contain $\Phi(D)$.
+To do so, we describe all subgroups $G\leq D$ with a given image
+$\pi(G)=W$. The intersection $G\cap\Phi(D)$ contains the squares of the
+elements of $G$, and these squares depend only on the images in $V$: since
+$\Phi(D)$ is central of exponent $2$, $(xz)^2=x^2$ for $x\in D$ and
+$z\in\Phi(D)$. This defines a map $q:V\to\Phi(D)$ by $q(\pi(x))=x^2$.
+Writing $\Phi(D)$ additively, $q(u+v)=q(u)+q(v)+[x,y]$ for $u=\pi(x)$ and
+$v=\pi(y)$, and the commutator $[x,y]$ depends only on $u$ and $v$ and is
+bilinear in them, so $q$ is a quadratic map. In coordinates,
+$q(u_1,\ldots,u_\ell)=(q_1(u_1),\ldots,q_\ell(u_\ell))$, where
+$q_i:V_i\to\Phi(K_i)$ is induced by squaring in $K_i$. For a factor $D_8$
+or $2^{1+4}_+$, $\Phi(K_i)\cong\F_2$, and $q_i$ is a nonsingular quadratic
+form of plus type on $V_i$, of dimension $2$ or $4$. These quadratic forms,
+and the normalizer orders in Table~\ref{tab:critical}, are finite
+calculations, recorded in Appendix~\ref{sec:certificates}.
+
+\begin{lemma}\label{lem:critical-lifts}
+Let $W\leq V$ have dimension $j$, and let $\mathcal A(W)$ be the
+annihilator in the dual space $\Phi(D)^*$ of the subspace spanned by
+$q(W)$. The number of subgroups $G\leq D$ with $\pi(G)=W$ is
+\begin{equation}\label{eq:critical-lifts}
+ \sum_{B\leq\mathcal A(W)}2^{j\dim B}
+ =\sum_{e=0}^{\dim\mathcal A(W)}\gauss{\dim\mathcal A(W)}e2\,2^{je},
+\end{equation}
+where the term $B=0$ counts $\pi^{-1}(W)$.
+\end{lemma}
+
+\begin{proof}
+Let $G\leq D$ with $\pi(G)=W$, and put $M=G\cap\Phi(D)$. Then $M$ contains
+$q(W)$, and hence the subspace spanned by $q(W)$. Conversely, fix a
+subspace $M$ of $\Phi(D)$ that contains $q(W)$. Every element of
+$\pi^{-1}(W)/M$ has order at most $2$, because its square lies in
+$q(W)\subseteq M$, so this group is elementary abelian. The subgroups $G$
+with $G\cap\Phi(D)=M$ and $\pi(G)=W$ correspond to the complements of
+$\Phi(D)/M$ in it. Once one complement is fixed, the others correspond to
+the linear maps from $W$ to $\Phi(D)/M$, so there are $2^{j(t-\dim M)}$
+complements. Finally, the annihilator $B$ of $M$ in $\Phi(D)^*$ has
+dimension $t-\dim M$, and $M$ contains $q(W)$ exactly when
+$B\leq\mathcal A(W)$.
+\end{proof}
+
+By Lemma~\ref{lem:critical-lifts}, a subgroup that does not contain
+$\Phi(D)$ requires a nonzero subspace $B\leq\mathcal A(W)$, that is, linear
+relations between the quadratic forms $q_i$ restricted to $W$. The next
+lemma shows that such a relation leaves few choices for a coordinate of
+$W$ at a factor $D_8$ or $2^{1+4}_+$.
+
+\begin{lemma}\label{lem:quadratic}
+Let $X$ and $Y$ be vector spaces over $\F_2$, where $Y$ has dimension $2$
+or $4$, let $\psi$ be a quadratic form on $X$, and let $\varphi$ be a
+nonsingular quadratic form of plus type on $Y$. The surjective linear maps
+$f:X\to Y$ with $\varphi\circ f=\psi$ are either none or a single orbit of
+the orthogonal group of $\varphi$, which acts freely on them. In
+particular, there are at most $72$ such maps.
+\end{lemma}
+
+\begin{proof}
+If $\varphi\circ f=\psi$, then the bilinear form associated with $\psi$ is
+the pullback along $f$ of the one associated with $\varphi$. The latter is
+nonsingular and $f$ is onto, so $\ker f$ is the radical of the bilinear
+form associated with $\psi$. Hence, all such maps $f$ have the same
+kernel, and they induce isometries from $X/\ker f$ onto $(Y,\varphi)$. Two
+such isometries differ by a unique element of the orthogonal group of
+$\varphi$. Finally, a finite calculation, recorded in
+Appendix~\ref{sec:certificates}, shows that this group has order $2$ if
+$Y$ has dimension $2$, and order $72$ if $Y$ has dimension $4$.
+\end{proof}
+
+\begin{proposition}\label{prop:extra-lifts}
+The number of subdirect products of $D$ that do not contain $\Phi(D)$ is
+$\mathcal{O}(g_m2^{t-m/2})$, uniformly in $D$.
+\end{proposition}
+
+\begin{proof}
+By the remark on full subspaces and Lemma~\ref{lem:critical-lifts}, the
+subdirect products that do not contain $\Phi(D)$ correspond to the pairs
+$(W,B)$ of a full subspace $W\leq V$ and a nonzero subspace
+$B\leq\mathcal A(W)$, and each pair accounts for $2^{\dim W\cdot\dim B}$ of
+them. Fix $j=\dim W$, $e=\dim B\geq1$, and $B$.
+
+First, we count the full subspaces $W$ of dimension $j$ with
+$B\leq\mathcal A(W)$. The coordinate functionals of $\Phi(D)^*$ are indexed
+by the $t$ factors $D_8$ and $2^{1+4}_+$, and their restrictions to $B$ span
+the dual of $B$. Choose $e$ of these factors, which we call
+\emph{pivots}, whose restrictions form a basis of the dual of $B$, and let
+$\beta_1,\ldots,\beta_e$ be the dual basis of $B$. Thus, $\beta_a$ has
+coordinate $1$ at the $a^{\mathrm{th}}$ pivot and $0$ at the other pivots.
+We count the ordered bases of the subspaces $W$, that is, the injective
+linear maps $f:\F_2^j\to V$ whose coordinates $f_i:\F_2^j\to V_i$ are all
+surjective. The condition $B\leq\mathcal A(W)$ says that each quadratic form
+$\beta_a\circ q\circ f$ on $\F_2^j$ vanishes. In coordinates, it says that
+$q_i\circ f_i$, for the $a^{\mathrm{th}}$ pivot $i$, is the sum of the forms
+$q_{i'}\circ f_{i'}$ over the factors $i'$ that are not pivots and at which
+$\beta_a$ has coordinate $1$. Therefore, once the coordinates of $f$ at the
+factors that are not pivots are fixed, the form $q_i\circ f_i$ at each
+pivot $i$ is determined, and Lemma~\ref{lem:quadratic} leaves at most $72$
+choices for $f_i$. Each pivot summand has dimension at least $2$, so the
+coordinates at the other factors can be chosen in at most $2^{j(m-2e)}$
+ways. Hence, there are at most $72^e2^{j(m-2e)}$ such maps $f$. Each
+subspace of dimension $j$ has $|\GL_j(\F_2)|$ ordered bases, which is the
+denominator in the product formula for $\gauss mj2$, and the numerator is
+at least $2^{mj}/4$, as in the proof of~\eqref{eq:gaussian-bounds}. Hence,
+\[
+ \#\{W\text{ full}:\dim W=j,\ B\leq\mathcal A(W)\}
+ \leq\frac{72^e2^{j(m-2e)}}{|\GL_j(\F_2)|}
+ \leq4\cdot72^e2^{-2ej}\gauss mj2.
+\]
+
+Next, we sum over $B$ and $e$. By~\eqref{eq:gaussian-bounds}, there are at
+most $4\cdot2^{e(t-e)}$ subspaces $B\leq\Phi(D)^*$ of dimension $e$, and each
+pair $(W,B)$ accounts for $2^{je}$ subgroups. Hence, the subdirect products
+$G$ that do not contain $\Phi(D)$ and have $\dim\pi(G)=j$ number at most
+\[
+ 16\gauss mj2\sum_{e=1}^\infty72^e2^{-e(j-t+e)}.
+\]
+
+Finally, we sum over $j$. Put $u=j-m/2$. By~\eqref{eq:gaussian-bounds},
+$\gauss mj2\leq4\cdot2^{m^2/4-u^2}=\mathcal{O}(g_m2^{-u^2})$. In the
+resulting sum, the exponent of $2$ is
+\[
+ -u^2-e\Bigl(u+\frac m2-t+e\Bigr)
+ =-\Bigl(u+\frac e2\Bigr)^2-\frac{3e^2}4-e\Bigl(\frac m2-t\Bigr).
+\]
+The sum of $2^{-(u+e/2)^2}$ over $u$ is bounded, and
+$\sum_{e=1}^\infty72^e2^{-3e^2/4}<\infty$. Moreover, $t\leq m/2$, since each
+factor $D_8$ or $2^{1+4}_+$ adds $1$ to $t$ and at least $2$ to $m$, so
+$2^{-e(m/2-t)}\leq2^{-(m/2-t)}$ for $e\geq1$. Therefore, the total is
+$\mathcal{O}(g_m2^{t-m/2})$.
+\end{proof}
+
+\subsection{Summing over the orbit actions}
+Write $P(x)=x/2+x^2/6+x^4/384$ for the exponent in~\eqref{eq:normalization},
+so that $c_m$ is the coefficient of $x^m$ in $e^{P(x)}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:critical-intro}]
+First, let $n=2m$ be even. A critical subgroup of $S_n$ determines its
+orbits and its action on each of them. Therefore, the critical subgroups
+are counted by choosing the orbits and the actions, which can be done in
+$b_n=n!\,c_m$ ways by Section~\ref{subsec:main}, and then a subdirect
+product of the resulting group $D$. By Lemma~\ref{lem:canonical}, the
+subdirect products that contain $\Phi(D)$, summed over all choices, number
+$b_ng_m\bigl(1+\mathcal{O}(m2^{-m/2})\bigr)=s_n^*\bigl(1+\mathcal{O}(m2^{-m/2})\bigr)$.
+
+By Proposition~\ref{prop:extra-lifts}, the other subdirect products number
+$\mathcal{O}(g_m2^{t-m/2})$ for each choice. This bound alone is not small:
+if every factor of $D$ is $D_8$, then $t=m/2$. However, such choices are
+rare, and we make this precise by summing the bound over all choices. Let
+$D$ have $\ell_1$, $\ell_2$, $\ell_3$, and $\ell_4$ factors $C_2$, $V_4$,
+$D_8$, and $2^{1+4}_+$. Then $m=\ell_1+2\ell_2+2\ell_3+4\ell_4$ and
+$t=\ell_3+\ell_4$, so
+\[
+ 2^{t-m/2}=2^{-\ell_1/2-\ell_2-\ell_4}
+\]
+is a product of one weight for each orbit: $2^{-1/2}$ for an orbit with
+action $C_2$, $2^{-1}$ for one with action $V_4$ or $2^{1+4}_+$, and $1$ for
+one with action $D_8$. In the exponential formula of
+Section~\ref{subsec:main}, giving each orbit such a weight multiplies the
+corresponding term of the exponent by it. The term $x^2/6$ of $P(x)$ is
+$x^2/24+x^2/8$, coming from the orbits with actions $V_4$ and $D_8$. Hence,
+the sum of $2^{t-m/2}$ over all choices of the orbits and the actions is
+$n!\,\tilde c_m$, where $\tilde c_m$ is the coefficient of $x^m$ in
+$e^{\tilde P(x)}$ and
+\begin{equation}\label{eq:tilde-P}
+ \tilde P(x)=\frac{x}{2\sqrt2}+\frac{x^2}{48}+\frac{x^2}{8}+\frac{x^4}{768}.
+\end{equation}
+Therefore, the subdirect products that do not contain $\Phi(D)$, summed
+over all choices, number $\mathcal{O}(n!\,g_m\tilde c_m)$.
+
+We compare $\tilde c_m$ with $c_m$ at the saddle point of
+Section~\ref{sec:analysis}, the positive solution $\rho=\rho_m$ of
+$m=\rho P'(\rho)$. Since $e^{\tilde P(x)}$ has nonnegative coefficients,
+$\tilde c_m\rho^m\leq e^{\tilde P(\rho)}$. On the other hand,
+Theorem~\ref{thm:saddle}, which evaluates $c_m$ by Cauchy's formula on the
+circle $|x|=\rho$, gives $c_m\rho^m\geq e^{P(\rho)}/(C\sqrt m)$ for a
+constant $C$. Since $P(\rho)-\tilde P(\rho)\geq\rho^4/768$, and
+$\rho^4\geq48m$ for large $m$, we obtain
+\begin{equation}\label{eq:quartic-coefficient}
+ \frac{\tilde c_m}{c_m}\leq C\sqrt m\,e^{\tilde P(\rho)-P(\rho)}
+ \leq C\sqrt m\,e^{-m/16}=\mathcal{O}(2^{-m/16}).
+\end{equation}
+Therefore, the critical subgroups of $S_n$ number
+$s_n^*\bigl(1+\mathcal{O}(2^{-m/16})\bigr)=s_n^*\bigl(1+\mathcal{O}(2^{-n/32})\bigr)$.
+
+Now let $n=2m+1$ be odd. A critical subgroup $G$ of $S_n$ has exactly one
+orbit of odd length. If it is a fixed point, which can be chosen in $n$
+ways, then $G$ acts on the other $2m$ points as a critical subgroup of
+their symmetric group. By the even case, these subgroups number
+$n\,s_{2m}^*\bigl(1+\mathcal{O}(2^{-m/16})\bigr)
+=n!\,g_mc_m\bigl(1+\mathcal{O}(2^{-m/16})\bigr)$.
+
+Otherwise, the orbit $O$ of odd length has length $3$, and $G$ acts on it
+as $S_3$. Let $h\in G$ act on $O$ as a $3$-cycle. The other orbit actions
+are $2$-groups, so some power $h^{2^a}$ fixes every point outside $O$, and
+it still acts on $O$ as a $3$-cycle. Hence, $G$ contains the subgroup $A_3$
+of $\Sym(O)$. Therefore, the subgroups $G$ with the orbit $O$ and given
+critical actions $K_i$ on the other orbits correspond to the subdirect
+products of $C_2\times D$, where $C_2=S_3/A_3$ and $D$ is the product of
+the $K_i$. As an abstract group, $C_2\times D$ is a product of critical
+actions with one more factor $C_2$, and its vector space $V$ again has
+dimension $m$, so Lemma~\ref{lem:canonical} and
+Proposition~\ref{prop:extra-lifts} apply to it. The orbit $O$ and the
+actions on the other $2m-2$ points can be chosen in
+$\binom n3b_{2m-2}=n!\,c_{m-1}/6$ ways, and the weight $2^{t-m/2}$ now has
+an additional factor $2^{-1/2}$ from $S_3/A_3$, which only helps. As in the
+even case, these subgroups number
+$n!\,g_mc_{m-1}\bigl(1+\mathcal{O}(2^{-m/16})\bigr)/6$. Since
+$s_n^*=n!\,g_m(c_m+c_{m-1}/6)$, adding the two cases shows that the
+critical subgroups of $S_n$ number
+$s_n^*\bigl(1+\mathcal{O}(2^{-n/32})\bigr)$. Thus, Theorem~\ref{thm:critical-intro}
+holds with $c=1/32$.
+\end{proof}
