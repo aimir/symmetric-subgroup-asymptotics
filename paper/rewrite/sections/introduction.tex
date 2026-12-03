@@ -241,7 +241,7 @@ $S_3$, by Corollary~\ref{cor:nilpotent}.
 
 \subsection{The idea of the proof}\label{subsec:idea}
 Theorem~\ref{thm:critical-intro} gives the lower bound
-$s_n\geq\bigl(1+\mathcal{O}(2^{-cn})\bigr)s_n^*$, and the rest of the proof is a
+$s_n\geq\bigl(1+\mathcal{O}(2^{-cn})\bigr)s_n^*$. The rest of the proof is a
 matching upper bound for the number of noncritical subgroups.
 
 Fix $k$ and a transitive group $K\leq S_k$, and consider the subgroups of
@@ -250,9 +250,11 @@ conjugate of $K$. Let $G$ be such a subgroup, $O$ such an orbit, and
 $H\leq S_{n-k}$ the action of $G$ on the other $n-k$ points. Then $G$ is
 a subdirect product of $H\times K$, that is, a subgroup of $H\times K$
 that projects onto both factors. For finite groups $H$ and $K$, write
-$\sigma(H,K)$ for the number of subdirect products of $H\times K$, so
-that $\sigma(H,K)$ is the number of subgroups of $S_n$ with given $O$,
-$K$, and $H$. To bound the number of these subgroups, we count the pairs
+$\sigma(H,K)$ for the number of subdirect products of $H\times K$, which
+is also the number of subgroups of $S_n$ with given $O$,
+$K$, and $H$.
+
+To bound the number of these subgroups, we count the pairs
 $(G,O)$, where $O$ is such an orbit of $G$, so that each subgroup is
 counted once for each of these orbits. The set $O$ can be any of the
 $\binom nk$ subsets of $\{1,\ldots,n\}$ of size $k$, and the action of
@@ -269,12 +271,14 @@ The sum has one term for each of the $s_{n-k}$ subgroups of $S_{n-k}$,
 and by induction on $n$, we may assume that $s_{n-k}$ is close to
 $s_{n-k}^*$. By the formula for $s_n^*$, the ratio of $s_n^*$ to
 $n!\,s_{n-k}^*/(n-k)!$ is $g_m/g_{\lfloor(n-k)/2\rfloor}$, up to a factor
-of $n^{\mathcal{O}(k)}$, and in this subsection, we freely ignore such
-factors. Here $g_m$ counts the subspaces of the vector space
+of $n^{\mathcal{O}(k)}$, and in this subsection we freely ignore such
+factors. Here, $g_m$ counts the subspaces of the vector space
 $V\cong\F_2^m$ of Section~\ref{subsec:main}, and removing the $k$ points
 of $O$ lowers its dimension from $m=\lfloor n/2\rfloor$ to
 $\lfloor(n-k)/2\rfloor$, that is, by at least $\lfloor k/2\rfloor$. Write
-$\delta=m-\lfloor(n-k)/2\rfloor$ for this drop in dimension. Since $g_t$
+$\delta=m-\lfloor(n-k)/2\rfloor$ for this drop in dimension.
+
+Since $g_t$
 is about $2^{t^2/4}$, each dimension removed costs a factor of at least
 $2^{(n-k)/4}$, and so $s_n^*$ is larger than $n!\,s_{n-k}^*/(n-k)!$ by a
 factor of at least $2^{\delta(n-k)/4}$. Therefore, the subgroups with an
@@ -333,8 +337,9 @@ an orbit of length two with one more point. If $n$ is even, one wasted
 point already costs a factor of $2^{(n-k)/4}$, and if $n$ is odd, it
 costs nothing. Wasted points in different orbits add up: if a subgroup
 wastes $w$ points in all, the quotients of its orbit actions form a
-vector space as in Section~\ref{subsec:main}, of dimension $(n-w)/2$. So
-when $n$ is odd, at least one point is wasted, and the cheapest choice is
+vector space as in Section~\ref{subsec:main}, of dimension $(n-w)/2$.
+
+So when $n$ is odd, at least one point is wasted, and the cheapest choice is
 to waste exactly one, in a single fixed point or orbit with action $S_3$,
 with critical actions on all other orbits, which is why a critical
 subgroup of $S_n$ for odd $n$ has exactly one such orbit.
