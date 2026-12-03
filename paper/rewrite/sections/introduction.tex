@@ -240,28 +240,19 @@ $n$, almost every subgroup has an orbit of length three with action
 $S_3$, by Corollary~\ref{cor:nilpotent}.
 
 \subsection{The idea of the proof}\label{subsec:idea}
-Section~\ref{sec:critical} proves Theorem~\ref{thm:critical-intro} by
-making the count above precise. In particular,
-$s_n\geq s_n^*(1+\mathcal{O}(2^{-cn}))$, and the rest of the proof is a matching
-upper bound for the number of noncritical subgroups.
+Theorem~\ref{thm:critical-intro} gives the lower bound
+$s_n\geq\bigl(1+\mathcal{O}(2^{-cn})\bigr)s_n^*$, and the rest of the proof is a
+matching upper bound for the number of noncritical subgroups.
 
-Let $G$ be a subgroup of $S_n$. Choose an orbit $O$ of $G$, of length
-$k$, on which $G$ acts as a transitive group $K\leq S_k$, and let
-$H\leq S_{n-k}$ be the action of $G$ on the other $n-k$ points. Then $G$ is a
-subdirect product of $H\times K$, that is, a subgroup of $H\times K$
+Fix $k$ and a transitive group $K\leq S_k$, and consider the subgroups of
+$S_n$ with at least one orbit of length $k$ on which they act as a
+conjugate of $K$. Let $G$ be such a subgroup, $O$ such an orbit, and
+$H\leq S_{n-k}$ the action of $G$ on the other $n-k$ points. Then $G$ is
+a subdirect product of $H\times K$, that is, a subgroup of $H\times K$
 that projects onto both factors. For finite groups $H$ and $K$, write
-$\sigma(H,K)$ for the number of subdirect products of $H\times K$. By
-Goursat's lemma~\cite{Goursat1889}, a subdirect product is determined by
-a normal subgroup $N$ of $K$ and an epimorphism from $H$ onto $K/N$, so
-\[
- \sigma(H,K)=\sum_{N\lhd K}|\Epi(H,K/N)|.
-\]
-In particular, $\sigma(H,K)$ is the number of subgroups of $S_n$ with
-given $O$, $K$, and $H$.
-
-Now, fix $k$ and a transitive group $K\leq S_k$, and consider the
-subgroups of $S_n$ with at least one orbit of length $k$ on which they
-act as a conjugate of $K$. To bound their number, we count the pairs
+$\sigma(H,K)$ for the number of subdirect products of $H\times K$, so
+that $\sigma(H,K)$ is the number of subgroups of $S_n$ with given $O$,
+$K$, and $H$. To bound the number of these subgroups, we count the pairs
 $(G,O)$, where $O$ is such an orbit of $G$, so that each subgroup is
 counted once for each of these orbits. The set $O$ can be any of the
 $\binom nk$ subsets of $\{1,\ldots,n\}$ of size $k$, and the action of
@@ -276,25 +267,29 @@ and the number of subgroups is at most this.
 
 The sum has one term for each of the $s_{n-k}$ subgroups of $S_{n-k}$,
 and by induction on $n$, we may assume that $s_{n-k}$ is close to
-$s_{n-k}^*$. By the
-formula for $s_n^*$, the ratio of $s_n^*$ to $n!\,s_{n-k}^*/(n-k)!$ is
-$g_m/g_{\lfloor(n-k)/2\rfloor}$, up to a factor of $n^{\mathcal{O}(k)}$. In
-this subsection, we freely ignore such factors.
-Here $g_m$ counts the subspaces of the vector space $V\cong\F_2^m$ of
-Section~\ref{subsec:main}, and removing the $k$ points of $O$ lowers its
-dimension from $m=\lfloor n/2\rfloor$ to $\lfloor(n-k)/2\rfloor$, that is,
-by at least $\lfloor k/2\rfloor$. Write $\delta=m-\lfloor(n-k)/2\rfloor$
-for this drop in dimension. Since $g_t$ is about $2^{t^2/4}$, each
-dimension removed costs a factor of at least $2^{(n-k)/4}$, and so
-$s_n^*$ is larger than $n!\,s_{n-k}^*/(n-k)!$ by a factor of at least
-$2^{\delta(n-k)/4}$, and in particular by at least
-$2^{\lfloor k/2\rfloor(n-k)/4}$ (Lemma~\ref{lem:omega}). Therefore, the
-subgroups with an orbit with action $K$ are negligible if $\sigma(H,K)$
-is much smaller than $2^{\delta(n-k)/4}$ for most groups
-$H\leq S_{n-k}$, as long as the exceptional groups $H$ are rare enough,
-and do not have too large $\sigma(H,K)$.
+$s_{n-k}^*$. By the formula for $s_n^*$, the ratio of $s_n^*$ to
+$n!\,s_{n-k}^*/(n-k)!$ is $g_m/g_{\lfloor(n-k)/2\rfloor}$, up to a factor
+of $n^{\mathcal{O}(k)}$, and in this subsection, we freely ignore such
+factors. Here $g_m$ counts the subspaces of the vector space
+$V\cong\F_2^m$ of Section~\ref{subsec:main}, and removing the $k$ points
+of $O$ lowers its dimension from $m=\lfloor n/2\rfloor$ to
+$\lfloor(n-k)/2\rfloor$, that is, by at least $\lfloor k/2\rfloor$. Write
+$\delta=m-\lfloor(n-k)/2\rfloor$ for this drop in dimension. Since $g_t$
+is about $2^{t^2/4}$, each dimension removed costs a factor of at least
+$2^{(n-k)/4}$, and so $s_n^*$ is larger than $n!\,s_{n-k}^*/(n-k)!$ by a
+factor of at least $2^{\delta(n-k)/4}$. Therefore, the subgroups with an
+orbit with action $K$ are negligible if $\sigma(H,K)$ is much smaller than
+$2^{\delta(n-k)/4}$ for most groups $H\leq S_{n-k}$, as long as the
+exceptional groups $H$ are rare enough, and do not have too large
+$\sigma(H,K)$.
 
-We start by considering the quotients $K/N$ that are elementary abelian
+To estimate $\sigma(H,K)$, we use Goursat's lemma~\cite{Goursat1889}: a
+subdirect product of $H\times K$ is determined by a normal subgroup $N$
+of $K$ and an epimorphism from $H$ onto $K/N$, so
+\[
+ \sigma(H,K)=\sum_{N\lhd K}|\Epi(H,K/N)|.
+\]
+We start with the quotients $K/N$ that are elementary abelian
 $2$-groups. If $K/N\cong\F_2^d$, then
 $|\Epi(H,K/N)|\leq|\Hom(H,\F_2^d)|=2^{d\cdot d_2(H)}$, and $d\leq d_2(K)$.
 By induction on $n$, we may also assume that almost all subgroups $H$
@@ -332,41 +327,27 @@ other transitive action of even degree wastes at least two points and
 costs a factor of at least $2^{(n-k)/4}$.
 
 For odd $k$, the number of wasted points is odd, so at least one point
-is wasted. If $n$ is even, this alone costs a factor of $2^{(n-k)/4}$.
-If $n$ is odd, fixed points and orbits with action $S_3$ waste exactly
-one point, and so cost nothing: since $S_3/A_3\cong C_2$, an orbit with
-action $S_3$ behaves like an orbit of length two with one more point.
-When $n$ is odd, some orbit has odd length, so one wasted point is
-unavoidable, and this is why a critical subgroup of $S_n$ for odd $n$
-has a fixed point or an orbit with action $S_3$.
-
-Wasted points in different orbits add up. For example, consider a
-subgroup whose orbits are critical, except for two fixed points or
-orbits with action $S_3$, or three if $n$ is odd. It wastes two points
-more than a critical subgroup of $S_n$: the quotients of its orbit
-actions form a vector space as in Section~\ref{subsec:main}, of
-dimension $m-1$ instead of $m$. Since $g_{m-1}$ is smaller than $g_m$ by
-a factor of about $2^{m/2}$, there are fewer such subgroups than
-critical subgroups by a factor of about $2^{n/4}$. If $n$ is even, each
-of these orbits costs a factor of $2^{(n-k)/4}$ on its own. If $n$ is
-odd, each of them costs nothing on its own, and the
-bound~\eqref{eq:intro-one-orbit}, which removes one orbit at a time, does
-not see that together they are expensive. After one of them is removed,
-the action $H$ on the other $n-k$ points is rare, since $n-k$ is even
-and $H$ still has two such orbits, but the sum
-in~\eqref{eq:intro-one-orbit} runs over all subgroups of $S_{n-k}$.
-Section~\ref{sec:small-orbits} treats all of these orbits at once.
+is wasted. Fixed points and orbits with action $S_3$ waste exactly one
+point: since $S_3/A_3\cong C_2$, an orbit with action $S_3$ behaves like
+an orbit of length two with one more point. If $n$ is even, one wasted
+point already costs a factor of $2^{(n-k)/4}$, and if $n$ is odd, it
+costs nothing. Wasted points in different orbits add up: if a subgroup
+wastes $w$ points in all, the quotients of its orbit actions form a
+vector space as in Section~\ref{subsec:main}, of dimension $(n-w)/2$. So
+when $n$ is odd, at least one point is wasted, and the cheapest choice is
+to waste exactly one, in a single fixed point or orbit with action $S_3$,
+with critical actions on all other orbits, which is why a critical
+subgroup of $S_n$ for odd $n$ has exactly one such orbit.
 
 Two things prevent this heuristic from being turned directly into a
-proof. First, $K$ can have
-quotients other than elementary abelian $2$-groups, and the epimorphisms
-from $H$ onto them must be bounded as well, for every transitive group
-$K$ and every normal subgroup $N$ of $K$. This is the case analysis of
-Sections~\ref{sec:classes}--\ref{sec:small-orbits} and of the
-supplement. Transitive $2$-groups need the most care. For a few of them,
-such as the regular action of $C_4$, the margin is too small to treat one
-orbit at a time, and Section~\ref{sec:binary} counts these orbits
-together with the critical orbits.
+proof. First, $K$ can have quotients that are not elementary abelian
+$2$-groups, and the epimorphisms from $H$ onto them must be bounded as
+well, for every transitive group $K$ and every normal subgroup $N$ of
+$K$. This is the case analysis of
+Sections~\ref{sec:classes}--\ref{sec:small-orbits}. Transitive
+$2$-groups need the most care. For the regular action of $C_4$, for
+example, the simple bound $|\Epi(H,C_4)|\leq2^{2d_2(H)}$ leaves no margin,
+and Section~\ref{sec:binary} needs a sharper estimate.
 
 Second, $d_2(H)$ is not always close to $(n-k)/4$. For example, the
 group $H$ generated by $\lfloor(n-k)/2\rfloor$ disjoint transpositions
