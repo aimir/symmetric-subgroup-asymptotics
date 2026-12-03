@@ -52,7 +52,7 @@ Each of the four transitive permutation groups $K\leq S_k$ in
 Table~\ref{tab:critical}, of degree $k$, has a quotient isomorphic to
 $\F_2^{k/2}$. Here $V_4$ acts regularly, $D_8$ acts on the four vertices of a square, and
 $2^{1+4}_+$ is the extraspecial group of order $32$ and plus type, in
-its faithful transitive action on eight points. We call these four
+its faithful transitive action on $8$ points. We call these four
 actions \emph{critical}.
 
 \begin{table}[ht]
@@ -75,7 +75,7 @@ symmetric group $S_k$.}\label{tab:critical}
 A \emph{critical subgroup} of $S_n$ is a subgroup $G$ that acts on each
 of its orbits as one of the critical actions, except for at most one
 orbit of odd length, which is either a fixed point or an orbit of length
-three on which $G$ acts as $S_3$. Such an orbit exists exactly when $n$
+$3$ on which $G$ acts as $S_3$. Such an orbit exists exactly when $n$
 is odd. We will prove that almost all subgroups of $S_n$ are critical,
 so we start by counting the critical subgroups. First, choose the orbits and the action on each
 orbit. A critical action $K\leq S_k$ can be realized on $k$ given points
@@ -98,7 +98,7 @@ Thus $b_{2j}=(2j)!\,c_j$, where the rational numbers $c_j$ are defined by
 \end{equation}
 For odd $n=2m+1$, the orbit of odd length is
 either a fixed point, which can be chosen in $n$ ways, or an orbit of
-length three, which can be chosen in $\binom n3$ ways. Hence,
+length $3$, which can be chosen in $\binom n3$ ways. Hence,
 $b_n=n\,b_{2m}+\binom n3b_{2m-2}=n!\,(c_m+\tfrac16c_{m-1})$, where we
 put $c_{-1}=0$.
 
@@ -109,7 +109,7 @@ actions form the vector space
  V=\F_2^{k_1/2}\oplus\F_2^{k_2/2}\oplus\cdots,
 \]
 with one more summand $S_3/A_3\cong\F_2$ if there is an orbit of length
-three, so that $V\cong\F_2^m$. The full preimage in the product of the
+$3$, so that $V\cong\F_2^m$. The full preimage in the product of the
 $K_i$ of a subspace $W$ of $V$ is a subgroup of $S_n$. It acts on the
 $i^{\mathrm{th}}$ orbit as $K_i$ exactly when $W$ maps onto the
 $i^{\mathrm{th}}$ summand of $V$. Section~\ref{sec:critical} shows that almost all
@@ -160,7 +160,7 @@ There is a constant $c>0$ such that
 Finally, we give two explicit approximations of
 $s_n^*$, and hence of $s_n$. The first (Theorem~\ref{thm:saddle}) has
 relative error $\mathcal{O}(n^{-1})$, and is expressed through the positive root of
-an equation of degree four. The second (Corollary~\ref{cor:elementary})
+an equation of degree $4$. The second (Corollary~\ref{cor:elementary})
 has the larger relative error $\mathcal{O}(n^{-1/2})$, but it only uses elementary
 functions of $n$, and it gives the estimate for $\log_2(s_n)$ above.
 
@@ -236,7 +236,7 @@ distribution to a standard normal random variable.
 \end{corollary}
 
 The constant $\gamma_n$ depends on the parity of $n$ because, for odd
-$n$, almost every subgroup has an orbit of length three with action
+$n$, almost every subgroup has an orbit of length $3$ with action
 $S_3$, by Corollary~\ref{cor:nilpotent}.
 
 \subsection{The idea of the proof}\label{subsec:idea}
@@ -244,6 +244,7 @@ Theorem~\ref{thm:critical-intro} gives the lower bound
 $s_n\geq\bigl(1+\mathcal{O}(2^{-cn})\bigr)s_n^*$. The rest of the proof is a
 matching upper bound for the number of noncritical subgroups.
 
+\paragraph{Counting by one orbit.}
 Fix $k$ and a transitive group $K\leq S_k$, and consider the subgroups of
 $S_n$ with at least one orbit of length $k$ on which they act as a
 conjugate of $K$. Let $G$ be such a subgroup, $O$ such an orbit, and
@@ -267,6 +268,7 @@ pairs is
 \end{equation}
 and the number of subgroups is at most this.
 
+\paragraph{Comparison with the main term.}
 The sum has one term for each of the $s_{n-k}$ subgroups of $S_{n-k}$,
 and by induction on $n$, we may assume that $s_{n-k}$ is close to
 $s_{n-k}^*$. By the formula for $s_n^*$, the ratio of $s_n^*$ to
@@ -287,6 +289,7 @@ $2^{\delta(n-k)/4}$ for most groups $H\leq S_{n-k}$, as long as the
 exceptional groups $H$ are rare enough, and do not have too large
 $\sigma(H,K)$.
 
+\paragraph{The cost of an orbit.}
 To estimate $\sigma(H,K)$, we use Goursat's lemma~\cite{Goursat1889}: a
 subdirect product of $H\times K$ is determined by a normal subgroup $N$
 of $K$ and an epimorphism from $H$ onto $K/N$, so
@@ -312,6 +315,7 @@ and we say that an orbit with action $K$ costs this factor. This factor
 is at least $1$ since $d_2(K)\leq\lfloor k/2\rfloor\leq\delta$, by the
 theorem of Kov\'acs and Praeger~\cite{KovacsPraeger1989}.
 
+\paragraph{Wasted points.}
 Informally, every critical orbit contributes half a dimension to $V$
 for each of its points. An orbit with action $K$ has
 the elementary abelian quotient $\F_2^{d_2(K)}$, so it contributes
@@ -325,7 +329,7 @@ is rounded up instead.
 
 For even $k$, the number $k-2d_2(K)$ of wasted points is even, so the
 parity of $n$ does not matter. It is $0$ precisely for the four critical
-actions described above. So a critical orbit costs nothing, which is why
+actions described above. Therefore, a critical orbit costs nothing, which is why
 the critical subgroups make up the main term, and an orbit with any
 other transitive action of even degree wastes at least two points and
 costs a factor of at least $2^{(n-k)/4}$.
@@ -333,17 +337,18 @@ costs a factor of at least $2^{(n-k)/4}$.
 For odd $k$, the number of wasted points is odd, so at least one point
 is wasted. Fixed points and orbits with action $S_3$ waste exactly one
 point: since $S_3/A_3\cong C_2$, an orbit with action $S_3$ behaves like
-an orbit of length two with one more point. If $n$ is even, one wasted
+an orbit of length $2$ with one more point. If $n$ is even, one wasted
 point already costs a factor of $2^{(n-k)/4}$, and if $n$ is odd, it
 costs nothing. Wasted points in different orbits add up: if a subgroup
 wastes $w$ points in all, the quotients of its orbit actions form a
 vector space as in Section~\ref{subsec:main}, of dimension $(n-w)/2$.
 
-So when $n$ is odd, at least one point is wasted, and the cheapest choice is
+Therefore, when $n$ is odd, at least one point is wasted, and the cheapest choice is
 to waste exactly one, in a single fixed point or orbit with action $S_3$,
 with critical actions on all other orbits, which is why a critical
 subgroup of $S_n$ for odd $n$ has exactly one such orbit.
 
+\paragraph{From the heuristic to a proof.}
 Two things prevent this heuristic from being turned directly into a
 proof. First, $K$ can have quotients that are not elementary abelian
 $2$-groups, and the epimorphisms from $H$ onto them must be bounded as
@@ -397,8 +402,8 @@ rare groups $H$. Section~\ref{sec:classes} sorts the noncritical subgroups into
 four classes, and states which result handles each orbit action.
 Sections~\ref{sec:nonbinary-alphabet}--\ref{sec:small-orbits} treat the
 classes in turn: actions that are not
-$2$-groups, actions that are $2$-groups, and orbits of length three and
-four together with fixed points. Section~\ref{sec:analysis} proves the
+$2$-groups, actions that are $2$-groups, and orbits of length $3$ and
+$4$ together with fixed points. Section~\ref{sec:analysis} proves the
 two approximations of $s_n^*$, and Section~\ref{sec:random} proves
 Corollaries~\ref{cor:random}--\ref{cor:order} on random subgroups.
 Appendix~\ref{sec:certificates} describes the finite computer checks.
@@ -406,7 +411,7 @@ Appendix~\ref{sec:certificates} describes the finite computer checks.
 The accompanying supplement contains the detailed case analyses behind
 Sections~\ref{sec:nonbinary-alphabet}--\ref{sec:small-orbits}: the
 bounds for the individual classes of orbit actions, such as primitive
-actions, actions with blocks of size two, three, or four, transitive
+actions, actions with blocks of size $2$, $3$, or $4$, transitive
 $2$-groups, and orbits with action $S_3$ or $A_4$, together with the
 moment bound for $C_4$. Its sections and results are numbered with the
 prefix S, as in Section~\ref{S-sec:cyclic-moment} and
