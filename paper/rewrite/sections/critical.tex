@@ -2,30 +2,32 @@
 In this section, we prove Theorem~\ref{thm:critical-intro}, which counts
 the critical subgroups of $S_n$. We first fix the orbits and the critical
 action on each of them. The subgroups with these orbits and orbit actions
-are the subdirect products of the product $D$ of the actions, and we show
-that almost all of them are the preimages of subspaces of the vector space
-$V$ of Section~\ref{subsec:main} (Lemma~\ref{lem:canonical} and
+are the subdirect products of the actions, and we show that almost all of
+them are the preimages of subspaces of the vector space $V$ of
+Section~\ref{subsec:main} (Lemma~\ref{lem:canonical} and
 Proposition~\ref{prop:extra-lifts}). Finally, we sum over the choices of
 the orbits and the actions.
 
 \subsection{Fixed orbit actions}
-Let $n=2m$ be even. We reduce the case of odd $n$ to this one at the end of
-the section. Fix a partition of $\{1,\ldots,n\}$ into orbits
-$O_1,\ldots,O_\ell$ and a critical action $K_i\leq\Sym(O_i)$ on each of
-them, of degree $k_i$, and put $D=K_1\times\cdots\times K_\ell\leq S_n$. A
-subgroup of $S_n$ with these orbits and orbit actions lies in $D$ and
-projects onto every factor $K_i$, and conversely, every subgroup of $D$
-that projects onto every factor has these orbits and orbit actions. As
-for two factors, we call such a subgroup of $D$ a \emph{subdirect product}
-of $D$. Therefore, the critical subgroups with orbits $O_i$ and actions
-$K_i$ are exactly the subdirect products of $D$.
+In this subsection, we assume that $n=2m$ is even. Fix a partition of
+$\{1,\ldots,n\}$ into orbits $O_1,\ldots,O_\ell$ and a critical action
+$K_i\leq\Sym(O_i)$ on each of them, of degree $k_i$, and put
+$D=K_1\times\cdots\times K_\ell\leq S_n$. A subgroup of $S_n$ with these
+orbits and orbit actions lies in $D$ and projects onto every factor
+$K_i$, and conversely, every subgroup of $D$ that projects onto every
+factor has these orbits and orbit actions. Therefore, the critical
+subgroups with orbits $O_i$ and actions $K_i$ are precisely the
+subdirect products of $K_1,\ldots,K_\ell$.
 
-For a $2$-group, the Frattini subgroup is the smallest normal subgroup
-with an elementary abelian quotient. The kernels in
-Table~\ref{tab:critical} are the Frattini subgroups $\Phi(K_i)$: they are
-trivial for $C_2$ and $V_4$, and they are the centres, of order $2$, for
-$D_8$ and $2^{1+4}_+$. Thus, $V_i=K_i/\Phi(K_i)\cong\F_2^{k_i/2}$. The
-Frattini subgroup of $D$ is
+Recall from Table~\ref{tab:critical} that each critical action $K_i$ has
+a quotient $\F_2^{k_i/2}$. The kernel of this quotient is trivial for
+$C_2$ and $V_4$, and it is the centre, of order $2$, for $D_8$ and
+$2^{1+4}_+$. This kernel is the Frattini subgroup $\Phi(K_i)$, which for
+a $2$-group is the smallest normal subgroup with an elementary abelian
+quotient. Indeed, $C_2$ and $V_4$ are elementary abelian, and $D_8$ and
+$2^{1+4}_+$ are not abelian, so their Frattini subgroups are nontrivial
+and contained in the centre. Thus, $V_i=K_i/\Phi(K_i)\cong\F_2^{k_i/2}$.
+The Frattini subgroup of $D$ is
 $\Phi(D)=\Phi(K_1)\times\cdots\times\Phi(K_\ell)\cong\F_2^t$, where $t$ is
 the number of factors $D_8$ and $2^{1+4}_+$, and
 \[
@@ -35,85 +37,115 @@ is the vector space of Section~\ref{subsec:main}. Let $\pi:D\to V$ be the
 quotient map. We call a subspace $W$ of $V$ \emph{full} if it maps onto
 every summand $V_i$. The image of a subgroup $G\leq D$ in $V_i$ is the
 image of its projection to $K_i$, and by Burnside's basis theorem, a
-subgroup of $K_i$ that maps onto $K_i/\Phi(K_i)$ is $K_i$ itself. Hence, a
-subgroup $G\leq D$ is a subdirect product of $D$ exactly when $\pi(G)$ is
-full.
+subgroup of $K_i$ that maps onto $K_i/\Phi(K_i)$ is $K_i$ itself. Hence,
+a subgroup $G\leq D$ is a subdirect product of $K_1,\ldots,K_\ell$
+exactly when $\pi(G)$ is full.
 
-We use two bounds for Gaussian binomial coefficients, which follow from
-the product formula in Section~\ref{sec:intro}. For integers $a\geq j\geq0$
-and $0\leq i<j$, the factor $(2^a-2^i)/(2^j-2^i)$ lies between $2^{a-j}$
+We use two bounds for Gaussian binomial coefficients. Recall from
+Section~\ref{sec:intro} that, for integers $a\geq j\geq0$,
+\[
+ \gauss aj2=\prod_{i=0}^{j-1}\frac{2^a-2^i}{2^j-2^i}.
+\]
+For $0\leq i<j$, the factor $(2^a-2^i)/(2^j-2^i)$ lies between $2^{a-j}$
 and $2^{a-j}/(1-2^{i-j})$, and $\prod_{s=1}^\infty(1-2^{-s})>1/4$, so
 \begin{equation}\label{eq:gaussian-bounds}
  2^{j(a-j)}\leq\gauss aj2\leq4\cdot2^{j(a-j)}.
 \end{equation}
-Summing over $j$ gives $g_a=\Theta(2^{\lfloor a^2/4\rfloor})$, and therefore
+Recall also that $g_a=\sum_{j=0}^a\gauss aj2$ is the number of subspaces
+of $\F_2^a$. Summing~\eqref{eq:gaussian-bounds} over $0\leq j\leq a$ gives
+$g_a=\Theta(2^{\lfloor a^2/4\rfloor})$, and therefore
 $g_{a-1}/g_a=\mathcal{O}(2^{-a/2})$.
 
 \begin{lemma}\label{lem:canonical}
-The subdirect products of $D$ that contain $\Phi(D)$ are the preimages
-$\pi^{-1}(W)$ of the full subspaces $W\leq V$. Their number is
-$g_m\bigl(1+\mathcal{O}(m2^{-m/2})\bigr)$, uniformly in $D$.
+The subdirect products of $K_1,\ldots,K_\ell$ that contain $\Phi(D)$ are
+the preimages $\pi^{-1}(W)$ of the full subspaces $W\leq V$. Their number
+is $g_m\bigl(1+\mathcal{O}(m2^{-m/2})\bigr)$, uniformly in $D$.
 \end{lemma}
 
 \begin{proof}
 A subgroup of $D$ that contains $\Phi(D)$ is the preimage of its image in
 $V$, so the first statement follows from the remark on full subspaces. It
-remains to count the subspaces of $V$ that are not full. If $W$ is not
-full, its image in some summand $V_i$ is a proper subspace, and hence lies
-in a hyperplane of $V_i$. Then $W$ lies in the preimage of this hyperplane
-in $V$, which is a hyperplane of $V$. Each $V_i$ has dimension at most $4$,
-and so at most $2^4-1=15$ hyperplanes, and there are $\ell\leq m$ summands.
-Therefore, the subspaces that are not full lie in at most $15m$ hyperplanes
-of $V$. Each hyperplane contains $g_{m-1}$ subspaces, and
+remains to count the subspaces of $V$ that are not full.
+
+If $W$ is not full, its image in some summand $V_i$ is a proper
+subspace, and hence lies in a hyperplane of $V_i$. Therefore, $W$ lies in
+the preimage of this hyperplane in $V$, which is a hyperplane of $V$.
+Each $V_i$ has dimension at most $4$, and so at most $2^4-1=15$
+hyperplanes, and there are $\ell\leq m$ summands. Therefore, the
+subspaces that are not full lie in at most $15m$ hyperplanes of $V$. Each
+hyperplane has exactly $g_{m-1}$ subspaces, and
 $g_{m-1}/g_m=\mathcal{O}(2^{-m/2})$ by~\eqref{eq:gaussian-bounds}.
 \end{proof}
 
-It remains to count the subdirect products that do not contain $\Phi(D)$.
-To do so, we describe all subgroups $G\leq D$ with a given image
-$\pi(G)=W$. The intersection $G\cap\Phi(D)$ contains the squares of the
-elements of $G$, and these squares depend only on the images in $V$: since
-$\Phi(D)$ is central of exponent $2$, $(xz)^2=x^2$ for $x\in D$ and
-$z\in\Phi(D)$. This defines a map $q:V\to\Phi(D)$ by $q(\pi(x))=x^2$.
-Writing $\Phi(D)$ additively, $q(u+v)=q(u)+q(v)+[x,y]$ for $u=\pi(x)$ and
-$v=\pi(y)$, and the commutator $[x,y]$ depends only on $u$ and $v$ and is
-bilinear in them, so $q$ is a quadratic map. In coordinates,
-$q(u_1,\ldots,u_\ell)=(q_1(u_1),\ldots,q_\ell(u_\ell))$, where
-$q_i:V_i\to\Phi(K_i)$ is induced by squaring in $K_i$. For a factor $D_8$
-or $2^{1+4}_+$, $\Phi(K_i)\cong\F_2$, and $q_i$ is a nonsingular quadratic
-form of plus type on $V_i$, of dimension $2$ or $4$. These quadratic forms,
-and the normalizer orders in Table~\ref{tab:critical}, are finite
-calculations, recorded in Appendix~\ref{sec:certificates}.
+It remains to count the subdirect products that do not contain
+$\Phi(D)$. They are governed by the squares of their elements. For
+example, suppose that there is a single orbit, with action
+$D_8=\langle r,s\rangle$, where $r$ is a rotation of order $4$ and $s$ is
+a reflection, so that $\Phi(D_8)=\langle r^2\rangle$. The subgroups of
+$D_8$ that map onto the line of $V$ spanned by the image of $s$ are
+$\langle s,r^2\rangle$, $\langle s\rangle$, and $\langle sr^2\rangle$. In
+contrast, $\langle r\rangle$ is the only subgroup that maps onto the line
+spanned by the image of $r$, because every such subgroup contains $r$ or
+$r^{-1}$, whose square is $r^2$.
+
+To describe the squares, we start with a single factor $K_i$. Let
+$x\in K_i$. Since $K_i/\Phi(K_i)$ is elementary abelian, $x^2$ lies in
+$\Phi(K_i)$. Moreover, $x^2$ depends only on the image of $x$ in $V_i$:
+every element $z\in\Phi(K_i)$ is central and satisfies $z^2=1$, so
+$(xz)^2=x^2z^2=x^2$. Therefore, squaring defines a map
+$q_i:V_i\to\Phi(K_i)$, which sends the image of $x$ to $x^2$. For $C_2$
+and $V_4$, the group $\Phi(K_i)$ is trivial, and so is $q_i$. For $D_8$
+and $2^{1+4}_+$, we identify $\Phi(K_i)$, of order $2$, with $\F_2$. For
+$D_8=\langle r,s\rangle$ as above, $q_i$ takes the value $1$ only at the
+image of $r$. Thus, $q_i(u_1,u_2)=u_1u_2$ in the basis of $V_i$ given by
+the images of the reflections $s$ and $rs$. The group $2^{1+4}_+$ is the
+central product of two copies of $D_8$, so
+$q_i(u_1,u_2,u_3,u_4)=u_1u_2+u_3u_4$ in a suitable basis. In both cases,
+$q_i$ is a nonsingular quadratic form of plus type on $V_i$.
+
+Now let $x\in D$ have coordinates $x_i\in K_i$, and let
+$u=(u_1,\ldots,u_\ell)$ be its image in $V$. Then
+$x^2=(x_1^2,\ldots,x_\ell^2)=(q_1(u_1),\ldots,q_\ell(u_\ell))$. Therefore,
+the map
+\[
+ q:V\to\Phi(D),\qquad q(u)=\bigl(q_1(u_1),\ldots,q_\ell(u_\ell)\bigr),
+\]
+sends the image of every $x\in D$ to $x^2$. From now on, we identify
+$\Phi(D)$ with $\F_2^t$, with one coordinate for each factor $D_8$ or
+$2^{1+4}_+$, and write it additively.
 
 \begin{lemma}\label{lem:critical-lifts}
-Let $W\leq V$ have dimension $j$, and let $\mathcal A(W)$ be the
-annihilator in the dual space $\Phi(D)^*$ of the subspace spanned by
-$q(W)$. The number of subgroups $G\leq D$ with $\pi(G)=W$ is
-\begin{equation}\label{eq:critical-lifts}
- \sum_{B\leq\mathcal A(W)}2^{j\dim B}
- =\sum_{e=0}^{\dim\mathcal A(W)}\gauss{\dim\mathcal A(W)}e2\,2^{je},
-\end{equation}
-where the term $B=0$ counts $\pi^{-1}(W)$.
+Let $W\leq V$ be a subspace of dimension $j$, and let $M$ be a subspace
+of $\Phi(D)$. If $M$ contains $q(W)$, then there are exactly
+$2^{j(t-\dim M)}$ subgroups $G\leq D$ with $\pi(G)=W$ and
+$G\cap\Phi(D)=M$. Otherwise, there are none.
 \end{lemma}
 
 \begin{proof}
-Let $G\leq D$ with $\pi(G)=W$, and put $M=G\cap\Phi(D)$. Then $M$ contains
-$q(W)$, and hence the subspace spanned by $q(W)$. Conversely, fix a
-subspace $M$ of $\Phi(D)$ that contains $q(W)$. Every element of
-$\pi^{-1}(W)/M$ has order at most $2$, because its square lies in
-$q(W)\subseteq M$, so this group is elementary abelian. The subgroups $G$
-with $G\cap\Phi(D)=M$ and $\pi(G)=W$ correspond to the complements of
-$\Phi(D)/M$ in it. Once one complement is fixed, the others correspond to
-the linear maps from $W$ to $\Phi(D)/M$, so there are $2^{j(t-\dim M)}$
-complements. Finally, the annihilator $B$ of $M$ in $\Phi(D)^*$ has
-dimension $t-\dim M$, and $M$ contains $q(W)$ exactly when
-$B\leq\mathcal A(W)$.
+Let $G\leq D$ with $\pi(G)=W$ and $G\cap\Phi(D)=M$. For every $x\in G$,
+the square $x^2=q(\pi(x))$ lies in $G\cap\Phi(D)=M$. Since $\pi(G)=W$, it
+follows that $M$ contains $q(W)$.
+
+Conversely, suppose that $M$ contains $q(W)$, and consider the quotient
+group $E=\pi^{-1}(W)/M$. For every $x\in\pi^{-1}(W)$, the square
+$x^2=q(\pi(x))$ lies in $q(W)\subseteq M$, so every element of $E$ has
+order at most $2$. Therefore, $E$ is an elementary abelian $2$-group,
+that is, a vector space over $\F_2$. It contains the subspace
+$U=\Phi(D)/M$, of dimension $t-\dim M$, and $E/U\cong W$ has dimension
+$j$. If $G\leq D$ satisfies $\pi(G)=W$ and $G\cap\Phi(D)=M$, then $G$
+contains $M$, and $G/M$ is a complement of $U$ in $E$: it meets $U$
+trivially, and together with $U$ it spans $E$. Conversely, the preimage
+in $\pi^{-1}(W)$ of a complement of $U$ is such a subgroup $G$. Finally,
+once one complement of $U$ is fixed, the others correspond to the linear
+maps from $E/U$ to $U$, so there are $2^{j(t-\dim M)}$ complements.
 \end{proof}
 
-By Lemma~\ref{lem:critical-lifts}, a subgroup that does not contain
-$\Phi(D)$ requires a nonzero subspace $B\leq\mathcal A(W)$, that is, linear
-relations between the quadratic forms $q_i$ restricted to $W$. The next
-lemma shows that such a relation leaves few choices for a coordinate of
-$W$ at a factor $D_8$ or $2^{1+4}_+$.
+For $M=\Phi(D)$, Lemma~\ref{lem:critical-lifts} gives the single
+subgroup $\pi^{-1}(W)$. Every subgroup $G$ with $\pi(G)=W$ that does not
+contain $\Phi(D)$ requires a proper subspace $M$ of $\Phi(D)$ that
+contains $q(W)$, and hence linear relations between the quadratic forms
+$q_i$ restricted to $W$. The next lemma shows that such a relation leaves
+few choices for $W$ at a factor $D_8$ or $2^{1+4}_+$.
 
 \begin{lemma}\label{lem:quadratic}
 Let $X$ and $Y$ be vector spaces over $\F_2$, where $Y$ has dimension $2$
@@ -137,49 +169,52 @@ $Y$ has dimension $2$, and order $72$ if $Y$ has dimension $4$.
 \end{proof}
 
 \begin{proposition}\label{prop:extra-lifts}
-The number of subdirect products of $D$ that do not contain $\Phi(D)$ is
-$\mathcal{O}(g_m2^{t-m/2})$, uniformly in $D$.
+The number of subdirect products of $K_1,\ldots,K_\ell$ that do not
+contain $\Phi(D)$ is $\mathcal{O}(g_m2^{t-m/2})$, uniformly in $D$.
 \end{proposition}
 
 \begin{proof}
 By the remark on full subspaces and Lemma~\ref{lem:critical-lifts}, the
-subdirect products that do not contain $\Phi(D)$ correspond to the pairs
-$(W,B)$ of a full subspace $W\leq V$ and a nonzero subspace
-$B\leq\mathcal A(W)$, and each pair accounts for $2^{\dim W\cdot\dim B}$ of
-them. Fix $j=\dim W$, $e=\dim B\geq1$, and $B$.
+subdirect products that do not contain $\Phi(D)$ correspond to the
+triples of a full subspace $W\leq V$, a proper subspace $M$ of $\Phi(D)$
+that contains $q(W)$, and one of the $2^{je}$ subgroups of
+Lemma~\ref{lem:critical-lifts}, where $j=\dim W$ and $e=t-\dim M\geq1$ is
+the codimension of $M$. Fix $j$, $e$, and $M$.
 
 First, we count the full subspaces $W$ of dimension $j$ with
-$B\leq\mathcal A(W)$. The coordinate functionals of $\Phi(D)^*$ are indexed
-by the $t$ factors $D_8$ and $2^{1+4}_+$, and their restrictions to $B$ span
-the dual of $B$. Choose $e$ of these factors, which we call
-\emph{pivots}, whose restrictions form a basis of the dual of $B$, and let
-$\beta_1,\ldots,\beta_e$ be the dual basis of $B$. Thus, $\beta_a$ has
-coordinate $1$ at the $a^{\mathrm{th}}$ pivot and $0$ at the other pivots.
-We count the ordered bases of the subspaces $W$, that is, the injective
-linear maps $f:\F_2^j\to V$ whose coordinates $f_i:\F_2^j\to V_i$ are all
-surjective. The condition $B\leq\mathcal A(W)$ says that each quadratic form
-$\beta_a\circ q\circ f$ on $\F_2^j$ vanishes. In coordinates, it says that
-$q_i\circ f_i$, for the $a^{\mathrm{th}}$ pivot $i$, is the sum of the forms
-$q_{i'}\circ f_{i'}$ over the factors $i'$ that are not pivots and at which
-$\beta_a$ has coordinate $1$. Therefore, once the coordinates of $f$ at the
-factors that are not pivots are fixed, the form $q_i\circ f_i$ at each
-pivot $i$ is determined, and Lemma~\ref{lem:quadratic} leaves at most $72$
-choices for $f_i$. Each pivot summand has dimension at least $2$, so the
+$q(W)\subseteq M$. The coordinates of $\Phi(D)=\F_2^t$ are indexed by the
+factors $D_8$ and $2^{1+4}_+$. Choose $t-e$ of them such that the
+projection of $M$ onto these coordinates is an isomorphism, and call the
+other $e$ factors \emph{pivots}. Then $M$ is the graph of a linear map
+from the coordinates that are not pivots to the pivot coordinates. In
+other words, for each pivot $p$ there is a set $S_p$ of factors that are
+not pivots such that $M$ consists of the vectors $y$ with
+$y_p=\sum_{i\in S_p}y_i$ for every pivot $p$. We count the ordered bases
+of the subspaces $W$, that is, the injective linear maps
+$f:\F_2^j\to V$ with image $W$. Since $W$ is full, the coordinates
+$f_i:\F_2^j\to V_i$ of $f$ are all surjective. The condition
+$q(W)\subseteq M$ says that, for each pivot $p$, the quadratic form
+$q_p\circ f_p$ on $\F_2^j$ is the sum of the forms $q_i\circ f_i$ over
+$i\in S_p$. Therefore, once the coordinates of $f$ at the factors that are
+not pivots are fixed, the form $q_p\circ f_p$ at each pivot $p$ is
+determined, and Lemma~\ref{lem:quadratic} leaves at most $72$ choices for
+$f_p$. Each pivot summand $V_p$ has dimension at least $2$, so the
 coordinates at the other factors can be chosen in at most $2^{j(m-2e)}$
 ways. Hence, there are at most $72^e2^{j(m-2e)}$ such maps $f$. Each
 subspace of dimension $j$ has $|\GL_j(\F_2)|$ ordered bases, which is the
 denominator in the product formula for $\gauss mj2$, and the numerator is
 at least $2^{mj}/4$, as in the proof of~\eqref{eq:gaussian-bounds}. Hence,
 \[
- \#\{W\text{ full}:\dim W=j,\ B\leq\mathcal A(W)\}
+ \#\{W\text{ full}:\dim W=j,\ q(W)\subseteq M\}
  \leq\frac{72^e2^{j(m-2e)}}{|\GL_j(\F_2)|}
  \leq4\cdot72^e2^{-2ej}\gauss mj2.
 \]
 
-Next, we sum over $B$ and $e$. By~\eqref{eq:gaussian-bounds}, there are at
-most $4\cdot2^{e(t-e)}$ subspaces $B\leq\Phi(D)^*$ of dimension $e$, and each
-pair $(W,B)$ accounts for $2^{je}$ subgroups. Hence, the subdirect products
-$G$ that do not contain $\Phi(D)$ and have $\dim\pi(G)=j$ number at most
+Next, we sum over $M$ and $e$. By~\eqref{eq:gaussian-bounds}, $\Phi(D)$
+has $\gauss te2\leq4\cdot2^{e(t-e)}$ subspaces $M$ of codimension $e$,
+and each pair $(W,M)$ accounts for $2^{je}$ subgroups. Hence, the
+subdirect products $G$ that do not contain $\Phi(D)$ and have
+$\dim\pi(G)=j$ number at most
 \[
  16\gauss mj2\sum_{e=1}^\infty72^e2^{-e(j-t+e)}.
 \]
@@ -192,90 +227,90 @@ resulting sum, the exponent of $2$ is
  =-\Bigl(u+\frac e2\Bigr)^2-\frac{3e^2}4-e\Bigl(\frac m2-t\Bigr).
 \]
 The sum of $2^{-(u+e/2)^2}$ over $u$ is bounded, and
-$\sum_{e=1}^\infty72^e2^{-3e^2/4}<\infty$. Moreover, $t\leq m/2$, since each
-factor $D_8$ or $2^{1+4}_+$ adds $1$ to $t$ and at least $2$ to $m$, so
-$2^{-e(m/2-t)}\leq2^{-(m/2-t)}$ for $e\geq1$. Therefore, the total is
+$\sum_{e=1}^\infty72^e2^{-3e^2/4}<\infty$. Moreover, $t\leq m/2$, since
+each factor $D_8$ or $2^{1+4}_+$ adds $1$ to $t$ and at least $2$ to $m$,
+so $2^{-e(m/2-t)}\leq2^{-(m/2-t)}$ for $e\geq1$. Therefore, the total is
 $\mathcal{O}(g_m2^{t-m/2})$.
 \end{proof}
 
 \subsection{Summing over the orbit actions}
-Write $P(x)=x/2+x^2/6+x^4/384$ for the exponent in~\eqref{eq:normalization},
-so that $c_m$ is the coefficient of $x^m$ in $e^{P(x)}$.
+Recall from Section~\ref{subsec:main} that $s_n^*=g_m\,b_n$, where $b_n$
+is the number of ways to partition $\{1,\ldots,n\}$ into orbits and to
+choose an action on each orbit as in the definition of a critical
+subgroup. On an orbit of length $2$, the only critical action is $C_2$.
+On an orbit of length $4$, it is $V_4$ or one of the three conjugates of
+$D_8$. On an orbit of length $8$, it is one of the $105$ conjugates of
+$2^{1+4}_+$. We now prove Theorem~\ref{thm:critical-intro}: the number of
+critical subgroups of $S_n$ is $\bigl(1+\mathcal{O}(2^{-cn})\bigr)s_n^*$
+for a constant $c>0$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:critical-intro}]
-First, let $n=2m$ be even. A critical subgroup of $S_n$ determines its
-orbits and its action on each of them. Therefore, the critical subgroups
-are counted by choosing the orbits and the actions, which can be done in
-$b_n=n!\,c_m$ ways by Section~\ref{subsec:main}, and then a subdirect
-product of the resulting group $D$. By Lemma~\ref{lem:canonical}, the
-subdirect products that contain $\Phi(D)$, summed over all choices, number
+Assume first that $n=2m$ is even. We count the critical subgroups by
+choosing the orbits and the actions $K_1,\ldots,K_\ell$ on them, in $b_n$
+ways, and then a subdirect product of $K_1,\ldots,K_\ell$. By
+Lemma~\ref{lem:canonical}, the subdirect products that contain
+$\Phi(D)$, summed over all choices, number
 $b_ng_m\bigl(1+\mathcal{O}(m2^{-m/2})\bigr)=s_n^*\bigl(1+\mathcal{O}(m2^{-m/2})\bigr)$.
 
-By Proposition~\ref{prop:extra-lifts}, the other subdirect products number
-$\mathcal{O}(g_m2^{t-m/2})$ for each choice. This bound alone is not small:
-if every factor of $D$ is $D_8$, then $t=m/2$. However, such choices are
-rare, and we make this precise by summing the bound over all choices. Let
-$D$ have $\ell_1$, $\ell_2$, $\ell_3$, and $\ell_4$ factors $C_2$, $V_4$,
-$D_8$, and $2^{1+4}_+$. Then $m=\ell_1+2\ell_2+2\ell_3+4\ell_4$ and
+By Proposition~\ref{prop:extra-lifts}, the other subdirect products
+number $\mathcal{O}(g_m2^{t-m/2})$ for each choice, where $t$ is the
+total number of factors $D_8$ and $2^{1+4}_+$. This bound is not
+necessarily small: if every factor is $D_8$, then $t=m/2$. However, most
+choices have much smaller $t$. Indeed, let a choice have $\ell_1$,
+$\ell_2$, $\ell_3$, and $\ell_4$ factors $C_2$, $V_4$, $D_8$, and
+$2^{1+4}_+$, respectively. Then $m=\ell_1+2\ell_2+2\ell_3+4\ell_4$ and
 $t=\ell_3+\ell_4$, so
 \[
  2^{t-m/2}=2^{-\ell_1/2-\ell_2-\ell_4}
 \]
-is a product of one weight for each orbit: $2^{-1/2}$ for an orbit with
-action $C_2$, $2^{-1}$ for one with action $V_4$ or $2^{1+4}_+$, and $1$ for
-one with action $D_8$. In the exponential formula of
-Section~\ref{subsec:main}, giving each orbit such a weight multiplies the
-corresponding term of the exponent by it. The term $x^2/6$ of $P(x)$ is
-$x^2/24+x^2/8$, coming from the orbits with actions $V_4$ and $D_8$. Hence,
-the sum of $2^{t-m/2}$ over all choices of the orbits and the actions is
-$n!\,\tilde c_m$, where $\tilde c_m$ is the coefficient of $x^m$ in
-$e^{\tilde P(x)}$ and
-\begin{equation}\label{eq:tilde-P}
- \tilde P(x)=\frac{x}{2\sqrt2}+\frac{x^2}{48}+\frac{x^2}{8}+\frac{x^4}{768}.
-\end{equation}
-Therefore, the subdirect products that do not contain $\Phi(D)$, summed
-over all choices, number $\mathcal{O}(n!\,g_m\tilde c_m)$.
+is a product of a factor $2^{-1/2}$ for each factor $C_2$, $2^{-1}$ for
+each factor $V_4$, $1$ for each factor $D_8$, and $2^{-1}$ for each
+factor $2^{1+4}_+$.
 
-We compare $\tilde c_m$ with $c_m$ at the saddle point of
-Section~\ref{sec:analysis}, the positive solution $\rho=\rho_m$ of
-$m=\rho P'(\rho)$. Since $e^{\tilde P(x)}$ has nonnegative coefficients,
-$\tilde c_m\rho^m\leq e^{\tilde P(\rho)}$. On the other hand,
-Theorem~\ref{thm:saddle}, which evaluates $c_m$ by Cauchy's formula on the
-circle $|x|=\rho$, gives $c_m\rho^m\geq e^{P(\rho)}/(C\sqrt m)$ for a
-constant $C$. Since $P(\rho)-\tilde P(\rho)\geq\rho^4/768$, and
-$\rho^4\geq48m$ for large $m$, we obtain
-\begin{equation}\label{eq:quartic-coefficient}
- \frac{\tilde c_m}{c_m}\leq C\sqrt m\,e^{\tilde P(\rho)-P(\rho)}
- \leq C\sqrt m\,e^{-m/16}=\mathcal{O}(2^{-m/16}).
-\end{equation}
-Therefore, the critical subgroups of $S_n$ number
-$s_n^*\bigl(1+\mathcal{O}(2^{-m/16})\bigr)=s_n^*\bigl(1+\mathcal{O}(2^{-n/32})\bigr)$.
+Now fix the orbits, and average this product over the choices of the
+actions on them. These choices are independent, so the average is the
+product of the averages for the single orbits. By the list of actions
+above, the average is $2^{-1/2}$ for an orbit of length $2$. For an
+orbit of length $4$, it is $(\frac12+3)/4=\frac78$, since one action,
+$V_4$, contributes $2^{-1}$, and three actions, the conjugates of $D_8$,
+contribute $1$. For an orbit of length $8$, it is $2^{-1}$. Each of these
+averages is at most $(7/8)^{k/4}$, where $k$ is the length of the orbit,
+so their product is at most $(7/8)^{n/4}=(7/8)^{m/2}$. Therefore, the sum
+of $2^{t-m/2}$ over all $b_n$ choices is at most $(7/8)^{m/2}b_n$. Since
+$(7/8)^8<1/2$, the subdirect products that do not contain $\Phi(D)$,
+summed over all choices, number
+$\mathcal{O}\bigl(g_mb_n(7/8)^{m/2}\bigr)=\mathcal{O}(s_n^*2^{-m/16})$.
+Adding the two parts, the critical subgroups of $S_n$ number
+\[
+ s_n^*\bigl(1+\mathcal{O}(m2^{-m/2})\bigr)+\mathcal{O}(s_n^*2^{-m/16})
+ =s_n^*\bigl(1+\mathcal{O}(2^{-m/16})\bigr)
+ =s_n^*\bigl(1+\mathcal{O}(2^{-n/32})\bigr).
+\]
 
 Now let $n=2m+1$ be odd. A critical subgroup $G$ of $S_n$ has exactly one
 orbit of odd length. If it is a fixed point, which can be chosen in $n$
 ways, then $G$ acts on the other $2m$ points as a critical subgroup of
 their symmetric group. By the even case, these subgroups number
-$n\,s_{2m}^*\bigl(1+\mathcal{O}(2^{-m/16})\bigr)
-=n!\,g_mc_m\bigl(1+\mathcal{O}(2^{-m/16})\bigr)$.
+$n\,g_mb_{2m}\bigl(1+\mathcal{O}(2^{-m/16})\bigr)$.
 
 Otherwise, the orbit $O$ of odd length has length $3$, and $G$ acts on it
 as $S_3$. Let $h\in G$ act on $O$ as a $3$-cycle. The other orbit actions
-are $2$-groups, so some power $h^{2^a}$ fixes every point outside $O$, and
-it still acts on $O$ as a $3$-cycle. Hence, $G$ contains the subgroup $A_3$
-of $\Sym(O)$. Therefore, the subgroups $G$ with the orbit $O$ and given
-critical actions $K_i$ on the other orbits correspond to the subdirect
-products of $C_2\times D$, where $C_2=S_3/A_3$ and $D$ is the product of
-the $K_i$. As an abstract group, $C_2\times D$ is a product of critical
-actions with one more factor $C_2$, and its vector space $V$ again has
-dimension $m$, so Lemma~\ref{lem:canonical} and
-Proposition~\ref{prop:extra-lifts} apply to it. The orbit $O$ and the
-actions on the other $2m-2$ points can be chosen in
-$\binom n3b_{2m-2}=n!\,c_{m-1}/6$ ways, and the weight $2^{t-m/2}$ now has
-an additional factor $2^{-1/2}$ from $S_3/A_3$, which only helps. As in the
-even case, these subgroups number
-$n!\,g_mc_{m-1}\bigl(1+\mathcal{O}(2^{-m/16})\bigr)/6$. Since
-$s_n^*=n!\,g_m(c_m+c_{m-1}/6)$, adding the two cases shows that the
-critical subgroups of $S_n$ number
-$s_n^*\bigl(1+\mathcal{O}(2^{-n/32})\bigr)$. Thus, Theorem~\ref{thm:critical-intro}
-holds with $c=1/32$.
+are $2$-groups, so some power $h^{2^a}$ fixes every point outside $O$,
+and it still acts on $O$ as a $3$-cycle. Hence, $G$ contains the subgroup
+$A_3$ of $\Sym(O)$. Therefore, if $K_1,\ldots,K_\ell$ are the actions on
+the other orbits, then the subgroups $G$ correspond to the subdirect
+products of $S_3/A_3\cong C_2$ and $K_1,\ldots,K_\ell$. As abstract
+groups, these are critical actions with one more factor $C_2$, and their
+vector space $V$ again has dimension $m$, so Lemma~\ref{lem:canonical}
+and Proposition~\ref{prop:extra-lifts} apply to them. The orbit $O$ and
+the actions on the other $2m-2$ points can be chosen in
+$\binom n3b_{2m-2}$ ways. For each choice, the factor $S_3/A_3$
+contributes $2^{-1/2}$ to $2^{t-m/2}$, so the average over the actions is
+at most $2^{-1/2}(7/8)^{(m-1)/2}\leq(7/8)^{m/2}$. As in the even case,
+these subgroups number
+$\binom n3b_{2m-2}\,g_m\bigl(1+\mathcal{O}(2^{-m/16})\bigr)$. Since
+$b_n=n\,b_{2m}+\binom n3b_{2m-2}$ by Section~\ref{subsec:main}, adding the
+two cases shows that the critical subgroups of $S_n$ number
+$s_n^*\bigl(1+\mathcal{O}(2^{-m/16})\bigr)=s_n^*\bigl(1+\mathcal{O}(2^{-n/32})\bigr)$.
+Thus, Theorem~\ref{thm:critical-intro} holds with $c=1/32$.
 \end{proof}
