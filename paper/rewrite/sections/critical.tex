@@ -2,12 +2,11 @@
 In this section, we prove Theorem~\ref{thm:critical-intro}, which counts
 the critical subgroups of $S_n$. We first fix the orbits and the critical
 action on each of them. The subgroups with these orbits and orbit actions
-are the subdirect products of the actions. We count those that are
-preimages of subspaces of the vector space $V$ of
-Section~\ref{subsec:main} (Lemma~\ref{lem:canonical}), and bound the
-number of the others (Proposition~\ref{prop:extra-lifts}). Finally, we sum
-over the choices of the orbits and the actions, and show that the others
-are negligible in total.
+are the subdirect products of the actions. Lemma~\ref{lem:canonical}
+counts those that are preimages of subspaces of the vector space $V$ of
+Section~\ref{subsec:main}, and Proposition~\ref{prop:extra-lifts} bounds
+the number of the others. Finally, we sum over the choices of the orbits
+and the actions, and show that the others are negligible in total.
 
 \subsection{Fixed orbit actions}
 In this subsection, we assume that $n=2m$ is even. Fix a partition of
@@ -22,12 +21,12 @@ subdirect products of $K_1,\ldots,K_\ell$.
 
 Recall from Table~\ref{tab:critical} that each critical action $K_i$ has
 a quotient $\F_2^{k_i/2}$. The kernel of this quotient is trivial for
-$C_2$ and $V_4$, and it is the centre, of order $2$, for $D_8$ and
+$C_2$ and $V_4$, and it is the center, of order $2$, for $D_8$ and
 $2^{1+4}_+$. This kernel is the Frattini subgroup $\Phi(K_i)$, which for
 a $2$-group is the smallest normal subgroup with an elementary abelian
 quotient. Indeed, $C_2$ and $V_4$ are elementary abelian, and $D_8$ and
 $2^{1+4}_+$ are not abelian, so their Frattini subgroups are nontrivial
-and contained in the centre. Thus, $V_i=K_i/\Phi(K_i)\cong\F_2^{k_i/2}$.
+and contained in the center. Thus, $V_i=K_i/\Phi(K_i)\cong\F_2^{k_i/2}$.
 The Frattini subgroup of $D$ is
 $\Phi(D)=\Phi(K_1)\times\cdots\times\Phi(K_\ell)\cong\F_2^t$, where $t$ is
 the number of $D_8$ and $2^{1+4}_+$ factors, and
@@ -70,114 +69,119 @@ $V$, so the first statement follows from the remark on full subspaces.
 Since $V$ has $g_m$ subspaces in total, it remains to show that only
 $\mathcal{O}(m2^{-m/2}g_m)$ of them are not full.
 
-If a subspace $W$ of $V$ is not full, then its image in some summand
-$V_i$ is a proper subspace, and hence lies in a hyperplane $U$ of $V_i$.
-Therefore, $W$ lies in the preimage of $U$ under the projection
-$V\to V_i$, which is a hyperplane of $V$. A hyperplane of $V$ has exactly
-$g_{m-1}$ subspaces, and $g_{m-1}=\mathcal{O}(2^{-m/2}g_m)$, so it is
-enough to show that only $\mathcal{O}(m)$ hyperplanes of $V$ arise in this
-way. Each of them is determined by the index $i$ and the hyperplane $U$
+If a subspace $W$ of $V$ is not full, then it lies in some hyperplane of
+$V$ that is the preimage of a hyperplane $U$ of a summand $V_i$. Every
+such hyperplane has exactly $g_{m-1}=\mathcal{O}(2^{-m/2}g_m)$ subspaces,
+so it is enough to show that there are only $\mathcal{O}(m)$ of them.
+Each of them is fully determined by the index $i$ and the hyperplane $U$
 of $V_i$. There are $\ell\leq m$ choices for $i$. For each $i$, there are
 at most $2^4-1=15$ choices for $U$, since $V_i$ has dimension at most
-$4$. Therefore, at most $15m$ hyperplanes of $V$ arise, and at most
-$15m\,g_{m-1}=\mathcal{O}(m2^{-m/2}g_m)$ subspaces of $V$ are not full.
+$4$. Therefore, at most $15m\,g_{m-1}=\mathcal{O}(m2^{-m/2}g_m)$
+subspaces of $V$ are not full.
 \end{proof}
 
 It remains to bound the number of subdirect products that do not contain
 $\Phi(D)$. For example, let $\ell=2$ and $K_1=K_2=D_8$. The diagonal
 subgroup $\{(x,x):x\in D_8\}$ projects onto both factors, so it is a
 subdirect product of $K_1$ and $K_2$. However, it does not contain
-$\Phi(K_2)$, because the only element $(x,x)$ with first coordinate $1$ is
-the identity. In this subgroup, the second coordinate of an element is
-uniquely determined by the first.
+$\Phi(K_2)$, because the only element $(x,x)$ with a trivial first
+coordinate is the identity. In this subgroup, the second coordinate of an
+element is uniquely determined by the first.
 
 We will show that this is what happens in general: if a subdirect product
 $G$ does not contain $\Phi(K_i)$, then the $i^{\mathrm{th}}$ coordinate of
 an element of $G$ is the image of its other coordinates under an
 epimorphism onto $K_i$. Here, $K_i$ must be $D_8$ or $2^{1+4}_+$, since
-$\Phi(K_i)$ is trivial for $C_2$ and $V_4$.
-
-The next two lemmas use the following fact: if $K$ is $D_8$ or
-$2^{1+4}_+$, then every nontrivial normal subgroup of $K$ contains
-$\Phi(K)$. Indeed, a nontrivial normal subgroup of a $2$-group meets the
-centre nontrivially, and the centre of $K$ is $\Phi(K)$, of order $2$. We
-first bound the number of epimorphisms onto $K$.
+$\Phi(K_i)$ is trivial for $C_2$ and $V_4$. We therefore start by bounding
+the number of epimorphisms onto these two groups.
 
 \begin{lemma}\label{lem:few-epimorphisms}
-Let $K$ be $D_8$ or $2^{1+4}_+$. Every finite group $H$ has at most
-$|\Aut(K)|\cdot|H|$ epimorphisms onto $K$.
+Let $K$ be $D_8$ or $2^{1+4}_+$. Every finite group $H$ has
+$\mathcal{O}(|H|)$ epimorphisms onto $K$.
 \end{lemma}
 
 \begin{proof}
-First, $K$ has a faithful irreducible complex representation. Indeed, the
-regular representation of $K$ is faithful, so some irreducible
-representation $\rho$ of $K$ is nontrivial on $\Phi(K)$. The kernel of
-$\rho$ is a normal subgroup of $K$ that does not contain $\Phi(K)$, so it
-is trivial.
+We use a faithful irreducible complex representation $\rho$ of $K$. For
+$D_8$, we take its action on the plane as the symmetry group of a square.
+The group $2^{1+4}_+$ is the central product of two copies of $D_8$, and
+we take its action on $\mathbb{C}^2\otimes\mathbb{C}^2$, where each copy
+of $D_8$ acts on one of the two factors.
 
 If $f:H\to K$ is an epimorphism, then $\rho\circ f$ is an irreducible
-representation of $H$ with kernel $\ker f$. Therefore, epimorphisms with
-different kernels give inequivalent irreducible representations of $H$.
-The number of irreducible representations of $H$ up to equivalence is the
-number of its conjugacy classes, which is at most $|H|$, so there are at
-most $|H|$ possible kernels. Two epimorphisms from $H$ onto $K$ with the
-same kernel differ by an automorphism of $K$, so each kernel belongs to
-$|\Aut(K)|$ epimorphisms.
+representation of $H$ with kernel $\ker f$. Equivalent representations
+have the same kernel, and $H$ has at most $|H|$ irreducible
+representations up to equivalence, one for each conjugacy class.
+Therefore, at most $|H|$ normal subgroups of $H$ are kernels of
+epimorphisms onto $K$. Two epimorphisms from $H$ onto $K$ with the same
+kernel differ by an automorphism of $K$, so there are at most
+$|\Aut(K)|\cdot|H|=\mathcal{O}(|H|)$ such epimorphisms.
 \end{proof}
 
-As for two groups in Section~\ref{subsec:idea}, write $\sigma(K_1,\ldots,K_\ell)$ for the number of
-subdirect products of $K_1,\ldots,K_\ell$. The next lemma bounds the number
-of those that do not contain $\Phi(K_i)$ for a given $i$. The order of the
-factors does not matter, so we state it for $i=\ell$.
+As for two groups in Section~\ref{subsec:idea}, write
+$\sigma(K_1,\ldots,K_\ell)$ for the number of subdirect products of
+$K_1,\ldots,K_\ell$. The order of the factors does not matter, so we
+assume from now on that $K_1,\ldots,K_t$ are the $D_8$ and $2^{1+4}_+$
+factors. A subdirect product that does not contain $\Phi(D)$ does not
+contain $\Phi(K_i)$ for some $i\leq t$. To count it only once, we
+consider the smallest such $i$.
 
 \begin{lemma}\label{lem:replace-factor}
-Suppose that $K_\ell$ is $D_8$ or $2^{1+4}_+$. Then the number of subdirect
-products of $K_1,\ldots,K_\ell$ that do not contain $\Phi(K_\ell)$ is at
-most $C2^t\sigma(K_1,\ldots,K_{\ell-1},C_2)$, for an absolute constant $C$.
+There is an absolute constant $C$ such that, for every $1\leq i\leq t$,
+the number of subdirect products of $K_1,\ldots,K_\ell$ that contain
+$\Phi(K_1),\ldots,\Phi(K_{i-1})$, but not $\Phi(K_i)$, is at most
+$C2^{t-i}\sigma(K_1,\ldots,K_{i-1},C_2,K_{i+1},\ldots,K_\ell)$.
 \end{lemma}
 
 \begin{proof}
-Let $G$ be such a subdirect product. The intersection $G\cap K_\ell$ is
-normal in $G$, and $G$ projects onto $K_\ell$, so $G\cap K_\ell$ is also
-normal in $K_\ell$. It does not contain $\Phi(K_\ell)$, so it is trivial. Therefore, an element of $G$ is uniquely
-determined by its first $\ell-1$ coordinates. Let $H$ be the projection
-of $G$ to $K_1\times\cdots\times K_{\ell-1}$. Then $H$ is a subdirect
-product of $K_1,\ldots,K_{\ell-1}$, and $G=\{(h,f(h)):h\in H\}$ for an
-epimorphism $f:H\to K_\ell$. By Lemma~\ref{lem:few-epimorphisms}, the number
-of these subgroups $G$ is at most $|\Aut(K_\ell)|\sum_H|H|$, where $H$ runs
-over the subdirect products of $K_1,\ldots,K_{\ell-1}$.
+Let $G$ be such a subdirect product. The intersection $G\cap K_i$ is
+normal in $G$, and $G$ projects onto $K_i$, so $G\cap K_i$ is also
+normal in $K_i$. A nontrivial normal subgroup of the $2$-group $K_i$
+intersects with the center of $K_i$ nontrivially. The center of $K_i$ is
+$\Phi(K_i)$, of order $2$, and $G$ does not contain it. Therefore,
+$G\cap K_i$ is trivial, and an element of $G$ is uniquely determined by
+its coordinates other than the $i^{\mathrm{th}}$ one. Let $H$ be the
+projection of $G$ to the product of the factors other than $K_i$. Then
+$H$ is a subdirect product of these factors, and $G$ is the graph of an
+epimorphism $f:H\to K_i$.
 
-To bound this sum, we compare $|H|$ with the number of homomorphisms from
-$H$ to $C_2$. The quotient $H/\Phi(H)$ is an elementary abelian $2$-group,
-so its order is $|\Hom(H,C_2)|$. Moreover, the quotient of
-$K_1\times\cdots\times K_{\ell-1}$ by
-$\Phi(K_1)\times\cdots\times\Phi(K_{\ell-1})$ is elementary abelian, so
-$\Phi(H)$ is contained in the latter group, which has order $2^{t-1}$.
-Hence, $|H|\leq2^{t-1}|\Hom(H,C_2)|$.
+We first count the epimorphisms $f$ for a fixed $H$. The subgroup
+$N=\Phi(K_1)\times\cdots\times\Phi(K_{i-1})$ of $D$, of order $2^{i-1}$,
+lies in $G$, and the $i^{\mathrm{th}}$ coordinate of each of its elements
+is trivial. Therefore, $N$ lies in $H$, and $f$ is trivial on $N$. Hence,
+$f$ comes from an epimorphism from $H/N$ onto $K_i$, and by
+Lemma~\ref{lem:few-epimorphisms}, there are $\mathcal{O}(|H|/2^{i-1})$
+choices for $f$.
 
-Finally, $|\Hom(H,C_2)|$ is the number of subdirect products of $H$ and
-$C_2$: by Goursat's lemma, they are $H\times C_2$, which corresponds to the
-trivial homomorphism, and the graphs of the epimorphisms from $H$ onto
-$C_2$. Every subdirect product of $K_1,\ldots,K_{\ell-1},C_2$ is a
-subdirect product of $H$ and $C_2$ for exactly one $H$, namely its
-projection to $K_1\times\cdots\times K_{\ell-1}$. Therefore,
-\[
- \sum_H|H|\leq2^{t-1}\sum_H|\Hom(H,C_2)|
- =2^{t-1}\sigma(K_1,\ldots,K_{\ell-1},C_2).\qedhere
-\]
+To bound $|H|$, we compare it with the number of homomorphisms from $H$
+to $C_2$. The quotient $H/\Phi(H)$ is an elementary abelian $2$-group, so
+its order is $|\Hom(H,C_2)|$. Moreover, the quotient of the product of
+the factors other than $K_i$ by the product of their Frattini subgroups
+is elementary abelian, so $\Phi(H)$ is contained in the latter product,
+which has order $2^{t-1}$. Hence, $|H|\leq2^{t-1}|\Hom(H,C_2)|$, and there
+are $\mathcal{O}(2^{t-i}|\Hom(H,C_2)|)$ choices for $f$.
+
+Finally, we sum over $H$. The number $|\Hom(H,C_2)|$ is the number of
+subdirect products of $H$ and $C_2$: by Goursat's lemma, they are
+$H\times C_2$, which corresponds to the trivial homomorphism, and the
+graphs of the epimorphisms from $H$ onto $C_2$. Every subdirect product
+of $K_1,\ldots,K_{i-1},C_2,K_{i+1},\ldots,K_\ell$ is a subdirect product
+of $H$ and $C_2$ for exactly one $H$, namely its projection to the
+factors other than $C_2$. Therefore, the sum of $|\Hom(H,C_2)|$ over all
+$H$ is $\sigma(K_1,\ldots,K_{i-1},C_2,K_{i+1},\ldots,K_\ell)$, and the
+lemma follows.
 \end{proof}
 
-Replacing $K_\ell$ by $C_2$ lowers the dimension $m$ of $V$ by at least
-$1$, and $g_{m-1}$ is smaller than $g_m$ by a factor of about $2^{m/2}$.
-Thus, Lemma~\ref{lem:replace-factor} suggests that at most about
-$2^{t-m/2}g_m$ subdirect products do not contain $\Phi(K_\ell)$. The next
-proposition proves this for all factors together, up to a factor of
-$2^{\mathcal{O}(\log(m)^2)}$.
+Replacing $K_i$ by $C_2$ lowers the dimension $m$ of $V$ by at least $1$,
+and $g_{m-1}=\mathcal{O}(2^{-m/2}g_m)$. Moreover, the powers $2^{t-i}$ for
+$1\leq i\leq t$ add up to less than $2^t$. Thus,
+Lemma~\ref{lem:replace-factor} suggests that
+$\mathcal{O}(2^{t-m/2}g_m)$ subdirect products do not contain $\Phi(D)$.
+To prove this, we apply the lemma repeatedly, until no $D_8$ or
+$2^{1+4}_+$ factor is left.
 
 \begin{proposition}\label{prop:extra-lifts}
 The number of subdirect products of $K_1,\ldots,K_\ell$ that do not
-contain $\Phi(D)$ is at most $g_m2^{t-m/2+\mathcal{O}(\log(m)^2)}$,
-uniformly in $D$.
+contain $\Phi(D)$ is $\mathcal{O}(2^{t-m/2}g_m)$, uniformly in $D$.
 \end{proposition}
 
 \begin{proof}
@@ -185,24 +189,24 @@ If $t=0$, then $\Phi(D)$ is trivial, and there is nothing to prove. Assume
 that $t\geq1$. Each $D_8$ or $2^{1+4}_+$ factor adds $1$ to $t$ and at least
 $2$ to $m$, so $t\leq m/2$.
 
-The group $\Phi(D)$ is generated by the subgroups $\Phi(K_i)$ for the $t$
-factors $K_i$ that are $D_8$ or $2^{1+4}_+$. Therefore, a subdirect product
-that does not contain $\Phi(D)$ does not contain $\Phi(K_i)$ for one of
-these $t\leq m$ factors. By Lemma~\ref{lem:replace-factor}, the number of
-such subdirect products is at most $Cm2^t$ times the largest value of
-$\sigma$ after one $D_8$ or $2^{1+4}_+$ factor is replaced by $C_2$.
+Each subdirect product that does not contain $\Phi(D)$ is counted in
+Lemma~\ref{lem:replace-factor} for exactly one $i$, namely the smallest
+$i$ such that it does not contain $\Phi(K_i)$. Since
+$\sum_{i=1}^t2^{t-i}<2^t$, the number of these subdirect products is at
+most $C2^t$ times the largest value of $\sigma$ after one $D_8$ or
+$2^{1+4}_+$ factor is replaced by $C_2$.
 
 After this replacement, there are $t-1$ factors that are $D_8$ or
 $2^{1+4}_+$, and the dimension of $V$ is at most $m-1$. By
 Lemma~\ref{lem:canonical}, at most $g_{m-1}$ of the new subdirect products
 contain the new Frattini subgroup. The number of the others is bounded in
-the same way, by $Cm2^{t-1}$ times the largest value of $\sigma$ after a
+the same way, by $C2^{t-1}$ times the largest value of $\sigma$ after a
 second replacement. We repeat this until no $D_8$ or $2^{1+4}_+$ factor is
 left, and the Frattini subgroup is trivial. In total, the number of
 subdirect products of $K_1,\ldots,K_\ell$ that do not contain $\Phi(D)$ is
 at most
 \[
- \sum_{e=1}^t\Bigl(\prod_{i=0}^{e-1}Cm2^{t-i}\Bigr)g_{m-e},
+ \sum_{e=1}^t\Bigl(\prod_{j=0}^{e-1}C2^{t-j}\Bigr)g_{m-e},
 \]
 where the $e^{\mathrm{th}}$ term comes from the subdirect products that
 contain the Frattini subgroup after $e$ replacements.
@@ -210,18 +214,22 @@ contain the Frattini subgroup after $e$ replacements.
 Since $g_{a-1}/g_a=\mathcal{O}(2^{-a/2})$, we may increase $C$ so that
 $g_{a-1}\leq C2^{-a/2}g_a$ for every $a\geq1$. Applying this for
 $a=m,m-1,\ldots,m-e+1$ gives
-$g_{m-e}\leq g_m\prod_{i=0}^{e-1}C2^{-(m-i)/2}$. Therefore, the
+$g_{m-e}\leq g_m\prod_{j=0}^{e-1}C2^{-(m-j)/2}$. Therefore, the
 $e^{\mathrm{th}}$ term is at most
 \[
- g_m\prod_{i=0}^{e-1}C^2m\,2^{(t-i)-(m-i)/2}
- =g_m\prod_{i=0}^{e-1}C^2m\,2^{t-m/2-i/2}.
+ g_m\prod_{j=0}^{e-1}C^2\,2^{(t-j)-(m-j)/2}
+ =g_m\prod_{j=0}^{e-1}C^2\,2^{t-m/2-j/2}.
 \]
-The factor for $i=0$ is $C^2m\,2^{t-m/2}$. For $i\geq1$, the factor is at
-most $C^2m\,2^{-i/2}$, since $t\leq m/2$. This is at most $C^2m$, and it is
-greater than $1$ only if $i<2\log_2(C^2m)$, so the product of the factors
-for $i\geq1$ is at most $(C^2m)^{2\log_2(C^2m)}=2^{\mathcal{O}(\log(m)^2)}$.
-Therefore, each of the $t\leq m$ terms is at most
-$g_m2^{t-m/2+\mathcal{O}(\log(m)^2)}$, and so is their sum.
+The factor for $j=0$ is $C^2\,2^{t-m/2}$. For $j\geq1$, the factor is at
+most $C^2\,2^{-j/2}$, since $t\leq m/2$. Therefore, the sum of all the
+terms is at most
+\[
+ C^2\,2^{t-m/2}g_m\sum_{e=1}^\infty\,\prod_{j=1}^{e-1}C^2\,2^{-j/2}.
+\]
+The ratio $C^2\,2^{-e/2}$ of consecutive terms of this series tends to
+$0$, so the series converges, and its sum depends only on $C$. Therefore,
+the number of subdirect products that do not contain $\Phi(D)$ is
+$\mathcal{O}(2^{t-m/2}g_m)$.
 \end{proof}
 
 \subsection{Summing over the orbit actions}
@@ -244,10 +252,9 @@ $\Phi(D)$, summed over all choices, number
 $b_ng_m\bigl(1+\mathcal{O}(m2^{-m/2})\bigr)=s_n^*\bigl(1+\mathcal{O}(m2^{-m/2})\bigr)$.
 
 The other subdirect products are those that do not contain the Frattini
-subgroup $\Phi(D)$. By Proposition~\ref{prop:extra-lifts}, they number at
-most $g_m2^{t-m/2+\mathcal{O}(\log(m)^2)}$ for each choice of the orbits and
-the actions, where $t$ is the total number of $D_8$ and $2^{1+4}_+$
-factors.
+subgroup $\Phi(D)$. By Proposition~\ref{prop:extra-lifts}, they number
+$\mathcal{O}(2^{t-m/2}g_m)$ for each choice of the orbits and the actions,
+where $t$ is the total number of $D_8$ and $2^{1+4}_+$ factors.
 
 This bound is not necessarily small: if every factor is $D_8$, then
 $t=m/2$. However, most choices have much smaller $t$. Indeed, let
@@ -261,43 +268,45 @@ This is a product over the orbits: an orbit contributes $2^{-1/2}$ if its
 action is $C_2$, $\frac12$ if its action is $V_4$, $1$ if its action is
 $D_8$, and $\frac12$ if its action is $2^{1+4}_+$.
 
-We now sum $2^{t-m/2}$ over all $b_n$ choices. We first fix the orbits,
-and only sum over the actions on them. The actions on different orbits are
-chosen independently, so this sum is the product, over the orbits, of the
-total contribution of the possible actions on each orbit. By the list of
-actions above, this total contribution is
+We first fix the orbits, and average $2^{t-m/2}$ over the choices of the
+actions on them. The actions on different orbits are chosen
+independently, so this average is the product, over the orbits, of the
+average contribution of the possible actions on each orbit. By the list
+of actions above, this average contribution is
 \begin{itemize}
-\item $2^{-1/2}$ for an orbit of length $2$, which has one possible
-action,
-\item $\frac12+3=\frac78\cdot4$ for an orbit of length $4$, which has four
-possible actions: $V_4$ contributes $\frac12$, and each of the three
-conjugates of $D_8$ contributes $1$, and
-\item $\frac12\cdot105$ for an orbit of length $8$, which has $105$
-possible actions, each contributing $\frac12$.
+\item $2^{-1/2}$ for an orbit of length $2$, where the only possible
+action is $C_2$,
+\item $\frac14(\frac12+1+1+1)=\frac78$ for an orbit of length $4$, where
+$V_4$ contributes $\frac12$, and each of the three conjugates of $D_8$
+contributes $1$, and
+\item $\frac12$ for an orbit of length $8$, where each of the $105$
+possible actions contributes $\frac12$.
 \end{itemize}
-Thus, the total contribution is the number of possible actions on the
-orbit, multiplied by $2^{-1/2}$ for length $2$, by $\frac78$ for length
-$4$, and by $\frac12$ for length $8$. Length $4$ is the worst case: two
-orbits of length $2$ already give a factor of $\frac12<\frac78$ on four
-points, and an orbit of length $8$ gives $\frac12<(\frac78)^2$, less than
-two orbits of length $4$. In other words, an orbit of length $k$ gives a
-factor of at most $(7/8)^{k/4}$.
+Length $4$ is the worst case: two orbits of length $2$ already give a
+factor of $\frac12<\frac78$ on four points, and an orbit of length $8$
+gives $\frac12<(\frac78)^2$, less than two orbits of length $4$. In other
+words, an orbit of length $k$ gives a factor of at most $(7/8)^{k/4}$.
+Since the lengths of the orbits add up to $n$, the average of
+$2^{t-m/2}$ over the actions on the fixed orbits is at most
+$(7/8)^{n/4}=(7/8)^{m/2}$.
 
-Since the lengths of the orbits add up to $n$, the sum of $2^{t-m/2}$ over the actions on the fixed orbits is at most
-$(7/8)^{n/4}=(7/8)^{m/2}$ times the number of choices of these actions.
-This holds for every partition of $\{1,\ldots,n\}$ into orbits, with the
-same factor $(7/8)^{m/2}$. Adding up over all partitions, the sum of
+Thus, the sum of $2^{t-m/2}$ over the actions on the fixed orbits is at
+most $(7/8)^{m/2}$ times the number of choices of these actions. This
+holds for every partition of $\{1,\ldots,n\}$ into orbits, with the same
+factor $(7/8)^{m/2}$. Adding up over all partitions, the sum of
 $2^{t-m/2}$ over all $b_n$ choices is at most $(7/8)^{m/2}b_n$.
 
-Since $(7/8)^8<1/2$, we have
-$(7/8)^{m/2}2^{\mathcal{O}(\log(m)^2)}=\mathcal{O}(2^{-m/16})$. Therefore,
-the subdirect products that do not contain $\Phi(D)$, summed over all
-choices, number
-$\mathcal{O}(g_mb_n2^{-m/16})=\mathcal{O}(s_n^*2^{-m/16})$. Adding the two
-parts, the critical subgroups of $S_n$ number
+By Proposition~\ref{prop:extra-lifts}, each choice has
+$\mathcal{O}(2^{t-m/2}g_m)$ subdirect products that do not contain
+$\Phi(D)$. Therefore, summed over all choices, these subdirect products
+number
+$\mathcal{O}\bigl((7/8)^{m/2}b_ng_m\bigr)=\mathcal{O}\bigl((7/8)^{m/2}s_n^*\bigr)=\mathcal{O}(2^{-m/16}s_n^*)$,
+where the last step uses $(7/8)^8<1/2$. Adding the two parts, the
+critical subgroups of $S_n$ number
 \[
- s_n^*\bigl(1+\mathcal{O}(m2^{-m/2})\bigr)+\mathcal{O}(s_n^*2^{-m/16})
- =s_n^*\bigl(1+\mathcal{O}(2^{-m/16})\bigr).
+ s_n^*\bigl(1+\mathcal{O}(m2^{-m/2})\bigr)+\mathcal{O}(2^{-m/16}s_n^*)
+ =s_n^*\bigl(1+\mathcal{O}(2^{-m/16})\bigr)
+ =s_n^*\bigl(1+\mathcal{O}(2^{-n/32})\bigr).
 \]
 
 Now let $n=2m+1$ be odd. A critical subgroup $G$ of $S_n$ has exactly one
@@ -307,11 +316,15 @@ their symmetric group. By the even case, these subgroups number
 $n\,g_mb_{2m}\bigl(1+\mathcal{O}(2^{-m/16})\bigr)$.
 
 Otherwise, the unique orbit $O$ of odd length has length $3$, and $G$ acts
-on it as $S_3$. Let $h\in G$ act on $O$ as a $3$-cycle. The other orbit
-actions are all $2$-groups, so some power $h^{2^a}$ fixes every point
-outside $O$, and it still acts on $O$ as a $3$-cycle. Hence, $G$ contains
-the subgroup $A_3$ of $\Sym(O)$. Therefore, if $K_1,\ldots,K_\ell$ are the
-actions on the other orbits, then the subgroups $G$ correspond to the
+on it as $S_3$. We first show that $G$ contains the subgroup $A_3$ of
+$\Sym(O)$, that is, the $3$-cycles on $O$ that fix every point outside
+$O$. This does not follow directly from the action on $O$, since an
+element of $G$ that acts on $O$ as a $3$-cycle may also move points
+outside $O$. Let $h\in G$ be such an element. The other orbit actions are
+all $2$-groups, so some power $h^{2^a}$ fixes every point outside $O$,
+and it still acts on $O$ as a $3$-cycle. Therefore, $G$ contains $A_3$.
+
+Hence, if $K_1,\ldots,K_\ell$ are the actions on the other orbits, then the subgroups $G$ correspond to the
 subdirect products of $S_3/A_3\cong C_2$ and $K_1,\ldots,K_\ell$. As
 abstract groups, these are just critical actions with one more $C_2$
 factor, and their vector space $V$ again has dimension $1+(n-3)/2=m$, so
@@ -326,13 +339,16 @@ choices is at most
 $2^{-1/2}(7/8)^{(m-1)/2}\binom n3b_{2m-2}\leq(7/8)^{m/2}\binom n3b_{2m-2}$.
 As in the even case, it follows that these subgroups number
 $\binom n3b_{2m-2}\,g_m\bigl(1+\mathcal{O}(2^{-m/16})\bigr)$. Recall from
-Section~\ref{subsec:main} that $b_n=n\,b_{2m}+\binom n3b_{2m-2}$. Adding
-the two cases, the critical subgroups of $S_n$ number
-$g_mb_n\bigl(1+\mathcal{O}(2^{-m/16})\bigr)=s_n^*\bigl(1+\mathcal{O}(2^{-m/16})\bigr)$.
+Section~\ref{subsec:main} that, for odd $n$, we have
+$b_n=n\,b_{2m}+\binom n3b_{2m-2}$, with one term for each of the two
+cases. Adding the two cases, the critical subgroups of $S_n$ number
+\[
+ g_mb_n\bigl(1+\mathcal{O}(2^{-m/16})\bigr)
+ =s_n^*\bigl(1+\mathcal{O}(2^{-m/16})\bigr)
+ =s_n^*\bigl(1+\mathcal{O}(2^{-n/32})\bigr).
+\]
 
 Thus, for both even and odd $n$, the number of critical subgroups of $S_n$
-is $s_n^*\bigl(1+\mathcal{O}(2^{-m/16})\bigr)$, where
-$m=\lfloor n/2\rfloor$. Since $m/16\geq n/32-1/32$, this is
-$s_n^*\bigl(1+\mathcal{O}(2^{-n/32})\bigr)$, and
+is $s_n^*\bigl(1+\mathcal{O}(2^{-n/32})\bigr)$, and
 Theorem~\ref{thm:critical-intro} holds with $c=1/32$.
 \end{proof}
