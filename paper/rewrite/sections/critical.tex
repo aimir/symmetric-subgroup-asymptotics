@@ -17,7 +17,8 @@ orbits and orbit actions lies in $D$ and projects onto every factor
 $K_i$, and conversely, every subgroup of $D$ that projects onto every
 factor has these orbits and orbit actions. Therefore, the critical
 subgroups with orbits $O_i$ and actions $K_i$ are precisely the
-subdirect products of $K_1,\ldots,K_\ell$.
+subdirect products of $K_1,\ldots,K_\ell$. The rest of this subsection
+only depends on $K_1,\ldots,K_\ell$ as abstract groups.
 
 Recall from Table~\ref{tab:critical} that each critical action $K_i$ has
 a quotient $\F_2^{k_i/2}$. The kernel of this quotient is trivial for
@@ -74,9 +75,9 @@ $V$ that is the preimage of a hyperplane $U$ of a summand $V_i$. Every
 such hyperplane has exactly $g_{m-1}=\mathcal{O}(2^{-m/2}g_m)$ subspaces,
 so it is enough to show that there are only $\mathcal{O}(m)$ of them.
 Each of them is fully determined by the index $i$ and the hyperplane $U$
-of $V_i$. There are $\ell\leq m$ choices for $i$. For each $i$, there are
-at most $2^4-1=15$ choices for $U$, since $V_i$ has dimension at most
-$4$. Therefore, at most $15m\,g_{m-1}=\mathcal{O}(m2^{-m/2}g_m)$
+of $V_i$. There are $\ell\leq m$ choices for $i$, and for each such $i$,
+there are at most $2^4-1=15$ choices for $U$, since $V_i$ has dimension
+at most $4$. Therefore, at most $15m\,g_{m-1}=\mathcal{O}(m2^{-m/2}g_m)$
 subspaces of $V$ are not full.
 \end{proof}
 
@@ -90,7 +91,7 @@ element is uniquely determined by the first.
 
 We will show that this is what happens in general: if a subdirect product
 $G$ does not contain $\Phi(K_i)$, then the $i^{\mathrm{th}}$ coordinate of
-an element of $G$ is the image of its other coordinates under an
+an element of $G$ is the image of its other coordinates under some
 epimorphism onto $K_i$. Here, $K_i$ must be $D_8$ or $2^{1+4}_+$, since
 $\Phi(K_i)$ is trivial for $C_2$ and $V_4$. We therefore start by bounding
 the number of epimorphisms onto these two groups.
@@ -101,13 +102,7 @@ $\mathcal{O}(|H|)$ epimorphisms onto $K$.
 \end{lemma}
 
 \begin{proof}
-We use a faithful irreducible complex representation $\rho$ of $K$. For
-$D_8$, we take its action on the plane as the symmetry group of a square.
-The group $2^{1+4}_+$ is the central product of two copies of $D_8$, and
-we take its action on $\mathbb{C}^2\otimes\mathbb{C}^2$, where each copy
-of $D_8$ acts on one of the two factors.
-
-If $f:H\to K$ is an epimorphism, then $\rho\circ f$ is an irreducible
+Let $\rho$ be a faithful irreducible complex representation of $K$. If $f:H\to K$ is an epimorphism, then $\rho\circ f$ is an irreducible
 representation of $H$ with kernel $\ker f$. Equivalent representations
 have the same kernel, and $H$ has at most $|H|$ irreducible
 representations up to equivalence, one for each conjugacy class.
@@ -126,10 +121,12 @@ contain $\Phi(K_i)$ for some $i\leq t$. To count it only once, we
 consider the smallest such $i$.
 
 \begin{lemma}\label{lem:replace-factor}
-There is an absolute constant $C$ such that, for every $1\leq i\leq t$,
-the number of subdirect products of $K_1,\ldots,K_\ell$ that contain
+There is an absolute constant $C$ such that the number of subdirect
+products of $K_1,\ldots,K_\ell$ that contain
 $\Phi(K_1),\ldots,\Phi(K_{i-1})$, but not $\Phi(K_i)$, is at most
-$C2^{t-i}\sigma(K_1,\ldots,K_{i-1},C_2,K_{i+1},\ldots,K_\ell)$.
+\[
+ C2^{t-i}\sigma(K_1,\ldots,K_{i-1},C_2,K_{i+1},\ldots,K_\ell).
+\]
 \end{lemma}
 
 \begin{proof}
@@ -140,8 +137,8 @@ intersects with the center of $K_i$ nontrivially. The center of $K_i$ is
 $\Phi(K_i)$, of order $2$, and $G$ does not contain it. Therefore,
 $G\cap K_i$ is trivial, and an element of $G$ is uniquely determined by
 its coordinates other than the $i^{\mathrm{th}}$ one. Let $H$ be the
-projection of $G$ to the product of the factors other than $K_i$. Then
-$H$ is a subdirect product of these factors, and $G$ is the graph of an
+projection of $G$ to $\prod_{j\neq i}K_j$. Then $H$ is a subdirect
+product of the factors $K_j$ with $j\neq i$, and $G$ is the graph of an
 epimorphism $f:H\to K_i$.
 
 We first count the epimorphisms $f$ for a fixed $H$. The subgroup
@@ -154,19 +151,21 @@ choices for $f$.
 
 To bound $|H|$, we compare it with the number of homomorphisms from $H$
 to $C_2$. The quotient $H/\Phi(H)$ is an elementary abelian $2$-group, so
-its order is $|\Hom(H,C_2)|$. Moreover, the quotient of the product of
-the factors other than $K_i$ by the product of their Frattini subgroups
-is elementary abelian, so $\Phi(H)$ is contained in the latter product,
-which has order $2^{t-1}$. Hence, $|H|\leq2^{t-1}|\Hom(H,C_2)|$, and there
+its order is $|\Hom(H,C_2)|$. Moreover, the quotient
+\[
+ \prod_{j\neq i}K_j\Big/\prod_{j\neq i}\Phi(K_j)\cong\bigoplus_{j\neq i}V_j
+\]
+is elementary abelian, so $\Phi(H)$ is contained in
+$\prod_{j\neq i}\Phi(K_j)$, which has order $2^{t-1}$. Hence, $|H|\leq2^{t-1}|\Hom(H,C_2)|$, and there
 are $\mathcal{O}(2^{t-i}|\Hom(H,C_2)|)$ choices for $f$.
 
 Finally, we sum over $H$. The number $|\Hom(H,C_2)|$ is the number of
 subdirect products of $H$ and $C_2$: by Goursat's lemma, they are
-$H\times C_2$, which corresponds to the trivial homomorphism, and the
-graphs of the epimorphisms from $H$ onto $C_2$. Every subdirect product
+$H\times C_2$ and the graphs of the $|\Hom(H,C_2)|-1$ epimorphisms from
+$H$ onto $C_2$. Every subdirect product
 of $K_1,\ldots,K_{i-1},C_2,K_{i+1},\ldots,K_\ell$ is a subdirect product
-of $H$ and $C_2$ for exactly one $H$, namely its projection to the
-factors other than $C_2$. Therefore, the sum of $|\Hom(H,C_2)|$ over all
+of $H$ and $C_2$ for exactly one $H$, namely its projection to
+$\prod_{j\neq i}K_j$. Therefore, the sum of $|\Hom(H,C_2)|$ over all
 $H$ is $\sigma(K_1,\ldots,K_{i-1},C_2,K_{i+1},\ldots,K_\ell)$, and the
 lemma follows.
 \end{proof}
@@ -185,21 +184,20 @@ contain $\Phi(D)$ is $\mathcal{O}(2^{t-m/2}g_m)$, uniformly in $D$.
 \end{proposition}
 
 \begin{proof}
-If $t=0$, then $\Phi(D)$ is trivial, and there is nothing to prove. Assume
-that $t\geq1$. Each $D_8$ or $2^{1+4}_+$ factor adds $1$ to $t$ and at least
-$2$ to $m$, so $t\leq m/2$.
+Each $D_8$ or $2^{1+4}_+$ factor adds $1$ to $t$ and at least $2$ to
+$m$, so $t\leq m/2$.
 
 Each subdirect product that does not contain $\Phi(D)$ is counted in
 Lemma~\ref{lem:replace-factor} for exactly one $i$, namely the smallest
-$i$ such that it does not contain $\Phi(K_i)$. Since
-$\sum_{i=1}^t2^{t-i}<2^t$, the number of these subdirect products is at
-most $C2^t$ times the largest value of $\sigma$ after one $D_8$ or
-$2^{1+4}_+$ factor is replaced by $C_2$.
+$i$ such that it does not contain $\Phi(K_i)$. Therefore, the number of
+these subdirect products is at most $C2^t$ times the largest value of
+$\sigma$ after one $D_8$ or $2^{1+4}_+$ factor is replaced by $C_2$.
 
-After this replacement, there are $t-1$ factors that are $D_8$ or
-$2^{1+4}_+$, and the dimension of $V$ is at most $m-1$. By
-Lemma~\ref{lem:canonical}, at most $g_{m-1}$ of the new subdirect products
-contain the new Frattini subgroup. The number of the others is bounded in
+After this replacement, the factors are again critical actions, $t-1$ of
+which are $D_8$ or $2^{1+4}_+$, and the dimension of $V$ is at most
+$m-1$. By Lemma~\ref{lem:canonical}, the new subdirect products that
+contain the new Frattini subgroup are preimages of subspaces of the new
+vector space $V$, so there are at most $g_{m-1}$ of them. The number of the others is bounded in
 the same way, by $C2^{t-1}$ times the largest value of $\sigma$ after a
 second replacement. We repeat this until no $D_8$ or $2^{1+4}_+$ factor is
 left, and the Frattini subgroup is trivial. In total, the number of
