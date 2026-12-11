@@ -17,8 +17,7 @@ orbits and orbit actions lies in $D$ and projects onto every factor
 $K_i$, and conversely, every subgroup of $D$ that projects onto every
 factor has these orbits and orbit actions. Therefore, the critical
 subgroups with orbits $O_i$ and actions $K_i$ are precisely the
-subdirect products of $K_1,\ldots,K_\ell$. The rest of this subsection
-only depends on $K_1,\ldots,K_\ell$ as abstract groups.
+subdirect products of $K_1,\ldots,K_\ell$.
 
 Recall from Table~\ref{tab:critical} that each critical action $K_i$ has
 a quotient $\F_2^{k_i/2}$. The kernel of this quotient is trivial for
@@ -82,18 +81,17 @@ subspaces of $V$ are not full.
 \end{proof}
 
 It remains to bound the number of subdirect products that do not contain
-$\Phi(D)$. For example, let $\ell=2$ and $K_1=K_2=D_8$. The diagonal
-subgroup $\{(x,x):x\in D_8\}$ projects onto both factors, so it is a
-subdirect product of $K_1$ and $K_2$. However, it does not contain
-$\Phi(K_2)$, because the only element $(x,x)$ with a trivial first
-coordinate is the identity. In this subgroup, the second coordinate of an
+$\Phi(D)$. For example, the diagonal subgroup $\{(x,x):x\in D_8\}$ is
+a subdirect product of $D_8$ with itself. However, it does not contain
+the Frattini subgroup of the second factor, because the only element
+$(x,x)$ with a trivial first coordinate is the identity. In this subgroup, the second coordinate of an
 element is uniquely determined by the first.
 
 We will show that this is what happens in general: if a subdirect product
 $G$ does not contain $\Phi(K_i)$, then the $i^{\mathrm{th}}$ coordinate of
 an element of $G$ is the image of its other coordinates under some
 epimorphism onto $K_i$. Here, $K_i$ must be $D_8$ or $2^{1+4}_+$, since
-$\Phi(K_i)$ is trivial for $C_2$ and $V_4$. We therefore start by bounding
+$\Phi(K_i)$ is trivial for $C_2$ and $V_4$. We start by bounding
 the number of epimorphisms onto these two groups.
 
 \begin{lemma}\label{lem:few-epimorphisms}
@@ -159,7 +157,8 @@ is elementary abelian, so $\Phi(H)$ is contained in
 $\prod_{j\neq i}\Phi(K_j)$, which has order $2^{t-1}$. Hence, $|H|\leq2^{t-1}|\Hom(H,C_2)|$, and there
 are $\mathcal{O}(2^{t-i}|\Hom(H,C_2)|)$ choices for $f$.
 
-Finally, we sum over $H$. The number $|\Hom(H,C_2)|$ is the number of
+Finally, we sum over all possible projections $H$ of $G$ to
+$\prod_{j\neq i}K_j$. The number $|\Hom(H,C_2)|$ is the number of
 subdirect products of $H$ and $C_2$: by Goursat's lemma, they are
 $H\times C_2$ and the graphs of the $|\Hom(H,C_2)|-1$ epimorphisms from
 $H$ onto $C_2$. Every subdirect product
@@ -210,29 +209,21 @@ where the $e^{\mathrm{th}}$ term comes from the subdirect products that
 contain the Frattini subgroup after $e$ replacements.
 
 Since $g_{a-1}/g_a=\mathcal{O}(2^{-a/2})$, we may increase $C$ so that
-$g_{a-1}\leq C2^{-a/2}g_a$ for every $a\geq1$. Applying this for
-$a=m,m-1,\ldots,m-e+1$ gives
-$g_{m-e}\leq g_m\prod_{j=0}^{e-1}C2^{-(m-j)/2}$. Therefore, the
-$e^{\mathrm{th}}$ term is at most
+$g_{a-1}\leq C2^{-a/2}g_a$ for every $a\geq1$. Then the ratio of the
+$(e+1)^{\mathrm{th}}$ summand to the $e^{\mathrm{th}}$ one is
 \[
- g_m\prod_{j=0}^{e-1}C^2\,2^{(t-j)-(m-j)/2}
- =g_m\prod_{j=0}^{e-1}C^2\,2^{t-m/2-j/2}.
+ C2^{t-e}\,\frac{g_{m-e-1}}{g_{m-e}}\leq C^2\,2^{t-m/2-e/2}\leq C^2\,2^{-e/2},
 \]
-The factor for $j=0$ is $C^2\,2^{t-m/2}$. For $j\geq1$, the factor is at
-most $C^2\,2^{-j/2}$, since $t\leq m/2$. Therefore, the sum of all the
-terms is at most
-\[
- C^2\,2^{t-m/2}g_m\sum_{e=1}^\infty\,\prod_{j=1}^{e-1}C^2\,2^{-j/2}.
-\]
-The ratio $C^2\,2^{-e/2}$ of consecutive terms of this series tends to
-$0$, so the series converges, and its sum depends only on $C$. Therefore,
-the number of subdirect products that do not contain $\Phi(D)$ is
+since $t\leq m/2$. This bound depends only on $e$ and tends to $0$, so
+the sum is at most a constant times its first summand,
+$C2^tg_{m-1}\leq C^2\,2^{t-m/2}g_m$. Therefore, the number of subdirect
+products that do not contain $\Phi(D)$ is
 $\mathcal{O}(2^{t-m/2}g_m)$.
 \end{proof}
 
 \subsection{Summing over the orbit actions}
 Recall from Section~\ref{subsec:main} that $s_n^*=g_m\,b_n$, where $b_n$
-is the number of ways to partition $\{1,\ldots,n\}$ into orbits and to
+is the number of ways to partition $\{1,\ldots,n\}$ into orbits, and to
 choose an action on each orbit as in the definition of a critical
 subgroup. On an orbit of length $2$, the only critical action is $C_2$.
 On an orbit of length $4$, it is $V_4$ or one of the three conjugates of
@@ -280,26 +271,17 @@ contributes $1$, and
 \item $\frac12$ for an orbit of length $8$, where each of the $105$
 possible actions contributes $\frac12$.
 \end{itemize}
-Length $4$ is the worst case: two orbits of length $2$ already give a
-factor of $\frac12<\frac78$ on four points, and an orbit of length $8$
-gives $\frac12<(\frac78)^2$, less than two orbits of length $4$. In other
-words, an orbit of length $k$ gives a factor of at most $(7/8)^{k/4}$.
-Since the lengths of the orbits add up to $n$, the average of
-$2^{t-m/2}$ over the actions on the fixed orbits is at most
-$(7/8)^{n/4}=(7/8)^{m/2}$.
-
-Thus, the sum of $2^{t-m/2}$ over the actions on the fixed orbits is at
-most $(7/8)^{m/2}$ times the number of choices of these actions. This
-holds for every partition of $\{1,\ldots,n\}$ into orbits, with the same
-factor $(7/8)^{m/2}$. Adding up over all partitions, the sum of
-$2^{t-m/2}$ over all $b_n$ choices is at most $(7/8)^{m/2}b_n$.
+Length $4$ is the worst case. Since the lengths of the orbits add up to
+$n$, the average of $2^{t-m/2}$ over the actions on the fixed orbits is
+at most $(7/8)^{n/4}=(7/8)^{m/2}$. The sum of $2^{t-m/2}$ over all $b_n$
+choices is therefore at most $(7/8)^{m/2}b_n$.
 
 By Proposition~\ref{prop:extra-lifts}, each choice has
 $\mathcal{O}(2^{t-m/2}g_m)$ subdirect products that do not contain
 $\Phi(D)$. Therefore, summed over all choices, these subdirect products
 number
-$\mathcal{O}\bigl((7/8)^{m/2}b_ng_m\bigr)=\mathcal{O}\bigl((7/8)^{m/2}s_n^*\bigr)=\mathcal{O}(2^{-m/16}s_n^*)$,
-where the last step uses $(7/8)^8<1/2$. Adding the two parts, the
+$\mathcal{O}\bigl((7/8)^{m/2}b_ng_m\bigr)=\mathcal{O}(2^{-m/16}s_n^*)$,
+since $(7/8)^8<1/2$. Adding the two parts, the
 critical subgroups of $S_n$ number
 \[
  s_n^*\bigl(1+\mathcal{O}(m2^{-m/2})\bigr)+\mathcal{O}(2^{-m/16}s_n^*)
@@ -316,10 +298,8 @@ $n\,g_mb_{2m}\bigl(1+\mathcal{O}(2^{-m/16})\bigr)$.
 Otherwise, the unique orbit $O$ of odd length has length $3$, and $G$ acts
 on it as $S_3$. We first show that $G$ contains the subgroup $A_3$ of
 $\Sym(O)$, that is, the $3$-cycles on $O$ that fix every point outside
-$O$. This does not follow directly from the action on $O$, since an
-element of $G$ that acts on $O$ as a $3$-cycle may also move points
-outside $O$. Let $h\in G$ be such an element. The other orbit actions are
-all $2$-groups, so some power $h^{2^a}$ fixes every point outside $O$,
+$O$. Let $g\in G$ act on $O$ as a $3$-cycle. The other orbit actions are
+all $2$-groups, so some power $g^{2^a}$ fixes every point outside $O$,
 and it still acts on $O$ as a $3$-cycle. Therefore, $G$ contains $A_3$.
 
 Hence, if $K_1,\ldots,K_\ell$ are the actions on the other orbits, then the subgroups $G$ correspond to the
