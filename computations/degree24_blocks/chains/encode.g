@@ -1,5 +1,5 @@
-Read("f2/json.g");
-Read("f2/universal_prefix.g");
+Read("chains/json.g");
+Read("chains/universal_prefix.g");
 Read("module/module_certificate.g");
 
 UPEncode:=function(U,k,idx,res)

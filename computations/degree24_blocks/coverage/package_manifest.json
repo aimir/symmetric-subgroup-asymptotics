@@ -1058,7 +1058,7 @@
   ],
   "coverage_audit": {
     "receipt": "coverage/full_coverage_receipt.json",
-    "receipt_sha256": "2c901c6a7ae8333a883cf166639cd77f02c06f926c4c8259236523735b0706a4",
+    "receipt_sha256": "d58b7fd0ed969db8e27a8cbca9e88b961b6c4addd10f1cf9fd506b884cc3b86e",
     "catalog_chunks": 31,
     "catalog_bytes": 16148102,
     "catalog_rows": 28338,

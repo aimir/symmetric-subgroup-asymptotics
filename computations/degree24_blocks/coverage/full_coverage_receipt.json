@@ -22,7 +22,7 @@
   "canonical_legacy_selection_changes": [],
   "catalog_inputs": [
     {
-      "path": "coverage/pilot6.jsonl",
+      "path": "coverage/chunks/catalog_6_1_16.jsonl",
       "sha256": "c90c2e7de2d7326683906c6620d0549a0c194729aac0c86b10a13a3b669ef187",
       "header": {
         "kind": "header",

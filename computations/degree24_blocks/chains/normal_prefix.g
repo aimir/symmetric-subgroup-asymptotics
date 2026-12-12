@@ -1,4 +1,4 @@
-Read("f2/encode.g");
+Read("chains/encode.g");
 APActualLayer:=function(U,B,A)
  local layer,M,mu,cf,h;
  layer:=UPLayer(U,B,A);

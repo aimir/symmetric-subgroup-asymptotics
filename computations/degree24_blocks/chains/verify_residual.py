@@ -3,7 +3,7 @@
 import argparse,hashlib,json,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-sys.path[:0]=[str(ROOT/'f1'),str(ROOT/'f2'),str(ROOT/'coverage')]
+sys.path[:0]=[str(ROOT/'chains'),str(ROOT/'coverage')]
 from small_normals import SmallPermutationGroup,verify_cyclic_dual
 from perm_verify import PermGroup
 from verify_prefix import verify_prefix,perms
@@ -38,7 +38,7 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('certificate',type=Path);p.add_argument('--receipt',type=Path,required=True)
     a=p.parse_args();r=verify_residual(json.loads(a.certificate.read_text()))
     r['certificate_sha256']=hashlib.sha256(a.certificate.read_bytes()).hexdigest()
-    files=[Path(__file__),ROOT/'f1/small_normals.py',ROOT/'f2/verify_prefix.py',ROOT/'module/verify_module.py',ROOT/'coverage/perm_verify.py']
+    files=[Path(__file__),ROOT/'chains/small_normals.py',ROOT/'chains/verify_prefix.py',ROOT/'module/verify_module.py',ROOT/'coverage/perm_verify.py']
     r['sources_sha256']={str(f.relative_to(ROOT)):hashlib.sha256(f.read_bytes()).hexdigest() for f in files}
     a.receipt.write_text(json.dumps(r,indent=2)+'\n')
     print(json.dumps({k:r[k] for k in ('status','degree','index','order','normal_quotients')},indent=2))

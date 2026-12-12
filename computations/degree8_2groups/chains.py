@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Independent finite replay of F1 using only the Python standard library.
+"""Chains for the normal quotients of the transitive 2-groups of degree 8,
+using only the Python standard library.
 
 --pilot checks only two explicit regular order-eight groups.
 --produce enumerates all subgroups of the explicit Sylow 2-subgroup of S8,
@@ -310,7 +311,7 @@ class Sylow:
                             paths[upper] = paths[lower] + [upper]
             terminal = min(distances, key=lambda n: (distances[n]+tops[n][0], n))
             cost = distances[terminal] + tops[terminal][0]
-            assert cost <= 6, ('F1 chain failure', ambient, start, cost)
+            assert cost <= 6, ('chain failure', ambient, start, cost)
             path = paths[terminal]
             layers = [self.layer_witness(lower, upper, generators)
                       for lower, upper in zip(path, path[1:])]
@@ -461,7 +462,7 @@ def pilot(P):
         verify_chain_rows(P, ambient, groups, rows)
         answer.append({'name': name, 'subgroups': len(groups), 'normal_quotients': len(rows),
                        'maximum_cost': max(row['cost'] for row in rows), 'quotients': rows})
-    return {'status': 'PASS', 'scope': 'Only two regular groups of order eight; not full F1.',
+    return {'status': 'PASS', 'scope': 'Only two regular groups of order eight; not the full check.',
             'cases': answer}
 
 

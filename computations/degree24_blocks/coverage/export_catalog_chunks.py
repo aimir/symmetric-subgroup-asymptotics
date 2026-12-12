@@ -1,8 +1,8 @@
-"""Root-owned SERIAL export after the degree-six and group-binding pilots."""
+"""Exports the TransGrp catalogue in chunks, serially through run_capped.py."""
 import subprocess,sys
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
-chunks=[(8,1,50),(9,1,34),(12,1,301),(16,1,1954),(18,1,983)]
+chunks=[(6,1,16),(8,1,50),(9,1,34),(12,1,301),(16,1,1954),(18,1,983)]
 chunks += [(24,start,min(start+999,25000)) for start in range(1,25001,1000)]
 (root/'coverage/chunks').mkdir(exist_ok=True)
 (root/'coverage/drivers').mkdir(exist_ok=True)

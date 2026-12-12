@@ -1,5 +1,5 @@
 # Selected residual search only; does not modify the frozen first-pass engine.
-Read("f2/encode.g");
+Read("chains/encode.g");
 UPBaseTerminal:=UPTerminal;
 UPTerminal:=function(U,M,k,blocks,allowfaithful)
  local result,h,Q,iso,sm,R,d;
