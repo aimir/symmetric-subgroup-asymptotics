@@ -46,14 +46,52 @@ consumer independently checks the group, module, terminal-action and
 residual normal-lattice witnesses, without accepting GAP or MeatAxe
 verdicts. Neither check is a Lean theorem.
 
-The certificates were produced by GAP scripts in an external bundle,
-`directions/finite_conjugacy_certification_20261203`, which also keeps the
-producers, receipts and audits. When the consumers and certificates were
-copied here on 12 December 2026, the paths in
-`chains/coverage/full_coverage_receipt.json` and
+### Regenerating the F1 and F2 certificates
+
+The producers are in `chains/` as well. Run them in a scratch copy of
+`chains/`, from inside that copy, since they write into it (certificates,
+driver files and run receipts under `runs/`). The GAP steps go through
+`run_capped.py`, which caps the GAP workspace at 2 GiB, applies a wall
+timeout and records a receipt; set `GAP` to the GAP executable. The
+certificates were produced with GAP 4.13.1 and TransGrp 3.6.5 from SageMath
+10.5.
+
+```sh
+cp -R computations/shortening/chains /external/scratch/chains
+cd /external/scratch/chains
+export GAP=/path/to/gap
+# F1, no GAP:
+python3 f1/f1_replay.py --produce --outdir f1/full
+# F2, the exported catalogue and the selected actions:
+python3 run_capped.py --timeout 120 pilot6 coverage/pilot6.g
+python3 coverage/export_catalog_chunks.py
+python3 coverage/verify_catalog.py coverage/pilot6.jsonl coverage/chunks/*.jsonl \
+  --receipt coverage/full_coverage_receipt.json --selected coverage/selected_actions.json
+python3 run_capped.py package_path coverage/package_path.g
+python3 coverage/pin_package.py --package /path/to/gap/pkg/transgrp \
+  --coverage-receipt coverage/full_coverage_receipt.json --output coverage/package_manifest.json
+# F2, the chain certificates:
+python3 f2/export_prefix_chunks.py
+python3 run_capped.py --timeout 120 enhanced f2/enhanced_pilot.g
+python3 run_capped.py --timeout 120 residual_pilot f2/residual_pilot.g
+python3 run_capped.py --timeout 120 residual_complete f2/residual_complete.g
+cp f2/residual_6_9.json f2/residuals/action_6_9.json
+```
+
+`f2/enhanced_pilot.g` produced the actual file `f2/enhanced/large.jsonl`,
+despite its name. On 12 December 2026 the F1 certificate, the degree-6 and
+degree-8 catalogue chunks, the first prefix chunk and the residual
+certificate for 6T9 were regenerated this way, and each was identical to
+the committed file.
+
+These files were copied on 12 December 2026 from an external bundle,
+`directions/finite_conjugacy_certification_20261203`, which keeps the
+original run receipts and audits. Three changes were made on copying: the
+paths in `chains/coverage/full_coverage_receipt.json` and
 `chains/coverage/package_manifest.json` were made relative to `chains/`,
-and `f2/verify_full_f2.py` now resolves them against that directory. Both
-checks passed from this location.
+`f2/verify_full_f2.py` now resolves them against that directory, and
+`run_capped.py` reads the GAP path from the variable `GAP`. Both
+consumers passed from this location.
 
 ## Arithmetic checks
 
