@@ -1,5 +1,5 @@
 {
-  "schema": "f1-sylow-direct-replay-v1",
+  "schema": "degree8-sylow-chains-v1",
   "degree": 8,
   "sylow_permutations": [
     [

@@ -1,5 +1,5 @@
 {
-  "schema": "f2-selected-actions-v1",
+  "schema": "degree24-selected-actions-v1",
   "full_catalog": true,
   "selection": "least-size-lexicographic-block-containing-0",
   "actions": [

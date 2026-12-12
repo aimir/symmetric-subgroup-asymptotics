@@ -245,7 +245,7 @@ def action_digest(p, matrices):
 
 
 def verify_module(cert, max_dimension=24):
-    require(isinstance(cert, dict) and cert.get('format') == 'f2-module-v1', 'unsupported module format')
+    require(isinstance(cert, dict) and cert.get('format') == 'degree24-module-v1', 'unsupported module format')
     p = cert.get('p')
     require(type(p) is int and p in (2, 3), 'only prime fields 2 and 3 are supported')
     actions = cert.get('matrices')

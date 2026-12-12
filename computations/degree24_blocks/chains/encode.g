@@ -16,7 +16,7 @@ UPEncode:=function(U,k,idx,res)
  terminal:=rec(degree:=res.terminal.degree,kind:=res.terminal.kind,
   images:=UPPerms(res.terminal.images,res.terminal.degree),
   kernel_generators:=UPPerms(GeneratorsOfGroup(res.terminal.kernel),k));
- return rec(format:="f2-universal-prefix-v1",degree:=k,index:=idx,
+ return rec(format:="degree24-universal-prefix-v1",degree:=k,index:=idx,
   generators:=UPPerms(GeneratorsOfGroup(U),k),order:=Size(U),
   layers:=layers,terminal:=terminal,cost:=UPRational(res.cost));
 end;
@@ -31,7 +31,7 @@ UPExportSelected:=function(pairs,path)
    cert:=UPEncode(U,pair[1],pair[2],result);
    AppendTo(stream,FCJSON(cert),"\n");passes:=passes+1;
   else
-   AppendTo(stream,FCJSON(rec(format:="f2-universal-residual-v1",
+   AppendTo(stream,FCJSON(rec(format:="degree24-universal-residual-v1",
        degree:=pair[1],index:=pair[2],cost:=UPRational(result.cost))),"\n");
   fi;
   Print("EXPORTED ",pair," pass=",result.pass," cost=",result.cost,"\n");

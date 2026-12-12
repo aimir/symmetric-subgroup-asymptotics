@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Produce the exact forty-row arithmetic certificate for check F5(i)."""
+"""Produce the exact forty-row arithmetic certificate for the small affine primitive actions."""
 import argparse
 from fractions import Fraction
 import json

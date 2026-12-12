@@ -113,7 +113,7 @@ ModuleCertificate := function(p, inputmats)
     Add(factors,FCModuleSimpleWitness(p,actions));
     start := stop+1;
   od;
-  cert := rec(format := "f2-module-v1", p := p,
+  cert := rec(format := "degree24-module-v1", p := p,
               matrices := List(mats,FCModuleIntMatrix),
               basis := FCModuleIntMatrix(basis), cuts := cuts, factors := factors);
   return cert;

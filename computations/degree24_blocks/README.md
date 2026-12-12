@@ -65,6 +65,5 @@ python3 run_capped.py --timeout 120 residual_6_9 chains/export_residual_6_9.g
 
 GAP's choices depend on what ran earlier in the same session, so the action
 6T9 has its own producer, as when the committed certificates were made.
-Run this way, the producers reproduce the committed catalogue, selected
-actions and certificates exactly. The coverage receipt and the package pin
-also record paths and times, so those two files differ.
+Run this way, the producers reproduce every committed file exactly, except
+the package pin, which records the time it was made.

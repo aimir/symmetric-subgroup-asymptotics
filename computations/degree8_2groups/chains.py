@@ -375,7 +375,7 @@ def produce(P):
             proofs.append({'group': hmask(ambient), 'quotients': P.chains(ambient, groups)})
     assert len(excluded) == 1 and len(proofs) == 34
     assert sum(len(row['quotients']) for row in proofs) == 470
-    return {'schema': 'f1-sylow-direct-replay-v1', 'degree': 8,
+    return {'schema': 'degree8-sylow-chains-v1', 'degree': 8,
             'sylow_permutations': [list(p) for p in P.perms],
             'critical_group': hmask(P.critical),
             'subgroups': [{'mask': hmask(h), 'generators': list(gens)}
@@ -385,7 +385,7 @@ def produce(P):
 
 
 def verify(P, certificate):
-    assert certificate['schema'] == 'f1-sylow-direct-replay-v1' and certificate['degree'] == 8
+    assert certificate['schema'] == 'degree8-sylow-chains-v1' and certificate['degree'] == 8
     assert certificate['sylow_permutations'] == [list(p) for p in P.perms]
     assert int(certificate['critical_group'], 16) == P.critical
     groups = {}

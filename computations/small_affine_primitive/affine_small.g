@@ -1,4 +1,4 @@
-# Producer for F5(ii). Load, then call ExportAffineSmall(output_path).
+# Producer for the 26 small affine primitive groups. Load, then call ExportAffineSmall(output_path).
 # The output is a GAP record of literal integer lists, not a verdict.
 ExportAffineSmall := function(path)
     local cert, k, i, U, R, series, row, j, Q, p, m, charge, mu,
@@ -52,6 +52,6 @@ ExportAffineSmall := function(path)
             Add(cert.entries,row);
         od;
     od;
-    PrintTo(path,"# Exact finite group witnesses for F5(ii).\nAFFINE_SMALL_CERT := ",cert,";\n");
-    Print("WROTE F5(ii): ",Length(cert.entries)," literal group witnesses\n");
+    PrintTo(path,"# Exact finite group witnesses for the 26 small affine primitive groups.\nAFFINE_SMALL_CERT := ",cert,";\n");
+    Print("WROTE: ",Length(cert.entries)," literal group witnesses\n");
 end;

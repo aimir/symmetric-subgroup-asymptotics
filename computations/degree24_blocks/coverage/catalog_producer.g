@@ -21,13 +21,13 @@ CoverageExport := function(k,first,last,path)
   local total,out,idx,U,gens,order,two,bs,minsize,minblocks,b,oldb,key,
         oldkey,selected,oldselected,reason,btext,oldtext,version,nsel,
         nold,nchange,primitive;
-  if not k in [6,8,9,12,16,18,24] then Error("outside F2 degree menu"); fi;
+  if not k in [6,8,9,12,16,18,24] then Error("degree outside 6, 8, 9, 12, 16, 18, 24"); fi;
   if not TransitiveGroupsAvailable(k) then Error("degree data unavailable"); fi;
   total:=NrTransitiveGroups(k);
   if first<1 or last>total or first>last then Error("invalid explicit range"); fi;
   version:=PackageInfo("transgrp")[1].Version;
   out:=OutputTextFile(path,false); SetPrintFormattingStatus(out,false);
-  PrintTo(out,"{\"kind\":\"header\",\"schema\":\"f2-catalog-v1\",",
+  PrintTo(out,"{\"kind\":\"header\",\"schema\":\"degree24-catalog-v1\",",
     "\"degree\":",k,",\"catalog_size\":",total,",\"first\":",first,
     ",\"last\":",last,",\"gap_version\":\"",GAPInfo.Version,
     "\",\"transgrp_version\":\"",version,

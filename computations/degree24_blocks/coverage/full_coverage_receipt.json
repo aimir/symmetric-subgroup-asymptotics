@@ -1,14 +1,14 @@
 {
   "status": "PASS",
-  "full_f2_catalog_coverage": true,
+  "full_catalog_coverage": true,
   "verified_rows": 28338,
   "expected_full_rows": 28338,
   "rows_by_degree": {
-    "6": 16,
     "12": 301,
     "16": 1954,
     "18": 983,
     "24": 25000,
+    "6": 16,
     "8": 50,
     "9": 34
   },
@@ -22,26 +22,11 @@
   "canonical_legacy_selection_changes": [],
   "catalog_inputs": [
     {
-      "path": "coverage/chunks/catalog_6_1_16.jsonl",
-      "sha256": "c90c2e7de2d7326683906c6620d0549a0c194729aac0c86b10a13a3b669ef187",
-      "header": {
-        "kind": "header",
-        "schema": "f2-catalog-v1",
-        "degree": 6,
-        "catalog_size": 16,
-        "first": 1,
-        "last": 16,
-        "gap_version": "4.13.1",
-        "transgrp_version": "3.6.5",
-        "selection": "least-size-lexicographic-block-containing-0"
-      }
-    },
-    {
       "path": "coverage/chunks/catalog_12_1_301.jsonl",
-      "sha256": "5d8efb4a314b3125cccdea227fdbbc49ab376bab3c7558409fa857a43affac82",
+      "sha256": "935a1a4f78748b56fe054291fafde7eddb17c1a1794d40ae6a8e7246e153bf9f",
       "header": {
         "kind": "header",
-        "schema": "f2-catalog-v1",
+        "schema": "degree24-catalog-v1",
         "degree": 12,
         "catalog_size": 301,
         "first": 1,
@@ -53,10 +38,10 @@
     },
     {
       "path": "coverage/chunks/catalog_16_1_1954.jsonl",
-      "sha256": "7994d23c293b09a38eb5b5cb1d4e774f1e0dfb279ebd4566a9f1f97192aba23b",
+      "sha256": "af510beb8a81c333f035df3f3b11e5905a69ebbede70017a3754cec71b45543a",
       "header": {
         "kind": "header",
-        "schema": "f2-catalog-v1",
+        "schema": "degree24-catalog-v1",
         "degree": 16,
         "catalog_size": 1954,
         "first": 1,
@@ -68,10 +53,10 @@
     },
     {
       "path": "coverage/chunks/catalog_18_1_983.jsonl",
-      "sha256": "dfaaf7bf62056e38cf51f3b197b0517fa54efeebc63af952cb919f9ed1163828",
+      "sha256": "e5205c9833eb1ba9b91d73865416dbf09d28e48c4a3e2588efe52268619e913a",
       "header": {
         "kind": "header",
-        "schema": "f2-catalog-v1",
+        "schema": "degree24-catalog-v1",
         "degree": 18,
         "catalog_size": 983,
         "first": 1,
@@ -82,11 +67,26 @@
       }
     },
     {
-      "path": "coverage/chunks/catalog_24_10001_11000.jsonl",
-      "sha256": "65decdf26f1dd0fb444e7970cd798fd1582ff22cc2a4b81853019ec624f0f395",
+      "path": "coverage/chunks/catalog_24_1_1000.jsonl",
+      "sha256": "72ba68bbf175ad11e37211921baad726452dd18d3920aa3c5480730f15d22e38",
       "header": {
         "kind": "header",
-        "schema": "f2-catalog-v1",
+        "schema": "degree24-catalog-v1",
+        "degree": 24,
+        "catalog_size": 25000,
+        "first": 1,
+        "last": 1000,
+        "gap_version": "4.13.1",
+        "transgrp_version": "3.6.5",
+        "selection": "least-size-lexicographic-block-containing-0"
+      }
+    },
+    {
+      "path": "coverage/chunks/catalog_24_10001_11000.jsonl",
+      "sha256": "0bc4ca78022450afcda5e011b7675a483ddd9960f39b5fa17b29bbca70aeb7dd",
+      "header": {
+        "kind": "header",
+        "schema": "degree24-catalog-v1",
         "degree": 24,
         "catalog_size": 25000,
         "first": 10001,
@@ -98,10 +98,10 @@
     },
     {
       "path": "coverage/chunks/catalog_24_1001_2000.jsonl",
-      "sha256": "78e8325f3c89526aa1760ee35c79dae6a27fd86e6b045481bbb998337b052aeb",
+      "sha256": "d1bed528f1f58f58224a295a890a70e2caa5ea740758ce8f656820ef339cf30f",
       "header": {
         "kind": "header",
-        "schema": "f2-catalog-v1",
+        "schema": "degree24-catalog-v1",
         "degree": 24,
         "catalog_size": 25000,
         "first": 1001,
@@ -113,10 +113,10 @@
     },
     {
       "path": "coverage/chunks/catalog_24_11001_12000.jsonl",
-      "sha256": "8f8a8f9c665227f6f0fcc0fc3b66b4538215267c044e63afa2fe450bb5849668",
+      "sha256": "6a76a58033268b7bd5b3f2c3c29f8c6a7d0417a65f3e0eb3763a660cee1f8338",
       "header": {
         "kind": "header",
-        "schema": "f2-catalog-v1",
+        "schema": "degree24-catalog-v1",
         "degree": 24,
         "catalog_size": 25000,
         "first": 11001,
@@ -128,10 +128,10 @@
     },
     {
       "path": "coverage/chunks/catalog_24_12001_13000.jsonl",
-      "sha256": "19706c680c187c54dd23b349bcf6e36ffc4a7741c651a83a6011e626fd4244cd",
+      "sha256": "924f3d9f233c9ec4e5f6c6c3595e8992d5924fa6248f0db76183fb45096330ac",
       "header": {
         "kind": "header",
-        "schema": "f2-catalog-v1",
+        "schema": "degree24-catalog-v1",
         "degree": 24,
         "catalog_size": 25000,
         "first": 12001,
@@ -143,10 +143,10 @@
     },
     {
       "path": "coverage/chunks/catalog_24_13001_14000.jsonl",
-      "sha256": "317d2a5ad775ccc622808988926a2192d0038e69ff68e8d15ad7e04990b9f2bc",
+      "sha256": "b213a0e99e9cb5ec33c65181addf353dc9fa63f283704d887838cafce3476466",
       "header": {
         "kind": "header",
-        "schema": "f2-catalog-v1",
+        "schema": "degree24-catalog-v1",
         "degree": 24,
         "catalog_size": 25000,
         "first": 13001,
@@ -158,10 +158,10 @@
     },
     {
       "path": "coverage/chunks/catalog_24_14001_15000.jsonl",
-      "sha256": "df5e381c607390e9022aa6984e8d7f57746b96615797f90c0378dde24c0b3304",
+      "sha256": "01137036c6c67421b50a2dca55dbb3f27261527884e58bb060e04b7676315cf6",
       "header": {
         "kind": "header",
-        "schema": "f2-catalog-v1",
+        "schema": "degree24-catalog-v1",
         "degree": 24,
         "catalog_size": 25000,
         "first": 14001,
@@ -173,10 +173,10 @@
     },
     {
       "path": "coverage/chunks/catalog_24_15001_16000.jsonl",
-      "sha256": "bb0a18f49c1c5dcc7e5d67e70598ca813877a0089a0e6b91b029a78c1d696fa6",
+      "sha256": "4f191ab3874baaf38c6371bd22dcb8fd7730274527342e0f53d6d9289c265dab",
       "header": {
         "kind": "header",
-        "schema": "f2-catalog-v1",
+        "schema": "degree24-catalog-v1",
         "degree": 24,
         "catalog_size": 25000,
         "first": 15001,
@@ -188,10 +188,10 @@
     },
     {
       "path": "coverage/chunks/catalog_24_16001_17000.jsonl",
-      "sha256": "f342047c85f7a2c9234c4c8b48f2162d8c93f283e6258837e35b6edd7349a712",
+      "sha256": "30978ece4127c85ec31b2d60f763b91aa4fde0c4be4af2fc814da215403376f6",
       "header": {
         "kind": "header",
-        "schema": "f2-catalog-v1",
+        "schema": "degree24-catalog-v1",
         "degree": 24,
         "catalog_size": 25000,
         "first": 16001,
@@ -203,10 +203,10 @@
     },
     {
       "path": "coverage/chunks/catalog_24_17001_18000.jsonl",
-      "sha256": "f3511e8d6665b2cf5795f0b3dfd7d4cb9875cbbd0156db78d4176b566f5d35e3",
+      "sha256": "167a0e597484804496cdbd15f7a69de0ef52c3357cfd2df1493aebb23f41805a",
       "header": {
         "kind": "header",
-        "schema": "f2-catalog-v1",
+        "schema": "degree24-catalog-v1",
         "degree": 24,
         "catalog_size": 25000,
         "first": 17001,
@@ -218,10 +218,10 @@
     },
     {
       "path": "coverage/chunks/catalog_24_18001_19000.jsonl",
-      "sha256": "0676c3109ca16d5a70774882537df793c5ca730bec1e3a4b5f8cc8250aacf10b",
+      "sha256": "ef682592d484abd813332332f6699ce431bd36eb633705c7350f5a1409652c52",
       "header": {
         "kind": "header",
-        "schema": "f2-catalog-v1",
+        "schema": "degree24-catalog-v1",
         "degree": 24,
         "catalog_size": 25000,
         "first": 18001,
@@ -233,10 +233,10 @@
     },
     {
       "path": "coverage/chunks/catalog_24_19001_20000.jsonl",
-      "sha256": "18dec5ae710d92081fb2eacc60080b9e9c1235367ceb6190f45841914cf12eaf",
+      "sha256": "31208ba3b264a45fbdbc7155e6c18eae7c8821a7df5325e7dcd76daacb21bb5b",
       "header": {
         "kind": "header",
-        "schema": "f2-catalog-v1",
+        "schema": "degree24-catalog-v1",
         "degree": 24,
         "catalog_size": 25000,
         "first": 19001,
@@ -247,26 +247,11 @@
       }
     },
     {
-      "path": "coverage/chunks/catalog_24_1_1000.jsonl",
-      "sha256": "f6af1abd6192d2da36a441cfc2f6d4df55274d9583caeb3a4b65eda93fe5245b",
-      "header": {
-        "kind": "header",
-        "schema": "f2-catalog-v1",
-        "degree": 24,
-        "catalog_size": 25000,
-        "first": 1,
-        "last": 1000,
-        "gap_version": "4.13.1",
-        "transgrp_version": "3.6.5",
-        "selection": "least-size-lexicographic-block-containing-0"
-      }
-    },
-    {
       "path": "coverage/chunks/catalog_24_20001_21000.jsonl",
-      "sha256": "8951c9bd0a724102cb22ee73dd797f4c2c3b67405d876b35dad89e40796cfc5b",
+      "sha256": "af7585bc4475fc6b1295f3105a26aa190440ecb7ce6491a9a33fe8d53eb3f042",
       "header": {
         "kind": "header",
-        "schema": "f2-catalog-v1",
+        "schema": "degree24-catalog-v1",
         "degree": 24,
         "catalog_size": 25000,
         "first": 20001,
@@ -278,10 +263,10 @@
     },
     {
       "path": "coverage/chunks/catalog_24_2001_3000.jsonl",
-      "sha256": "e4fc5812c0d3f6b5dc66f93acf76197053f78b291365b3547fa34cb949880068",
+      "sha256": "d0b1089828755f7091cac0becd10598cb3f516d9acd1dafe11774b4735ddce63",
       "header": {
         "kind": "header",
-        "schema": "f2-catalog-v1",
+        "schema": "degree24-catalog-v1",
         "degree": 24,
         "catalog_size": 25000,
         "first": 2001,
@@ -293,10 +278,10 @@
     },
     {
       "path": "coverage/chunks/catalog_24_21001_22000.jsonl",
-      "sha256": "a12bc632c4464d99e0f5881fe8b9d541cb18bd9d7972e0c803569f73859490ee",
+      "sha256": "e0182224b6d7a810bd26539163bdf68c6fb40287fea8174c1fc33182b4765855",
       "header": {
         "kind": "header",
-        "schema": "f2-catalog-v1",
+        "schema": "degree24-catalog-v1",
         "degree": 24,
         "catalog_size": 25000,
         "first": 21001,
@@ -308,10 +293,10 @@
     },
     {
       "path": "coverage/chunks/catalog_24_22001_23000.jsonl",
-      "sha256": "1a10e8ca65142dcea119136c7d2fd0470d9877f4bc18b3b2b8fcf6f03e035891",
+      "sha256": "2351501b0e8857752f30f4d35f6c64786da4654e530a1ab4418015d38fc74f82",
       "header": {
         "kind": "header",
-        "schema": "f2-catalog-v1",
+        "schema": "degree24-catalog-v1",
         "degree": 24,
         "catalog_size": 25000,
         "first": 22001,
@@ -323,10 +308,10 @@
     },
     {
       "path": "coverage/chunks/catalog_24_23001_24000.jsonl",
-      "sha256": "c847c98d7e438460b29ddb4b21021e0f7887c967f0af7bc1d6d292675c921315",
+      "sha256": "df827206aee50b4ad766a44aa8b8dd51057b6b6524ebfd02e4c523e9953e9996",
       "header": {
         "kind": "header",
-        "schema": "f2-catalog-v1",
+        "schema": "degree24-catalog-v1",
         "degree": 24,
         "catalog_size": 25000,
         "first": 23001,
@@ -338,10 +323,10 @@
     },
     {
       "path": "coverage/chunks/catalog_24_24001_25000.jsonl",
-      "sha256": "98cb01e81e5d3b5a5d1b412d89047df387788c12156165c3dd947f90ef5c4b7d",
+      "sha256": "480c5ebbfb338b6a87aa2a161833aff2fa88059bc10ed63078c4c570779b4ac0",
       "header": {
         "kind": "header",
-        "schema": "f2-catalog-v1",
+        "schema": "degree24-catalog-v1",
         "degree": 24,
         "catalog_size": 25000,
         "first": 24001,
@@ -353,10 +338,10 @@
     },
     {
       "path": "coverage/chunks/catalog_24_3001_4000.jsonl",
-      "sha256": "b18b2d89b78dc45b55872b2bdd831d4aef11ae01b39a3858665613937766dc25",
+      "sha256": "21d836e94a67818701a3fca98831c981c16466bba98470b89a4a2941112b7a2f",
       "header": {
         "kind": "header",
-        "schema": "f2-catalog-v1",
+        "schema": "degree24-catalog-v1",
         "degree": 24,
         "catalog_size": 25000,
         "first": 3001,
@@ -368,10 +353,10 @@
     },
     {
       "path": "coverage/chunks/catalog_24_4001_5000.jsonl",
-      "sha256": "70481bf040fddeae82ed4e385c0109caf423549b2ce32b924decc15de3276d3f",
+      "sha256": "b8d6c292b378bf785ffc0f134b6633ca510586a5a33b98a858fab5fea5b052e5",
       "header": {
         "kind": "header",
-        "schema": "f2-catalog-v1",
+        "schema": "degree24-catalog-v1",
         "degree": 24,
         "catalog_size": 25000,
         "first": 4001,
@@ -383,10 +368,10 @@
     },
     {
       "path": "coverage/chunks/catalog_24_5001_6000.jsonl",
-      "sha256": "5ab9d314ad38b04cc9245a0779abc5ee4c0354c32b48f0f39c6d9158d4d5f7d2",
+      "sha256": "5892b862a64c6917e967f0d1742f037118eeb995bfd75629058559746421f762",
       "header": {
         "kind": "header",
-        "schema": "f2-catalog-v1",
+        "schema": "degree24-catalog-v1",
         "degree": 24,
         "catalog_size": 25000,
         "first": 5001,
@@ -398,10 +383,10 @@
     },
     {
       "path": "coverage/chunks/catalog_24_6001_7000.jsonl",
-      "sha256": "a266f3b043c9489da5c51f860967b07c7f15c8e97bd88b8a2783ba397082137c",
+      "sha256": "8e00cc4026d8c614c439be2deeddcbb2f89dca7cefafbc90f85f2e8858581f6b",
       "header": {
         "kind": "header",
-        "schema": "f2-catalog-v1",
+        "schema": "degree24-catalog-v1",
         "degree": 24,
         "catalog_size": 25000,
         "first": 6001,
@@ -413,10 +398,10 @@
     },
     {
       "path": "coverage/chunks/catalog_24_7001_8000.jsonl",
-      "sha256": "13975343a1a9d640a01b69f7228d020e761554264fe0282b85942db202f9abce",
+      "sha256": "eae2878852e02b888f6169fd08364bec15876490a80475d6046ba718c2d5f1f9",
       "header": {
         "kind": "header",
-        "schema": "f2-catalog-v1",
+        "schema": "degree24-catalog-v1",
         "degree": 24,
         "catalog_size": 25000,
         "first": 7001,
@@ -428,10 +413,10 @@
     },
     {
       "path": "coverage/chunks/catalog_24_8001_9000.jsonl",
-      "sha256": "80871c3e5bf5c628e8a659e588e337d85bdee23ced615a2a4b2bba77fef586b7",
+      "sha256": "758a70da1b0886e0b683d3778d843db0308bbe5c26761ab88eeffe912d2c6f11",
       "header": {
         "kind": "header",
-        "schema": "f2-catalog-v1",
+        "schema": "degree24-catalog-v1",
         "degree": 24,
         "catalog_size": 25000,
         "first": 8001,
@@ -443,10 +428,10 @@
     },
     {
       "path": "coverage/chunks/catalog_24_9001_10000.jsonl",
-      "sha256": "62655392a330f9649bb9e7b0e424e4012872a906c8179f221ab039ca3289391d",
+      "sha256": "4251cd613985509937d84d08218974d7e98209b41e21a9eceeb3a177f7074434",
       "header": {
         "kind": "header",
-        "schema": "f2-catalog-v1",
+        "schema": "degree24-catalog-v1",
         "degree": 24,
         "catalog_size": 25000,
         "first": 9001,
@@ -457,11 +442,26 @@
       }
     },
     {
-      "path": "coverage/chunks/catalog_8_1_50.jsonl",
-      "sha256": "3f1195f21f6f6d63345ae76c18443d2a29ea2fcc566302a7b6868d0d317c6dab",
+      "path": "coverage/chunks/catalog_6_1_16.jsonl",
+      "sha256": "be8e68c161943be3af3606934380ac39cbb1892e43f5580022ad0b5d15c2e00c",
       "header": {
         "kind": "header",
-        "schema": "f2-catalog-v1",
+        "schema": "degree24-catalog-v1",
+        "degree": 6,
+        "catalog_size": 16,
+        "first": 1,
+        "last": 16,
+        "gap_version": "4.13.1",
+        "transgrp_version": "3.6.5",
+        "selection": "least-size-lexicographic-block-containing-0"
+      }
+    },
+    {
+      "path": "coverage/chunks/catalog_8_1_50.jsonl",
+      "sha256": "80922fae15ae8496a336410e99b15469051fd4ef5dcdbe8ebbe1fcb90e87f2cd",
+      "header": {
+        "kind": "header",
+        "schema": "degree24-catalog-v1",
         "degree": 8,
         "catalog_size": 50,
         "first": 1,
@@ -473,10 +473,10 @@
     },
     {
       "path": "coverage/chunks/catalog_9_1_34.jsonl",
-      "sha256": "946f754b7be11b478d98e4b444a6ec42ec968dff0cd689b7f9c92efa2e52c211",
+      "sha256": "c3f889ddd29f0168ab35d026e3a338184c19f7974ff8c1ac2016abe6f8e768b6",
       "header": {
         "kind": "header",
-        "schema": "f2-catalog-v1",
+        "schema": "degree24-catalog-v1",
         "degree": 9,
         "catalog_size": 34,
         "first": 1,
@@ -489,10 +489,10 @@
   ],
   "selected_manifest": {
     "path": "coverage/selected_actions.json",
-    "sha256": "2be1ac7f63c3b6d7cdca380bd0822eaf4b50a3419be7f68e311d4b40f930041b"
+    "sha256": "acda3b221bf424b976db1298d1779bc8809b8f40bb8cbb842c87e8ba87d00dce"
   },
   "verifier_sha256": {
-    "verify_catalog.py": "37fbbf62d2a5c21e117fe62921291bdec4438b0d83f73d851ae60d533ca87b0c",
+    "verify_catalog.py": "aad18fd5089318b6bbf4370f3c99ad5b65c5d64328c3ecae46a5c3cf9026bb7b",
     "perm_verify.py": "1ca30e17e2060e4f50856551be7eefeefcbd2eff515bad4158b1fee6be3c4314"
   },
   "trust_boundary": [
@@ -500,7 +500,7 @@
     "binding of exported input generators to catalog indices"
   ],
   "not_certified": [
-    "F2 chain costs",
+    "chain costs",
     "residual normal quotient completeness",
     "reported ambient group orders"
   ]

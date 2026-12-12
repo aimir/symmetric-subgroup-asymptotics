@@ -75,6 +75,6 @@ VerifyAffineSmall := function(path)
         fi;
     od;
     if degrees32<>[1,2,0] then Error("degree32 factor counts"); fi;
-    Print("VERIFIED F5(ii): 26 group witnesses; degree32 abelian counts=",degrees32,
+    Print("VERIFIED: 26 group witnesses; degree32 abelian counts=",degrees32,
           "; least rational margin=",Minimum(List(cert.entries,r->r.margin)),"\n");
 end;

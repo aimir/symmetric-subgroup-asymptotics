@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Produce the exact arithmetic certificate for supplement check F3.
+"""Produce the exact arithmetic certificate for the small affine blocks.
 
 The local profiles and induced-module inequalities are proved in the paper.
 This producer uses no GAP data and writes only the explicitly requested file.
@@ -86,7 +86,7 @@ def certificate():
             ordinary = available - sum(x["H"] * WEIGHTS[x["p"]] for x in bounds)
             typical = available - sum(x["H"] * TYPICAL_WEIGHTS[x["p"]] for x in bounds)
             kind = ("ordinary" if ordinary >= Q(u * ell, 4096)
-                    else "typical" if typical > 0 else "F2")
+                    else "typical" if typical > 0 else "degree24_blocks")
             finite.append({"name": name, "u": u, "ell": ell,
                            "ordinary": str(ordinary), "typical": str(typical),
                            "kind": kind, "layers": bounds})

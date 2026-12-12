@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independently check F6 using exact integer arithmetic only."""
+"""Independently check the affine local actions below degree 256, using exact integer arithmetic only."""
 import argparse
 import json
 from math import isqrt, prod
@@ -52,7 +52,7 @@ def verify(data):
     require([r['u'] for r in rows if r['slack'] < 0] == [7, 32], 'exception list')
     require(min((r['slack'], r['u']) for r in rows if r['slack'] >= 0) ==
             (861, 27), 'least positive slack')
-    # The group-theoretic bound c<=7 at degree 32 is supplied by F5(iii).
+    # The group-theoretic bound c<=7 at degree 32 is supplied by the small affine primitive check.
     require(data['repaired_degree32'] ==
             dict(u=32, c=7, slack=25575 * 32 - 54272 * 7 - 38400), 'degree 32')
     require(data['repaired_degree32']['slack'] >= 0, 'degree-32 inequality')
@@ -68,7 +68,7 @@ def main():
     parser.add_argument('certificate', type=Path)
     args = parser.parse_args()
     count = verify(json.loads(args.certificate.read_text()))
-    print(f'VERIFIED F6: {count} rows, 60 passing, exceptions [7, 32]; '
+    print(f'VERIFIED: {count} rows, 60 passing, exceptions [7, 32]; '
           'degree-32 arithmetic and dyadic base checked')
 
 

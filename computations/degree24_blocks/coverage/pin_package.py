@@ -43,6 +43,9 @@ def group_reference_degrees(payload):
     return degrees
 
 
+ROOT = Path(__file__).resolve().parents[1]
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--package", required=True, type=Path)
@@ -52,14 +55,14 @@ def main():
     package = args.package.resolve(strict=True)
     coverage_path = args.coverage_receipt.resolve(strict=True)
     coverage = json.loads(coverage_path.read_text())
-    assert coverage["status"] == "PASS" and coverage["full_f2_catalog_coverage"] is True
+    assert coverage["status"] == "PASS" and coverage["full_catalog_coverage"] is True
     assert coverage["verified_rows"] == coverage["expected_full_rows"] == sum(EXPECTED.values())
     assert coverage["canonical_legacy_selection_changes"] == []
 
     here = coverage_path.parent
     for name, expected in coverage["verifier_sha256"].items():
         assert digest((here / name).read_bytes()) == expected, f"verifier changed: {name}"
-    selected_path = Path(coverage["selected_manifest"]["path"])
+    selected_path = ROOT / coverage["selected_manifest"]["path"]
     selected_raw = selected_path.read_bytes()
     assert digest(selected_raw) == coverage["selected_manifest"]["sha256"]
     selected = json.loads(selected_raw)
@@ -70,7 +73,7 @@ def main():
     seen, selected_seen, reasons, per_degree = set(), set(), Counter(), Counter()
     input_bytes = 0
     for entry in coverage["catalog_inputs"]:
-        path = Path(entry["path"])
+        path = ROOT / entry["path"]
         raw = path.read_bytes()
         input_bytes += len(raw)
         assert digest(raw) == entry["sha256"], f"catalog chunk changed: {path}"
@@ -144,7 +147,7 @@ def main():
     selected_by_degree = Counter(k for k, _ in selected_rows)
     selected_by_key = Counter(tuple(row["key"]) for row in selected_rows.values())
     manifest = {
-        "schema": "f2-transgrp-package-pin-v1", "status": "PASS",
+        "schema": "degree24-transgrp-package-pin-v1", "status": "PASS",
         "created_utc": datetime.now(timezone.utc).isoformat(),
         "package_path_supplied": str(args.package), "package_path_resolved": str(package),
         "package": "TransGrp", "version": version, "release_date": date,
@@ -153,13 +156,13 @@ def main():
         "file_count": len(files), "total_storage_bytes": sum(x["bytes"] for x in files),
         "total_payload_bytes": sum(x["payload_bytes"] for x in files), "files": files,
         "coverage_audit": {
-            "receipt": str(coverage_path), "receipt_sha256": digest(coverage_path.read_bytes()),
+            "receipt": str(coverage_path.relative_to(ROOT)), "receipt_sha256": digest(coverage_path.read_bytes()),
             "catalog_chunks": len(coverage["catalog_inputs"]), "catalog_bytes": input_bytes,
             "catalog_rows": len(seen), "selected_actions": len(selected_rows),
             "selected_by_degree": dict(selected_by_degree),
             "selected_by_key": {",".join(map(str, k)): v for k, v in sorted(selected_by_key.items())},
             "canonical_legacy_selection_changes": [],
-            "selected_manifest": str(selected_path), "selected_manifest_sha256": digest(selected_raw),
+            "selected_manifest": str(selected_path.relative_to(ROOT)), "selected_manifest_sha256": digest(selected_raw),
             "checks": ["all existing catalog/verifier hashes match",
                        "all seven complete index ranges, with no duplicate or missing row",
                        "all selected manifest generators and keys bound to catalog rows",

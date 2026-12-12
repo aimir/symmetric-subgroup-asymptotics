@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Produce the exact 62-row arithmetic certificate for check F6."""
+"""Produce the exact 62-row arithmetic certificate for the affine local actions below degree 256."""
 import argparse
 import json
 from pathlib import Path

@@ -1,8 +1,8 @@
 {
-  "schema": "f2-transgrp-package-pin-v1",
+  "schema": "degree24-transgrp-package-pin-v1",
   "status": "PASS",
-  "created_utc": "2026-12-04T00:42:19.235531+00:00",
-  "package_path_supplied": "/private/var/tmp/sage-10.5-current/local/lib/gap/pkg/transgrp",
+  "created_utc": "2026-12-12T07:18:23.760903+00:00",
+  "package_path_supplied": "/Applications/SageMath-10-5.app/Contents/Frameworks/Sage.framework/Versions/10.5/local/lib/gap/pkg/transgrp",
   "package_path_resolved": "/Applications/SageMath-10-5.app/Contents/Frameworks/Sage.framework/Versions/10.5/local/lib/gap/pkg/transgrp",
   "package": "TransGrp",
   "version": "3.6.5",
@@ -1058,9 +1058,9 @@
   ],
   "coverage_audit": {
     "receipt": "coverage/full_coverage_receipt.json",
-    "receipt_sha256": "d58b7fd0ed969db8e27a8cbca9e88b961b6c4addd10f1cf9fd506b884cc3b86e",
+    "receipt_sha256": "67c39ee0814013545e6d883f963f7d1653656cadcef8508c9235404da5c434c1",
     "catalog_chunks": 31,
-    "catalog_bytes": 16148102,
+    "catalog_bytes": 16148288,
     "catalog_rows": 28338,
     "selected_actions": 1136,
     "selected_by_degree": {
@@ -1086,7 +1086,7 @@
     },
     "canonical_legacy_selection_changes": [],
     "selected_manifest": "coverage/selected_actions.json",
-    "selected_manifest_sha256": "2be1ac7f63c3b6d7cdca380bd0822eaf4b50a3419be7f68e311d4b40f930041b",
+    "selected_manifest_sha256": "acda3b221bf424b976db1298d1779bc8809b8f40bb8cbb842c87e8ba87d00dce",
     "checks": [
       "all existing catalog/verifier hashes match",
       "all seven complete index ranges, with no duplicate or missing row",
@@ -1101,5 +1101,5 @@
     "not_claimed": "a new proof of the transitive-group classification, or historical proof that package files were immutable before this pin"
   },
   "official_documentation": "https://docs.gap-system.org/pkg/transgrp/htm/CHAP001.htm",
-  "pin_script_sha256": "ab9997a4fa3e30398798318eb5fb8182c211ae3f1d293bb599275c4afed41ba8"
+  "pin_script_sha256": "0b8a23995a84eda8715c98afe732fb212de5775f42faf89b9eb00aa2d2610c83"
 }

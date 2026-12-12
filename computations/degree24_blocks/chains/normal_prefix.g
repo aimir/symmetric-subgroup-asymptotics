@@ -35,7 +35,7 @@ APCyclic:=function(U,N,k,idx)
  fi;
  if kind=0 and IsCyclic(Centre(P)) and Size(Centralizer(X,P))=Size(Centre(P)) then kind:=2;fi;
  if kind=0 then Error("residual quotient has no candidate cyclic-dual witness");fi;
- out:=rec(format:="f2-cyclic-dual-v1",degree:=k,index:=idx,
+ out:=rec(format:="degree24-cyclic-dual-v1",degree:=k,index:=idx,
   ambient_generators:=List(UPPerms(GeneratorsOfGroup(U),k),g->g-1),
   kernel_generators:=List(UPPerms(GeneratorsOfGroup(N),k),g->g-1),kind:=kind,degree_budget:=k);
  if kind=1 then
@@ -78,13 +78,13 @@ APExportAction:=function(k,idx,path)
     i:=prev[at];Add(pathdata,rec(lower:=normals[i],upper:=normals[at],layer:=edges[i][at]));at:=i;
    od;
    result:=rec(path:=Reversed(pathdata),terminal:=term[endpoint],cost:=best);
-   cert:=UPEncode(U,k,idx,result);cert.format:="f2-normal-prefix-v1";
+   cert:=UPEncode(U,k,idx,result);cert.format:="degree24-normal-prefix-v1";
    cert.start_kernel_generators:=UPPerms(GeneratorsOfGroup(normals[start]),k);
   fi;
   Add(rows,cert);
  od;
  stream:=OutputTextFile(path,false);SetPrintFormattingStatus(stream,false);
- AppendTo(stream,FCJSON(rec(format:="f2-residual-action-v1",degree:=k,index:=idx,
+ AppendTo(stream,FCJSON(rec(format:="degree24-residual-action-v1",degree:=k,index:=idx,
    generators:=UPPerms(GeneratorsOfGroup(U),k),order:=Size(U),rows:=rows)),"\n");
  CloseStream(stream);
  Print("NORMAL EXPORT ",k,"T",idx," rows=",Length(rows)," cyclic=",cyclics,"\n");

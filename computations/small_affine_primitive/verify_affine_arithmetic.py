@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independently check F5(i), using only integer arithmetic and fractions."""
+"""Independently check the forty-row arithmetic for the small affine primitive actions, using only integer arithmetic and fractions."""
 import argparse
 from fractions import Fraction
 import json
@@ -57,7 +57,7 @@ def main():
     parser.add_argument('certificate', type=Path)
     args = parser.parse_args()
     count = verify(json.loads(args.certificate.read_text()))
-    print(f'VERIFIED F5(i): {count} rows, exact order/log witnesses and complete scope')
+    print(f'VERIFIED arithmetic: {count} rows, exact order/log witnesses and complete scope')
 
 
 if __name__ == '__main__':

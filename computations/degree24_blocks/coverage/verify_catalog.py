@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independently verify the complete catalog index scan and F2 selection.
+"""Independently verify the complete catalog index scan and the block selection.
 
 The transgrp classification and the binding of supplied generators to
 catalog indices remain explicit trusted inputs. All block selection,
@@ -158,11 +158,20 @@ def verify_row(row):
             "legacy_selected": row["legacy_selected"]}
 
 
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def relative(path):
+    """Record a path inside this directory relative to it, and any other path in full."""
+    path = path.resolve()
+    return str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("inputs", nargs="+", type=Path)
     parser.add_argument("--allow-partial", action="store_true",
-                        help="selected pilot only; never reports full F2 coverage")
+                        help="selected pilot only; never reports full coverage")
     parser.add_argument("--receipt", required=True, type=Path)
     parser.add_argument("--selected", required=True, type=Path)
     args = parser.parse_args()
@@ -172,7 +181,7 @@ def main():
     for path in args.inputs:
         with path.open() as handle:
             header = json.loads(next(handle))
-            if header.get("kind") != "header" or header.get("schema") != "f2-catalog-v1":
+            if header.get("kind") != "header" or header.get("schema") != "degree24-catalog-v1":
                 raise ValueError("invalid catalog header")
             degree = header["degree"]
             if header["catalog_size"] != EXPECTED.get(degree):
@@ -207,35 +216,35 @@ def main():
                 raise ValueError("catalog trailer does not match independently verified rows")
             if handle.read().strip():
                 raise ValueError("unexpected data after catalog trailer")
-        files.append({"path": str(path.resolve()), "sha256": sha256(path.read_bytes()).hexdigest(),
+        files.append({"path": relative(path), "sha256": sha256(path.read_bytes()).hexdigest(),
                       "header": header})
     if len(versions) != 1:
         raise ValueError("catalog chunks use different transgrp versions")
     expected_indices = {(k, i) for k, count in EXPECTED.items() for i in range(1, count + 1)}
     full = set(seen) == expected_indices
     if not full and not args.allow_partial:
-        raise ValueError("incomplete full F2 catalog; use --allow-partial only for an explicit pilot")
+        raise ValueError("incomplete catalog; use --allow-partial only for an explicit pilot")
     selected.sort(key=lambda r: (r["degree"], r["index"]))
-    manifest = {"schema": "f2-selected-actions-v1", "full_catalog": full,
+    manifest = {"schema": "degree24-selected-actions-v1", "full_catalog": full,
                 "selection": "least-size-lexicographic-block-containing-0",
                 "actions": selected}
     args.selected.write_text(json.dumps(manifest, indent=2) + "\n")
     here = Path(__file__).resolve().parent
-    receipt = {"status": "PASS", "full_f2_catalog_coverage": full,
+    receipt = {"status": "PASS", "full_catalog_coverage": full,
                "verified_rows": len(seen), "expected_full_rows": len(expected_indices),
                "rows_by_degree": dict(per_degree), "reasons": dict(reasons),
                "selected_actions": len(selected), "canonical_legacy_selection_changes": changed,
                "catalog_inputs": files,
-               "selected_manifest": {"path": str(args.selected.resolve()),
+               "selected_manifest": {"path": relative(args.selected),
                                      "sha256": sha256(args.selected.read_bytes()).hexdigest()},
                "verifier_sha256": {name: sha256((here / name).read_bytes()).hexdigest()
                                    for name in ("verify_catalog.py", "perm_verify.py")},
                "trust_boundary": ["transgrp classification completeness at the pinned degrees",
                                   "binding of exported input generators to catalog indices"],
-               "not_certified": ["F2 chain costs", "residual normal quotient completeness",
+               "not_certified": ["chain costs", "residual normal quotient completeness",
                                  "reported ambient group orders"]}
     args.receipt.write_text(json.dumps(receipt, indent=2) + "\n")
-    print(f"PASS: {len(seen)} catalog rows, {len(selected)} selected; full F2 catalog={full}")
+    print(f"PASS: {len(seen)} catalog rows, {len(selected)} selected; full catalog={full}")
     print(args.receipt)
 
 

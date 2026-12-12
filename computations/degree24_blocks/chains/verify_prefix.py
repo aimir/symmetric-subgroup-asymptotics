@@ -15,8 +15,8 @@ def perms(rows,degree):
     return [tuple(x-1 for x in row) for row in rows]
 
 def verify_prefix(c):
-    require(c.get('format') in ('f2-universal-prefix-v1','f2-normal-prefix-v1'),'unknown prefix format')
-    universal=c['format']=='f2-universal-prefix-v1'
+    require(c.get('format') in ('degree24-universal-prefix-v1','degree24-normal-prefix-v1'),'unknown prefix format')
+    universal=c['format']=='degree24-universal-prefix-v1'
     k=c['degree'];rawgens=perms(c['generators'],k)
     U=PermGroup(rawgens,k)
     require(U.order==c['order'],'group order mismatch')
@@ -72,7 +72,7 @@ def main():
     a=p.parse_args();rows=[];residual=[]
     for line in a.certificate.read_text().splitlines():
         c=json.loads(line)
-        if c.get('format')=='f2-universal-residual-v1':
+        if c.get('format')=='degree24-universal-residual-v1':
             residual.append([c['degree'],c['index']]);continue
         rows.append(verify_prefix(c))
     receipt={'status':'PASS_FOR_CERTIFIED_ROWS','universal_rows':rows,'uncertified_residual_actions':residual,

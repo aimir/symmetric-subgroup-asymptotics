@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Full F2 replay: catalog coverage, actual groups, all normal quotients."""
+"""Checks the chains for small blocks in degree at most 24: catalogue coverage, actual groups, all normal quotients."""
 import argparse,hashlib,json,subprocess,sys,tempfile,time
 from fractions import Fraction
 from pathlib import Path
@@ -18,12 +18,12 @@ def main():
     manifest_path=ROOT/'coverage/selected_actions.json'
     coverage_path=ROOT/'coverage/full_coverage_receipt.json'
     coverage=json.loads(coverage_path.read_text());manifest=json.loads(manifest_path.read_text())
-    assert coverage['status']=='PASS' and coverage['full_f2_catalog_coverage']
+    assert coverage['status']=='PASS' and coverage['full_catalog_coverage']
     assert manifest['full_catalog'] and digest(manifest_path)==coverage['selected_manifest']['sha256']
     catalog_files=[ROOT/x['path'] for x in coverage['catalog_inputs']]
     for info,path in zip(coverage['catalog_inputs'],catalog_files):assert digest(path)==info['sha256']
     # Re-establish coverage rather than accepting a PASS flag as a proof premise.
-    with tempfile.TemporaryDirectory(prefix='f2-final-coverage-') as directory:
+    with tempfile.TemporaryDirectory(prefix='degree24-coverage-') as directory:
         selected=Path(directory)/'selected.json';receipt=Path(directory)/'receipt.json'
         subprocess.run([sys.executable,str(ROOT/'coverage/verify_catalog.py'),
                         *map(str,catalog_files),'--receipt',str(receipt),'--selected',str(selected)],check=True)
@@ -35,17 +35,17 @@ def main():
         for line in path.read_text().splitlines():
             row=json.loads(line);key=(row['degree'],row['index'])
             assert key in expected and key not in candidates and key not in pending
-            if row['format']=='f2-universal-residual-v1':pending.add(key)
+            if row['format']=='degree24-universal-residual-v1':pending.add(key)
             else:
-                assert row['format']=='f2-universal-prefix-v1';candidates[key]=row
+                assert row['format']=='degree24-universal-prefix-v1';candidates[key]=row
     assert set(candidates)|pending==set(expected)
     for path in sorted((ROOT/'chains/enhanced').glob('*.jsonl')):
         inputs[str(path.relative_to(ROOT))]=digest(path)
         for line in path.read_text().splitlines():
             row=json.loads(line);key=(row['degree'],row['index'])
             assert key in pending
-            if row['format']=='f2-universal-prefix-v1':candidates[key]=row;pending.remove(key)
-            else:assert row['format']=='f2-universal-residual-v1'
+            if row['format']=='degree24-universal-prefix-v1':candidates[key]=row;pending.remove(key)
+            else:assert row['format']=='degree24-universal-residual-v1'
     residuals={}
     for path in sorted((ROOT/'chains/residuals').glob('*.json')):
         row=json.loads(path.read_text());key=(row['degree'],row['index'])
@@ -67,7 +67,7 @@ def main():
     assert sorted(exceptions)==sorted([[6,9,1,1],[6,10,1,1],[9,18,1,2],[9,22,1,2],[9,24,1,2],[9,24,3,2]])
     sources=[Path(__file__),ROOT/'coverage/verify_catalog.py',ROOT/'coverage/perm_verify.py',
         ROOT/'module/verify_module.py',ROOT/'chains/verify_prefix.py',ROOT/'chains/verify_residual.py',ROOT/'chains/small_normals.py']
-    receipt={'status':'PASS_FULL_F2_SELECTED_MINIMAL_BLOCK_SCOPE','selected_actions':len(expected),
+    receipt={'status':'PASS_SELECTED_MINIMAL_BLOCK_SCOPE','selected_actions':len(expected),
        'catalog_rows':coverage['verified_rows'],'universal_prefix_actions':len(candidates),
        'explicit_normal_actions':len(residuals),'explicit_normal_quotients':total_normal,
        'cyclic_dual_exceptions':sorted(exceptions),'results':results,

@@ -9,7 +9,7 @@ from perm_verify import PermGroup
 from verify_prefix import verify_prefix,perms
 
 def verify_residual(c):
-    assert c['format']=='f2-residual-action-v1'
+    assert c['format']=='degree24-residual-action-v1'
     k=c['degree'];gens=perms(c['generators'],k)
     table=SmallPermutationGroup(gens,k,ordercap=2000)
     assert table.order==c['order']
@@ -17,11 +17,11 @@ def verify_residual(c):
     normals=set(table.normal_subgroups());seen=set();checks=[]
     for row in c['rows']:
         assert row['degree']==k and row['index']==c['index']
-        if row['format']=='f2-normal-prefix-v1':
+        if row['format']=='degree24-normal-prefix-v1':
             assert PermGroup(perms(row['generators'],k),k).equal_group(U)
             kernel=table.subgroup_mask(perms(row['start_kernel_generators'],k))
             result=verify_prefix(row)
-        elif row['format']=='f2-cyclic-dual-v1':
+        elif row['format']=='degree24-cyclic-dual-v1':
             assert PermGroup(row['ambient_generators'],k).equal_group(U)
             assert row['degree_budget']==k
             kernel=table.subgroup_mask(row['kernel_generators'])

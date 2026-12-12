@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independently verify an F3 arithmetic certificate, using integers only.
+"""Independently verify the arithmetic certificate for the small affine blocks, using integers only.
 
 This program does not import the producer. The paper supplies the local
 profiles and induced-module bounds; this consumer checks their finite uses.
@@ -75,7 +75,7 @@ def verify(data):
     ells = {d for d in range(2, 46081) if 46080 % d == 0}
     require(len(ells) == 65, "divisor scope")
     seen, failures = set(), set()
-    counts = {"ordinary": 0, "typical": 0, "F2": 0}
+    counts = {"ordinary": 0, "typical": 0, "degree24_blocks": 0}
     typical_ells = []
     for row in data["finite"]:
         name, ell = row["name"], row["ell"]
@@ -96,17 +96,17 @@ def verify(data):
                 "incorrect recorded margin")
         kind = row["kind"]
         expected_kind = ("ordinary" if ordinary >= Q(u * ell, 4096)
-                         else "typical" if typical > 0 else "F2")
+                         else "typical" if typical > 0 else "degree24_blocks")
         require(kind == expected_kind, "incorrect row classification")
         counts[kind] += 1
         if kind == "typical":
             typical_ells.append(ell)
-        elif kind == "F2":
+        elif kind == "degree24_blocks":
             failures.add((name, ell))
     require(seen == {(name, ell) for name in EXPECTED for ell in ells} - {("C2", 2)},
             "incomplete finite scope")
     require(failures == RESIDUAL, "incorrect residual list")
-    require(counts == {"ordinary": 511, "typical": 63, "F2": 10}, "case counts")
+    require(counts == {"ordinary": 511, "typical": 63, "degree24_blocks": 10}, "case counts")
     require(max(typical_ells) == 3072, "typical block-count bound")
 
     divisors = (2048, 27, 25, 7, 11)
