@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.GrowingComparatorPadding
+module
+
+public import SymmetricSubgroupAsymptotics.GrowingComparatorPadding
+
+@[expose] public section
 
 /-!
 # Cold aggregation for a growing comparator menu
@@ -11,6 +15,7 @@ kept inside the weighted sum.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

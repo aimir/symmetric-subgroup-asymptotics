@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.SmallFourPointOrdinaryGenerators
 classes has at most top-rank plus two linear generators and floor(t/2)
 translation generators. In particular four blocks cost at most six. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite

@@ -5,6 +5,7 @@ entry. Equal entries give equal partner images; the ratio then fixes
 the first hyperbolic pair and has trivial tail. Checked first-pair
 faithfulness proves equality. This includes tail rank zero. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -34,7 +35,7 @@ theorem partner_image_of_zero_column (r : ℕ) (g : pointStabilizer K r)
       using hn
   · have ht := congrFun hg i
     change (g.val.val : Mat K (r+1)) (tailIndex r i) (Sum.inr 0) = 0 at ht
-    cases i <;> simpa [Matrix.col_apply, tailIndex, Pi.single_apply] using ht
+    cases i <;> simpa [Matrix.col_apply, tailIndex, Pi.single_apply] using! ht
 
 private theorem kernel_layers (r : ℕ) (g : (pointAffineHom K r).ker) :
     partnerColumn K r (g.val.val.val : Mat K (r+1)) = 0 ∧

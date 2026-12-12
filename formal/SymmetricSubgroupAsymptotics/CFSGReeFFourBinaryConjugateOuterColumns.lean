@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourDerivedPositiveFourProbes
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedPrefixMatrices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourDerivedPositiveFourProbes
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedPrefixMatrices
+
+@[expose] public section
 
 /-! Selected literal row/column of the ACTUAL yxy^-1 word matrix.
 Only two 26-entry products of already checked flat matrices are reduced.
 The inverse middle word is handled by actual original-word cancellation,
 not by a new full matrix table or a recognition assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryConjugateOuterColumns
@@ -75,7 +80,7 @@ theorem conjugate_outer_column_two : ∀i : Fin 26,
   have hY : (Y).mulVec (Pi.single 2 1)=Pi.single 2 1 := by
     funext i
     simpa only [Matrix.mulVec_single_one,Matrix.col_apply,Pi.single_apply,eq_comm]
-      using middle_column_two i
+      using! middle_column_two i
   have hD : reverseMiddleMatrix.mulVec (Pi.single 2 1)=Pi.single 2 1 := by
     calc
       reverseMiddleMatrix.mulVec (Pi.single 2 1)=

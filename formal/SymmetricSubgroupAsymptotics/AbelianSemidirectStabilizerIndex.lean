@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergIndex
-import Mathlib.GroupTheory.SemidirectProduct
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergIndex
+public import Mathlib.GroupTheory.SemidirectProduct
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! The actual kernel preimage of a subgroup of an abelian semidirect
 product is preserved by that same subgroup's actual projected image.
 Its index has the exact kernel/projection factorization. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

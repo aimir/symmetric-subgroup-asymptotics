@@ -2,6 +2,7 @@ import SymmetricSubgroupAsymptotics.KleinParitySignedBinaryTop
 import SymmetricSubgroupAsymptotics.FiniteGeneratorWord
 import SymmetricSubgroupAsymptotics.TwoAxisAbelianizationCover
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Row246Signed32WordCertificate
 open KleinParitySignedBinaryTop

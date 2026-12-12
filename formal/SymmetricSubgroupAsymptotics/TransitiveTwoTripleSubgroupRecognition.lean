@@ -7,6 +7,7 @@ receives an axes, quarter-turn, or full-wreath structural chart. Offset
 lifts and correlated ternary kernels are retained in the actual pullback.
 No normal-generator conclusion is a recognition input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Pointwise
 namespace SymmetricSubgroupAsymptotics.TransitiveTwoTripleSubgroupRecognition
@@ -42,7 +43,7 @@ def chart (P : Subgroup (Equiv.Perm (Fin 6))) [MulAction.IsPretransitive P (Fin 
       have hkH : k ∈ H := by change SixPairLocalWreathSocles.literalAction k ∈ P; rwa [hk]
       have hu := haxes (show upper k ∈ U from ⟨k,hkH,rfl⟩)
       exact ⟨axesWitness k,(axes_cover k hu).trans hk⟩
-    exact ⟨.axes 1 (by simpa using hP)⟩
+    exact ⟨.axes 1 (by simpa using! hP)⟩
   · have hP : P ≤ SixPointTernaryQuarterTurnNormalGenerators.literalAction.range := by
       intro p hp
       obtain ⟨k,hk⟩ := hle hp
@@ -53,12 +54,12 @@ def chart (P : Subgroup (Equiv.Perm (Fin 6))) [MulAction.IsPretransitive P (Fin 
       rw [quarter_cover g (hquarter (show upper g ∈ U from ⟨g,hgH,rfl⟩))]
       exact hgH
     rcases quarter_swap g hgswap with hq | hq
-    · exact ⟨.quarter 1 (by simpa using hP) (quarterWitness g) (by simpa using hqmem) hq⟩
-    · refine ⟨.quarter 1 (by simpa using hP) (quarterWitness g)⁻¹ ?_ ?_⟩
+    · exact ⟨.quarter 1 (by simpa using! hP) (quarterWitness g) (by simpa using! hqmem) hq⟩
+    · refine ⟨.quarter 1 (by simpa using! hP) (quarterWitness g)⁻¹ ?_ ?_⟩
       · have hconj : MulAut.conj (1 : Equiv.Perm (Fin 6)) = 1 := by
           ext p
           simp [MulAut.conj_apply]
-        simpa only [map_inv, hconj, one_smul] using P.inv_mem hqmem
+        simpa only [map_inv, hconj, one_smul] using! P.inv_mem hqmem
       · simpa only [SemidirectProduct.inv_right,hq,inv_inv]
   · have hU : ∀ u : Upper, ∃ k : Model, k ∈ H ∧ upper k = u := by
       intro u
@@ -71,6 +72,6 @@ def chart (P : Subgroup (Equiv.Perm (Fin 6))) [MulAction.IsPretransitive P (Fin 
       rintro _ ⟨k,rfl⟩
       have hk : k ∈ H := by rw [hH]; exact Subgroup.mem_top _
       exact hk
-    exact ⟨.fullWreath 1 (by simpa using hP)⟩
+    exact ⟨.fullWreath 1 (by simpa using! hP)⟩
 
 end SymmetricSubgroupAsymptotics.TransitiveTwoTripleSubgroupRecognition

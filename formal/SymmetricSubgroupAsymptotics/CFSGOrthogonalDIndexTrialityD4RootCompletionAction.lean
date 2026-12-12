@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NeighborCoordinateAxes
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NeighborCoordinateAxes
+
+@[expose] public section
 
 /-! The actual root stabilizer transports global root completions
 through its actual original-neighbour action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

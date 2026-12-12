@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.BinaryPairRankTwoTranslationChart
-import SymmetricSubgroupAsymptotics.BinaryAdditiveChartParity
-import SymmetricSubgroupAsymptotics.BinarySwapCocycleFirstZero
-import SymmetricSubgroupAsymptotics.BinaryPairParityAction
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairRankTwoTranslationChart
+public import SymmetricSubgroupAsymptotics.BinaryAdditiveChartParity
+public import SymmetricSubgroupAsymptotics.BinarySwapCocycleFirstZero
+public import SymmetricSubgroupAsymptotics.BinaryPairParityAction
+
+@[expose] public section
 
 /-! Zero first parity gives zero full original restricted parity.
 
@@ -13,6 +17,7 @@ cocycle to vanish. The checked original-point conjugation then applies.
 No normal containment or carrier identification is asserted here.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Pointwise
 

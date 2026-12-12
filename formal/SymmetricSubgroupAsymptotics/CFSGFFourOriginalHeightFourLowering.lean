@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightFourRaising
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightFourRaising
+
+@[expose] public section
 
 /-! All opposite simple lowerings on the three displayed original
 height-four paths. Their values lie in the height-three source family
@@ -27,7 +31,7 @@ theorem opposite_ten (neg:Bool) (i:Fin 4) :
   have h:=opposite_raising A neg 3 i (rootVectors neg 8).val
     (simpleWeight i 8:ℚ) (rootVectors_weight neg i 8)
   rw [opposite_eight,weight_eight] at h
-  fin_cases i
+  fin_cases i <;> simp only [Fin.reduceFinMk, Matrix.cons_val]
   · change ⁅oppositeVector A neg 0,⁅rootVector A neg 3,(rootVectors neg 8).val⁆⁆=
       0+⁅rootVector A neg 3,(0:L)⁆ at h
     simpa only [lie_zero,zero_add] using h
@@ -49,7 +53,7 @@ theorem opposite_eleven (neg:Bool) (i:Fin 4) :
     (simpleWeight i 9:ℚ) (rootVectors_weight neg i 9)
   rw [opposite_nine,weight_nine] at h
   have h6:⁅rootVector A neg 3,(rootVectors neg 6).val⁆=0:=raising_six neg 3
-  fin_cases i
+  fin_cases i <;> simp only [Fin.reduceFinMk, Matrix.cons_val]
   · change ⁅oppositeVector A neg 0,⁅rootVector A neg 3,(rootVectors neg 9).val⁆⁆=
       0+⁅rootVector A neg 3,-(rootVectors neg 5).val⁆ at h
     simpa only [zero_add,lie_neg,←path_seven] using h
@@ -72,7 +76,7 @@ theorem opposite_twelve (neg:Bool) (i:Fin 4) :
   rw [opposite_eight,weight_eight] at h
   have h5:⁅rootVector A neg 0,(rootVectors neg 5).val⁆= -(rootVectors neg 9).val:=
     raising_five neg 0
-  fin_cases i
+  fin_cases i <;> simp only [Fin.reduceFinMk, Matrix.cons_val]
   · change ⁅oppositeVector A neg 0,⁅rootVector A neg 0,(rootVectors neg 8).val⁆⁆=
       -((-2:ℚ) • (rootVectors neg 8).val)+⁅rootVector A neg 0,(0:L)⁆ at h
     simpa only [lie_zero,add_zero,neg_smul,neg_neg] using h

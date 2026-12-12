@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryActionTransport
-import SymmetricSubgroupAsymptotics.CFSGTwistedAFixedLiftPullback
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryActionTransport
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAFixedLiftPullback
+
+@[expose] public section
 
 /-! Faithful actual fixed-action pullbacks in all ranks, and exact
 transport of ORIGINAL upper-normalizer conjugation to the literal

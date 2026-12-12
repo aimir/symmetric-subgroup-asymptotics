@@ -1,4 +1,9 @@
-import SymmetricSubgroupAsymptotics.SaddleEstimates
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import SymmetricSubgroupAsymptotics.SaddleEstimates
+
+@[expose] public section
 
 /-!
 # First corrections for the exact positive saddle
@@ -8,6 +13,7 @@ explicit multiple of the inverse square of its leading fourth-root scale.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 

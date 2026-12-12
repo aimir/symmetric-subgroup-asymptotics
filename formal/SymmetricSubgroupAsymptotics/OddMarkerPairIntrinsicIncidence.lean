@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.OddMarkerPairProfileUnion
-import SymmetricSubgroupAsymptotics.BinaryDuplicatePairIntrinsicIncidence
-import SymmetricSubgroupAsymptotics.BinaryPairMomentNormalized
-import SymmetricSubgroupAsymptotics.MarkerZeroDefect
+module
+
+public import SymmetricSubgroupAsymptotics.OddMarkerPairProfileUnion
+public import SymmetricSubgroupAsymptotics.BinaryDuplicatePairIntrinsicIncidence
+public import SymmetricSubgroupAsymptotics.BinaryPairMomentNormalized
+public import SymmetricSubgroupAsymptotics.MarkerZeroDefect
+
+@[expose] public section
 
 /-!
 # Intrinsic natural-marker incidence
@@ -14,6 +18,7 @@ zero-defect branch with one third of the intrinsic pair-orbit moment.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 attribute [local instance] Fintype.ofFinite
@@ -187,7 +192,7 @@ def intrinsicToTargetMarked (N : ℕ) :
         H.val = (targetOfMarked N ⟨H,s⟩).val := (targetOfMarked_val N ⟨H,s⟩).symm
         _ = (targetOfMarked N ⟨K,t⟩).val := congrArg Subtype.val hp.1
         _ = K.val := targetOfMarked_val N ⟨K,t⟩
-    exact Sigma.ext hHK (by simpa only [targetOfMarked_val] using hp.2)
+    exact Sigma.ext hHK (by simpa only [targetOfMarked_val,id_eq] using hp.2)
 
 theorem target_isNoncritical (N : ℕ) (H : TargetFamily N) :
     IsFixedPointFreeBinary H.val ∧ ¬ IsEvenCriticalSubgroup N H.val := by

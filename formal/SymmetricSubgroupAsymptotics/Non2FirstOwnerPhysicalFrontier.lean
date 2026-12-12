@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2GrowingPhysicalFrontier
-import SymmetricSubgroupAsymptotics.OrdinaryFirstOwnerFiniteMenu
+module
+
+public import SymmetricSubgroupAsymptotics.Non2GrowingPhysicalFrontier
+public import SymmetricSubgroupAsymptotics.OrdinaryFirstOwnerFiniteMenu
+
+@[expose] public section
 
 /-!
 # First-owner assembly for the general non-2 frontier
@@ -12,6 +16,7 @@ without charging any original subgroup twice.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped Classical

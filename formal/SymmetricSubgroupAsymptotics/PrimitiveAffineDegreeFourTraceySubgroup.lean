@@ -153,7 +153,7 @@ theorem degreeFourTracey_orbit_card_two_le
             o.out = o.out := by
       simpa only [zN, N, degreeFourTraceyDerangement,
         Subgroup.smul_def, initialState, ambientEmbedding,
-        ActualBlockWreathEmbedding.embedding] using hfix
+        ActualBlockWreathEmbedding.embedding] using! hfix
     rw [degreeFourAmbientDerangement_top block hTraceyPerm hs] at hfix'
     have hmem : o.out ∈ MulAction.fixedBy block.Points
         (degreeFourTopDerangement block hs) := hfix'
@@ -178,7 +178,7 @@ abelian binary translation intersection by the abelian correlated ternary
 core. -/
 theorem degreeFourTernaryPreimage_isSolvable
     (hr : Nat.card block.Fibre = 4) :
-    IsSolvable (degreeFourTernaryPreimage block P) := by
+    Group.IsSolvable (degreeFourTernaryPreimage block P) := by
   let E0 := E block P
   let B := degreeFourTernaryPreimage block P
   let D0 := degreeFourTernaryCore block P
@@ -193,9 +193,9 @@ theorem degreeFourTernaryPreimage_isSolvable
       exact ⟨b.1, b.2, rfl⟩⟩
     map_one' := by ext; simp [q]
     map_mul' := by intro x y; ext; simp [q] }
-  letI : IsSolvable E0 := isSolvable_of_comm (fun x y ↦
+  letI : Group.IsSolvable E0 := Group.isSolvable_of_comm (fun x y ↦
     (degreeFive_translation_commute block P x y).eq)
-  letI : IsSolvable D0 := isSolvable_of_comm (fun x y ↦
+  letI : Group.IsSolvable D0 := Group.isSolvable_of_comm (fun x y ↦
     (degreeFourTernaryCore_commute block P hr x y).eq)
   apply solvable_of_ker_le_range f g
   intro b hb
@@ -219,11 +219,11 @@ theorem degreeFourTraceySubgroup_isSolvable
     (hTraceyPerm : TraceyPermutationGeneratorInput)
     (hr : Nat.card block.Fibre = 4)
     (hs : 2 ≤ Nat.card block.Points) :
-    IsSolvable (degreeFourTraceySubgroup block P hTraceyPerm hs) := by
+    Group.IsSolvable (degreeFourTraceySubgroup block P hTraceyPerm hs) := by
   let N := degreeFourTraceySubgroup block P hTraceyPerm hs
   let B := degreeFourTernaryPreimage block P
   let BN := degreeFourTraceyCoreSubgroup block P hTraceyPerm hs
-  letI : IsSolvable B := degreeFourTernaryPreimage_isSolvable block P hr
+  letI : Group.IsSolvable B := degreeFourTernaryPreimage_isSolvable block P hr
   let toB : BN →* B := {
     toFun := fun b ↦ ⟨b.1.1, b.2⟩
     map_one' := by ext; rfl
@@ -233,7 +233,7 @@ theorem degreeFourTraceySubgroup_isSolvable
     apply Subtype.ext
     apply Subtype.ext
     exact congrArg (fun z : B ↦ (z.1 : preE7NonPairAction w U)) hxy
-  letI : IsSolvable BN := solvable_of_solvable_injective htoB
+  letI : Group.IsSolvable BN := solvable_of_solvable_injective htoB
   letI : (degreeFourTraceyCoreSubgroup
       block P hTraceyPerm hs).Normal :=
     Subgroup.normal_subgroupOf
@@ -242,7 +242,7 @@ theorem degreeFourTraceySubgroup_isSolvable
   letI : IsCyclic Q :=
     degreeFourTracey_quotient_core_isCyclic block P hTraceyPerm hs
   letI : CommGroup Q := IsCyclic.commGroup
-  letI : IsSolvable Q := CommGroup.isSolvable
+  letI : Group.IsSolvable Q := inferInstance
   apply solvable_of_ker_le_range
     (degreeFourTraceyCoreSubgroup block P hTraceyPerm hs).subtype
     (QuotientGroup.mk'
@@ -289,7 +289,7 @@ theorem degreeFourTraceyTranslation_card_two_pow
   apply Subtype.ext
   apply Subtype.ext
   change (e.1.1 : preE7NonPairAction w U) ^ 2 = 1
-  simpa using congrArg
+  simpa using! congrArg
     (fun x : E block P ↦ (x : preE7NonPairAction w U))
     (degreeFour_translation_pow_two block P hr ⟨e.1.1, e.2⟩)
 
@@ -318,7 +318,7 @@ theorem degreeFourTraceyOddLayer_card_eq_core
       exact Subgroup.relIndex_subgroupOf (H := E0) (K := B)
         (L := N) le_sup_left
     _ = Nat.card (B.map (QuotientGroup.mk' E0)) := by
-      simpa only [QuotientGroup.ker_mk'] using
+      simpa only [QuotientGroup.ker_mk'] using!
         (Subgroup.relIndex_ker B (QuotientGroup.mk' E0))
     _ = Nat.card (degreeFourTernaryCore block P) := by
       rw [degreeFour_ternaryPreimage_map_eq_core block P]

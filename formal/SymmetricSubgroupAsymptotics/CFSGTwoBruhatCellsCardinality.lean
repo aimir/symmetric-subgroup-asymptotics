@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGCentralTwistedProductCoordinates
-import Mathlib.Algebra.Group.Subgroup.Finite
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCentralTwistedProductCoordinates
+public import Mathlib.Algebra.Group.Subgroup.Finite
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-! Two actual disjoint cells give a subgroup-order lower bound. The
 shifted cell retains its actual opposed inversion subgroup; no BN-pair
 or group order formula is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwoBruhatCellsCardinality
@@ -52,7 +57,7 @@ theorem card_mul_one_add_le [Finite G] (B V X P : Subgroup G) (w : G)
     exact twoCellValue_injective B V X w hXB hBV hw hX
       (congrArg (fun z : P=>z.val) he)
   have hc := Nat.card_le_card_of_injective f hf
-  simpa only [Nat.card_sum,Nat.card_prod,mul_add,mul_one] using hc
+  simpa only [Nat.card_sum,Nat.card_prod,mul_add,mul_one] using! hc
 
 theorem word_not_mem_of_nontrivial_inversion (B U V X : Subgroup G) (w : G)
     (hB : B≤Subgroup.normalizer (U : Set G)) (hXU : X≤U) (hUV : Disjoint U V)

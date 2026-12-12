@@ -47,12 +47,12 @@ def complementEquiv20 : alternatingGroup (Fin 7) ≃* R20 :=
 theorem card11 : Nat.card R11=20160 := by
   calc
     Nat.card R11=Nat.card (alternatingGroup (Fin 8)) := Nat.card_congr complementEquiv11.symm.toEquiv
-    _=20160 := by simpa only [Nat.card_fin] using (nat_card_alternatingGroup (α := Fin 8))
+    _=20160 := by simpa only [Nat.card_fin] using! (nat_card_alternatingGroup (α := Fin 8))
 
 theorem card20 : Nat.card R20=2520 := by
   calc
     Nat.card R20=Nat.card (alternatingGroup (Fin 7)) := Nat.card_congr complementEquiv20.symm.toEquiv
-    _=2520 := by simpa only [Nat.card_fin] using (nat_card_alternatingGroup (α := Fin 7))
+    _=2520 := by simpa only [Nat.card_fin] using! (nat_card_alternatingGroup (α := Fin 7))
 
 theorem chief11 (s : ActualChiefSeries R11) : actualChiefSeriesAbelianLength s ≤ 0 :=
   alternating_equiv_chief_bound 8 (by decide) complementEquiv11.symm s

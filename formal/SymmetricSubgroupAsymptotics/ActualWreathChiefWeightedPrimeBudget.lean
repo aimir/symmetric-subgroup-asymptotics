@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.ActualWreathChiefPrimeMultiplicityBudget
-import Mathlib.Data.Finsupp.Order
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathChiefPrimeMultiplicityBudget
+public import Mathlib.Data.Finsupp.Order
+
+@[expose] public section
 
 /-! A real weighted prime-multiplicity budget on the SAME actual chief
 trace. Weights bound the actual per-characteristic elementary capacities;
@@ -7,6 +11,7 @@ their lower bound one also pays genuine nonabelian internal-factor ranks.
 The generic capacity hypothesis is not an ordinary-generator or aggregate
 assumption. Concrete divisor/induced-bound weights are installed separately. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.ActualWreathChiefWeightedPrimeBudget
@@ -60,7 +65,7 @@ theorem cardFactors_le_weightedOrder (weight : ℕ → ℝ) (hw : ∀ p, 1 ≤ w
   rw [Finsupp.sum,Finsupp.sum]
   apply Finset.sum_le_sum
   intro p _
-  simpa only [mul_one] using
+  simpa only [mul_one] using!
     mul_le_mul_of_nonneg_left (hw p) (show (0 : ℝ) ≤ M.factorization p by positivity)
 
 theorem genRank_le_weightedOrder (weight : ℕ → ℝ) (hw : ∀ p, 1 ≤ weight p)
@@ -83,11 +88,11 @@ theorem cost_le_weightedOrder {i : I} {S : ActualWreathCompressionState Q I} {n 
   have hw0 : ∀ p, 0 ≤ weight p := fun p => le_trans (by norm_num) (hw p)
   induction h with
   | terminal S hD =>
-      simpa only [Nat.cast_zero] using weightedOrder_nonneg weight hw0 (Nat.card S.D)
+      simpa only [Nat.cast_zero] using! weightedOrder_nonneg weight hw0 (Nat.card S.D)
   | vanishing S D' phi hphi hmin hz n next ih =>
       exact ih.trans (weightedOrder_mono_of_dvd weight hw0
         (Nat.card_pos (α := D')).ne' (Nat.card_pos (α := S.D)).ne'
-        (Subgroup.card_dvd_of_surjective phi hphi))
+        (Subgroup.card_dvd_of_surjective (f := phi) hphi))
   | elementary S D' phi hphi hmin C n next ih =>
       have hc := hcap (actualCharge S phi C i hI)
       change (ActualWreathElementaryOrdinaryStep.layerCapacity S phi C i : ℝ) ≤
@@ -102,7 +107,7 @@ theorem cost_le_weightedOrder {i : I} {S : ActualWreathCompressionState Q I} {n 
       rw [←weightedOrder_mul weight (Nat.card_pos (α := phi.ker)).ne'
         (Nat.card_pos (α := D')).ne',
         ActualWreathChiefHalfOrderBudget.card_kernel_mul_card_of_surjective phi hphi] at hh
-      simpa only [Nat.cast_add] using hh
+      simpa only [Nat.cast_add] using! hh
   | nonabelian S D' phi hphi hmin hnc hne C j n next ih =>
       have hc := factor_genRank_le_local_cardFactors S.rho phi S.rho_injective C j
       have hcR : (MarkedC4.genRank (C.factor j) : ℝ) ≤
@@ -113,7 +118,7 @@ theorem cost_le_weightedOrder {i : I} {S : ActualWreathCompressionState Q I} {n 
       rw [←weightedOrder_mul weight (Nat.card_pos (α := phi.ker)).ne'
         (Nat.card_pos (α := D')).ne',
         ActualWreathChiefHalfOrderBudget.card_kernel_mul_card_of_surjective phi hphi] at hh
-      simpa only [Nat.cast_add] using hh
+      simpa only [Nat.cast_add] using! hh
 
 theorem exists_weightedOrder_bound (S : ActualWreathCompressionState Q I)
     (i : I) (hI : 2 ≤ Fintype.card I) (weight : ℕ → ℝ) (hw : ∀ p, 1 ≤ weight p)

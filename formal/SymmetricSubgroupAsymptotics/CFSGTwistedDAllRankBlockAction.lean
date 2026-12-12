@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankBlockMembership
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankBlockMembership
+
+@[expose] public section
 
 /-! The actual all-rank retained block action is scalar extension on
 its literal smaller split-D coordinates, fixing the last pair. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryMatrices
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryMatrices
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! One literal upper-unitriangular word of order four in GL5(F2).
 Only its selected matrix entries are reduced; the group is not enumerated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 set_option maxHeartbeats 1000000
 noncomputable section
@@ -39,7 +44,7 @@ theorem square_ne_one : element^2≠1 := by
 theorem order_four : orderOf element=4 := by
   apply orderOf_eq_of_pow_and_pow_div_prime (by decide) fourth_power
   intro p hp hpd
-  have hd : p∣2 := hp.dvd_of_dvd_pow (show p∣2^2 by simpa using hpd)
+  have hd : p∣2 := hp.dvd_of_dvd_pow (show p∣2^2 by simpa using! hpd)
   have hp2 : p=2 := (Nat.prime_dvd_prime_iff_eq hp (by decide : Nat.Prime 2)).mp hd
   subst p
   exact square_ne_one

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.ChebyshevThreeQuarterLogBound
-import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+module
+
+public import SymmetricSubgroupAsymptotics.ChebyshevThreeQuarterLogBound
+public import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+
+@[expose] public section
 
 /-! A quadratic complementary entropy with coefficient1/3. The existing
 proved linear Chebyshev estimate pays every v>=13; the thirteen smaller
 integers use only (lcm(1,...,v))^3 <=2^(v^2). This is scalar arithmetic,
 not a group/action census or a new published input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TraceyQuadraticLcmEntropy
 
@@ -24,7 +29,7 @@ theorem log_lcmUpto_le_third_square (v : ℕ) :
   · have hc : (Nat.lcmUpto v)^3 ≤ 2^(v^2) := small_lcm_cube ⟨v,by omega⟩
     have hh := IntegerLogSquareRootCeilingCertificate.log_upper (Nat.lcmUpto v) 3 (v^2)
       (Nat.lcmUpto_pos v) (by decide) hc
-    simpa only [Nat.cast_pow,Nat.cast_ofNat] using hh
+    simpa only [Nat.cast_pow,Nat.cast_ofNat] using! hh
 
 theorem log_budget (p s v : ℕ) (hp : 1 ≤ p) (hs : s ≠ 0) (hv : 1 ≤ v)
     (hpower : ∀ q ∈ s.primeFactors, q ≠ p → q^s.factorization q ≤ v) :
@@ -40,7 +45,7 @@ theorem log_budget (p s v : ℕ) (hp : 1 ≤ p) (hs : s ≠ 0) (hv : 1 ≤ v)
   have hlogp := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2) hpR hpboundR
   have hlogp' : Real.logb 2 (p : ℝ) ≤ ((p-1 : ℕ) : ℝ) := by
     simpa only [Real.logb_pow,Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),mul_one]
-      using hlogp
+      using! hlogp
   have hsR : (0 : ℝ) < s := by exact_mod_cast Nat.pos_of_ne_zero hs
   have hvR : (0 : ℝ) < Nat.lcmUpto v := by exact_mod_cast Nat.lcmUpto_pos v
   calc

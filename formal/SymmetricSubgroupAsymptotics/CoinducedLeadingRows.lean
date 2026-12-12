@@ -75,7 +75,7 @@ theorem twist_leading
   let g : G := (T a)⁻¹*((l : H) : G)*T a
   have hl : ((l : H) : G)∈H.normalCore := hL ⟨l,l.property,rfl⟩
   have hg : g∈H.normalCore := by
-    simpa only [g,inv_inv] using
+    simpa only [g,inv_inv] using!
       (inferInstance : H.normalCore.Normal).conj_mem _ hl (T a)⁻¹
   have htarget : rows H rho T ((Representation.coind H.subtype rho) g f) a=
       rho (l : H) (rows H rho T f a) := by

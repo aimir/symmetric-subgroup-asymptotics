@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4VerticalHallBase
 /-! Correct zero-degree base for the actual recursive physical family.
 The enlarged family retains vertical markers, so P(r) is divided ONCE. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualFullPhysicalWordZero
 open ActualFullPhysicalWordPeel
@@ -37,6 +38,6 @@ theorem normalized_zero_le (F : Fin 0 → Type) [∀ i,Group (F i)] (r : ℕ) :
   have hp : 0<VerticalHallBase.polynomial r := lt_of_lt_of_le (by norm_num : (0 : ℝ)<1)
     (VerticalHallBase.polynomial_one_le r)
   apply (div_le_iff₀ hp).mpr
-  simpa only [mul_comm] using zero_marked_le F r
+  simpa only [mul_comm] using! zero_marked_le F r
 
 end SymmetricSubgroupAsymptotics.MarkedC4.ActualFullPhysicalWordZero

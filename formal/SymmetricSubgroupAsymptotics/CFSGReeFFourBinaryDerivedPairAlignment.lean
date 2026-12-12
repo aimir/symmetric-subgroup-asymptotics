@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.NormalSylowAmbientPairAlignment
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOppositePosition
-import SymmetricSubgroupAsymptotics.CFSGReeFFourAllParameterDerivedPositive
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveSylow
+module
+
+public import SymmetricSubgroupAsymptotics.NormalSylowAmbientPairAlignment
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOppositePosition
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourAllParameterDerivedPositive
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveSylow
+
+@[expose] public section
 
 /-! Every disjoint ordered binary DERIVED Sylow pair is aligned by actual
 FULL fixed-group conjugation. The pair is lifted to ambient Sylows, never
@@ -9,6 +13,7 @@ an automorphism. The aligning g is retained in G and is not asserted in D.
 All standard positive/opposite groups are the literal previously checked
 subgroups; there is no form/group recognition or Out estimate hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Pointwise
@@ -27,6 +32,11 @@ private instance fixedFinite (m : ℕ) : Finite (originalModelFixed m) :=
 def ambientNegativeSylow (m : ℕ) : Sylow 2 (originalModelFixed m) :=
   (fixedPositiveSylow m).mapSurjective
     (f := (MulAut.conj (oppositionFixed m)).toMonoidHom) (MulAut.conj (oppositionFixed m)).surjective
+
+local instance fixedMulOneClass : MulOneClass (originalModelFixed 0) :=
+  (inferInstance : Group (originalModelFixed 0)).toDivInvMonoid.toMonoid.toMulOneClass
+local instance derivedMulOneClass : MulOneClass (commutator (originalModelFixed 0)) :=
+  (inferInstance : Group (commutator (originalModelFixed 0))).toDivInvMonoid.toMonoid.toMulOneClass
 
 theorem ambientNegativeSylow_coe (m : ℕ) :
     (ambientNegativeSylow m : Subgroup (originalModelFixed m)) = fixedNegative m := by
@@ -70,12 +80,12 @@ theorem ambient_pair_alignment (R S : Sylow 2 (originalModelFixed 0))
   obtain ⟨g, hgR, hgS⟩ := exists_conj_pair (fixedPositiveSylow 0) (ambientNegativeSylow 0) R S hc
     (fun a ha => by
       have hpos : fixedPositive 0 ⊓ (fixedPositive 0).map (MulAut.conj a).toMonoidHom = ⊥ := by
-        simpa only [fixedPositiveSylow_coe] using ha
+        simpa only [fixedPositiveSylow_coe] using! ha
       obtain ⟨b, hb, he⟩ := fixed_opposite_conjugate_by_positive 0 a hpos
       have hbs : b ∈ (fixedPositiveSylow 0 : Subgroup (originalModelFixed 0)) := by
-        simpa only [fixedPositiveSylow_coe] using hb
+        simpa only [fixedPositiveSylow_coe] using! hb
       refine ⟨b, (fixedPositiveSylow 0 : Subgroup (originalModelFixed 0)).le_normalizer hbs, ?_⟩
-      simpa only [fixedPositiveSylow_coe, ambientNegativeSylow_coe] using he)
+      simpa only [fixedPositiveSylow_coe, ambientNegativeSylow_coe] using! he)
   refine ⟨g, ?_, ?_⟩
   · exact (congrArg (fun T : Sylow 2 (originalModelFixed 0) => (T : Subgroup (originalModelFixed 0))) hgR).trans
       (fixedPositiveSylow_coe 0)

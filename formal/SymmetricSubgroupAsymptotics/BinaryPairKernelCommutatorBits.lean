@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairCoordinateSubgroups
 literal bits. In particular a constant-bit actual kernel element is
 central without any split-model or lift-offset premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -36,5 +39,5 @@ theorem kernel_mem_center_of_bits_one (k : E.top.ker)
   have hm := congrArg (fun z : E.top.ker => (z : U)) he
   change g*(k : U)*g⁻¹=(k : U) at hm
   have hh := congrArg (fun z : U => z*g) hm
-  simpa only [mul_assoc,inv_mul_cancel,mul_one] using hh
+  simpa only [mul_assoc,inv_mul_cancel,mul_one] using! hh
 end SymmetricSubgroupAsymptotics.BinaryPairFrame

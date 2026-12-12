@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckDiagonalSimpleScalars
-import SymmetricSubgroupAsymptotics.CFSGFFourE6SimpleGeneratedParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckDiagonalSimpleScalars
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6SimpleGeneratedParameters
+
+@[expose] public section
 
 /-! Four actual positive scalar actions of the identity-field E6 fixed
 pair normalizer. Diagram fixedness equates each paired scalar; no torus
 recognition or root-length claim about arbitrary automorphisms occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -26,7 +31,7 @@ private theorem paired_scalar (K:Type) [Field K] [Finite K]
   have hp (t:K) : d*canonicalRoot rawData K false (pairedPartner j) t*d⁻¹=
       canonicalRoot rawData K false (pairedPartner j) ((c:K)*t) := by
     have h := congrArg (unitTwist K (RingEquiv.refl K)) (hc t)
-    simpa only [map_mul,map_inv,hfix,unitTwist_root,RingEquiv.refl_apply] using h
+    simpa only [map_mul,map_inv,hfix,unitTwist_root,RingEquiv.refl_apply] using! h
   refine ⟨c,?_⟩
   intro t
   change d*(canonicalRoot rawData K false (pairedNode j) t*

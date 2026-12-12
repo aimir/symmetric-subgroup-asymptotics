@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2OriginalSpan
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2MatrixCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalRealization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2OriginalSpan
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2MatrixCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalRealization
+
+@[expose] public section
 
 /-! The literal rational A2 Serre quotient has its original eight-vector
 basis, detected by integral matrix-entry coordinates. No simplicity or
@@ -10,6 +14,7 @@ set_option Elab.async false
 noncomputable section
 open scoped BigOperators
 
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedA2OriginalRelations
 open CFSGTwistedANaturalMatrices CFSGTwistedA2MatrixCoordinates
 

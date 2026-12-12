@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootFamilyCardinality
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalAllRootLines
-import SymmetricSubgroupAsymptotics.CFSGRangeFactorCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootFamilyCardinality
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalAllRootLines
+public import SymmetricSubgroupAsymptotics.CFSGRangeFactorCardinality
+
+@[expose] public section
 
 /-! Push the ACTUAL matrix root-family bound through the original
 projective quotient. No faithfulness or lifting of automorphisms is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalRootFamilyCardinality
@@ -52,7 +57,8 @@ theorem original_root_family_card_le [Finite K]
     have hh := congrArg (fun S : Subgroup H => S.map f) hS
     change (originalRootLine A hd hs hp ho K i θ).map (MulAut.conj (f g)).toMonoidHom =
       (originalRootLine A hd hs hp ho K i θ).map (MulAut.conj (f h)).toMonoidHom
-    simpa only [map_conjugate, hRf] using hh
+    rw [← hRf]
+    exact (map_conjugate f R0 g).symm.trans (hh.trans (map_conjugate f R0 h))
   have hG : Set.range G = originalRootFamily A hd hs hp ho K i θ := by
     exact (originalProjection_surjective A hd hs hp ho K i).range_comp
       (originalConjugateRootLine A hd hs hp ho K i θ)

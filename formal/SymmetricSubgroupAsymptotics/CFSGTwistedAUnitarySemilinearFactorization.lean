@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPointRealization
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPointFactorization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPointRealization
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPointFactorization
+
+@[expose] public section
 
 /-! The SAME original twisted-A automorphism action factors through an
 actual signed-form similitude and an automorphism of its SAME quadratic
 defining field, in every rank at least three and every characteristic.
 There is no residual geometric, alignment or middle-action premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

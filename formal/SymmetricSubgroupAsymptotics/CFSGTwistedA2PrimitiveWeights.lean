@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2TorusAction
-import SymmetricSubgroupAsymptotics.CFSGTypeAPrimitiveUnitSquare
-import SymmetricSubgroupAsymptotics.CFSGTwistedAPairedFixedRoots
-import Mathlib.Tactic.Linarith
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2TorusAction
+public import SymmetricSubgroupAsymptotics.CFSGTypeAPrimitiveUnitSquare
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAPairedFixedRoots
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! A literal primitive quadratic-extension unit gives two nontrivial
 torus layer weights for every admissible rank-two parameter q>=3. -/

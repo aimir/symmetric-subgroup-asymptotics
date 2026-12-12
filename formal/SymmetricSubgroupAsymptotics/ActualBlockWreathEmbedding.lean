@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.ImprimitiveBlockEvaluation
-import SymmetricSubgroupAsymptotics.PermutationalWreathQuotient
+module
+
+public import SymmetricSubgroupAsymptotics.ImprimitiveBlockEvaluation
+public import SymmetricSubgroupAsymptotics.PermutationalWreathQuotient
+
+@[expose] public section
 
 /-!
 # The actual imprimitive wreath embedding
@@ -13,6 +17,7 @@ exact-component fullness condition used by semisimple compression.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedVariables false
 set_option linter.unusedSectionVars false
 noncomputable section

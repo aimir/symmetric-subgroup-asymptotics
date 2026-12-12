@@ -8,6 +8,7 @@ two-orbit cyclic witness in row6. Row26 contains the same literal tuple,
 so the shared cyclic-orbit/PID theorem gives both stored cap-two fields. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

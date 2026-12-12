@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoSylowNormalizer
-import SymmetricSubgroupAsymptotics.CFSGTwoPSubgroupsSylowGeneration
-import SymmetricSubgroupAsymptotics.CFSGGoodSylowPrime
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoSylowNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGTwoPSubgroupsSylowGeneration
+public import SymmetricSubgroupAsymptotics.CFSGGoodSylowPrime
+
+@[expose] public section
 
 /-! A literal defining-characteristic GoodSylowPrime witness for the
 actual folded natural G2 matrix group, with no Sylow or BN premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoGoodSylow

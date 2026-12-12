@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalFiftyTwoFamily
-import SymmetricSubgroupAsymptotics.CFSGFFourIntegralRealization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalFiftyTwoFamily
+public import SymmetricSubgroupAsymptotics.CFSGFFourIntegralRealization
+
+@[expose] public section
 
 /-! One actual integral Cartan test separates the 24 displayed positive
 source weights. This supplies rational eigenvalue separation, without
@@ -8,6 +12,7 @@ integral-basis/tensor-faithfulness obligation remains separate. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGFFourOriginalSeparatingCartan
 open CFSG.Models.Chevalley CFSGFFourOriginalFiftyTwoFamily

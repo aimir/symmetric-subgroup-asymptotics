@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientOppositionLabels
-import SymmetricSubgroupAsymptotics.CFSGFFourE6CharacteristicTwoQuotientAction
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NegativeRootUnits
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldOppositionColumns
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientOppositionLabels
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6CharacteristicTwoQuotientAction
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NegativeRootUnits
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldOppositionColumns
+
+@[expose] public section
 
 /-! The actual integral Geck opposition acts on both characteristic-two
 spaces. Its root conjugacy is inherited from the same literal folded
 matrices, with no original F4 faithfulness or simplicity assumption. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.SubgroupTailFibre
-import SymmetricSubgroupAsymptotics.BinaryCarrierWord
-import SymmetricSubgroupAsymptotics.TerminalImageCounts
+module
+
+public import SymmetricSubgroupAsymptotics.SubgroupTailFibre
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWord
+public import SymmetricSubgroupAsymptotics.TerminalImageCounts
+
+@[expose] public section
 
 /-! Exact terminal fibres of a literal critical-plus-carrier product.
 Only the individual original nonabelian critical coordinates are full;
@@ -8,6 +12,7 @@ the projection to their whole product need not be full. Extra regular
 coordinate conditions and survival remain predicates on the original K.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.AutomorphismFixedOrderTwoCentre
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveCentre
-import SymmetricSubgroupAsymptotics.CFSGTitsAmbientPairAlignment
+module
+
+public import SymmetricSubgroupAsymptotics.AutomorphismFixedOrderTwoCentre
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveCentre
+public import SymmetricSubgroupAsymptotics.CFSGTitsAmbientPairAlignment
+
+@[expose] public section
 
 /-! The literal opposed-Sylow pair stabilizer fixes both subgroup centres
 pointwise. This is intrinsic subgroup information, not a bound on the
 pair stabilizer and not an extension of its automorphisms to an overgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTitsPairStabilizerCentres

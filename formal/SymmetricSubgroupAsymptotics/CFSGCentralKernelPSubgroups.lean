@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGCentralKernelPElements
-import SymmetricSubgroupAsymptotics.CFSGDisjointSubgroupProductCard
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCentralKernelPElements
+public import SymmetricSubgroupAsymptotics.CFSGDisjointSubgroupProductCard
+
+@[expose] public section
 
 /-! Cardinality consequences of the proved central-kernel p-element
 separation, for actual p-subgroups and their literal quotient images. -/

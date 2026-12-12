@@ -1,4 +1,11 @@
-import SymmetricSubgroupAsymptotics.Foundations
+module
+
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+public import SymmetricSubgroupAsymptotics.Foundations
+
+@[expose] public section
 
 /-!
 # Counting binary subspaces by dimension
@@ -27,7 +34,8 @@ private def frameSpan {r k : ℕ} (v : BinaryFrame r k) :
 
 private theorem frameSpan_finrank {r k : ℕ} (v : BinaryFrame r k) :
     Module.finrank (ZMod 2) (frameSpan v) = k := by
-  simpa [frameSpan] using finrank_span_eq_card v.2
+  change Module.finrank (ZMod 2) (Submodule.span (ZMod 2) (Set.range v.1)) = k
+  exact (finrank_span_eq_card v.2).trans (Fintype.card_fin k)
 
 private theorem span_inside_eq {r k : ℕ}
     (S : Submodule (ZMod 2) (BinarySpace r)) (hS : Module.finrank (ZMod 2) S = k)
@@ -37,9 +45,10 @@ private theorem span_inside_eq {r k : ℕ}
   · apply Submodule.span_le.mpr
     rintro _ ⟨i, rfl⟩
     exact (v i).2
-  · have hli := hv.map' S.subtype (by simp)
-    have hrank := finrank_span_eq_card hli
-    simpa [Function.comp_def, hS] using hrank
+  · rw [hS]
+    have hli : LinearIndependent (ZMod 2) (fun i : Fin k ↦ (v i : BinarySpace r)) :=
+      hv.map' S.subtype (by simp)
+    exact (finrank_span_eq_card hli).trans (Fintype.card_fin k)
 
 private def frameSpanFiberEquiv {r k : ℕ}
     (S : Submodule (ZMod 2) (BinarySpace r)) (hS : Module.finrank (ZMod 2) S = k) :
@@ -64,7 +73,7 @@ private theorem frame_fiber_card {r k : ℕ}
 /-- Counting independent tuples by their unique span gives the fraction-free
 Gaussian cardinality identity. -/
 theorem binary_rank_count_mul (r k : ℕ) (hk : k ≤ r) :
-    Nat.card { S : Submodule (ZMod 2) (BinarySpace r) //
+    Nat.card { S : Submodule (ZMod 2) (Fin r → ZMod 2) //
         Module.finrank (ZMod 2) S = k } *
       (∏ i : Fin k, (2 ^ k - 2 ^ (i : ℕ))) =
         ∏ i : Fin k, (2 ^ r - 2 ^ (i : ℕ)) := by
@@ -100,10 +109,9 @@ private theorem nat_frame_product_cast (r k : ℕ) (hk : k ≤ r) :
 /-- There are exactly the Gaussian coefficient many k-dimensional binary
 subspaces, as an equality of rational numbers. -/
 theorem binary_rank_count_eq (r k : ℕ) (hk : k ≤ r) :
-    (Nat.card { S : Submodule (ZMod 2) (BinarySpace r) //
+    (Nat.card { S : Submodule (ZMod 2) (Fin r → ZMod 2) //
         Module.finrank (ZMod 2) S = k } : ℚ) = binaryGaussianCoefficient r k := by
   have h := congrArg (fun n : ℕ ↦ (n : ℚ)) (binary_rank_count_mul r k hk)
-  dsimp only at h
   rw [Nat.cast_mul, nat_frame_product_cast k k le_rfl,
     nat_frame_product_cast r k hk] at h
   have hden : (∏ i : Fin k, ((2 : ℚ) ^ k - 2 ^ (i : ℕ))) ≠ 0 := by
@@ -138,7 +146,6 @@ theorem binarySubspaceCount_eq_gaussianSum (r : ℕ) :
     exact Fin.ext_iff
   simp only [hf] at h
   have hc := congrArg (fun n : ℕ ↦ (n : ℚ)) h.symm
-  dsimp only at hc
   rw [Nat.cast_sum] at hc
   calc
     (binarySubspaceCount r : ℚ) =

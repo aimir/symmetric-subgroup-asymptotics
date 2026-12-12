@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleLayerOrbit
-import SymmetricSubgroupAsymptotics.GTwoFieldThreeJointCapacityNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleLayerOrbit
+public import SymmetricSubgroupAsymptotics.GTwoFieldThreeJointCapacityNumerics
+
+@[expose] public section
 
 /-! Small-index classification inside the actual field-three source.
 The full central intersection C, endpoint image W and join M∨N are kept
 throughout. The conclusion is a horizontal central plane, not a false
 local index bound of fifty-four. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleSubgroupClassifier
@@ -55,13 +60,13 @@ private theorem capacity_facts (hcard : Nat.card K = 3)
       norm_num at hwdiv
     · exact Or.inr h3
   refine ⟨hc9,hcdiv,hwcases,?_,?_,?_⟩
-  · simpa only [hcard,Nat.reducePow,Nat.reduceMul] using index_mul_layer_cards K M
+  · simpa only [hcard,Nat.reducePow,Nat.reduceMul] using! index_mul_layer_cards K M
   · intro hw3
     have ho := vector_orbit_bound K M (by rw [hw3]; decide)
-    simpa only [hcard,hw3,Nat.reducePow,Nat.reduceSub] using ho
+    simpa only [hcard,hw3,Nat.reducePow,Nat.reduceSub] using! ho
   · intro hw3
     have ho := vector_orbit_bound_enlarged K M (by rw [hw3]; decide)
-    simpa only [hcard,hw3,Nat.reducePow,Nat.reduceSub] using ho
+    simpa only [hcard,hw3,Nat.reducePow,Nat.reduceSub] using! ho
 
 theorem source_index_ge_twentySeven (hcard : Nat.card K = 3)
     (M : Subgroup (source K)) (hM : highestElement K ∉ M) : 27 ≤ M.index := by

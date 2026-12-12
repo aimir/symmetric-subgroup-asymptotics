@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMinimalOvergroups
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRootGeneratedPGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMinimalOvergroups
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRootGeneratedPGroup
+
+@[expose] public section
 
 /-! Internal-J versions of the actual four minimal overgroups and the
 literal positive normalizer. These are genuine subgroup equalities,
@@ -66,7 +70,7 @@ theorem parabolicGenerated_injective : Function.Injective (parabolicGenerated K 
   intro a b he
   apply simpleParabolic_injective K J
   have hh := congrArg (fun P : Subgroup J=>P.map (J).subtype) he
-  simpa only [parabolicGenerated_map] using hh
+  simpa only [parabolicGenerated_map] using! hh
 
 theorem exists_parabolicGenerated_le (H : Subgroup J) (hBH : upperGenerated K sigma<H) :
     ∃a : Fin 4,parabolicGenerated K sigma a≤H := by

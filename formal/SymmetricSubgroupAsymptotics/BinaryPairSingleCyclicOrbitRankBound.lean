@@ -9,6 +9,9 @@ Thus a rank-five source with top rank at most three cannot have such an
 element. The correlated kernel, actual lift offsets, and original top
 are unchanged; no cyclic-group or degree-sixteen action census is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 

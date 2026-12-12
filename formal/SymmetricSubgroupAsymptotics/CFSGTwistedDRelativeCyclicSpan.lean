@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDForkPairAction
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeElementaryGroup
-import SymmetricSubgroupAsymptotics.CFSGTwistedAQuadraticTrace
-import Mathlib.LinearAlgebra.StdBasis
-import Mathlib.Tactic.Module
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDForkPairAction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeElementaryGroup
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAQuadraticTrace
+public import Mathlib.LinearAlgebra.StdBasis
+public import Mathlib.Tactic.Module
+
+@[expose] public section
 
 /-! The actual paired terminal words separate both extension-field
 axes. This elementary spanning argument uses a genuinely nonfixed
 coefficient, and therefore also works over the quadratic extension of F2. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -46,13 +51,13 @@ theorem eq_top_of_paired_words (K : Type) [Field K] (n : ℕ) (σ : K ≃+* K)
     have hm := S.sub_mem (S.sub_mem (hb (pen n) (pen_ne_last n)).2 hw)
       (S.smul_mem (a * σ a) (hb (pen n) (pen_ne_last n)).1)
     convert hm using 1 <;> module
-  have hsum : e + f ∈ S := by simpa only [map_one, one_smul] using htail 1
+  have hsum : e + f ∈ S := by simpa only [map_one, one_smul] using! htail 1
   have hdiff : (σ θ - θ) • e ∈ S := by
     have hm := S.sub_mem (htail θ) (S.smul_mem θ hsum)
     convert hm using 1 <;> module
   have he : e ∈ S := by
     have hm := S.smul_mem (σ θ - θ)⁻¹ hdiff
-    simpa only [smul_smul, inv_mul_cancel₀ (sub_ne_zero.mpr hθ), one_smul] using hm
+    simpa only [smul_smul, inv_mul_cancel₀ (sub_ne_zero.mpr hθ), one_smul] using! hm
   have hf : f ∈ S := by
     have hm := S.sub_mem hsum he
     convert hm using 1 <;> module
@@ -64,11 +69,11 @@ theorem eq_top_of_paired_words (K : Type) [Field K] (n : ℕ) (σ : K ≃+* K)
   cases x with
   | inl i =>
     by_cases hi : i = last n
-    · simpa only [hi] using he
+    · simpa only [hi] using! he
     · exact (hb i hi).1
   | inr i =>
     by_cases hi : i = last n
-    · simpa only [hi] using hf
+    · simpa only [hi] using! hf
     · exact (hb i hi).2
 
 theorem eq_top_of_relative_words (n : ℕ) (q : CFSG.PrimePower)

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianCrossPairMultiplier
-import SymmetricSubgroupAsymptotics.CFSGHermitianOpposedPieceFields
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianCrossPairMultiplier
+public import SymmetricSubgroupAsymptotics.CFSGHermitianOpposedPieceFields
+
+@[expose] public section
 
 /-! The actual point-orthogonality action supplies the cross-zero tests
 for the constructed local linear pieces. One nonzero multiplier holds
 on their whole original opposed spaces, in every dimension at least two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan

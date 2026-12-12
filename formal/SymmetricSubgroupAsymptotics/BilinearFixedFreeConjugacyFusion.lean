@@ -6,6 +6,7 @@ group agrees with conjugacy in the actual general linear group in
 characteristic two. Pullback of the SAME reference form and the
 constructed centralizer congruence prove the fusion statement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -31,16 +32,16 @@ theorem isConj_of_fixedFree (B : LinearMap.BilinForm K V)
       have hp : P x=0 := hB.1 (P x) (fun y => by
         have he := hx (P.symm y)
         change B (P x) (P (P.symm y))=0 at he
-        simpa only [P.apply_symm_apply] using he)
+        simpa only [P.apply_symm_apply] using! he)
       apply P.injective
-      simpa only [map_zero] using hp
+      simpa only [map_zero] using! hp
     · intro y hy
       have hp : P y=0 := hB.2 (P y) (fun x => by
         have he := hy (P.symm x)
         change B (P (P.symm x)) (P y)=0 at he
-        simpa only [P.apply_symm_apply] using he)
+        simpa only [P.apply_symm_apply] using! he)
       apply P.injective
-      simpa only [map_zero] using hp
+      simpa only [map_zero] using! hp
   have hCs : C.IsSymm := ⟨fun x y => hBs.eq (P x) (P y)⟩
   have hCA (x y:V) : C (X.val x) (X.val y)=C x y := by
     change B (P (X.val x)) (P (X.val y))=B (P x) (P y)

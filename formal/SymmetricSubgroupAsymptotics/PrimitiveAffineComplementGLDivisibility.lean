@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineComplementRepresentationCore
-import SymmetricSubgroupAsymptotics.FaithfulFiniteLinearRepresentationOrder
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineComplementRepresentationCore
+public import SymmetricSubgroupAsymptotics.FaithfulFiniteLinearRepresentationOrder
+
+@[expose] public section
 
 /-! The ACTUAL point stabilizer of a primitive affine profile has order
 dividing GL_d(F_p), through its proved faithful conjugation representation
 on the literal translation chart. No complement recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineProfile
@@ -19,7 +24,7 @@ theorem complement_card_dvd_matrix_GL
   have h := FaithfulFiniteLinearRepresentationOrder.card_dvd_matrix_GL
     (P.complementRepresentationCore hprimitive C x).ρ
     (P.complementRepresentationCore_injective hprimitive C x)
-  simpa only [ElementaryChart.d] using h
+  simpa only [ElementaryChart.d] using! h
 
 theorem complement_card_dvd_GL_order
     (hprimitive : MulAction.IsPreprimitive G X) (C : P.ElementaryChart hprimitive) (x : X) :
@@ -28,6 +33,6 @@ theorem complement_card_dvd_GL_order
   have h := FaithfulFiniteLinearRepresentationOrder.card_dvd_GL_order
     (P.complementRepresentationCore hprimitive C x).ρ
     (P.complementRepresentationCore_injective hprimitive C x)
-  simpa only [ElementaryChart.d, Nat.card_zmod] using h
+  simpa only [ElementaryChart.d, Nat.card_zmod] using! h
 
 end SymmetricSubgroupAsymptotics.PrimitiveAffineProfile

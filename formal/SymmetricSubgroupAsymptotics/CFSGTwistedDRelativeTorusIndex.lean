@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeTorusParameters
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeTorusParameters
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! The literal paired torus parameter image has index at most two in
 fixed-field units times norm-one units. This is actual finite-field
 algebra and does not assert a parabolic or fixed-group decomposition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeTorusIndex
@@ -28,7 +33,7 @@ theorem kernel_card_le_two (q : CFSG.PrimePower) :
       have hcneg : (c.val : q.Extension 2) = -1 := (sq_eq_one_iff.mp hc).resolve_left hc1
       have hdneg : (d.val : q.Extension 2) = -1 := (sq_eq_one_iff.mp hd).resolve_left hd1
       exact Subtype.ext (Units.ext (hcneg.trans hdneg.symm))
-  simpa using Nat.card_le_card_of_injective code hi
+  simpa using! Nat.card_le_card_of_injective code hi
 
 theorem parameter_card_le_extension_units (q : CFSG.PrimePower) :
     Nat.card ((fixedField q)ˣ × normOneUnits q) ≤ Nat.card (q.Extension 2)ˣ := by

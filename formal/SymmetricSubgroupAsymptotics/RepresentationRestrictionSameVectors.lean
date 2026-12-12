@@ -6,6 +6,9 @@ pointwise action equation, retaining the SAME invariant vector subspace.
 The generic construction avoids normalization of closed finite group
 representation implementations in dependent record fields. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 variable {k G H V : Type} [Field k] [Group G] [Group H]

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SemisimpleCompression
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7SemisimpleCompression
+
+@[expose] public section
 
 /-!
 # T1 from semisimple compression or the retained source dichotomy
@@ -10,6 +14,7 @@ already integrated owner source or the annihilator-aware Yoneda-top lane.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

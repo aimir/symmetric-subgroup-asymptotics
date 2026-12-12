@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.FiniteModelOneFactorOrdinaryTail
-import SymmetricSubgroupAsymptotics.NonabelianSimpleOrderAtLeastSixty
-import SymmetricSubgroupAsymptotics.ActualWreathUniformLocalOrderCost
-import SymmetricSubgroupAsymptotics.CFSGCoarsePrimitiveNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteModelOneFactorOrdinaryTail
+public import SymmetricSubgroupAsymptotics.NonabelianSimpleOrderAtLeastSixty
+public import SymmetricSubgroupAsymptotics.ActualWreathUniformLocalOrderCost
+public import SymmetricSubgroupAsymptotics.CFSGCoarsePrimitiveNumerics
+
+@[expose] public section
 
 /-! All-factor finite-model primitive ordinary budgets from raw degree
 geometry. No smaller transitive induction, index-square, outer numerical
 callback, model order, or generating-pair hypothesis is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.FiniteModelPrimitiveOrdinaryBudget

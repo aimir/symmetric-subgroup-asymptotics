@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.BinaryBooleanFourLeadingDerivatives
 /-! Leading terms under actual pointwise multiplication. This is not
 the convolution multiplication of the translation group algebra. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryBooleanFourPolynomialCoordinates
@@ -49,7 +52,7 @@ theorem monomialMultiplier_hasLeading (b a : Fin 16) (v : V)
   apply LeadingOperatorColumns.hasLeading_apply_of_columns (monomialMultiplier b) v a
     (unionIndex b a) hv
   · rw [monomialMultiplier_basis]
-    simpa only [Pi.single_eq_same] using (one_ne_zero : (1 : ZMod 2) ≠ 0)
+    simpa only [Pi.single_eq_same] using! (one_ne_zero : (1 : ZMod 2) ≠ 0)
   · intro j hj
     rw [monomialMultiplier_basis]
     have hne : unionIndex b j ≠ unionIndex b a := ne_of_lt (unionIndex_strict b a j hdisj hj)

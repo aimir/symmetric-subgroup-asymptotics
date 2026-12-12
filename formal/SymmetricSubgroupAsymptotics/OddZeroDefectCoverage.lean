@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.RepeatedMarkerZeroDefect
-import SymmetricSubgroupAsymptotics.OddZeroDefectBinaryFamily
-import SymmetricSubgroupAsymptotics.OddCriticalOrbitCriterion
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerZeroDefect
+public import SymmetricSubgroupAsymptotics.OddZeroDefectBinaryFamily
+public import SymmetricSubgroupAsymptotics.OddCriticalOrbitCriterion
+
+@[expose] public section
 
 /-!
 # Exhaustive coverage of the odd zero-defect branch
@@ -12,8 +16,11 @@ fusion-natural marker contraction.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
+
+attribute [local instance] Fintype.ofFinite
 
 namespace SymmetricSubgroupAsymptotics.OddZeroDefectCoverage
 

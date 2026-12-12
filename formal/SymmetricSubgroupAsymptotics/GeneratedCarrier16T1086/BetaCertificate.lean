@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.BetaRows000
-import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.BetaRows001
-import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.BetaRows002
-import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.BetaRows003
-import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.BetaRows004
-import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.BetaRows005
-import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.BetaRows006
-import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.BetaRows007
+module
+
+public import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.BetaRows000
+public import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.BetaRows001
+public import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.BetaRows002
+public import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.BetaRows003
+public import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.BetaRows004
+public import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.BetaRows005
+public import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.BetaRows006
+public import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.BetaRows007
+
+@[expose] public section
 
 /-! Selected literal carrier data; all checks use the Lean kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 noncomputable section

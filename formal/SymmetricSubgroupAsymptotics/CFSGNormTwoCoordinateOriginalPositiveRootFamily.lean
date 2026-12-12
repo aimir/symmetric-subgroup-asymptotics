@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalRootContainment
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootFamilyBruhatCover
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalRootFamily
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalRootContainment
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootFamilyBruhatCover
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalRootFamily
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! The intrinsic dominant-root conjugacy family INSIDE the original
 positive Sylow consists of its positive-lattice-root conjugates under
@@ -53,7 +57,7 @@ theorem original_root_conjugate_eq_positive_conjugate
     rw [map_conjugate,map_conjugate,hRθ,hRk]
     exact hm
   have hpush := congrArg (fun S : Subgroup H=>S.map f) hH
-  dsimp only at hpush
+  dsimp (config := { failIfUnchanged := false }) only at hpush
   rw [map_conjugate,map_conjugate] at hpush
   change (originalFullRootLine A hd hs hp ho K i θ).map (MulAut.conj (f h)).toMonoidHom=
     (originalFullRootLine A hd hs hp ho K i k).map (MulAut.conj (f uH)).toMonoidHom at hpush

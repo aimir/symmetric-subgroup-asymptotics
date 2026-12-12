@@ -5,6 +5,7 @@ quotient. In a faithful transitive binary quotient action, it therefore
 contains an element moving every block. All maps are the original maps. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.SylowBinaryTopNormalizer
@@ -53,7 +54,7 @@ theorem exists_moving_normalizer : ∃ g : G,
     obtain ⟨t, ht⟩ := MulAction.exists_smul_eq T i j
     refine ⟨⟨t, 1, ?_⟩⟩
     intro he
-    have : i = j := by simpa only [he, one_smul] using ht
+    have : i = j := by simpa only [he, one_smul] using! ht
     exact hij this
   letI : Nontrivial (Subgroup.center T) := hT.center_nontrivial
   obtain ⟨z, hz⟩ := exists_ne (1 : Subgroup.center T)
@@ -66,7 +67,7 @@ theorem exists_moving_normalizer : ∃ g : G,
     obtain ⟨t, rfl⟩ := MulAction.exists_smul_eq T i j
     have hc : (z : T) * t = t * (z : T) :=
       (Subgroup.mem_center_iff.mp z.2 t).symm
-    simpa only [one_smul] using
+    simpa only [one_smul] using!
       (calc
         (z : T) • (t • i) = ((z : T) * t) • i := (mul_smul _ _ _).symm
         _ = (t * (z : T)) • i := congrArg (fun a : T => a • i) hc

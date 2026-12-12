@@ -5,6 +5,9 @@ import Mathlib.GroupTheory.Perm.Fin
 faithful order-eight four-point model. This is Sylow conjugacy, with no
 subgroup list or catalogue membership hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.CardEightPermutationConjugacy
@@ -24,5 +27,5 @@ theorem exists_conjugator (B D : Subgroup (Equiv.Perm (Fin 4)))
   obtain ⟨g,hg⟩ := MulAction.exists_smul_eq (Equiv.Perm (Fin 4)) P Q
   refine ⟨g,?_⟩
   have hh := congrArg (fun S : Sylow 2 (Equiv.Perm (Fin 4)) => (S : Subgroup (Equiv.Perm (Fin 4)))) hg
-  simpa only [Sylow.coe_subgroup_smul, P, Q, Sylow.coe_ofCard] using hh
+  simpa only [Sylow.coe_subgroup_smul, P, Q, Sylow.coe_ofCard] using! hh
 end SymmetricSubgroupAsymptotics.CardEightPermutationConjugacy

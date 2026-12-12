@@ -1,7 +1,12 @@
-import SymmetricSubgroupAsymptotics.SchurFiniteLength
-import Mathlib.Data.Real.Archimedean
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Push
+module
+
+public import SymmetricSubgroupAsymptotics.SchurFiniteLength
+public import Mathlib.Data.Real.Archimedean
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Push
+
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
+@[expose] public section
 
 /-!
 # The actual simple-socle Hom capacity

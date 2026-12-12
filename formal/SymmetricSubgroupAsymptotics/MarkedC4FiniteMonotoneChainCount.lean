@@ -8,6 +8,7 @@ A monotone chain in a fixed finite partial order is recovered from the
 cardinalities of its lower-level sets. This avoids assuming a tableau menu
 bound or counting arbitrary arrays at a quadratic entropy cost. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.FiniteMonotoneChainCount
@@ -52,6 +53,6 @@ theorem code_injective : Function.Injective (code n P) := by
 with exponent depending only on the fixed finite normal-subgroup menu. -/
 theorem card_chain_le : Fintype.card (Chain n P) ≤ (n+1)^Fintype.card P := by
   have h := Fintype.card_le_of_injective (code n P) (code_injective n P)
-  simpa only [Fintype.card_fun,Fintype.card_fin] using h
+  simpa only [Fintype.card_fun,Fintype.card_fin] using! h
 
 end SymmetricSubgroupAsymptotics.MarkedC4.FiniteMonotoneChainCount

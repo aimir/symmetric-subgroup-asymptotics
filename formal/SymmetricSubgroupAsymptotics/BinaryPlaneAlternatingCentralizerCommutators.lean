@@ -78,6 +78,6 @@ theorem exists_regular_centralizing_lift (r : R) :
   refine ⟨g*h*g⁻¹*h⁻¹,?_,commutator_centralizes C e g h⟩
   change top C g=triples i at hg
   change top C h=triples j at hh
-  simpa only [map_mul,map_inv,hg,hh] using hij
+  simpa only [map_mul,map_inv,hg,hh] using! hij
 
 end SymmetricSubgroupAsymptotics.BinaryPlaneAlternatingCentralizerCommutators

@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeWordEnvelope
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckNormalizerEnvelopeTwist
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckInversionParts
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeWordEnvelope
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckNormalizerEnvelopeTwist
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckInversionParts
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordTorus
+
+@[expose] public section
 
 /-! Every genuinely fixed element of the literal E6 matrix group has
 an enlarged-normalizer/inversion cell with a genuinely fixed relative
 Weyl representative. The cover uses the proved finite U-intersection
 factorization; no torus-kernel recognition or fixed-factor premise occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -45,7 +50,7 @@ theorem exists_relative_inversion_cell_of_commuting_word (K : Type) [Field K] [F
     have htn := torusGroup_normalizes A hd hs hp ho K false
       ((torusGroup A hs hp E6Base E6Index K).inv_mem ht)
     have hh := (Subgroup.mem_normalizer_iff.mp htn u).mp hu
-    simpa only [inv_inv] using hh
+    simpa only [inv_inv] using! hh
   have hct' : c = t*up := by
     rw [hct]
     dsimp only [up]

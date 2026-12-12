@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.GeneratedCarrierNormal8T35.States
-import SymmetricSubgroupAsymptotics.DerivedGeneratorWords
-import SymmetricSubgroupAsymptotics.FiniteQuotientInvariantCertificates
+module
+
+public import SymmetricSubgroupAsymptotics.GeneratedCarrierNormal8T35.States
+public import SymmetricSubgroupAsymptotics.DerivedGeneratorWords
+public import SymmetricSubgroupAsymptotics.FiniteQuotientInvariantCertificates
+
+@[expose] public section
 
 /-! Literal membership masks and the actual derived subgroup of 8T35.
 Selected by export_lean_carrier_profiles_selected.py. Stored carrier profiles
 are not proof inputs; every mask is bound to the same original elements. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement

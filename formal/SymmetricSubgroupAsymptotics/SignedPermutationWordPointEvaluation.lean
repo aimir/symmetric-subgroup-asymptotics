@@ -5,6 +5,7 @@ import Mathlib.Data.List.Basic
 its rightmost letter acts first. No finiteness, group-order or capacity
 hypothesis is used. Forward and inverse point maps remain separate inputs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.SignedPermutationWordPointEvaluation
 
 inductive Letter where
@@ -49,7 +50,7 @@ theorem eval_inverse {G : Type*} [Group G] (v u : G) (w : List Letter) :
     have hs : value v u (inverseLetter s) = (value v u s)⁻¹ := by
       cases s <;> simp [inverseLetter, value]
     simpa only [inverseWord, List.reverse_cons, List.map_append, List.map_cons,
-      List.map_nil, eval_append, eval, mul_one, hs, mul_inv_rev] using
+      List.map_nil, eval_append, eval, mul_one, hs, mul_inv_rev] using!
       congrArg (fun t => t * (value v u s)⁻¹) ih
 
 theorem eval_power {G : Type*} [Group G] (v u : G) (w : List Letter) (n : ℕ) :

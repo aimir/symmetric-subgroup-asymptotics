@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSectionRootParameters
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSectionDiagramLabels
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeWordTwist
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSourceActionCovariance
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSectionRootParameters
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSectionDiagramLabels
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeWordTwist
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSourceActionCovariance
+
+@[expose] public section
 
 /-! The constructed original section chart has the literal field action
 on a diagram-fixed root. Its fixed parameters are EXACTLY the defining
 subfield parameters. Matrix conjugator fixity and chart injectivity prove
 this, without source faithfulness or a fixed-class lifting assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -63,10 +68,10 @@ theorem singleton_parameter_fixed_iff (q : CFSG.PrimePower) (k : PositiveRoot)
       sectionParameterMulEquiv (q.Extension 2) k (Multiplicative.ofAdd t) := Subtype.ext he
     have ht := congrArg Multiplicative.toAdd ((sectionParameterMulEquiv (q.Extension 2) k).injective hx)
     change definingFieldAutomorphism q 2 t=t at ht
-    simpa only [definingFieldAutomorphism_apply] using ht
+    simpa only [definingFieldAutomorphism_apply] using! ht
   · intro ht
     have hs : definingFieldAutomorphism q 2 t=t := by
-      simpa only [definingFieldAutomorphism_apply] using ht
+      simpa only [definingFieldAutomorphism_apply] using! ht
     rw [hs]
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSectionParameterTwist

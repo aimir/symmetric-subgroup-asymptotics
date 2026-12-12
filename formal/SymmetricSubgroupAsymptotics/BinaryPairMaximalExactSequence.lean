@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryPairMaximalSection
-import Mathlib.RepresentationTheory.Invariants
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairMaximalSection
+public import Mathlib.RepresentationTheory.Invariants
+
+@[expose] public section
 
 /-! The original pair-coordinate exact sequence W/L -> M/L -> L,
 with W the pair-constant functions. Both the original acting group and
 the literal ambient subspaces are retained. No splitting is chosen. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -76,10 +81,10 @@ variable (hW : F.pairConstant.range≤M.toSubmodule)
     (hL : L.toSubmodule≤F.pairConstant.range)
     (himage : M.toSubmodule.map F.pairDelta≤L.toSubmodule)
 
-private def pairConstantInside : (I → ZMod 2) →ₗ[ZMod 2] M.toSubmodule :=
+def pairConstantInside : (I → ZMod 2) →ₗ[ZMod 2] M.toSubmodule :=
   F.pairConstant.codRestrict M.toSubmodule (fun a => hW ⟨a,rfl⟩)
 
-private def pairLeftMap :
+def pairLeftMap :
     ((I → ZMod 2) ⧸ (F.pairImageSubrepresentation hact L).toSubmodule) →ₗ[ZMod 2]
       (M.toSubmodule ⧸ F.pairSectionDenominator M L) :=
   (F.pairImageSubrepresentation hact L).toSubmodule.liftQ
@@ -88,13 +93,13 @@ private def pairLeftMap :
       change (F.pairSectionDenominator M L).mkQ (F.pairConstantInside M hW a)=0
       exact (Submodule.Quotient.mk_eq_zero _).mpr ha)
 
-private def pairSumInside : M.toSubmodule →ₗ[ZMod 2]
+def pairSumInside : M.toSubmodule →ₗ[ZMod 2]
     (F.pairImageSubrepresentation hact L).toSubmodule where
   toFun m := ⟨F.pairSum m.1,himage ⟨m.1,m.2,rfl⟩⟩
   map_add' _ _ := Subtype.ext (map_add F.pairSum _ _)
   map_smul' _ _ := Subtype.ext (map_smul F.pairSum _ _)
 
-private def pairRightMap :
+def pairRightMap :
     (M.toSubmodule ⧸ F.pairSectionDenominator M L) →ₗ[ZMod 2]
       (F.pairImageSubrepresentation hact L).toSubmodule :=
   (F.pairSectionDenominator M L).liftQ (F.pairSumInside hact M L himage) (by

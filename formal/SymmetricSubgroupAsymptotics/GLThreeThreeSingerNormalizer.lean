@@ -11,6 +11,7 @@ trace pairs are finite receipts. Intertwiners are determined by their
 first column, so the normalizer embeds in three times26 actual vectors.
 There is no enumeration of GL3 subgroups or a multiplication table. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Matrix BigOperators
 namespace SymmetricSubgroupAsymptotics.GLThreeThreeSingerNormalizer
@@ -92,7 +93,7 @@ private theorem normalizer_power (g : Subgroup.normalizer
     (Subgroup.mem_normalizer_iff.mp g.property singer).mp (Subgroup.mem_zpowers singer)
   have hfin := (isOfFinOrder_of_finite singer).mem_zpowers_iff_mem_range_orderOf.mp hmem
   obtain ⟨k,hk,hpow⟩ := Finset.mem_image.mp hfin
-  have hk13 : k<13 := by simpa only [singer_order] using Finset.mem_range.mp hk
+  have hk13 : k<13 := by simpa only [singer_order] using! Finset.mem_range.mp hk
   have he : g.val*singer*g.val⁻¹=singer^k := hpow.symm
   have he2 : g.val*singer^2*g.val⁻¹=singer^(2*k) := by
     calc
@@ -144,7 +145,7 @@ theorem normalizer_card_le :
       rw [hke]
       exact congrArg Units.val hx
   have hcard := Nat.card_le_card_of_injective encode hi
-  simpa only [Nat.card_prod,E,nz,exponent_card,nonzero_vector_card] using hcard
+  simpa only [Nat.card_prod,E,nz,exponent_card,nonzero_vector_card] using! hcard
 
 /-- All actual order13 subgroups have the same normalizer order by Sylow,
 so the selected Singer calculation supplies the generic bound. -/

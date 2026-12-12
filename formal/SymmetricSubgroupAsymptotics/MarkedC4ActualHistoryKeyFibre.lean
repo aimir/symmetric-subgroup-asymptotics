@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualFixedHistoryBound
 Every object in its fibre is injected into the SAME reordered schedule;
 this is the actual global partition binding, with no supplied count. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualHistoryKeyFibre

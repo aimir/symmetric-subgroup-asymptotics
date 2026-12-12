@@ -6,6 +6,7 @@ assembly theorem, not a claim that the sharp bounded-word work is complete.
 Unlike the legacy RDT assembly, it takes no project-owned large-orbit
 encoding constructor. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ConstructedGlobalReduction

@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.SmallAffineChiefCertificateNonsolvable
 small affine rows(8,3),(27,10),(27,11). The determinant kernel is an actual
 simple normal subgroup, without any uniqueness requirement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.StandardThreeDimensionalLinearGroups
@@ -35,7 +36,7 @@ private def simpleTopCertificate (G : Type) [Group G] [Finite G]
     order_budget := ?_ }
   have hc : Nat.card (⊤ : Subgroup G) = Nat.card G :=
     Nat.card_congr (Subgroup.topEquiv : (⊤ : Subgroup G) ≃* G).toEquiv
-  simpa only [hc, Nat.add_zero] using
+  simpa only [hc, Nat.add_zero] using!
     (le_refl (ArithmeticFunction.cardFactors (Nat.card G)))
 
 /-- Standard complement of affine row(8,3). -/
@@ -61,15 +62,15 @@ def generalThreeCertificate (h : PublishedSimplicity) :
     11232 5616 card_GL_three card_determinantKernelThree (by decide +kernel)
 
 theorem nonsolvable_generalTwo (h : PublishedSimplicity) :
-    ¬ IsSolvable (GeneralThree 2) :=
+    ¬ Group.IsSolvable (GeneralThree 2) :=
   (generalTwoCertificate h).not_isSolvable
 
 theorem nonsolvable_specialThree (h : PublishedSimplicity) :
-    ¬ IsSolvable (SpecialThree 3) :=
+    ¬ Group.IsSolvable (SpecialThree 3) :=
   (specialThreeCertificate h).not_isSolvable
 
 theorem nonsolvable_generalThree (h : PublishedSimplicity) :
-    ¬ IsSolvable (GeneralThree 3) :=
+    ¬ Group.IsSolvable (GeneralThree 3) :=
   (generalThreeCertificate h).not_isSolvable
 
 end SymmetricSubgroupAsymptotics.StandardThreeDimensionalLinearGroups

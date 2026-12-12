@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckFixedBruhatOppositeAlignment
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootGeneratedPGroup
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOppositeIntersection
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedRangePreimage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckFixedBruhatOppositeAlignment
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootGeneratedPGroup
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOppositeIntersection
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedRangePreimage
+
+@[expose] public section
 
 /-! The proved raw fixed opposite alignment restricts to the literal
 generated identity-twist group J. Both signed root parts retain their
@@ -53,7 +57,7 @@ theorem generated_opposite_conjugate_by_positive (g : J)
       (signedFixed K (RingEquiv.refl K) false).map (MulAut.conj g.val).toMonoidHom = ⊥ := by
     have hh := congrArg (fun S : Subgroup J =>
       S.map (fixedRootGenerated K (RingEquiv.refl K)).subtype) hdisj
-    dsimp only at hh
+    dsimp -failIfUnchanged only at hh
     rwa [Subgroup.map_inf _ _ _ (fixedRootGenerated K (RingEquiv.refl K)).subtype_injective, map_conjugate,
       rootPart_raw_image, Subgroup.map_bot] at hh
   obtain ⟨u, hu, he⟩ := fixed_opposite_conjugate_by_positive K g.val

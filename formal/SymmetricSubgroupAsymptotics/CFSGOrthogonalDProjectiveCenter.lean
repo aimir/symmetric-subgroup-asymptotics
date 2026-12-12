@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIntegralRealization
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDPositiveSupport
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryCenter
-import SymmetricSubgroupAsymptotics.CFSGSerreSquareZeroProjectiveCenter
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDImageRealization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIntegralRealization
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDPositiveSupport
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryCenter
+public import SymmetricSubgroupAsymptotics.CFSGSerreSquareZeroProjectiveCenter
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDImageRealization
+
+@[expose] public section
 
 /-! The actual natural D elementary central quotient is centre-free,
 using the shared square-zero scalar ambiguity theorem. -/

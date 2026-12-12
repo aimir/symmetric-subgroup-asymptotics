@@ -7,6 +7,7 @@ bad-hexad indices. The whitelist permits false positives; membership in M12
 is never inferred from Witt preservation. The resulting centralizer statement
 is an upper bound, not an exact cardinal or full class-profile assertion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators Classical
@@ -2137,7 +2138,7 @@ theorem all_codes_witnesses (c : Fin 1944) : c ∈ literalWhitelist ∨
   · apply Or.inr
     refine ⟨⟨savedBadIndices[c.val]!%132,Nat.mod_lt _ (by decide)⟩,?_⟩
     apply rejects_of_raw_mask_false
-    simpa only [Bool.not_eq_true'] using hn
+    simpa only [Bool.not_eq_true'] using! hn
 
 theorem original_y_centralizer_card_le_thirtySix :
     Nat.card (Subgroup.centralizer ({y} : Set M12)) ≤ 36 := by

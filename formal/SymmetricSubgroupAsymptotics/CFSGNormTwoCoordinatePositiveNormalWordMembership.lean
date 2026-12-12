@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateFinitePositiveNormalForm
-import Mathlib.Algebra.Group.Subgroup.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateFinitePositiveNormalForm
+public import Mathlib.Algebra.Group.Subgroup.Finite
+
+@[expose] public section
 
 /-! Actual ordered normal words remain in a subgroup containing their
 actual root-parameter factors. This elementary product statement will

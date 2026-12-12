@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.DerivedGeneratorWords
-import Mathlib.GroupTheory.PresentedGroup
-import Mathlib.Data.Finset.Card
+module
+
+public import SymmetricSubgroupAsymptotics.DerivedGeneratorWords
+public import Mathlib.GroupTheory.PresentedGroup
+public import Mathlib.Data.Finset.Card
+
+@[expose] public section
 
 /-! Elementary two-generation tools, retaining actual generating subsets.
 No finiteness, simplicity, or classification assumption is used here. -/

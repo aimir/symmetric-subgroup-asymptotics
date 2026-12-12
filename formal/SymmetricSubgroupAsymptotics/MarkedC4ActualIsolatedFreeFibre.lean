@@ -7,6 +7,7 @@ For an arbitrary nonabelian physical first factor, a second-full subgroup
 with trivial isolated first intersection is the graph of an ACTUAL hom from
 the retained second image. Its finite epimorphism cost is constructed here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualIsolatedFreeFibre

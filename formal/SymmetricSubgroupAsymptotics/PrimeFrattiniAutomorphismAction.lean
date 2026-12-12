@@ -7,6 +7,7 @@ quotient. Functoriality supplies the inverse and multiplication laws.
 For a finite p-group, the actual action kernel is counted using the
 SAME Frattini generating tuple and original Frattini fibres. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimeFrattiniAutomorphismAction

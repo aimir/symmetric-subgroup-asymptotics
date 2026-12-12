@@ -38,13 +38,13 @@ def sixteenGenericTranslationSource_awayFromTwoFour
     inferInstanceAs (Finite (ActualWreathAffineCapacity.E S (localMap block Q) C).V)
   let D := ActualWreathAffineCapacity.refinedCapacityData S (localMap block Q) C
     traceyRefinedInducedModuleInput_proved
-    (by simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2) block.base
+    (by simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2) block.base
   let H := (ActualWreathAffineCapacity.jointCapacityInputRefined S
     (localMap block Q) C block.base D).toJointCapacity
       (hpi := QuotientGroup.mk'_surjective (ActualWreathAffineCapacity.K S (localMap block Q)))
   have hd : Module.finrank (ZMod C.p) C.V=4 := by
     simpa only [C,localTranslationChart,chart,PrimitiveAffineProfile.ElementaryChart.d]
-      using (Q.degreeSixteen_prime_dimension block.component_preprimitive (origin block) hr).2
+      using! (Q.degreeSixteen_prime_dimension block.component_preprimitive (origin block) hr).2
   have hcap : H.capacity ≤ (19/10 : ℝ)*Nat.card block.Points := by
     have hb := D.bounds
     change TraceyRefinedInducedCapacityBounds 2
@@ -56,7 +56,7 @@ def sixteenGenericTranslationSource_awayFromTwoFour
   have hcoeff' : H.coefficient ≤ (2 : ℝ)^traceyAffineCoefficientExponent
       4 (Nat.card block.Points) (traceyInducedGeneratorCeiling 4 (Nat.card block.Points))
       (traceyPermutationGeneratorCeiling w) w 2 := by
-    simpa only [H,hd,Fintype.card_eq_nat_card,S,initialState] using hcoeff
+    simpa only [H,hd,Fintype.card_eq_nat_card,S,initialState] using! hcoeff
   have hw : w=16*Nat.card block.Points :=
     (width_eq block).trans (congrArg (fun r : ℕ => r*Nat.card block.Points) hr)
   have heven : evenWidth w=w := by

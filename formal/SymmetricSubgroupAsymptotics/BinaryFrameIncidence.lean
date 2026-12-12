@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.ComplementCount
+module
+
+public import SymmetricSubgroupAsymptotics.ComplementCount
+
+@[expose] public section
 
 /-!
 # Counting actual subspace incidences through ordered injections
@@ -9,6 +13,7 @@ by the original general-linear-group factor, without forgetting incidence.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

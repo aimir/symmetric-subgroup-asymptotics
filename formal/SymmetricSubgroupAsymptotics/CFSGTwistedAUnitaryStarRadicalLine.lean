@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralParameters
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralRoot
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRootAxisPairing
-import SymmetricSubgroupAsymptotics.CFSGTwistedAFirstBlock
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralParameters
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralRoot
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRootAxisPairing
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAFirstBlock
+
+@[expose] public section
 
 /-! The off-diagonal parameter of a literal two-plane root star is an
 ACTUAL radical element. Its middle vector is supported on the first
 isotropic axis, so its norm vanishes in all fields and both parities.
 The three supported matrix entries are displayed explicitly. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

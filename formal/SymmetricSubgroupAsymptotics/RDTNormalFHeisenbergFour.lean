@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.NormalFQuotientPacketTransport
 point conjugation of every saturated K14 extension. Arbitrary original
 normal denominators follow the SAME group equivalence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 open BinaryHeisenbergFourCentralModel
@@ -27,10 +30,10 @@ def heisenbergFourSplitEquiv
     F.SplitAffineModel ≃* Model where
   toFun g := ⟨Multiplicative.ofAdd
       ⟨g.left.toAdd.val, (F.kernelSpace_eq_heisenberg_W hK) ▸ g.left.toAdd.property⟩,
-    ⟨g.right.val, by simpa only [hH] using g.right.property⟩⟩
+    ⟨g.right.val, by simpa only [hH] using! g.right.property⟩⟩
   invFun g := ⟨Multiplicative.ofAdd
       ⟨g.left.toAdd.val, (F.kernelSpace_eq_heisenberg_W hK).symm ▸ g.left.toAdd.property⟩,
-    ⟨g.right.val, by simpa only [hH] using g.right.property⟩⟩
+    ⟨g.right.val, by simpa only [hH] using! g.right.property⟩⟩
   left_inv g := by
     apply SemidirectProduct.ext
     · apply Multiplicative.toAdd.injective

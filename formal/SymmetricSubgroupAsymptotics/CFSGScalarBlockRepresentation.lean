@@ -8,6 +8,9 @@ import Mathlib.GroupTheory.Coset.Card
 multiplicity space. This constructs the multiplicity representation and
 its order divisor without assuming a centralizer order formula. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGScalarBlockRepresentation
@@ -77,7 +80,7 @@ theorem coefficientMap_apply (g : H) (a : I → k) (i : I) :
     · subst t
       simp
     · simp [hjt, Ne.symm hjt]
-  simpa only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, hs] using hh
+  simpa only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, hs] using! hh
 
 include hell hblock in
 theorem pure_stable (g : H) (a : I → k) :

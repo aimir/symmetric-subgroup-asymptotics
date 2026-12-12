@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.MarkerNormalizedKernel
-import SymmetricSubgroupAsymptotics.MarkerDefectSum
+module
+
+public import SymmetricSubgroupAsymptotics.MarkerNormalizedKernel
+public import SymmetricSubgroupAsymptotics.MarkerDefectSum
+
+@[expose] public section
 
 /-!
 # Decay of the complete defined positive-defect marker row
@@ -12,6 +16,7 @@ Physical coverage by the presentation kernel remains a separate statement.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators

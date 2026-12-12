@@ -5,6 +5,9 @@ import Mathlib.Algebra.Field.ZMod
 actual coordinate subspace. Only retained generator/basis columns occur;
 no enumeration of all vectors in the original kernel is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
@@ -52,6 +55,6 @@ theorem binaryCoordinateFixedDisplacements_card_le_of_certificate
       _ = K.inclusion (K.coordinates z.val) := congrArg K.inclusion hcoord
       _ = z.val := (K.mem_iff _).mp z.property.1
   have hc := Nat.card_le_card_of_injective f hf
-  simpa only [Nat.card_fun,Nat.card_fin,Nat.card_zmod] using hc
+  simpa only [Nat.card_fun,Nat.card_fin,Nat.card_zmod] using! hc
 
 end SymmetricSubgroupAsymptotics

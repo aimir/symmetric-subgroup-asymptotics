@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.TransitiveFourBinaryOrAlternating
 /-! Transitivity of the original point action transfers to the actual block
 image. Its four-point image can therefore enter the structural top split. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ProductBlockFrame
 variable {X I F : Type} {U : Subgroup (Equiv.Perm X)}

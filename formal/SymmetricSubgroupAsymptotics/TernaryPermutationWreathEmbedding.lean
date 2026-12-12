@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.TernarySignedPermutationSubgroupSocles
-import SymmetricSubgroupAsymptotics.OddMarkerTernaryChart
-import SymmetricSubgroupAsymptotics.PermutationalWreathProduct
+module
+
+public import SymmetricSubgroupAsymptotics.TernarySignedPermutationSubgroupSocles
+public import SymmetricSubgroupAsymptotics.OddMarkerTernaryChart
+public import SymmetricSubgroupAsymptotics.PermutationalWreathProduct
+
+@[expose] public section
 
 /-! The literal permutations of three points embed in ternary affine
 coordinates. Applied coordinatewise, this embeds every actual subgroup

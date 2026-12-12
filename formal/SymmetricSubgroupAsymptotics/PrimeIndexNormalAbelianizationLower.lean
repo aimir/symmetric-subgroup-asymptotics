@@ -7,6 +7,9 @@ import Mathlib.GroupTheory.Abelianization.Finite
 for the FULL abelianization order. No elementary-exponent assertion is made
 about that abelianization, and no monotonicity of normalGen is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical commutatorElement
 namespace SymmetricSubgroupAsymptotics
@@ -80,7 +83,7 @@ theorem pGroup_normalGen_prime_index_le_abelianization_card
     p ^ MarkedC4.normalGen N * p ≤ Nat.card (Abelianization G) := by
   have hcard : Nat.card (G ⧸ N) = p := N.index_eq_card.symm.trans hindex
   letI : IsCyclic (G ⧸ N) := isCyclic_of_prime_card hcard
-  simpa only [← pGroup_normalGen_eq_primeRelativeHead p hG N, hindex] using
+  simpa only [← pGroup_normalGen_eq_primeRelativeHead p hG N, hindex] using!
     primeRelativeHead_mul_index_le_abelianization_card p N
 
 end SymmetricSubgroupAsymptotics

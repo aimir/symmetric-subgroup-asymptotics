@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierS16RouteLocalCertificates
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierS16RouteLocalCertificates
+
+@[expose] public section
 
 /-!
 # Certified local slots and exact whole-word retention
@@ -11,6 +15,7 @@ literal-cell Fubini identity.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 

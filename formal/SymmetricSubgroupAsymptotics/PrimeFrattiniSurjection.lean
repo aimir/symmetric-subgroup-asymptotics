@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimeFrattini
-import SymmetricSubgroupAsymptotics.PrimeRelativeCharacters
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeFrattini
+public import SymmetricSubgroupAsymptotics.PrimeRelativeCharacters
+
+@[expose] public section
 
 /-! Surjections preserve the actual prime-evaluation kernel, and therefore
 preserve the original Frattini subgroup of a finite p-group. The restricted
 maps retain the original ambient conjugation. No extension is assumed split. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

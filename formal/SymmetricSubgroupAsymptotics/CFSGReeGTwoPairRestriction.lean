@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoDerivedPairNormalizer
-import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyStabilizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoDerivedPairNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyStabilizer
+
+@[expose] public section
 
 /-! Literal opposed-pair automorphisms of the actual derived fixed
 group restrict to automorphisms of the actual positive Ree group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoPairRestriction

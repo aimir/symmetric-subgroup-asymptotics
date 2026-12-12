@@ -6,6 +6,9 @@ import Lean.Elab.Tactic.Omega
 of index two. No uniform stabilizer cap or larger replacement subgroup
 is assumed or constructed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

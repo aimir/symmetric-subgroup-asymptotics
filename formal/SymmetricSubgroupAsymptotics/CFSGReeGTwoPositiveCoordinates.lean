@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalPositiveSubgroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalPositiveSubgroup
+
+@[expose] public section
 
 /-! The three free parameters carry the actual positive Ree group law.
 Its remaining coordinates are recovered from the literal fixed-word
 equations; the group law is never postulated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCoordinates

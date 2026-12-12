@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldRootColumns
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldWeylColumns
-import SymmetricSubgroupAsymptotics.CFSGQuadraticThreeStringNoncentral
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldRootColumns
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldWeylColumns
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticThreeStringNoncentral
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+
+@[expose] public section
 
 /-! Noncommutation is detected on the actual original root-matrix image.
 No assertion about the full natural matrix commutant is required. -/
@@ -52,6 +56,12 @@ theorem root_does_not_fix_weyl_root (K : Type) [Field K] (i : Fin r) :
   intro h
   apply hn
   have hh := congrArg Matrix.toLinAlgEquiv' h
-  simpa only [map_mul] using hh
+  change Matrix.toLinAlgEquiv' (U : Matrix (b.support ⊕ Roots A) (b.support ⊕ Roots A) K) *
+      (Matrix.toLinAlgEquiv' (W : Matrix (b.support ⊕ Roots A) (b.support ⊕ Roots A) K) *
+        Matrix.toLinAlgEquiv' e * Matrix.toLinAlgEquiv' ((W⁻¹ : (Matrix (b.support ⊕ Roots A) (b.support ⊕ Roots A) K)ˣ) : Matrix (b.support ⊕ Roots A) (b.support ⊕ Roots A) K)) *
+      Matrix.toLinAlgEquiv' ((U⁻¹ : (Matrix (b.support ⊕ Roots A) (b.support ⊕ Roots A) K)ˣ) : Matrix (b.support ⊕ Roots A) (b.support ⊕ Roots A) K) =
+    Matrix.toLinAlgEquiv' (W : Matrix (b.support ⊕ Roots A) (b.support ⊕ Roots A) K) *
+      Matrix.toLinAlgEquiv' e * Matrix.toLinAlgEquiv' ((W⁻¹ : (Matrix (b.support ⊕ Roots A) (b.support ⊕ Roots A) K)ˣ) : Matrix (b.support ⊕ Roots A) (b.support ⊕ Roots A) K)
+  simpa only [map_mul,U,W,e] using hh
 
 end SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNoncentralMatrix

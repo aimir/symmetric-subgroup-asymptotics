@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.RDTNormalFThirtyTwoCriticalReduction
 original normal quotient. Derived and top-order budgets are proved from
 the original pair geometry; no additional classification input remains. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

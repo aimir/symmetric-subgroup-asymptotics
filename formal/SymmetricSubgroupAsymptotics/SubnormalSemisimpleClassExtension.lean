@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGCompositionExtension
-import SymmetricSubgroupAsymptotics.SubnormalCoordinateClassBound
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCompositionExtension
+public import SymmetricSubgroupAsymptotics.SubnormalCoordinateClassBound
+
+@[expose] public section
 
 /-! Class bounds across the actual intersection of a subnormal group
 with a semisimple kernel. Kernel coordinates and quotient images are
 retained literally; arbitrary subgroups of a simple factor are never
 assigned the ambient factor's class bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.SubnormalSemisimpleClassExtension
@@ -38,7 +43,7 @@ theorem subnormal_product_class_card_le (n : ℕ) (S : Fin n → Type*)
   have himage (i : Fin n) : (f i).range.IsSubnormal := by
     have hs : (L.map (Pi.evalMonoidHom S i)).IsSubnormal :=
       hL.map (fun x => ⟨Pi.mulSingle i x,Pi.mulSingle_eq_same i x⟩)
-    simpa only [f,MonoidHom.range_comp,Subgroup.range_subtype] using hs
+    simpa only [f,MonoidHom.range_comp,Subgroup.range_subtype] using! hs
   apply SubnormalCoordinateClassBound.class_card_le_subnormal_coordinate_bounds
     n S (fun i => Nat.card (ConjClasses (S i))) f himage
     (fun _ M hM => simple_subnormal_class_card_le M hM)

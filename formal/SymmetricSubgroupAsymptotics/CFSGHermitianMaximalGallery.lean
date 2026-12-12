@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalExchange
-import Mathlib.Logic.Relation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalExchange
+public import Mathlib.Logic.Relation
+
+@[expose] public section
 
 /-! The actual maximal-isotropic gallery is connected. Each step
 loses at most one intersection dimension; induction strictly increases
 intersection with the target. No building or polar-space recognition
 theorem is supplied as an assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan

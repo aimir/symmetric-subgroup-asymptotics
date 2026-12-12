@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierActualDecoratedProducer
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierActualDecoratedProducer
+
+@[expose] public section
 
 /-!
 # A canonical finite alphabet for carrier decorations
@@ -12,6 +16,7 @@ automatic.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierDecorationCode
@@ -69,6 +74,8 @@ theorem card_le_bound_mul_sum {Actual : Type*} [Finite Actual]
           Nat.card (PhysicalFamily
             (wordParameter slot - binSupport b.1)
             b.1.1.1 b.1.1.2 (Fin (2 * wordParameter slot))) := by
+  letI : Finite (Target (wordParameter slot) Cold) :=
+    BinaryCarrierActualDecoratedTransport.targetFinite _ _
   let f : Actual →
       DecorationCode (wordParameter slot) Cold K ×
         Target (wordParameter slot) Cold :=

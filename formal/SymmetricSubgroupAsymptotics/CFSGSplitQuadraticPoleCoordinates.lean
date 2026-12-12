@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticHyperbolicShear
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailCoordinates
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticHyperbolicShear
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 /-! The actual split-D coordinates decompose into the first hyperbolic
 pair and its literal tail. The all-characteristic quadratic shear is
@@ -9,6 +13,7 @@ transported through this linear equivalence, retaining its precise
 natural-vector action and companion normalization. Root-group
 membership of these shears is a separate obligation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSplitQuadraticPoleCoordinates

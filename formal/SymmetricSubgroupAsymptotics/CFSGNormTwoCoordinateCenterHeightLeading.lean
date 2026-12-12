@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixLowestProduct
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeightLeadingKernel
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPositiveFirstLayer
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingFactor
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixLieDegree
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixDistinctDegreeCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixLowestProduct
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeightLeadingKernel
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPositiveFirstLayer
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingFactor
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixLieDegree
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixDistinctDegreeCoordinates
+
+@[expose] public section
 
 /-! At EVERY positive height, an actual element commuting with a simple
 root has zero coordinate at every root raisable by that simple root.
@@ -12,6 +16,7 @@ make the conclusion valid in every characteristic. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCenterHeightLeading
 open CFSGIntegerMatrixPairing CFSGNormTwoRootPairing CFSGSerreQuadraticMatrix
 open CFSGNormTwoGeckIntegralRealization CFSGNormTwoGeckLatticeDegree
@@ -34,7 +39,7 @@ local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
 local notation "D" => realizationData A hs hp b₀ s₀
 local notation "ell" => latticeWeight A hs hp b₀
-private abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
+abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
 
 theorem canonical_simple_height_leading (K : Type) [Field K] (i : Fin r) :
     BelowCut (heightWeight A hd hs hp ho) 1
@@ -57,7 +62,7 @@ theorem canonical_simple_height_leading (K : Type) [Field K] (i : Fin r) :
       omega))
   · have hf := simple_firstLayer A hs hp b₀ s₀ coordinateHeight (simple_height A hd hs hp ho) K i 1
     rw [hweight] at hf
-    simpa only [firstLayer,firstPart,one_smul] using hf
+    simpa only [firstLayer,firstPart,degreePart,one_smul] using hf
 
 theorem lowest_bracket_zero_of_commutes (K : Type) [Field K] (h : ℤ) (hh : 0<h)
     (u : PositiveGroup A hd hs hp ho K) (hu : u∈heightTailInPositive A hd hs hp ho K h)

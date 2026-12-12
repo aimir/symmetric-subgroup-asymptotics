@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.NormalChainSocleGenerators
 stored degree12rows have outer order at most2. No new degree12 catalogue
 or normal-subgroup list is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveTwelveExactProfileNormalGenerators
@@ -50,7 +51,7 @@ theorem socle_quotient_card_le_two : Nat.card (L ⧸ D.profile.E)≤2 := by
     (by simp) (by simp) (D.oneFactor_socle_nontrivial hone)
     (D.oneFactor_socle_le hone) (D.factorCount_eq_chart.symm.trans hone)
   exact M.quotientOrder_eq.trans_le
-    (twelve_receipt_outer_le_two M.row (by simpa using M.degree_eq))
+    (twelve_receipt_outer_le_two M.row (by simpa using! M.degree_eq))
 
 include D catalogue in
 theorem normal_total (A B : Subgroup L) (hA : A.Normal) (hB : B.Normal) : A≤B ∨ B≤A :=

@@ -8,6 +8,9 @@ import SymmetricSubgroupAsymptotics.BinaryKernelRankTailNumerics
 in its cold coefficient, and the complete finite-index kernel rank tail
 on its hot sources. No epimorphism or top-map multiplicity is omitted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.WidthThirtyTwoFiniteTopBinaryEnvelope

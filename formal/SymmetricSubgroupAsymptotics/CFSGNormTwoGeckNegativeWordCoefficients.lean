@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNegativeQuadraticGrade
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNegativeQuadraticGrade
+
+@[expose] public section
 
 /-! The two EXPLICIT coefficients of an actual negative-root Weyl word.
 The first coefficient remains nonzero over every field because it is an
@@ -60,7 +64,15 @@ theorem second_support (K : Type) [Field K] (w : List (Fin r)) (i : Fin r) :
   have hh := supported_conjugation ell (wordLinear A hs hp b s w).toAddEquiv
     (-(s i:Roots A).val+ -(s i:Roots A).val) _ _ _ hP
     (field_negative_second_support A hs hp b s K i) hQ
-  simpa only [map_add] using hh
+  have hadd : (wordLinear A hs hp b s w).toAddEquiv
+      (-(s i:Roots A).val + -(s i:Roots A).val) =
+      wordLinear A hs hp b s w (-(s i:Roots A).val) +
+        wordLinear A hs hp b s w (-(s i:Roots A).val) := by
+    change wordLinear A hs hp b s w
+      (-(s i:Roots A).val + -(s i:Roots A).val) = _
+    exact (wordLinear A hs hp b s w).map_add _ _
+  rw [hadd] at hh
+  simpa only [secondCoefficient,CFSGAlgebraConjugationAction.action_apply] using hh
 
 theorem first_ne_zero (K : Type) [Field K] (w : List (Fin r)) (i : Fin r) :
     firstCoefficient A hs hp b s K w i≠0 := by
@@ -69,10 +81,10 @@ theorem first_ne_zero (K : Type) [Field K] (w : List (Fin r)) (i : Fin r) :
     apply (CFSGAlgebraConjugationAction.action K
       (Matrix (b.support⊕Roots A) (b.support⊕Roots A) K)
       (wordUnit A hs hp b s K w)).injective
-    simpa only [map_zero] using hz
+    simpa only [map_zero, firstCoefficient] using hz
   have hentry := congrArg (fun M : Matrix (b.support⊕Roots A) (b.support⊕Roots A) K=>
     M (Sum.inl (s i)) (Sum.inr (s i:Roots A))) hF
-  dsimp only at hentry
+  try dsimp only at hentry
   rw [field_F_unit_entry] at hentry
   exact one_ne_zero hentry
 

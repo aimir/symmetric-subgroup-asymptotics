@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGSylowTwoNormalizerSolvable
-import SymmetricSubgroupAsymptotics.FiniteGeneratorWord
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSylowTwoNormalizerSolvable
+public import SymmetricSubgroupAsymptotics.FiniteGeneratorWord
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Two actual commuting binary frames, together with literal recovery
 words for the original generating tuple, certify Good Sylow two.
@@ -9,6 +13,7 @@ Frames may be elementary abelian, cyclic or degenerate; no order-four
 element, subgroup order, maximality or independent generation label is
 assumed. The whole-element power and recovery equations are proof data. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGCommutingBinaryFrameGeneration
 
@@ -23,7 +28,7 @@ theorem Frame.isPGroup {seed : ι → G} (F : Frame seed) :
     IsPGroup 2 (Subgroup.closure (Set.range seed)) := by
   have habel : IsMulCommutative (Subgroup.closure (Set.range seed)) := by
     apply Subgroup.isMulCommutative_closure
-    rintro _ ⟨i,rfl⟩ _ ⟨j,rfl⟩
+    rintro _ ⟨i,rfl⟩ _ ⟨j,rfl⟩ _
     exact (F.commute i j).eq
   have hpow : ∀ x (hx : x∈Subgroup.closure (Set.range seed)),x^(2^F.exponent)=1 := by
     intro x hx
@@ -86,8 +91,8 @@ def pairFrame (a z : G) (ha : a^2=1) (hz : z^2=1) (haz : Commute a z) :
   exponent := 1
   power i := by
     cases i with
-    | false => simpa only [pair,pow_one] using ha
-    | true => simpa only [pair,pow_one] using hz
+    | false => simpa only [pair,pow_one] using! ha
+    | true => simpa only [pair,pow_one] using! hz
   commute i j := by
     cases i <;> cases j
     · exact Commute.refl a
@@ -100,8 +105,8 @@ whole-element equation. No exact order or nontriviality is needed. -/
 theorem half_product_properties (a t : G) (ha : a^2=1) (ht : t^2=1)
     (m : ℕ) (hrotation : (a*t)^(2*m)=1) :
     ((a*t)^m)^2=1 ∧ Commute a ((a*t)^m) := by
-  have haa : a*a=1 := by simpa only [pow_two] using ha
-  have htt : t*t=1 := by simpa only [pow_two] using ht
+  have haa : a*a=1 := by simpa only [pow_two] using! ha
+  have htt : t*t=1 := by simpa only [pow_two] using! ht
   have hai : a⁻¹=a := inv_eq_of_mul_eq_one_right haa
   have hti : t⁻¹=t := inv_eq_of_mul_eq_one_right htt
   have hconj : a*(a*t)*a⁻¹=(a*t)⁻¹ := by
@@ -113,7 +118,7 @@ theorem half_product_properties (a t : G) (ha : a^2=1) (ht : t^2=1)
     rw [←pow_mul,Nat.mul_comm m 2]
     exact hrotation
   have hzi : ((a*t)^m)⁻¹=(a*t)^m :=
-    inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using hz)
+    inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using! hz)
   have hp := map_pow (MulAut.conj a).toMonoidHom (a*t) m
   change a*((a*t)^m)*a⁻¹=(a*(a*t)*a⁻¹)^m at hp
   rw [hconj,inv_pow] at hp

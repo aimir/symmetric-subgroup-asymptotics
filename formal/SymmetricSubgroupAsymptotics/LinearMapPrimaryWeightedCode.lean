@@ -9,6 +9,7 @@ characteristic polynomial. Equal weighted labels construct an actual
 polynomial-module intertwiner through the existing cyclic-code theorem;
 no uniqueness of a chosen primary chart is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators

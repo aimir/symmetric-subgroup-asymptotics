@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PairedPermutations
-import SymmetricSubgroupAsymptotics.BinaryPlaneFunctions
+module
+
+public import SymmetricSubgroupAsymptotics.PairedPermutations
+public import SymmetricSubgroupAsymptotics.BinaryPlaneFunctions
+
+@[expose] public section
 
 /-!
 # The concrete critical permutation actions
@@ -106,7 +110,9 @@ theorem regularBinaryAction_injective (m : ℕ) : Function.Injective (regularBin
 
 theorem regularBinaryAction_transitive {m : ℕ} (x y : Fin m → ZMod 2) :
     ∃ a : Multiplicative (Fin m → ZMod 2), regularBinaryAction m a x = y := by
-  exact ⟨Multiplicative.ofAdd (y - x), by simp [regularBinaryAction]⟩
+  refine ⟨Multiplicative.ofAdd (y - x), ?_⟩
+  change x + (y - x) = y
+  exact add_sub_cancel x y
 
 /-- The canonical binary quotient for each regular action is the identity. -/
 def regularBinaryQuotient (m : ℕ) :

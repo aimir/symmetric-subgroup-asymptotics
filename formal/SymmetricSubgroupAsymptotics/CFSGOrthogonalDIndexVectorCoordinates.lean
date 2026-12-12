@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationForkAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSignedPermutation
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticForm
-import SymmetricSubgroupAsymptotics.CFSGTypeAVectorTransitivity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationForkAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSignedPermutation
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticForm
+public import SymmetricSubgroupAsymptotics.CFSGTypeAVectorTransitivity
+
+@[expose] public section
 
 /-! Literal D vector-normalization primitives: the original SL double
 action, signed coordinate permutations and actual terminal fork word.
 All ranks and scalar signs remain in the original matrix coordinates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

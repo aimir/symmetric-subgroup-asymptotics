@@ -7,6 +7,9 @@ import Mathlib.GroupTheory.Index
 The top predicate need not be a subgroup. No extension splitting or chosen
 independent lift is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.QuotientCenterProjectionCard
 
@@ -62,7 +65,7 @@ theorem card_mul_le (N : Subgroup G) [N.Normal]
   have hkc : Nat.card f.ker ≤ Nat.card A := Nat.card_le_card_of_injective k hk
   let r : f.range → {t : H // T t} := fun x => ⟨x.val, by
     obtain ⟨g, hg⟩ := x.property
-    simpa only [← hg] using htop g.val g.property⟩
+    simpa only [← hg] using! htop g.val g.property⟩
   have hr : Function.Injective r := by
     intro x y h
     exact Subtype.ext (congrArg (fun z : {t : H // T t} => z.val) h)

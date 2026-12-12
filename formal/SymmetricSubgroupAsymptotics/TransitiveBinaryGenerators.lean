@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.TransitiveBinaryNormalHead
-import SymmetricSubgroupAsymptotics.PrimeFrattiniGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.TransitiveBinaryNormalHead
+public import SymmetricSubgroupAsymptotics.PrimeFrattiniGenerators
+
+@[expose] public section
 
 /-! Actual short generating tuples for a faithful transitive binary group.
 The character bound is derived from the all-normal theorem at the original

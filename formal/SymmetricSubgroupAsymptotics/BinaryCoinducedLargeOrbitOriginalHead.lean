@@ -39,7 +39,7 @@ theorem head_le_six_on_points (x : X) (P : Sylow 3 G)
       · intro hz
         obtain ⟨p, hp⟩ := MulAction.mem_orbit_iff.mp hz
         refine MulAction.mem_orbit_iff.mpr ⟨p, ?_⟩
-        simpa only [hp, e.apply_symm_apply] using (he p (e.symm y)).symm
+        simpa only [hp, e.apply_symm_apply] using! (he p (e.symm y)).symm
       · intro hz
         obtain ⟨p, hp⟩ := MulAction.mem_orbit_iff.mp hz
         refine MulAction.mem_orbit_iff.mpr ⟨p, ?_⟩

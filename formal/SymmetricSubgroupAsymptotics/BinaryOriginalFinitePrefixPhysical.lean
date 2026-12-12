@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.BinaryPairZeroCutPositiveFusion
-import SymmetricSubgroupAsymptotics.BinaryPairFrameTransport
-import SymmetricSubgroupAsymptotics.FusionOrbitRepresentativeCharts
-import SymmetricSubgroupAsymptotics.BinaryOrderCharacterDirectFusion
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairZeroCutPositiveFusion
+public import SymmetricSubgroupAsymptotics.BinaryPairFrameTransport
+public import SymmetricSubgroupAsymptotics.FusionOrbitRepresentativeCharts
+public import SymmetricSubgroupAsymptotics.BinaryOrderCharacterDirectFusion
+
+@[expose] public section
 
 /-!
 # The original binary orbit sectors of degree 1024 and 2048
@@ -14,6 +18,7 @@ input is needed for this zero-cut installation.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical

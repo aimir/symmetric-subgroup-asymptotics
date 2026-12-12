@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRelations
-import SymmetricSubgroupAsymptotics.CFSGSerreDiagramLattice
-import Mathlib.Tactic.Module
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRelations
+public import SymmetricSubgroupAsymptotics.CFSGSerreDiagramLattice
+public import Mathlib.Tactic.Module
+
+@[expose] public section
 
 /-! The literal original G2 positive Serre string, with rational divided
 powers normalized before reduction. The coefficient three in the top

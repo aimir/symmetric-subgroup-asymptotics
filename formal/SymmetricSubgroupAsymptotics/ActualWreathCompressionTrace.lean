@@ -251,7 +251,7 @@ theorem envelope_eta_le_abelianLength :
       letI : Group D' := groupD'
       letI : Finite D' := finiteD'
       simpa only [envelope, abelianLength,
-        RelativeCompleteSourceEnvelope.semisimpleStep] using
+        RelativeCompleteSourceEnvelope.semisimpleStep] using!
         envelope_eta_le_abelianLength next
 
 /-- Exact prime-weighted version of the half-capacity estimate.  An
@@ -279,7 +279,7 @@ theorem envelope_eta_le_elementaryLogBudget_quarter :
         exact one_div_le_one_div_of_le (by norm_num) hp2
       have hslope : Real.logb 2 C.p / C.p ≤ Real.logb 2 C.p / 2 := by
         rw [div_eq_mul_inv, div_eq_mul_inv]
-        exact mul_le_mul_of_nonneg_left (by simpa [one_div] using hinv) hlog0
+        exact mul_le_mul_of_nonneg_left (by simpa [one_div] using! hinv) hlog0
       have hfirst : Real.logb 2 C.p / C.p * H.capacity ≤
           ((Fintype.card I : ℝ) / 4) *
             ((Module.finrank (ZMod C.p) C.V : ℝ) * Real.logb 2 C.p) := by
@@ -312,7 +312,7 @@ theorem envelope_eta_le_elementaryLogBudget_quarter :
       letI : Group D' := groupD'
       letI : Finite D' := finiteD'
       simpa only [envelope, elementaryLogBudget,
-        RelativeCompleteSourceEnvelope.semisimpleStep] using
+        RelativeCompleteSourceEnvelope.semisimpleStep] using!
         envelope_eta_le_elementaryLogBudget_quarter next
 
 end ActualWreathCompressionTower
@@ -375,8 +375,8 @@ private theorem firstChief_minimal
   refine ⟨hne, ?_⟩
   intro K hK hKE
   have h := s.chief i0 K hK (by rw [hlow]; exact bot_le)
-    (by simpa [hE] using hKE)
-  simpa [hlow, hE] using h
+    (by simpa [hE] using! hKE)
+  simpa [hlow, hE] using! h
 
 /-- Construct the traced tower by the same literal minimal-normal induction
 as the untraced existence theorem. -/
@@ -419,14 +419,14 @@ theorem nonempty_of_capacity
         obtain ⟨next⟩ := ih (Nat.card D') (by omega)
           (S₀.quotient D' phi hphi) rfl
         have hker : phi.ker = E := QuotientGroup.ker_mk' E
-        have hker_ne : phi.ker ≠ ⊥ := by simpa [hker] using hfirst.1
+        have hker_ne : phi.ker ≠ ⊥ := by simpa [hker] using! hfirst.1
         have hker_min : ∀ K : Subgroup S₀.D,
             K.Normal → K ≤ phi.ker → K = ⊥ ∨ K = phi.ker := by
           intro K hK hle
-          have hleE : K ≤ E := by simpa [hker] using hle
+          have hleE : K ≤ E := by simpa [hker] using! hle
           rcases hfirst.2 K hK hleE with hbot | htop
           · exact Or.inl hbot
-          · exact Or.inr (by simpa [hker] using htop)
+          · exact Or.inr (by simpa [hker] using! htop)
         let c := prependMinimalNormalChiefSeries E hfirst.1 hfirst.2 next.chief
         have hc := prependMinimalNormalChiefSeries_abelianLength
           E hfirst.1 hfirst.2 next.chief
@@ -459,7 +459,7 @@ theorem nonempty_of_capacity
           change next.tower.abelianLength =
             actualChiefSeriesAbelianLength c
           rw [hc, chiefAbelianLength_nonabelian E]
-          · simpa only [zero_add] using next.abelianLength_eq
+          · simpa only [zero_add] using! next.abelianLength_eq
           · intro hEcomm
             apply hcomm
             rw [hker]

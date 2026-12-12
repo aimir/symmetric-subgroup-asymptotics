@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPairAlignment
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBorelIntersection
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveSylow
-import SymmetricSubgroupAsymptotics.CoprimeTernaryCentralizerLift
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPairAlignment
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBorelIntersection
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveSylow
+public import SymmetricSubgroupAsymptotics.CoprimeTernaryCentralizerLift
+
+@[expose] public section
 
 /-! The SAME original derived/full-centre quotient receives the actual
 positive and negative Sylow normalizers. Central kernel containment in
 both normalizers is explicit; no automorphism of the quotient is lifted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalBorelNormalizers

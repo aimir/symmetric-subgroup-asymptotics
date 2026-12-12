@@ -1,16 +1,22 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeBracketLine
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeCoefficientSeparation
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeBracketLine
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeCoefficientSeparation
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+
+@[expose] public section
 
 /-! A genuine scalar-valued alternating pairing on the original cube
 coefficient space. The scalar is extracted from its proved highest-root
 line, and primitive complementary coefficients establish nondegeneracy
 over every coefficient field. This is not yet fixed-field descent. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleScalarPairing
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 open CFSGTrialityD4NormTwo CFSGTrialityD4PositiveRootOrbits CFSGTrialityD4MiddleCube
 open CFSGTrialityGeckDiagramCovariance CFSGTrialityGeckMiddleFirstLayer

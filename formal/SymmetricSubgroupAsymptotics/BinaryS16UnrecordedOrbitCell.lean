@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryS16RecordedBlockRecovery
-import SymmetricSubgroupAsymptotics.BinaryS16TargetOrbitAccessor
-import SymmetricSubgroupAsymptotics.BinaryS16DirectPhysicalEncoding
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16RecordedBlockRecovery
+public import SymmetricSubgroupAsymptotics.BinaryS16TargetOrbitAccessor
+public import SymmetricSubgroupAsymptotics.BinaryS16DirectPhysicalEncoding
+
+@[expose] public section
 
 /-!
 # One-cell S16 source orbits inside the physical target
@@ -18,6 +22,7 @@ that the orbit emitted no mixed-table record.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 open scoped Classical
@@ -113,7 +118,7 @@ theorem fullOn_cast_source
       ((Equiv.cast (congrArg (OrbitProfilePoints Omega) hm)).trans e) G) :
     OrbitProfileFullOn U e G := by
   subst n
-  simpa using hG
+  simpa using! hG
 
 theorem target_full_on_cellPointChart
     {G : Subgroup (Equiv.Perm (Fin (2 * N)))}
@@ -126,7 +131,7 @@ theorem target_full_on_cellPointChart
       (colors (BinaryS16FusionNaturalPointChart.routeSlot H hH)))
     (cellPointChart H hH)
   simpa only [BinaryS16FusionNaturalPointChart.pointChart,
-    BinaryCarrierFusionNaturalPointChart.pointChart, cellPointChart] using hG
+    BinaryCarrierFusionNaturalPointChart.pointChart, cellPointChart] using! hG
 
 /-- A point in a literal routed cell goes, under the cell chart, through the
 retained local chart and then through the simultaneous original-orbit chart.
@@ -188,7 +193,7 @@ theorem assemble_block (q : Occurrence H hH) :
         q.1.orbit := by
   simpa only [BinaryS16FusionNaturalPointChart.assemble,
     profilePointEquivOccurrencePoint,
-    BinaryS16JointOrbitData.orbitIndex_eq_fst] using
+    BinaryS16JointOrbitData.orbitIndex_eq_fst] using!
       (BinaryS16JointOrbitData.data H hH).chart_block q.1 q.2
 
 /-- One literal cell fills the complete local source model whenever it is
@@ -245,7 +250,7 @@ theorem targetOrbit_eq_sourceOrbit_of_uniqueCell
   have horbit := orbit_eq_block_of_transitive
     (target_full_on_cellPointChart H hH hG) htransSubtype a.2 (e x)
   have hbase : cellPointChart H hH ⟨a.1,a.2,e x⟩ = z := by
-    simpa only [d,a,e,z,cellColor] using cellPointChart_apply H hH d x
+    simpa only [d,a,e,z,cellColor] using! cellPointChart_apply H hH d x
   rw [hbase] at horbit
   rw [horbit]
   calc
@@ -259,11 +264,11 @@ theorem targetOrbit_eq_sourceOrbit_of_uniqueCell
       · rintro ⟨y,rfl⟩
         obtain ⟨y,rfl⟩ := e.surjective y
         refine ⟨y,?_⟩
-        simpa only [d,a,e,cellColor] using
+        simpa only [d,a,e,cellColor] using!
           (cellPointChart_apply H hH d y).symm
       · rintro ⟨y,rfl⟩
         refine ⟨e y,?_⟩
-        simpa only [d,a,e,cellColor] using cellPointChart_apply H hH d y
+        simpa only [d,a,e,cellColor] using! cellPointChart_apply H hH d y
     _ = Set.range (fun y : BinaryS16JointOrbitData.Points H hH q.1 ↦
           BinaryS16FusionNaturalPointChart.assemble H hH ⟨q,y⟩) := by
       ext w

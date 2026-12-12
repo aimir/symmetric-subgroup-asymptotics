@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryFourPairIntrinsicCoverage
-import SymmetricSubgroupAsymptotics.PermutationPairOrbitMoment
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryFourPairIntrinsicCoverage
+public import SymmetricSubgroupAsymptotics.PermutationPairOrbitMoment
+
+@[expose] public section
 
 /-!
 # The intrinsic noncritical four-frame incidence
@@ -11,6 +15,7 @@ the whole intrinsic family.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 attribute [local instance] Fintype.ofFinite
@@ -78,9 +83,8 @@ def sourceOfMarked (N : ℕ) (z : MarkedFamily N) :
     (sourceOfMarked N z).val = z.1.val := rfl
 
 def sourceFrame (N : ℕ) (z : MarkedFamily N) :
-    PermutationPairOrbitCharacters.Frame (sourceOfMarked N z).val 4 := by
-  rw [sourceOfMarked_val]
-  exact z.2
+    PermutationPairOrbitCharacters.Frame (sourceOfMarked N z).val 4 :=
+  z.2
 
 def markedEmbedding (N : ℕ) :
     MarkedFamily N ↪

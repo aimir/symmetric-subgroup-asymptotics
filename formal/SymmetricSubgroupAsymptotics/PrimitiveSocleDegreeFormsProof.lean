@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleFullStructure
-import SymmetricSubgroupAsymptotics.PrimitiveSocleStabilizerDegreeForms
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleFullStructure
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleStabilizerDegreeForms
+
+@[expose] public section
 
 /-! The full primitive socle has the exact raw O'Nan--Scott degree forms.
 All structural steps use the original finite action and actual full socle. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleONanScottHelpers

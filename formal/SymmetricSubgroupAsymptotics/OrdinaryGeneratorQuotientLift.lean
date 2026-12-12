@@ -4,6 +4,9 @@ import Mathlib.GroupTheory.QuotientGroup.Finite
 /-! An actual ordinary generating set in a quotient lifts with the same
 cardinality to a supplement of its original kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -31,7 +34,7 @@ theorem lift_generating_finset_mod_kernel
     change f (x⁻¹*g)=1
     rw [map_mul,map_inv,hxg,inv_mul_cancel]
   have h := (H⊔f.ker).mul_mem (Subgroup.mem_sup_left hx) (Subgroup.mem_sup_right hk)
-  simpa only [mul_inv_cancel_left] using h
+  simpa only [mul_inv_cancel_left] using! h
 
 theorem exists_generating_supplement_of_quotient_card_le_pow
     {G : Type} [Group G] [Finite G] (C : Subgroup G) [C.Normal] (d a : ℕ)
@@ -42,6 +45,6 @@ theorem exists_generating_supplement_of_quotient_card_le_pow
   obtain ⟨T,hT,hgen⟩ := lift_generating_finset_mod_kernel
     (QuotientGroup.mk' C) (QuotientGroup.mk'_surjective C) S hS
   refine ⟨T,hT.trans hsize,?_⟩
-  simpa only [QuotientGroup.ker_mk'] using hgen
+  simpa only [QuotientGroup.ker_mk'] using! hgen
 
 end SymmetricSubgroupAsymptotics

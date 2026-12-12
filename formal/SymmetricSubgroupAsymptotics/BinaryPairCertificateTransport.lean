@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryPairFiniteRows
-import SymmetricSubgroupAsymptotics.BinaryPairOriginalCapacity
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairFiniteRows
+public import SymmetricSubgroupAsymptotics.BinaryPairOriginalCapacity
+
+@[expose] public section
 
 /-! Simultaneous transport of every literal object in a pair certificate.
 The fixed preimage, cut, normal, pair action and cover all use the same

@@ -57,9 +57,9 @@ theorem topAmbient_full :
   | mem x hx =>
       obtain ⟨i, rfl⟩ := hx
       exact Subgroup.subset_closure ⟨i, rfl⟩
-  | one => simpa only [map_one] using Subgroup.one_mem (Subgroup.closure (Set.range topAmbient))
-  | mul x y _ _ hx hy => simpa only [map_mul] using Subgroup.mul_mem _ hx hy
-  | inv x _ hx => simpa only [map_inv] using Subgroup.inv_mem _ hx
+  | one => simpa only [map_one] using! Subgroup.one_mem (Subgroup.closure (Set.range topAmbient))
+  | mul x y _ _ hx hy => simpa only [map_mul] using! Subgroup.mul_mem _ hx hy
+  | inv x _ hx => simpa only [map_inv] using! Subgroup.inv_mem _ hx
 
 def representation : Representation (ZMod 2) Top ModelModule :=
   permutationFunctionRepresentation (ZMod 2) Top (Fin 8)
@@ -93,7 +93,7 @@ theorem binarySubgroup_card : Nat.card binarySubgroup = 8 := by
   decide +kernel
 
 theorem binarySubgroup_isPGroup : IsPGroup 2 binarySubgroup :=
-  IsPGroup.of_card (n := 3) (by simpa using binarySubgroup_card)
+  IsPGroup.of_card (n := 3) (by simpa using! binarySubgroup_card)
 
 private def binaryRepresentativeRow (x : Fin 8) : Fin 24 :=
   (#[0, 3, 9, 2, 4, 12, 19, 10] : Array (Fin 24))[x.val]!
@@ -135,7 +135,7 @@ private theorem binaryFixedEval_injective :
     change ((((actionEquiv (u : Source) : Top) : Equiv.Perm (Fin 8))⁻¹)
       (((actionEquiv (u : Source) : Top) : Equiv.Perm (Fin 8)) 0)) =
       ((((actionEquiv (u : Source) : Top) : Equiv.Perm (Fin 8))⁻¹) x) at h
-    simpa only [Equiv.Perm.inv_def, Equiv.symm_apply_apply] using h.symm
+    simpa only [Equiv.Perm.inv_def, Equiv.symm_apply_apply] using! h.symm
   have hf := congrFun (f.2 u) x
   have hg := congrFun (g.2 u) x
   change f.1
@@ -153,7 +153,7 @@ theorem binaryRestricted_invariants_finrank :
   apply le_antisymm
   · have h := binaryFixedEval.finrank_le_finrank_of_injective
       binaryFixedEval_injective
-    simpa only [Module.finrank_self] using h
+    simpa only [Module.finrank_self] using! h
   · let one : binaryRestrictedRepresentation.invariants :=
       ⟨fun _ ↦ 1, fun _ ↦ rfl⟩
     have hne : binaryRestrictedRepresentation.invariants ≠ ⊥ := by
@@ -161,7 +161,7 @@ theorem binaryRestricted_invariants_finrank :
       have hone : (one : ModelModule) ∈ (⊥ : Submodule (ZMod 2) ModelModule) := by
         rw [← h]
         exact one.2
-      have hz : (one : ModelModule) = 0 := by simpa only [Submodule.mem_bot] using hone
+      have hz : (one : ModelModule) = 0 := by simpa only [Submodule.mem_bot] using! hone
       have := congrFun hz 0
       norm_num at this
     exact Submodule.one_le_finrank_iff.mpr hne
@@ -297,7 +297,7 @@ theorem subrepresentation_schurCapacity_le_one
   have hcap' : representationSchurCapacity sigma ≤ 1 :=
     hcap.trans (by exact_mod_cast hinv)
   simpa only [sigma, representationSchurCapacity_comp
-    actionEquiv.toMonoidHom actionEquiv.surjective] using hcap'
+    actionEquiv.toMonoidHom actionEquiv.surjective] using! hcap'
 
 def sourceWord (word : List (Fin 4)) : Source :=
   (word.reverse.map PrimitiveAffineEightFrameRow0TopCertificate.ambient).prod

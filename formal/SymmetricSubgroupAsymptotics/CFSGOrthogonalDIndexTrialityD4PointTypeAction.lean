@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4StarCliqueAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4PointLabelCoverage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4StarCliqueAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4PointLabelCoverage
+
+@[expose] public section
 
 /-! The ACTUAL index-three subgroup acts on literal Q-singular points
 by descending its original star-set action through PROVED connected
 classes. No point action or geometric lifting is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace
@@ -44,7 +49,7 @@ def pointTypePermutation (f : naturalPointTypeStabilizer K p) : Equiv.Perm (Orig
   toFun := pointTypeImage K p f
   invFun := pointTypeImage K p f⁻¹
   left_inv := pointTypeImage_inv_cancel K p f
-  right_inv U := by simpa only [inv_inv] using pointTypeImage_inv_cancel K p f⁻¹ U
+  right_inv U := by simpa only [inv_inv] using! pointTypeImage_inv_cancel K p f⁻¹ U
 
 def pointTypeAction : naturalPointTypeStabilizer K p →* Equiv.Perm (OriginalPoints K) where
   toFun := pointTypePermutation K p

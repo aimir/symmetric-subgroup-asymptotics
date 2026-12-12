@@ -66,7 +66,7 @@ theorem complement_mem (negate : Bool) (v : Vector) (h : Complement) :
     · exact Subgroup.subset_closure (Set.mem_range_self (3 : Fin 4))
   have hr : (inr rotation : Model negate) ∈ K := by
     have hm := K.mul_mem hrs (K.inv_mem hs)
-    simpa only [← map_inv, ← map_mul, mul_inv_cancel_right] using hm
+    simpa only [← map_inv, ← map_mul, mul_inv_cancel_right] using! hm
   have hblock (c : Block) : (inr (inl c) : Model negate) ∈ K := by
     have hc : (Multiplicative.ofAdd (1 : ZMod 4)) ^ c.toAdd.val = c := by
       apply Multiplicative.toAdd.injective

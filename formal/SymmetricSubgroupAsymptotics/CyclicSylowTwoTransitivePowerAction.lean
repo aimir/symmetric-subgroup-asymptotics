@@ -5,6 +5,7 @@ import Mathlib.GroupTheory.Transfer
 degree forces the whole group to be binary. Burnside's actual normal
 complement has odd order; its original point orbits are therefore trivial. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -28,8 +29,8 @@ theorem isPGroup_of_cyclic_sylow_two (P : Sylow 2 G) (hcyclic : IsCyclic P)
   have hsup := (MonoidHom.ker_transferSylow_isComplement' P hnorm).sup_eq_top
   have htop : (P : Subgroup G) = ⊤ := by
     change K ⊔ (P : Subgroup G) = ⊤ at hsup
-    simpa only [hK,bot_sup_eq] using hsup
-  have hp : IsPGroup 2 (⊤ : Subgroup G) := htop ▸ P.2
+    simpa only [hK,bot_sup_eq] using! hsup
+  have hp : IsPGroup 2 (⊤ : Subgroup G) := htop ▸ P.isPGroup
   exact hp.of_equiv Subgroup.topEquiv
 
 end SymmetricSubgroupAsymptotics

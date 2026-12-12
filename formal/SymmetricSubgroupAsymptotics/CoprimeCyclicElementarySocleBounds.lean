@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CoprimeCyclicQuotientSocleBounds
-import SymmetricSubgroupAsymptotics.CoprimeCyclicElementarySocles
+module
+
+public import SymmetricSubgroupAsymptotics.CoprimeCyclicQuotientSocleBounds
+public import SymmetricSubgroupAsymptotics.CoprimeCyclicElementarySocles
+
+@[expose] public section
 
 /-!
 # Positive quotient-socle bounds from an actual elementary kernel module

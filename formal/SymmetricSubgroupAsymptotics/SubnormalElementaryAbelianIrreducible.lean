@@ -1,11 +1,16 @@
-import Mathlib.GroupTheory.IsSubnormal
-import Mathlib.GroupTheory.Commutator.Basic
+module
+
+public import Mathlib.GroupTheory.IsSubnormal
+public import Mathlib.GroupTheory.Commutator.Basic
+
+@[expose] public section
 
 /-! A subnormal subgroup that acts irreducibly and nontrivially by
 conjugation on a normal subgroup must contain it. The group-theoretic
 statement is stronger than the elementary-abelian application: no field,
 splitting, or coprime-order assumption is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.SubnormalElementaryAbelianIrreducible

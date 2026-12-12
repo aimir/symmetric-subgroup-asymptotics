@@ -10,6 +10,8 @@ small dimension obtains an extra actual mixed-commutator bit as soon as
 the original normal has index at least eight. Index four is separate. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 
@@ -44,13 +46,13 @@ theorem regular_exceptional_integral_order_le_sixteen_of_index_ge_eight
     have hc := F.axis_card_eq_kernel_intersection A
     rw [inf_eq_right.mpr hA] at hc
     rw [← hc]
-    simpa only [Nat.card_zmod, hdA] using
+    simpa only [Nat.card_zmod, hdA] using!
       (Module.natCard_eq_pow_finrank (K := ZMod 2) (V := F.ambientAxis A))
   have hLc : Nat.card L = 2 := by
     have hc := F.axis_card_eq_kernel_intersection L
     rw [inf_eq_right.mpr (hAL.trans hA)] at hc
     rw [← hc]
-    simpa only [Nat.card_zmod, hdL] using
+    simpa only [Nat.card_zmod, hdL] using!
       (Module.natCard_eq_pow_finrank (K := ZMod 2) (V := F.ambientAxis L))
   have hEc : Nat.card E = 64 := by
     have hc := subgroup_card_eq_map_mul_kernel_intersection F.top.rangeRestrict E
@@ -61,7 +63,7 @@ theorem regular_exceptional_integral_order_le_sixteen_of_index_ge_eight
   have hK : 6 ≤ Module.finrank (ZMod 2) F.kernelSpace := by
     have hc := F.kernelSpace_card_mul_top
     have hk : Nat.card F.kernelSpace = 2 ^ Module.finrank (ZMod 2) F.kernelSpace := by
-      simpa only [Nat.card_zmod] using
+      simpa only [Nat.card_zmod] using!
         (Module.natCard_eq_pow_finrank (K := ZMod 2) (V := F.kernelSpace))
     rw [hk, htop] at hc
     have hi := E.card_mul_index
@@ -103,7 +105,7 @@ theorem regular_exceptional_integral_order_le_sixteen_of_index_ge_eight
   have ht : normalIntegralCoinvariantOrder (E.map F.top.rangeRestrict) ≤ 4 := by
     change (⁅E.map F.top.rangeRestrict, (⊤ : Subgroup F.top.range)⁆).relIndex
       (E.map F.top.rangeRestrict) ≤ 4
-    simpa only [himage] using
+    simpa only [himage] using!
       (Nat.le_of_dvd (Nat.card_pos (α := E.map F.top.rangeRestrict))
         (Subgroup.relIndex_dvd_card
           (H := ⁅E.map F.top.rangeRestrict, (⊤ : Subgroup F.top.range)⁆)

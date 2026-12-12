@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.LinearSemidirectCoprimeQuotientSocles
+module
+
+public import SymmetricSubgroupAsymptotics.LinearSemidirectCoprimeQuotientSocles
+
+@[expose] public section
 
 /-! Coordinate-dependent ternary signs give an actual linear action and
 its affine point action. The cocycle equations are proved by the source
@@ -19,12 +23,12 @@ variable {R X : Type} [Group R]
 include hone hmul in
 theorem inverse_left (g : R) (i : X) : d g⁻¹ i * d g (b g i) = 1 := by
   have h := hmul g⁻¹ g i
-  simpa only [inv_mul_cancel, inv_inv, hone] using h.symm
+  simpa only [inv_mul_cancel, inv_inv, hone] using! h.symm
 
 include hone hmul in
 theorem inverse_right (g : R) (i : X) : d g i * d g⁻¹ (b g⁻¹ i) = 1 := by
   have h := hmul g g⁻¹ i
-  simpa only [mul_inv_cancel, hone] using h.symm
+  simpa only [mul_inv_cancel, hone] using! h.symm
 
 private theorem index_inv_apply (g : R) (i : X) : b g⁻¹ (b g i) = i := by
   rw [b.map_inv]

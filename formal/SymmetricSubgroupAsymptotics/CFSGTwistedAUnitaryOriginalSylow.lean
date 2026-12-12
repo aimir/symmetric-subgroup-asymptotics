@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNormalizerPSubgroups
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryWholeUpperDerived
-import SymmetricSubgroupAsymptotics.CFSGSylowNormalizerMaximality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNormalizerPSubgroups
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryWholeUpperDerived
+public import SymmetricSubgroupAsymptotics.CFSGSylowNormalizerMaximality
+
+@[expose] public section
 
 /-! The actual original upper subgroup is Sylow in the WHOLE original
 fixed source, uniformly all ranks and fields. In rank>=3 it lies in the
 original derived subgroup by the independently proved same-source
 normal-closure argument, including every field of order two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

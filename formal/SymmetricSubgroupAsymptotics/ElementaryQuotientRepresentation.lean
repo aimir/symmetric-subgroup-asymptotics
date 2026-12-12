@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.RepresentationGeneratorHead
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.RepresentationGeneratorHead
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+@[expose] public section
 
 /-! The original action on an elementary quotient is constructed from
 the actual epimorphism and invariant kernel. No split extension or

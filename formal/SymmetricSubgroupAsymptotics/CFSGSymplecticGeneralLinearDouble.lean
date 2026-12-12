@@ -6,6 +6,7 @@ import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 original elementary symplectic group, over every field. Its actual
 conjugation on upper shears is symmetric-matrix congruence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

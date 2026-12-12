@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryPairKernelHead
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairKernelHead
+
+@[expose] public section
 
 /-!
 # Prime translation frames and the relative head of the block kernel
@@ -18,6 +22,7 @@ head is at most `|I| / p` when the top is a transitive `p`-group, and at most
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -183,7 +188,7 @@ theorem kernel_relativeHead_le_card [Finite I] :
     (F.kernelOriginalSubrepresentation hact) (1 : U)
   have h' := h.trans (Submodule.finrank_le
     (representationElementFixedSpace (permutationFunctionRepresentation (ZMod p) U I) 1))
-  simpa only [Module.finrank_pi, Nat.card_eq_fintype_card] using h'
+  simpa only [Module.finrank_pi, Nat.card_eq_fintype_card] using! h'
 
 /-- A transitive `p`-group top gives the bound `|I| / p`. -/
 theorem kernel_relativeHead_le_div [Finite I] [Nontrivial I]

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PermutationBinaryTwoOrbitFiltration
-import SymmetricSubgroupAsymptotics.NormalSubgroupOrbitIndex
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationBinaryTwoOrbitFiltration
+public import SymmetricSubgroupAsymptotics.NormalSubgroupOrbitIndex
+
+@[expose] public section
 
 /-! The whole original action removes the possible extension graph.
 
@@ -10,6 +14,7 @@ forces both original coordinate sums to vanish. The resulting inclusion
 is an equality by the exact six-dimensional filtration count.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators Pointwise
 attribute [local instance] Fintype.ofFinite
@@ -106,7 +111,7 @@ theorem orbitSum_translate (o₁ o₂ : MulAction.orbitRel.Quotient H X)
     (fun z : o₂.orbit => permutationFunctionRepresentation (ZMod 2) G X g f z.val)
   change (∑ y : o₁.orbit,f (g⁻¹ • (g • y.val)))=
     ∑ z : o₂.orbit,f (g⁻¹ • z.val) at he
-  simpa only [inv_smul_smul] using he
+  simpa only [inv_smul_smul] using! he
 
 variable [MulAction.IsPretransitive G X]
 
@@ -146,7 +151,7 @@ theorem module_le_twoOrbitAugmentation_of_secondImage
     simpa only [PermutationAugmentation.space,LinearMap.mem_ker,
       PermutationAugmentation.coordinateSum,permutationSubrepresentationOrbitRestriction,
       orbitSum,Representation.IntertwiningMap.coe_mk,LinearMap.coe_mk,AddHom.coe_mk,
-      huniv] using hm
+      huniv] using! hm
   obtain ⟨g,hg⟩ := exists_orbit_translation H o₁ o₂
   intro f hf
   change (orbitSum H o₁ f,orbitSum H o₂ f)=(0,0)

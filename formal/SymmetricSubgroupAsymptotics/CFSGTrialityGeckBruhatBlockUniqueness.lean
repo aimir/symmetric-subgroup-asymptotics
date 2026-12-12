@@ -1,15 +1,20 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckWeylBlocks
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPositiveTwist
-import SymmetricSubgroupAsymptotics.CFSGBlockMonomialBruhatUniqueness
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelFactorization
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckArbitraryHeightSupport
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSubgroups
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckWeylBlocks
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPositiveTwist
+public import SymmetricSubgroupAsymptotics.CFSGBlockMonomialBruhatUniqueness
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelFactorization
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckArbitraryHeightSupport
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSubgroups
+
+@[expose] public section
 
 /-! Uniqueness of the actual D4 Weyl-root action in a Geck Bruhat cell.
 Positive units are strictly triangular for a proved root-separating
 integer functional, and the literal torus is diagonal. The generic
 invertible block-matrix proof therefore applies to the same matrices. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

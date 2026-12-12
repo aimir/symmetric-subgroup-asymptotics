@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairQuotientCenterProjection
 normal, including nonzero top image. Its exact kernel intersection, not
 the whole normal, is used for every displacement and fixed-vector test. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 
@@ -94,7 +97,7 @@ theorem kernel_normal_center_card_mul_le (N : Subgroup U) [N.Normal]
   let T : F.top.range → Prop := fun t => t ∈ Subgroup.center F.top.range ∧
     ∀ v, v ∈ F.kernelSpace → F.coordinateTopAction t v - v ∈ F.ambientAxis N
   let q : U ⧸ N →* F.top.range := QuotientGroup.lift N F.top.rangeRestrict (by
-    simpa only [MonoidHom.ker_rangeRestrict] using hN)
+    simpa only [MonoidHom.ker_rangeRestrict] using! hN)
   have ht (u : U) (hu : QuotientGroup.mk' N u ∈ Subgroup.center (U ⧸ N)) :
       T (F.top.rangeRestrict u) := by
     constructor
@@ -102,7 +105,7 @@ theorem kernel_normal_center_card_mul_le (N : Subgroup U) [N.Normal]
       intro t
       obtain ⟨g, rfl⟩ := F.top.rangeRestrict_surjective t
       have hh := congrArg q ((Subgroup.mem_center_iff.mp hu) (QuotientGroup.mk' N g))
-      simpa only [map_mul] using hh
+      simpa only [map_mul] using! hh
     · intro v hv
       obtain ⟨k, hk⟩ := hv
       change F.bits k.toMul = v at hk

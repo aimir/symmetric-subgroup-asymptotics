@@ -1,17 +1,22 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedImageTwist
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalImageCovariance
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedImageTwist
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalImageCovariance
+
+@[expose] public section
 
 /-! Original fixed-image natural representatives are projectively fixed:
 their genuine natural twist differs by the ACTUAL centre. No fixed
 literal representative is inferred without cancelling this cocycle. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDFixedCentralCocycle
 open CFSGOrthogonalDSerreMatrices CFSGTwistedDFixedA2 CFSGSerreOrdinaryTwists
 open CFSGTwistedDImageTwist CFSGTwistedDNaturalFieldTwist
 
-private theorem rank_ge_four (s : ℕ) : 4 ≤ s + 4 := by omega
+theorem rank_ge_four (s : ℕ) : 4 ≤ s + 4 := by omega
 
 def fixedImageAction (s : ℕ) (q : CFSG.PrimePower) :=
   (orthogonalImageRepresentation (q.Extension 2) (s + 4) (by omega)).comp (toModel s q)

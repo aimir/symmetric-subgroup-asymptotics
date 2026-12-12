@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianOpposedPieceMultiplier
-import Mathlib.LinearAlgebra.Prod
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianOpposedPieceMultiplier
+public import Mathlib.LinearAlgebra.Prod
+
+@[expose] public section
 
 /-! Exact cross-pairing on two singular spaces determines an isometry
 on their whole sum. Nondegeneracy and injectivity of the image are
 proved from the original opposed pairing, not supplied for the image. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

@@ -1,10 +1,15 @@
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Algebra.Group.Subgroup.Basic
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Scalar saturation for literal additive root lines over a field of
 cardinality three. No choice of an isomorphism with `ZMod 3` is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticTernaryScalars
 
@@ -12,8 +17,8 @@ theorem scalar_cases {K : Type} [Field K] [Finite K]
     (hcard : Nat.card K = 3) (a : K) : a = 0 ∨ a = 1 ∨ a = -1 := by
   letI : Fintype K := Fintype.ofFinite K
   have hc : Fintype.card K = 3 := by
-    simpa only [Nat.card_eq_fintype_card] using hcard
-  have hp : a ^ 3 = a := by simpa only [hc] using FiniteField.pow_card a
+    simpa only [Nat.card_eq_fintype_card] using! hcard
+  have hp : a ^ 3 = a := by simpa only [hc] using! FiniteField.pow_card a
   have hz : a * (a - 1) * (a + 1) = 0 := by
     calc
       a * (a - 1) * (a + 1) = a ^ 3 - a := by ring
@@ -44,9 +49,9 @@ theorem extraction_coefficient {K : Type} [Field K] [Finite K]
     (1 - ((-1 : Kˣ) : K)) * (1 - ((-1 : Kˣ) : K)⁻¹) = 1 := by
   letI : Fintype K := Fintype.ofFinite K
   have hc : Fintype.card K = 3 := by
-    simpa only [Nat.card_eq_fintype_card] using hcard
+    simpa only [Nat.card_eq_fintype_card] using! hcard
   have hthree : (3 : K) = 0 := by
-    simpa only [hc] using FiniteField.cast_card_eq_zero K
+    simpa only [hc] using! FiniteField.cast_card_eq_zero K
   simp only [Units.val_neg, Units.val_one, inv_neg, inv_one]
   calc
     (1 - (-1 : K)) * (1 - (-1 : K)) = 1 + (3 : K) := by ring

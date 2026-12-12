@@ -13,6 +13,7 @@ exponent, with one `log₂(3)/3` charge per abelian composition edge.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -27,7 +28,7 @@ theorem prime_log_slope_le_fixedTargetGamma
   by_cases hp2 : p = 2
   · subst p
     simpa [fixedTargetCompositionGamma,
-      Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using
+      Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using!
       half_le_logThreeThird
   · have hpge2 : 2 ≤ p := hp.two_le
     have hp3 : 3 ≤ p := by omega
@@ -124,7 +125,7 @@ noncomputable def elementaryStep
       completeQuotientWeight (R := G) J ≤
           L * (C.p : ℝ) ^ ((d : ℝ) * ((b : ℝ) / C.p)) *
             completeQuotientWeight (R := G ⧸ E) J := by
-              simpa [L, d] using hlayer
+              simpa [L, d] using! hlayer
       _ ≤ L * (C.p : ℝ) ^ ((d : ℝ) * ((b : ℝ) / C.p)) *
           (Q.constant * (1 + (b : ℝ)) ^ Q.polynomialDegree *
             (2 : ℝ) ^
@@ -250,7 +251,7 @@ theorem semisimple_outerFactor_le_polynomial
           ((1 + (Nat.card (C.factor i ≃* C.factor i) : ℝ) /
             Real.logb 2 (Nat.card (C.factor i))) *
               (1 + (b : ℝ)) ^ 2) :=
-      Finset.prod_le_prod
+      Finset.prod_le_prod₀
         (fun i _ => add_nonneg zero_le_one (C.factorWeight_nonneg hL0 i))
         (fun i _ => hfactor i)
     _ = (∏ i : C.ι,
@@ -287,7 +288,7 @@ noncomputable def semisimpleStep
           completeQuotientWeight (R := G ⧸ E) J *
             C.outerFactor (Real.logb 2 (Nat.card J)) := by
         simpa only [completeQuotientWeight, completeQuotientCount,
-          Nat.cast_sum] using houter
+          Nat.cast_sum] using! houter
       _ ≤ (Q.constant * (1 + (b : ℝ)) ^ Q.polynomialDegree *
           (2 : ℝ) ^
             ((fixedTargetCompositionGamma * Q.abelianLength) * (b : ℝ))) *

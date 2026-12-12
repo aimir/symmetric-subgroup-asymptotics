@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.BinaryAbelianization
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryAbelianization
+
+@[expose] public section
 
 /-! Binary characters of the complete product source. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -19,14 +24,14 @@ def binaryCharactersProdEquiv :
           intro g h
           have hχ := χ.map_add (Additive.ofMul (g.toMul,1)) (Additive.ofMul (h.toMul,1))
           change χ (Additive.ofMul (g.toMul * h.toMul,1*1)) = _ at hχ
-          simpa only [mul_one] using hχ },
+          simpa only [mul_one, toMul_add] using hχ },
       { toFun := fun t => χ (Additive.ofMul (1,t.toMul))
         map_zero' := χ.map_zero
         map_add' := by
           intro t u
           have hχ := χ.map_add (Additive.ofMul (1,t.toMul)) (Additive.ofMul (1,u.toMul))
           change χ (Additive.ofMul (1*1,t.toMul * u.toMul)) = _ at hχ
-          simpa only [mul_one] using hχ } )
+          simpa only [mul_one, toMul_add] using hχ } )
   invFun χ :=
     { toFun := fun x => χ.1 (Additive.ofMul x.toMul.1) + χ.2 (Additive.ofMul x.toMul.2)
       map_zero' := by simp

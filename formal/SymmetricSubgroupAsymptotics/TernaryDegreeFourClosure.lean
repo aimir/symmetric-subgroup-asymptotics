@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.C3EpimorphismCharacters
-import SymmetricSubgroupAsymptotics.TernaryDegreeNineClosure
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.C3EpimorphismCharacters
+public import SymmetricSubgroupAsymptotics.TernaryDegreeNineClosure
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-!
 # Structural closure of the degree-four ternary endpoint
@@ -14,6 +18,7 @@ each permutation to its inverse, so only the natural `A₄` action remains.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -83,9 +88,9 @@ theorem degreeFourPermutation_rankOne_eq_alternating
     apply Subtype.ext
     exact hz
   have h3M : 3 ∣ Nat.card M := by
-    have hd := Subgroup.card_dvd_of_surjective (ternaryCharacterHom θ.1)
+    have hd := Subgroup.card_dvd_of_surjective (f := (ternaryCharacterHom θ.1))
       ((ternaryCharacter_surjective_iff_ne_zero θ.1).mpr hθ0)
-    simpa only [TernaryCyclic, Nat.card_eq_fintype_card, ZMod.card] using hd
+    simpa only [TernaryCyclic, Nat.card_eq_fintype_card, Fintype.card_multiplicative, ZMod.card] using hd
   have h3U : 3 ∣ Nat.card U := h3M.trans M.card_subgroup_dvd_card
   have hindex : (MulAction.stabilizer U (0 : Fin 4)).index = 4 := by
     simpa only [Nat.card_fin] using MulAction.index_stabilizer_of_transitive U (0 : Fin 4)

@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.TernaryPermutationWreathEmbedding
 /-! Literal affine image of the original row246 subgroup. No translation
 surjectivity or splitting assumption is imposed on this actual image. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Row246OriginalAffineEmbedding
 open Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer

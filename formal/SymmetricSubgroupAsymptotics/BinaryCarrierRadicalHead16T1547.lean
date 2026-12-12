@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.NormalSubgroupSaturationHead
-import SymmetricSubgroupAsymptotics.BinaryCarrierDerivedRadical16T1547
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.NormalSubgroupSaturationHead
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDerivedRadical16T1547
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! The eight actual relative-radical rows of the original 16T1547 group
 have a two-row subgroup reached by one original commutator from every
@@ -8,6 +12,7 @@ other row. This finite certificate bounds the relative binary head of
 EVERY whole-original-group normal subgroup inside that radical. The
 ambient group and its conjugation action are never replaced by R itself. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -17,11 +22,11 @@ namespace SymmetricSubgroupAsymptotics.BinaryCarrierRadicalHead16T1547
 abbrev Original := BinaryCarrierDerivedOrder16T1547.Original
 abbrev D := commutator Original
 abbrev R := primeRelativeRadical 2 D
-private abbrev g := BinaryActionData16.node1547Generators
-private abbrev ambient := closureGenerators g
-private abbrev radicalCertificate := BinaryCarrierDerivedRadical16T1547.certificate
-private abbrev rows := BinaryCarrierDerivedRadical16T1547.elements
-private abbrev ambientRows := BinaryCarrierDerivedRadical16T1547.ambientRows
+abbrev g := BinaryActionData16.node1547Generators
+abbrev ambient := closureGenerators g
+abbrev radicalCertificate := BinaryCarrierDerivedRadical16T1547.certificate
+abbrev rows := BinaryCarrierDerivedRadical16T1547.elements
+abbrev ambientRows := BinaryCarrierDerivedRadical16T1547.ambientRows
 
 /-- The original radical row1 is the square of the second original
 derived generator. Its literal cyclic subgroup, rather than a model C2. -/
@@ -43,14 +48,14 @@ private theorem generator_square : rows 1 * rows 1 = 1 := by
   rw [rows_coe]
   exact Equiv.ext generator_square_pointwise
 
-private def smallRows (i : Fin 2) : Original := ![1, rows 1] i
-private def smallWords (i : Fin 2) : List (Fin 1) := ![[], [0]] i
-private def smallIndex (i : Fin 2) : Fin 8 := ![0, 1] i
+def smallRows (i : Fin 2) : Original := ![1, rows 1] i
+def smallWords (i : Fin 2) : List (Fin 1) := ![[], [0]] i
+def smallIndex (i : Fin 2) : Fin 8 := ![0, 1] i
 
 private theorem smallRows_eq (i : Fin 2) : smallRows i = rows (smallIndex i) := by
   fin_cases i <;> rfl
 
-private def smallCayley : FiniteCayleyCertificate centralGenerator 2 where
+def smallCayley : FiniteCayleyCertificate centralGenerator 2 where
   elements := smallRows
   identity := 0
   identity_eq := rfl
@@ -87,9 +92,9 @@ theorem Z_le_radical : Z ≤ R := by
   rintro _ ⟨j, rfl⟩
   exact BinaryCarrierDerivedRadical16T1547.elements_mem_radical 1
 
-private def inside : Fin 8 → Bool := ![true, true, false, false, false, false, false, false]
+def inside : Fin 8 → Bool := ![true, true, false, false, false, false, false, false]
 
-private def saturationWords (i : Fin 8) (_ : Fin 1) : List (List (Fin 6)) :=
+def saturationWords (i : Fin 8) (_ : Fin 1) : List (List (Fin 6)) :=
   ![[], [], [[4]], [[3]], [[4]], [[3]], [[3]], [[3]]] i
 
 private theorem inside_cases : ∀ i : Fin 8, inside i = true → i = 0 ∨ i = 1 := by
@@ -103,7 +108,7 @@ private theorem words_pointwise : ∀ (i : Fin 8), inside i = false →
 
 /-- Every original radical element is covered by the already checked
 eight-row radical certificate. No subgroup of R is enumerated. -/
-private theorem rows_cover (x : Original) (hx : x ∈ R) : ∃ i, rows i = x := by
+theorem rows_cover (x : Original) (hx : x ∈ R) : ∃ i, rows i = x := by
   have hd : _ = R := radicalCertificate.closure_eq_radical (closureGenerators_full g)
     BinaryCarrierDerivedOrder16T1547.certificate.subgroup_eq_commutator
   rw [← hd] at hx

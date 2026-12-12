@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4RootFactorization
-import SymmetricSubgroupAsymptotics.CFSGGTwoImageRealization
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4RootFactorization
+public import SymmetricSubgroupAsymptotics.CFSGGTwoImageRealization
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
+
+@[expose] public section
 
 /-! The SAME folded natural G2 group is an actual subgroup of the
 literal elementary D4 group. This is root-word inclusion, not a

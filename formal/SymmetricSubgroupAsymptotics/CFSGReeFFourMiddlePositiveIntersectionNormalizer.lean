@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddlePositiveKernelIntersection
-import SymmetricSubgroupAsymptotics.CyclicFourInvolutionIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddlePositiveKernelIntersection
+public import SymmetricSubgroupAsymptotics.CyclicFourInvolutionIntersection
+
+@[expose] public section
 
 /-! An actual positive intersection is normalized by the positive group
 and the actual middle Weyl involution. This follows from the SAME
 normal strict kernel and its proved positive recognition, not from
 recognition of a Levi group or an assertion of full-kernel containment. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourMiddlePositiveIntersectionNormalizer

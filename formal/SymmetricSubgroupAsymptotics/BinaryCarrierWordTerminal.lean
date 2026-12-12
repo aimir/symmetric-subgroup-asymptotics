@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierWordOrderBound
-import SymmetricSubgroupAsymptotics.BinaryMarkedTerminalAttachment
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWordOrderBound
+public import SymmetricSubgroupAsymptotics.BinaryMarkedTerminalAttachment
+
+@[expose] public section
 
 /-! Apply the proved whole-word bound after exactly one terminal attachment.
 Both terminal marks refer to the same literal carrier subgroup. The full
 terminal rectangle, original axis weights and quotient histories remain.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

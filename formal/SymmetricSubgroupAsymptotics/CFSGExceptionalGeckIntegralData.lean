@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGExceptionalNormTwoBases
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckImageFourthCoefficient
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSourceTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalNormTwoBases
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckImageFourthCoefficient
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSourceTransport
+
+@[expose] public section
 
 /-! Complete integral quadratic data for the ORIGINAL pinned E6/E7/E8
 Serre sources. Actual coordinate height discharges every simple-sign

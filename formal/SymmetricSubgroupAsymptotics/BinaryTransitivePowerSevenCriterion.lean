@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinarySevenCharacterEnvelope
-import SymmetricSubgroupAsymptotics.BinaryTransitiveCentralCriterion
+module
+
+public import SymmetricSubgroupAsymptotics.BinarySevenCharacterEnvelope
+public import SymmetricSubgroupAsymptotics.BinaryTransitiveCentralCriterion
+
+@[expose] public section
 
 /-!
 # New character gaps from the actual central rank

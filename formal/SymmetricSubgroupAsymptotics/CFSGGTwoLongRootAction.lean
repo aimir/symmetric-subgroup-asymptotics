@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoRootUnits
-import Mathlib.Tactic.Abel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoRootUnits
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! Sparse action tests for the long folded root. They prove noncentrality
 on the actual matrix image without claiming a scalar natural commutant. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoSerreMatrices
 variable (R : Type*) [CommRing R]
@@ -17,7 +22,7 @@ variable (R : Type*) [CommRing R]
  theorem positive_root_fixes_positive :
     (1+positive R 1)*positive R 1*(1-positive R 1)=positive R 1 := by
   have he : positive R 1*positive R 1=0 := by
-    simpa only [positiveSecond,if_neg (show (1:Fin 2)≠0 by decide),add_zero] using
+    simpa only [positiveSecond,if_neg (show (1:Fin 2)≠0 by decide),add_zero] using!
       positive_square R 1
   simp only [add_mul,mul_sub,mul_add,sub_mul,one_mul,mul_one,he,zero_mul,add_zero]
   abel

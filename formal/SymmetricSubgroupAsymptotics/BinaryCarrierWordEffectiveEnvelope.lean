@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierWordEnergy
-import SymmetricSubgroupAsymptotics.JointCapacityEffectiveEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWordEnergy
+public import SymmetricSubgroupAsymptotics.JointCapacityEffectiveEnvelope
+
+@[expose] public section
 
 /-! Install numerical history certificates using inclusion of the entire
 coupled feasible polygon. All original factors, normal axes, individual
 weights and physical mass identities remain unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

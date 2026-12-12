@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleAThreeCollecting
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckAdjacentWeylExchange
-import SymmetricSubgroupAsymptotics.CFSGE6GeckSignedSimpleParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleAThreeCollecting
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckAdjacentWeylExchange
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckSignedSimpleParameters
+
+@[expose] public section
 
 /-! The actual folded middle-edge commutator has a paired factor with
 coefficient -ab and a singleton factor with coefficient Norm(a)b.
 All identities hold literally over the same E6 Geck matrices; no trace
 at one, characteristic division, or common-field premise is used. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

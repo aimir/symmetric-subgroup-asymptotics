@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.S8CanonicalNonbinaryTransport
 normalizer target. Actual affine point coverage handles that target; every
 escape retains a larger transitive binary subgroup inside the SAME group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed3CanonicalCoverage

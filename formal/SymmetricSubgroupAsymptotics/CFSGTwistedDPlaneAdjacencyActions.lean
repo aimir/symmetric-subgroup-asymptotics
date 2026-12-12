@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRootProductAdjacency
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRootProductAdjacency
+
+@[expose] public section
 
 /-! Every actual projective automorphism preserves the original
 fixed-field Q-singular plane adjacency graph. Distinctness is retained
 explicitly because a root product inside one root line is not an edge. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDPlaneAdjacencyActions

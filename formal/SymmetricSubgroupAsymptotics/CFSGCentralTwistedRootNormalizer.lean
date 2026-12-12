@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGCentralTwistedCommutatorLift
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCentralTwistedCommutatorLift
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Conjugation by a centrally twisted element preserves genuinely
 fixed root subgroups when it normalizes the underlying root groups.

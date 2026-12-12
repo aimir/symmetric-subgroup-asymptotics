@@ -1,6 +1,10 @@
-import Mathlib.GroupTheory.PGroup
-import Mathlib.GroupTheory.Subgroup.Center
-import Mathlib.Tactic.Group
+module
+
+public import Mathlib.GroupTheory.PGroup
+public import Mathlib.GroupTheory.Subgroup.Center
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Projectively fixed p-subgroups lift to literal fixed elements when
 the centre has order prime to p. The central difference is an ACTUAL

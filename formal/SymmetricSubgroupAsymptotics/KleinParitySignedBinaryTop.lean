@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.CyclicQuotientRelativeHeadTwo
 /-! The signed regular Klein action with sign parity tied to the second
 block bit. This literal group has order32 and center of order at most2. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.KleinParitySignedBinaryTop
@@ -105,5 +106,5 @@ theorem center_card_le_two : Nat.card (Subgroup.center Group)≤2 := by
       exact (hvz i).trans (he.trans (hvw i).symm)
     · exact hz.trans hw.symm
   have hc := Nat.card_le_card_of_injective f hf
-  simpa only [Nat.card_zmod] using hc
+  simpa only [Nat.card_zmod] using! hc
 end SymmetricSubgroupAsymptotics.KleinParitySignedBinaryTop

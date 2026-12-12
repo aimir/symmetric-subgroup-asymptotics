@@ -1,5 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoSerreCartanRelations
-import SymmetricSubgroupAsymptotics.CFSGGTwoSerrePowers
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoSerreCartanRelations
+public import SymmetricSubgroupAsymptotics.CFSGGTwoSerrePowers
+public import Mathlib.Algebra.Lie.OfAssociative
+
+@[expose] public section
 
 /-! A genuine rational representation of the literal pinned G₂ Serre
 quotient. Every defining relator is evaluated in the folded D4 matrices;
@@ -7,6 +12,7 @@ no source simplicity or faithfulness is used to construct the map. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoSerreMatrices
 
 def rationalRepresentation : CFSG.Models.Chevalley.RationalLie CartanMatrix.G₂→ₗ⁅ℚ⁆Mat ℚ :=

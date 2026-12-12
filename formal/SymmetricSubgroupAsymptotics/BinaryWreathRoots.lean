@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.BinarySylowCoverage
-import Mathlib.GroupTheory.RegularWreathProduct
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import SymmetricSubgroupAsymptotics.BinarySylowCoverage
+public import Mathlib.GroupTheory.RegularWreathProduct
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 /-! Structural Sylow roots, avoiding enumeration of all elements of S_16. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 
@@ -129,7 +134,8 @@ theorem binaryWreathPermHom_range (n : ℕ) :
   have h := congrArg (Subgroup.map (binaryWreathPermHom n))
     (binaryWreathGenerator_closure n)
   rw [MonoidHom.map_closure, ← MonoidHom.range_eq_map] at h
-  simpa only [← Set.range_comp, Function.comp_def, binaryWreathPermGenerator] using h.symm
+  simp only [← Set.range_comp, Function.comp_def] at h
+  exact h.symm
 
 /-- The exact Sylow subgroup is constructed by the proved order of the
 faithful wreath action, with no finite group-order certificate assumed. -/
@@ -139,7 +145,7 @@ def binaryWreathSylow (n : ℕ) : Sylow 2 (Equiv.Perm (Fin (2^n))) :=
       IteratedWreathProduct.card]
     have hc : Nat.card BinaryWreathBit = 2 := by simp [Nat.card_eq_fintype_card]
     rw [hc, Nat.card_perm, Nat.card_fin,
-      ← Nat.multiplicity_eq_factorization (by decide : Nat.Prime 2) (Nat.factorial_ne_zero _),
+      ← Nat.multiplicity_eq_factorization (by decide : Nat.Prime 2),
       Nat.Prime.multiplicity_factorial_pow (by decide : Nat.Prime 2)])
 
 theorem binaryWreathSylow_eq_closure (n : ℕ) :

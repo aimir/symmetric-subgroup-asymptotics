@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.InducedOrbitStabilizer
-import SymmetricSubgroupAsymptotics.TraceySylowIndices
+module
+
+public import SymmetricSubgroupAsymptotics.InducedOrbitStabilizer
+public import SymmetricSubgroupAsymptotics.TraceySylowIndices
+
+@[expose] public section
 
 /-! Literal Mackey double cosets are the actual restricted orbits on
 the original coset action. Inversion fixes the orientation forced by
@@ -79,7 +83,7 @@ theorem inducedDoubleCosetOrbitEquiv_orbit
     (inducedDoubleCosetOrbitEquiv H P q).orbit=
       MulAction.orbit P ((q.out⁻¹:G):G⧸H) := by
   have he : inducedDoubleCosetOrbitEquiv H P q=Quotient.mk'' ((q.out⁻¹:G):G⧸H) := by
-    exact (congrArg (inducedDoubleCosetToOrbit H P) (DoubleCoset.out_eq' H P q)).symm
+    exact (congrArg (inducedDoubleCosetToOrbit H P) (DoubleCoset.out_eq' q)).symm
   rw [he,MulAction.orbitRel.Quotient.orbit_mk]
 
 theorem inducedMackey_index_sum [Finite G]

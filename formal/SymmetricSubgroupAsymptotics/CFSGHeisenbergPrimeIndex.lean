@@ -1,15 +1,20 @@
-import SymmetricSubgroupAsymptotics.CFSGHeisenbergSymplecticQuotient
-import SymmetricSubgroupAsymptotics.CFSGHeisenbergCentralIsotropy
-import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
-import Mathlib.GroupTheory.Index
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.FieldTheory.Finiteness
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHeisenbergSymplecticQuotient
+public import SymmetricSubgroupAsymptotics.CFSGHeisenbergCentralIsotropy
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+public import Mathlib.GroupTheory.Index
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.FieldTheory.Finiteness
+
+@[expose] public section
 
 /-! A proper intersection with the actual prime-order centre forces an
 index of at least p^(m+1). The vector image is a literal additive subgroup,
 not an assumed linear subgroup over a larger coefficient field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHeisenbergPrimeIndex

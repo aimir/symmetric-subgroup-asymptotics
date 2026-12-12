@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankFourUpperShear
-import SymmetricSubgroupAsymptotics.FrattiniThreeCoordinateShearOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.CFSGUnitaryBinaryRankThreeFrattiniHead
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankFourUpperShear
+public import SymmetricSubgroupAsymptotics.FrattiniThreeCoordinateShearOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryBinaryRankThreeFrattiniHead
+
+@[expose] public section
 
 /-! The actual binary rank-four upper group needs at most six ordinary
 generators: four prime-field radical lifts and two middle generators.
 The literal ambient Frattini kernel and checked middle shear supply the
 missing radical axis. The ORIGINAL model consequently has head7. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGUnitaryBinaryRankFourOrdinaryHead
 open CFSGTwistedANaturalMatrices CFSGTwistedAUpperUnipotent
@@ -22,7 +27,7 @@ theorem upper_genRank_le_six (q : CFSG.PrimePower) (hq : q.order = 2) :
     Module.finBasisOfFinrankEq (ZMod q.prime) (q.Extension 2) hdim
   obtain ⟨S,hcard,hS⟩ := MarkedC4.genRank_spec (G := naturalUnipotent 2 q)
   have hmiddle : MarkedC4.genRank (naturalUnipotent 2 q) ≤ 2 := by
-    simpa only [he,Nat.mul_one] using
+    simpa only [he,Nat.mul_one] using!
       CFSGUnitaryRadicalFrattiniOrdinaryGenerators.rank_two_upper_genRank_le q
   have hS2 : S.card ≤ 2 := hcard.le.trans hmiddle
   have hh := FrattiniThreeCoordinateShearOrdinaryGenerators.genRank_le q.prime 2 b

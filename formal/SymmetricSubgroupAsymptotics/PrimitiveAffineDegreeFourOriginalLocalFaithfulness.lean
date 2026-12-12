@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.BinaryFourS4OriginalInducedChart
 four-block cases. This retains the actual source stabilizer and local map;
 the S4 exclusion uses the previously checked canonical reflection proof. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

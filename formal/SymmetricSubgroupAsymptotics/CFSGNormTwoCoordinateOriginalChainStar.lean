@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootStarHom
-import SymmetricSubgroupAsymptotics.CFSGExceptionalChainStarData
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalProjection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootStarHom
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalChainStarData
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalProjection
+
+@[expose] public section
 
 /-! The selected A-chain star survives in the ORIGINAL projective Serre
 model. The positive matrix chart is proved injective by actual integral
 root coefficients; the original projection is proved injective on that
 literal positive group. No source-kernel assumption is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalChainStar

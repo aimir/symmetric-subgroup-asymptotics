@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixOpposite
-import Mathlib.Data.Matrix.Mul
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixOpposite
+public import Mathlib.Data.Matrix.Mul
+
+@[expose] public section
 
 /-! A strictly graded unipotent times a diagonal matrix cannot be
 oppositely unipotent unless both factors are one. This uses only actual
@@ -29,11 +33,11 @@ theorem factors_eq_one (weight : I → ℤ) (u d : (Matrix I I K)ˣ)
   obtain ⟨a, ha⟩ := hd
   have hai (i : I) : a i = 1 := by
     have hh : ((u * d : (Matrix I I K)ˣ) : Matrix I I K) i i = 1 := by
-      simpa only [Matrix.one_apply_eq] using hv i i le_rfl
+      simpa only [Matrix.one_apply_eq] using! hv i i le_rfl
     rw [Units.val_mul, ha, Matrix.mul_diagonal] at hh
     have hui : (u : Matrix I I K) i i = 1 := by
-      simpa only [Matrix.one_apply_eq] using hu i i le_rfl
-    simpa only [hui, one_mul] using hh
+      simpa only [Matrix.one_apply_eq] using! hu i i le_rfl
+    simpa only [hui, one_mul] using! hh
   have hd1 : d = 1 := by
     apply Units.ext
     change (d : Matrix I I K) = (1 : Matrix I I K)
@@ -43,7 +47,7 @@ theorem factors_eq_one (weight : I → ℤ) (u d : (Matrix I I K)ˣ)
     · subst j; simp only [Matrix.diagonal_apply_eq, hai, Matrix.one_apply_eq]
     · simp only [Matrix.diagonal_apply_ne _ hij, Matrix.one_apply_ne hij]
   have hi : u ∈ strictUnits weight ⊓ strictUnits (fun i => -weight i) :=
-    ⟨hu, by simpa only [hd1, mul_one] using hv⟩
+    ⟨hu, by simpa only [hd1, mul_one] using! hv⟩
   rw [strict_inf_opposite, Subgroup.mem_bot] at hi
   exact ⟨hd1, hi⟩
 

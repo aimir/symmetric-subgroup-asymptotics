@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.BinaryPairFrameTransport
 top leaves a quotient of order at most two. This is proved on the literal
 subgroup of S3, without a transitive-group label or catalogue locator. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SixPairThreePointNormalTop
 
@@ -20,9 +21,9 @@ theorem cardinal_cases (T : Subgroup (Equiv.Perm (Fin 3)))
     [MulAction.IsPretransitive T (Fin 3)] : Nat.card T=3 ∨ Nat.card T=6 := by
   have hd : 3∣Nat.card T := by
     have h := (MulAction.stabilizer T (0 : Fin 3)).index_dvd_card
-    simpa only [MulAction.index_stabilizer_of_transitive,Nat.card_fin] using h
+    simpa only [MulAction.index_stabilizer_of_transitive,Nat.card_fin] using! h
   have hu : Nat.card T≤6 := by
-    simpa only [Nat.card_eq_fintype_card,Fintype.card_perm,Fintype.card_fin] using
+    simpa only [Nat.card_eq_fintype_card,Fintype.card_perm,Fintype.card_fin] using!
       T.card_le_card_group
   have hp : 0<Nat.card T := Nat.card_pos
   obtain ⟨k,hk⟩ := hd
@@ -37,7 +38,7 @@ theorem quotient_card_le_two (T : Subgroup (Equiv.Perm (Fin 3)))
     rw [hn,←Subgroup.index_eq_card,Subgroup.index_top]
     decide
   · have ht : T=⊤ := Subgroup.eq_top_of_card_eq T (by
-      simpa only [Nat.card_eq_fintype_card,Fintype.card_perm,Fintype.card_fin] using h6)
+      simpa only [Nat.card_eq_fintype_card,Fintype.card_perm,Fintype.card_fin] using! h6)
     let e : T ≃* Equiv.Perm (Fin 3) :=
       (MulEquiv.subgroupCongr ht).trans Subgroup.topEquiv
     let M := N.map e.toMonoidHom

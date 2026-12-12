@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicTripleBridge
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNegativeSpaceCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicTripleBridge
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNegativeSpaceCoordinates
+
+@[expose] public section
 
 /-! The checked literal relative hyperbolic-pair words give the exact
 fixed-field frame in every natural rank at least two. The negative first
 axis is kept explicit, including in the genuine rank-two base. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankFixedPairFrame
@@ -52,7 +57,7 @@ theorem exists_fixed_pair_frame (n : ℕ) (q : CFSG.PrimePower)
   have hvK := congrArg (fun a : fixedField q => (a : q.Extension 2)) hvQ
   have hwK := congrArg (fun a : fixedField q => (a : q.Extension 2)) hwQ
   have hBK := congrArg (fun a : fixedField q => (a : q.Extension 2)) hB
-  dsimp only at hvK hwK hBK
+  dsimp -failIfUnchanged only at hvK hwK hBK
   rw [fixedQuadraticForm_apply] at hvK hwK
   rw [fixedQuadraticForm_polar,
     CFSGOrthogonalDIndexBundledQuadratic.splitQuadraticForm_polar] at hBK

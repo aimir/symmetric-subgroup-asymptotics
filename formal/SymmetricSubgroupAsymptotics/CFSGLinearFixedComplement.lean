@@ -1,9 +1,14 @@
-import Mathlib.Algebra.Module.LinearMap.End
-import Mathlib.Tactic.Module
+module
+
+public import Mathlib.Algebra.Module.LinearMap.End
+public import Mathlib.Tactic.Module
+
+@[expose] public section
 
 /-! A linear complement fixed by three actual operators extends a power
 identity from two distinguished columns to any additional column. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGLinearFixedComplement
 variable {K M : Type*} [CommRing K] [AddCommGroup M] [Module K M]

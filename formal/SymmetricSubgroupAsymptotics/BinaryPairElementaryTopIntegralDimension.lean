@@ -9,6 +9,8 @@ top. The same original normal and its kernel intersection supply both
 the lift and the exact index/dimension contradiction. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 
@@ -30,7 +32,7 @@ theorem elementary_top_integral_order_le_256_of_dimension_index
       (G := F.top.range) (X := Fin 16) :=
     BinarySquareActionStructure.squaresActTrivially_iff_pow_two.mpr hpow
   have hTopCard : Nat.card F.top.range = 16 := by
-    simpa only [Nat.card_fin] using ElementaryBinaryTransitiveNormalRank.card_eq_degree
+    simpa only [Nat.card_fin] using! ElementaryBinaryTransitiveNormalRank.card_eq_degree
       hel (0 : Fin 16)
   let f := F.top.rangeRestrict
   have hf : Function.Surjective f := F.top.rangeRestrict_surjective
@@ -40,7 +42,7 @@ theorem elementary_top_integral_order_le_256_of_dimension_index
     have hsup : N ⊔ F.top.ker = ⊤ := by
       have hh := congrArg (Subgroup.comap f) hfull
       simpa only [Subgroup.comap_map_eq, Subgroup.comap_top, f,
-        MonoidHom.ker_rangeRestrict] using hh
+        MonoidHom.ker_rangeRestrict] using! hh
     have he := relative_integral_order_mul_index_of_abelian_supplement N F.top.ker hsup
     change normalIntegralCoinvariantOrder N * N.index = Nat.card (Abelianization U) at he
     have hi : 4 ≤ N.index := (show 2 ^ 2 ≤ 2 ^ (d + 1) from
@@ -60,10 +62,10 @@ theorem elementary_top_integral_order_le_256_of_dimension_index
   have hpowers : ∀ k : f.ker, (k : U) ^ 2 = 1 := by
     intro k
     exact F.physical_kernel_pow_two
-      ⟨k.val, by simpa only [f, MonoidHom.ker_rangeRestrict] using k.property⟩
+      ⟨k.val, by simpa only [f, MonoidHom.ker_rangeRestrict] using! k.property⟩
   have hb : normalIntegralCoinvariantOrder N ≤
       2 ^ MarkedC4.normalGen (N ⊓ F.top.ker) * normalIntegralCoinvariantOrder (N.map f) := by
-    simpa only [f, MonoidHom.ker_rangeRestrict] using
+    simpa only [f, MonoidHom.ker_rangeRestrict] using!
       normalIntegralCoinvariantOrder_le_elementary_kernel 2 hU f hf hpowers N
   have hhead : MarkedC4.normalGen (N ⊓ F.top.ker) ≤ 6 := by
     let W := F.axisNaturalSubrepresentation (N ⊓ F.top.ker)
@@ -84,11 +86,11 @@ theorem elementary_top_integral_order_le_256_of_dimension_index
   have hTeight : Nat.card (N.map f) = 8 := by
     obtain ⟨j, hj⟩ := (hTop.to_subgroup (N.map f)).exists_card_eq
     have hhi : j ≤ 3 := (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp
-      (by simpa only [← hj] using hTcard)
+      (by simpa only [← hj] using! hTcard)
     have hlo : 3 ≤ j := by
       by_contra hn
       have hp := Nat.pow_le_pow_right (by decide : 0 < (2 : ℕ)) (show j ≤ 2 by omega)
-      have hc : Nat.card (N.map f) ≤ 4 := by simpa only [← hj] using hp
+      have hc : Nat.card (N.map f) ≤ 4 := by simpa only [← hj] using! hp
       exact hTsmall hc
     rw [hj, show j = 3 by omega]
     norm_num

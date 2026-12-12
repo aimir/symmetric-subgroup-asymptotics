@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.TraceyOrdinaryRetainedIndexResidual
-import SymmetricSubgroupAsymptotics.CFSGSporadicGeneration
-import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorPairOrdinaryTail
+module
+
+public import SymmetricSubgroupAsymptotics.TraceyOrdinaryRetainedIndexResidual
+public import SymmetricSubgroupAsymptotics.CFSGSporadicGeneration
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorPairOrdinaryTail
+
+@[expose] public section
 
 /-! The literal generating pairs of twenty pinned sporadic models pay
 the actual one-factor coarse ordinary bound at every degree at least32.
@@ -8,6 +12,7 @@ Only the numerical callback already retained by the ReeF4-outer facade
 is used. The six models without such a pair, Tits, and small actual
 local actions remain explicit; no universal two-generation is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.TraceyOrdinarySporadicPairResidual
@@ -82,8 +87,8 @@ theorem actual_residual_of_failed_coarse
         by_contra hs
         obtain ⟨e⟩ := he
         have hh := sporadic_pair_genRank_le_ceiling remaining D hk s hs e
-          (by simpa only [Nat.card_fin] using (show 32 ≤ n by omega))
-        exact not_lt_of_ge (by simpa only [Nat.card_fin] using hh) hbad
+          (by simpa only [Nat.card_fin] using! (show 32 ≤ n by omega))
+        exact not_lt_of_ge (by simpa only [Nat.card_fin] using! hh) hbad
   · exact Or.inr hr
 
 include remaining in

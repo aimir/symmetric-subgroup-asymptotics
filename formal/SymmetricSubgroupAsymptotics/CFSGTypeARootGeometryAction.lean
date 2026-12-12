@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeARootIncidence
-import SymmetricSubgroupAsymptotics.CFSGTypeARootPermutation
-import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyPermutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeARootIncidence
+public import SymmetricSubgroupAsymptotics.CFSGTypeARootPermutation
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyPermutation
+
+@[expose] public section
 
 /-! Every actual PSL automorphism acts on the original projective point
 and dual-point labels. The definition retains their actual subgroup maps;
 there is no prior choice of point-versus-hyperplane orientation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization
@@ -17,7 +22,7 @@ variable {F : Type*} [Field F] [Finite F] {n : ℕ}
 theorem rootLabel_map_exists (p : ℕ) [Fact p.Prime] [CharP F p] (hn : 3≤n)
     (a : MulAut (PSL (F:=F) (n:=Fin n))) (x : Vertex (F:=F) (n:=Fin n)) :
     ∃y,rootLabel y=(rootLabel x).map a.toMonoidHom := by
-  have hdim : 3≤Fintype.card (Fin n) := by simpa using hn
+  have hdim : 3≤Fintype.card (Fin n) := by simpa using! hn
   cases x with
   | inl q =>
     rcases automorphism_pointRoot_eq_point_or_hyperplane p hn a q.rep q.rep_nonzero with
@@ -45,7 +50,7 @@ theorem rootLabel_map_exists (p : ℕ) [Fact p.Prime] [CharP F p] (hn : 3≤n)
 def rootPermutationHom (p : ℕ) [Fact p.Prime] [CharP F p] (hn : 3≤n) :
     MulAut (PSL (F:=F) (n:=Fin n))→*Equiv.Perm (Vertex (F:=F) (n:=Fin n)) :=
   CFSGSubgroupFamilyPermutation.permutationHom rootLabel
-    (rootLabel_injective (by simpa using hn)) (rootLabel_map_exists p hn)
+    (rootLabel_injective (by simpa using! hn)) (rootLabel_map_exists p hn)
 
 theorem rootLabel_rootPermutation (p : ℕ) [Fact p.Prime] [CharP F p] (hn : 3≤n)
     (a : MulAut (PSL (F:=F) (n:=Fin n))) (x : Vertex (F:=F) (n:=Fin n)) :

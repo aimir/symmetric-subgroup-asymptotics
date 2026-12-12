@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalMiddle
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalMiddle
+
+@[expose] public section
 
 /-! Actual inverse-transpose symmetry of the defining-fixed natural
 subgroup. This constructs the opposite action without assuming that a

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGIndexFromCosetCover
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIndexFromCosetCover
+
+@[expose] public section
 
 /-! A one-sided cover INSIDE an actual ambient subgroup computes its
 relative subgroup index. Restriction is proved abstractly, avoiding
 reduction of a concrete matrix subgroup's group structure at each
 parameter-membership argument. No normality is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGIndexFromSubgroupCosetCover
 variable {A G : Type*} [Group A] [Group G] [Finite A]

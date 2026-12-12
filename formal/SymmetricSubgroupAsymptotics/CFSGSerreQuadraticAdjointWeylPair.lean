@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticAdjointWeylString
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticAdjointWeylString
+
+@[expose] public section
 
 /-! The second column of the same abstract rational adjoint string.
 Together with weyl_on_pair this gives an exact signed interchange,
@@ -26,7 +30,10 @@ theorem weyl_on_second (i : Fin r) (X Y : Matrix I I ℚ)
   have hUy (a : ℚ) : operator D false i a Y=Y := by
     rw [operator_apply]
     have hh := canonicalRoot_conjugation_of_double_lie D false i Y
-      (by rw [hEY,lie_zero]) a
+      (by
+        rw [hEY]
+        change (fieldRoot D ℚ false i) * 0 - 0 * (fieldRoot D ℚ false i) = 0
+        simp only [mul_zero, zero_mul, sub_self]) a
     simpa only [hEY,smul_zero,add_zero] using hh
   have hVy (a : ℚ) : operator D true i a Y=Y+a • X := by
     rw [operator_apply]

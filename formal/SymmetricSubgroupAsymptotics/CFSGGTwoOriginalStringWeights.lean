@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveSerreStrings
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveSerreStrings
+
+@[expose] public section
 
 /-! Actual Cartan weights and opposite simple brackets for the original
 G2 six-root strings. Negating the Cartan vector when signs are reversed

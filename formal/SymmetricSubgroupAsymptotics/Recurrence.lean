@@ -1,4 +1,12 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Order.Filter.AtTopBot.Finset
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 /-!
 # Boundedness before decay for forward recurrences
@@ -11,6 +19,7 @@ without the corresponding counting estimates.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 open scoped BigOperators
 open Filter

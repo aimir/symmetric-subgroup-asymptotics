@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperMiddleArrays
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalKernel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperMiddleArrays
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalKernel
+
+@[expose] public section
 
 /-! Actual middle compression of the literal defining-fixed upper group.
 The compressed matrix is proved upper-unitriangular, determinant1 and
@@ -85,6 +89,9 @@ theorem middleNaturalElement_fixed (q : CFSG.PrimePower) (s : ℕ)
   change ((middleBlock s (g.val.val : Mat (q.Extension 2) (s + 2))).map
     (definingFieldAutomorphism q 2)).transpose * (signedReversalUnit (q.Extension 2) s : Mat (q.Extension 2) s) *
       middleBlock s (g.val.val : Mat (q.Extension 2) (s + 2)) = _
+  change ((middleBlock s (g.val.val : Mat (q.Extension 2) (s + 2))).map
+      (definingFieldAutomorphism q 2)).transpose * middleForm q s *
+      middleBlock s (g.val.val : Mat (q.Extension 2) (s + 2)) = middleForm q s at hm
   simpa only [middleForm, mul_neg, neg_mul, neg_neg] using congrArg Neg.neg hm
 
 def middleUnipotentElement (q : CFSG.PrimePower) (s : ℕ) (g : naturalUnipotent (s + 2) q) :

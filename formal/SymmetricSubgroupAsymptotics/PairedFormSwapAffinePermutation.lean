@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.PairedFormSwapAffineAction
 with the actual two local affine coordinates retained. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7Sns2HotScalar
-import SymmetricSubgroupAsymptotics.Non2PreE7Sns2MenuMass
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7Sns2HotScalar
+public import SymmetricSubgroupAsymptotics.Non2PreE7Sns2MenuMass
+
+@[expose] public section
 
 /-!
 # Complete all-width SNS2 forward estimate
@@ -9,6 +13,7 @@ only after each has been summed over the same literal SNS2 action menu.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

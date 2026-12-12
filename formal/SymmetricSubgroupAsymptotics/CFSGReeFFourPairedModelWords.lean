@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedWordClassification
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeSimpleWeyl
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateEqualWordNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedWordClassification
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeSimpleWeyl
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateEqualWordNormalizer
+
+@[expose] public section
 
 /-! Paired words retain their actual original Model values and are
 exceptional-fixed. Equal lattice actions of two original words leave
 an actual original simultaneous-normalizer residual, rather than an
 asserted equality of group words or an asserted torus identification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -39,9 +44,9 @@ theorem paired_model_word_fixed (m : ℕ) (s : List Bool) :
         modelWeylWord (Field m) (pairedRelativeWord b) := by
     cases b
     · simpa only [pairedRelativeWord,Bool.false_eq_true,ite_false,modelWeylWord,mul_one,
-        outerRelativeWeyl] using outerRelativeWeyl_fixed m
+        outerRelativeWeyl] using! outerRelativeWeyl_fixed m
     · simpa only [pairedRelativeWord,ite_true,modelWeylWord,mul_one,mul_assoc,
-        middleRelativeWeyl] using middleRelativeWeyl_fixed m
+        middleRelativeWeyl] using! middleRelativeWeyl_fixed m
   induction s with
   | nil=>exact map_one (reeAutomorphism m)
   | cons b s ih=>simp only [expandPaired,modelWeylWord_append,map_mul,hsingle,ih]

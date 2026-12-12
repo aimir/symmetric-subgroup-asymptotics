@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.LMMHomogeneousSupportNumerics
 full-component wreath-family count, over ALL faithful transitive tops.
 The chief trace and all layer bounds are produced internally. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open Filter
@@ -36,7 +37,7 @@ theorem fixed_support_eventually (k u : ℕ) (hu : 1 ≤ u) (ε : ℝ) (hε : 0 
   let r : ℕ := 2^(k+1)
   have hr : 2 ≤ r := by
     have hh := Nat.pow_le_pow_right (by decide : 1 ≤ (2 : ℕ)) (show 1 ≤ k+1 by omega)
-    simpa only [pow_one] using hh
+    simpa only [pow_one] using! hh
   have hrp : (0 : ℝ) < r := by exact_mod_cast (show 0 < r by omega)
   have hlogr : Real.logb 2 (r : ℝ) = (k : ℝ)+1 := by
     simp only [r,Nat.cast_pow,Nat.cast_ofNat,Real.logb_pow,
@@ -61,7 +62,7 @@ theorem fixed_support_eventually (k u : ℕ) (hu : 1 ≤ u) (ε : ℝ) (hε : 0 
   have heq : (ε/(r : ℝ)^2)*((r*t : ℕ) : ℝ)^2 = ε*(t : ℝ)^2 := by
     push_cast
     field_simp [hrp.ne'] <;> ring
-  simpa only [heq] using hh
+  simpa only [heq] using! hh
 
 theorem elementary_multiplier_eventually (a b s : ℕ) (hb : 1 ≤ b) (hs : 1 ≤ s)
     (c : ℝ) (hc : 0 ≤ c) (ε : ℝ) (hε : 0 < ε) :
@@ -76,7 +77,7 @@ theorem elementary_multiplier_eventually (a b s : ℕ) (hb : 1 ≤ b) (hs : 1 �
     (by dsimp only [Charge.multiplier]; positivity :
       (0 : ℝ) < (Charge.multiplier c t (.elementary a b s) : ℝ))).mp
   simpa only [Charge.multiplier,ActualFullWreathElementaryRecurrence.exponentCeiling,
-    Nat.cast_pow,Real.logb_pow] using ht
+    Nat.cast_pow,Real.logb_pow] using! ht
 
 theorem simple_multiplier_eventually (k b u s : ℕ) (hb : 1 ≤ b) (hu : 1 ≤ u) (hs : 1 ≤ s)
     (c : ℝ) (hc : 0 ≤ c) (ε : ℝ) (hε : 0 < ε) :
@@ -94,11 +95,11 @@ theorem simple_multiplier_eventually (k b u s : ℕ) (hb : 1 ≤ b) (hu : 1 ≤ 
       hc hlog s hs δ hδ] with t ht
     apply (Real.logb_le_iff_le_rpow (by norm_num : (1 : ℝ) < 2) (by positivity)).mp
     rw [Nat.cast_pow,Real.logb_pow]
-    simpa only [Nat.cast_mul,Nat.cast_zero,zero_mul,mul_zero,zero_div,zero_add,mul_assoc,mul_left_comm,mul_comm] using ht
+    simpa only [Nat.cast_mul,Nat.cast_zero,zero_mul,mul_zero,zero_div,zero_add,mul_assoc,mul_left_comm,mul_comm] using! ht
   have hh := eventual_mul (fun t => supportCount (t*k) u)
     (fun t => b^((t*k)*Nat.ceil (c*WeakTransitiveDegreeInduction.rate (s*t))))
     (fixed_support_eventually k u hu) hlift ε hε
-  simpa only [Charge.multiplier,ActualFullWreathSimpleKernelRecurrence.multiplier,supportCount,Nat.cast_mul] using hh
+  simpa only [Charge.multiplier,ActualFullWreathSimpleKernelRecurrence.multiplier,supportCount,Nat.cast_mul] using! hh
 
 theorem trace_product_eventually (c : ℝ) (hc : 0 ≤ c) {R : LocalGroup} {charges : List Charge}
     (h : Trace R charges) (ε : ℝ) (hε : 0 < ε) :
@@ -115,14 +116,14 @@ theorem trace_product_eventually (c : ℝ) (hc : 0 ≤ c) {R : LocalGroup} {char
         (fun t => (charges.map (Charge.multiplier c t)).prod)
         (elementary_multiplier_eventually _ _ _ Nat.card_pos Nat.card_pos c hc)
         (fun δ hδ => ih δ hδ) ε hε
-      simpa only [List.map_cons,List.prod_cons,Nat.cast_mul] using hh
+      simpa only [List.map_cons,List.prod_cons,Nat.cast_mul] using! hh
   | simple R S T k phi hphi e hZ charges next ih =>
       have hh := eventual_mul (fun t => Charge.multiplier c t
         (.simple k (Nat.card T) (Nat.card (T ≃* T)) (Nat.card S.Carrier)))
         (fun t => (charges.map (Charge.multiplier c t)).prod)
         (simple_multiplier_eventually _ _ _ _ Nat.card_pos Nat.card_pos Nat.card_pos c hc)
         (fun δ hδ => ih δ hδ) ε hε
-      simpa only [List.map_cons,List.prod_cons,Nat.cast_mul] using hh
+      simpa only [List.map_cons,List.prod_cons,Nat.cast_mul] using! hh
 
 theorem fixed_local_family_eventually (hCFSG : CFSG.CFSGClassification) (R : LocalGroup)
     (ε : ℝ) (hε : 0 < ε) :

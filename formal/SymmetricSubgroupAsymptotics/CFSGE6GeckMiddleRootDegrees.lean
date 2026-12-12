@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleAThreeCollecting
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLatticeWord
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylRootMembership
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPositiveTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleAThreeCollecting
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLatticeWord
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylRootMembership
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPositiveTwist
+
+@[expose] public section
 
 /-! Four selected integral root degrees for the middle A3 cell.
 The calculations involve only six integer coordinates. Their actual
 Geck words therefore lie in the positive subgroup over every field. -/
 set_option autoImplicit false
 set_option Elab.async false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleRootDegrees
@@ -59,7 +64,7 @@ theorem highestMiddle_mem_positive (K : Type) [Field K] (r : K) :
     rw [highest_root_degree]
     intro i
     fin_cases i <;> decide)
-  simpa only [rootWord, wordUnit, mul_one, highestMiddle] using hm
+  simpa only [rootWord, wordUnit, mul_one, highestMiddle] using! hm
 
 theorem reflected_highestMiddle_mem_positive (K : Type) [Field K] (r : K) :
     CFSGSerreQuadraticMatrix.canonicalWeyl rawData K 3 * highestMiddle K r *

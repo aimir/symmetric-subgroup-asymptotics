@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPairedTorusAction
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPairedRootAdditivity
-import SymmetricSubgroupAsymptotics.CFSGTypeAPrimitiveUnitSquare
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPairedTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPairedRootAdditivity
+public import SymmetricSubgroupAsymptotics.CFSGTypeAPrimitiveUnitSquare
+
+@[expose] public section
 
 /-! Every natural paired positive root is the image of an explicit
 commutator in the ORIGINAL fixed group. This proves membership in the
 same original derived action image, not just in the whole fixed image. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -87,6 +92,6 @@ theorem paired_mem_derived_preimage (s : ℕ) (q : CFSG.PrimePower) (t : q.Exten
     dsimp only [a]
     field_simp [hd]
   refine ⟨pairedDerivedWord s q c a, ?_⟩
-  simpa only [ha] using pairedDerivedWord_image s q c a
+  simpa only [ha] using! pairedDerivedWord_image s q c a
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedDDerivedPairedRoots

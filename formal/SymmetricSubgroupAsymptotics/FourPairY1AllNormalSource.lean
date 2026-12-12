@@ -11,6 +11,7 @@ nonbottom proper states descend through the same original central kernel
 to pure scalar module quotients, of headed weight2 or cyclic3; top is
 trivial. No new normal census or weakened cold exponent is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
 noncomputable section
 open scoped Classical

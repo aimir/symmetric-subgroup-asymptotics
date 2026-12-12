@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTitsDerivedCentralQuotientEquivalence
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySeedOuterMatrix
-import SymmetricSubgroupAsymptotics.CFSGFFourNormSparseWordMatrix
-import Mathlib.GroupTheory.Subgroup.Simple
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTitsDerivedCentralQuotientEquivalence
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySeedOuterMatrix
+public import SymmetricSubgroupAsymptotics.CFSGFFourNormSparseWordMatrix
+public import Mathlib.GroupTheory.Subgroup.Simple
+
+@[expose] public section
 
 /-! Conditional faithfulness of the genuine norm representation on the
 original binary derived group.  Simplicity is retained explicitly as
@@ -9,6 +13,7 @@ the already-existing simple-model hypothesis.  The actual full-centre
 quotient equivalence and one nonzero outer-root matrix entry discharge
 the kernel argument; no norm-faithfulness premise is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -21,6 +26,14 @@ open CFSGReeFFourMiddleDerivedFiveRootWords CFSGReeFFourBinarySeedOuterMatrix
 open CFSGReeFFourBinaryOuterSaving CFSGReeFFourOuterThreeWord
 
 private abbrev D := commutator (originalModelFixed 0)
+
+local instance fixedMulOneClass : MulOneClass (originalModelFixed 0) :=
+  (inferInstance : Group (originalModelFixed 0)).toDivInvMonoid.toMonoid.toMulOneClass
+local instance fixedMulOne : MulOne (originalModelFixed 0) := fixedMulOneClass.toMulOne
+
+local instance derivedMulOneClass : MulOneClass (D) :=
+  (inferInstance : Group (D)).toDivInvMonoid.toMonoid.toMulOneClass
+local instance derivedMulOne : MulOne (D) := derivedMulOneClass.toMulOne
 
 def sourceAction : D →* Module.End (Field 0) (Fin 26 → Field 0) :=
   (linearAction (Field 0)).comp ((modelEquivFolded (Field 0)).toMonoidHom.comp
@@ -58,7 +71,7 @@ theorem sourceAction_injective [IsSimpleGroup CFSG.Models.Tits] :
     Function.Injective sourceAction := by
   letI : IsSimpleGroup D := derivedEquivTits.isSimpleGroup
   apply sourceAction.ker_eq_bot_iff.mp
-  rcases IsSimpleGroup.eq_bot_or_eq_top_of_normal sourceAction.ker inferInstance with hb|ht
+  rcases IsSimpleGroup.eq_bot_or_eq_top_of_normal sourceAction.ker with hb|ht
   · exact hb
   · have hx : (⟨outerInvolution 0,outer_mem_derived 0⟩ : D)∈sourceAction.ker := by
       rw [ht]
@@ -72,7 +85,7 @@ theorem wordMatrix_map (s : List Letter) :
   ext i j
   have h := congrFun (evaluate_map (ZMod 2) (Field 0) e s
     (fun k : Fin 26 => if k=j then 1 else 0)) i
-  simpa only [evaluate_basis_entry,apply_ite,map_one,map_zero] using h
+  simpa only [evaluate_basis_entry,apply_ite,map_one,map_zero] using! h
 
 theorem eq_of_primeField_wordMatrix_eq [IsSimpleGroup CFSG.Models.Tits]
     (d e : D) (s t : List Letter)

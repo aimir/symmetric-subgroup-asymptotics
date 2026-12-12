@@ -5,6 +5,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 An invariant orbit plane has no eigenvector in its quotient, so a
 vector outside that plane supplies a second disjoint orbit plane. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryIrreducibleQuadraticBases
@@ -14,7 +15,7 @@ variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 
 private theorem square_apply (hK : Nat.card K=2) (e : V ≃ₗ[K] V)
     (he : ∀v : V, e (e v)+e v+v=0) (v : V) : e (e v)=e v+v := by
-  have hh : e (e v)+(e v+v)=0 := by simpa only [add_assoc] using he v
+  have hh : e (e v)+(e v+v)=0 := by simpa only [add_assoc] using! he v
   exact (eq_neg_iff_add_eq_zero.mpr hh).trans (neg_eq_self hK (e v+v))
 
 theorem pair_independent (hK : Nat.card K=2) (e : V ≃ₗ[K] V)
@@ -23,12 +24,12 @@ theorem pair_independent (hK : Nat.card K=2) (e : V ≃ₗ[K] V)
   apply (LinearIndependent.pair_iff' hv).mpr
   intro a ha
   rcases scalar_eq_zero_or_one hK a with h0 | h1
-  · have hev : e v=0 := by simpa only [h0, zero_smul] using ha.symm
+  · have hev : e v=0 := by simpa only [h0, zero_smul] using! ha.symm
     exact hv (e.injective (hev.trans (map_zero e).symm))
-  · have hfix : e v=v := by simpa only [h1, one_smul] using ha.symm
+  · have hfix : e v=v := by simpa only [h1, one_smul] using! ha.symm
     have hh := square_apply hK e he v
     rw [hfix, hfix] at hh
-    exact hv (add_left_cancel (by simpa only [add_zero] using hh.symm))
+    exact hv (add_left_cancel (by simpa only [add_zero] using! hh.symm))
 
 theorem four_independent_of_outside (hK : Nat.card K=2) (e : V ≃ₗ[K] V)
     (he : ∀v : V, e (e v)+e v+v=0) (v : V) (hv : v ≠ 0) (u : V)
@@ -75,14 +76,14 @@ theorem four_independent_of_outside (hK : Nat.card K=2) (e : V ≃ₗ[K] V)
   have hr3 : Set.range ![v,e v,u]=({v,e v,u} : Set V) := by
     simp only [Matrix.range_cons, Matrix.range_empty, Set.union_empty, Set.singleton_union]
   have hthree : LinearIndependent K (Fin.snoc ![v,e v] u) :=
-    linearIndependent_finSnoc.mpr ⟨hpair, by simpa only [hr2] using hu⟩
+    linearIndependent_finSnoc.mpr ⟨hpair, by simpa only [hr2] using! hu⟩
   have hs3 : Fin.snoc ![v,e v] u=![v,e v,u] := by ext i; fin_cases i <;> rfl
   rw [hs3] at hthree
   have hfour : LinearIndependent K (Fin.snoc ![v,e v,u] (e u)) :=
-    linearIndependent_finSnoc.mpr ⟨hthree, by simpa only [hr3] using hnot⟩
+    linearIndependent_finSnoc.mpr ⟨hthree, by simpa only [hr3] using! hnot⟩
   have hs4 : Fin.snoc ![v,e v,u] (e u)=![v,e v,u,e u] := by
     ext i; fin_cases i <;> rfl
-  simpa only [hs4] using hfour
+  simpa only [hs4] using! hfour
 
 theorem exists_independent_four [FiniteDimensional K V]
     (hK : Nat.card K=2) (e : V ≃ₗ[K] V)
@@ -113,7 +114,7 @@ theorem exists_independent_four [FiniteDimensional K V]
     omega
   obtain ⟨u,hu⟩ : ∃u : V, u ∉ P := by
     by_contra hn
-    exact hproper (Submodule.eq_top_iff'.mpr (by simpa only [not_exists, not_not] using hn))
+    exact hproper (Submodule.eq_top_iff'.mpr (by simpa only [not_exists, not_not] using! hn))
   exact ⟨v,u,four_independent_of_outside hK e he v hv u hu⟩
 
 theorem not_finrank_three [FiniteDimensional K V]
@@ -131,7 +132,7 @@ theorem exists_basis_pairs [FiniteDimensional K V]
     ∃b : Module.Basis (Fin 4) K V, e (b 0)=b 1 ∧ e (b 2)=b 3 := by
   obtain ⟨v,u,hvu⟩ := exists_independent_four hK e he (by omega)
   let b := basisOfLinearIndependentOfCardEqFinrank' ![v,e v,u,e u] hvu
-    (by simpa only [Fintype.card_fin] using hd.symm)
+    (by simpa only [Fintype.card_fin] using! hd.symm)
   refine ⟨b, ?_, ?_⟩
   · simp only [b, coe_basisOfLinearIndependentOfCardEqFinrank',
       Matrix.cons_val_zero,Matrix.cons_val_one]

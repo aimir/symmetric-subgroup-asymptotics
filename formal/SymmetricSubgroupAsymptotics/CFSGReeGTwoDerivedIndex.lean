@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwoCellDerivedIndex
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoDerivedCenter
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldSquareIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwoCellDerivedIndex
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoDerivedCenter
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldSquareIndex
+
+@[expose] public section
 
 /-! The full fixed group need not be assumed perfect: its actual derived
 subgroup has index at most four. Squared torus words are commutators and
 the two actual Bruhat cells cover its abelian quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoDerivedIndex

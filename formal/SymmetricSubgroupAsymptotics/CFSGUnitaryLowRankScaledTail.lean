@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.CFSGUnitaryProperIndexOuterUpper
 The proved isometry order and actual proper-index bounds suffice; no
 bounded-head classification or supplied class capacity is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGUnitaryLowRankScaledTail
@@ -51,7 +52,7 @@ theorem scaled_class_cube_le_proper_index (r : ℕ) (q : CFSG.PrimePower)
       have he : (q.order^((2+2)^2))^3=q.order^48 := by
         rw [←pow_mul]
         exact congrArg (fun n : ℕ => q.order^n) (by decide : (2+2)^2*3=48)
-      simpa only [he,one_mul] using hh
+      simpa only [he,one_mul] using! hh
     · exact TypeAScaledOrderEnvelope.higher_scaled_order_cube_le q.order 3 hq
         (Or.inr (Or.inr (Or.inr ⟨rfl,hq5⟩)))
   exact ((Nat.mul_le_mul_left 25 (Nat.pow_le_pow_left hcomponent 3)).trans hscalar).trans

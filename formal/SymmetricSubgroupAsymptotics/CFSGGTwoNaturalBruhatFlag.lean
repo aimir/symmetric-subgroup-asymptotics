@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoFullPositivePGroup
-import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalRankTwoTorus
-import SymmetricSubgroupAsymptotics.CFSGMatrixFlagSubgroups
-import SymmetricSubgroupAsymptotics.CFSGBlockMonomialBruhatUniqueness
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoFullPositivePGroup
+public import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalRankTwoTorus
+public import SymmetricSubgroupAsymptotics.CFSGMatrixFlagSubgroups
+public import SymmetricSubgroupAsymptotics.CFSGBlockMonomialBruhatUniqueness
+
+@[expose] public section
 
 /-! The actual eight-dimensional positive roots and torus preserve one
 explicit complete flag. Bruhat monomial permutations are unique relative
 to that flag; the argument does not identify any ordinary simple model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

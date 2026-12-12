@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDerivedRootGeneration
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeOpposition
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSourceRelativeWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDerivedRootGeneration
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeOpposition
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSourceRelativeWords
+
+@[expose] public section
 
 /-! The genuine fixed positive/negative generated action image equals
 the SAME DERIVED ORIGINAL triality action range. Negative containment
 uses an explicit ORIGINAL fixed opposition word and derived normality,
 not an assumption that an arbitrary fixed matrix lifts to the source. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

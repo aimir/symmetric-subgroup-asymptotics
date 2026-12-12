@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRootSections
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordParameterEquiv
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralWord
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRootSections
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordParameterEquiv
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralWord
+
+@[expose] public section
 
 /-! Every actual positive E6 root line is parametrized by the negative
 simple root-word chart of its constructed ORIGINAL fixed conjugator.
@@ -8,6 +12,7 @@ The same chart agrees with literal matrixTransport conjugation. This
 provides local bijective coordinates for fixed-orbit peeling, rather than
 assuming a diagram-stable ordered root list or source faithfulness. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -46,7 +51,7 @@ theorem matrixTransport_val (q : CFSG.PrimePower) (k : PositiveRoot) :
   rw [matrixWord_val]
   have hi := wordUnit_inverseWord CartanMatrix.E₆ CartanMatrix.E₆_transpose E6_positive_definite
     E6Base E6Index (q.Extension 2) (expandRelative (sectionRelative k))
-  simpa only [word_eq_canonicalWord] using hi.symm
+  simpa only [word_eq_canonicalWord] using! hi.symm
 
 theorem conjugated_seed_parameter (q : CFSG.PrimePower) (k : PositiveRoot) (t : q.Extension 2) :
     (matrixTransport q k*canonicalElementaryRoot rawData (q.Extension 2) true (sectionNode k) t*

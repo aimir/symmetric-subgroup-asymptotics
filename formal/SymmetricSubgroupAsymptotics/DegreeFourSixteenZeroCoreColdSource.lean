@@ -28,7 +28,7 @@ def degreeFourSixteenZeroCoreColdSource
     have hp0 : PreE7CharacterEntryParameters preE7CharacterRho 64 16
         (153/50) (1/100) (401/200) (1013/200) 0 := by
       constructor <;> norm_num [preE7CharacterRho,halfDegree]
-    simpa only [hw,hs] using hp0
+    simpa only [hw,hs] using! hp0
   let M : S.NumericalMargin := FixedColdRankSourceInstallation.numericalMargin
     S 32 (77+2^45) 5929 9394 (by omega) (by decide) (by omega)
     (153/50) (1/100) (401/200) (1013/200)
@@ -38,7 +38,7 @@ def degreeFourSixteenZeroCoreColdSource
       rw [Real.rpow_natCast] at hh
       have hg := (pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 2)
         (by decide : 9394 ≤ 12500)).trans hh
-      simpa only [hw] using hg)
+      simpa only [hw] using! hg)
   exact .inr (.inr (S.toResidualChoice M))
 
 end SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer

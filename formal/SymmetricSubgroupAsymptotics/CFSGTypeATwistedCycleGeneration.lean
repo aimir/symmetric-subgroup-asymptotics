@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeADiagonalRootAction
-import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialCycleGeneration
-import SymmetricSubgroupAsymptotics.CFSGTypeARootTorus
-import SymmetricSubgroupAsymptotics.CFSGTypeAPrimitiveUnitSquare
-import SymmetricSubgroupAsymptotics.CFSGRootSubgroupExtraction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeADiagonalRootAction
+public import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialCycleGeneration
+public import SymmetricSubgroupAsymptotics.CFSGTypeARootTorus
+public import SymmetricSubgroupAsymptotics.CFSGTypeAPrimitiveUnitSquare
+public import SymmetricSubgroupAsymptotics.CFSGRootSubgroupExtraction
+
+@[expose] public section
 
 /-! The actual torus/twisted-cycle generating pair in every dimension
 at least three over a finite field of cardinality at least four. All
 monomial row weights, original coordinate indices, and root parameters
 are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -32,12 +37,12 @@ theorem eq_top_of_twisted_cycle (hn : 3≤Fintype.card n) (hcard : 4≤Nat.card 
     have hh := (hσ.pow_apply_eq (Finset.mem_univ i)).mp he
     rw [Finset.card_univ] at hh
     exact Nat.not_dvd_of_pos_of_lt hk hkn hh
-  have hσi : σ i≠i := by simpa only [pow_one] using hnear 1 (by decide) (by omega)
+  have hσi : σ i≠i := by simpa only [pow_one] using! hnear 1 (by decide) (by omega)
   have hσij : σ i≠j := by
     intro he
     have hh := congrArg σ he
     apply hnear 2 (by decide) (by omega)
-    simpa only [pow_two,Equiv.Perm.mul_apply,j,σ.apply_symm_apply] using hh
+    simpa only [pow_two,Equiv.Perm.mul_apply,j,σ.apply_symm_apply] using! hh
   have hσj : σ j=i := σ.apply_symm_apply i
   have hDi : (D∘σ) i=1 := by simp only [Function.comp_apply,D,if_neg hσi,if_neg hσij]
   have hDj : (D∘σ) j=(g : F) := by simp only [Function.comp_apply,hσj,D,ite_true]
@@ -63,7 +68,7 @@ theorem eq_top_of_twisted_cycle (hn : 3≤Fintype.card n) (hcard : 4≤Nat.card 
     intro he
     have he' : (g : F)=1 := by
       have hh := congrArg (fun a : F => a⁻¹) he
-      simpa only [l,inv_inv,inv_one] using hh
+      simpa only [l,inv_inv,inv_one] using! hh
     exact hk (by simp [k,he'])
   let m : F := (1-l)*(1-k)
   have hm : m≠0 := mul_ne_zero (sub_ne_zero.mpr (Ne.symm hl))
@@ -75,7 +80,7 @@ theorem eq_top_of_twisted_cycle (hn : 3≤Fintype.card n) (hcard : 4≤Nat.card 
     all_parameters_of_torus H hi g hg hT m hm hM
   have hHW : W∈H := by
     have hm' := H.mul_mem (H.inv_mem (hRoot 1)) hS
-    simpa only [←mul_assoc,inv_mul_cancel,one_mul] using hm'
+    simpa only [←mul_assoc,inv_mul_cancel,one_mul] using! hm'
   exact CFSGTypeAMonomialCycleGeneration.eq_top_of_full_edge (by omega) σ hσ
     W d hW hd H hHW i hi hRoot
 

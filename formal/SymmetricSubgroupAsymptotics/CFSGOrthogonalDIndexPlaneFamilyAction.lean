@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularPlaneOrbit
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectivePlaneLabel
-import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyPermutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularPlaneOrbit
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectivePlaneLabel
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyPermutation
+
+@[expose] public section
 
 /-! Automorphisms of the ACTUAL projective D quotient permute ALL
 original Q-singular two-planes, through their injective intrinsic root-
 subgroup labels. No lift of an automorphism or triality classification
 is assumed. Every witness stays in the original natural D group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPlaneFamilyAction

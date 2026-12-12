@@ -8,6 +8,7 @@ Its six original generators are exactly retained top13, canonical entry
 (8,38). Existing TF Xc covers supply the second retained interval. No new
 certificate callback or classification of Y2 as a TF action is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.FourPairY2CanonicalRow
@@ -97,10 +98,10 @@ def characterModel {U : PreE7NonPairActionClass 8}
     intro x hx
     have hm : e.symm x ∈ q.ker := by
       change centralProjection (e (e.symm x)) = 1
-      simpa only [e.apply_symm_apply] using hx
+      simpa only [e.apply_symm_apply] using! hx
     rw [hz] at hm
     have he := congrArg e (Subgroup.mem_bot.mp hm)
-    exact Subgroup.mem_bot.mpr (by simpa only [e.apply_symm_apply,e.map_one] using he)
+    exact Subgroup.mem_bot.mpr (by simpa only [e.apply_symm_apply,e.map_one] using! he)
   have hqcover : ∀ N : Subgroup (preE7NonPairAction 8 U),
       N.Normal → N ≠ ⊥ → q.ker ≤ N := by
     intro N hN hne x hx

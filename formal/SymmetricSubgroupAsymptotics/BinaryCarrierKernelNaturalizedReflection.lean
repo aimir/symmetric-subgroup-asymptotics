@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierTransportNaturality
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierTransportNaturality
+
+@[expose] public section
 
 /-!
 # Reflection after replacement-kernel recovery
@@ -19,6 +23,7 @@ two quotient groups.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -95,7 +100,7 @@ theorem alphaKer_map_eq
     have h := DFunLike.congr_fun S.alpha_intertwine x
     change S.quotientEquiv (alpha₁ x) = alpha₂ (eU x) at h
     rw [eU.apply_symm_apply,hy] at h
-    simpa using h
+    simpa using! h
 
 /-- A fixed proper carrier supplies its quotient square independently of the
 recovered-kernel proof. -/

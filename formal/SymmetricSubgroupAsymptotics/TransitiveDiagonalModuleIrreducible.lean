@@ -13,6 +13,7 @@ distinct-character projector then recovers every single-coordinate vector.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -82,7 +83,7 @@ theorem irreducible_of_transitive_diagonal_coordinates
       apply hx
       apply coordinates.injective
       funext i
-      simpa only [map_zero] using h i
+      simpa only [map_zero] using! h i
     obtain ⟨i₀, hi₀⟩ := hcoordinate
     have hfull : ModuleFullCoordinates K₀ := by
       intro j z
@@ -105,9 +106,9 @@ theorem irreducible_of_transitive_diagonal_coordinates
       exact Submodule.mem_top
     rcases hxK with ⟨y, hyW, hy⟩
     have hy' : coordinates y = coordinates x := by
-      simpa only [f] using hy
+      simpa only [f] using! hy
     have hyx : y = x := coordinates.injective hy'
-    simpa only [hyx] using hyW
+    simpa only [hyx] using! hyW
 
 end DiagonalInvariantSubmodules
 end SymmetricSubgroupAsymptotics

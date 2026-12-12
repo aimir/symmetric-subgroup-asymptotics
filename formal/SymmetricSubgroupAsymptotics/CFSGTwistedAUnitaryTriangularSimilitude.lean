@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPullbackTransport
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitIsometry
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalSignedForm
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPullbackTransport
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitIsometry
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalSignedForm
+
+@[expose] public section
 
 /-! A literal unitriangular signed-form similitude is an isometry:
 its genuine multiplier is forced to one by a single extreme form entry.
 This applies to actual source pullbacks in all ranks and all fields. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators Matrix
@@ -63,7 +68,7 @@ theorem unitriangular_signed_similitude_fixed (K : Type) [Field K] (r : ℕ)
     exact pow_ne_zero _ (neg_ne_zero.mpr one_ne_zero)
   have hc := unitriangular_similitude_multiplier_one r f (M : Mat K r) _ c hu hd hH hrow heq
   apply unit_fixed_of_isometric K r f M
-  simpa only [hc, one_smul] using heq
+  simpa only [hc, one_smul] using! heq
 
 theorem pullbackSource_mem_unipotent_of_unitriangular (q : CFSG.PrimePower)
     (r : ℕ) (hr : 1 ≤ r) (p : fixedNaturalPullback r q)

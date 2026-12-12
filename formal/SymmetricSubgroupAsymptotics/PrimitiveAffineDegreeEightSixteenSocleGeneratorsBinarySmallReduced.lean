@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineBinaryExceptionalLocalBinaryS
 and finite certificate declarations are imported unchanged. Only the
 changed consumer declarations and their private helper closure are copied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 
 set_option linter.unusedSectionVars false
 
@@ -35,7 +38,7 @@ theorem degreeEight_retainedElementary_normalGen_le
     (shape : BinaryAffineExceptionalShape
       (Nat.card block.Fibre) (Nat.card block.Points))
     (hr : Nat.card block.Fibre = 8)
-    (hsoluble : IsSolvable (P.complement (origin block)))
+    (hsoluble : Group.IsSolvable (P.complement (origin block)))
     (i₀ : block.Points)
     (N : BinaryAffineLiteralNormalAxis (preE7NonPairAction w U))
     (hretained : ¬ E block P ≤ N.1) :
@@ -62,7 +65,7 @@ theorem degreeSixteen_retainedElementary_normalGen_le
     (shape : BinaryAffineExceptionalShape
       (Nat.card block.Fibre) (Nat.card block.Points))
     (hr : Nat.card block.Fibre = 16)
-    (hsoluble : IsSolvable (P.complement (origin block)))
+    (hsoluble : Group.IsSolvable (P.complement (origin block)))
     (i₀ : block.Points)
     (N : BinaryAffineLiteralNormalAxis (preE7NonPairAction w U))
     (hretained : ¬ E block P ≤ N.1) :
@@ -91,7 +94,7 @@ noncomputable def binaryAffineExceptional_socleNormalGeneratorBound
     (published : BinaryAffineSmallCatalogueData)
     (shape : BinaryAffineExceptionalShape
       (Nat.card block.Fibre) (Nat.card block.Points))
-    (hsoluble : IsSolvable (P.complement (origin block)))
+    (hsoluble : Group.IsSolvable (P.complement (origin block)))
     (i₀ : block.Points)
     (N : BinaryAffineLiteralNormalAxis (preE7NonPairAction w U))
     (hretained : ¬ E block P ≤ N.1) :
@@ -123,14 +126,14 @@ noncomputable def binaryAffineExceptional_socleNormalGeneratorBound
     intro i
     simpa only [S, CliffordHomogeneousRestriction.linearCoordinate,
       CliffordHomogeneousRestriction.linearBlockKernel, initialState,
-      quotientEmbedding] using
+      quotientEmbedding] using!
         (_root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.BinarySmallReduced.binaryAffineLinearBlockKernelCoordinate_range_ne_bot
           block P published shape hsoluble i)
   have hretained' : ¬ CliffordHomogeneousRestriction.elementaryKernel
       S (localMap block P) ≤ N' := by
     simpa only [N', S, C,
       CliffordHomogeneousRestriction.elementaryKernel,
-      ActualWreathAffineCapacity.K, initialState] using hretained
+      ActualWreathAffineCapacity.K, initialState] using! hretained
   have hmax := hClifford.normalGen_socle_le_max_retainedElementary_coreCentral
     S (localMap block P) (localMap_surjective block P) C
     hirr hfaith hcoord N' hretained'
@@ -162,7 +165,7 @@ noncomputable def binaryAffineExceptional_socleNormalGeneratorBound
         CliffordHomogeneousRestriction.retainedCoreImage,
         CliffordHomogeneousRestriction.corePreimage,
         CliffordHomogeneousRestriction.linearBlockKernel,
-        initialState, quotientEmbedding] using
+        initialState, quotientEmbedding] using!
           hClifford.trivialActionSoclePart_inf_retainedCore_eq_bot
             S (localMap block P) (localMap_surjective block P) C
             hirr hfaith hcoord N' hretained'

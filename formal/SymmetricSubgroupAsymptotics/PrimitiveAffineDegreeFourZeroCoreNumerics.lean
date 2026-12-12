@@ -11,6 +11,7 @@ full pre-E7 margin without any assumption on the local complement order.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
@@ -48,7 +49,7 @@ noncomputable def degreeFourZeroCoreSource_of_capacity
     (fun v : C₀.V => C₀.equiv.symm (Multiplicative.ofAdd v))
     C₀.equiv.symm.injective
   have hdegree₀ : Nat.card block.Fibre = P.p ^ C₀.d := by
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
       P.degree_eq_prime_pow_finrank C₀.equiv (origin block)
   have hdegree : 4 = P.p ^ C₀.d := hr.symm.trans hdegree₀
   have hpd := prime_pow_positive_injective (d := C₀.d) (e := 2)
@@ -57,9 +58,9 @@ noncomputable def degreeFourZeroCoreSource_of_capacity
   have hp : P.p = 2 := hpd.1
   have hd : C₀.d = 2 := hpd.2
   have hdim : Module.finrank (ZMod P.p) (chart block P).V = 2 := by
-    simpa only [chart, C₀, PrimitiveAffineProfile.ElementaryChart.d] using hd
+    simpa only [chart, C₀, PrimitiveAffineProfile.ElementaryChart.d] using! hd
   have hw : w = 4 * Nat.card block.Points := by
-    simpa only [hr] using width_eq block
+    simpa only [hr] using! width_eq block
   let S := initialState hTraceyPerm block
   let C := localTranslationChart block P
   let raw := (affineCapacityInput hTraceyHalf hTraceyLog hTraceyRefined block)
@@ -75,7 +76,7 @@ noncomputable def degreeFourZeroCoreSource_of_capacity
   have hcap : H.capacity ≤ (2 : ℝ) * Nat.card block.Points / 3 :=
     hcapacity H.capacity href
   have hchartp : (elementaryChart block P).p = 2 := by
-    simpa only [elementaryChart] using hp
+    simpa only [elementaryChart] using! hp
   have heta : Real.logb 2 (elementaryChart block P).p /
       (elementaryChart block P).p * H.capacity ≤
         (Nat.card block.Points : ℝ) / 3 := by

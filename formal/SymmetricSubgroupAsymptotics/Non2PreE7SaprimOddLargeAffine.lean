@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SaprimOddCyclicAffine
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallOrderSemisimple
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7SaprimOddCyclicAffine
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallOrderSemisimple
+
+@[expose] public section
 
 /-!
 # Large odd primitive affine SAPRIM actions
@@ -12,6 +16,7 @@ the source permutation group.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -78,7 +83,7 @@ private theorem oddPrimeSlope_le_tailSlope
       primeLogSlope_le_three S.three_le
     _ ≤ Real.logb 2 S.q / 2 := logThreeThird_le_logHalf S.q_lower
 
-private theorem bottom_epi_le (S : PreE7SaprimOddLargeAffineSource w i) {b : ℕ}
+theorem bottom_epi_le (S : PreE7SaprimOddLargeAffineSource w i) {b : ℕ}
     (J : Subgroup (Equiv.Perm (Fin b))) :
     (Nat.card (GroupEpimorphism J (AffineModel.Aff S.R)) : ℝ) ≤
       (Nat.card (AffineModel.Aff S.R ≃* AffineModel.Aff S.R) : ℝ) *
@@ -173,14 +178,14 @@ def axis (S : PreE7SaprimOddLargeAffineSource w i)
     exact (Nat.card_le_card_of_surjective _
       (QuotientGroup.mk_surjective (s := M))).trans S.complement_order_le
 
-private theorem axis_mainCoefficient (S : PreE7SaprimOddLargeAffineSource w i)
+theorem axis_mainCoefficient (S : PreE7SaprimOddLargeAffineSource w i)
     (hgen : PermutationSubgroupGeneratorBound)
     (N : {N : Subgroup (preE7NonPairAction w i) // N.Normal}) :
     (S.axis hgen N).mainCoefficient = 0 := by
   by_cases hN : N.1 = ⊥ <;>
     simp [axis, hN, PreE7SmallAxisCertificate.mainCoefficient]
 
-private theorem axis_tailCoefficient_le (S : PreE7SaprimOddLargeAffineSource w i)
+theorem axis_tailCoefficient_le (S : PreE7SaprimOddLargeAffineSource w i)
     (hgen : PermutationSubgroupGeneratorBound)
     (N : {N : Subgroup (preE7NonPairAction w i) // N.Normal}) :
     (S.axis hgen N).tailCoefficient ≤
@@ -233,11 +238,10 @@ noncomputable def numericalData (S : PreE7SaprimOddLargeAffineSource w i)
         apply Finset.sum_le_sum
         intro N _
         have h := S.axis_tailCoefficient_le hgen N
-        convert h using 1
-        congr 2
-        exact propext ⟨
-          fun hn => by simpa [B] using congrArg Subtype.val hn,
-          fun hn => Subtype.ext (by simpa [B] using hn)⟩
+        have hB : N = B ↔ N.1 = ⊥ := ⟨
+          fun hn => by simpa [B] using! congrArg Subtype.val hn,
+          fun hn => Subtype.ext (by simpa [B] using! hn)⟩
+        simpa only [hB] using! h
       _ = (Nat.card (AffineModel.Aff S.R ≃* AffineModel.Aff S.R) : ℝ) +
           (Nat.card {N : Subgroup (preE7NonPairAction w i) // N.Normal} : ℝ) *
             (S.q : ℝ) := by

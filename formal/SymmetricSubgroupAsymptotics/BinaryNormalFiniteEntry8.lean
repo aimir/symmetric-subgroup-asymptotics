@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryPhysicalPairCertificate
-import SymmetricSubgroupAsymptotics.BinaryNormalCharacterCriterion
-import SymmetricSubgroupAsymptotics.BinaryNormalTransport8
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPhysicalPairCertificate
+public import SymmetricSubgroupAsymptotics.BinaryNormalCharacterCriterion
+public import SymmetricSubgroupAsymptotics.BinaryNormalTransport8
+
+@[expose] public section
 
 /-! Finite-entry coverage is separate from the analytic fusion theorem.
 Pair entries retain an actual physical frame, generators, cut and cover.
@@ -8,6 +12,7 @@ Character entries retain the actual quotient's full central involution
 space and strict integer criterion. The three width-eight transports are
 exactly the independently checked physical carrier charts. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCata
 /-! Literal inclusions transport one polynomial witness to seven joint tops. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

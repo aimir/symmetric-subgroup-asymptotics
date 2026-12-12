@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBNormalizedCommonNeighbours
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIsometryPlaneAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneIntersectionPartition
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTangentCount
-import SymmetricSubgroupAsymptotics.CFSGTwoDimensionalCompanion
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBNormalizedCommonNeighbours
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIsometryPlaneAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneIntersectionPartition
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTangentCount
+public import SymmetricSubgroupAsymptotics.CFSGTwoDimensionalCompanion
+
+@[expose] public section
 
 /-! Every actual R11 pair is put into the normalized common-neighbour
 frame by an actual original elementary-group word. Only its two shared
 singular vectors are normalized; the other companion is kept arbitrary. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBR11FrameNormalization

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveRootWords
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalExceptionalModel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveRootWords
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalExceptionalModel
+
+@[expose] public section
 
 /-! Exact exceptional images of the two differently oriented ORIGINAL
 Weyl words. Each maps to the OTHER INVERSE. The resulting higher-word
 expression is recorded before any signed higher-root identification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoOriginalExceptionalWeylWords

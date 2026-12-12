@@ -1,5 +1,9 @@
-import Mathlib.Data.Matrix.Basis
-import Mathlib.Tactic.Abel
+module
+
+public import Mathlib.Data.Matrix.Basis
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! A square-zero infinitesimal isometry exponentiates to the literal
 matrix `1 + t N`. This statement uses the actual bilinear-form matrix. -/

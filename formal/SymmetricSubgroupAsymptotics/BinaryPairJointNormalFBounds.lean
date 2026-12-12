@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.RDTNormalFSmallSixteenOrder
 /-! Joint all-normal bounds use the SAME literal axis for the fixed-vector,
 top-displacement and derived-intersection charges. No split lift is chosen. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -74,14 +77,14 @@ theorem top_packet_of_joint_card_bounds
       Real.logb 2 (n : ℝ) ≤ k := by
     apply (Real.logb_le_iff_le_rpow (by norm_num : (1 : ℝ) < 2)
       (by exact_mod_cast hn)).mpr
-    simpa only [Real.rpow_natCast, Nat.cast_pow, Nat.cast_ofNat] using
+    simpa only [Real.rpow_natCast, Nat.cast_pow, Nat.cast_ofNat] using!
       (show (n : ℝ) ≤ (2 ^ k : ℕ) by exact_mod_cast hk)
   have hdlog : MarkedC4.ActualNormalFMarkedPeel.commutatorLog (⊤ : Subgroup Q) ≤ d := by
     exact hlog _ d Nat.card_pos hd
   have hzlog : MarkedC4.ActualNormalFMarkedPeel.centralLog (⊤ : Subgroup Q) ≤ z := by
     simpa only [MarkedC4.ActualNormalFMarkedPeel.centralLog,
       MarkedC4.RDTNormalFInterface.targetCentralizer, Subgroup.coe_top,
-      Subgroup.centralizer_univ] using hlog _ z Nat.card_pos hz
+      Subgroup.centralizer_univ] using! hlog _ z Nat.card_pos hz
   have hc : 4 * (d : ℝ) + 5 * (z : ℝ) ≤ 32 := by exact_mod_cast hcost
   have hzc : (z : ℝ) ≤ 4 := by exact_mod_cast hzcost
   exact ⟨⊤, inferInstance, by linarith, hzlog.trans hzc⟩

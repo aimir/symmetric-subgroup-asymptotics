@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.C1DegreeNineSourcePatternRelabel
-import SymmetricSubgroupAsymptotics.FusionOrbitPointing
+module
+
+public import SymmetricSubgroupAsymptotics.C1DegreeNineSourcePatternRelabel
+public import SymmetricSubgroupAsymptotics.FusionOrbitPointing
+
+@[expose] public section
 
 /-!
 # The exact c=1 source pattern passes to the complete fusion source
@@ -15,6 +19,7 @@ no orbit is deleted by an abstract isomorphism.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

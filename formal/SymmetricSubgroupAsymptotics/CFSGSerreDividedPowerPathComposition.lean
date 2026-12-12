@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreDividedPowerPaths
-import SymmetricSubgroupAsymptotics.CFSGSerreDividedPowers
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreDividedPowerPaths
+public import SymmetricSubgroupAsymptotics.CFSGSerreDividedPowers
+
+@[expose] public section
 
 /-! Parent-path identities in the SAME original integral lattice.
 Appending one step applies its actual integral divided-power operator;

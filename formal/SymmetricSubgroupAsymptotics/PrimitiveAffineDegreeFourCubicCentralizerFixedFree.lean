@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeFourPairFrameSource
 /-! Trivial actual translation centralizer implies fixed-freeness of the
 unchanged original elementary kernel representation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer

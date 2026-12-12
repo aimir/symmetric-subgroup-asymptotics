@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationShortMembership
 three quadratic short-root words are retained, including the middle
 coordinate and both second-degree coefficients. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

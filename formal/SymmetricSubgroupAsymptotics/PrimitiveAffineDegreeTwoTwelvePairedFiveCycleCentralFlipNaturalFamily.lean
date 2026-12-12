@@ -7,6 +7,7 @@ realize the common projected polynomial operator. The natural capacity
 is exactly the stored one. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairedFiveCycleCentralFlipNaturalFamily

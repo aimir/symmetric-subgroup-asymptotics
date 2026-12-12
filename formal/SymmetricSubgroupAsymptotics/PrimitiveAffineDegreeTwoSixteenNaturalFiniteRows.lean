@@ -142,7 +142,7 @@ top equivalence without any generated catalogue interface. -/
 noncomputable def topEquiv :
     naturalTopSubgroup kind ≃* R.frame.top.range :=
   MulEquiv.subgroupCongr (by
-    simpa only [naturalTopSubgroup] using R.top_eq.symm)
+    simpa only [naturalTopSubgroup] using! R.top_eq.symm)
 
 /-- The natural permutation action is the coordinate action of the actual
 pair frame after transport along `topEquiv`. -/

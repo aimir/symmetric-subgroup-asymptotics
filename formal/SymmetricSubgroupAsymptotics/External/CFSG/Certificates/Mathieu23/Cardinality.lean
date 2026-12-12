@@ -12,6 +12,9 @@ high reasoning).
 import SymmetricSubgroupAsymptotics.External.CFSG.Certificates.Mathieu23.GeneratedSubgroup
 import SymmetricSubgroupAsymptotics.External.CFSG.Certificates.Mathieu23.Certificates.ChainOrbits
 import SymmetricSubgroupAsymptotics.External.CFSG.Certificates.Mathieu23.Certificates.FinalStabilizer
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 
 /-!
 # Cardinality proof workspace
@@ -130,7 +133,7 @@ theorem stabBase_fixes_last (g : StabBase) : g.1.1.1.1.1.1.1 22 = 22 := by
     g.1.1.1.1.1.2
   have hfix := MulAction.mem_stabilizer_iff.mp hmem
   change g.1.1.1.1.1.1.1 (22 : Fin 23) = 22
-  simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using hfix
+  simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! hfix
 
 /-- Elements of the final stabilizer fix the base point `0`. -/
 theorem stabBase_fixes_zero (g : StabBase) : g.1.1.1.1.1.1.1 0 = 0 := by
@@ -138,7 +141,7 @@ theorem stabBase_fixes_zero (g : StabBase) : g.1.1.1.1.1.1.1 0 = 0 := by
     g.1.1.1.1.2
   have hfix := MulAction.mem_stabilizer_iff.mp hmem
   change g.1.1.1.1.1.1.1 (0 : Fin 23) = 0
-  simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using hfix
+  simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! hfix
 
 /-- Elements of the final stabilizer fix the base point `1`. -/
 theorem stabBase_fixes_one (g : StabBase) : g.1.1.1.1.1.1.1 1 = 1 := by
@@ -146,7 +149,7 @@ theorem stabBase_fixes_one (g : StabBase) : g.1.1.1.1.1.1.1 1 = 1 := by
     g.1.1.1.2
   have hfix := MulAction.mem_stabilizer_iff.mp hmem
   change g.1.1.1.1.1.1.1 (1 : Fin 23) = 1
-  simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using hfix
+  simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! hfix
 
 /-- Elements of the final stabilizer fix the base point `2`. -/
 theorem stabBase_fixes_two (g : StabBase) : g.1.1.1.1.1.1.1 2 = 2 := by
@@ -154,21 +157,21 @@ theorem stabBase_fixes_two (g : StabBase) : g.1.1.1.1.1.1.1 2 = 2 := by
     g.1.1.2
   have hfix := MulAction.mem_stabilizer_iff.mp hmem
   change g.1.1.1.1.1.1.1 (2 : Fin 23) = 2
-  simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using hfix
+  simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! hfix
 
 /-- Elements of the final stabilizer fix the base point `5`. -/
 theorem stabBase_fixes_five (g : StabBase) : g.1.1.1.1.1.1.1 5 = 5 := by
   have hmem : g.1.1 ∈ MulAction.stabilizer Stab22012 (5 : Fin 23) := g.1.2
   have hfix := MulAction.mem_stabilizer_iff.mp hmem
   change g.1.1.1.1.1.1.1 (5 : Fin 23) = 5
-  simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using hfix
+  simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! hfix
 
 /-- Elements of the final stabilizer fix the base point `3`. -/
 theorem stabBase_fixes_three (g : StabBase) : g.1.1.1.1.1.1.1 3 = 3 := by
   have hmem : g.1 ∈ MulAction.stabilizer Stab220125 (3 : Fin 23) := g.2
   have hfix := MulAction.mem_stabilizer_iff.mp hmem
   change g.1.1.1.1.1.1.1 (3 : Fin 23) = 3
-  simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using hfix
+  simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! hfix
 
 /--
 The final six-point stabilizer is trivial, using the checked block

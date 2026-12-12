@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalNegativeRootAction
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalOppositionAxes
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalNegativeRootAction
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalOppositionAxes
+
+@[expose] public section
 
 /-! Every opposed-pair fixer of the SAME original triality group fixes
 all four full simple signed relative root groups. Positive-axis recovery
 uses literal opposition and the negative-axis theorem, without asserting
 that opposition squares to one or lifting the original automorphism. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalSignedRootAction
@@ -66,7 +71,7 @@ theorem original_pair_fixer_fixes_signed_roots (q : CFSG.PrimePower)
       (fun F hFU hFV=>
         (original_pair_fixer_fixes_parabolics_and_negative_roots q F hFU hFV).2) f hU hV
     intro a
-    simpa only [original_negative_axis_opposition_map] using hp a
+    simpa only [original_negative_axis_opposition_map] using! hp a
   · exact (original_pair_fixer_fixes_parabolics_and_negative_roots q f hU hV).2
 
 end SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalSignedRootAction

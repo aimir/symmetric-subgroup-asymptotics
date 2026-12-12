@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGMatrixFlagUnipotentNormal
-import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMatrixFlagUnipotentNormal
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentNormalizer
+
+@[expose] public section
 
 /-! The actual C-Borel is exactly the actual unipotent normalizer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent
 open CFSGSymplecticSerreMatrices

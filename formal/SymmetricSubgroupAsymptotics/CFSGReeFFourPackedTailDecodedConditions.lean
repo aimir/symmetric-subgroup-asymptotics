@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPackedTailMatrixSemantics
-import SymmetricSubgroupAsymptotics.BinaryPackedMatrixBoundedRows
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPackedTailMatrixSemantics
+public import SymmetricSubgroupAsymptotics.BinaryPackedMatrixBoundedRows
+
+@[expose] public section
 
 /-! Width and one-way decoded conditions for the same selected predicate.
 No mask is enumerated here.  The finite classifier can only be used after
 actual group relations have supplied these genuine matrix conditions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourPackedTailDecodedConditions
 open BinaryPackedMatrix BinaryPackedMatrixBoundedRows
@@ -49,7 +54,7 @@ theorem packedAdmissible_of_decoded (c : Fin 1024)
   have hc' : BinaryPackedMatrix.mul (packedChart c) packedReflection=
       BinaryPackedMatrix.mul packedReflection (packedChart c) :=
     decode_injective_of_bounded _ _ (mul_bounded _ _ reflection_width)
-      (mul_bounded _ _ hM) (by simpa only [decode_mul] using hc)
+      (mul_bounded _ _ hM) (by simpa only [decode_mul] using! hc)
   have hpn' : opposedProduct c≠packedOne := by
     intro h
     exact hpn ((congrArg decode h).trans decode_packedOne)

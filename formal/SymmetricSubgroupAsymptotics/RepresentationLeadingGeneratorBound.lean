@@ -33,7 +33,7 @@ theorem representation_generating_finset_le_of_leading_width
     FiniteRowLeadingWeight.exists_leading (fun he => hx (hE (he.trans (map_zero E).symm)))
   let label : W → Fin n := fun x => if hx : x≠0 then (hex x hx).choose else a0
   have hlead (x : W) (hx : x≠0) : FiniteRowLeadingWeight.HasLeading (E x) (label x) := by
-    simpa only [label,dif_pos hx] using (hex x hx).choose_spec
+    simpa only [label,dif_pos hx] using! (hex x hx).choose_spec
   have hcancel : ∀ x y : W, x≠0 → y≠0 → rel (label x) (label y) →
       (PUnit.unit : PUnit)=PUnit.unit → ∃ r : k[G],
         FiniteRowLeadingWeight.weight (E (y-r • x))<FiniteRowLeadingWeight.weight (E y) := by
@@ -65,6 +65,6 @@ theorem representation_generating_finset_le_of_leading_width
   obtain ⟨S,hS,hcard⟩ := LeadingTermMinimalGenerators.exists_generating_finset_le_colours_mul_width
     (Module.finrank k V) hn (fun x => FiniteRowLeadingWeight.weight (E x))
     rel hrefl label (fun _ => PUnit.unit) w hwidth hcancel
-  exact ⟨S,hS,by simpa only [Fintype.card_punit,one_mul] using hcard⟩
+  exact ⟨S,hS,by simpa only [Fintype.card_punit,one_mul] using! hcard⟩
 
 end SymmetricSubgroupAsymptotics

@@ -8,6 +8,7 @@ dimension. Its span would be the whole space; that small spanning family
 is independent, so its invariant sum is nonzero and gives an invariant
 line. The proof works over any field and uses no finite-group census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -37,9 +38,9 @@ theorem finrank_lt_card_of_invariant_nonzero_finset [FiniteDimensional K V]
     refine Submodule.span_induction (fun x hx => ?_) ?_
       (fun x y _ _ hx hy => ?_) (fun a x _ hx => ?_) hv
     · exact Submodule.subset_span ((hstable g x).mpr hx)
-    · simpa only [map_zero] using W.zero_mem
-    · simpa only [map_add] using W.add_mem hx hy
-    · simpa only [map_smul] using W.smul_mem a hx
+    · simpa only [map_zero] using! W.zero_mem
+    · simpa only [map_add] using! W.add_mem hx hy
+    · simpa only [map_smul] using! W.smul_mem a hx
   have hWbot : W ≠ ⊥ := by
     intro he
     obtain ⟨v, hv⟩ := hs
@@ -59,12 +60,12 @@ theorem finrank_lt_card_of_invariant_nonzero_finset [FiniteDimensional K V]
     apply linearIndependent_of_top_le_span_of_card_le_finrank
     · rw [hrange]
       exact hWtop.ge
-    · simpa only [Fintype.card_coe] using hsmall
+    · simpa only [Fintype.card_coe] using! hsmall
   let z : V := ∑ v : s, (v : V)
   have hz : z ≠ 0 := by
     intro he
     have hcoeff := (Fintype.linearIndependent_iff.mp hi) (fun _ : s => (1 : K))
-      (by simpa only [one_smul] using he)
+      (by simpa only [one_smul] using! he)
     obtain ⟨v, hv⟩ := hs
     exact one_ne_zero (hcoeff ⟨v, hv⟩)
   have hfixed (g : G) : ρ g z = z := sum_fixed_of_invariant_finset ρ s hstable g

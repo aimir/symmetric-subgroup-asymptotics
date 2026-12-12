@@ -8,6 +8,7 @@ faithful alternating image and proved order. Its actual quotient has
 order at most two, so the original group needs at most three generators.
 No global simple-index, Tracey or MN premise is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveDegreeSixOrdinaryGeneratorsWithoutIndexInput
 open PrimitiveSocleRawStructure
@@ -26,7 +27,7 @@ theorem genRank_le_three {G : Type} [Group G] [Finite G]
     apply IsMulCommutative.of_comm
     intro a b
     have he := congrArg eD (hh.is_comm.comm (eD.symm a) (eD.symm b))
-    simpa only [map_mul,eD.apply_symm_apply] using he
+    simpa only [map_mul,eD.apply_symm_apply] using! he
   letI : Group.IsPerfect S := simple_perfect_of_nonabelian hn
   let j := perfectPermutationToAlternating (MulAction.toPermHom S (Fin 6))
   have hj : Function.Injective j := perfectPermutationToAlternating_injective _
@@ -51,7 +52,7 @@ theorem genRank_le_three {G : Type} [Group G] [Finite G]
     (CoprimeNilpotentProductGenerators.genRank_mulEquiv eD).symm.le.trans hSrank
   have hQ : MarkedC4.genRank (G ⧸ finiteGroupSocle G)≤1 :=
     FiniteGroupBinaryOrderGenerators.genRank_le_of_card_le_two_pow _ 1
-      (by simpa only [pow_one] using
+      (by simpa only [pow_one] using!
         PrimitiveDegreeSixOrdinaryWithoutIndexInput.nonaffine_socle_quotient_card_le_two D)
   have hr := PrimitiveSocleOneFactorOrdinaryRecurrence.genRank_le_simple_add_actual_quotient D hk
   omega

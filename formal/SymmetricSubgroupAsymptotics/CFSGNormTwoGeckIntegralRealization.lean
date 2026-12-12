@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralQuadratic
-import SymmetricSubgroupAsymptotics.CFSGGeckSerreRepresentation
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixOperators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralQuadratic
+public import SymmetricSubgroupAsymptotics.CFSGGeckSerreRepresentation
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixOperators
+
+@[expose] public section
 
 /-! Installs the actual norm-two Geck matrices into the shared integral
 quadratic realization. Every integral polynomial identity is discharged

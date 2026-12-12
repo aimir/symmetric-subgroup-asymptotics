@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDZeroHyperbolicKernel
-import SymmetricSubgroupAsymptotics.CFSGTwistedDZeroAnisotropicDilation
-import SymmetricSubgroupAsymptotics.CFSGQuadraticSimilitudeNormalization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDZeroHyperbolicKernel
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDZeroAnisotropicDilation
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticSimilitudeNormalization
+
+@[expose] public section
 
 /-! With both opposed halves fixed pointwise, the common mixed ratio
 and the actual anisotropic kernel reconstruct the entire point map.
 Both normalizing maps are genuine similitudes of the original nonsplit
 space. No full-hyperbolic-fixation hypothesis remains in the result. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDHalfFixedReconstruction

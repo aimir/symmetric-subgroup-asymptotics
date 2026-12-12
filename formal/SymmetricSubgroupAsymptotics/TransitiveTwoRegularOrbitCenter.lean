@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.TransitiveTwoRegularOrbitChart
+module
+
+public import SymmetricSubgroupAsymptotics.TransitiveTwoRegularOrbitChart
+
+@[expose] public section
 
 /-! Central elements in the literal two-regular-orbit chart.
 
@@ -8,6 +12,7 @@ subgroup, centrality forces equal translation coordinates. The original
 outside square is unrestricted throughout.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Pointwise
 
@@ -72,6 +77,6 @@ theorem central_translationPair_diagonal (z : H)
     g • ((z:G) • pointChart H o₁ o₂ x₀ hregular g hg hne hcover (Sum.inl 1)) at he
   rw [normal_action_inr,normal_action_inl,outside_action_inl] at he
   have hp := Sum.inr.inj (e.injective he)
-  simpa only [mul_one] using hp.symm
+  simpa only [mul_one] using! hp.symm
 
 end SymmetricSubgroupAsymptotics.TransitiveTwoRegularOrbitChart

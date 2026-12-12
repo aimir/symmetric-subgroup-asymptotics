@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckActionRangeTwist
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMatrixActionCentralKernel
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRawActionKernel
-import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckActionRangeTwist
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMatrixActionCentralKernel
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRawActionKernel
+public import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+
+@[expose] public section
 
 /-! The SAME transported-image matrix action is nontrivial and faithful
 on literal U. Nontriviality follows from the checked raw noncentral Weyl
 witness and the proved transported-action central kernel; U faithfulness
 then uses the actual positive-quotient injectivity theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

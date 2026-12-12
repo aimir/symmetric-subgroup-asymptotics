@@ -17,6 +17,7 @@ chief factors cost no linear exponent and are harmless in the comparison.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -182,10 +183,10 @@ theorem capacityRateBound_traceyPrimary
         by_cases hpq : C.p = q
         · rw [if_pos hpq]
           subst q
-          simpa only [mul_assoc] using
+          simpa only [mul_assoc] using!
             capacity_refined.primary e he hdiv hmax
         · rw [if_neg hpq]
-          simpa only [div_eq_mul_inv, mul_assoc] using
+          simpa only [div_eq_mul_inv, mul_assoc] using!
             capacity_refined.primeTo q e hq (Ne.symm hpq) he hdiv
       · exact capacityRateBound_traceyPrimary q e hq he hdiv hmax next
   | _, @ActualWreathCompressionTower.semisimple _ _ _ _ _ _ _ _ D'
@@ -214,7 +215,7 @@ theorem capacityRateBound_traceyPrimePower
         · rw [if_pos hpq]
           subst q
           have h := capacity_refined.primePower C.p e C.p_prime he hs
-          dsimp only at h ⊢
+          dsimp -failIfUnchanged only at h ⊢
           calc
             H.capacity ≤
                 (Module.finrank (ZMod C.p) C.V : ℝ) *
@@ -314,7 +315,7 @@ theorem envelope_eta_le_refinedWeightedAbelianBudget
       letI : Finite D' := finiteD'
       simpa only [CapacityRateBound, envelope,
         RelativeCompleteSourceEnvelope.semisimpleStep,
-        refinedWeightedAbelianBudget] using
+        refinedWeightedAbelianBudget] using!
         envelope_eta_le_refinedWeightedAbelianBudget rate next hrate
 
 /-- The selected refined tower budget is paid by the exact factorization of

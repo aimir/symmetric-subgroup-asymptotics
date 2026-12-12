@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PermutationalWreathProduct
-import Mathlib.GroupTheory.SemidirectProduct
-import Mathlib.Algebra.Group.Pi.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationalWreathProduct
+public import Mathlib.GroupTheory.SemidirectProduct
+public import Mathlib.Algebra.Group.Pi.Basic
+
+@[expose] public section
 
 /-! Exact affine coordinates for an arbitrary permutational wreath.
 The translation function and the full local linear tuple are retained.
@@ -8,6 +12,7 @@ Restricting the resulting equivalence to any subgroup therefore retains
 its actual translation kernel and its actual projected subgroup. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedField
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2FieldWitness
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedField
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2FieldWitness
+public import Mathlib.GroupTheory.Coset.Card
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! Exact trace fibres in the literal quadratic extension. A nonzero
 trace-skew parameter identifies the trace kernel with the actual fixed

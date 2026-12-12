@@ -6,6 +6,7 @@ physical recurrence. This does not justify paying it at every peel. The
 initial physical-degree-zero row may retain P(r), as required when vertical
 marker subgroups are included in the enlarged counted family. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 namespace SymmetricSubgroupAsymptotics.MarkedC4.SingleMarkError

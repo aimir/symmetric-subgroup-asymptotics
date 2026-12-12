@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGProjectiveCollineationSpans
-import Mathlib.LinearAlgebra.StdBasis
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveCollineationSpans
+public import Mathlib.LinearAlgebra.StdBasis
+
+@[expose] public section
 
 /-! A collineation fixing the coordinate points preserves each original
 coordinate hyperplane. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical LinearAlgebra.Projectivization
@@ -25,7 +30,7 @@ theorem basisPoint_span (I : Set n) :
       rintro _ ⟨i,hi,rfl⟩
       apply (Projectivization.Subspace.mem_submodule_iff S _).mpr
       exact Projectivization.Subspace.subset_span _ ⟨i,hi,rfl⟩
-    simpa only [Submodule.projectivization,OrderIso.symm_apply_apply] using
+    simpa only [Submodule.projectivization,OrderIso.symm_apply_apply] using!
       Submodule.projectivization.monotone hL
 
 def coordinateHyperplane (i : n) : Submodule F (n→F) :=
@@ -77,6 +82,6 @@ theorem mem_coordinateHyperplane_image_iff (f : collineationGroup (F:=F) (n:=n))
     f.val p∈(coordinateHyperplane (F:=F) i).projectivization↔
       p∈(coordinateHyperplane (F:=F) i).projectivization := by
   have he := mem_mapSubspace f (coordinateHyperplane (F:=F) i).projectivization (f.val p)
-  simpa only [map_coordinateHyperplane f hf,Equiv.symm_apply_apply] using he
+  simpa only [map_coordinateHyperplane f hf,Equiv.symm_apply_apply] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGProjectiveFrameCoordinates

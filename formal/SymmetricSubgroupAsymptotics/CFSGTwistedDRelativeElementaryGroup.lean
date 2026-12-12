@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedField
-import SymmetricSubgroupAsymptotics.CFSGTwistedDSingularPrefix
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedField
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDSingularPrefix
+
+@[expose] public section
 
 /-! The literal natural relative-root subgroup in every rank at least
 two. Its generators are untouched fixed-field chain roots and the
 Frobenius-paired terminal roots. This is a definition by actual root
 words, not an identification with the whole fixed group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeElementaryGroup

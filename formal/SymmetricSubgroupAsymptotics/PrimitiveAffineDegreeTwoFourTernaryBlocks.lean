@@ -17,6 +17,7 @@ and of the binary pair lift above the top.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators Pointwise
 attribute [local instance] Fintype.ofFinite
@@ -59,7 +60,7 @@ theorem orbitBlockLabel_injective : Function.Injective S.orbitBlockLabel := by
     apply Quotient.sound
     apply MulAction.orbitRel_apply.mpr
     apply (S.same_block_iff_core_orbit y x).1
-    simpa only [orbitBlockLabel_mk] using hxy.symm) hab
+    simpa only [orbitBlockLabel_mk] using! hxy.symm) hab
 
 theorem orbitBlockLabel_surjective : Function.Surjective S.orbitBlockLabel := by
   intro z
@@ -81,10 +82,10 @@ def blockEquiv : S.Blocks ≃ Fin 4 := by
     S.orbitBlockEquiv
 
 theorem orbitBlocks_card : Nat.card S.OrbitBlocks = 4 :=
-  by simpa using Nat.card_congr S.orbitBlockEquiv
+  by simpa using! Nat.card_congr S.orbitBlockEquiv
 
 theorem blocks_card : Nat.card S.Blocks = 4 :=
-  by simpa using Nat.card_congr S.blockEquiv
+  by simpa using! Nat.card_congr S.blockEquiv
 
 /-- Sum a binary vector on one member of the actual top orbit of ternary
 blocks.  Using the acted-on block set here keeps every later equivariance
@@ -123,7 +124,7 @@ def blockTranslationEquiv (g : D.top) (B : S.Blocks) :
   invFun x := ⟨g⁻¹ • x.1, by
     have hx : g⁻¹ • x.1 ∈ g⁻¹ • (g • (B : Set (Fin 12))) :=
       Set.smul_mem_smul_set x.2
-    simpa only [← mul_smul, inv_mul_cancel, one_smul] using hx⟩
+    simpa only [← mul_smul, inv_mul_cancel, one_smul] using! hx⟩
   left_inv x := Subtype.ext (inv_smul_smul g x.1)
   right_inv x := Subtype.ext (smul_inv_smul g x.1)
 
@@ -139,7 +140,7 @@ theorem blockOrbitParity_action
       permutationFunctionRepresentation (ZMod 2) D.top (Fin 12) g v x.1)
   change (∑ x : B.1, v (g⁻¹ • (g • x.1))) =
     ∑ y : (g • B).1, v (g⁻¹ • y.1) at h
-  simpa only [inv_smul_smul] using h.symm
+  simpa only [inv_smul_smul] using! h.symm
 
 /-- Normality of the ternary core makes the four augmentation planes a
 subrepresentation of the actual natural top module. -/
@@ -154,7 +155,7 @@ def augmentationRepresentation : Subrepresentation
       S.blockOrbitParity
           (permutationFunctionRepresentation (ZMod 2) D.top (Fin 12) g v) B =
           S.blockOrbitParity v (g⁻¹ • B) := by
-            simpa only [smul_inv_smul] using hparity
+            simpa only [smul_inv_smul] using! hparity
       _ = 0 := (S.mem_augmentationPlanes v).1 hv (g⁻¹ • B)
 
 /-- Transport the same literal subspace to the coordinate action of an
@@ -277,7 +278,7 @@ theorem realizedBlockTranslation_mul
   rw [← htop, ← R.module_action_eq g (R.frame.affineTranslation v)]
   have hparity := S.blockOrbitParity_action g
     (R.frame.affineTranslation v) (g⁻¹ • B)
-  simpa only [smul_inv_smul] using congrArg (fun z => z +
+  simpa only [smul_inv_smul] using! congrArg (fun z => z +
     S.realizedBlockTranslation R u B) hparity
 
 /-- The actual affine action on the eight block-bit points. -/
@@ -375,7 +376,7 @@ theorem compressedAction_ker
         have hz' := congrArg Prod.snd hb'
         change 0 + S.realizedBlockTranslation R u
           (S.realizedTop R u • B) = 0 at hz'
-        simpa only [hrealizedTop, one_smul, zero_add] using hz'
+        simpa only [hrealizedTop, one_smul, zero_add] using! hz'
       rw [realizedBlockTranslation, R.frame.affineTranslation_kernel k] at hz
       exact hz
     · exact ⟨Additive.ofMul k, rfl⟩
@@ -503,7 +504,7 @@ theorem compressedAction_commute_on_ternaryPreimage
     change Commute
       (R.topEquiv (R.topEquiv.symm (R.frame.top.rangeRestrict u)))
       (R.topEquiv (R.topEquiv.symm (R.frame.top.rangeRestrict v))) at h
-    simpa only [R.topEquiv.apply_symm_apply] using h
+    simpa only [R.topEquiv.apply_symm_apply] using! h
   have htop : Commute (R.frame.top u) (R.frame.top v) :=
     congrArg Subtype.val htopRange.eq
   have hblock := S.blockAffineAction_commute_on_ternaryPreimage R u v hu hv
@@ -595,7 +596,7 @@ def augmentationOrbitRestriction :
     let B : S.Blocks := normalOrbitClassesEquivBlockOrbit S.core
       (0 : Fin 12) o
     change (S.orbitCoordinateSum o) (fun x => v.1 x.1) = 0
-    simpa only [B] using (S.mem_augmentationPlanes v.1).1 v.2 B⟩
+    simpa only [B] using! (S.mem_augmentationPlanes v.1).1 v.2 B⟩
 
 theorem augmentationOrbitRestriction_injective :
     Function.Injective S.augmentationOrbitRestriction := by
@@ -638,7 +639,7 @@ theorem orbitAugmentation_card_eq_four (o : S.OrbitBlocks) :
     S.orbit_card_eq_three o] at hdim
   have hfinrank : Module.finrank (ZMod 2)
       (S.orbitAugmentationSpace o) = 2 := by
-    simpa only [orbitAugmentationSpace] using (show
+    simpa only [orbitAugmentationSpace] using! (show
       Module.finrank (ZMod 2) (S.orbitCoordinateSum o).ker = 2 by omega)
   rw [Module.natCard_eq_pow_finrank (K := ZMod 2), Nat.card_zmod,
     hfinrank]
@@ -748,7 +749,7 @@ theorem sixteen_le_card_of_nine_le_exponent_three_faithful_representation
   let e := Module.finrank (ZMod 3) (Additive K)
   have hKcard : Nat.card K = 3 ^ e := by
     change Nat.card (Additive K) = 3 ^ e
-    simpa only [e, Nat.card_zmod] using
+    simpa only [e, Nat.card_zmod] using!
       (Module.natCard_eq_pow_finrank (K := ZMod 3) (V := Additive K))
   have he : 2 ≤ e := by
     by_contra hnot
@@ -778,16 +779,16 @@ theorem sixteen_le_card_of_nine_le_exponent_three_faithful_representation
     simp only [ZMod.card]
     have hcases : d = 0 ∨ d = 1 ∨ d = 2 ∨ d = 3 := by omega
     rcases hcases with hzero | hone | htwo | hthree
-    · have hdim : Module.finrank (ZMod 2) W = 0 := by simpa [d] using hzero
+    · have hdim : Module.finrank (ZMod 2) W = 0 := by simpa [d] using! hzero
       rw [hdim]
       norm_num
-    · have hdim : Module.finrank (ZMod 2) W = 1 := by simpa [d] using hone
+    · have hdim : Module.finrank (ZMod 2) W = 1 := by simpa [d] using! hone
       rw [hdim]
       norm_num
-    · have hdim : Module.finrank (ZMod 2) W = 2 := by simpa [d] using htwo
+    · have hdim : Module.finrank (ZMod 2) W = 2 := by simpa [d] using! htwo
       rw [hdim]
       norm_num
-    · have hdim : Module.finrank (ZMod 2) W = 3 := by simpa [d] using hthree
+    · have hdim : Module.finrank (ZMod 2) W = 3 := by simpa [d] using! hthree
       rw [hdim]
       norm_num [Fin.prod_univ_succ]
   rcases hGL with hGL | hGL | hGL

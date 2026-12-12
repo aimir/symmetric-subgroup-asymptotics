@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylRawWords
-import SymmetricSubgroupAsymptotics.CFSGReeFFourCoordinatePositiveFamilies
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylRawWords
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourCoordinatePositiveFamilies
+
+@[expose] public section
 
 /-! Thin transport of the selected positive products to the same
 original Model, using only opaque source-value identities. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourRelativePositiveFamilies

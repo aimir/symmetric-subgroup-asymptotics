@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticIndexStarSubgroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticIndexStarSubgroup
+
+@[expose] public section
 
 /-! Reusable point-root star through any faithful actual SL embedding.
 Centrality in the target pulls back to the SAME SL source, so the
 point-root chart remains injective after the target centre quotient.
 This isolates the common C/B geometry from their matrix realizations. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSLProjectivePointRootStar
@@ -89,6 +94,6 @@ theorem star_nonidentity_conjugate (a b : starRoot K s f) (ha : a≠1) (hb : b�
   rw [←hu,←hv]
   change j A*j (transvectionSL u.toAdd.property)*(j A)⁻¹=j (transvectionSL v.toAdd.property)
   have he := congrArg j hA
-  simpa only [map_mul,map_inv] using he
+  simpa only [map_mul,map_inv] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGSLProjectivePointRootStar

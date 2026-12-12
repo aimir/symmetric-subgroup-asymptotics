@@ -7,6 +7,9 @@ Only the frame/product caches and a cache of the reused five packed rows
 are checked. Tail word transport supplies the actual chart shadow in a
 separate semantic consumer. All points, including22, are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyThreeSelectedCodePointBinding
 open CFSGMathieuTwentyTwoPackedPointMaps

@@ -6,6 +6,7 @@ import Mathlib.Algebra.Field.Basic
 first literal coordinate binds the one-coordinate fibre recurrence.
 No isometry group or orthonormal-basis existence is assumed here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -22,10 +23,10 @@ private def shellSplitEquiv (N : K → F) (n : ℕ) :
   toFun v := ⟨((fun i => v.val i.succ),v.val 0),by
     have hv := v.property
     rw [Fin.sum_univ_succ] at hv
-    simpa only [add_comm] using hv⟩
+    simpa only [add_comm] using! hv⟩
   invFun p := ⟨Fin.cons p.val.2 p.val.1,by
     rw [Fin.sum_univ_succ]
-    simpa only [Fin.cons_zero,Fin.cons_succ,add_comm] using p.property⟩
+    simpa only [Fin.cons_zero,Fin.cons_succ,add_comm] using! p.property⟩
   left_inv v := by
     apply Subtype.ext
     funext i

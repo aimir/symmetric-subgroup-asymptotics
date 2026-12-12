@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryBooleanFourLargeQuadraticSet
 supports provide every linear leading support and the constant support.
 All lower terms remain in the same original scalar subspace. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryBooleanFourPolynomialCoordinates
 
@@ -42,7 +45,7 @@ theorem five_quadratic_leading_vectors_give_small_supports
     obtain ⟨f, hf, hlead⟩ := hlinear 0
     refine ⟨derivative 0 f, hstable 0 f hf, ?_⟩
     have h := derivative_hasLeading 0 (variableIndex 0) f hlead (variable_remove 0).1
-    simpa only [(variable_remove 0).2] using h
+    simpa only [(variable_remove 0).2] using! h
   intro a ha
   rcases small_support_index a ha with rfl | ⟨i, rfl⟩
   · exact hconstant

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedTailLinear
-import SymmetricSubgroupAsymptotics.CFSGTwistedDHighestPairOperator
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailQuadratic
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedTailLinear
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDHighestPairOperator
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailQuadratic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+
+@[expose] public section
 
 /-! A Q-singular subspace containing the first fixed singular axis
 has a SAME-fixed-field singular tail of dimension exactly one less.
 This is the literal induction step for the nonsplit Witt bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDSingularTailDimension
@@ -52,7 +57,7 @@ theorem negativeHead_zero (n : ℕ) (q : CFSG.PrimePower)
     rw [hs _ (P.add_mem hu hv), hs _ hu, hs _ hv]
     ring
   have he := congrArg (fun a : fixedField q => (a : q.Extension 2)) hp
-  dsimp only at he
+  dsimp -failIfUnchanged only at he
   rw [fixedQuadraticForm_polar, splitQuadraticForm_polar] at he
   change CFSGOrthogonalDIndexPolarForm.polar (q.Extension 2)
     (Pi.single (Sum.inl (0 : Fin (n + 3))) 1) v.val = 0 at he

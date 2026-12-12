@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGGroupLabelSubgroupTransport
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddlePositiveGenerators
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleRootSupport
-import SymmetricSubgroupAsymptotics.CFSGE6GeckPairedWordRootSections
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeWordTwist
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6DiagramRootOrthogonality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGroupLabelSubgroupTransport
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddlePositiveGenerators
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleRootSupport
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckPairedWordRootSections
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeWordTwist
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6DiagramRootOrthogonality
+
+@[expose] public section
 
 /-! Every fixed singleton or paired section on the six middle A3 roots
 belongs to the literal ordinary four-parameter middle subgroup. All
 parameters are obtained through actual root-line conjugation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix
@@ -62,14 +67,14 @@ private theorem rootAt_fixed_iff (i : Fin 6) :
     intro j
     have he := congrArg (fun k : Roots A => k.val j) h
     change (diagramRoot (rootAt i)).val j = (rootAt i).val j at he
-    simpa only [diagramRoot_coordinate,rootAt_val] using he
+    simpa only [diagramRoot_coordinate,rootAt_val] using! he
   · intro h
     apply Subtype.ext
     funext j
     rw [diagramRoot_coordinate,rootAt_val]
     exact (vector_fixed_iff i).mpr h j
 
-private abbrev rawMiddle (m : ℕ) :=
+abbrev rawMiddle (m : ℕ) :=
   (middlePositiveSubgroup m).map (Positive (Field m)).subtype
 
 private theorem pair_section_mem (m : ℕ) (w : List (Fin 6)) (hw : w=[] ∨ w=[3])
@@ -95,13 +100,13 @@ private theorem pair_section_mem (m : ℕ) (w : List (Fin 6)) (hw : w=[] ∨ w=[
   · have he : rawSectionValue (Field m) _ x *
       unitTwist (Field m) (RingEquiv.refl (Field m)) (rawSectionValue (Field m) _ x) =
         (pairedPositive (Field m) (RingEquiv.refl (Field m)) a).val := by
-      simpa only [canonicalWord,one_mul,inv_one,mul_one] using ha
+      simpa only [canonicalWord,one_mul,inv_one,mul_one] using! ha
     exact he.symm ▸ (show (pairedPositive (Field m) (RingEquiv.refl (Field m)) a).val ∈
       rawMiddle m from ⟨_,pairedPositive_mem m a,rfl⟩)
   · have he : rawSectionValue (Field m) _ x *
       unitTwist (Field m) (RingEquiv.refl (Field m)) (rawSectionValue (Field m) _ x) =
         (pairedHigherPositive (Field m) a).val := by
-      simpa only [canonicalWord,mul_one] using ha
+      simpa only [canonicalWord,mul_one] using! ha
     exact he.symm ▸ (show (pairedHigherPositive (Field m) a).val ∈ rawMiddle m from
       ⟨_,pairedHigherPositive_mem m a,rfl⟩)
 
@@ -115,11 +120,11 @@ theorem singleton_section_mem (m : ℕ) (k : PositiveRoot)
   rcases hf with rfl | rfl
   · obtain ⟨a,ha⟩ := exists_word_parameter (Field m) [] 3 y
     have he : (positiveRoot A hd hs hp ho (Field m) 3 a).val = x.val := by
-      simpa only [canonicalWord,one_mul,inv_one,mul_one] using ha
+      simpa only [canonicalWord,one_mul,inv_one,mul_one] using! ha
     exact ⟨_,simplePositive_mem m a,he⟩
   · obtain ⟨a,ha⟩ := exists_word_parameter (Field m) [2,4] 3 y
     have he : (higherPositive (Field m) a).val = x.val := by
-      simpa only [canonicalWord,mul_one] using ha
+      simpa only [canonicalWord,mul_one] using! ha
     exact ⟨_,higherPositive_mem m a,he⟩
 
 private theorem nonfixed_index_cases (i : Fin 6) (hi : ¬(i=1 ∨ i=5)) :

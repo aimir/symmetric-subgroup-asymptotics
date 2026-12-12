@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PrimeAbelianization
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeAbelianization
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+
+@[expose] public section
 
 /-!
 # Actual oriented split ternary characters
@@ -10,6 +14,7 @@ Any surviving-graph predicate is retained as an actual subtype.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -28,7 +33,7 @@ theorem ternaryGenerator_generates (z : TernaryCyclic) :
   apply Subgroup.mem_zpowers_iff.mpr
   refine ⟨n, ?_⟩
   change Multiplicative.ofAdd (n • (1 : ZMod 3)) = z
-  simpa only [zsmul_one] using congrArg Multiplicative.ofAdd hn
+  simpa only [zsmul_one, ofAdd_toAdd] using congrArg Multiplicative.ofAdd hn
 
 variable {G : Type*} [Group G]
 

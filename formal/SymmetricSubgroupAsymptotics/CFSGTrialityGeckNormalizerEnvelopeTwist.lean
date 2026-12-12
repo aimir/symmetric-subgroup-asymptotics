@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckNormalizerEnvelope
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMatrixGroupTwist
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckBorelTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckNormalizerEnvelope
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMatrixGroupTwist
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckBorelTwist
+
+@[expose] public section
 
 /-! The enlarged simultaneous-normalizer envelope is stable under the
 literal diagram--field twist. Torus inclusion is only one containment;
 no converse torus recognition is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

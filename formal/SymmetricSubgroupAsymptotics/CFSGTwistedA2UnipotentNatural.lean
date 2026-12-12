@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentArrays
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2HighestRootUnits
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentArrays
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2HighestRootUnits
+
+@[expose] public section
 
 /-! Every literal upper unitary-unipotent array is an ACTUAL natural
 A2 elementary word. The off-diagonal parameter is retained, rather than

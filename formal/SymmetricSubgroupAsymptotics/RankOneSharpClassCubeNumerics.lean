@@ -5,6 +5,7 @@ import Mathlib.Data.Nat.Prime.Basic
 already from field order seventeen. The small interval is treated by
 prime-power arithmetic, not a list of primitive actions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.RankOneSharpClassCubeNumerics
 
 theorem class_cube_le (m : ℕ) (hm : 12 ≤ m) : ((2*m+4)*m)^3 ≤ 5^(m-1) := by

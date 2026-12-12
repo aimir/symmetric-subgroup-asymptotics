@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergOriginal
-import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergPadding
-import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergOriginal
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergPadding
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
+
+@[expose] public section
 
 /-! Every proper subgroup of the SAME original E6/E7/E8 projective
 model has index at least p^11, hence at least 2048. The prime-field
 Heisenberg subgroup and its literal centre are constructed, not assumed.
 All fields and all characteristics, including two, are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

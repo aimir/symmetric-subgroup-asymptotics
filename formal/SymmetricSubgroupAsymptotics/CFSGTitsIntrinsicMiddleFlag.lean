@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTitsCentralReflection
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryReflectionMiddleFlag
-import SymmetricSubgroupAsymptotics.CentralKernelPIntersectionMap
-import SymmetricSubgroupAsymptotics.ConjugateIntersectionFunctor
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTitsCentralReflection
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryReflectionMiddleFlag
+public import SymmetricSubgroupAsymptotics.CentralKernelPIntersectionMap
+public import SymmetricSubgroupAsymptotics.ConjugateIntersectionFunctor
+
+@[expose] public section
 
 /-! The literal intrinsic intersection of the Tits positive Sylow and
 its conjugate by the recovered reflection. Its original preimage flag
 is identified through the FULL central quotient, by separation of all
 2-elements. No automorphism is extended to the ambient fixed group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicMiddleFlag
@@ -17,8 +22,15 @@ open CFSGReeFFourAllParameterDerivedPositive CFSGReeFFourOriginalPositiveSylow
 open CFSGReeFFourAmbientCentralQuotientAction CFSGReeFFourBinarySylowNormalizerSolvable
 open CFSGReeFFourDerivedAmbientHom CFSGReeFFourFixedModelEquivalence
 local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-private abbrev D := commutator (originalModelFixed 0)
-private def pi : D →* CFSG.Models.Tits := derivedReeHom 0
+abbrev D := commutator (originalModelFixed 0)
+local instance derivedMulOneClass : MulOneClass D :=
+  (inferInstance : Group D).toDivInvMonoid.toMonoid.toMulOneClass
+local instance derivedMulOne : MulOne D := derivedMulOneClass.toMulOne
+local instance flagMulOneClass : MulOneClass reflectionIntersection :=
+  (inferInstance : Group reflectionIntersection).toDivInvMonoid.toMonoid.toMulOneClass
+local instance flagMulOne : MulOne reflectionIntersection := flagMulOneClass.toMulOne
+
+def pi : D →* CFSG.Models.Tits := derivedReeHom 0
 private def rSource : D := ⟨centralReflection,centralReflection_mem_derived⟩
 
 private theorem conjugation_restriction {G : Type*} [Group G]
@@ -76,7 +88,7 @@ theorem flagHom_injective : Function.Injective flagHom := by
     titsPositiveHom_injective h
   exact Subtype.ext (congrArg (fun z : derivedPositive 0 => (z : D)) he)
 
-private theorem flagHom_range : flagHom.range=intrinsicFlag := by
+theorem flagHom_range : flagHom.range=intrinsicFlag := by
   have he : flagHom.range=reflectionIntersection.map pi := by
     rw [flagHom,MonoidHom.range_comp,reflectionIntersection.range_subtype]
   exact he.trans image_reflectionIntersection

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveSpace
-import Mathlib.LinearAlgebra.Dimension.Constructions
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveSpace
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+
+@[expose] public section
 
 /-! Every original D simple-root word moves the actual positive singular
 space across an intersection of codimension at most two. This is an
 explicit coordinate-kernel calculation, valid also in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDSimpleMaximalOverlap
@@ -48,7 +53,7 @@ theorem root_positive_intersection_finrank (r : ℕ) (ε : Bool) (i : Fin r) (t 
     exact ⟨x.property,⟨x.val,x.property,hfix x.val x.property h1 h2⟩⟩
   have hd := f.finrank_range_add_finrank_ker
   have hrange : Module.finrank K f.range≤2 := by
-    simpa using Submodule.finrank_le f.range
+    simpa using! Submodule.finrank_le f.range
   have hT : Module.finrank K T=Module.finrank K f.ker :=
     Submodule.finrank_map_subtype_eq P f.ker
   have hP : Module.finrank K P=r := positiveSpace_finrank K r

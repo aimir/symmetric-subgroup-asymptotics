@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.OddMarker
-import Mathlib.GroupTheory.Goursat
-import Mathlib.GroupTheory.PGroup
+module
+
+public import SymmetricSubgroupAsymptotics.OddMarker
+public import Mathlib.GroupTheory.Goursat
+public import Mathlib.GroupTheory.PGroup
+
+@[expose] public section
 
 /-!
 # Contraction of the complete exterior through its maximal binary quotient
@@ -12,6 +16,7 @@ projection inside the binary product and therefore every original factor test.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

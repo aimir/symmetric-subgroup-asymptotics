@@ -9,6 +9,7 @@ Its actual central parameter maps to the original first long-root word
 with parameter -2c; hence the actual projective map is injective in odd
 characteristic. No parabolic recognition is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -77,7 +78,7 @@ theorem projective_central_injective (m : ℕ) (hm : 0 < m) (hTwo : (2 : K) ≠ 
   rw [central_matrix] at hs
   have h02 := congrArg (fun A : Mat K (m + 1) => A (Sum.inl 0) (Sum.inr 0)) hs
   have hz0 : (2 : K) * z.toAdd = 0 := by
-    simpa [Matrix.single_apply, Matrix.one_apply] using h02
+    simpa [Matrix.single_apply, Matrix.one_apply] using! h02
   have he : z.toAdd = 0 := (mul_eq_zero.mp hz0).resolve_left hTwo
   exact congrArg Multiplicative.ofAdd he
 

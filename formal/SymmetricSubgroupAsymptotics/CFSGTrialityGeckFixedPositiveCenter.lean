@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedCentralPeeling
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckHighestTailLine
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedLongLine
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedCentralPeeling
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckHighestTailLine
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedLongLine
+
+@[expose] public section
 
 /-! The full centre of the genuine triality-fixed positive matrix group
 is exactly its highest long root line. Lowest-layer Frobenius separation

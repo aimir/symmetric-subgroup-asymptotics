@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHalfDecomposition
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMixedTracePencil
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHalfDecomposition
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMixedTracePencil
+
+@[expose] public section
 
 /-! Actual linear projection onto the four-dimensional coordinate
 half-sum, with its literal anisotropic middle vector and perpendicular.
 These coordinates will discharge the outside-neighbor obstruction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
@@ -38,7 +43,6 @@ theorem unitaryRankFourCentralProjection (q : CFSG.PrimePower) (x : Fin 5 → q.
   ext i
   fin_cases i <;> norm_num [unitaryCentralCoordinateProjection, unitaryRankFourMiddle,
     Pi.single_apply, Fin.ext_iff]
-  rfl
 
 theorem unitaryRankFourProjection_mem (q : CFSG.PrimePower) (x : Fin 5 → q.Extension 2) :
     unitaryRankFourProjection q x ∈ unitaryRankFourHalf q := by

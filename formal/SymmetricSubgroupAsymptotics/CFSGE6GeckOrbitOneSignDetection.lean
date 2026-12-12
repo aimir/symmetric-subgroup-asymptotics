@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedWordSimpleSigns
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedWordSimpleSigns
+
+@[expose] public section
 
 /-! A single actual folded root parameter at one detects a negative
 relative simple image. This works in characteristic two and needs no
 field-parameter separation or exceptional root-duality map. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -59,7 +64,7 @@ theorem nonpositive_of_orbit_one_negative (K : Type) [Field K]
           (wordUnit A hs hp E6Base E6Index K (expandRelative r))⁻¹=
         wordUnit A hs hp E6Base E6Index K (expandRelative r)*1*
           (wordUnit A hs hp E6Base E6Index K (expandRelative r))⁻¹
-      simpa only [mul_one,mul_inv_cancel] using hboth
+      simpa only [mul_one,mul_inv_cancel] using! hboth
     exact False.elim (orbitParameter_one_ne_one K a he)
   · exact hneg.1
 

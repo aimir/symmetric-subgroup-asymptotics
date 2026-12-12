@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoImageRealization
-import SymmetricSubgroupAsymptotics.CFSGGTwoLongRootAction
-import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearEvenOrder
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoImageRealization
+public import SymmetricSubgroupAsymptotics.CFSGGTwoLongRootAction
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearEvenOrder
+
+@[expose] public section
 
 /-! A fourth-root word is noncentral in the actual image action group.
 The witness is tested on the SAME original E₁ generator image, so no
 scalar-centralizer claim for the reducible natural representation is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped TensorProduct
@@ -38,7 +43,7 @@ open CFSG.Models.Chevalley
       (↑((rootTransvection K false 1 1)⁻¹):Mat K)=positive K 1
     simpa only [rootTransvection_val,rootTransvection_inv_val,rootMatrix,rootSecond,
       Bool.false_eq_true,if_false,positiveSecond,if_neg (show (1:Fin 2)≠0 by decide),
-      smul_zero,add_zero,one_smul] using positive_root_fixes_positive K
+      smul_zero,add_zero,one_smul] using! positive_root_fixes_positive K
   have hw : (naturalImageAction K (naturalLongWeyl K) y).val= -negative K 1 := by
     rw [action_val,hy,naturalLongWeyl_val]
     exact longWeyl_conjugate_positive K
@@ -58,7 +63,7 @@ open CFSG.Models.Chevalley
     Bool.false_eq_true,if_false,positiveSecond,if_neg (show (1:Fin 2)≠0 by decide),
     smul_zero,add_zero,one_smul] at hv
   have hhentry := congrArg (fun M : Mat K=>M (pos 1) (pos 2)) hv
-  dsimp only at hhentry
+  dsimp -failIfUnchanged only at hhentry
   rw [positive_root_negative_entry,negative_entry] at hhentry
   exact one_ne_zero hhentry
 

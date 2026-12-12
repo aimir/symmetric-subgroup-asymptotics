@@ -12,6 +12,7 @@ original pair action.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -106,7 +107,7 @@ theorem rawKernelOmegaFixedTopImage_le_innerKernel
     R.rawKernelOmegaFixedTopImage N ≤ (R.innerQuotientMap N).ker := by
   rintro y ⟨x, hx, rfl⟩
   apply MonoidHom.mem_ker.mpr
-  simpa only [rawQuotientMap, MonoidHom.comp_apply] using
+  simpa only [rawQuotientMap, MonoidHom.comp_apply] using!
     MonoidHom.mem_ker.mp hx.1.1
 
 /-- Pull the fixed intermediate image back before the second quotient. -/
@@ -280,7 +281,7 @@ def rawKernelOmegaFixedProjection
     R.rawKernelOmegaFixedLift N →* (R.innerQuotientMap N).ker where
   toFun z := ⟨R.outerQuotientMap N z.1, by
     apply MonoidHom.mem_ker.mpr
-    simpa only [rawQuotientMap, MonoidHom.comp_apply] using
+    simpa only [rawQuotientMap, MonoidHom.comp_apply] using!
       MonoidHom.mem_ker.mp z.2.1.1⟩
   map_one' := Subtype.ext (map_one _)
   map_mul' x y := Subtype.ext (map_mul _ x.1 y.1)
@@ -959,7 +960,7 @@ theorem fixedOmegaInnerSectionImage_toSubmodule
               R.frame.top.range ⧸ R.outerTopNormal N.1) =
         QuotientGroup.mk' (R.outerTopNormal N.1) (k : R.frame.top.range) := by
       simpa only [E, innerSectionModuleChart, innerSectionModule,
-        innerQuotientMap] using he
+        innerQuotientMap] using! he
     exact (congrArg (fun q : R.frame.top.range ⧸ R.outerTopNormal N.1 ↦
       q ∈ R.rawKernelOmegaFixedTopImage N) he').mpr hk
   · intro hv
@@ -994,7 +995,7 @@ theorem fixedOmegaInnerSectionImage_toSubmodule
       have he := R.secondFrame.literalSectionModuleChart_equiv_mk
         R.topEquiv (R.outerTopNormal N.1) k
       simpa only [E, innerSectionModuleChart, innerSectionModule,
-        innerQuotientMap] using he
+        innerQuotientMap] using! he
     have hkFixed : (k : R.frame.top.range) ∈
         R.rawKernelOmegaFixedIntermediatePreimage N := by
       change QuotientGroup.mk' (R.outerTopNormal N.1)

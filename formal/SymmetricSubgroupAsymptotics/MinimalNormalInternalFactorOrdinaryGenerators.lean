@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.NormalizerSharedOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
-import SymmetricSubgroupAsymptotics.ZmudFaithfulCharacterInput
+module
+
+public import SymmetricSubgroupAsymptotics.NormalizerSharedOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
+public import SymmetricSubgroupAsymptotics.ZmudFaithfulCharacterInput
+
+@[expose] public section
 
 /-! One nontrivial internally normal factor of a minimal normal subgroup
 suffices for ordinary generation, together with the original ambient
 quotient. The factor need not be normal in the ambient group.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.MinimalNormalInternalFactorOrdinaryGenerators
 

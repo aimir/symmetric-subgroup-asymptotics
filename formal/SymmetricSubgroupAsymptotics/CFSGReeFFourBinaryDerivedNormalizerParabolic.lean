@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryNormalizerParabolicCover
-import SymmetricSubgroupAsymptotics.CFSGReeFFourDerivedPositiveCardLower
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryNormalizerParabolicCover
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourDerivedPositiveCardLower
+
+@[expose] public section
 
 /-! The literal U intersection D, viewed in the same full fixed group,
 satisfies every premise of the binary normalizer cover. Its normalizer
 therefore lies in one actual minimal parabolic. This is not yet a claim
 about solubility or the normalizer after the full derived-centre quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryDerivedNormalizerParabolic

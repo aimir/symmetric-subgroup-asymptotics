@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualFixedHistorySource
 history family, with the actual epi fibre of its fixed quotient image.
 There is no fresh normal-menu sum and no numerical counting callback. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualHistoryStepCount

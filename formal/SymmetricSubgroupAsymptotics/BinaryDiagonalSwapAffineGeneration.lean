@@ -7,6 +7,7 @@ swap generate the whole model. The checked Singer orbit supplies the
 translation closure uniformly for every local linear group containing it. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -83,7 +84,7 @@ theorem affine_model_mem_of_generators (hsinger : singer ∈ R)
     have h := K.mul_mem (hfirst v.1) (hsecond v.2)
     change (inl (v.1, 1) : Model (AffineModel.linAut R)) * inl (1, v.2) ∈ K at h
     rw [← map_mul] at h
-    simpa only [Prod.mk_mul_mk, mul_one, one_mul, Prod.eta] using h
+    simpa only [Prod.mk_mul_mk, mul_one, one_mul, Prod.eta] using! h
   have hcomplement (r : R × Binary) :
       (inr r : Model (AffineModel.linAut R)) ∈ K := by
     rcases r with ⟨r, c⟩
@@ -93,7 +94,7 @@ theorem affine_model_mem_of_generators (hsinger : singer ∈ R)
       change (inr (r, 1) : Model (AffineModel.linAut R)) *
         inr (1, C2Wreath.gen) ∈ K at h
       rw [← map_mul] at h
-      simpa only [Prod.mk_mul_mk, mul_one, one_mul] using h
+      simpa only [Prod.mk_mul_mk, mul_one, one_mul] using! h
   rw [← inl_left_mul_inr_right g]
   exact K.mul_mem (htranslations g.left) (hcomplement g.right)
 

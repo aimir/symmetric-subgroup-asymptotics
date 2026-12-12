@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.ON
 /-! Exact positive original ON word AB. This file binds only the literal
 word and its vector action; no period or group order is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGONSelectedProductWord

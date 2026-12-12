@@ -1,9 +1,13 @@
-import Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
-import Mathlib.GroupTheory.Subgroup.Simple
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.Data.ZMod.Units
-import Mathlib.Algebra.Field.ZMod
+module
+
+public import Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+public import Mathlib.GroupTheory.Subgroup.Simple
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.Data.ZMod.Units
+public import Mathlib.Algebra.Field.ZMod
+
+@[expose] public section
 
 /-! Standard linear models for the small affine complements.
 The only external mathematical premise is classical ProjectiveThree simplicity; all
@@ -13,6 +17,7 @@ Source: Jordan--Dickson simplicity, as proved in Keith Conrad,
 https://kconrad.math.uconn.edu/blurbs/grouptheory/PSLnsimple.pdf.
 This is not a finite-affine composition or catalogue receipt. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite
@@ -46,7 +51,7 @@ theorem center_eq_bot_of_units_cube (hcube : ∀ u : (ZMod p)ˣ, u ^ 3 = u) :
   intro z hz
   change z = 1
   let e : Subgroup.center (SpecialThree p) ≃* rootsOfUnity 3 (ZMod p) := by
-    simpa only [Fintype.card_fin] using
+    simpa only [Fintype.card_fin] using!
       (Matrix.SpecialLinearGroup.center_equiv_rootsOfUnity' (R := ZMod p) (0 : Fin 3))
   have hu : e ⟨z, hz⟩ = 1 := by
     apply Subtype.ext
@@ -54,7 +59,7 @@ theorem center_eq_bot_of_units_cube (hcube : ∀ u : (ZMod p)ˣ, u ^ 3 = u) :
       ((mem_rootsOfUnity 3 _).mp (e ⟨z, hz⟩).property)
   have hz' : (⟨z, hz⟩ : Subgroup.center (SpecialThree p)) = 1 := by
     apply e.injective
-    simpa only [map_one] using hu
+    simpa only [map_one] using! hu
   exact congrArg Subtype.val hz'
 
 /-- For these fields no projective scalar quotient changes SpecialThree. -/
@@ -100,13 +105,13 @@ theorem card_GL_two : Nat.card (GeneralThree 2) = 168 := by
   letI : Fact (Nat.Prime 2) := ⟨by decide⟩
   have h := Matrix.card_GL_field (𝔽 := ZMod 2) 3
   norm_num [Fin.prod_univ_succ] at h
-  simpa only [GeneralThree, Nat.card_eq_fintype_card] using h
+  simpa only [GeneralThree, Nat.card_eq_fintype_card] using! h
 
 theorem card_GL_three : Nat.card (GeneralThree 3) = 11232 := by
   letI : Fact (Nat.Prime 3) := ⟨by decide⟩
   have h := Matrix.card_GL_field (𝔽 := ZMod 3) 3
   norm_num [Fin.prod_univ_succ] at h
-  simpa only [GeneralThree, Nat.card_eq_fintype_card] using h
+  simpa only [GeneralThree, Nat.card_eq_fintype_card] using! h
 
 theorem card_SL_two : Nat.card (SpecialThree 2) = 168 := by
   rw [Nat.card_congr specialLinearGeneralTwoEquiv.toEquiv, card_GL_two]

@@ -1,9 +1,14 @@
-import Mathlib.Data.Set.Basic
+module
+
+public import Mathlib.Data.Set.Basic
+
+@[expose] public section
 
 /-! Maximal cliques through a vertex are exactly maximal cliques in
 its original neighbourhood. This retains vertices and does not pass
 to a twin quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4RootedCliques
 variable {X : Type*} (R : X → X → Prop)
 

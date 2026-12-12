@@ -5,6 +5,9 @@ import Mathlib.GroupTheory.Perm.Sign
 Every class supports its full symmetric group inside the original
 subgroup, and the original subgroup permutes the classes. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -20,7 +23,7 @@ theorem related_refl (x : X) : related N x x := by
   exact N.one_mem
 
 theorem related_symm {x y : X} (h : related N x y) : related N y x := by
-  simpa only [related, Equiv.swap_comm] using h
+  simpa only [related, Equiv.swap_comm] using! h
 
 theorem related_trans {x y z : X} (hxy : related N x y) (hyz : related N y z) :
     related N x z := SubmonoidClass.swap_mem_trans N hxy hyz
@@ -60,7 +63,7 @@ theorem pointClass_image (g : Perm X) (hg : g ∈ N) (x : X) :
     refine ⟨g.symm z, ?_, g.apply_symm_apply z⟩
     have hh := related_image N g⁻¹ (N.inv_mem hg) hz
     change related N (g.symm (g x)) (g.symm z) at hh
-    simpa only [g.symm_apply_apply] using hh
+    simpa only [g.symm_apply_apply] using! hh
 
 theorem classes_eq_or_disjoint (x y : X) :
     pointClass N x = pointClass N y ∨ Disjoint (pointClass N x) (pointClass N y) := by

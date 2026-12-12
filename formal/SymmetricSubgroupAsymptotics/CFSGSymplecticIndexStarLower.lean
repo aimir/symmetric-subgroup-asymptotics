@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticIndexStarConjugacy
-import SymmetricSubgroupAsymptotics.CFSGSymplecticMinimumIndexLower
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticIndexStarConjugacy
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticMinimumIndexLower
+
+@[expose] public section
 
 /-! The actual original type-C model has proper index at least
 q^(rank-1). The larger root star uses only the literal SL double
 embedding; rank two retains its already proved initial short root.
 This is an action lower bound, not a minimum-index table. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticIndexStarLower
@@ -18,7 +23,7 @@ theorem projective_field_power_le_proper_index (K : Type) [Field K] [Finite K]
     Nat.card K^(r-1) ≤ H.index := by
   by_cases htwo : r=2
   · subst r
-    simpa only [Nat.reduceSub,pow_one] using
+    simpa only [Nat.reduceSub,pow_one] using!
       CFSGSymplecticSerreMatrices.projective_field_card_le_proper_index K 1 (by decide) H hH
   · obtain ⟨s,rfl⟩ : ∃ s : ℕ, r=s+3 := ⟨r-3,by omega⟩
     letI : Finite (elementaryProjective K (s+3)) :=
@@ -29,7 +34,7 @@ theorem projective_field_power_le_proper_index (K : Type) [Field K] [Finite K]
       exact Nat.one_lt_pow (by omega) (Finite.one_lt_card (α:=K)))
     have hh := CFSGConjugateSubgroupDegree.card_le_index_of_nonidentity_conjugate
       (starRoot K s) (star_nonidentity_conjugate K s) H hH
-    simpa only [starRoot_card,show s+3-1=s+2 by omega] using hh
+    simpa only [starRoot_card,show s+3-1=s+2 by omega] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticIndexStarLower
 
@@ -54,7 +59,7 @@ theorem typeC_field_power_le_proper_index (r : ℕ) (hr : 2 ≤ r) (q : CFSG.Pri
   have hh := CFSGSymplecticIndexStarLower.projective_field_power_le_proper_index
     q.Field (s+2) (by omega) (H.map e.toMonoidHom) hmap
   have hi : (H.map e.toMonoidHom).index=H.index := H.index_map_equiv e
-  simpa only [q.card_field,hi] using hh
+  simpa only [q.card_field,hi] using! hh
 
 theorem typeC_order_power_le_leastProperIndex (r : ℕ) (hr : 2 ≤ r) (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.C r q)] (ell : ℕ)

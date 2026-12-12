@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.C1FiniteOwnerWitness
-import SymmetricSubgroupAsymptotics.CoprimeOrbitLabels
-import Mathlib.GroupTheory.Perm.Cycle.Type
+module
+
+public import SymmetricSubgroupAsymptotics.C1FiniteOwnerWitness
+public import SymmetricSubgroupAsymptotics.CoprimeOrbitLabels
+public import Mathlib.GroupTheory.Perm.Cycle.Type
+
+@[expose] public section
 
 /-!
 # The literal ternary base of a degree-six odd-index-two owner
@@ -15,6 +19,7 @@ its conjugate.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

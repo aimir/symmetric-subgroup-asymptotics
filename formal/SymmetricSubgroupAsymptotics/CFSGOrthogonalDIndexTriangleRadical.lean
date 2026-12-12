@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTriangleDimensions
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexOrthogonalLattice
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTriangleDimensions
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexOrthogonalLattice
+
+@[expose] public section
 
 /-! The actual kernel of the singular-triangle form is characterized
 by its first component. For three self-orthogonal spaces it is exactly

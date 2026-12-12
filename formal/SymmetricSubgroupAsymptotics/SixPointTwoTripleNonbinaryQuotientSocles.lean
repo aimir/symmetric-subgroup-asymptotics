@@ -8,6 +8,7 @@ import SymmetricSubgroupAsymptotics.CyclicSocleQuotientTools
 normal quotient of the original six-point top has socle bound one.
 Both point conjugacy and the original denominator are retained explicitly. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.SixPointTwoTripleNonbinaryQuotientSocles

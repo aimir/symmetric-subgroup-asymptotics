@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailMatrixEmbedding
-import Mathlib.Data.Matrix.Basis
-import Mathlib.Tactic.Abel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailMatrixEmbedding
+public import Mathlib.Data.Matrix.Basis
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! The literal zero-extension of B tail operators transports all four
 original positive/negative Serre matrices to successor-index operators.
 It does not require faithfulness of a Serre quotient or model equality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailCoordinates

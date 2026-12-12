@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentGroup
-import SymmetricSubgroupAsymptotics.CFSGSuzukiTorusElements
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentGroup
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiTorusElements
+
+@[expose] public section
 
 /-! One uniform literal word recovers the Suzuki Weyl matrix from the
 two opposite unipotent groups. The calculation uses only zero and one
 parameters, uniformly in the original field exponent. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators CharTwo
 namespace SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotent

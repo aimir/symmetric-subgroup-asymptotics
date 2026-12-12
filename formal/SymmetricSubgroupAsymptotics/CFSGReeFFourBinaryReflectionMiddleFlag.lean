@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryCentralReflection
-import SymmetricSubgroupAsymptotics.CFSGReeFFourDerivedAmbientHom
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedOuterWeylInvolution
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryCentralReflection
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourDerivedAmbientHom
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedOuterWeylInvolution
+
+@[expose] public section
 
 /-! The recovered original reflection is the literal length-seven Weyl
 word. Its intersection flag INSIDE the derived group is the restriction
 of the ambient middle block, rather than an asserted internal C4. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryReflectionMiddleFlag
@@ -50,7 +55,7 @@ theorem centralReflection_eq_penultimate :
   have ho := opposition_eq_simpleWeyl_power 0
   rw [simpleWeyl_false,simpleWeyl_true] at ho
   have hc : Commute (oppositionFixed 0) (middleFixedWeyl 0) := by
-    simpa only [simpleWeyl_true] using binary_opposition_commute_simple true
+    simpa only [simpleWeyl_true] using! binary_opposition_commute_simple true
   calc
     centralReflection=((outerFixedWeyl 0*middleFixedWeyl 0)^2)⁻¹*
       middleFixedWeyl 0*((outerFixedWeyl 0*middleFixedWeyl 0)^2) := by
@@ -61,6 +66,9 @@ theorem centralReflection_eq_penultimate :
     _=middleFixedWeyl 0*oppositionFixed 0 := congrArg (fun g => middleFixedWeyl 0*g) ho.symm
     _=oppositionFixed 0*middleFixedWeyl 0 := hc.eq.symm
     _=shortModelWord 0 (13 : Fin 16) := binary_short_thirteen_eq.symm
+
+local instance derivedMulOneClass : MulOneClass (commutator (originalModelFixed 0)) :=
+  (inferInstance : Group (commutator (originalModelFixed 0))).toDivInvMonoid.toMonoid.toMulOneClass
 
 def reflectionIntersection : Subgroup (commutator (originalModelFixed 0)) :=
   derivedPositive 0 ⊓ (derivedPositive 0).comap

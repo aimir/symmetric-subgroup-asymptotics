@@ -1,6 +1,10 @@
-import Mathlib.GroupTheory.GroupAction.MultipleTransitivity
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.Order.Atoms
+module
+
+public import Mathlib.GroupTheory.GroupAction.MultipleTransitivity
+public import Mathlib.GroupTheory.GroupAction.Quotient
+public import Mathlib.Order.Atoms
+
+@[expose] public section
 
 /-! The original left coset action attached to an actual rank-one
 two-cell cover. All coordinates live in the given group and subgroup;

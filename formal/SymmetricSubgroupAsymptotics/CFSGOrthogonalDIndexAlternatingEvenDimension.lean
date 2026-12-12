@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAlternatingPlane
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAlternatingPlane
+
+@[expose] public section
 
 /-! Nondegenerate alternating spaces have even dimension in every
 characteristic, by repeatedly splitting off the actual two-plane of a

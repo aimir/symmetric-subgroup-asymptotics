@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoAxisCoordinates
-import SymmetricSubgroupAsymptotics.CFSGProjectiveZeroCarrierCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoAxisCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveZeroCarrierCardinality
+
+@[expose] public section
 
 /-! The actual singular lines of the natural G2 invariant hyperplane
 number less than 3q^5 for q≥3. This is a carrier count; descending the

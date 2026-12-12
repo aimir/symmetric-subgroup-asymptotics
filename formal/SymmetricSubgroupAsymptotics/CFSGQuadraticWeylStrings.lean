@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Module.LinearMap.End
-import Mathlib.Algebra.Field.Rat
-import Mathlib.Tactic.Module
+module
+
+public import Mathlib.Algebra.Module.LinearMap.End
+public import Mathlib.Algebra.Field.Rat
+public import Mathlib.Tactic.Module
+
+@[expose] public section
 
 /-! Exact rational quadratic Weyl-word calculations on strings of length
 one, two, and three. The later lattice consumer supplies these columns

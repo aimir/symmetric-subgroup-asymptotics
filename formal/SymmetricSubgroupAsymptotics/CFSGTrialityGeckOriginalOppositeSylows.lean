@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalRootFamily
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalRootFamily
+
+@[expose] public section
 
 /-! The two previously proved disjoint actual derived-image Sylows
 remain disjoint Sylows in the SAME original model. Their central
 quotient is separated by the checked central p-element argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalOppositeSylows
@@ -11,6 +16,9 @@ open CFSGTrialityGeckOriginalIndexSquare CFSGTrialityGeckOriginalRootFamily
 open CFSGTrialityGeckOriginalOrderLower CFSGTrialityGeckDerivedProjectiveImage
 open CFSGTrialityGeckFixedPositiveImageSylow CFSGTrialityGeckDerivedSylowNormalizer
 local instance (q : CFSG.PrimePower) : Fact q.prime.Prime := ⟨q.prime_isPrime⟩
+local instance originalOne (q : CFSG.PrimePower) : One (CFSG.Models.TrialityD4 q) :=
+  (inferInstance : Group (CFSG.Models.TrialityD4 q)).toDivInvMonoid.toMonoid.toMulOneClass.toOne
+
 local instance (q : CFSG.PrimePower) : Finite (DerivedImage q) :=
   Finite.of_surjective (preimageToImage q) (preimageToImage_surjective q)
 

@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.QuadraticHyperbolicRadicalHom
 /-! The literal D tail embedding normalizes the literal whole point
 radical, acting on its parameter by the SAME natural tail matrix. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -71,7 +72,7 @@ theorem tail_radical_commutation (s : ℕ) (g : elementaryRootGroup K (s + 2))
   apply Matrix.ext
   intro i j
   have h := congrFun (he (Pi.single j 1)) i
-  simpa only [Matrix.mulVec_single_one, Matrix.col_apply] using h
+  simpa only [Matrix.mulVec_single_one, Matrix.col_apply] using! h
 
 theorem radical_tail_conjugation (s : ℕ) (g : elementaryRootGroup K (s + 2))
     (z : Index (s + 2) → K) :
@@ -82,6 +83,6 @@ theorem radical_tail_conjugation (s : ℕ) (g : elementaryRootGroup K (s + 2))
   have h := congrArg (fun x : elementaryRootGroup K (s + 3) =>
     x * (tailElementaryHom K (s + 2) (by omega) g)⁻¹)
     (tail_radical_commutation K s g z)
-  simpa only [mul_assoc, mul_inv_cancel, mul_one] using h.symm
+  simpa only [mul_assoc, mul_inv_cancel, mul_one] using! h.symm
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDPointRadicalNormalizer

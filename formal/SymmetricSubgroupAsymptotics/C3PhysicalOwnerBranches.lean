@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.C3PhysicalStructuralOwner
+module
+
+public import SymmetricSubgroupAsymptotics.C3PhysicalStructuralOwner
+
+@[expose] public section
 
 /-!
 # Branching the complete high-C3 physical owner
@@ -10,6 +14,7 @@ the first applicable branch without duplicate ownership.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

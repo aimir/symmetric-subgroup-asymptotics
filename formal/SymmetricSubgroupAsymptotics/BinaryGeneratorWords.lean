@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Group.Subgroup.Finite
-import Mathlib.Algebra.Group.Subgroup.Map
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Finite
+public import Mathlib.Algebra.Group.Subgroup.Map
+
+@[expose] public section
 
 /-! Literal generator-word certificates, independent of finite row tables. -/
 set_option autoImplicit false

@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineImprimitiveSmallCatalogueAcce
 and finite certificate declarations are imported unchanged. Only the
 changed consumer declarations and their private helper closure are copied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 
@@ -62,7 +63,7 @@ noncomputable def degreeEightExhaustion
   · let E := ExactPrimaryDivisor.ofPrimeDvd (blocks_ne_zero block)
       (by norm_num : Nat.Prime 3) (dvd_trans (by norm_num : 3 ∣ 9) h9)
     have he : 2 ≤ E.e := by
-      simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using
+      simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using!
         (valuation_ge_of_pow_dvd block (by norm_num : Nat.Prime 3)
           (by norm_num at h9 ⊢; exact h9))
     exact .inl (of_degreeEight_primeThree hTraceyHalf hTraceyLog hTraceyRefined
@@ -71,7 +72,7 @@ noncomputable def degreeEightExhaustion
   · let E := ExactPrimaryDivisor.ofPrimeDvd (blocks_ne_zero block)
       Nat.prime_two (dvd_trans (by norm_num : 2 ∣ 2 ^ 3) h8)
     have he : 3 ≤ E.e := by
-      simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using
+      simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using!
         (valuation_ge_of_pow_dvd block Nat.prime_two h8)
     exact .inl (_root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.BinarySmallReduced.ComponentSource.of_degreeEight_primeTwo hTraceyHalf hTraceyLog hTraceyRefined
       hTraceyPerm block P D hr E.e he E.pow_dvd E.pow_succ_not_dvd)
@@ -84,7 +85,7 @@ noncomputable def degreeEightExhaustion
       hTraceyPerm block P hr q E.e hqdata.1 hqdata.2.2 E.one_le E.pow_dvd
         E.pow_succ_not_dvd)
   have hdvd : blocks block ∣ 12 := by
-    simpa using dvd_binary_ternary_complement (blocks_ne_zero block)
+    simpa using! dvd_binary_ternary_complement (blocks_ne_zero block)
       (by norm_num) hlarge h5 h7 h9 h8
   have hs2 : 2 ≤ blocks block := block.degrees_ge_two.2
   have hs12 : blocks block ≤ 12 := Nat.le_of_dvd (by norm_num) hdvd
@@ -116,7 +117,7 @@ noncomputable def degreeSixteenExhaustion
   · let E := ExactPrimaryDivisor.ofPrimeDvd (blocks_ne_zero block)
       (by norm_num : Nat.Prime 3) (dvd_trans (by norm_num : 3 ∣ 9) h9)
     have he : 2 ≤ E.e := by
-      simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using
+      simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using!
         (valuation_ge_of_pow_dvd block (by norm_num : Nat.Prime 3)
           (by norm_num at h9 ⊢; exact h9))
     exact .inl (of_degreeSixteen_primeThree hTraceyHalf hTraceyLog hTraceyRefined
@@ -125,7 +126,7 @@ noncomputable def degreeSixteenExhaustion
   · let E := ExactPrimaryDivisor.ofPrimeDvd (blocks_ne_zero block)
       Nat.prime_two (dvd_trans (by norm_num : 2 ∣ 2 ^ 5) h32)
     have he : 5 ≤ E.e := by
-      simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using
+      simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using!
         (valuation_ge_of_pow_dvd block Nat.prime_two h32)
     exact .inl (_root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.BinarySmallReduced.ComponentSource.of_degreeSixteen_primeTwo hTraceyHalf hTraceyLog hTraceyRefined
       hTraceyPerm block P D hr E.e he E.pow_dvd E.pow_succ_not_dvd)
@@ -138,7 +139,7 @@ noncomputable def degreeSixteenExhaustion
       hTraceyPerm block P hr q E.e hqdata.1 hqdata.2.2 E.one_le E.pow_dvd
         E.pow_succ_not_dvd)
   have hdvd : blocks block ∣ 48 := by
-    simpa using dvd_binary_ternary_complement (blocks_ne_zero block)
+    simpa using! dvd_binary_ternary_complement (blocks_ne_zero block)
       (by norm_num) hlarge h5 h7 h9 h32
   have hs2 : 2 ≤ blocks block := block.degrees_ge_two.2
   have hs48 : blocks block ≤ 48 := Nat.le_of_dvd (by norm_num) hdvd

@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4BoundedNilpotentTargetConvolution
 This is distinct from the enlarged vertical subgroup family at the same
 physical degree, whose Hall polynomial is paid once in the history bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualBinaryZero
@@ -21,8 +22,8 @@ theorem moment_le_one (C r : ℕ) :
     exact (pow_le_pow_left₀ (Nat.cast_nonneg _) hcR r).trans_eq (one_pow r)
   unfold BoundedNilpotentTargetConvolution.binaryMoment
   calc
-    _ ≤ ∑ _P : BoundedNilpotentTargetConvolution.BinaryFamily C 0,(1 : ℝ) :=
-      Finset.sum_le_sum (fun P _ => hh P)
+    _ ≤ ∑ _P : BoundedNilpotentTargetConvolution.BinaryFamily C 0,(1 : ℝ) := by
+      convert Finset.sum_le_sum (fun P _ => hh P)
     _ = (Nat.card (BoundedNilpotentTargetConvolution.BinaryFamily C 0) : ℝ) := by
       simp only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,mul_one,Nat.card_eq_fintype_card]
     _ ≤ 1 := by exact_mod_cast hsub

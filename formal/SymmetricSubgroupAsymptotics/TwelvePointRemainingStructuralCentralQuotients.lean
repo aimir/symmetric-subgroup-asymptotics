@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.BinaryCentralOmegaDetection
 normal relative heads. All central binary directions are retained, not only
 central minimal factors of a selected noncentral socle predicate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TwelvePointRemainingStructural
 local instance centralQuotients_binaryPrimeFact : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩

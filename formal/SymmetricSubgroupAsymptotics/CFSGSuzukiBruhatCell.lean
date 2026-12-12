@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiBruhatArray
-import SymmetricSubgroupAsymptotics.CFSGSuzukiWeylTorus
-import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentProduct
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiBruhatArray
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiWeylTorus
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentProduct
+
+@[expose] public section
 
 /-! Literal Suzuki inputs for a rank-one Bruhat closure argument. The
 Borel, unipotent, torus and Weyl element are the SAME actual objects
 used in the original matrix-model proofs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSuzukiBruhat

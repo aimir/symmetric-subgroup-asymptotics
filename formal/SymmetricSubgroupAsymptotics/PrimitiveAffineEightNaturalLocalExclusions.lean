@@ -11,6 +11,7 @@ its index two in S7 exclude all onto maps of order three or six.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSemilinearPolarSimilitude
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDLinearSimilitudeCoordinates
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSemilinearPolarSimilitude
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDLinearSimilitudeCoordinates
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-! The actual original D automorphisms in rank at least five inject into
 the field factor times the ACTUAL singular-point image of GO. The proven
@@ -8,6 +12,7 @@ scalar-kernel containment bounds that image by the isometry group. No
 chosen representative is assumed unique, and no quotient automorphism
 is lifted arbitrarily to the original matrix group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDAutomorphismCardinality
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDIndexBundledQuadratic
@@ -55,7 +60,7 @@ theorem automorphism_card_le_pointImage_mul_field (p : ℕ) [Fact p.Prime] [Char
   letI : Finite (K≃+*K) := Finite.of_injective
     (fun τ : K≃+*K=>(τ : K→K)) DFunLike.coe_injective
   have h := Nat.card_le_card_of_injective code hinj
-  simpa only [Nat.card_prod,mul_comm] using h
+  simpa only [Nat.card_prod,mul_comm] using! h
 
 theorem automorphism_card_le_quadratic_mul_field (p : ℕ) [Fact p.Prime] [CharP K p]
     (s : ℕ) [IsSimpleGroup (elementaryProjective K (s+5))] :

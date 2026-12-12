@@ -7,6 +7,9 @@ the sufficient outer budget. The good-Sylow guard remains the checked
 24-sporadic guard. Four published bundles and pinned CFSG are unchanged;
 this is not a CFSG-only endpoint. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

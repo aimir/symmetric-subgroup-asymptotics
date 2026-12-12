@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMatrixGroupTwist
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedRootWords
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingHom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMatrixGroupTwist
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedRootWords
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingHom
+
+@[expose] public section
 
 /-! The actual triality-fixed positive element consisting of the three
 outer simple roots at parameter one and the central simple root at one.
 All four simple leading coordinates are exactly one, in every field;
 there is no trace, norm, or division-by-three condition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -61,7 +66,7 @@ theorem regularMatrix_fixed (K : Type) [Field K] (σ : K ≃+* K) :
   apply Subtype.ext
   change unitTwist K σ (regularPositive K).val = (regularPositive K).val
   have hh := congrArg (fun u : Positive K => u.val) (regularPositive_fixed K σ)
-  dsimp only at hh
+  dsimp -failIfUnchanged only at hh
   rw [positiveTwist_val] at hh
   exact hh
 

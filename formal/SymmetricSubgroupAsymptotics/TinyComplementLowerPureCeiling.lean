@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
-import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
+module
+
+public import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+public import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
+
+@[expose] public section
 
 /-! Universal small-primary pure-top ceiling comparisons. The entire
 five-to-nine interval is handled by two rational root bounds and ceiling
 translation; no separate top-degree table is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TinyComplementLowerPureCeiling
 
@@ -18,13 +23,13 @@ theorem one_add_ceiling_le_double (t : ℕ) (ht5 : 5 ≤ t) (ht9 : t ≤ 9) :
     have hp := Nat.pow_le_pow_left ht5 4
     have hh := IntegerLogSquareRootCeilingCertificate.log_lower t 4 9
       (by omega) (by decide) ((by decide : 2^9 ≤ 5^4).trans hp)
-    simpa only [L,Nat.cast_ofNat] using hh
+    simpa only [L,Nat.cast_ofNat] using! hh
   have hU : U ≤ (17/4 : ℝ) := by
     have ht18 : 2*t ≤ 18 := by omega
     have hp := Nat.pow_le_pow_left ht18 4
     have hh := IntegerLogSquareRootCeilingCertificate.log_upper (2*t) 4 17
       (by omega) (by decide) (hp.trans (by decide : 18^4 ≤ 2^17))
-    simpa only [U,Nat.cast_ofNat] using hh
+    simpa only [U,Nat.cast_ofNat] using! hh
   have hL0 : 0 < L := by linarith only [hL]
   have hU0 : 0 < U := Real.logb_pos (by norm_num)
     (by exact_mod_cast (show 1 < 2*t by omega))
@@ -44,7 +49,7 @@ theorem one_add_ceiling_le_double (t : ℕ) (ht5 : 5 ≤ t) (ht9 : t ≤ 9) :
   have hh := Nat.ceil_mono hgap
   rw [Nat.ceil_add_one (div_nonneg htR.le (Real.sqrt_nonneg L))] at hh
   simpa only [traceyPermutationGeneratorCeiling,L,U,Nat.cast_mul,Nat.cast_ofNat,
-    Nat.add_comm] using hh
+    Nat.add_comm] using! hh
 
 theorem four_add_ceiling_five_le : 4+traceyPermutationGeneratorCeiling 5 ≤
     traceyPermutationGeneratorCeiling 20 := by

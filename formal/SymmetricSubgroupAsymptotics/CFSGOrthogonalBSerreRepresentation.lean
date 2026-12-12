@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreCartanAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerrePowers
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBMatrixMaps
-import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRepresentation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreCartanAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerrePowers
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBMatrixMaps
+public import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRepresentation
+
+@[expose] public section
 
 /-! Genuine rational representation of the original B-transpose Serre
 quotient. All six relator families are evaluated in actual matrices. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreMatrices
 
 theorem HE (R : Type*) [CommRing R] (r : ℕ) (i j : Fin r) :

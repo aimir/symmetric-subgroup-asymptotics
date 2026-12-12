@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalWeyl
-import SymmetricSubgroupAsymptotics.CFSGQuadraticRootAdditive
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalWeyl
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticRootAdditive
+
+@[expose] public section
 
 /-! A proved rational Weyl-square sign identity descends through the actual
 integer matrix polynomials to every coefficient ring and root parameter. -/
@@ -49,13 +53,13 @@ theorem field_weyl_square_sign (K : Type*) [CommRing K] :
     (canonicalWeyl D K i : Matrix I I K)^2*fieldRoot D K neg j=
       -(fieldRoot D K neg j*(canonicalWeyl D K i : Matrix I I K)^2) := by
   have hh := congrArg (Int.castRingHom K).mapMatrix (integer_sign D i j neg he)
-  simpa only [map_mul,map_neg,map_pow,map_canonicalWeyl_val,fieldRoot] using hh
+  simpa only [map_mul,map_neg,map_pow,map_canonicalWeyl_val,fieldRoot] using! hh
 
 theorem field_weyl_square_second (K : Type*) [CommRing K] :
     (canonicalWeyl D K i : Matrix I I K)^2*fieldSecond D K neg j=
       fieldSecond D K neg j*(canonicalWeyl D K i : Matrix I I K)^2 := by
   have hh := congrArg (Int.castRingHom K).mapMatrix (integer_second D i j neg he)
-  simpa only [map_mul,map_pow,map_canonicalWeyl_val,fieldSecond] using hh
+  simpa only [map_mul,map_pow,map_canonicalWeyl_val,fieldSecond] using! hh
 
 theorem canonical_weyl_square_root (K : Type*) [CommRing K] (t : K) :
     (canonicalWeyl D K i)^2*canonicalRoot D K neg j t=

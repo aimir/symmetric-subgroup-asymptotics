@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.HN
-import SymmetricSubgroupAsymptotics.MatrixModelSelectedRowPeriodTwo
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.HN
+public import SymmetricSubgroupAsymptotics.MatrixModelSelectedRowPeriodTwo
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! A selected ROW-basis swap for the FIRST pinned HN matrix over F5.
 Only ROWS1 and2 are certified: their133 coefficients each must be
@@ -11,6 +15,7 @@ group order or alternate-vector search is involved.
 Pinned HN source SHA74501a9a57d8b718a85322e2b1a34c74a3669987d0864e47d31dd87d942790ac.
 No heartbeat, recursion or memory option is raised. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -33,70 +38,87 @@ def rowPairAt (j : Fin 133) : Prop :=
 
 theorem block00 : ∀ j : Fin 8, rowPairAt (rowAt 0 j) := by
   unfold rowPairAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block01 : ∀ j : Fin 8, rowPairAt (rowAt 1 j) := by
   unfold rowPairAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block02 : ∀ j : Fin 8, rowPairAt (rowAt 2 j) := by
   unfold rowPairAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block03 : ∀ j : Fin 8, rowPairAt (rowAt 3 j) := by
   unfold rowPairAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block04 : ∀ j : Fin 8, rowPairAt (rowAt 4 j) := by
   unfold rowPairAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block05 : ∀ j : Fin 8, rowPairAt (rowAt 5 j) := by
   unfold rowPairAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block06 : ∀ j : Fin 8, rowPairAt (rowAt 6 j) := by
   unfold rowPairAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block07 : ∀ j : Fin 8, rowPairAt (rowAt 7 j) := by
   unfold rowPairAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block08 : ∀ j : Fin 8, rowPairAt (rowAt 8 j) := by
   unfold rowPairAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block09 : ∀ j : Fin 8, rowPairAt (rowAt 9 j) := by
   unfold rowPairAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block10 : ∀ j : Fin 8, rowPairAt (rowAt 10 j) := by
   unfold rowPairAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block11 : ∀ j : Fin 8, rowPairAt (rowAt 11 j) := by
   unfold rowPairAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block12 : ∀ j : Fin 8, rowPairAt (rowAt 12 j) := by
   unfold rowPairAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block13 : ∀ j : Fin 8, rowPairAt (rowAt 13 j) := by
   unfold rowPairAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block14 : ∀ j : Fin 8, rowPairAt (rowAt 14 j) := by
   unfold rowPairAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block15 : ∀ j : Fin 8, rowPairAt (rowAt 15 j) := by
   unfold rowPairAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block16 : ∀ j : Fin 8, rowPairAt (rowAt 16 j) := by
   unfold rowPairAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block_pairs (b : Fin 17) (j : Fin 8) : rowPairAt (rowAt b j) := by

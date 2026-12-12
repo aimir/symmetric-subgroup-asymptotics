@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoAlignedCentreFaithful
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoDerivedTorusCard
-import SymmetricSubgroupAsymptotics.CFSGOuterCardinalityAlignment
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoAlignedCentreFaithful
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoDerivedTorusCard
+public import SymmetricSubgroupAsymptotics.CFSGOuterCardinalityAlignment
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+
+@[expose] public section
 
 /-! The actual opposed-pair stabilizer embeds into the central-axis
 scalar normalizer. Charging the same actual inner derived torus cancels
 the field-unit factor, leaving at most twice the original field degree.
 Every group and equivalence here is the pinned original Ree model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalOuterBound

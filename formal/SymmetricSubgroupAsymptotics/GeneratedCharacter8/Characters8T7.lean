@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryNormalCharacterCriterion
-import Mathlib.Algebra.Group.TransferInstance
-import SymmetricSubgroupAsymptotics.GeneratedNormal8.Registry8T7
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryNormalCharacterCriterion
+public import Mathlib.Algebra.Group.TransferInstance
+public import SymmetricSubgroupAsymptotics.GeneratedNormal8.Registry8T7
+
+@[expose] public section
 
 /-! Exact recorded centres and central involution subgroups of the
 original quotients for 8T7. Analytic character counting is separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 noncomputable section
@@ -16,7 +21,7 @@ abbrev state := BinaryNormal8T7.N0.state
 structure Row where
   index : Fin 16
   deriving DecidableEq,Fintype
-private def rowEquiv : Row ≃ state.Row where
+def rowEquiv : Row ≃ state.Row where
   toFun x := ⟨x.index⟩
   invFun x := ⟨x.index⟩
   left_inv _ := rfl
@@ -45,8 +50,8 @@ local instance : Group Row := by
 
 def centreGenerator : Row := ⟨(3 : Fin 16)⟩
 def omegaGenerator : Row := ⟨(10 : Fin 16)⟩
-private def centreRows (j : Fin 4) : Row := ⟨((if j.val < 2 then (if j.val < 1 then 0 else 3) else (if j.val < 3 then 10 else 13)) : Fin 16)⟩
-private def omegaRows (j : Fin 2) : Row := ⟨((if j.val < 1 then 0 else 10) : Fin 16)⟩
+def centreRows (j : Fin 4) : Row := ⟨((if j.val < 2 then (if j.val < 1 then 0 else 3) else (if j.val < 3 then 10 else 13)) : Fin 16)⟩
+def omegaRows (j : Fin 2) : Row := ⟨((if j.val < 1 then 0 else 10) : Fin 16)⟩
 
 def centreCertificate : FiniteCayleyCertificate (fun _ : Fin 1 => centreGenerator) 4 where
   elements := centreRows
@@ -102,7 +107,7 @@ theorem omegaGenerator_original : originalRowEquiv
 
 def criterion : BinaryNormalCharacterCriterion Row 8 where
   dimension := 1
-  cardinal := by simpa using omega_card
+  cardinal := by simpa using! omega_card
   gap := by decide +kernel
 
 def originalEquiv : Row ≃* (BinaryNormal8T7.Source ⧸ BinaryNormal8T7.N0.kernel) := by

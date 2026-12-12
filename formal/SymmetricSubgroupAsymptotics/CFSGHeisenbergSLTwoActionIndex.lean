@@ -7,6 +7,7 @@ degree at least the square of the coefficient field. The same original
 stabilizer supplies both its Heisenberg intersection and its SL2 image;
 their indices multiply by the checked kernel/index factorization. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -79,13 +80,13 @@ theorem field_square_le_index (p : ℕ) [Fact p.Prime] [CharP K p] [Finite K]
     rw [hfactor]
     exact hJ.trans (Nat.le_mul_of_pos_right _ (Nat.card_pos (α := SL2 (F := K) ⧸ L)))
   · have hex : ∃ g, g ∈ J ∧ coordinateVector g ≠ 0 := by
-      simpa only [not_forall, exists_prop] using hzero
+      simpa only [not_forall, exists_prop] using! hzero
     obtain ⟨g, hg, hne⟩ := hex
     have hLproper : L ≠ ⊤ := projected_ne_top_of_nonzero_vector φ hφ M hcentre g hg hne
     have hL : Nat.card K ≤ 2 * L.index :=
       CFSGSLTwoProperIndexLower.field_card_le_twice_proper_index L hLproper
     have hJ : p * Nat.card K ≤ J.index := by
-      simpa only [pow_one] using CFSGHeisenbergFiniteFieldIndex.index_least p J hcentre
+      simpa only [pow_one] using! CFSGHeisenbergFiniteFieldIndex.index_least p J hcentre
     have hm := Nat.mul_le_mul hJ hL
     have hp : 2 ≤ p := (Fact.out : p.Prime).two_le
     have hlow : 2 * Nat.card K ^ 2 ≤ 2 * M.index := by

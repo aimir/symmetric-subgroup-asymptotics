@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SelfComparatorSource
-import SymmetricSubgroupAsymptotics.Non2PreE7C2Wreath
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7SelfComparatorSource
+public import SymmetricSubgroupAsymptotics.Non2PreE7C2Wreath
+
+@[expose] public section
 
 /-!
 # Small faithful comparators for two degree-six affine cells
@@ -11,13 +15,14 @@ constructions independently of the finite block-cell classifier.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
 namespace SymmetricSubgroupAsymptotics
 namespace Non2UnipotentPrefixFiniteMenu
 
-private abbrev C2 := Multiplicative (ZMod 2)
+abbrev C2 := Multiplicative (ZMod 2)
 
 /-- The disjoint natural actions of `S₃` and `C₂` on three plus two
 points. -/

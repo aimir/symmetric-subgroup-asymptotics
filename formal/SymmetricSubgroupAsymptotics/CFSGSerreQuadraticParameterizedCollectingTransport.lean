@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixMultivariateTransport
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCollectingTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixMultivariateTransport
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCollectingTransport
+
+@[expose] public section
 
 /-! Exact two-parameter collecting transport through the actual
 integer polynomials in two independent variables. -/

@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.RankOneSharpOrderCubeNumerics
 This is numerical preparation; no simple-group class bound is assumed
 or installed by this file. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.RankOneClassCubeNumerics
 
 theorem class_cube_le (m : ℕ) (hm : 14 ≤ m) : (5*m^2)^3 ≤ 5^(m-1) := by

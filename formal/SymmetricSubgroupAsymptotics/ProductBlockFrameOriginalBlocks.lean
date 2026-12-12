@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.OriginalMinimalBlockOfPrimitiveFibre
 /-! The physical product chart supplies an actual equivariant block map and
 an exact coordinate equivalence on each original fibre. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace ProductBlockFrame
@@ -17,7 +20,7 @@ def blockMap (x : X) : I := (C.frame.symm x).1
 
 theorem blockMap_equivariant (u : U) (x : X) :
     C.blockMap (u • x) = C.top u (C.blockMap x) := by
-  simpa only [blockMap, C.frame.apply_symm_apply] using
+  simpa only [blockMap, C.frame.apply_symm_apply] using!
     C.intertwine u (C.frame.symm x)
 
 /-- This is the actual fibre on the original points, not a proxy action. -/

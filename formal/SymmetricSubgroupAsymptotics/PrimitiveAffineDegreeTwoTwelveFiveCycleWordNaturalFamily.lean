@@ -6,6 +6,7 @@ The mover need not be an involution: the five-cycle norm has the same
 compressed action whenever it moves the fixed pair into the five-cycle. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

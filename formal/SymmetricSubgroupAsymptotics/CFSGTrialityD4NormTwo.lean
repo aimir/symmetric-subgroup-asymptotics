@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGExceptionalNormTwoBases
-import SymmetricSubgroupAsymptotics.CFSGNormTwoRootPairingReduced
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalNormTwoBases
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoRootPairingReduced
+
+@[expose] public section
 
 /-! A genuine finite based norm-two realization for the literal D4
 Cartan table. Positive definiteness and an integral Gram factor are
@@ -60,7 +64,8 @@ theorem D4_connected : ∀ i j,
     change CartanMatrix.D 4 b a=CartanMatrix.D 4 a b at he
     rwa [he]
   intro i j
-  exact (hc i).trans ((Relation.ReflTransGen.symmetric hr) (hc j))
+  letI : Std.Symm (fun a b : Fin 4 => CartanMatrix.D 4 a b ≠ 0) := ⟨hr⟩
+  exact (hc i).trans ((Relation.ReflTransGen.stdSymm (r := fun a b => CartanMatrix.D 4 a b ≠ 0)).symm j 1 (hc j))
 
 abbrev Pairing:=rootPairing (CartanMatrix.D 4) (CartanMatrix.D_transpose 4) D4_positive_definite
 

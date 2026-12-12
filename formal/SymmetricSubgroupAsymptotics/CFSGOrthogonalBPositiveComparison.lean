@@ -6,6 +6,7 @@ basis vectors, never a possibly-zero raising bracket. -/
 set_option autoImplicit false
 noncomputable section
 open scoped BigOperators
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBPositiveComparison
 open CFSG.Models.Chevalley CFSGOrthogonalBSerreMatrices
 open CFSGOrthogonalBOriginalRootCandidates CFSGOrthogonalBFullMatrixCoordinates

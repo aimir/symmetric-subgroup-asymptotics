@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoRootParameters
-import SymmetricSubgroupAsymptotics.CFSGGTwoShortRootVectorActions
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoRootParameters
+public import SymmetricSubgroupAsymptotics.CFSGGTwoShortRootVectorActions
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! The actual long-node rank-one torus in the natural G2 group.
 Its conjugation on the short simple root has exponent minus one, in
 every characteristic. The torus is a literal word in the root groups. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

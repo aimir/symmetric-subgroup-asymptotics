@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGDisjointSylowProjectiveOrder
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGDisjointSylowProjectiveOrder
+
+@[expose] public section
 
 /-! The opposite-Sylow product has a strict order margin whenever
 the Sylow is nontrivial: equality would force its index to be divisible
@@ -37,6 +41,6 @@ theorem quotient_center_card_strict_lower (P Q : Sylow p G)
   have hpdiv : p ∣ Nat.card P := by
     rw [hk]
     exact dvd_pow_self p hk0
-  exact S.not_dvd_index (by simpa only [hindex] using hpdiv)
+  exact S.not_dvd_index (by simpa only [hindex] using! hpdiv)
 
 end SymmetricSubgroupAsymptotics.CFSGDisjointSylowProjectiveOrder

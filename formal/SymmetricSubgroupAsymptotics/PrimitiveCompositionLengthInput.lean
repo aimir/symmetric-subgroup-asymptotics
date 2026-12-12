@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.ChiefCompositionLength
-import Mathlib.GroupTheory.GroupAction.Primitive
-import Mathlib.Analysis.SpecialFunctions.Log.Base
+module
+
+public import SymmetricSubgroupAsymptotics.ChiefCompositionLength
+public import Mathlib.GroupTheory.GroupAction.Primitive
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+
+@[expose] public section
 
 /-! The literal primitive composition-length input and its proved
 consequence for the actual chief weight used by the block recurrence.
@@ -13,6 +17,7 @@ of a primitive degree-r group by (8/3)log₂r−4/3. Our series below is
 proved to have actual normal inclusions and simple quotient factors.
 We use degrees r≥2; no project chief-count inequality is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

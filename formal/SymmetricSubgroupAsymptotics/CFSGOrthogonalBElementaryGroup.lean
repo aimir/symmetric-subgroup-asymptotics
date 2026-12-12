@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreMatrices
-import SymmetricSubgroupAsymptotics.CFSGQuadraticRootExponential
-import Mathlib.GroupTheory.Subgroup.Center
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreMatrices
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticRootExponential
+public import Mathlib.GroupTheory.Subgroup.Center
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+@[expose] public section
 
 /-! Independently defined natural B elementary root matrix subgroup.
 Short roots use their genuine quadratic polynomial, in all characteristics. -/

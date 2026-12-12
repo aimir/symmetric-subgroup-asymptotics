@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.ElementaryQuotientRepresentation
-import SymmetricSubgroupAsymptotics.PrimeRelativeHeadChain
+module
+
+public import SymmetricSubgroupAsymptotics.ElementaryQuotientRepresentation
+public import SymmetricSubgroupAsymptotics.PrimeRelativeHeadChain
+
+@[expose] public section
 
 /-! The representation on an actual elementary local normal section is
 constructed from its original conjugation action and actual quotient

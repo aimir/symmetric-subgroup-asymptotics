@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierEpiSurvival
-import SymmetricSubgroupAsymptotics.FusionOwnerCapacityEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierEpiSurvival
+public import SymmetricSubgroupAsymptotics.FusionOwnerCapacityEnvelope
+
+@[expose] public section
 
 /-!
 # Reversible carriers for the owner-or-capacity envelope
@@ -18,6 +22,7 @@ envelope by a structural state description.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierTerminalFamily
-import SymmetricSubgroupAsymptotics.TerminalAttachmentBound
-import SymmetricSubgroupAsymptotics.BinaryTerminalHallEstimate
-import SymmetricSubgroupAsymptotics.BinaryTerminalSectionalRank
-import SymmetricSubgroupAsymptotics.TerminalGaussianProductIdentity
-import SymmetricSubgroupAsymptotics.BinaryCyclicFourMixedHall
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierTerminalFamily
+public import SymmetricSubgroupAsymptotics.TerminalAttachmentBound
+public import SymmetricSubgroupAsymptotics.BinaryTerminalHallEstimate
+public import SymmetricSubgroupAsymptotics.BinaryTerminalSectionalRank
+public import SymmetricSubgroupAsymptotics.TerminalGaussianProductIdentity
+public import SymmetricSubgroupAsymptotics.BinaryCyclicFourMixedHall
+
+@[expose] public section
 
 /-! The actual critical product is attached once to every literal subgroup
 of C4^a × B. Its original individual nonabelian factors remain full, while
@@ -13,6 +17,7 @@ actual equality |B|=2^u; both character marks and the subgroup estimate are
 derived from the original groups.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

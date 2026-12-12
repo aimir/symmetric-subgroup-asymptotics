@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6RegularPositive
-import SymmetricSubgroupAsymptotics.CFSGFFourE6DiagramFixed
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6RegularPositive
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6DiagramFixed
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-! The first fixed-height chart is an actual four-parameter word in the
 folded positive F4 subgroup. Ambient E6 leading coordinates recover every
 parameter, including in characteristics two and three. This is a chart
 in the matrix subgroup, not a claim that the original source is faithful. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
@@ -17,7 +22,7 @@ open CFSGExceptionalNormTwoBases CFSGExceptionalCartanPositiveDefinite
 open CFSGNormTwoCoordinateLeadingHom CFSGNormTwoCoordinateLeadingFactor
 open CFSGSerreQuadraticMatrix
 
-private def e6Root (K : Type) [Field K] (i : Fin 6) (a : K) : E6Positive K :=
+def e6Root (K : Type) [Field K] (i : Fin 6) (a : K) : E6Positive K :=
   positiveRoot CartanMatrix.E₆ CartanMatrix.E₆_diag CartanMatrix.E₆_transpose
     E6_positive_definite CartanMatrix.E₆_off_diag_nonpos K i a
 
@@ -94,10 +99,10 @@ theorem foldedWord_injective (K : Type) [Field K] :
   have h3 := congrFun hc (1 : Fin 6)
   funext i
   fin_cases i
-  · simpa using h0
-  · simpa using h1
-  · simpa using h2
-  · simpa using h3
+  · simpa using! h0
+  · simpa using! h1
+  · simpa using! h2
+  · simpa using! h3
 
 def positiveChart (K : Type) [Field K] (a : Fin 4 → K) : foldedRootGroup K false :=
   ⟨foldedWord K a, foldedWord_mem K a⟩
@@ -110,6 +115,6 @@ theorem positiveChart_injective (K : Type) [Field K] :
 theorem positive_card_lower_four (K : Type) [Field K] [Finite K] :
     Nat.card K ^ 4 ≤ Nat.card (foldedRootGroup K false) := by
   have h := Nat.card_le_card_of_injective (positiveChart K) (positiveChart_injective K)
-  simpa only [Nat.card_fun, Nat.card_fin] using h
+  simpa only [Nat.card_fun, Nat.card_fin] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGFFourE6SimpleParameters

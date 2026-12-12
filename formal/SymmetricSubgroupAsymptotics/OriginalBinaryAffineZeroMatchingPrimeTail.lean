@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineSingleDivisorCost
-import SymmetricSubgroupAsymptotics.LargestPrimePowerEntropy
-import SymmetricSubgroupAsymptotics.ZeroMatchingPrimeCeilingAggregation
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineSingleDivisorCost
+public import SymmetricSubgroupAsymptotics.LargestPrimePowerEntropy
+public import SymmetricSubgroupAsymptotics.ZeroMatchingPrimeCeilingAggregation
+
+@[expose] public section
 
 /-! The ORIGINAL binary affine block step when the actual dominant
 prime power is at least64 and its SAME-GL matching coefficient vanishes.
@@ -8,6 +12,7 @@ The coefficient-zero condition is literal arithmetic, not a group-model
 exclusion assumption. Actual smaller-top coarse rank is the only
 permutation-generator premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineZeroMatchingPrimeTail
 open OriginalAffineBlockCharacteristicHead OriginalBinaryAffineDominantDivisorCost
@@ -41,7 +46,7 @@ theorem genRank_le_ceiling_of_zero_matching (hp : P.p = 2)
   let M := q^a
   let C : ℝ := totalMultiplicity d
   have ht : 2 ≤ t := by
-    simpa only [t,Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [t,Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have hprime := Nat.prime_of_mem_primeFactors hq
   have ha1 : 1 ≤ a := by
     have hh : t.factorization q ≠ 0 := Finsupp.mem_support_iff.mp hq
@@ -81,7 +86,7 @@ theorem genRank_le_ceiling_of_zero_matching (hp : P.p = 2)
   have htopR : (MarkedC4.genRank block.Top : ℝ) ≤
       (traceyPermutationGeneratorCeiling t : ℝ) := by
     exact_mod_cast (show MarkedC4.genRank block.Top ≤ traceyPermutationGeneratorCeiling t by
-      simpa only [t,Fintype.card_eq_nat_card] using htop)
+      simpa only [t,Fintype.card_eq_nat_card] using! htop)
   change (MarkedC4.genRank block.Top : ℝ) ≤
     (⌈(t : ℝ)/Real.sqrt (Real.logb 2 (t : ℝ))⌉₊ : ℝ) at htopR
   have hcost' := hcost.trans (add_le_add le_rfl htopR)
@@ -91,7 +96,7 @@ theorem genRank_le_ceiling_of_zero_matching (hp : P.p = 2)
   have hn : n = 2^d*t := by
     calc
       n = Nat.card block.Fibre * Nat.card block.Points := by
-        simpa only [Nat.card_fin] using block.degree_product.symm
+        simpa only [Nat.card_fin] using! block.degree_product.symm
       _ = 2^d*t := by
         rw [fibre_card_eq_prime_pow_dimension J block P,hp]
         simp only [d,t,Fintype.card_eq_nat_card]

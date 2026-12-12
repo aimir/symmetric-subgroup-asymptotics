@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalMixedA2Rigidity
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWeylAction
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalComplementNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalMixedA2Rigidity
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWeylAction
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalComplementNormalizer
+
+@[expose] public section
 
 /-! The selected negative simple parameters have exactly the literal
 canonical negative simple subgroup as their range, through the SAME
@@ -57,7 +61,7 @@ theorem rootSubgroup_negative_simple_eq_canonical (j : Fin r) :
     exact (self_root_word A hs hp b₀ s₀ K j a).symm
   · rintro ⟨a, rfl⟩
     refine ⟨canonicalRoot D K false j (-a), ⟨-a, rfl⟩, ?_⟩
-    simpa only [neg_neg] using self_root_word A hs hp b₀ s₀ K j (-a)
+    simpa only [neg_neg] using! self_root_word A hs hp b₀ s₀ K j (-a)
 
  theorem negativeParameterHom_range [Finite K] [Nontrivial (Fin r)]
     [IsSimpleGroup (Projective (cartan b₀ s₀) K)] (i j : Fin r) :

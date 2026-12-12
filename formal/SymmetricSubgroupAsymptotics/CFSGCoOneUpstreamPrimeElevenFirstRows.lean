@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.CFSGCoOneUpstreamPrimeElevenPackedData
 
 /-! One original Co1 matrix: 24 independent literal row bindings. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -109,29 +110,29 @@ theorem binding (i j : Fin 24) :
     rawDigit CFSG.Models.MatrixGroups.Co1.rows1 i.val j.val =
       packedDigit 1 (firstRowCode i.val) j.val := by
   fin_cases i
-  · simpa only [Fin.val_mk] using row_0 j
-  · simpa only [Fin.val_mk] using row_1 j
-  · simpa only [Fin.val_mk] using row_2 j
-  · simpa only [Fin.val_mk] using row_3 j
-  · simpa only [Fin.val_mk] using row_4 j
-  · simpa only [Fin.val_mk] using row_5 j
-  · simpa only [Fin.val_mk] using row_6 j
-  · simpa only [Fin.val_mk] using row_7 j
-  · simpa only [Fin.val_mk] using row_8 j
-  · simpa only [Fin.val_mk] using row_9 j
-  · simpa only [Fin.val_mk] using row_10 j
-  · simpa only [Fin.val_mk] using row_11 j
-  · simpa only [Fin.val_mk] using row_12 j
-  · simpa only [Fin.val_mk] using row_13 j
-  · simpa only [Fin.val_mk] using row_14 j
-  · simpa only [Fin.val_mk] using row_15 j
-  · simpa only [Fin.val_mk] using row_16 j
-  · simpa only [Fin.val_mk] using row_17 j
-  · simpa only [Fin.val_mk] using row_18 j
-  · simpa only [Fin.val_mk] using row_19 j
-  · simpa only [Fin.val_mk] using row_20 j
-  · simpa only [Fin.val_mk] using row_21 j
-  · simpa only [Fin.val_mk] using row_22 j
-  · simpa only [Fin.val_mk] using row_23 j
+  · simpa only [Fin.val_mk] using! row_0 j
+  · simpa only [Fin.val_mk] using! row_1 j
+  · simpa only [Fin.val_mk] using! row_2 j
+  · simpa only [Fin.val_mk] using! row_3 j
+  · simpa only [Fin.val_mk] using! row_4 j
+  · simpa only [Fin.val_mk] using! row_5 j
+  · simpa only [Fin.val_mk] using! row_6 j
+  · simpa only [Fin.val_mk] using! row_7 j
+  · simpa only [Fin.val_mk] using! row_8 j
+  · simpa only [Fin.val_mk] using! row_9 j
+  · simpa only [Fin.val_mk] using! row_10 j
+  · simpa only [Fin.val_mk] using! row_11 j
+  · simpa only [Fin.val_mk] using! row_12 j
+  · simpa only [Fin.val_mk] using! row_13 j
+  · simpa only [Fin.val_mk] using! row_14 j
+  · simpa only [Fin.val_mk] using! row_15 j
+  · simpa only [Fin.val_mk] using! row_16 j
+  · simpa only [Fin.val_mk] using! row_17 j
+  · simpa only [Fin.val_mk] using! row_18 j
+  · simpa only [Fin.val_mk] using! row_19 j
+  · simpa only [Fin.val_mk] using! row_20 j
+  · simpa only [Fin.val_mk] using! row_21 j
+  · simpa only [Fin.val_mk] using! row_22 j
+  · simpa only [Fin.val_mk] using! row_23 j
 
 end SymmetricSubgroupAsymptotics.CFSGCoOneUpstreamPrimeElevenFirstRows

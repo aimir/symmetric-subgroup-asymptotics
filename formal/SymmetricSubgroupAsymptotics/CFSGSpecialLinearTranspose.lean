@@ -1,7 +1,12 @@
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+module
+
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+
+@[expose] public section
 
 /-! Literal inverse-transpose operations on determinant-one matrices. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGSpecialLinearTranspose
 variable {K I : Type*} [CommRing K] [Fintype I] [DecidableEq I]

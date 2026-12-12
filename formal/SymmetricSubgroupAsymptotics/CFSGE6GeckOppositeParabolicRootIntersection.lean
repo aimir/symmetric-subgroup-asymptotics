@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckOppositeOrbitParabolic
-import SymmetricSubgroupAsymptotics.CFSGE6GeckSimpleChartWeyl
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckOppositeOrbitParabolic
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckSimpleChartWeyl
+
+@[expose] public section
 
 /-! The actual fixed positive group intersects each opposite rank-one
 parabolic in exactly its singleton/orthogonal-pair parameter chart.
 This is a literal subgroup equality, uniform in all characteristics.
 No folded abelianization or centre recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

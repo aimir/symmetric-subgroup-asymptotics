@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryIsotropicFirstOrbit
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryIsotropicFirstOrbit
+
+@[expose] public section
 
 /-! A polynomial bound on the actual dimension-three first-point
 orbit.  No enumeration or transitivity of all isotropic points is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -38,7 +43,7 @@ theorem firstPointOrbit_rank_two_card_mul_le (q : CFSG.PrimePower) :
   rw [he, ← mul_assoc] at hc
   have hb : (Nat.card (firstPointOrbit q 2) * (q.order - 1)) * (q.order + 1) ≤
       q.order ^ 4 * (q.order + 1) := by
-    simpa only [← pow_mul, Nat.mul_comm] using hc
+    simpa only [← pow_mul, Nat.mul_comm] using! hc
   exact (mul_le_mul_iff_left₀ (Nat.succ_pos q.order)).mp hb
 
 end SymmetricSubgroupAsymptotics.CFSGUnitaryHermitianPolynomial

@@ -10,13 +10,14 @@ A5/7-divisor gives one prime cycle and proved Marggraff gives3-transitivity.
 Otherwise Burnside makes the actual group soluble and the proved affine9
 consumer applies. No CFSG, simple model, Tracey or McIver-Neumann input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveNineOrdinaryGeneratorsWithoutClassification
 
 private theorem solvable_of_no_five_seven (J : Subgroup (Equiv.Perm (Fin 9)))
-    (h5 : ¬5 ∣ Nat.card J) (h7 : ¬7 ∣ Nat.card J) : IsSolvable J := by
+    (h5 : ¬5 ∣ Nat.card J) (h7 : ¬7 ∣ Nat.card J) : Group.IsSolvable J := by
   have hd : Nat.card J ∣ 362880 := by
-    simpa only [Nat.card_perm,Nat.card_fin] using J.card_subgroup_dvd_card
+    simpa only [Nat.card_perm,Nat.card_fin] using! J.card_subgroup_dvd_card
   have hc5 : Nat.Coprime (Nat.card J) 5 :=
     ((by decide : Nat.Prime 5).coprime_iff_not_dvd.mpr h5).symm
   have hc7 : Nat.Coprime (Nat.card J) 7 :=
@@ -67,7 +68,7 @@ private theorem solvable_of_no_five_seven (J : Subgroup (Equiv.Perm (Fin 9)))
   · exact genRank_le_four_of_five_or_seven_dvd J hp (Or.inl h5)
   by_cases h7 : 7 ∣ Nat.card J
   · exact genRank_le_four_of_five_or_seven_dvd J hp (Or.inr h7)
-  letI : IsSolvable J := solvable_of_no_five_seven J h5 h7
+  letI : Group.IsSolvable J := solvable_of_no_five_seven J h5 h7
   letI : MulAction.IsPreprimitive J (Fin 9) := hp
   let P := Classical.choice (CFSGSolublePrimitiveContainers.soluble_primitive_profile J (Fin 9))
   exact PrimitiveAffineNineOrdinaryGenerators.genRank_le_four P hp (by simp)

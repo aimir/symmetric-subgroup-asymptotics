@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryNormalRegistryHeads
-import SymmetricSubgroupAsymptotics.GeneratedCarrierNormal8T35.Derived
-import SymmetricSubgroupAsymptotics.GeneratedCarrierNormal8T35.RadicalProfiles
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryNormalRegistryHeads
+public import SymmetricSubgroupAsymptotics.GeneratedCarrierNormal8T35.Derived
+public import SymmetricSubgroupAsymptotics.GeneratedCarrierNormal8T35.RadicalProfiles
+
+@[expose] public section
 
 /-! Actual m-values for the complete literal 8T35 normal registry.
 Generated only by export_lean_carrier_profiles_selected.py --stage heads. Every head and containment
 is bound to an original subgroup; no stored carrier profile is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -16,13 +21,19 @@ local instance headMaximaSourceGroup : Group Source := BinaryMenuCayley8T35.grou
 def normalBelow (j i : Fin 28) : Bool :=
   decide (∀ x : Fin 128, normalMask j x = true → normalMask i x = true)
 
+set_option backward.isDefEq.respectTransparency true in
 theorem normalBelow_iff (j i : Fin 28) :
     normalBelow j i = true ↔ (states j).kernel ≤ (states i).kernel := by
-  simp only [normalBelow, decide_eq_true_eq]
   constructor
   · intro h x hx
-    exact (normalMask_mem i x).mp (h x.index ((normalMask_mem j x).mpr hx))
-  · intro h x hx
+    unfold normalBelow at h
+    have hm : ∀ y : Fin 128, normalMask j y = true → normalMask i y = true :=
+      of_decide_eq_true (p := ∀ y : Fin 128, normalMask j y = true → normalMask i y = true) h
+    exact (normalMask_mem i x).mp (hm x.index ((normalMask_mem j x).mpr hx))
+  · intro h
+    unfold normalBelow
+    apply decide_eq_true
+    intro x hx
     exact (normalMask_mem i (⟨x⟩ : Source)).mpr
       (h ((normalMask_mem j (⟨x⟩ : Source)).mp hx))
 

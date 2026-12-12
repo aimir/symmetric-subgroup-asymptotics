@@ -58,7 +58,7 @@ theorem naturalGroupEquiv_apply (r : SymmetricComplement) (i : Fin 4) :
 
 theorem stabilizer_card : Nat.card stabilizer = 6 := by
   have hindex : (MulAction.stabilizer SymmetricComplement (0 : Fin 4)).index = 4 := by
-    simpa only [Nat.card_fin] using
+    simpa only [Nat.card_fin] using!
       MulAction.index_stabilizer_of_transitive SymmetricComplement (0 : Fin 4)
   change stabilizer.index = 4 at hindex
   have hmul := stabilizer.card_mul_index

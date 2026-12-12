@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianPointFunctionals
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianPointFunctionals
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! A fixed singular space and a stabilized opposite with nondegenerate
 cross pairing force pointwise fixation of that opposite. The coefficient
 on the original vector is sigma inverse of the functional coefficient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan

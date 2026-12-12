@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6RestrictedCentralizerCapacity
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedField
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRootCentralizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6RestrictedCentralizerCapacity
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedField
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRootCentralizer
+
+@[expose] public section
 
 /-! Concrete q^9 fixed-U centralizers over the ORIGINAL quadratic
 coefficient field. The already proved finite-field embedding is fixed
@@ -8,6 +12,7 @@ by the literal q-Frobenius; no fixed-field census or unitary group
 identification is used. Centralization is against the FULL extension-
 field root line, via generated orthogonal root factors. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourE6QuadraticCentralizerCapacity
@@ -24,7 +29,7 @@ theorem quadratic_root_centralizer_card_lower_nine (q : CFSG.PrimePower)
     CFSGTwistedA2FixedField.baseEmbedding_fixed q a
   have h := fixed_root_centralizer_card_lower_nine
     (CFSGTwistedA2FixedField.baseEmbedding q).toRingHom (definingFieldAutomorphism q 2) hfix r
-  simpa only [q.card_field] using h
+  simpa only [q.card_field] using! h
 
 theorem quadratic_menu_centralizer_card_lower_nine (q : CFSG.PrimePower)
     (k : relativeRootMenu highestRoot) : q.order^9≤Nat.card

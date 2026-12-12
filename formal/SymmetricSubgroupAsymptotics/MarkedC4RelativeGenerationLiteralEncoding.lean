@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4PublishedEncodingReduction
 injective encoding. Only ordinary generation, source indexing and literal
 membership in a target family are inputs; no marked estimate is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.RelativeGenerationLiteral
@@ -76,7 +77,7 @@ The target core is the injective image of precisely the same selected K. -/
 def encoding : PermutationRelativeGeneratorEncoding b l A (Target P) D source (target P) where
   K := K
   S a := Finset.univ.image (tuple a)
-  generates a := by simpa using hgen a
+  generates a := by simpa using! hgen a
   generator_card a := (Finset.card_image_le).trans (by simp)
   code := code D source hD K tuple P hP
   core_hom_card a := by

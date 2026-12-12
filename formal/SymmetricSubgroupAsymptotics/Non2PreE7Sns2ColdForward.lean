@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7Sns2Menu
-import SymmetricSubgroupAsymptotics.GrowingQuotientSecondaryForwardEstimate
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7Sns2Menu
+public import SymmetricSubgroupAsymptotics.GrowingQuotientSecondaryForwardEstimate
+
+@[expose] public section
 
 /-!
 # The all-width SNS2 cold forward row
@@ -11,6 +15,7 @@ subexponential menu-mass interface.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -138,7 +143,7 @@ theorem preE7Sns2ColdWidthSum_le
             (2 : ℝ) ^
               (-(w : ℝ) * (n - w) / 80 - (w : ℝ) ^ 2 / 80 + 2) :=
         Finset.sum_le_sum (fun i _ => by
-          simpa only [Nat.cast_sub hwn] using hentry i)
+          simpa only [Nat.cast_sub hwn] using! hentry i)
       _ = _ := by
         rw [hnadd]
         rw [← Finset.sum_mul, ← Finset.mul_sum]

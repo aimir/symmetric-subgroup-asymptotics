@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.PerfectSmallPermutationEmbedding
 symmetric group S6. These are coset-action and normal-lattice arguments,
 not a list of primitive permutation groups. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -69,7 +70,7 @@ theorem faithfulSix_largeOrder_normal_card_ge
       exact hN (le_antisymm (hle.trans hk.le) bot_le)
     letI : IsSimpleGroup (alternatingGroup (Fin 6)) := alternatingGroup.isSimpleGroup (by simp)
     have htop : M=⊤ :=
-      (IsSimpleGroup.eq_bot_or_eq_top_of_normal M inferInstance).resolve_left hM
+      (IsSimpleGroup.eq_bot_or_eq_top_of_normal M).resolve_left hM
     have hc : Nat.card M=Nat.card N :=
       (Nat.card_congr (N.equivMapOfInjective eA.toMonoidHom eA.injective).toEquiv).symm
     rw [htop,Subgroup.card_top,card_alt_six] at hc
@@ -91,6 +92,6 @@ theorem faithfulSix_largeOrder_normal_card_ge
     have hb := Subgroup.card_le_of_le hA
     have hc : Nat.card M=Nat.card N :=
       (Nat.card_congr (N.equivMapOfInjective f hf).toEquiv).symm
-    simpa only [card_alt_six,hc] using hb
+    simpa only [card_alt_six,hc] using! hb
 
 end SymmetricSubgroupAsymptotics

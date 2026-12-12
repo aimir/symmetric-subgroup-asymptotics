@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.KovacsPraegerAbelianization
-import Mathlib.Data.Nat.Factors
+module
+
+public import SymmetricSubgroupAsymptotics.KovacsPraegerAbelianization
+public import Mathlib.Data.Nat.Factors
+
+@[expose] public section
 
 /-! The ordinary section-size consequence used in RDT's Theorem 7.
 The only literature input is the existing Kovács--Praeger abelianization
 bound. An arbitrary abelian section is reached through the abelianization
 of its ACTUAL subgroup, rather than assumed to have a permutation action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.AbelianSectionSize
@@ -41,7 +46,7 @@ private theorem two_pow_length_le_prod (l : List ℕ)
     calc
       2^l.length*2 ≤ l.prod*2 := Nat.mul_le_mul_right 2 ht
       _ ≤ p*l.prod := by
-        simpa only [Nat.mul_comm] using Nat.mul_le_mul_left l.prod hp
+        simpa only [Nat.mul_comm] using! Nat.mul_le_mul_left l.prod hp
 
 /-- Ω is the actual number of prime factors with multiplicity. -/
 def omega (n : ℕ) : ℕ := n.primeFactorsList.length

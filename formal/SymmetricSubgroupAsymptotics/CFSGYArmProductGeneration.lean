@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.InvolutionArmProductGeneration
-import SymmetricSubgroupAsymptotics.CFSGYSectionEvenOrder
-import Mathlib.Data.List.OfFn
+module
+
+public import SymmetricSubgroupAsymptotics.InvolutionArmProductGeneration
+public import SymmetricSubgroupAsymptotics.CFSGYSectionEvenOrder
+public import Mathlib.Data.List.OfFn
+
+@[expose] public section
 
 /-! FOUR displayed generators of every original Y group: its central
 involution and the three complete arm products. The actual arm relations
@@ -8,6 +12,7 @@ are verified uniformly for arbitrary arm lengths. The strip-arm lemma
 then recovers every original presented generator. No finite group order,
 Coxeter identification, model callback or abstract generator bound is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGYArmProductGeneration
@@ -21,7 +26,7 @@ private theorem chain_ofFn {G : Type*} [Group G] (n : ℕ) (s : G) (f : Fin n �
     (hfar : ∀ i j, i.val+2 ≤ j.val → Commute (f i) (f j)) :
     InvolutionArmProductGeneration.Chain s (List.ofFn f) := by
   induction n generalizing s with
-  | zero => simpa only [List.ofFn_zero,InvolutionArmProductGeneration.Chain] using hs
+  | zero => simpa only [List.ofFn_zero,InvolutionArmProductGeneration.Chain] using! hs
   | succ n ih =>
     rw [List.ofFn_succ]
     refine ⟨hs,hfirst 0 rfl,?_,?_⟩
@@ -42,10 +47,10 @@ private theorem chain_ofFn {G : Type*} [Group G] (n : ℕ) (s : G) (f : Fin n �
 
 private theorem commute_of_involutory_product {G : Type*} [Group G] (s t : G)
     (hs : s^2 = 1) (ht : t^2 = 1) (hst : (s*t)^2 = 1) : Commute s t := by
-  have hsi : s⁻¹ = s := inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using hs)
-  have hti : t⁻¹ = t := inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using ht)
-  have hpi : (s*t)⁻¹ = s*t := inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using hst)
-  have he : t*s = s*t := by simpa only [mul_inv_rev,hsi,hti] using hpi
+  have hsi : s⁻¹ = s := inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using! hs)
+  have hti : t⁻¹ = t := inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using! ht)
+  have hpi : (s*t)⁻¹ = s*t := inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using! hst)
+  have he : t*s = s*t := by simpa only [mul_inv_rev,hsi,hti] using! hpi
   exact he.symm
 
 /-- The original generators on ONE entire arm, in their given order. -/
@@ -111,6 +116,6 @@ theorem exists_four_generators (arms : Arms) :
     ∃ S : Finset (CFSG.Models.YGroups.Group arms), Subgroup.closure (S : Set (CFSG.Models.YGroups.Group arms)) = ⊤ ∧ S.card ≤ 4 := by
   obtain ⟨S,hS,hcard⟩ := CFSGGeneration.generators_card_le_of_family
     (fourGenerators arms) (fourGenerators_generate arms)
-  exact ⟨S,hS,by simpa only [Nat.card_fin] using hcard⟩
+  exact ⟨S,hS,by simpa only [Nat.card_fin] using! hcard⟩
 
 end SymmetricSubgroupAsymptotics.CFSGYArmProductGeneration

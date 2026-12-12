@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.OriginalKernelArbitraryNormalQuotient
-import SymmetricSubgroupAsymptotics.InducedSubrepresentationCount
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalKernelArbitraryNormalQuotient
+public import SymmetricSubgroupAsymptotics.InducedSubrepresentationCount
+
+@[expose] public section
 
 /-!
 # The invariant intersection in an original elementary kernel
@@ -11,6 +15,7 @@ of the original quotient representation.  This is the exact invariant
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -42,7 +47,7 @@ def normalSubrepresentation
       exact Subgroup.one_mem _
     have hkN : (k : Q) ∈ N := by
       have hm : (E.kernelCoordinates π A k).toAdd ∈ E.normalSpace π A N := by
-        simpa only [hkv] using hv
+        simpa only [hkv] using! hv
       exact (sectionSubgroupImage_mem_iff
         (E.kernelCoordinates π A) (N.subgroupOf π.ker) hker k).mp hm
     let k' : π.ker := MulAut.conjNormal q k
@@ -62,7 +67,7 @@ def normalSubrepresentation
     have hm : (E.kernelCoordinates π A k').toAdd ∈ E.normalSpace π A N :=
       (sectionSubgroupImage_mem_iff
         (E.kernelCoordinates π A) (N.subgroupOf π.ker) hker k').mpr hk'N
-    simpa only [hcoord] using hm
+    simpa only [hcoord] using! hm
 
 /-- Equality of invariant intersections is exactly equality of the original
 kernel intersections.  Thus the retained subrepresentation loses no
@@ -104,7 +109,7 @@ theorem normalSubrepresentation_eq_iff_intersection_eq
   · intro h
     apply Subrepresentation.toSubmodule_injective
     change E.normalSpace π A N = E.normalSpace π A M
-    simpa only [normalSpace] using congrArg
+    simpa only [normalSpace] using! congrArg
       (sectionSubgroupImage (p := p) (E.kernelCoordinates π A)) h
 
 end OriginalKernelModuleChart

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPrefixPerpendicular
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPrefixPerpendicular
+
+@[expose] public section
 
 /-! The only undetermined block of the intrinsic partial flag is its
 last hyperbolic plane. Its actual induced matrix is diagonal or
 anti-diagonal. This all-characteristic dichotomy retains, rather than
 discards, the possible final-pair swap. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -89,17 +94,17 @@ theorem normalizer_middle_cross_product (s : ℕ)
   rw [polar_on_last_perpendicular K s _ _ hp hn, Matrix.mulVec_single_one,
     Matrix.mulVec_single_one] at h
   simpa [middleCoordinate, polar, leftPart, rightPart, dotProduct, Pi.single_apply,
-    eq_comm] using h
+    eq_comm] using! h
 
 theorem hyperbolic_plane_dichotomy (a b c d : K)
     (hac : a * c = 0) (hbd : b * d = 0) (hcross : a * d + b * c = 1) :
     (b = 0 ∧ c = 0 ∧ a * d = 1) ∨ (a = 0 ∧ d = 0 ∧ b * c = 1) := by
   by_cases ha : a = 0
-  · have hbc : b * c = 1 := by simpa only [ha, zero_mul, zero_add] using hcross
+  · have hbc : b * c = 1 := by simpa only [ha, zero_mul, zero_add] using! hcross
     have hb : b ≠ 0 := by intro hb; simp only [hb, zero_mul] at hbc; exact zero_ne_one hbc
     exact Or.inr ⟨ha, (mul_eq_zero.mp hbd).resolve_left hb, hbc⟩
   · have hc : c = 0 := (mul_eq_zero.mp hac).resolve_left ha
-    have had : a * d = 1 := by simpa only [hc, mul_zero, add_zero] using hcross
+    have had : a * d = 1 := by simpa only [hc, mul_zero, add_zero] using! hcross
     have hd : d ≠ 0 := by intro hd; simp only [hd, mul_zero] at had; exact zero_ne_one had
     exact Or.inl ⟨(mul_eq_zero.mp hbd).resolve_right hd, hc, had⟩
 

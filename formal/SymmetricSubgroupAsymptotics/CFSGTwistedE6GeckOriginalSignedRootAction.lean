@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRootAction
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRankOneWitness
-import SymmetricSubgroupAsymptotics.CFSGE6GeckOppositeOrbitCommutation
-import SymmetricSubgroupAsymptotics.CFSGSignedSubgroupPermutationAgreement
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRootAction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRankOneWitness
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckOppositeOrbitCommutation
+public import SymmetricSubgroupAsymptotics.CFSGSignedSubgroupPermutationAgreement
+
+@[expose] public section
 
 /-! One and the same actual permutation acts on both signed original
 simple-root chart families. Distinct signs/labels commute by the original
 EF relation; matching labels have proved noncommuting witnesses. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalSignedRootAction

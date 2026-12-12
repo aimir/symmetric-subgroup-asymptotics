@@ -6,6 +6,7 @@ import Mathlib.Tactic.FinCases
 /-! Literal symmetric binary matrices and their actual GL2 congruence
 action, over every field. No classical-group recognition is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

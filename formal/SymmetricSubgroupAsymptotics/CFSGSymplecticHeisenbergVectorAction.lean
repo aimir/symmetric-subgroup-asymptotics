@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticAdditiveOrbitIndex
-import SymmetricSubgroupAsymptotics.CFSGSymplecticHeisenbergCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticAdditiveOrbitIndex
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticHeisenbergCoordinates
+
+@[expose] public section
 
 /-! The literal quotient-coordinate change (a,b) -> (b,-a) transports
 the actual smaller elementary symplectic action. Actual original words
 prove its nonzero transitivity. No full-field linearity is imposed on
 any stabilizer subgroup to which this action is later applied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

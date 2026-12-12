@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankBlockAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularVectorOrbit
-import SymmetricSubgroupAsymptotics.CFSGSplitQuadraticBasisParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankBlockAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularVectorOrbit
+public import SymmetricSubgroupAsymptotics.CFSGSplitQuadraticBasisParameters
+
+@[expose] public section
 
 /-! Actual smaller split-D words transport first to penultimate axes
 inside every relative rank at least three, preserving the final pair. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -33,7 +38,7 @@ theorem scalarBlock_basis_action (n : ℕ) (q : CFSG.PrimePower)
     have hf := congrArg (fun a : fixedField q => (a : q.Extension 2)) hk
     simpa only [Matrix.col, Matrix.map_apply, Pi.single_apply,
       Matrix.transpose_apply, blockEquiv_inl,
-      (blockIndex_injective (n + 2)).eq_iff, apply_ite, map_one, map_zero] using hf
+      (blockIndex_injective (n + 2)).eq_iff, apply_ite, map_one, map_zero] using! hf
   | inr k =>
     change blockMatrixHom (q.Extension 2) (n + 2)
       ((g : Mat (fixedField q) (n + 2)).map (fixedField q).subtype)
@@ -60,11 +65,11 @@ theorem exists_axis_to_pen (n : ℕ) (q : CFSG.PrimePower) :
   have hn : (Pi.single i (1 : fixedField q) : Index (n + 2) → fixedField q) ≠ 0 := by
     intro h
     have he := congrFun h i
-    exact one_ne_zero (by simpa only [Pi.single_eq_same, Pi.zero_apply] using he)
+    exact one_ne_zero (by simpa only [Pi.single_eq_same, Pi.zero_apply] using! he)
   have hQ : CFSGOrthogonalDIndexQuadraticForm.splitQ (fixedField q)
       (Pi.single i (1 : fixedField q)) = 0 :=
     by
-      simpa only [CFSGOrthogonalDIndexBundledQuadratic.splitQuadraticForm_apply] using
+      simpa only [CFSGOrthogonalDIndexBundledQuadratic.splitQuadraticForm_apply] using!
         CFSGSplitQuadraticBasisParameters.positive_norm (fixedField q) (Fin.last (n + 1)) 1
   obtain ⟨g, hg⟩ := CFSGOrthogonalDIndexVectorCoordinates.exists_normalize_singular
     (fixedField q) n (Pi.single i 1) hn hQ

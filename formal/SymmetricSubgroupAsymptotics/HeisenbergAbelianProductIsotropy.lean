@@ -1,17 +1,22 @@
-import SymmetricSubgroupAsymptotics.ScalarCentralLineIsotropicCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.ScalarCentralLineIsotropicCardinality
+
+@[expose] public section
 
 /-! A Heisenberg group times arbitrary additive central coordinates has
 the same isotropic vector-image bound. The SAME central preimage may be
 diagonal across the scalar line and the extra centre. No full-field
 linearity or invariance of the subgroup is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.HeisenbergAbelianProductIsotropy
 open CFSGHeisenbergCoordinateGroup CFSGHeisenbergSymplecticQuotient
 variable {K E : Type*} [Field K] [AddCommGroup E] {m : ℕ}
-private abbrev R := Element K m × Multiplicative E
-private abbrev V := (Fin m → K) × (Fin m → K)
+abbrev R := Element K m × Multiplicative E
+abbrev V := (Fin m → K) × (Fin m → K)
 
 def fullCentralHom : Multiplicative (K × E) →* R (K := K) (E := E) (m := m) where
   toFun z := (central (Multiplicative.ofAdd z.toAdd.1),Multiplicative.ofAdd z.toAdd.2)

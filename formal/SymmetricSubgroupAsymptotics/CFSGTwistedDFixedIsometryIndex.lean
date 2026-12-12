@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedIsometryFrameCover
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNormPlaneLiftWords
-import SymmetricSubgroupAsymptotics.CFSGIndexFromPartialParameterCover
-import SymmetricSubgroupAsymptotics.CFSGQuadraticSimilitudeGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedIsometryFrameCover
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNormPlaneLiftWords
+public import SymmetricSubgroupAsymptotics.CFSGIndexFromPartialParameterCover
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticSimilitudeGroup
+
+@[expose] public section
 
 /-! The full actual F-linear fixed-Q isometry group has literal
 relative-root index at most four. The coset cover applies frame reduction
 to the INVERSE isometry, preserving the one-sided order. No normality or
 ambient K-linear recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDFixedIsometryIndex
@@ -51,7 +56,7 @@ theorem inverse_residual_coset_cover (n : ℕ) (q : CFSG.PrimePower)
   apply LinearEquiv.ext
   intro v
   change fixedLinearHom n q g v = CFSGTwistedDNormPlaneLift.lift n q T (L v)
-  simpa only [L.symm_apply_apply] using hres (L v)
+  simpa only [L.symm_apply_apply] using! hres (L v)
 
 theorem relative_index_le_four (n : ℕ) (q : CFSG.PrimePower) :
     ((relativeImage n q).subgroupOf (fullIsometries n q)).index ≤ 4 :=

@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.BinaryHeisenberg13AllJointAxes
 packet for every literal nonabelian normal quotient, including nonzero top
 image. Its actual correlated kernel and arbitrary lift offsets are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 variable {X : Type} [Finite X] {U : Subgroup (Equiv.Perm X)}

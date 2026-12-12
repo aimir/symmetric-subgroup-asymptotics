@@ -1,10 +1,15 @@
-import Mathlib.Tactic.Linarith
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Tactic.Linarith
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Scalar dyadic budgets for the ordinary product-index socle recurrence.
 The estimates do not assert a simple-group generator bound or an outer
 automorphism bound. They are independent of any permutation-generator input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.PrimitiveProductOrdinaryTailNumerics
 
 private theorem polynomial_step (m : ℕ) (hm : 10 ≤ m) :
@@ -31,7 +36,7 @@ theorem polynomial_budget (m : ℕ) (hm : 10 ≤ m) :
     calc
       9*(m+1+1)*((m+1+1)^2+5*(m+1+1))^2 ≤
           4*(9*(m+1)*((m+1)^2+5*(m+1))^2) := by
-        simpa only [Nat.add_assoc] using polynomial_step m hm
+        simpa only [Nat.add_assoc] using! polynomial_step m hm
       _ ≤ 4*(4*4^m) := Nat.mul_le_mul_left _ ih
       _ = 4*4^(m+1) := by rw [pow_succ]; omega
 

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalWeylTorusAction
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalRankTwoTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalWeylTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalRankTwoTorus
+
+@[expose] public section
 
 /-! The exact two Weyl transformations on the literal original torus,
 transported through its unconditional faithful natural representation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoOriginalWeylTorusAction

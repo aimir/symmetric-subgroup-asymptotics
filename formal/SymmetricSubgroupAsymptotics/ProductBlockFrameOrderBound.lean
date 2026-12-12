@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.ActualThreeByTwoWreathCard
 /-! Order bounds from the actual product frame, without enumerating the
 original group or its normal subgroups. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ProductBlockFrame
 variable {X I F : Type} [Finite X] [Finite I] [Finite F]
@@ -17,7 +20,7 @@ theorem card_le_factorial_wreath :
     PermutationalWreathProduct.coordinateEquiv.symm
   have h := Nat.card_le_card_of_injective C.wreathEmbedding C.wreathEmbedding_injective
   change Nat.card U ≤ Nat.card W at h
-  simpa only [W,PermutationalWreathProduct.natCard,Nat.card_perm] using h
+  simpa only [W,PermutationalWreathProduct.natCard,Nat.card_perm] using! h
 
 theorem quartet_order_le (hi : Nat.card I=4) (hf : Nat.card F=4) :
     Nat.card U≤2^32 := by

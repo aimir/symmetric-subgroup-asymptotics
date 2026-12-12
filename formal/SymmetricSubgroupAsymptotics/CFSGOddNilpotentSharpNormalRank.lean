@@ -5,6 +5,8 @@ Mixed sectors improve to n/9; pure primes use the proved central-frame
 recurrence. Only an active three-point diagonal is exceptional. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -40,7 +42,7 @@ theorem normalGen_real_le_two_ninths
   have hOcop : Nat.Coprime (Nat.card O) p := CFSGNilpotentPrimeFactors.rest_card_coprime p G
   have hP1 : Nat.card P≠1 := by
     intro h1
-    have hd : p ∣ Nat.card O := by simpa only [hecard,h1,one_mul] using hpdvd
+    have hd : p ∣ Nat.card O := by simpa only [hecard,h1,one_mul] using! hpdvd
     exact (hp.coprime_iff_not_dvd.mp hOcop.symm) hd
   by_cases hO1 : Nat.card O=1
   · obtain ⟨k,hk⟩ := hPp.exists_card_eq
@@ -83,7 +85,7 @@ theorem normalGen_real_le_two_ninths
       obtain ⟨g,hg⟩ := MulAction.exists_smul_eq G x y
       refine ⟨e g,?_⟩
       change e.symm (e g) • x=y
-      simpa only [e.symm_apply_apply] using hg
+      simpa only [e.symm_apply_apply] using! hg
     let M := N.map e.toMonoidHom
     letI : M.Normal := Subgroup.Normal.map inferInstance e.toMonoidHom e.surjective
     have heq := ActualMarkZeroNormalRank.normalGen_map_eq e.toMonoidHom e.surjective N

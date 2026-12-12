@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorCardinality
+
+@[expose] public section
 
 /-! Exact coordinate parametrization of the defining-fixed carrier.
 The final negative coordinate is the Frobenius of the final positive
 coordinate; all untouched coordinates belong to the actual fixed field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorParametrization
@@ -32,11 +37,11 @@ theorem fromParameters_fixed (n : ℕ) (q : CFSG.PrimePower) (x : Parameters n q
         (fromParameters n q x (CFSGOrthogonalDGenerationForkTorus.flip n (Sum.inl j.castSucc))) = _
       have hn : j.castSucc ≠ last n := Fin.castSucc_ne_last j
       rw [flip_pos, if_neg hn]
-      simpa only [fromParameters, Fin.lastCases_castSucc] using (x.1 j).property
+      simpa only [fromParameters, Fin.lastCases_castSucc] using! (x.1 j).property
     · change definingFieldAutomorphism q 2
         (fromParameters n q x (CFSGOrthogonalDGenerationForkTorus.flip n (Sum.inl (last n)))) = _
       rw [flip_pos, if_pos rfl]
-      simpa only [fromParameters, last, Fin.lastCases_last] using
+      simpa only [fromParameters, last, Fin.lastCases_last] using!
         CFSGTwistedANaturalMatrices.extension_two_pow_twice q x.2.2
   | inr i =>
     rcases Fin.eq_castSucc_or_eq_last i with ⟨j, rfl⟩ | rfl
@@ -44,7 +49,7 @@ theorem fromParameters_fixed (n : ℕ) (q : CFSG.PrimePower) (x : Parameters n q
         (fromParameters n q x (CFSGOrthogonalDGenerationForkTorus.flip n (Sum.inr j.castSucc))) = _
       have hn : j.castSucc ≠ last n := Fin.castSucc_ne_last j
       rw [flip_neg, if_neg hn]
-      simpa only [fromParameters, Fin.lastCases_castSucc] using (x.2.1 j).property
+      simpa only [fromParameters, Fin.lastCases_castSucc] using! (x.2.1 j).property
     · change definingFieldAutomorphism q 2
         (fromParameters n q x (CFSGOrthogonalDGenerationForkTorus.flip n (Sum.inr (last n)))) = _
       rw [flip_neg, if_pos rfl]

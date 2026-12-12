@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationInitialTorusAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationInitialCommutation
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationScalarFilter
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationInitialTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationInitialCommutation
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationScalarFilter
+
+@[expose] public section
 
 /-! Actual first-stage odd B pair extraction. The generic primitive
 scalar filter is applied to literal quadratic short roots and linear
 chain roots, using the already-proved two actual torus actions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationInitialExtraction

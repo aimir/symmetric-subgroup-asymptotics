@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorRootCountIndexOrdinaryTail
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.CFSGTwistedDProperIndexOrderBudget
-import SymmetricSubgroupAsymptotics.CFSGTwistedDOuterBudget
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorRootCountIndexOrdinaryTail
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDProperIndexOrderBudget
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDOuterBudget
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+
+@[expose] public section
 
 /-! Every original nonsplit D model of rank at least four in the
 ordinary one-factor tail. Its actual relative parameter homomorphisms
@@ -10,6 +14,7 @@ give 2*r*f generators, and the original q^(r-2) proper-index bound
 pays that count. The original field, model, quotient and isomorphism
 remain literal; no global generation or permutation input is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleTwistedDOneFactorOrdinaryTail
 open PrimitiveSocleRawStructure
@@ -31,7 +36,7 @@ theorem genRank_le_ceiling (hk : D.factorCount = 1)
     apply isMulCommutative_iff.mpr
     intro x y
     apply e.injective
-    simpa only [map_mul] using (isMulCommutative_iff.mp h) (e x) (e y)
+    simpa only [map_mul] using! (isMulCommutative_iff.mp h) (e x) (e y)
   obtain ⟨S, hS, hcard⟩ :=
     CFSGTwistedDRelativeOrdinaryGenerators.original_exists_generating_finset s q
   let U := S.image e.symm
@@ -55,7 +60,7 @@ theorem genRank_le_ceiling (hk : D.factorCount = 1)
       (s+4) (by omega) q (H.map e.toMonoidHom) hmap
     have hidx : (H.map e.toMonoidHom).index = H.index := H.index_map_equiv e
     rw [hidx] at hi
-    simpa only [show s+4-2 = s+2 by omega] using hi
+    simpa only [show s+4-2 = s+2 by omega] using! hi
   obtain ⟨ell, hell⟩ := exists_leastProperIndex D.Simple
   have houter : SufficientOuterOrderBudget ell (Nat.card (Outer D.Simple)) := by
     rw [CFSGReduction.outer_card_congr e]

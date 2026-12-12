@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2PairRestriction
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2TorusNormalizerCard
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoPairNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2PairRestriction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2TorusNormalizerCard
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoPairNormalizer
+
+@[expose] public section
 
 /-! The literal opposite-pair stabilizer normalizes the intrinsic torus
 after faithful restriction to the actual radical. The field factor is
 then bounded by the proved intrinsic scalar reconstruction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

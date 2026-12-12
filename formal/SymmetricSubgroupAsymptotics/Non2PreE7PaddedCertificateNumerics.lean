@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7CharacterCertificateTemplate
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7CharacterCertificateTemplate
+
+@[expose] public section
 
 /-!
 # Reusable numerical record for padded pre-E7 comparators
@@ -9,6 +13,7 @@ once, including the zero-tail row used by multiplicative certificates.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

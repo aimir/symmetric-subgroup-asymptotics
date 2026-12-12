@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.TernaryStabilityArithmetic
-import SymmetricSubgroupAsymptotics.TransitiveHeadDegreeInduction
-import SymmetricSubgroupAsymptotics.OriginalNormalChiefHead
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryStabilityArithmetic
+public import SymmetricSubgroupAsymptotics.TransitiveHeadDegreeInduction
+public import SymmetricSubgroupAsymptotics.OriginalNormalChiefHead
+
+@[expose] public section
 
 /-! The concrete ternary stability envelope installed on every actual
 finite faithful transitive action. Primitive strict head estimates,
@@ -8,6 +12,7 @@ primitive chosen-chief weights at most degree/3, and the sharp all-action
 degree-eighteen head estimate remain explicit mathematical inputs. The
 entire scalar recurrence is proved in TernaryStabilityArithmetic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

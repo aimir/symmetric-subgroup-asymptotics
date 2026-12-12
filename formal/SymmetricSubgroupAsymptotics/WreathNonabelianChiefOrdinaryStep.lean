@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.WreathNormalBaseCoordinates
-import SymmetricSubgroupAsymptotics.MinimalNormalCompositionCharts
-import SymmetricSubgroupAsymptotics.SemisimpleNormalSubdirectRigidity
-import SymmetricSubgroupAsymptotics.MinimalNormalInternalFactorOrdinaryGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.WreathNormalBaseCoordinates
+public import SymmetricSubgroupAsymptotics.MinimalNormalCompositionCharts
+public import SymmetricSubgroupAsymptotics.SemisimpleNormalSubdirectRigidity
+public import SymmetricSubgroupAsymptotics.MinimalNormalInternalFactorOrdinaryGenerators
+
+@[expose] public section
 
 /-! The actual nonabelian local-kernel step in a full-component wreath
 embedding. The global kernel is the literal kernel of the compressed
@@ -10,6 +14,7 @@ original top transitivity, and the proved normal-subdirect rigidity give
 actual global minimal normality. The ordinary bound charges a genuine
 internally normal factor; no unproved nonabelian '+1' is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.WreathNonabelianChiefOrdinaryStep
 open PermutationalWreathProduct

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankPivots
-import SymmetricSubgroupAsymptotics.CFSGTwistedDSingularNegativeHalf
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankNegativeForkAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankPivots
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDSingularNegativeHalf
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankNegativeForkAction
+
+@[expose] public section
 
 /-! Literal relative-root negative support in every rank at least three. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -23,7 +28,7 @@ theorem exists_negative_support (n : ℕ) (q : CFSG.PrimePower)
   · refine ⟨1, ?_⟩
     change ∃ i : Fin (n + 2), ((1 : Mat (q.Extension 2) (n + 3)) *ᵥ v)
       (Sum.inr i.castSucc) ≠ 0
-    simpa only [Matrix.one_mulVec] using hn
+    simpa only [Matrix.one_mulVec] using! hn
   have hzero : ∀ i : Fin (n + 2), v (Sum.inr i.castSucc) = 0 := by
     intro i
     by_contra hi

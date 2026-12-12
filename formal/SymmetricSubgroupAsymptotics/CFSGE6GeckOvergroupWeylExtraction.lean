@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNegativeRootWordMembership
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedWordSimpleSigns
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNegativeRootWordMembership
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedWordSimpleSigns
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! A subgroup containing the ACTUAL fixed E6 upper group and a relative
 Weyl word with nonidentity lattice action contains an actual folded
@@ -9,6 +13,7 @@ literal negative-root conjugation puts its opposite parameter-one element
 in the subgroup. No centre or folded abelianization recognition is used. -/
 set_option autoImplicit false
 set_option Elab.async false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGE6GeckOvergroupWeylExtraction

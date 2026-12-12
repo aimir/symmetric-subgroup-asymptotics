@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingEdges
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingTwins
-import Mathlib.Logic.Equiv.Defs
-import Mathlib.Data.Fintype.Fin
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingEdges
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingTwins
+public import Mathlib.Logic.Equiv.Defs
+public import Mathlib.Data.Fintype.Fin
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! Exact transport between the three original (possibly different)
 flag-coordinate types and the dependent Fin3 product used by the proved
 Hamming direction theorem. No cardinality identification is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingEdges
 open CFSGOrthogonalDIndexTrialityD4HammingTwins

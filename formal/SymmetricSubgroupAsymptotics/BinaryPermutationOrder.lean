@@ -1,12 +1,17 @@
-import Mathlib.GroupTheory.Sylow
-import Mathlib.Data.Finite.Perm
-import Mathlib.Data.Nat.Choose.Factorization
+module
+
+public import Mathlib.GroupTheory.Sylow
+public import Mathlib.Data.Finite.Perm
+public import Mathlib.Data.Nat.Choose.Factorization
+
+@[expose] public section
 
 /-! Exact Sylow order on a power-of-two point set, and the resulting
 order bound for every actual binary permutation subgroup. Transitivity
 is not needed. The factorial valuation is derived by its exact doubling
 recurrence; no catalogue order is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

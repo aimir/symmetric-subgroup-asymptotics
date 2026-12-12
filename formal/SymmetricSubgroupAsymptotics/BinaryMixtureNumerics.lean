@@ -1,6 +1,10 @@
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 /-! The two numerical deficits used by the complete binary mixture.
 These scalar inequalities keep physical half-degree, carrier weight and
@@ -8,6 +12,7 @@ group-order logarithm distinct. Counting, profile weights and error
 absorption are supplied separately by their respective theorems.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace SymmetricSubgroupAsymptotics.BinaryMixtureNumerics
 

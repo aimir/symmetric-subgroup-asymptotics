@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.ZmudFaithfulCharacterInput
-import Mathlib.GroupTheory.Subgroup.Simple
+module
+
+public import SymmetricSubgroupAsymptotics.ZmudFaithfulCharacterInput
+public import Mathlib.GroupTheory.Subgroup.Simple
+
+@[expose] public section
 
 /-!
 # One socle normal generator from a two-point normal lattice
@@ -12,6 +16,7 @@ state.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

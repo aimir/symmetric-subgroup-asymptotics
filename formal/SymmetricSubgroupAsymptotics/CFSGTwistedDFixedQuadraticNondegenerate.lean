@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedQuadraticSpace
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeCyclicSpan
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNormalizeFirstPair
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedQuadraticSpace
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeCyclicSpan
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNormalizeFirstPair
+
+@[expose] public section
 
 /-! The actual defining-fixed space spans the original extension-field
 space, and its fixed-field quadratic form has nondegenerate polar form.
 The paired words provide the missing two axes without division by two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -45,7 +50,7 @@ theorem fixedQuadraticForm_nondegenerate (n : ℕ) (q : CFSG.PrimePower) :
       apply Submodule.span_le.mpr
       rintro _ ⟨w, rfl⟩
       have h := congrArg (fun a : CFSGTwistedA2FixedField.fixedField q => (a : q.Extension 2)) (hv w)
-      dsimp only at h
+      dsimp -failIfUnchanged only at h
       rw [fixedQuadraticForm_polar] at h
       exact h
     rw [fixedSpace_span n q] at hk
@@ -54,6 +59,6 @@ theorem fixedQuadraticForm_nondegenerate (n : ℕ) (q : CFSG.PrimePower) :
     exact Subtype.ext hz
   refine ⟨hsep, fun v hv => hsep v (fun w => ?_)⟩
   have h := hv w
-  simpa only [QuadraticMap.polarBilin_apply_apply, QuadraticMap.polar_comm] using h
+  simpa only [QuadraticMap.polarBilin_apply_apply, QuadraticMap.polar_comm] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedDFixedQuadraticNondegenerate

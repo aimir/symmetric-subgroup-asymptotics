@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.BinaryAffineComplementaryLargeIntervalMargins
-import SymmetricSubgroupAsymptotics.MixedInverseSqrtEndpointBound
-import SymmetricSubgroupAsymptotics.ZeroMatchingPrimeEnvelopeNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryAffineComplementaryLargeIntervalMargins
+public import SymmetricSubgroupAsymptotics.MixedInverseSqrtEndpointBound
+public import SymmetricSubgroupAsymptotics.ZeroMatchingPrimeEnvelopeNumerics
+
+@[expose] public section
 
 /-! A uniform complementary-divisor interval, with only two ranges for
 the dominant power. Actual GL coefficients and logarithmic bounds are
 retained. No scalar-fit conclusion, exponent grid or action table is an
 input. The right endpoint reuses the proved zero-matching envelope. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryAffineComplementaryLargeIntervalEnvelope
 open BinaryAffineComplementaryLargeIntervalMargins
@@ -35,7 +40,7 @@ theorem envelope_le (M d : ℕ) (hM : 64 ≤ M) (hd1 : 1 ≤ d) (hd6 : d ≤ 6)
       rw [show (64 : ℝ) = 2^6 by norm_num,Real.logb_pow,
         Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),mul_one]
       norm_num
-    simpa only [heq,L] using hh
+    simpa only [heq,L] using! hh
   have htop6 : Real.sqrt (1+(d : ℝ)/L) ≤ 1+(d : ℝ)/12 := by
     have hh := div_le_div_of_nonneg_left hd0 (by norm_num : (0 : ℝ) < 6) hL6
     apply Real.sqrt_le_iff.mpr
@@ -63,7 +68,7 @@ theorem envelope_le (M d : ℕ) (hM : 64 ≤ M) (hd1 : 1 ≤ d) (hd6 : d ≤ 6)
           rw [show (1024 : ℝ) = 2^10 by norm_num,Real.logb_pow,
             Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),mul_one]
           norm_num
-        simpa only [heq,L] using hh
+        simpa only [heq,L] using! hh
       have hdiv := div_le_div_of_nonneg_left hB0 (by norm_num : (0 : ℝ) < 64) hMR
       have hcoef : m/16+b ≤
           (3*((d : ℝ)*((d : ℝ)+1)/2)+(d : ℝ)^2+1)/64 := by
@@ -90,7 +95,7 @@ theorem envelope_le (M d : ℕ) (hM : 64 ≤ M) (hd1 : 1 ≤ d) (hd6 : d ≤ 6)
           rw [show (1024 : ℝ) = 2^10 by norm_num,Real.logb_pow,
             Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),mul_one]
           norm_num
-        simpa only [heq,L] using hh
+        simpa only [heq,L] using! hh
       have htop10 : Real.sqrt (1+(d : ℝ)/L) ≤ 1+(d : ℝ)/20 := by
         have hh := div_le_div_of_nonneg_left hd0 (by norm_num : (0 : ℝ) < 10) hL10
         apply Real.sqrt_le_iff.mpr

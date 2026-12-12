@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2TorusRecovery
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2TorusRecovery
+
+@[expose] public section
 
 /-! Every actual determinant-one signed-isometric natural elementary
 matrix is a word in the two literal unipotent subgroups. This follows

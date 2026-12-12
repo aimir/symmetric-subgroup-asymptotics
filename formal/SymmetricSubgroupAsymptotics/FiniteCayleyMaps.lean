@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.FiniteCayleyGroup
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteCayleyGroup
+
+@[expose] public section
 
 /-!
 # Homomorphisms checked only on original-generator transitions
@@ -10,6 +14,7 @@ or enumerating a second graph group.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.EncodedCayleyCertificate

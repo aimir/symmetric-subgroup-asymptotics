@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryOriginalZeroCutEntry
-import SymmetricSubgroupAsymptotics.FusionOrbitRepresentativeCharts
-import SymmetricSubgroupAsymptotics.FusionDirectPhysicalUnion
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryOriginalZeroCutEntry
+public import SymmetricSubgroupAsymptotics.FusionOrbitRepresentativeCharts
+public import SymmetricSubgroupAsymptotics.FusionDirectPhysicalUnion
+
+@[expose] public section
 
 /-!
 # Physical installation of the complete original wide row
@@ -16,6 +20,7 @@ assumption or weighted-menu estimate is a premise of the recurrence.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical

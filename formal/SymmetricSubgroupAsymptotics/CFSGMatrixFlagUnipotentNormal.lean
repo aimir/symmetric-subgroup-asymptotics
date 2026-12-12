@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGMatrixFlagSubgroups
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMatrixFlagSubgroups
+
+@[expose] public section
 
 /-! A literal unitriangular group is normalized by the same literal
 upper-triangular group, in any explicitly indexed complete flag. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMatrixFlagSubgroups
 variable {I : Type*} [Fintype I] [DecidableEq I] {K : Type*} [Field K] {m : ℕ}
@@ -20,7 +25,7 @@ theorem borelUnits_le_normalizer_unipotentUnits (e : I ≃ Fin m) :
   rw [upper_diag_mul e (hg.mul hu.1) hginv, upper_diag_mul e hg hu.1,
     hu.2 i, mul_one]
   have he := congrArg (fun A : Matrix I I K => A i i) (Units.mul_inv g)
-  dsimp only at he
+  dsimp -failIfUnchanged only at he
   rwa [upper_diag_mul e hg hginv, Matrix.one_apply_eq] at he
 
 end SymmetricSubgroupAsymptotics.CFSGMatrixFlagSubgroups

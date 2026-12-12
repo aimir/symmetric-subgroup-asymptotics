@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterTripleColumns
-import SymmetricSubgroupAsymptotics.CFSGQuadraticWeylParameterStrings
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterTripleColumns
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticWeylParameterStrings
+
+@[expose] public section
 
 /-! The actual parameterized rank-one Geck word, on its original triple
 and every original Cartan column. All formulas work in every field. -/

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7PairFiniteMenu
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7PairFiniteMenu
+
+@[expose] public section
 
 /-!
 # The four residual pre-E7 pair widths
@@ -10,6 +14,7 @@ consumer on the four remaining half-widths `384, 768, 1536, 3072`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

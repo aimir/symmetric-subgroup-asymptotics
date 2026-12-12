@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckGeneratedTriangular
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNegativeLatticeDegree
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalAdjointStrings
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartan
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixLieMixedDegree
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckGeneratedTriangular
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNegativeLatticeDegree
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalAdjointStrings
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartan
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixLieMixedDegree
+
+@[expose] public section
 
 /-! A mixed-sign lattice degree vanishes inside the SAME generated
 rational Geck Lie algebra. The positive and negative coordinate-cone
@@ -24,7 +28,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
 
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
-private abbrev CoordMat := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) ℚ
+abbrev CoordMat := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) ℚ
 local notation "Mat" => CoordMat A hd hs hp ho
 local notation "ell" => latticeWeight A hs hp b₀
 

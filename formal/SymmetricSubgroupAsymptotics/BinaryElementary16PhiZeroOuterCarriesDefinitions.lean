@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryLinearConstraintCertificate
 import SymmetricSubgroupAsymptotics.BinaryBitmaskCoordinates
 import Mathlib.Logic.Equiv.Fin.Basic
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 2000000
@@ -164,6 +167,6 @@ theorem target_basis : ∀ i j k, binaryRowFunctional (target i j) (Pi.single k 
   let t : Fin 44 := ⟨i.val*11+j.val,by omega⟩
   have hi : (⟨t.val/11,by omega⟩ : Fin 4) = i := Fin.ext (by dsimp [t]; omega)
   have hj : (⟨t.val%11,by omega⟩ : Fin 11) = j := Fin.ext (by dsimp [t]; omega)
-  simpa only [hi,hj] using target_basis_flat t k
+  simpa only [hi,hj] using! target_basis_flat t k
 
 end SymmetricSubgroupAsymptotics.BinaryElementary16PhiZeroOuterCarries

@@ -8,6 +8,9 @@ source and normal. A single central derived top lift suffices; arbitrary
 other original affine offsets are retained. Both quotient factors use
 the exact original normal cardinal and axis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped commutatorElement
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame

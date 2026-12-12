@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.BinaryCoordinateFixedFactor
 /-! Selected sparse pilot for the original regular-eight K31 action.
 The complete fixed preimage modulo zero is certified on retained bases. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 2000000
@@ -42,9 +45,9 @@ theorem coordinate_capacity :
       16 * Nat.card chart23.space := by
   have hf := BinaryCoordinateFixedTopCardBounds.fixed_card_le rho chart31 chart23 fixed generators complete_fixed
   have ht : Nat.card {t : H // ∀ v, v ∈ chart31.space → rho t v-v ∈ chart23.space} ≤ 1 := by
-    simpa only [true_and] using
+    simpa only [true_and] using!
       BinaryCoordinateFixedTopCardBounds.top_card_le rho chart31 chart23 topRowEquiv (fun _ => True) 1
-        (by simpa only [Nat.card_eq_fintype_card,true_and] using top_count)
+        (by simpa only [Nat.card_eq_fintype_card,true_and] using! top_count)
   have hc := Nat.mul_le_mul hf ht
   exact hc.trans (by rw [chart23.card]; decide)
 

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckHeightTwist
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightQuotient
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckHeightTwist
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightQuotient
+
+@[expose] public section
 
 /-! Genuine induced automorphisms of the actual positive height
 quotients. The denominator invariance is proved from matrix height-tail
 invariance; it is not an extra input to the fixed-coordinate argument. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
@@ -35,7 +40,7 @@ theorem tailInPositive_twist (K : Type) [Field K] [Finite K] (σ : K ≃+* K) (h
   · exact (Nat.card_congr ((positiveTwist K σ).subgroupMap (TailInPositive K h)).toEquiv).le
 
 abbrev Quotient (K : Type) [Field K] (h : ℤ) :=
-  Positive K ⧸ TailInPositive K (h + 1)
+  _ ⧸ TailInPositive K (h + 1)
 
 def quotientTwist (K : Type) [Field K] [Finite K] (σ : K ≃+* K) (h : ℤ) :
     MulAut (Quotient K h) :=

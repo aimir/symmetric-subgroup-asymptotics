@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.KovacsPraegerAbelianization
 center has order at most two. Only subgroup orders and ambient mixed
 commutators are used; no normal-subgroup census is performed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SmallBinaryTopProperRelativeHead
 local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
@@ -43,7 +44,7 @@ theorem order_eight {R : Type} [Group R] [Finite R]
     exact (Nat.card_le_card_of_injective (Subgroup.inclusion hc)
       (Subgroup.inclusion_injective hc)).trans hcenter
   · have hM : Nat.card M≤2^(1+1) := by
-      simpa using proper_card_le 4 hR M hne
+      simpa using! proper_card_le 4 hR M hne
     have hm := binaryNormalHeadMax_le_of_not_le_center M 1 hM hc
     exact ((primeNormalHeadMax_le_iff 2 M 1).mp hm) M le_rfl
 end SymmetricSubgroupAsymptotics.SmallBinaryTopProperRelativeHead

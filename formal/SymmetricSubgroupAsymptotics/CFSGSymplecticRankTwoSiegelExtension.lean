@@ -5,6 +5,7 @@ import Mathlib.GroupTheory.SemidirectProduct
 supply a genuine semidirect-product hom to the SAME elementary C2 group.
 Only the additive factor is required to survive the projective quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

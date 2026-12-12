@@ -6,6 +6,7 @@ actual group/profile facts, and the constructor proves them from the
 already-retained composition correspondence and ordinary simple-index
 bound. No additional literature premise is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

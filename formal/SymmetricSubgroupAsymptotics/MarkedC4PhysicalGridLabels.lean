@@ -5,6 +5,7 @@ import Mathlib.Data.Fintype.EquivFin
 coordinates use a sentinel; active coordinates use their actual compressed
 support label. Both the label map and its injectivity are constructed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.PhysicalGridLabels
@@ -26,7 +27,7 @@ theorem activeLabel_injective (i : I) : Function.Injective (activeLabel F i) := 
     have hval := Nat.add_right_cancel h
     have he := (Fintype.equivFin (Active F)).injective (Fin.ext hval)
     have hx : (⟨x,hi⟩ : {x : F i // Nat.card (F i)≠1})=⟨y,hi⟩ := by
-      simpa only [Sigma.mk.inj_iff,heq_eq_eq,true_and] using he
+      simpa only [Sigma.mk.inj_iff,heq_eq_eq,true_and] using! he
     exact congrArg Subtype.val hx
 
 theorem activeLabel_le_card (i : I) (x : F i) :

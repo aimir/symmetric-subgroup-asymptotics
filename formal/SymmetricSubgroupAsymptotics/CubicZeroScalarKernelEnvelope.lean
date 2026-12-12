@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryTwoTernaryAbelianB6Envelope
-import SymmetricSubgroupAsymptotics.ScalarFourHeadDefinitions
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryTwoTernaryAbelianB6Envelope
+public import SymmetricSubgroupAsymptotics.ScalarFourHeadDefinitions
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+
+@[expose] public section
 
 /-! When only invariant coordinates remain, the actual kernel is central.
 The actual cube map extends both binary kernel coordinates to the whole
 target, without a splitting or arbitrary character-extension premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -20,7 +25,7 @@ variable {Q : Type} [Group Q] [Finite Q]
 
 include a hjoint hfixed in
 omit [Finite Q] in
-private theorem kernel_central : top.ker ≤ Subgroup.center Q := by
+theorem kernel_central : top.ker ≤ Subgroup.center Q := by
   intro p hp
   rw [Subgroup.mem_center_iff]
   intro q

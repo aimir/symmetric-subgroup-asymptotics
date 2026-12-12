@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleCollecting
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleRootCovariance
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedModelEquivalence
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleCollecting
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleRootCovariance
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedModelEquivalence
+
+@[expose] public section
 
 /-! A genuine two-parameter middle fixed word in the literal original
 ReeF4 fixed group. This is a parameter map, not an additive homomorphism;
 no whole-positive or derived-central-quotient assertion is made here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFixedWords

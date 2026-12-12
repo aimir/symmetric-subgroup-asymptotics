@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticSimilitudeGeometry
-import Mathlib.GroupTheory.Index
-import Mathlib.Algebra.Group.Subgroup.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticSimilitudeGeometry
+public import Mathlib.GroupTheory.Index
+public import Mathlib.Algebra.Group.Subgroup.Finite
+
+@[expose] public section
 
 /-! Multiplier pairs form the genuine similitude group of any quadratic
 form. Its multiplier-one kernel is the actual isometry group. On finite
 singular-point actions the scalar kernel cancels the multiplier budget,
 without requiring multiplier surjectivity or an isometry identification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGQuadraticSimilitudeGroup
@@ -52,7 +57,7 @@ def kernelEquivIsometries (Q : QuadraticForm K V) : (multiplier Q).ker ≃ isome
     rw [hc, Units.val_one, one_mul] at he
     exact he⟩
   invFun L := ⟨⟨(L.val, 1), fun v => by
-    simpa only [Units.val_one, one_mul] using L.property v⟩, rfl⟩
+    simpa only [Units.val_one, one_mul] using! L.property v⟩, rfl⟩
   left_inv g := by
     apply Subtype.ext
     apply Subtype.ext

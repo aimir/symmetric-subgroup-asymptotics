@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFixedLevi
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleInversionSupport
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalInversionFactors
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleNegativeFamily
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalPositiveDiagramImage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFixedLevi
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleInversionSupport
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalInversionFactors
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleNegativeFamily
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalPositiveDiagramImage
+
+@[expose] public section
 
 /-! Coverage of the literal original middle inversion subgroup by its
 four original source parameters. Diagram-fixed functional-Levi generation
 and injectivity of the SAME original hom prove coverage. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -30,7 +35,7 @@ theorem rawHom_mem_middleInversion (m : ℕ)
   change rawHom (Field m) (middleRelativeWeyl m*g*(middleRelativeWeyl m)⁻¹) ∈
     Negative (Field m) at hn
   rw [map_mul,map_mul,map_inv,rawHom_middleRelativeWeyl] at hn
-  simpa only [blockWord,word_eq_canonicalWord] using hn
+  simpa only [blockWord,word_eq_canonicalWord] using! hn
 
 theorem exists_middle_parameters (m : ℕ)
     (g : Model CartanMatrix.F₄ (Field m))

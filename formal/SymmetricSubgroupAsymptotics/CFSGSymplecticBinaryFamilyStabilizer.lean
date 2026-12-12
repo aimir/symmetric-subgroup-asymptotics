@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGRootFamilyStabilizer
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryRootFamilyImages
-import SymmetricSubgroupAsymptotics.CFSGSymplecticNaturalVectorOrbit
-import SymmetricSubgroupAsymptotics.CFSGSymplecticPointRootLabels
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGRootFamilyStabilizer
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryRootFamilyImages
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticNaturalVectorOrbit
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticPointRootLabels
+
+@[expose] public section
 
 /-! The subgroup of actual projective symplectic automorphisms preserving
 the natural point-root family has index at most three in characteristic
 two. Stability is proved for the SAME original projective root labels. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix LinearAlgebra.Projectivization
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticTransvectionGeometry
@@ -38,7 +43,7 @@ theorem innerFamily_first_projectiveNaturalRootLine (r : ℕ) (hr : 0 < r) :
     intro h
     have he := congrFun h (Sum.inl 0)
     have hzero : (1 : K) = 0 := by
-      simpa only [v₀, Pi.single_eq_same, Pi.zero_apply] using he
+      simpa only [v₀, Pi.single_eq_same, Pi.zero_apply] using! he
     exact one_ne_zero hzero
   let q := QuotientGroup.mk' (Subgroup.center (elementaryRootGroup K (r + 1)))
   ext H

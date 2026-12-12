@@ -1,7 +1,11 @@
-import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Algebra.Field.Rat
-import Mathlib.Algebra.CharZero.Infinite
+module
+
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Algebra.Field.Rat
+public import Mathlib.Algebra.CharZero.Infinite
+
+@[expose] public section
 
 /-! Exact transport of matrix identities in ANY finite or infinite
 family of integer polynomial parameters. The premise is evaluation at

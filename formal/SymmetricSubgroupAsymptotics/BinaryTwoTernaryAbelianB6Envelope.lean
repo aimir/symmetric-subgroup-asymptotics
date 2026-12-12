@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.KovacsPraegerAbelianization
-import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailSource
+module
+
+public import SymmetricSubgroupAsymptotics.KovacsPraegerAbelianization
+public import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailSource
+
+@[expose] public section
 
 /-! The zero-twisted quotient branch: two actual binary coordinates and
 one actual ternary coordinate. The published KP input is the existing
 abelianization theorem, exposed explicitly; no project source bound is an
 input. Binary and ternary labels are counted jointly before the square. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -77,7 +82,7 @@ def b6Certificate (hKP : KovacsPraegerAbelianizationBound) :
     PreE7B6QuotientCertificate Q :=
   .fullSource 1 (4 / 3) (by norm_num) le_rfl (by
     intro b J
-    simpa only [one_mul] using
+    simpa only [one_mul] using!
       (permutation_envelope binary ternary joint hKP b J).trans
         (le_mul_of_one_le_left (by positivity : 0 ≤ (2 : ℝ) ^ ((4 / 3 : ℝ) * b))
           (by exact le_add_of_nonneg_right (Nat.cast_nonneg b : (0 : ℝ) ≤ (b : ℝ)) :

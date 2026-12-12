@@ -5,6 +5,7 @@ nontrivial normal subgroup saves that subgroup's full order in every
 actual chief series of the original group. No uniqueness condition is
 imposed on the original group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics
@@ -79,7 +80,7 @@ theorem actualChiefSeriesAbelianLength_add_monolithic_quotient_order_le
     (Subgroup.inclusion hEI) (Subgroup.inclusion_injective hEI)
   have hc0 : c ≠ 0 := by
     intro h
-    have hz : Nat.card I=0 := by simpa [h] using hc
+    have hz : Nat.card I=0 := by simpa [h] using! hc
     exact (Nat.card_pos (α := I)).ne' hz
   have hcard : ArithmeticFunction.cardFactors (Nat.card E) ≤
       ArithmeticFunction.cardFactors (Nat.card I) := by

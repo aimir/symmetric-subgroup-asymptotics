@@ -17,6 +17,7 @@ import Mathlib.Data.Fintype.Powerset
 displayed low rows; either opposite pair contains an actual larger binary
 subgroup. Finite joins and normalizer transport retain original points. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed4AtomRows
@@ -49,7 +50,7 @@ theorem joined_union (s t : Finset (Fin 4)) : joined s ⊔ joined t = joined (s 
 theorem join2_8 : rows 2 ⊔ rows 8 = rows 7 := by
   have h := congrArg (fun W : Subgroup Ambient =>
     MulAut.conj S8Seed4NormalizerRoots.normalizer • W) S8Seed4LowJoin2_4.join_eq
-  dsimp only at h
+  dsimp -failIfUnchanged only at h
   rw [Subgroup.smul_sup, S8Seed4LowNormalizer2.normalizer_image,
     S8Seed4LowNormalizer4.normalizer_image, S8Seed4LowNormalizer1.normalizer_image] at h
   exact h
@@ -57,10 +58,10 @@ theorem join2_8 : rows 2 ⊔ rows 8 = rows 7 := by
 theorem join6_8 : rows 6 ⊔ rows 8 = rows 5 := by
   have h := congrArg (fun W : Subgroup Ambient =>
     MulAut.conj S8Seed4NormalizerRoots.normalizer • W) S8Seed4LowJoin4_6.join_eq
-  dsimp only at h
+  dsimp -failIfUnchanged only at h
   rw [Subgroup.smul_sup, S8Seed4LowNormalizer4.normalizer_image,
     S8Seed4LowNormalizer6.normalizer_image, S8Seed4LowNormalizer3.normalizer_image] at h
-  simpa only [sup_comm] using h
+  simpa only [sup_comm] using! h
 
 theorem joined_pair01 : joined {0, 1} = rows 1 := by
   have h := joined_union {0} {1}

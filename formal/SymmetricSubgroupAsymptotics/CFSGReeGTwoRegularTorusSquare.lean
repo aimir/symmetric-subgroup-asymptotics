@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedTorusRegularity
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedTorusRegularity
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+
+@[expose] public section
 
 /-! A regular square parameter for the fixed Ree torus exists in every
 simple-family field. A generator has order q-1 greater than four, so
 its square is neither 1 nor -1. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoRegularTorusSquare

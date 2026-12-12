@@ -8,6 +8,8 @@ simple when nonabelian. In a nonsoluble source their actual ambient
 centralizer is trivial. No almost-simple classification is assumed. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical IsMulCommutative
 
@@ -53,7 +55,7 @@ theorem normal_centralizer_eq_bot_of_not_solvable
     (hrho : Representation.IsIrreducible rho) (hf : Function.Injective rho)
     (hd : (Module.finrank (ZMod 2) V).Prime)
     {p : ℕ} [Fact p.Prime] (hcard : Nat.card V - 1 = p)
-    (hns : ¬ IsSolvable G)
+    (hns : ¬ Group.IsSolvable G)
     (E : Subgroup G) [E.Normal] (hE : E ≠ ⊥) :
     Subgroup.centralizer (E : Set G) = ⊥ := by
   let D := Subgroup.centralizer (E : Set G)

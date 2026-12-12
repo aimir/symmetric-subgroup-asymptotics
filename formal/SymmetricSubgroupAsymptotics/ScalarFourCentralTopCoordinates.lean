@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.ActualCentralActiveRestrictionCount
 natural binary planes. The finite top may be C3 or S3; its selected cubic
 acts on every active plane by the same scalar. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

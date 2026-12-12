@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveRow72Polynomia
 /-! Shared physical four-triple charts for five actual natural-one rows.
 Only generator point images and two A4 generator words are checked. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FourTernaryNaturalOneOriginalFrames
 open Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.DegreeTwoTwelvePairFiniteCatalogue

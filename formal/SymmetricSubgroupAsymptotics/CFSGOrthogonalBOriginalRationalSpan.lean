@@ -15,6 +15,11 @@ open CFSGSerreSignedRootWeights CFSGSerreChevalleyInvolution
 open CFSGOrthogonalBOriginalRootCandidates CFSGOrthogonalBOriginalPositiveSourceProfile
 variable (r : ℕ)
 
+private theorem integralMap_coe (x : integralLattice (CartanMatrix.B r).transpose) :
+    ((integralMap (CartanMatrix.B r).transpose x :
+      integralLattice (CartanMatrix.B r).transpose) : RationalLie (CartanMatrix.B r).transpose) =
+      rationalMap (CartanMatrix.B r).transpose (x : RationalLie (CartanMatrix.B r).transpose) := rfl
+
 def span : Submodule ℚ (RationalLie (CartanMatrix.B r).transpose) :=
   Submodule.span ℚ (Set.range (fun j => (vector r j).val))
 
@@ -75,7 +80,10 @@ private theorem map_mem (x : RationalLie (CartanMatrix.B r).transpose) (hx : x �
     · obtain ⟨z, hz⟩ := CFSGOrthogonalBOriginalChevalleyPaths.map_root_swap r sgn j
       have he : rationalMap (CartanMatrix.B r).transpose (root r sgn j).val =
           (z : ℚ) • (root r (!sgn) j).val := by
-        simpa only [Int.cast_smul_eq_zsmul] using congrArg Subtype.val hz
+        have hh := congrArg (fun x : integralLattice (CartanMatrix.B r).transpose =>
+          (x : RationalLie (CartanMatrix.B r).transpose)) hz
+        rw [integralMap_coe,Submodule.coe_smul] at hh
+        simpa only [Int.cast_smul_eq_zsmul] using hh
       change rationalMap _ (root r sgn j).val ∈ _
       rw [he]
       exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨.inr (!sgn, j), rfl⟩)
@@ -88,7 +96,10 @@ private theorem negative_root_first (sgn : Bool) (i : Fin r) (j : RootIndex r) :
   obtain ⟨z, hz⟩ := CFSGOrthogonalBOriginalChevalleyPaths.map_root_swap r true j
   have he : rationalMap (CartanMatrix.B r).transpose (root r true j).val =
       (z : ℚ) • (root r false j).val := by
-    simpa only [Int.cast_smul_eq_zsmul, Bool.not_true] using congrArg Subtype.val hz
+    have hh := congrArg (fun x : integralLattice (CartanMatrix.B r).transpose =>
+      (x : RationalLie (CartanMatrix.B r).transpose)) hz
+    rw [integralMap_coe,Submodule.coe_smul] at hh
+    simpa only [Int.cast_smul_eq_zsmul,Bool.not_true] using hh
   have hpos : ⁅rootVector (CartanMatrix.B r).transpose (!sgn) i,
       rationalMap (CartanMatrix.B r).transpose (root r true j).val⁆ ∈ span r := by
     rw [he, lie_smul]

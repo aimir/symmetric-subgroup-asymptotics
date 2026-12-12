@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexNumerics
+
+@[expose] public section
 
 /-! The D cell has enough spare powers of q that even a centre bound
 by q squared suffices. Actual scalar recognition gives the stronger
 bound by q, so no new form calculation is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexScalarNumerics
 open CFSGOrthogonalDIndexNumerics
 
@@ -34,7 +39,7 @@ theorem scaled_index_square_lt_cell (q r t ell c : ℕ) (hq : 2 ≤ q) (hr : 4 �
     nlinarith
   have hm : 1 ≤ (q - 1) ^ 2 := Nat.one_le_pow _ _ (by omega)
   have hbound : q ^ 2 * X ^ 2 ≤ q ^ (3 * t) * (q - 1) ^ 2 := by
-    exact hp.trans (by simpa only [mul_one] using Nat.mul_le_mul_left (q ^ (3 * t)) hm)
+    exact hp.trans (by simpa only [mul_one] using! Nat.mul_le_mul_left (q ^ (3 * t)) hm)
   exact Nat.lt_of_mul_lt_mul_right ((hscaled.trans_lt hstrict).trans_le hbound)
 
 theorem index_square_lt_of_cell_lower (q r t ell c G : ℕ)

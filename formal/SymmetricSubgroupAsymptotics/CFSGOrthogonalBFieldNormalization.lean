@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBFieldGeometry
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBFieldGeometry
+
+@[expose] public section
 
 /-! Removing the proved global field component leaves actual linear
 representatives on every maximal original singular subspace. The
 normalization acts on the original points and planes and preserves their
 literal incidence and orthogonality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBFieldGeometry
 open CFSGOrthogonalBSerreMatrices CFSGPolarSubspacePoints CFSGSingularPlaneTriangle

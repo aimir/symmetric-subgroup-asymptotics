@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualMarkedWordPullback
 under the CURRENT fixed normal quotients. Its next original chain schedule
 is already fixed, so no new source-menu sum is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualFixedHistorySource

@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedOppositeGeneration
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveSylow
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPositiveSylow
-import SymmetricSubgroupAsymptotics.CFSGGoodSylowPrimeSurjective
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedOppositeGeneration
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveSylow
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPositiveSylow
+public import SymmetricSubgroupAsymptotics.CFSGGoodSylowPrimeSurjective
+
+@[expose] public section
 
 /-! Actual good-Sylow data for the full exceptional-fixed group, all m.
 Transport to the original derived-center quotient is conditional here
 on the literal full positive subgroup lying in the derived subgroup.
 This remaining condition is stated explicitly, including at m=0. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourFixedGoodSylow
@@ -22,7 +27,7 @@ private instance fixed_finite (m : ℕ) : Finite (originalModelFixed m) :=
 
 theorem fixed_goodSylowPrime (m : ℕ) : GoodSylowPrime (originalModelFixed m) 2 := by
   refine ⟨Nat.prime_two,fixedPositiveSylow m,oppositionFixed m,?_,?_⟩
-  · simpa only [fixedPositiveSylow_coe] using fixed_positive_normalizer_soluble m
+  · simpa only [fixedPositiveSylow_coe] using! fixed_positive_normalizer_soluble m
   · change Subgroup.closure
       (((fixedPositiveSylow m : Subgroup (originalModelFixed m)) : Set (originalModelFixed m)) ∪
         (fixedPositiveSylow m : Subgroup (originalModelFixed m)).map

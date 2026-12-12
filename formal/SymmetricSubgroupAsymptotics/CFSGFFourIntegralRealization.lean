@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourIntegralMatrices
-import SymmetricSubgroupAsymptotics.CFSGFFourSerreRepresentation
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixOperators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourIntegralMatrices
+public import SymmetricSubgroupAsymptotics.CFSGFFourSerreRepresentation
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixOperators
+
+@[expose] public section
 
 /-! Integral quadratic data for the ORIGINAL F4 Serre source. All four
 polynomial identities are checked on the actual folded matrices before
@@ -40,7 +44,7 @@ private theorem rational_quadratic (neg : Bool) (i : Fin 4) :
   · simpa only [integerRoot,integerGenerator,CFSGSerreSquareZeroMatrix.rootGenerator,
       integerSecond,if_true,map_integerF,map_negativeSecondZ] using negative_quadratic i
 
-private theorem integral_quadratic (neg : Bool) (i : Fin 4) :
+theorem integral_quadratic (neg : Bool) (i : Fin 4) :
     integerRoot neg i*integerRoot neg i=integerSecond neg i+integerSecond neg i ∧
       integerRoot neg i*integerSecond neg i=0 ∧ integerSecond neg i*integerRoot neg i=0 ∧
       integerSecond neg i*integerSecond neg i=0 := by

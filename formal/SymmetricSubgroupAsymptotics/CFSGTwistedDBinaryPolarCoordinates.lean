@@ -6,6 +6,7 @@ strings and replace the literal norm-plane coordinate by its proved
 trace-one pair. Their polar pairing is the native symplectic pairing.
 The quadratic form itself and its original isometry group are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators

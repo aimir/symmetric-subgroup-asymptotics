@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairKernelRadicalDerived
 Its same actual kernel and top orders fix the source size independently of
 any splitting or equality between the radical and derived intersection. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 variable {X : Type} [Finite X] {U : Subgroup (Equiv.Perm X)}

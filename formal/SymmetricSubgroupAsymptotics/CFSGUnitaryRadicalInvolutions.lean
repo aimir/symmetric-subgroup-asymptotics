@@ -7,6 +7,7 @@ vector parameter. Consequently a subgroup with trivial central
 intersection has a quadratically singular quotient image. Polar
 isotropy alone is not used to infer this stronger condition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -35,7 +36,7 @@ private theorem upperUnit_involution_dot_zero
     calc
       _ = (2 : K) * b := by ring
       _ = 0 := by rw [h2, zero_mul]
-  simpa only [hb, zero_add] using hz
+  simpa only [hb, zero_add] using! hz
 
 private theorem norm_zero_of_radicalRow_dot_zero
     {K I : Type*} [Field K] [Fintype I] [DecidableEq I]
@@ -63,7 +64,7 @@ theorem fixedRadical_involution_parameter_singular (q : CFSG.PrimePower) (t : â„
   have he : blockFixedMatrixHom q t g.val * blockFixedMatrixHom q t g.val = 1 := by
     have hh := congrArg (fun u : fixedRadical q t => blockFixedMatrixHom q t u.val) hg
     change blockFixedMatrixHom q t (g.val * g.val) = blockFixedMatrixHom q t 1 at hh
-    simpa only [map_mul, map_one] using hh
+    simpa only [map_mul, map_one] using! hh
   rw [hb] at he
   have hz := upperUnit_involution_dot_zero
     (firstRow q t (fixedRadicalParameterHom q t g).toAdd)

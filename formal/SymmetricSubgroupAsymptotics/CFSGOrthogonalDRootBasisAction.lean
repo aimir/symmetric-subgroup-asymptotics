@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreMatrices
-import SymmetricSubgroupAsymptotics.CFSGSymplecticRootBasisAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreMatrices
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticRootBasisAction
+
+@[expose] public section
 
 /-! The common chain-root basis actions are reused literally. The two
 fork products together isolate one original coordinate projection. -/

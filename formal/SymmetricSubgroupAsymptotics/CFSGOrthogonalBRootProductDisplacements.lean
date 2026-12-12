@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGSquareZeroRootProducts
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIntrinsicRootLines
-import SymmetricSubgroupAsymptotics.CFSGMatrixConjugateDisplacement
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSquareZeroRootProducts
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIntrinsicRootLines
+public import SymmetricSubgroupAsymptotics.CFSGMatrixConjugateDisplacement
+
+@[expose] public section
 
 /-! Intrinsic commuting/root-product tests constrain the SAME original
 natural displacements. In odd characteristic, two commuting long roots
 whose product is a long root have zero mixed displacement product.
 This does not yet assert the converse polar-line adjacency theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBIntrinsicLongRoots
@@ -40,7 +45,7 @@ theorem commuting_longRoot_product_mixed_zero (h2 : (2 : K) ≠ 0) (s : ℕ)
     exact he.symm.trans (longRoot_displacement_squareZero h2 s (x * y) hxy)
   have hscalar : (2 : K) •
       (((x.val : Mat K (s + 3)) - 1) * ((y.val : Mat K (s + 3)) - 1)) = 0 := by
-    simpa only [two_smul, two_nsmul] using hzero
+    simpa only [two_smul, two_nsmul] using! hzero
   exact (smul_eq_zero.mp hscalar).resolve_left h2
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBIntrinsicLongRoots

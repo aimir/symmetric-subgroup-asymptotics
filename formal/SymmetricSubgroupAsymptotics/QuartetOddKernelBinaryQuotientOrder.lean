@@ -9,6 +9,9 @@ nonzero odd local kernel has order at most 128. The fixed-free original
 translation kernel is killed first; the same quotient factors through the
 actual linear image, whose full ambient binary part has order 128. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.QuartetOddKernelBinaryQuotientOrder
 open BinaryPlanePermutationAffineEquiv BinaryPlaneWreathIrreducible
@@ -38,12 +41,12 @@ open BinaryPlaneWreathActualOddKernel
     apply hj
     have hz := fixedFree C hlocal (j a) (fun o => by
       rw [←Representation.IntertwiningMap.isIntertwining _ _ j (o : C) a,ha o])
-    simpa only [map_zero] using hz
+    simpa only [map_zero] using! hz
   obtain ⟨f,hf,_⟩ := E.binary_quotient_factors_top pi hpi A O
     (cube_eq_one C) hfixed N hQ
   have hd : Nat.card (G ⧸ N)∣2^7*3^5 := by
     rw [←frame_card]
-    exact (Subgroup.card_dvd_of_surjective f hf).trans C.card_subgroup_dvd_card
+    exact (Subgroup.card_dvd_of_surjective (f := f) hf).trans C.card_subgroup_dvd_card
   obtain ⟨n,hn⟩ := hQ.exists_card_eq
   have hc : Nat.Coprime (Nat.card (G ⧸ N)) (3^5) := by
     rw [hn]

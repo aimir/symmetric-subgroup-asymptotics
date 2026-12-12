@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePairCollecting
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePairCollecting
+
+@[expose] public section
 
 /-! Actual conjugation of a positive A2 pair by any original Weyl word.
 The same integral unit commutator coefficient works in every ring, so
@@ -24,7 +28,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
 local notation "D" => realizationData A hs hp b₀ s₀
-private abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
+abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
 
 open CFSGNormTwoCoordinatePositivePairCollecting
 

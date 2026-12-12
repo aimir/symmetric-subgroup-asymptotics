@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryWidthAsymptotics
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryWidthAsymptotics
+
+@[expose] public section
 
 /-! Subquadratic growth of a numerical exponent proposed for the binary
 wide menu. Its five summands correspond to two cumulative-width factors,
@@ -7,6 +11,7 @@ term. This module proves only their asymptotics. It does not assert that
 any actual action, normal-subgroup, frame, cut or cohomology menu has this
 mass, and it assumes no such counting statement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped Topology

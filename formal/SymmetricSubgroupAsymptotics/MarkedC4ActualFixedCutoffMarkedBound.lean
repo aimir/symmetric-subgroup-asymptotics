@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ConstructedFixedCutoffReduction
 history bound and ordinary odd subgroup estimate are composed with the
 proved relative nilpotent and physical product reductions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualFixedCutoffMarkedBound

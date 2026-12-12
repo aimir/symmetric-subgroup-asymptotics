@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.FusionFiniteMenu
-import SymmetricSubgroupAsymptotics.FusionCold
-import SymmetricSubgroupAsymptotics.FusionHot
-import SymmetricSubgroupAsymptotics.FusionZeroWidth
-import SymmetricSubgroupAsymptotics.FusionShiftedMenu
+module
+
+public import SymmetricSubgroupAsymptotics.FusionFiniteMenu
+public import SymmetricSubgroupAsymptotics.FusionCold
+public import SymmetricSubgroupAsymptotics.FusionHot
+public import SymmetricSubgroupAsymptotics.FusionZeroWidth
+public import SymmetricSubgroupAsymptotics.FusionShiftedMenu
+
+@[expose] public section
 
 /-!
 # Physical original-weight fusion installed in the numerical kernels
@@ -15,6 +19,7 @@ contribution, by all positive moments. Original action divisors are kept.
 set_option autoImplicit false
 noncomputable section
 open scoped BigOperators Classical
+attribute [local instance] Fintype.ofFinite
 
 namespace SymmetricSubgroupAsymptotics
 

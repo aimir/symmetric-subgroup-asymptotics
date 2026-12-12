@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryPlaneRankOneOddGenerator
 /-! The exact F4 chart for the actual regular Klein lift and the actual
 rank-one odd generator. Full-normalizer elements may remain semilinear. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneAlternatingScalarGauge

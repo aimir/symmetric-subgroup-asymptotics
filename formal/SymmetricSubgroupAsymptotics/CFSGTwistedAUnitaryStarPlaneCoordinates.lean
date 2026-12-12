@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarPoints
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryIntrinsicRootStars
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarPoints
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryIntrinsicRootStars
+
+@[expose] public section
 
 /-! All literal points of the first singular two-plane, together with
 an exact binding to the ORIGINAL projective point-root labels. These
 are the same point and subgroup carriers used by the faithful Aut action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -30,7 +35,7 @@ def starPlane (q : CFSG.PrimePower) (s : ℕ) :
 
 theorem starPlane_finrank (q : CFSG.PrimePower) (s : ℕ) :
     Module.finrank (q.Extension 2) (starPlane q s) = 2 := by
-  simpa only [starPlane, Module.finrank_fintype_fun_eq_card, Fintype.card_fin] using
+  simpa only [starPlane, Module.finrank_fintype_fun_eq_card, Fintype.card_fin] using!
     LinearMap.finrank_range_of_inj (f := starVectorLinear q s) (starVector_injective q s)
 
 theorem starPlane_pair_zero (q : CFSG.PrimePower) (s : ℕ)

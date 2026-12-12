@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGExceptionalOddFieldPowers
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalOddFieldPowers
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
+
+@[expose] public section
 
 /-! Exact arithmetic of the two powers in the ORIGINAL ReeG2 twist.
 The first pinned G2 node uses alpha=t^(3^(m+1)), the other beta=t^(3^m).

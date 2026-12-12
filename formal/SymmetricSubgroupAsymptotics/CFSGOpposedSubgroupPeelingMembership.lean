@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOpposedSubgroupPeelingChain
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOpposedSubgroupPeelingChain
+
+@[expose] public section
 
 /-! A block belongs to a recursive residual if every actual inverse
 suffix conjugate of that block is positive. The suffix is a group value,
 not an action-class representative. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOpposedSubgroupPeelingMembership
@@ -22,7 +27,7 @@ theorem le_residual_of_inverse_suffixes (U S : Subgroup G) (w : ℕ → G) (n : 
   induction n generalizing S with
   | zero =>
     intro x hx
-    simpa only [inverseSuffix,one_mul,inv_one,mul_one] using hpos x hx 0 le_rfl
+    simpa only [inverseSuffix,one_mul,inv_one,mul_one] using! hpos x hx 0 le_rfl
   | succ n ih =>
     have hnext : S.map (MulAut.conj ((w n)⁻¹)).toMonoidHom ≤ residual U w n := by
       apply ih
@@ -35,7 +40,7 @@ theorem le_residual_of_inverse_suffixes (U S : Subgroup G) (w : ℕ → G) (n : 
       convert h using 1 <;> group
     intro x hx
     refine ⟨?_,?_⟩
-    · simpa only [inverseSuffix,one_mul,inv_one,mul_one] using
+    · simpa only [inverseSuffix,one_mul,inv_one,mul_one] using!
         hpos x hx 0 (Nat.zero_le (n+1))
     · refine ⟨(w n)⁻¹*x*w n,?_,?_⟩
       · apply hnext

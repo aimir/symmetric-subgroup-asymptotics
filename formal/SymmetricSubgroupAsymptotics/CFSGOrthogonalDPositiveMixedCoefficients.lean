@@ -7,6 +7,7 @@ positive raising/lowering tables. No row certificate is assumed. -/
 set_option autoImplicit false
 noncomputable section
 open scoped BigOperators
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDPositiveMixedCoefficients
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDUniformPositiveProfile
 open CFSGOrthogonalDUniformPositiveTables CFSGOrthogonalDUniformCorootWeights

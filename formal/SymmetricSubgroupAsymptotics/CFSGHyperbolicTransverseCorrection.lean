@@ -1,11 +1,16 @@
-import Mathlib.LinearAlgebra.BilinearForm.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.LinearAlgebra.BilinearForm.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Explicit correction into the complement of a hyperbolic vector.
 No Witt extension or group recognition is used: subtracting a multiple
 of a singular vector preserves the form on its orthogonal space. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHyperbolicTransverseCorrection
 variable {K V W : Type*} [Field K] [AddCommGroup V] [Module K V]
@@ -41,7 +46,7 @@ theorem correction_injective (B : LinearMap.BilinForm K V) (e w : V)
     Function.Injective (correction B e w j) := by
   intro z z' hz
   have h := congrArg π hz
-  simpa only [correction_leftInverse B e w j π hj he] using h
+  simpa only [correction_leftInverse B e w j π hj he] using! h
 
 theorem correction_orthogonal_to (B : LinearMap.BilinForm K V) (e w u : V)
     (j : W →ₗ[K] V) (hue : B u e = 0) (huj : ∀ z, B u (j z) = 0) (z : W) :

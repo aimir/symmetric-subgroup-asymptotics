@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAIntervalFiniteSpan
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalRealization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAIntervalFiniteSpan
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalRealization
+
+@[expose] public section
 
 /-! The actual rational natural image of every original interval vector.
 The coefficient of a negative right-nested interval is an explicit unit
@@ -8,6 +12,7 @@ set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
 
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAIntervalSource
 open CFSG.Models.Chevalley CFSGSerreDividedPowers CFSGTwistedANaturalMatrices
 open CFSGTwistedAIntervalBrackets
@@ -73,7 +78,7 @@ theorem natural_interval_positive (r start n : ℕ) (hn : 0 < n) (hend : start +
       have hv := congrArg (fun i : Fin (r + 1) => i.val) hh
       dsimp only at hv
       omega
-    simpa only [positive] using
+    simpa only [positive,Fin.castSucc_mk,Fin.succ_mk] using
       matrixUnit_chain_lie (⟨start, by omega⟩ : Fin (r + 1))
         ⟨start + 1, by omega⟩ ⟨start + (n + 2), by omega⟩ hne (1 : ℚ)
 
@@ -103,7 +108,8 @@ theorem natural_interval_negative (r start n : ℕ) (hn : 0 < n) (hend : start +
     have hs : (-1 : ℚ) ^ (n + 2 - 1) = -((-1 : ℚ) ^ n) := by
       rw [show n + 2 - 1 = n + 1 by omega, pow_succ, mul_neg_one]
     rw [hs, matrixUnit_neg]
-    simpa only [negative, positive, Matrix.transpose_single] using
+    simpa only [negative,positive,Matrix.transpose_single,Fin.castSucc_mk,Fin.succ_mk,
+      Nat.add_sub_cancel] using
       matrixUnit_reverse_lie (⟨start, by omega⟩ : Fin (r + 1))
         ⟨start + 1, by omega⟩ ⟨start + (n + 2), by omega⟩ hne ((-1 : ℚ) ^ n)
 

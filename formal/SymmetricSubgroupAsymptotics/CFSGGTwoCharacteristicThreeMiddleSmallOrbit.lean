@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleSubgroupClassifier
-import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleCentralPlane
-import SymmetricSubgroupAsymptotics.NormalSubgroupOrbitFixed
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleSubgroupClassifier
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleCentralPlane
+public import SymmetricSubgroupAsymptotics.NormalSubgroupOrbitFixed
+
+@[expose] public section
 
 /-! A genuinely small moved orbit is fixed pointwise by the exchanged
 short central element. Normality of the actual horizontal plane upgrades
 its inclusion in one stabilizer to fixedness on the entire source orbit. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleSmallOrbit

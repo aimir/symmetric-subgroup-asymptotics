@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticFirstPairTailEquiv
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticFirstPairTailEquiv
+
+@[expose] public section
 
 /-! The SAME actual first-hyperbolic-pair stabilizer supplies a
 literal copy of the smaller elementary symplectic group. Its action on
 vectors extended by zero is exactly the smaller natural matrix action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

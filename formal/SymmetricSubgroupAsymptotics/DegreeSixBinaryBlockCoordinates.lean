@@ -1,6 +1,10 @@
-import Mathlib.GroupTheory.Perm.Fin
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Fin.VecNotation
+module
+
+public import Mathlib.GroupTheory.Perm.Fin
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.Fin.VecNotation
+
+@[expose] public section
 
 /-!
 # Three cyclically permuted binary coordinates
@@ -12,6 +16,7 @@ counting argument.  Every statement is closed and decided by evaluation.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace SymmetricSubgroupAsymptotics
 

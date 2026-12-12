@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryPhysicalPairEnvelope
-import SymmetricSubgroupAsymptotics.FusionKernelAssembly
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPhysicalPairEnvelope
+public import SymmetricSubgroupAsymptotics.FusionKernelAssembly
+
+@[expose] public section
 
 /-! Canonical numerical parameters of one fixed physical pair certificate.
 The original cover and cut determine the moment degree. The actual physical
@@ -8,6 +12,7 @@ These choices install the proved envelope in the existing local factor;
 the translation and first-cohomology constant stays outside the moment.
 No all-axis selection, physical owner coverage or global sum is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

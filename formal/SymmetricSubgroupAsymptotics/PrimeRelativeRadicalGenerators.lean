@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalPresentation
-import Mathlib.Algebra.Group.Hom.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalPresentation
+public import Mathlib.Algebra.Group.Hom.Basic
+
+@[expose] public section
 
 /-! Generator reduction for the actual invariant-character radical.
 The p-th powers of an actual generating family suffice only after the

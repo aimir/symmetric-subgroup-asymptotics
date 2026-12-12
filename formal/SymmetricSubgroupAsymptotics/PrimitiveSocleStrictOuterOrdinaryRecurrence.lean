@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleIsotypicOrdinaryCompression
-import SymmetricSubgroupAsymptotics.SimpleLeastIndexStrictOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.CFSGNonaffineCoarseComposition
-import SymmetricSubgroupAsymptotics.FiniteGroupPrimeMultiplicityGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleIsotypicOrdinaryCompression
+public import SymmetricSubgroupAsymptotics.SimpleLeastIndexStrictOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.CFSGNonaffineCoarseComposition
+public import SymmetricSubgroupAsymptotics.FiniteGroupPrimeMultiplicityGenerators
+
+@[expose] public section
 
 /-! An independent ordinary recurrence retaining the ACTUAL primitive
 socle quotient and its outer-wreath embedding. The genuine simple rank
@@ -9,6 +13,7 @@ is bounded only through a strictly-smaller faithful TRANSITIVE coset
 action. Almost-simple minimum-degree actions are not included by that
 strict step; no global permutation theorem or simple2generation is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleStrictOuterOrdinaryRecurrence
 open PrimitiveSocleRawStructure TraceyStrictlySmallerTransitiveActions
@@ -23,7 +28,7 @@ theorem quotient_card_dvd_outer_wreath :
       Nat.card (Outer D.Simple)^D.factorCount * D.factorCount.factorial := by
   have hh := Subgroup.card_dvd_of_injective D.quotientEmbedding D.quotientEmbedding_injective
   simpa only [OuterWreathPermutationCompression.Wreath,PermutationalWreathProduct.natCard_eq,
-    Nat.card_fin,Nat.card_perm] using hh
+    Nat.card_fin,Nat.card_perm] using! hh
 
 theorem quotient_genRank_le_outer_multiplicity :
     MarkedC4.genRank (G ⧸ finiteGroupSocle G) ≤
@@ -60,7 +65,7 @@ theorem genRank_le_strict_simple_add_outer_multiplicity (n ell : ℕ)
         ArithmeticFunction.cardFactors D.factorCount.factorial := by
   have hh := (genRank_le_strict_simple_add_actual_quotient D n ell hbelow hell hlt).trans
     (Nat.add_le_add_left (quotient_genRank_le_outer_multiplicity D) _)
-  simpa only [Nat.add_assoc] using hh
+  simpa only [Nat.add_assoc] using! hh
 
 theorem exists_generating_finset (n ell : ℕ)
     (hbelow : SmallerTransitiveRankBound n) (hell : LeastProperIndex D.Simple ell)

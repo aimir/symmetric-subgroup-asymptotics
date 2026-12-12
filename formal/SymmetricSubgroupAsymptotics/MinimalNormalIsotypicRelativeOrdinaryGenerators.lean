@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.MinimalNormalInternalFactorOrdinaryGenerators
-import Mathlib.Algebra.Group.Pi.Lemmas
+module
+
+public import SymmetricSubgroupAsymptotics.MinimalNormalInternalFactorOrdinaryGenerators
+public import Mathlib.Algebra.Group.Pi.Lemmas
+
+@[expose] public section
 
 /-! Genuine ordinary relative generation from one supported coordinate
 of an ACTUAL minimal normal subgroup. The chart, selected coordinate,
@@ -8,6 +12,7 @@ retained. Conjugate closure is proved from minimality; internal normality
 supplies the normalizer condition needed for ordinary sharing. No bound
 on the genuine rank of the coordinate group is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MinimalNormalIsotypicRelativeOrdinaryGenerators
@@ -28,7 +33,7 @@ theorem axisMap_injective : Function.Injective (axisMap E e i) := by
   intro x y hxy
   have hh := congrArg (fun z : E => e z i) hxy
   simpa only [axisMap,MonoidHom.comp_apply,MulEquiv.coe_toMonoidHom,
-    MulEquiv.apply_symm_apply,MonoidHom.mulSingle_apply,Pi.mulSingle_eq_same] using hh
+    MulEquiv.apply_symm_apply,MonoidHom.mulSingle_apply,Pi.mulSingle_eq_same] using! hh
 
 /-- Support on the chosen actual coordinate, with all other coordinates1. -/
 theorem axisMap_coordinates (t : T) :

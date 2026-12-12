@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimeGridSymmetricChains
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeGridSymmetricChains
+public import Mathlib.Data.Nat.Choose.Sum
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Fintype.BigOperators
+
+@[expose] public section
 
 /-! Actual Boolean coset grids have the exact binomial rank distribution.
 The weighted identity is used in replacing uniform chains by Boolean ones. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics
@@ -26,7 +31,7 @@ theorem binaryGrid_rank_sum (n t : ℕ) :
     | zero =>
       simp only [Nat.add_eq_zero_iff,Nat.one_ne_zero,false_and,if_false,
         Finset.sum_const_zero,Nat.add_zero,Nat.choose_zero_right]
-      simpa only [Nat.choose_zero_right] using ih 0
+      simpa only [Nat.choose_zero_right] using! ih 0
     | succ t =>
       have he (x : PrimeCosetGrid 2 n) :
           (1+primeGridRank 2 n x=t+1) ↔ (primeGridRank 2 n x=t) := by omega

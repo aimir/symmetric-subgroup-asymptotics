@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.FiniteQuotientInvariantCertificates
-import SymmetricSubgroupAsymptotics.FiniteQuotientDerivedIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteQuotientInvariantCertificates
+public import SymmetricSubgroupAsymptotics.FiniteQuotientDerivedIntersection
+
+@[expose] public section
 
 /-! Exact quotient invariants from finite tests on original elements.
 Center masks test the original generating tuple. The derived cardinality
 uses the literal intersection N ∩ G', including normals outside G'. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 

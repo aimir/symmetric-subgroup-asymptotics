@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.QuaternaryBinaryMatrixEmbedding
-import Mathlib.LinearAlgebra.SymplecticGroup
-import Mathlib.Algebra.CharP.Two
+module
+
+public import SymmetricSubgroupAsymptotics.QuaternaryBinaryMatrixEmbedding
+public import Mathlib.LinearAlgebra.SymplecticGroup
+public import Mathlib.Algebra.CharP.Two
+
+@[expose] public section
 
 /-! The literal F4 unitary group embeds faithfully into the standard
 binary symplectic group by scalar restriction in (1,omega). The proof
 is uniform in the actual finite coordinate type. No group order,
 splitting, natural-group recognition, or model embedding is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.QuaternaryUnitarySymplecticEmbedding
 open QuaternaryBinaryMatrixEmbedding
@@ -71,10 +76,10 @@ theorem symplectic_of_unitary (A : Matrix I I K) (hA : adjoint I A*A=1) :
     rw [←map_mul,hA,map_one]
   rw [adjoint_binary] at hh
   have hJ : Matrix.J I B*Matrix.J I B=1 := by
-    simpa only [binary_matrix_neg] using Matrix.J_squared I B
+    simpa only [binary_matrix_neg] using! Matrix.J_squared I B
   apply _root_.SymplecticGroup.mem_iff'.mpr
   have he := congrArg (fun M : Matrix (I⊕I) (I⊕I) B => Matrix.J I B*M) hh
-  simpa only [←Matrix.mul_assoc,hJ,Matrix.one_mul,Matrix.mul_one] using he
+  simpa only [←Matrix.mul_assoc,hJ,Matrix.one_mul,Matrix.mul_one] using! he
 
 /-- The ACTUAL unitary subgroup of the displayed matrix-unit group. -/
 def unitary : Subgroup (Matrix I I K)ˣ where

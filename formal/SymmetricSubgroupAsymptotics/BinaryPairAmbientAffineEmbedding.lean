@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.LinearSemidirectProperNormalF
 nonsplit extensions and all actual offsets. The ambient vector space is
 used only as coordinates; it is not asserted to be the original kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 open SemidirectProduct

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBHighestRootScaling
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUpperShearForm
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBHighestRootScaling
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUpperShearForm
+
+@[expose] public section
 
 /-! Faithful original highest-root parameters and their exact upper
 shear coordinates, including the unchanged B middle coordinate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotent
@@ -21,10 +26,10 @@ theorem highestRoot_injective (h2 : (2 : K) ≠ 0) (s : ℕ) :
   intro a b hab
   have he := congrArg (fun u : elementaryRootGroup K (s + 3) =>
     (u.val : Mat K (s + 3)) (pos (s + 3) 0) (neg (s + 3) (secondIndex s))) hab
-  dsimp only at he
+  dsimp -failIfUnchanged only at he
   rw [highestRoot_val h2, highestRoot_val h2] at he
   simpa [pos, neg, secondIndex, Fin.ext_iff, Matrix.one_apply, Matrix.single_apply,
-    Matrix.smul_apply, smul_eq_mul] using he
+    Matrix.smul_apply, smul_eq_mul] using! he
 
 theorem highestRoot_eq_upperShear (h2 : (2 : K) ≠ 0) (s : ℕ) (a : K) :
     ((highestRoot (K := K) s a).val : Mat K (s + 3)) =

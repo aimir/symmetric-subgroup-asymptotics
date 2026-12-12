@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.OriginalNonaffineBlockSocleOrdinaryCost
-import SymmetricSubgroupAsymptotics.PrimitiveSocleOuterMultiplicityDegreeBounds
-import SymmetricSubgroupAsymptotics.NonaffineLocalLargeDegreeOrdinaryAggregate
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexPacketOrTitsSporadic
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalNonaffineBlockSocleOrdinaryCost
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleOuterMultiplicityDegreeBounds
+public import SymmetricSubgroupAsymptotics.NonaffineLocalLargeDegreeOrdinaryAggregate
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexPacketOrTitsSporadic
+
+@[expose] public section
 
 /-! Original nonaffine imprimitive coarse induction for every LOCAL fibre
 of degree>=1024 and every actual top. Full-socle compression, same-trace
@@ -9,6 +13,7 @@ outer cost and both inherited transitive actions remain literal. CFSG
 fills actual alternating/Lie packets internally; only exact Tits/sporadic
 factor witnesses survive. No global Tracey/MN or simple2gen is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalNonaffineLargeFibreOrdinaryStep
 open PrimitiveSocleRawStructure TraceyStrictlySmallerTransitiveActions
@@ -75,7 +80,7 @@ theorem genRank_le_ceiling_of_actual_packet (i : block.Points)
       have hBlinear : (B : ℝ) ≤ 3+2*L := by linarith only [hlinear,hL]
       exact hone.trans (one_factor_cost_le r t ell hr ht hell2 hellr
         (by omega : r ≤ ell^2) B hB0 hBlinear)
-  have hproduct : r*t = n := by simpa only [Nat.card_fin] using block.degree_product
+  have hproduct : r*t = n := by simpa only [Nat.card_fin] using! block.degree_product
   have hproductR : (r : ℝ)*(t : ℝ) = (n : ℝ) := by exact_mod_cast hproduct
   simp only [hproductR] at hreal
   have hh := hreal.trans (Nat.le_ceil ((n : ℝ)/Real.sqrt (Real.logb 2 (n : ℝ))))

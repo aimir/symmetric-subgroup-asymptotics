@@ -12,6 +12,7 @@ proper section.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -220,7 +221,7 @@ theorem degreeThreeFourBlockTwoSignBottomWreathMap_injective_of_topKernel_eq_bot
   apply hsplit
   apply DegreeSixS3Wreath.semidirectEquiv.symm.injective
   simpa only [degreeThreeFourBlockTwoSignBottomWreathMap,
-    MonoidHom.comp_apply, MulEquiv.apply_symm_apply] using hxy
+    MonoidHom.comp_apply, MulEquiv.apply_symm_apply] using! hxy
 
 /-- Central order-two axis transported back to the original group. -/
 noncomputable def degreeThreeFourBlockTwoSignBottomWreathCentralAxis

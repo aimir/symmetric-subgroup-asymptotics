@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCata
 coordinate kernel. This is the full-product route, not the row182 graph
 route. Primitive-component and simple-core/top receipts remain separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.Row269OriginalBlockFrame

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalFork
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryElements
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalFork
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryElements
+
+@[expose] public section
 
 /-! The two terminal natural D root directions commute in every sign,
 already in genuine rank two. This coordinate proof avoids the rank-four
 guard on the existing abstract Cartan-relation commutation theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDTerminalRootCommutation

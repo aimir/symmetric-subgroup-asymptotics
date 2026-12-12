@@ -6,6 +6,7 @@ uses the actual point stabilizer and its prime-index cover, without any
 classification of permutation groups. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -17,7 +18,7 @@ theorem primitive_pGroup_degree {G X : Type} [Group G] [Finite G]
     (MulAction.IsPreprimitive.isCoatom_stabilizer_of_isPreprimitive (G := G) x).covBy_top
   have h := pGroup_subgroupCover_relIndex hG (MulAction.stabilizer G x) ⊤ hc
   simpa only [Subgroup.relIndex_top_right,
-    MulAction.index_stabilizer_of_transitive G x] using h
+    MulAction.index_stabilizer_of_transitive G x] using! h
 
 theorem primitive_eight_not_binary {G X : Type} [Group G] [Finite G]
     [MulAction G X] [MulAction.IsPreprimitive G X] [Finite X]

@@ -5,6 +5,7 @@ import Mathlib.Tactic.FinCases
 dimension. The operator may be the automorphism or its difference from
 the identity; only literal commutation is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -43,13 +44,13 @@ theorem card_le_of_basis_strings [Finite V] [Finite I]
     intro l
     change a.val (b l) = a'.val (b l)
     by_cases hl0 : l = idx 0
-    · simpa only [hl0] using h0
+    · simpa only [hl0] using! h0
     by_cases hl1 : l = idx 1
-    · simpa only [hl1] using h1
+    · simpa only [hl1] using! h1
     by_cases hl2 : l = idx 2
-    · simpa only [hl2] using h2
+    · simpa only [hl2] using! h2
     by_cases hl3 : l = idx 3
-    · simpa only [hl3] using h3
+    · simpa only [hl3] using! h3
     exact congrArg (fun z : (U × U) × (J → V) => z.2 ⟨l, hl0, hl1, hl2, hl3⟩) haa
   letI : Fintype I := Fintype.ofFinite I
   letI : Fintype V := Fintype.ofFinite V
@@ -58,8 +59,8 @@ theorem card_le_of_basis_strings [Finite V] [Finite I]
     simp [Fintype.card_subtype_compl]
   have hJ : Nat.card J = Nat.card I - 4 := by
     let f : J ≃ ↥(({idx 0, idx 1, idx 2, idx 3} : Finset I)ᶜ) := {
-      toFun := fun l => ⟨l.val, by simpa using l.property⟩
-      invFun := fun l => ⟨l.val, by simpa using l.property⟩
+      toFun := fun l => ⟨l.val, by simpa using! l.property⟩
+      invFun := fun l => ⟨l.val, by simpa using! l.property⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
     have ht : ({idx 0, idx 1, idx 2, idx 3} : Finset I).card = 4 := by
@@ -95,7 +96,7 @@ theorem card_le_of_independent_strings [Finite V]
   have hc := card_le_of_basis_strings b e T idx hinj (by rw [h0, h1]) (by rw [h2, h3]) hcomm
   letI : Fintype B := Fintype.ofFinite B
   have hd : Module.finrank K V = Nat.card B := by
-    simpa only [Nat.card_eq_fintype_card] using Module.finrank_eq_card_basis b
-  simpa only [hd] using hc
+    simpa only [Nat.card_eq_fintype_card] using! Module.finrank_eq_card_basis b
+  simpa only [hd] using! hc
 
 end SymmetricSubgroupAsymptotics.LinearCentralizerTwoStringEvaluation

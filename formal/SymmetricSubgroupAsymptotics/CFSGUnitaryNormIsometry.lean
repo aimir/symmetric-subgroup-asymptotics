@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryHermitianPolynomial
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectivePointIndex
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalMiddle
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryHermitianPolynomial
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectivePointIndex
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalMiddle
+
+@[expose] public section
 
 /-! The polynomial's zero condition is the actual signed-form condition,
 and every literal defining-fixed first column satisfies it. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

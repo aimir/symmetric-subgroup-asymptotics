@@ -10,6 +10,7 @@ intersection theorem; characteristic two uses surjectivity of squaring.
 No quadratic-extension classification or norm-surjectivity premise is
 assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteFieldBinaryNormSurjectivity
@@ -30,7 +31,7 @@ theorem exists_diagonal_norm (D δ : K) (hD : D≠0) (hchar : ringChar K≠2) :
     (FiniteField.odd_card_of_char_ne_two hchar)
   refine ⟨u,v,?_⟩
   have he : u^2-4*δ+(-D)*v^2=0 := by simpa only
-    [f, g, eval_sub, eval_pow, eval_X, eval_C, eval_mul] using h
+    [f, g, eval_sub, eval_pow, eval_X, eval_C, eval_mul] using! h
   linear_combination he
 
 theorem exists_norm (t δ : K) (ht : t^2≠4) :
@@ -38,12 +39,12 @@ theorem exists_norm (t δ : K) (ht : t^2≠4) :
   by_cases hchar : ringChar K=2
   · obtain ⟨a,ha⟩ := FiniteField.isSquare_of_char_two hchar δ
     refine ⟨a,0,?_⟩
-    simpa only [mul_zero, add_zero, zero_pow (by decide : (2:ℕ)≠0), pow_two] using ha.symm
+    simpa only [mul_zero, add_zero, zero_pow (by decide : (2:ℕ)≠0), pow_two] using! ha.symm
   · have hD : t^2-4≠0 := sub_ne_zero.mpr ht
     obtain ⟨u,v,he⟩ := exists_diagonal_norm (t^2-4) δ hD hchar
     have h2 : (2:K)≠0 := Ring.two_ne_zero hchar
     have h4 : (4:K)≠0 := by
-      simpa only [show (4:K)=2*2 by ring] using mul_ne_zero h2 h2
+      simpa only [show (4:K)=2*2 by ring] using! mul_ne_zero h2 h2
     refine ⟨(u-t*v)/2,v,?_⟩
     apply mul_left_cancel₀ h4
     calc

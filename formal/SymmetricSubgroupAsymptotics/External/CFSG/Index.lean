@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.Sporadic
-import Mathlib.GroupTheory.SpecificGroups.Alternating
+module
+
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.Sporadic
+public import Mathlib.GroupTheory.SpecificGroups.Alternating
+
+@[expose] public section
 
 namespace CFSG
 

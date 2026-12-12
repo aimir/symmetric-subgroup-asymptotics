@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryS16UnrecordedOrbitCell
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16UnrecordedOrbitCell
+
+@[expose] public section
 
 /-!
 # Recovering an unrecorded cyclic-four S16 source orbit
@@ -14,6 +18,7 @@ unrecorded-orbit recovery theorem.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 open scoped Classical
@@ -54,7 +59,7 @@ theorem cyclicFour_sourceOrbit_is_targetOrbit
   have hfull : OrbitProfileFullOn mixtureAction
       (BinaryS16FusionNaturalPointChart.pointChart H hH)
       (targetSubgroup C A) := by
-    simpa only [H,hH,targetSubgroup] using targetSubgroup_full C A
+    simpa only [H,hH,targetSubgroup] using! targetSubgroup_full C A
   let j : Fin ((BinaryS16JointOrbitData.data H hH).multiplicity o) :=
     ⟨0,by simp⟩
   let q : Occurrence H hH := ⟨o,j⟩
@@ -113,7 +118,7 @@ theorem carrier8_profile_not_unrecorded
       OrbitCertificate.carrier8 W hpoint R)
     (hunrecorded : recordAt (subgroup C A) (residualSector C A) o = none) :
     False := by
-  simpa [recordAt,recordOfCertificate,hp] using hunrecorded
+  simpa [recordAt,recordOfCertificate,hp] using! hunrecorded
 
 /-- A degree-sixteen carrier profile cannot have an absent mixed-table
 record. -/
@@ -127,7 +132,7 @@ theorem carrier16_profile_not_unrecorded
       OrbitCertificate.carrier16 W hpoint R)
     (hunrecorded : recordAt (subgroup C A) (residualSector C A) o = none) :
     False := by
-  simpa [recordAt,recordOfCertificate,hp] using hunrecorded
+  simpa [recordAt,recordOfCertificate,hp] using! hunrecorded
 
 end SymmetricSubgroupAsymptotics.BinaryS16UnrecordedCyclicFourRecovery
 

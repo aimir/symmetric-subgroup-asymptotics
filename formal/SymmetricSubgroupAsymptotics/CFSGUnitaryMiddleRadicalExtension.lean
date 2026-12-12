@@ -8,6 +8,7 @@ import Mathlib.Tactic.Group
 nonabelian radical. Literal block conjugation gives a semidirect hom
 and its actual original-model projective projection. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

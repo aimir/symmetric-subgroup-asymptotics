@@ -10,6 +10,7 @@ period to deduce prime23, with no injectivity or model-order premise.
 The pending literal GL22/F2 packet must discharge every RelatorPacket field.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGCoTwoLiteralRepresentation
@@ -45,24 +46,24 @@ theorem all_relators {G : Type} [Group G] {x y : G} (h : RelatorPacket x y) :
   intro r hr
   simp only [Presentations.Co2.relators, List.mem_cons, List.not_mem_nil, or_false] at hr
   rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · simpa only [map_pow, FreeGroup.lift_apply_of, generators_zero] using h.first
-  · simpa only [map_pow, FreeGroup.lift_apply_of, generators_one] using h.second
+  · simpa only [map_pow, FreeGroup.lift_apply_of, generators_zero] using! h.first
+  · simpa only [map_pow, FreeGroup.lift_apply_of, generators_one] using! h.second
   · simpa only [map_pow, map_mul, FreeGroup.lift_apply_of,
-      generators_zero, generators_one] using h.third
+      generators_zero, generators_one] using! h.third
   · simpa only [commWord, map_pow, map_mul, map_inv, FreeGroup.lift_apply_of,
-      generators_zero, generators_one] using h.fourth
+      generators_zero, generators_one] using! h.fourth
   · simpa only [commWord, map_pow, map_mul, map_inv, FreeGroup.lift_apply_of,
-      generators_zero, generators_one] using h.fifth
+      generators_zero, generators_one] using! h.fifth
   · simpa only [commWord, map_pow, map_mul, map_inv, FreeGroup.lift_apply_of,
-      generators_zero, generators_one] using h.sixth
+      generators_zero, generators_one] using! h.sixth
   · simpa only [commWord, map_pow, map_mul, map_inv, FreeGroup.lift_apply_of,
-      generators_zero, generators_one] using h.seventh
+      generators_zero, generators_one] using! h.seventh
   · simpa only [commWord, map_pow, map_mul, map_inv, FreeGroup.lift_apply_of,
-      generators_zero, generators_one] using h.eighth
+      generators_zero, generators_one] using! h.eighth
   · simpa only [commWord, map_pow, map_mul, map_inv, FreeGroup.lift_apply_of,
-      generators_zero, generators_one] using h.ninth
+      generators_zero, generators_one] using! h.ninth
   · simpa only [map_pow, map_mul, map_inv, pow_one, FreeGroup.lift_apply_of,
-      generators_zero, generators_one] using h.tenth
+      generators_zero, generators_one] using! h.tenth
 
 def representation {G : Type} [Group G] {x y : G} (h : RelatorPacket x y) :
     Presentations.Co2.Model →* G := PresentedGroup.toGroup (all_relators h)
@@ -74,11 +75,11 @@ theorem representation_generator {G : Type} [Group G] {x y : G}
 
 theorem representation_pinnedX {G : Type} [Group G] {x y : G} (h : RelatorPacket x y) :
     representation h pinnedX = x := by
-  simpa only [pinnedX, generators_zero] using representation_generator h (0 : Fin 2)
+  simpa only [pinnedX, generators_zero] using! representation_generator h (0 : Fin 2)
 
 theorem representation_pinnedY {G : Type} [Group G] {x y : G} (h : RelatorPacket x y) :
     representation h pinnedY = y := by
-  simpa only [pinnedY, generators_one] using representation_generator h (1 : Fin 2)
+  simpa only [pinnedY, generators_one] using! representation_generator h (1 : Fin 2)
 
 /-- Exact upstream r0*r1 signed word, with the upstream left-to-right product convention. -/
 def nativeSignedWord {G : Type} [Group G] (x y : G) : G :=
@@ -90,7 +91,7 @@ def positiveWord {G : Type} [Group G] (x y : G) : G :=
 
 theorem nativeSignedWord_eq_positiveWord {G : Type} [Group G] (x y : G)
     (hx : x ^ 2 = 1) (hy : y ^ 5 = 1) : nativeSignedWord x y = positiveWord x y := by
-  have hx2 : x * x = 1 := by simpa only [pow_two] using hx
+  have hx2 : x * x = 1 := by simpa only [pow_two] using! hx
   have hxi : x⁻¹ = x := by
     calc
       x⁻¹ = x⁻¹ * 1 := (mul_one _).symm
@@ -140,7 +141,7 @@ theorem twentyThree_dvd_card_of_selected_period
     (hmoved : matrixWordEnd a b v ≠ v) : 23 ∣ Nat.card Presentations.Co2.Model := by
   apply LinearRepresentationSelectedPrimePeriod.prime_dvd_card
     (matrixRepresentation h) (positiveWord pinnedX pinnedY) 23 (by decide) v
-  · simpa only [linearEnd_selectedWord] using hreturn
-  · simpa only [linearEnd_selectedWord] using hmoved
+  · simpa only [linearEnd_selectedWord] using! hreturn
+  · simpa only [linearEnd_selectedWord] using! hmoved
 
 end SymmetricSubgroupAsymptotics.CFSGCoTwoLiteralRepresentation

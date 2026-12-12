@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.IndexTwoConjugacyClassCount
-import SymmetricSubgroupAsymptotics.BinaryEightBlockClassInduction
+module
+
+public import SymmetricSubgroupAsymptotics.IndexTwoConjugacyClassCount
+public import SymmetricSubgroupAsymptotics.BinaryEightBlockClassInduction
+
+@[expose] public section
 
 /-! An outside block interchange makes either half-action detect its
 centralizer in the original two-block kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TwoBlockCentralizerProjection
 open PermutationCharacterRankSplit

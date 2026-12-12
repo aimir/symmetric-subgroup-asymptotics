@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.Co1
-import SymmetricSubgroupAsymptotics.NoncommutativeTwoFibreGenerators
-import Mathlib.GroupTheory.GroupAction.Period
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.Co1
+public import SymmetricSubgroupAsymptotics.NoncommutativeTwoFibreGenerators
+public import Mathlib.GroupTheory.GroupAction.Period
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! A selected point-period certificate for the first pinned Co1 generator.
 The actual vector returns after two steps and is moved after one. Genuine
 unit generators bind this certificate to the literal model, proving even
 order without a whole-matrix square, inverse or group-order certificate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -27,11 +32,16 @@ def firstEnd : Module.End (ZMod 2) V := Matrix.mulVecLin firstMatrix
 theorem vector_return_two : (firstEnd ^ 2) initial = initial := by
   change firstMatrix *ᵥ (firstMatrix *ᵥ initial) = initial
   funext j
+  simp only [Matrix.mulVec, dotProduct, firstMatrix, CFSG.Models.MatrixData.matrix,
+    String.toUTF8_eq_toByteArray]
   fin_cases j <;> decide +kernel
 
 /-- The selected vector is moved, witnessed at coordinate0 only. -/
 theorem vector_nonreturn_one : firstEnd initial ≠ initial := by
   have hne : (firstEnd initial) (0 : Fin 24) ≠ initial 0 := by
+    change (firstMatrix *ᵥ initial) (0 : Fin 24) ≠ initial 0
+    simp only [Matrix.mulVec, dotProduct, firstMatrix, CFSG.Models.MatrixData.matrix,
+      String.toUTF8_eq_toByteArray]
     decide +kernel
   intro h
   exact hne (congrFun h (0 : Fin 24))
@@ -63,7 +73,7 @@ theorem exists_two_dvd_orderOf (hn : ¬IsMulCommutative Model) :
     rw [map_pow,hraw]
   have hreturn : g ^ 2 • initial = initial := (hpow 2).trans vector_return_two
   have hone : g • initial = firstEnd initial := by
-    simpa only [pow_one] using hpow 1
+    simpa only [pow_one] using! hpow 1
   have hmoved : g • initial ≠ initial :=
     fun h => vector_nonreturn_one (hone.symm.trans h)
   have hd : MulAction.period g initial ∣ 2 :=
@@ -74,7 +84,7 @@ theorem exists_two_dvd_orderOf (hn : ¬IsMulCommutative Model) :
   have he : MulAction.period g initial = 2 :=
     (Nat.dvd_prime Nat.prime_two).mp hd |>.resolve_left hne
   refine ⟨g,?_⟩
-  simpa only [he] using MulAction.period_dvd_orderOf g initial
+  simpa only [he] using! MulAction.period_dvd_orderOf g initial
 
 theorem even_card (hn : ¬IsMulCommutative Model) : Even (Nat.card Model) := by
   obtain ⟨g,hg⟩ := exists_two_dvd_orderOf hn

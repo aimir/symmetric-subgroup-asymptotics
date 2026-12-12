@@ -1,17 +1,22 @@
-import SymmetricSubgroupAsymptotics.FrattiniSurjectiveOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralCommutators
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergPrime
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperCardinality
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalUpperEmbedding
-import SymmetricSubgroupAsymptotics.PrimeFieldBasisOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.PrimeFrattini
-import SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.FrattiniSurjectiveOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralCommutators
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergPrime
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperCardinality
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalUpperEmbedding
+public import SymmetricSubgroupAsymptotics.PrimeFieldBasisOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.PrimeFrattini
+public import SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
+
+@[expose] public section
 
 /-! The literal central parameter kernel is Frattini in the SAME
 unitary radical, all fields and ranks. Ordinary rank is therefore paid
 only by its genuine prime-field vector quotient. Rank-two upper groups
 are the same radical with trivial actual middle factor. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 namespace SymmetricSubgroupAsymptotics.CFSGUnitaryRadicalFrattiniOrdinaryGenerators
@@ -61,6 +66,6 @@ theorem rank_two_upper_genRank_le (q : CFSG.PrimePower) :
   let e := MulEquiv.ofBijective (radicalUpperHom q 0)
     ⟨radicalUpperHom_injective q 0,hsurj⟩
   rw [←CoprimeNilpotentProductGenerators.genRank_mulEquiv e]
-  simpa only [Nat.zero_add,Nat.one_mul] using radical_genRank_le q 0
+  simpa only [Nat.zero_add,Nat.one_mul] using! radical_genRank_le q 0
 
 end SymmetricSubgroupAsymptotics.CFSGUnitaryRadicalFrattiniOrdinaryGenerators

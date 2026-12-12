@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.BinaryHeisenbergEightNaturalCarrySpaces
 module and radical rows as the checked degree-eight registries. Every
 space here is an axis of the original normal subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 

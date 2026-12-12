@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckSimpleChartWeyl
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckSimpleChartWeyl
+
+@[expose] public section
 
 /-! A uniform raw parameter hom for the four folded simple labels.
 At parameter one it lies in the actual fixed group for every field

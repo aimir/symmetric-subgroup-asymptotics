@@ -27,7 +27,7 @@ variable {p : ℕ} [Fact p.Prime] {R V : Type} [Group R]
 def translationSubmodule : Submodule (ZMod p) V :=
   AddSubgroup.toZModSubmodule p {
     carrier := {v | inl (Multiplicative.ofAdd v) ∈ K}
-    zero_mem' := by simpa only [ofAdd_zero,map_one] using K.one_mem
+    zero_mem' := by simpa only [ofAdd_zero,map_one] using! K.one_mem
     add_mem' := by
       intro v w hv hw
       change inl (Multiplicative.ofAdd (v+w)) ∈ K

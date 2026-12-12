@@ -11,6 +11,7 @@ ordered product generator3*generator4 in rows207 and254. All conclusions
 retain the original literal tops and their stored capacity one. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

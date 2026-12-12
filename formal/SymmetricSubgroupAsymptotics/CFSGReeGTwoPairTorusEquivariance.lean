@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoAlignedCentreAction
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCentralQuotient
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoAlignedCentreAction
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCentralQuotient
+
+@[expose] public section
 
 /-! If an actual opposed-pair automorphism fixes the central axis,
 it fixes every actual squared torus word. Its restriction to U therefore
 commutes with the same squared torus action used by intrinsic rigidity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoPairTorusEquivariance

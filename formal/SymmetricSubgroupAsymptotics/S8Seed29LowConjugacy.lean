@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.S8Seed29LowModels
 images use the displayed point permutation; seed containment is obtained
 from the original generators, not from a numerical order comparison. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 

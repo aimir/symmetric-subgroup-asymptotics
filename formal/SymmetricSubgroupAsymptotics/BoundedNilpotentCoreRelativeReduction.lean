@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.MarkedC4BoundedOrdinaryRelativeNumerics
 the tuple-length constant is enlarged, so the existing sublinear and
 subquadratic estimates apply unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.BoundedNilpotentCoreRelativeReduction
@@ -22,7 +25,7 @@ def relativeRow (hKP : KovacsPraegerAbelianizationBound) (C b : ℕ) :
   apply OrbitCutoffFamilies.relativeRow C b (tupleLength C b) ?_
     (tupleCost C) (BoundedOrdinaryRelativeRow.alphabet_bound (nilpotentControlCutoff C) b)
   intro G
-  letI : IsSolvable G.1 := G.2.1
+  letI : Group.IsSolvable G.1 := G.2.1
   obtain ⟨K,S,hK,hS,hgen⟩ := bounded_orbit_nilpotent_core_generation_real hKP G.1 G.2.2
   refine ⟨K,S,hK,?_,hgen⟩
   have hceil : (S.card : ℝ)≤(tupleLength C b : ℝ) := hS.trans (Nat.le_ceil _)

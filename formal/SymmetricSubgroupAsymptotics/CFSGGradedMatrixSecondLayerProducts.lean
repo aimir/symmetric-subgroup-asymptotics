@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixGroupFirstLayer
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSingleDegreeSpan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixGroupFirstLayer
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSingleDegreeSpan
+
+@[expose] public section
 
 /-! Products in the first two literal height layers. These identities
 hold before imposing any root-space or characteristic assumptions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGradedMatrixSecondLayerProducts

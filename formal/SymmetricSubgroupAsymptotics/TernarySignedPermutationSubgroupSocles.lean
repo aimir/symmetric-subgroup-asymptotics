@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.TernaryMonomialOrbitUniform
-import SymmetricSubgroupAsymptotics.LinearSemidirectSubgroupFullProjection
-import SymmetricSubgroupAsymptotics.BinarySignTernaryLinear
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryMonomialOrbitUniform
+public import SymmetricSubgroupAsymptotics.LinearSemidirectSubgroupFullProjection
+public import SymmetricSubgroupAsymptotics.BinarySignTernaryLinear
+
+@[expose] public section
 
 /-! Uniform normal bounds on actual signed ternary affine subgroups over
 a cyclic point orbit. The binary sign kernel and ternary translation
@@ -88,7 +92,7 @@ theorem normalGen_le (c : R) (x : X)
   have h := LinearSemidirectSubgroupSocles.normalGen_le (linearAction E) K 1 (1+a)
     (uniform_image E K c x hcycle hsurj)
     (fun L hL => by letI := hL; exact image_normalGen_le E K c x hcycle hsurj a ha L) N
-  simpa only [← Nat.add_assoc] using h
+  simpa only [← Nat.add_assoc] using! h
 
 theorem normal_generating_tuples (c : R) (x : X)
     (hcycle : ∀ y : X, ∃ n : ℕ, c^n • x = y)

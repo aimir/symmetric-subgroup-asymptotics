@@ -16,6 +16,7 @@ the bottom and section terms is introduced.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -161,7 +162,7 @@ noncomputable def exceptionalSource
     (hs : Nat.card block.Points = 4) :
     PreE7S3ExceptionalSource w U := by
   have hw : w = 12 := by
-    simpa only [hr, hs] using width_eq block
+    simpa only [hr, hs] using! width_eq block
   refine
     { sourceDegree := 10
       sourceDegree_two := by norm_num
@@ -179,7 +180,7 @@ noncomputable def exceptionalSource
       tail_window := logThreeThird_le_window (by rw [hw]; omega)
       complete_bound := by
         intro b J
-        simpa only [zero_mul, Real.rpow_zero, mul_one] using
+        simpa only [zero_mul, Real.rpow_zero, mul_one] using!
           (DegreeThreeFourBlockTwoSignComparison.complete_bound
             (block := block) (P := P) D J)
       main_menu := ?_

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace
-import Mathlib.Tactic.Abel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! The original D4 extension has exactly its two original positive
 head coefficients and its actual residual vector. The displayed inverse
 is coordinate restriction, giving dimension+2 without a Witt assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace
@@ -76,6 +81,6 @@ def extensionEquiv (L : Submodule K (Index 2 → K)) :
 
 theorem extension_finrank (L : Submodule K (Index 2 → K)) :
     Module.finrank K (extension K L) = 2 + Module.finrank K L := by
-  simpa using (extensionEquiv K L).finrank_eq.symm
+  simpa using! (extensionEquiv K L).finrank_eq.symm
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

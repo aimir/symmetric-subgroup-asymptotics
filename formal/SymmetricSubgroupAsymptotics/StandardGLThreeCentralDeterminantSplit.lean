@@ -6,6 +6,7 @@ import Mathlib.GroupTheory.NoncommCoprod
 simple normal determinant kernel may coexist with a central involution;
 no unique-minimal-normal claim is made. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite
@@ -19,7 +20,7 @@ abbrev scalarThree : (ZMod 3)ˣ →* GeneralThree 3 := Matrix.GeneralLinearGroup
 
 theorem scalarThree_det (u : (ZMod 3)ˣ) : determinantThree (scalarThree u) = u := by
   simpa only [determinantThree, scalarThree, Matrix.GeneralLinearGroup.det_scalar,
-    Fintype.card_fin] using units_three_cube u
+    Fintype.card_fin] using! units_three_cube u
 
 theorem scalarThree_central (u : (ZMod 3)ˣ) : scalarThree u ∈ Subgroup.center (GeneralThree 3) := by
   rw [Matrix.GeneralLinearGroup.center_eq_range_scalar]
@@ -42,7 +43,7 @@ theorem determinantProduct_injective : Function.Injective determinantProduct := 
     rw [map_mul, map_mul, scalarThree_det, scalarThree_det] at hd
     have hx : determinantThree x.val = 1 := x.property
     have hy : determinantThree y.val = 1 := y.property
-    simpa only [hx, hy, one_mul] using hd
+    simpa only [hx, hy, one_mul] using! hd
   subst v
   apply Prod.ext
   · apply Subtype.ext

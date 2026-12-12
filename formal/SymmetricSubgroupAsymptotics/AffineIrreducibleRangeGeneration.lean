@@ -23,7 +23,7 @@ theorem eq_top_of_right_surjective
     K = ⊤ := by
   let S : AddSubgroup Vector := {
     carrier := {v | inl (Multiplicative.ofAdd v) ∈ K}
-    zero_mem' := by simpa only [ofAdd_zero,map_one] using K.one_mem
+    zero_mem' := by simpa only [ofAdd_zero,map_one] using! K.one_mem
     add_mem' := by
       intro x y hx hy
       change inl (Multiplicative.ofAdd (x+y)) ∈ K

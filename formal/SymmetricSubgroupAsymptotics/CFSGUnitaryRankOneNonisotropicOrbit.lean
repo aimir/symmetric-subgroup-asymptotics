@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.CentralExtensionLayerOrbitIndex
 field supplies q^2(q-1) distinct images of every nonsingular vector.
 Only actual middle elements in the SAME radical normalizer are used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -39,7 +40,7 @@ private theorem rankOneScalarFixedHom_injective (q : CFSG.PrimePower) :
   apply Subtype.ext
   ext i j
   have hh := congrArg (fun g : naturalFixed 1 q => (g.val.val : Mat (q.Extension 2) 1) i j) he
-  simpa only [rankOneScalarFixedHom_matrix, Matrix.map_apply] using hh
+  simpa only [rankOneScalarFixedHom_matrix, Matrix.map_apply] using! hh
 
 theorem rankOne_nonisotropic_normalizer_orbit_card (q : CFSG.PrimePower)
     (v : Fin 2 → q.Extension 2) (hv : unitaryNaturalPair q 1 v v ≠ 0) :

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGSpecialLinearLastBlock
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedField
-import SymmetricSubgroupAsymptotics.CFSGTwistedDDerivedChainParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSpecialLinearLastBlock
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedField
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDDerivedChainParameters
+
+@[expose] public section
 
 /-! The actual fixed-field SL block on all coordinates except the last
 has image in the SAME original Derived preimage. This is proved from
 the full-parameter adjacent chain lines, rather than a fixed-group
 identification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDFixedChainLift
@@ -56,13 +61,13 @@ theorem chain_adjacent_mem (s : ℕ) (q : CFSG.PrimePower)
     have hj : nextCoordinate s k = j.castSucc := Fin.ext hpos
     have hm := CFSGTwistedDDerivedChainParameters.parameter_mem_derived_preimage s q false k a ha
     rw [positive_parameter] at hm
-    simpa only [hi, hj] using hm
+    simpa only [hi, hj] using! hm
   · let k : Fin (s + 2) := ⟨j.val, by have := i.isLt; omega⟩
     have hj : chainNode (s + 2) k = j.castSucc := Fin.ext rfl
     have hi : nextCoordinate s k = i.castSucc := Fin.ext hneg
     have hm := CFSGTwistedDDerivedChainParameters.parameter_mem_derived_preimage s q true k a ha
     rw [negative_parameter] at hm
-    simpa only [hi, hj] using hm
+    simpa only [hi, hj] using! hm
 
 theorem fixedChainLift_mem (s : ℕ) (q : CFSG.PrimePower)
     (A : Matrix.SpecialLinearGroup (Fin (s + 3)) (fixedField q)) :

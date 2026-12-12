@@ -124,14 +124,14 @@ theorem pairSum_kernel_comparable_of_even_and_odd
       obtain ⟨k, hk⟩ := hflip j i
       have h := W.toSubmodule.sub_mem (W.apply_mem_toSubmodule (k : U) hv) hv
       rw [F.kernel_displacement_eq_pairConstant_product, hk] at h
-      simpa only [hone, mul_one] using h
+      simpa only [hone, mul_one] using! h
     have hvalue (j : I) (b : ZMod 2) :
         v (F.frame (j, b)) = v (F.frame (j, 0)) + b := by
       rcases binary_cases b with rfl | rfl
       · exact (add_zero _).symm
       · have hj : v (F.frame (j, 0)) + v (F.frame (j, 1)) = 1 := hone j
         have he := congrArg (fun z : ZMod 2 ↦ v (F.frame (j, 0)) + z) hj
-        simpa only [← add_assoc, CharTwo.add_self_eq_zero, zero_add] using he
+        simpa only [← add_assoc, CharTwo.add_self_eq_zero, zero_add] using! he
     obtain ⟨u, hu⟩ := hodd
     let a : I → ZMod 2 := fun j ↦
       v (F.frame (F.top u j, 0)) + F.offset u j - v (F.frame (j, 0))

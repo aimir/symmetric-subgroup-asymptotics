@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.TransitiveTernaryRelaxedStabilityWithoutCata
 /-! Away from degree10 the proved relaxed bound is the original stability
 envelope. This adapter is used only with actual displayed degree data. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -17,7 +18,7 @@ theorem transitiveTernaryHead_stability_without_catalogue_of_ne_ten
     (h10 : Nat.card X≠10) (N : Subgroup A) [N.Normal] :
     Module.finrank (ZMod 3) (primeRelativeCharacters 3 N)≤
       ternaryStabilityBound (Nat.card X) := by
-  simpa only [ternaryRelaxedStabilityBound,if_neg h10] using
+  simpa only [ternaryRelaxedStabilityBound,if_neg h10] using!
     transitiveTernaryHead_relaxed_stability_without_catalogue
       hChief hgen hindex published8 h18 (X := X) N
 

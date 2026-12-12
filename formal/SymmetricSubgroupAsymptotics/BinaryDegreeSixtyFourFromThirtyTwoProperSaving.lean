@@ -9,6 +9,8 @@ image remain unchanged. This is an internal reduction, not a new input
 for the published boundary. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -52,7 +54,7 @@ theorem normalGen_le_sixteen_of_actual_top_proper_saving
   let D := N.map F.top.rangeRestrict
   letI : D.Normal := Subgroup.Normal.map inferInstance F.top.rangeRestrict F.top.rangeRestrict_surjective
   have hDbound : MarkedC4.normalGen D ≤ 10 := by
-    simpa only [Nat.card_fin] using twoGroup_transitive_normalGen_le_quarter_add_two
+    simpa only [Nat.card_fin] using! twoGroup_transitive_normalGen_le_quarter_add_two
       F.top.range hTop D
   by_cases hel : BinarySquareActionStructure.SquaresActTrivially
       (G := F.top.range) (X := Fin 32)
@@ -98,7 +100,7 @@ theorem normalGen_le_sixteen_of_actual_top_proper_saving
         · by_contra h
           exact hten (hsaving D inferInstance he (by omega))
       have hb := F.normalGen_le_uniform_original_top 8
-        (by simpa only [Nat.card_fin] using hu) N
+        (by simpa only [Nat.card_fin] using! hu) N
       change MarkedC4.normalGen N ≤ 8 + MarkedC4.normalGen D at hb
       omega
 

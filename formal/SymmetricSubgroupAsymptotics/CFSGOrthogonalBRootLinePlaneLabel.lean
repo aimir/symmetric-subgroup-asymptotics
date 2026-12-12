@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBConjugateRootPlanes
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIntrinsicRootLines
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBConjugateRootPlanes
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIntrinsicRootLines
+
+@[expose] public section
 
 /-! The natural two-plane label is independent of the chosen original
 conjugator representing a literal root subgroup. No classification or
 surjectivity onto all polar two-planes is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBIntrinsicLongRoots
@@ -25,7 +30,7 @@ theorem conjugateRootPlane_eq_of_rootLine_eq (h2 : (2 : K) ≠ 0) (s : ℕ)
   obtain ⟨b, hb⟩ := (mem_highestRootLine_iff h2 s u).mp hu
   have he' : h * highestRoot (K := K) s b * h⁻¹ = g * highestRoot (K := K) s 1 * g⁻¹ := by
     change h * u * h⁻¹ = g * highestRoot (K := K) s 1 * g⁻¹ at he
-    simpa only [hb] using he
+    simpa only [hb] using! he
   have hroot : highestRoot (K := K) s 1 ≠ 1 := by
     intro hz
     exact one_ne_zero (highestRoot_injective h2 s (hz.trans (highestRoot_zero h2 s).symm))

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositivePivot
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexClearNegativeShear
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAllRankQuadraticForm
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositivePivot
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexClearNegativeShear
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAllRankQuadraticForm
+
+@[expose] public section
 
 /-! Every original nonzero split-Q-singular D vector is normalized by
 an actual original elementary word already in rank>=2. This is a
 coordinate construction, with no full orthogonal orbit theorem assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

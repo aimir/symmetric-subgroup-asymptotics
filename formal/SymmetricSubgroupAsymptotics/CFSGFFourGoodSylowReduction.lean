@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGTrialityGoodSylowReduction
 Only that branch is removed; the separate model-budget residual stays
 unchanged. No simple-index or outer-order assertion is added here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

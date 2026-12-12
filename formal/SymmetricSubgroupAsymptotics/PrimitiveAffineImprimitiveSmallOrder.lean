@@ -17,6 +17,7 @@ four divisors used by the small-degree numerical theorem.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -60,7 +61,7 @@ theorem component_card_dvd_degree_mul_GL
   have hd : Module.finrank (ZMod P.p) C.V = d := by
     have hdegree : Nat.card block.Fibre =
         P.p ^ Module.finrank (ZMod P.p) C.V := by
-      simpa using P.degree_eq_prime_pow_finrank C.equiv x
+      simpa using! P.degree_eq_prime_pow_finrank C.equiv x
     rw [hr] at hdegree
     exact Nat.pow_right_injective P.p_prime.one_lt hdegree.symm
   let basis : Module.Basis (Fin d) (ZMod P.p) C.V :=
@@ -78,7 +79,7 @@ theorem component_card_dvd_degree_mul_GL
     have hab' : Representation.asGroupHom rho a =
         Representation.asGroupHom rho b := by
       exact (Matrix.GeneralLinearGroup.toLin' basis).symm.injective (by
-        simpa [phi] using hab)
+        simpa [phi] using! hab)
     exact congrArg Units.val hab'
   have hcomp : Nat.card (P.complement x) ∣
       Nat.card (Matrix.GeneralLinearGroup (Fin d) (ZMod P.p)) :=
@@ -115,7 +116,7 @@ theorem component_card_dvd_2
     (fun v : C.V => C.equiv.symm (Multiplicative.ofAdd v))
     C.equiv.symm.injective
   have hdegree0 : Nat.card block.Fibre = P.p ^ C.d := by
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
       P.degree_eq_prime_pow_finrank C.equiv
         ⟨basePoint, block.map_base⟩
   have hdegree : 2 = P.p ^ C.d := hr.symm.trans hdegree0
@@ -129,7 +130,7 @@ theorem component_card_dvd_2
       (Matrix.GeneralLinearGroup (Fin 1) (ZMod P.p)) = 1 := by
     rw [Matrix.card_GL_field, ZMod.card]
     norm_num [hp]
-  simpa only [hr, hcard, mul_one] using hdiv
+  simpa only [hr, hcard, mul_one] using! hdiv
 
 /-- Every degree-three primitive affine component has order dividing
 `3 |GL₁(3)| = 6`. -/
@@ -147,7 +148,7 @@ theorem component_card_dvd_6
     (fun v : C.V => C.equiv.symm (Multiplicative.ofAdd v))
     C.equiv.symm.injective
   have hdegree0 : Nat.card block.Fibre = P.p ^ C.d := by
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
       P.degree_eq_prime_pow_finrank C.equiv
         ⟨basePoint, block.map_base⟩
   have hdegree : 3 = P.p ^ C.d := hr.symm.trans hdegree0
@@ -161,7 +162,7 @@ theorem component_card_dvd_6
       (Matrix.GeneralLinearGroup (Fin 1) (ZMod P.p)) = 2 := by
     rw [Matrix.card_GL_field, ZMod.card]
     norm_num [hp]
-  simpa only [hr, hcard] using hdiv
+  simpa only [hr, hcard] using! hdiv
 
 /-- Every degree-four primitive affine component has order dividing
 `4 |GL₂(2)| = 24`. -/
@@ -179,7 +180,7 @@ theorem component_card_dvd_24
     (fun v : C.V => C.equiv.symm (Multiplicative.ofAdd v))
     C.equiv.symm.injective
   have hdegree0 : Nat.card block.Fibre = P.p ^ C.d := by
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
       P.degree_eq_prime_pow_finrank C.equiv
         ⟨basePoint, block.map_base⟩
   have hdegree : 4 = P.p ^ C.d := hr.symm.trans hdegree0
@@ -193,7 +194,7 @@ theorem component_card_dvd_24
       (Matrix.GeneralLinearGroup (Fin 2) (ZMod P.p)) = 6 := by
     rw [Matrix.card_GL_field, ZMod.card]
     norm_num [hp]
-  simpa only [hr, hcard] using hdiv
+  simpa only [hr, hcard] using! hdiv
 
 /-- Every degree-eight primitive affine component has order dividing
 `8 |GL₃(2)| = 1344`. -/
@@ -211,7 +212,7 @@ theorem component_card_dvd_1344
     (fun v : C.V => C.equiv.symm (Multiplicative.ofAdd v))
     C.equiv.symm.injective
   have hdegree0 : Nat.card block.Fibre = P.p ^ C.d := by
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
       P.degree_eq_prime_pow_finrank C.equiv
         ⟨basePoint, block.map_base⟩
   have hdegree : 8 = P.p ^ C.d := hr.symm.trans hdegree0
@@ -227,7 +228,7 @@ theorem component_card_dvd_1344
     rw [Matrix.card_GL_field, ZMod.card]
     norm_num [hp]
     decide
-  simpa only [hr, hcard] using hdiv
+  simpa only [hr, hcard] using! hdiv
 
 /-- Every degree-nine primitive affine component has order dividing
 `9 |GL₂(3)| = 432`. -/
@@ -245,7 +246,7 @@ theorem component_card_dvd_432
     (fun v : C.V => C.equiv.symm (Multiplicative.ofAdd v))
     C.equiv.symm.injective
   have hdegree0 : Nat.card block.Fibre = P.p ^ C.d := by
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
       P.degree_eq_prime_pow_finrank C.equiv
         ⟨basePoint, block.map_base⟩
   have hdegree : 9 = P.p ^ C.d := hr.symm.trans hdegree0
@@ -260,7 +261,7 @@ theorem component_card_dvd_432
       (Matrix.GeneralLinearGroup (Fin 2) (ZMod P.p)) = 48 := by
     rw [Matrix.card_GL_field, ZMod.card]
     norm_num [hp]
-  simpa only [hr, hcard] using hdiv
+  simpa only [hr, hcard] using! hdiv
 
 /-- Every degree-sixteen primitive affine component has order dividing
 `16 |GL₄(2)| = 322560`. -/
@@ -278,7 +279,7 @@ theorem component_card_dvd_322560
     (fun v : C.V => C.equiv.symm (Multiplicative.ofAdd v))
     C.equiv.symm.injective
   have hdegree0 : Nat.card block.Fibre = P.p ^ C.d := by
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
       P.degree_eq_prime_pow_finrank C.equiv
         ⟨basePoint, block.map_base⟩
   have hdegree : 16 = P.p ^ C.d := hr.symm.trans hdegree0
@@ -294,7 +295,7 @@ theorem component_card_dvd_322560
     rw [Matrix.card_GL_field, ZMod.card]
     norm_num [hp]
     decide
-  simpa only [hr, hcard] using hdiv
+  simpa only [hr, hcard] using! hdiv
 
 end PrimitiveAffineImprimitiveBlockTransfer
 end Non2UnipotentPrefixFiniteMenu

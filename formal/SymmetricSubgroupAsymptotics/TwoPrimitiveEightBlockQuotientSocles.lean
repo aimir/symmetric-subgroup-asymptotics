@@ -7,6 +7,9 @@ normal-generation theorem is obtained from the bare degree-eight
 classification, including its four nonaffine primitive actions. No finite
 list of two-block extensions is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalMinimalBlock
 open Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer
@@ -23,7 +26,7 @@ theorem twoPrimitiveEight_quotient_socle_three
     (N : Subgroup G) [N.Normal] : SocleNormalGeneratorBound (G ⧸ N) 3 := by
   have hall : ∀ M : Subgroup G, M.Normal →
       ∃ z : Fin 3 → G, Subgroup.normalClosure (Set.range z) = M := by
-    simpa only [show 1 + 1 + 1 = 3 from rfl] using
+    simpa only [show 1 + 1 + 1 = 3 from rfl] using!
       D.twoBlock_normal_generating_tuples hi
         (D.eightPoint_component_normal_singletons published hf)
   exact normal_generating_tuples_of_surjective (QuotientGroup.mk' N)

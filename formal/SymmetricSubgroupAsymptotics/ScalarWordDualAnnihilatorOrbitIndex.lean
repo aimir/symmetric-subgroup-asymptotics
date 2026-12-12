@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.ScalarDualAnnihilatorOrbitIndex
 /-! Scalar words inside an actual prime-field linear action suffice for
 the full nonzero dual orbit. Other elements need not act by field scalars. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ScalarWordDualAnnihilatorOrbitIndex

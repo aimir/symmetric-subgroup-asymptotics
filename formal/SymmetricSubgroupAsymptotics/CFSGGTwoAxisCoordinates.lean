@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoInvariantAxis
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4Inclusion
-import SymmetricSubgroupAsymptotics.CFSGSplitOddSingularPointCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoInvariantAxis
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4Inclusion
+public import SymmetricSubgroupAsymptotics.CFSGSplitOddSingularPointCardinality
+
+@[expose] public section
 
 /-! The actual hyperplane perpendicular to the fixed G2 axis has seven
 coordinates, and its quadratic zero cone has a literal hyperbolic-pair

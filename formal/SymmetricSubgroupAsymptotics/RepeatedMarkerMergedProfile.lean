@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.RepeatedMarkerPairMerge
-import SymmetricSubgroupAsymptotics.OrbitProfileReindexedProduct
-import SymmetricSubgroupAsymptotics.OddCriticalProfiles
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerPairMerge
+public import SymmetricSubgroupAsymptotics.OrbitProfileReindexedProduct
+public import SymmetricSubgroupAsymptotics.OddCriticalProfiles
+
+@[expose] public section
 
 /-!
 # The actual original two-point color in a merged marker profile
@@ -13,6 +17,7 @@ count, with the actual pair normalizer two and one occurrence factorial.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -165,7 +170,8 @@ theorem action_separated (hsep : OrbitActionTypesSeparated Ω U)
       apply hdegree b
       have h := (Fintype.card_congr e).symm
       cases a
-      simpa only [point_card_pair] using h
+      simp only [point_card_pair] at h
+      exact h
   | inr a =>
     cases b with
     | inl b =>
@@ -173,7 +179,8 @@ theorem action_separated (hsep : OrbitActionTypesSeparated Ω U)
       apply hdegree a
       have h := Fintype.card_congr e
       cases b
-      simpa only [point_card_pair] using h
+      simp only [point_card_pair] at h
+      exact h
     | inr b => exact congrArg Sum.inr (hsep a b e hab hba)
 
 def exteriorDenominator : ℚ :=
@@ -201,8 +208,10 @@ theorem degree (p : ℕ) :
     (∑ a, multiplicity m p a * Fintype.card (points Ω a)) =
       2*p + exteriorDegree Ω m := by
   rw [Fintype.sum_sum_type]
-  simpa only [Fintype.sum_unique, multiplicity, point_card_pair] using
-    congrArg (fun n => n + exteriorDegree Ω m) (Nat.mul_comm p 2)
+  simp only [Fintype.sum_unique, multiplicity]
+  change p * Fintype.card (points Ω (.inl PUnit.unit)) + exteriorDegree Ω m = _
+  rw [point_card_pair]
+  omega
 
 /-- Exact merged physical profile: the actual allowed subgroup cardinality
 is supplied by the original product-action equivalence, not as a premise. -/

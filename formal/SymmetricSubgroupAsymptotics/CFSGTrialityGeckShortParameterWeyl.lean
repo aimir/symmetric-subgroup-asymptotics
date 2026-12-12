@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalFixedSections
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalTripleRankOneWord
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterizedTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalFixedSections
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalTripleRankOneWord
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterizedTorus
+
+@[expose] public section
 
 /-! The actual parameterized short-orbit Weyl word is the product of
 the three parameterized orthogonal rank-one words, and is the action of
 a literal ORIGINAL fixed-subgroup word. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -56,7 +61,7 @@ theorem shortWeylWord_eq_product (K : Type) [Field K] (σ : K ≃+* K) (a : Kˣ)
   have he := CFSGOrthogonalTripleRankOneWord.rank_one_triple x y hxx hxy
   simpa only [x,y,outerParameters,outerNode,unitFieldMap_val,
     shortWeylWord,shortOrbit,parameterWeyl,map_neg,map_inv₀,
-    Matrix.cons_val_zero,Matrix.cons_val_succ] using he
+    Matrix.cons_val_zero,Matrix.cons_val_succ] using! he
 
 def sourceShortParameterWeyl (q : CFSG.PrimePower) (a : (q.Extension 3)ˣ) : Fixed q :=
   orbitRoot q false (a : q.Extension 3) * orbitRoot q true (-(a : q.Extension 3)⁻¹) *

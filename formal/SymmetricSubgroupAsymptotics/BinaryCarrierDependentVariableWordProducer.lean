@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierActualRoutedSourceCode
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierActualRoutedSourceCode
+
+@[expose] public section
 
 /-!
 # Bounded dependent variable-word carrier producer
@@ -18,6 +22,7 @@ the word source.  No sigma over raw profiles occurs in the cardinal bound.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 open scoped BigOperators Classical
@@ -182,6 +187,8 @@ theorem card_le_bound_mul_sum [Finite Actual]
           Nat.card (PhysicalFamily
             (N - binSupport b.1) b.1.1.1 b.1.1.2 (Fin (2 * N))) := by
   letI : Finite E.Decoration := E.decorationFinite
+  letI : Finite (Target N Cold) :=
+    BinaryCarrierActualDecoratedTransport.targetFinite _ _
   calc
     Nat.card Actual ≤ Nat.card (E.Decoration × Target N Cold) :=
       Nat.card_le_card_of_injective E.encodedTarget E.encodedTarget_injective
@@ -189,7 +196,8 @@ theorem card_le_bound_mul_sum [Finite Actual]
       Nat.card_prod _ _
     _ ≤ (2 * N + 2) ^ (K * (2 * Cold)) * Nat.card (Target N Cold) :=
       Nat.mul_le_mul_right _ E.decoration_card_le
-    _ = _ := by rw [Nat.card_sigma]
+    _ = _ := by
+      rw [BinaryCarrierActualDecoratedTransport.Transport.target_card_eq_sum]
 
 /-- Specialize a dependent variable-word code on an actual residual subgroup
 family to the existing physical `Transport` interface. -/

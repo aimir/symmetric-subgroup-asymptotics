@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleFixedLift
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleFixedCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFirstLayerSurjective
-import SymmetricSubgroupAsymptotics.CFSGCentralTwistedCommutatorLift
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleFixedLift
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleFixedCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFirstLayerSurjective
+public import SymmetricSubgroupAsymptotics.CFSGCentralTwistedCommutatorLift
+
+@[expose] public section
 
 /-! The actual diagram-fixed middle radical has a four-coordinate
 projection with exactly the highest-root kernel. Surjectivity uses a
 genuine radical-word lift, then proves that same word fixed from its
 actual highest-root defect in characteristic different from three. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -25,7 +30,7 @@ local instance : DecidableEq GeckIndex := inferInstance
 def fixedMiddle (K : Type) [Field K] : Subgroup (Raw K) :=
   middleRadical K ⊓ fixedSubgroup (unitTwist K (RingEquiv.refl K))
 
-private theorem exists_coordinate (K : Type) [Field K] [Finite K] (u : fixedMiddle K) :
+theorem exists_coordinate (K : Type) [Field K] [Finite K] (u : fixedMiddle K) :
     ∃ c : Fin 4 → K, (fixedCubeEmbedding K c).val = firstLayer middleWeight u.val := by
   let M : CFSGTrialityGeckMiddleCubeSpanActions.cubeSpan K :=
     ⟨firstLayer middleWeight u.val,firstLayer_mem_cubeSpan K ⟨u.val,u.property.1⟩⟩

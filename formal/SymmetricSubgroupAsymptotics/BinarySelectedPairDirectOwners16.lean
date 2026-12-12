@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.BinaryPhysicalPairAcceptedEntry16
-import SymmetricSubgroupAsymptotics.GeneratedPairBindings.PilotAcceptance16T1086
-import SymmetricSubgroupAsymptotics.GeneratedPairBindings.PilotAcceptance16T1098
-import SymmetricSubgroupAsymptotics.BinaryNormalTransport16
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPhysicalPairAcceptedEntry16
+public import SymmetricSubgroupAsymptotics.GeneratedPairBindings.PilotAcceptance16T1086
+public import SymmetricSubgroupAsymptotics.GeneratedPairBindings.PilotAcceptance16T1098
+public import SymmetricSubgroupAsymptotics.BinaryNormalTransport16
+
+@[expose] public section
 
 /-!
 # Direct owners for the selected degree-sixteen pair actions
@@ -13,6 +17,7 @@ literal checked reversible carrier.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinarySelectedPairDirectOwners16
@@ -30,9 +35,9 @@ theorem physical_pair_even (N : Subgroup Original) [N.Normal] :
   rcases BinaryPairAcceptance16T1098.accepted_or_exceptional_even N with
       ⟨C,hwidth,heven⟩ | ⟨i,hi,_⟩
   · exact ⟨BinaryPhysicalPairCertificate.ofLocal physicalFrame generators
-      generators_full C (by simpa only [Nat.card_fin] using hwidth),heven⟩
+      generators_full C (by simpa only [Nat.card_fin] using! hwidth),heven⟩
   · have hfalse : False := by
-      simpa [BinaryKernelGaps077.exceptionalAxis] using hi
+      simpa [BinaryKernelGaps077.exceptionalAxis] using! hi
     exact hfalse.elim
 
 theorem accepted_entry (hU : IsPGroup 2 Original)
@@ -56,7 +61,7 @@ theorem accepted_entry_or_transport (hU : IsPGroup 2 Original)
   rcases BinaryPairAcceptance16T1086.accepted_or_exceptional_even N with
       ⟨C,hwidth,heven⟩ | ⟨i,hi,rfl⟩
   · let P := BinaryPhysicalPairCertificate.ofLocal physicalFrame generators
-      generators_full C (by simpa only [Nat.card_fin] using hwidth)
+      generators_full C (by simpa only [Nat.card_fin] using! hwidth)
     exact Or.inl ⟨P.acceptedEntry16 hU heven⟩
   · change i=2 at hi
     subst i

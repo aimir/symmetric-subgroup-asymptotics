@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierStarIntermediateEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierStarIntermediateEnvelope
+
+@[expose] public section
 
 /-! The 41 original displayed rows and two additional star envelopes.
 Displayed labels retain their original scale and order. This finite scalar
 menu does not identify, count, or weight any actual normal subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierFullMenu

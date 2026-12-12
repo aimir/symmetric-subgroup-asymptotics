@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.FiniteTwoNormalSocleGenerators
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteTwoNormalSocleGenerators
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+@[expose] public section
 
 /-! Equivalence transport and normal-cover tools for explicit quotient alternatives. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -19,17 +24,17 @@ theorem minimal_map_equiv (e : G ≃* H) (M : Subgroup G)
   · intro hbot
     apply hM.2.1
     apply E.injective
-    simpa only [map_bot] using hbot
+    simpa only [map_bot] using! hbot
   · intro K hK hKne hKM
     let L : Subgroup G := E.symm K
     have hLne : L ≠ ⊥ := by
       intro hL
       apply hKne
       have h := congrArg E hL
-      simpa only [L, E.apply_symm_apply, map_bot] using h
+      simpa only [L, E.apply_symm_apply, map_bot] using! h
     have hLM : L ≤ M := by
       apply E.le_iff_le.mp
-      simpa only [L, E.apply_symm_apply] using hKM
+      simpa only [L, E.apply_symm_apply] using! hKM
     have hLNormal : L.Normal := by
       have hback := hK.map e.symm.toMonoidHom e.symm.surjective
       change (E.symm K).Normal at hback

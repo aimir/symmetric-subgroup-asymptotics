@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFiniteFilteredCenter
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCentralHeightFactor
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveHeightNormalForm
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFilteredCenter
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCentralHeightFactor
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveHeightNormalForm
+
+@[expose] public section
 
 /-! The FULL centre of the literal Geck MATRIX image-U is exactly its
 dominant positive root subgroup, uniformly in characteristic. The

@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGProjectiveFrameCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveFrameCoordinates
+
+@[expose] public section
 
 /-! A literal collineation transports actual projective subspaces. This
 is proved from its ternary line incidence, without semilinear recognition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical LinearAlgebra.Projectivization
@@ -14,7 +19,7 @@ private theorem mem_subspace_iff_le (S : Projectivization.Subspace F (n→F))
     (p : Points (F:=F) (n:=n)) : p∈S↔p.submodule≤Projectivization.Subspace.submodule S := by
   have hh := Submodule.mem_projectivization_iff_submodule_le
     (Projectivization.Subspace.submodule S) p
-  simpa only [Submodule.projectivization,OrderIso.symm_apply_apply] using hh
+  simpa only [Submodule.projectivization,OrderIso.symm_apply_apply] using! hh
 
 private theorem mem_of_onLine (S : Projectivization.Subspace F (n→F))
     {p q r : Points (F:=F) (n:=n)} (hq : q∈S) (hr : r∈S) (hp : OnLine p q r) : p∈S := by
@@ -44,7 +49,7 @@ def mapSubspace (f : collineationGroup (F:=F) (n:=n))
       exact add_onLine v w hv hw hs
     have hpre : OnLine ((f : Equiv.Perm (Points (F:=F) (n:=n))).symm z) p q := by
       apply (f.property _ _ _).mp
-      simpa only [Equiv.apply_symm_apply] using hline
+      simpa only [Equiv.apply_symm_apply] using! hline
     exact ⟨(f : Equiv.Perm (Points (F:=F) (n:=n))).symm z,
       mem_of_onLine S hp hq hpre,Equiv.apply_symm_apply _ _⟩
 
@@ -53,7 +58,7 @@ theorem mem_mapSubspace (f : collineationGroup (F:=F) (n:=n))
     p∈mapSubspace f S↔(f : Equiv.Perm (Points (F:=F) (n:=n))).symm p∈S := by
   constructor
   · rintro ⟨q,hq,rfl⟩
-    simpa only [Equiv.symm_apply_apply] using hq
+    simpa only [Equiv.symm_apply_apply] using! hq
   · intro hp
     exact ⟨_,hp,Equiv.apply_symm_apply _ _⟩
 
@@ -81,7 +86,7 @@ def subspaceOrderIso (f : collineationGroup (F:=F) (n:=n)) :
     · intro h p hp
       have hh := h (show f.val p∈mapSubspace f S from ⟨p,hp,rfl⟩)
       change f.val p∈mapSubspace f T at hh
-      simpa only [mem_mapSubspace,Equiv.symm_apply_apply] using hh
+      simpa only [mem_mapSubspace,Equiv.symm_apply_apply] using! hh
     · intro h p hp
       apply (mem_mapSubspace f T p).mpr
       exact h ((mem_mapSubspace f S p).mp hp)

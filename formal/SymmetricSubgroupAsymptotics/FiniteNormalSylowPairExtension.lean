@@ -1,6 +1,10 @@
-import Mathlib.GroupTheory.Sylow
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.GroupTheory.Index
+module
+
+public import Mathlib.GroupTheory.Sylow
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! A disjoint pair of Sylows in a normal subgroup extends to an exact
 pair of ambient Sylows. Their ambient intersection embeds in the same
@@ -8,6 +12,7 @@ normal quotient. Thus a small normal quotient controls the ONLY possible
 intersection lost when passing from ambient Sylows to their restrictions.
 No automorphism of the normal subgroup is lifted to the ambient group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteNormalSylowPairExtension

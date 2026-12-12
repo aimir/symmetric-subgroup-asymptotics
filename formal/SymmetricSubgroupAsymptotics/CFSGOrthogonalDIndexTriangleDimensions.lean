@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularTriangle
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularTriangle
+
+@[expose] public section
 
 /-! Exact image and rank-nullity identities for the actual singular
 triangle space. They are pure linear algebra with no component premise. -/
@@ -56,8 +60,8 @@ theorem triangleY_range (P L M : Submodule K V) :
 theorem triangleSpace_finrank [FiniteDimensional K V] (P L M : Submodule K V) :
     Module.finrank K (triangleSpace P L M) + Module.finrank K ↥(P ⊔ L ⊔ M) =
       Module.finrank K P + Module.finrank K L + Module.finrank K M := by
-  have h := LinearMap.finrank_range_add_finrank_ker (sumHom P L M)
-  rw [sumHom_range] at h
-  simpa [triangleSpace, Module.finrank_prod, add_assoc, add_comm, add_left_comm] using h
+  change Module.finrank K (sumHom P L M).ker + Module.finrank K ↥(P ⊔ L ⊔ M) = _
+  rw [Nat.add_comm, ← sumHom_range, LinearMap.finrank_range_add_finrank_ker]
+  rw [Module.finrank_prod, Module.finrank_prod, Nat.add_assoc]
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTriangleDimensions

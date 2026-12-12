@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryLongPropagation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryLongPropagation
+
+@[expose] public section
 
 /-! The recovered short-root array propagates along every actual chain.
 Two original Coxeter steps across the terminal pair give the negative
 chain, without requiring an abstract Weyl orbit theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryShortPropagation
@@ -41,7 +46,7 @@ theorem all_chain_short_mem (s : ℕ) (H : Subgroup ((Mat K (s+3))ˣ))
   have hcross := hasArray_conjugate_short (s+2) H hW _ _ hlast
   have hleft : cyclePerm (s+2) (Sum.inl (⟨s+1,by omega⟩ : Fin (s+3)))=
       Sum.inl (Fin.last (s+2)) := by
-    simpa only [Bool.false_eq_true,if_false] using cyclePerm_shift (s+2) false (s+1) (by omega)
+    simpa only [Bool.false_eq_true,if_false] using! cyclePerm_shift (s+2) false (s+1) (by omega)
   have hright : cyclePerm (s+2) (Sum.inl (⟨s+2,by omega⟩ : Fin (s+3)))=
       Sum.inr (0 : Fin (s+3)) := cyclePerm_positive_last (s+2)
   simp only [Bool.false_eq_true,if_false] at hcross
@@ -50,7 +55,7 @@ theorem all_chain_short_mem (s : ℕ) (H : Subgroup ((Mat K (s+3))ˣ))
   rw [cyclePerm_positive_last] at hneg0
   have hnext : cyclePerm (s+2) (Sum.inr (0 : Fin (s+3)))=
       Sum.inr (⟨1,by omega⟩ : Fin (s+3)) := by
-    simpa only [eq_self_iff_true,if_true] using cyclePerm_shift (s+2) true 0 (by omega)
+    simpa only [eq_self_iff_true,if_true] using! cyclePerm_shift (s+2) true 0 (by omega)
   rw [hnext] at hneg0
   have hneg := side_short_mem s H hW true hneg0
   intro side

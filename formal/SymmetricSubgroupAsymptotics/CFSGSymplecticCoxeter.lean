@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSimpleWeylAction
-import Mathlib.Algebra.BigOperators.Group.List.Basic
-import Mathlib.Data.List.Range
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSimpleWeylAction
+public import Mathlib.Algebra.BigOperators.Group.List.Basic
+public import Mathlib.Data.List.Range
+
+@[expose] public section
 
 /-! An actual ordered Coxeter word in the literal elementary C group.
 The chain prefix is a list product, preserving the noncommutative order.

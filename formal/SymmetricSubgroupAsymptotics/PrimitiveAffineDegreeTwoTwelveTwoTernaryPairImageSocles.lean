@@ -8,6 +8,7 @@ literal full-image equalities, so the existing actual-image wreath theorem
 provides quotient-socle capacity three. Historical capacity two is unchanged. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

@@ -5,6 +5,7 @@ Only physical point words and three-element cyclic subgroup data are
 retained. No subgroup registry or induced-submodule census is used. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CyclicThreeNormalizerPointCertificate
@@ -81,7 +82,7 @@ theorem Certificate.head_le_two
       refine ⟨0, MulAction.mem_orbit_iff.mpr ⟨a, ?_⟩⟩
       change word C.generator C.normalizer (C.path z) • C.representative = z
       exact hz
-  simpa only [Nat.mul_one] using
+  simpa only [Nat.mul_one] using!
     BinaryCoinducedNormalizerPointCover.head_le_twice_cover_on_points x P C.normalizer
       C.normalizes (fun _ : Fin 1 => C.representative) hcover f hf rho hL hdim hrho B
 

@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.FiniteSeedJoinEscapeCoverage
 Callers prove that property for actual adjunctions and joins; this theorem
 only performs the finite maximal-row argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 

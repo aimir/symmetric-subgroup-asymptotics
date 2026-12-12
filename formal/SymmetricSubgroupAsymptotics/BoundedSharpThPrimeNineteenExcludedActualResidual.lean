@@ -6,6 +6,7 @@ retain the proved HN exclusion and remove actual Th through its
 unconditional selected19 certificate once checked. The remaining literal
 tags are J2, Co1, Co2, Ly and ON. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BoundedSharpThPrimeNineteenExcludedActualResidual
@@ -55,8 +56,8 @@ theorem refine_primitive (hCFSG : CFSG.CFSGClassification) (hhi : n ≤ 21)
   by_cases hs : s=.th
   · subst s
     have hg := PrimitiveSocleThPrimeNineteenBoundedSharp.genRank_le_sharpFloor_of_th
-      D hCFSG (by simpa only [Nat.card_fin] using hhi) e
-    exact Or.inl (by simpa only [Nat.card_fin] using hg)
+      D hCFSG (by simpa only [Nat.card_fin] using! hhi) e
+    exact Or.inl (by simpa only [Nat.card_fin] using! hg)
   · exact Or.inr ⟨hp,D,s,⟨e⟩,hglobal,hY,hnew,hlarge,hmonster,hco3,hj1,hhn,hs⟩
 
 theorem refine_original_nonaffine

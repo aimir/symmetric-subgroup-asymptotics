@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualUniformOriginalCaseI
 its prescribed current menu is injective, canonical zero priorities give
 Case I, and ONE global P(r) is paid at this stopping leaf only. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualChosenHistoryCaseI

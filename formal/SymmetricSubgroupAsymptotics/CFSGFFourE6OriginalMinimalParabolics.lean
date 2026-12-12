@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6GeneratedOriginalProjection
-import SymmetricSubgroupAsymptotics.CFSGCentralKernelPSubgroupReflection
-import SymmetricSubgroupAsymptotics.CFSGSurjectiveMinimalOvergroups
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6GeneratedOriginalProjection
+public import SymmetricSubgroupAsymptotics.CFSGCentralKernelPSubgroupReflection
+public import SymmetricSubgroupAsymptotics.CFSGSurjectiveMinimalOvergroups
+
+@[expose] public section
 
 /-! The original simple F4 Sylow normalizer has exactly four minimal
 strict overgroups, the images of the literal relative simple parabolics.
@@ -8,6 +12,7 @@ The actual central kernel and positive Sylow injection justify all
 normalizer reflection and subgroup correspondences. No original
 automorphism is lifted to a matrix source. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -90,7 +95,7 @@ theorem original_minimal_overgroup_eq_simpleParabolic (K : Type) [Field K] [Fini
     obtain ⟨a, ha⟩ := exists_parabolicGenerated_le K (RingEquiv.refl K) M hBM
     exact ⟨a, (hminimal _ (upperGenerated_lt_parabolicGenerated K (RingEquiv.refl K) a) ha).symm⟩
   · rwa [upperGenerated_map_original K p]
-  · simpa only [upperGenerated_map_original K p] using hmin
+  · simpa only [upperGenerated_map_original K p] using! hmin
 
 theorem originalSimpleParabolic_injective (K : Type) [Field K] [Finite K]
     (p : ℕ) [Fact p.Prime] [CharP K p] [IsSimpleGroup (Projective CartanMatrix.F₄ K)] :

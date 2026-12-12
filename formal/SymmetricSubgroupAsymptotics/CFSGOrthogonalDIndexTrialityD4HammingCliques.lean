@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingTwins
-import Mathlib.Data.Set.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingTwins
+public import Mathlib.Data.Set.Basic
+
+@[expose] public section
 
 /-! Genuine coordinate-clique classification in a three-factor
 Hamming residue. This is a combinatorial prerequisite for recognizing
 the three local triality directions, not a global coherence axiom. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingTwins
 variable {A B C : Type*}
 

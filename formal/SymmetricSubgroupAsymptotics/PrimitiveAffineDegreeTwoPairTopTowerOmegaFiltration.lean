@@ -12,6 +12,7 @@ the original quotient action, retaining the literal kernels and charts.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -43,7 +44,7 @@ theorem rawKernelOmegaProjection_conjugate
       (R.rawKernelOmegaProjection N z :
         R.frame.top.range ⧸ R.outerTopNormal N.1) *
       (R.outerQuotientMap N q)⁻¹
-  simpa only [map_mul, map_inv] using
+  simpa only [map_mul, map_inv] using!
     congrArg (R.outerQuotientMap N)
       (binaryKernelOmegaConjugate_val (R.rawQuotientMap N) q z)
 

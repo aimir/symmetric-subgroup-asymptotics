@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.GeneratedCarrierNormal8T27.Derived
-import SymmetricSubgroupAsymptotics.GeneratedCarrierNormal8T27.RadicalProfiles
-import SymmetricSubgroupAsymptotics.FiniteQuotientInvariantMasks
+module
+
+public import SymmetricSubgroupAsymptotics.GeneratedCarrierNormal8T27.Derived
+public import SymmetricSubgroupAsymptotics.GeneratedCarrierNormal8T27.RadicalProfiles
+public import SymmetricSubgroupAsymptotics.FiniteQuotientInvariantMasks
+
+@[expose] public section
 
 /-! Exact center and derived orders of all 13 original J quotients.
 Selected by export_lean_carrier_j_quotients.py. Stored carrier profiles
 are not proof inputs; every mask is bound to the same original elements. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -320,7 +325,6 @@ theorem originalAmbientGenerators_full :
     Subgroup.closure (Set.range originalAmbientGenerators) = ⊤ := by
   have h := congrArg (fun K : Subgroup Source =>
     K.map BinaryMenuCayley8T27.originalEquiv.toMonoidHom) generators_full
-  dsimp only at h
   rw [MonoidHom.map_closure, Subgroup.map_top_of_surjective
     BinaryMenuCayley8T27.originalEquiv.toMonoidHom
     BinaryMenuCayley8T27.originalEquiv.surjective] at h
@@ -361,7 +365,8 @@ theorem original_centerMask_test (i : Fin 13) (x : Fin 64) :
   apply forall_congr'
   intro j
   have h := originalEquiv_mem_originalKernel i ⁅(⟨x⟩ : Source), generators j⁆
-  simpa only [map_commutatorElement] using h.symm
+  simp only [map_commutatorElement] at h
+  exact h.symm
 
 theorem original_intersectionMask_mem (i : Fin 13) (x : Fin 64) :
     intersectionMask i x = true ↔

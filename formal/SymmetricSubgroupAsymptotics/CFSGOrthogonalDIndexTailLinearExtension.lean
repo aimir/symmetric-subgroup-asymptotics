@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailQuadratic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailQuadratic
+
+@[expose] public section
 
 /-! Explicit extension by a zero hyperbolic pair, and its literal
 left inverse. Both new head coordinates are zero. This is a linear map

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticInitialTorusConjugates
-import SymmetricSubgroupAsymptotics.CFSGTwoRootExtraction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticInitialTorusConjugates
+public import SymmetricSubgroupAsymptotics.CFSGTwoRootExtraction
+
+@[expose] public section
 
 /-! A pure long root extracted from two explicitly specified actual
 C elements. This is the original elementary group, with no generation

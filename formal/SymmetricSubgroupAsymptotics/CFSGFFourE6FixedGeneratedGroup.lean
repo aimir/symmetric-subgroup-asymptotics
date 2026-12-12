@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6SignedFixedInclusion
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedRangePreimage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6SignedFixedInclusion
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedRangePreimage
+
+@[expose] public section
 
 /-! The literal folded F4 matrix group is exactly the group generated
 by the two actual identity-diagram-fixed E6 unipotent groups. This is a

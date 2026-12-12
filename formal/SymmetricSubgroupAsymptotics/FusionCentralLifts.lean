@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FusionEpimorphismLifts
-import Mathlib.GroupTheory.Subgroup.Center
+module
+
+public import SymmetricSubgroupAsymptotics.FusionEpimorphismLifts
+public import Mathlib.GroupTheory.Subgroup.Center
+
+@[expose] public section
 
 /-!
 # Central-cut fibres on the original complete source

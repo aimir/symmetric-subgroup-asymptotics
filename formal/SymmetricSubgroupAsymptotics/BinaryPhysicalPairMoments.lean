@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryPhysicalPairCertificate
-import SymmetricSubgroupAsymptotics.JointSourceGraphs
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPhysicalPairCertificate
+public import SymmetricSubgroupAsymptotics.JointSourceGraphs
+
+@[expose] public section
 
 /-! The exact quotient cover in a physical pair certificate supplies the
 common-source moment for its central-marker weight. Every power retains one
@@ -7,6 +11,7 @@ complete original source subgroup. This proves the moment and nonnegativity
 inputs for that weight; the corresponding local counting envelope remains a
 separate obligation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

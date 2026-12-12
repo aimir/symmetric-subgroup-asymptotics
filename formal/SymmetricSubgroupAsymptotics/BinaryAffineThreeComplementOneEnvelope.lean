@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryAffineThreeComplementEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryAffineThreeComplementEnvelope
+
+@[expose] public section
 
 /-! Dimension one for complementary power three. There is one exact
 starting-exponent seed; every larger exponent uses the same uniform
 Wallis and root-ratio argument. The total and matching charges remain
 correlated, including the natural top-ceiling error. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryAffineThreeComplementOneEnvelope
 open BinaryAffineThreeComplementEnvelope BinaryAffineThreeComplementRootBounds
@@ -23,9 +28,9 @@ theorem envelope_le (a : ℕ) (ha : 7 ≤ a) (C m B u L : ℝ)
     (div_le_div_of_nonneg_right (Real.sqrt_le_sqrt hrad') (by positivity)).trans
       (error_one a ha)
   have hmain := joint_scaled_le 1 C m u L ((2 : ℝ)^a) (91/100) (1/40)
-    hm0 hmC (by simpa only [Nat.cast_one,one_pow] using hC)
+    hm0 hmC (by simpa only [Nat.cast_one,one_pow] using! hC)
       (by norm_num <;> assumption) (by norm_num) (by norm_num)
-        (by simpa only [Nat.cast_one] using hfirst) (by simpa only [Nat.cast_one] using herror)
+        (by simpa only [Nat.cast_one] using! hfirst) (by simpa only [Nat.cast_one] using! herror)
   have htop : Real.sqrt (1+1/L) ≤ 17/16 := by
     have hh := div_le_div_of_nonneg_left (by norm_num : (0 : ℝ) ≤ 1)
       (by norm_num : (0 : ℝ) < 8) hL
@@ -51,9 +56,9 @@ theorem starting_envelope_le (C m u L : ℝ)
     have hh := div_le_div_of_nonneg_right hroot (by norm_num : (0 : ℝ) ≤ 64)
     convert hh using 1 <;> norm_num
   have hmain := joint_scaled_le 1 C m u L ((2 : ℝ)^6) (235/256) (47/1024)
-    hm0 hmC (by simpa only [Nat.cast_one,one_pow] using hC)
+    hm0 hmC (by simpa only [Nat.cast_one,one_pow] using! hC)
       (by norm_num <;> assumption) (by norm_num) (by norm_num)
-        (by simpa only [Nat.cast_one] using hfirst) (by simpa only [Nat.cast_one] using herror)
+        (by simpa only [Nat.cast_one] using! hfirst) (by simpa only [Nat.cast_one] using! herror)
   have htop : Real.sqrt (1+1/L) ≤ 213/200 := by
     have hh := div_le_div_of_nonneg_left (by norm_num : (0 : ℝ) ≤ 1)
       (by norm_num : (0 : ℝ) < 15/2) hL

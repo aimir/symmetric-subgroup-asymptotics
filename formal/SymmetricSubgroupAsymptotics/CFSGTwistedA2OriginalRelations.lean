@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRelations
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRelations
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! Actual rank-two Serre quotient relations for the eight-vector source
 span. These identities are proved before any natural realization is

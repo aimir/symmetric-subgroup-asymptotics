@@ -5,6 +5,7 @@ S4 envelope into its two isotypic parts. This is a linear-module split,
 not a splitting assertion for the original retained group quotient. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryFourBlockAugmentation
@@ -33,7 +34,7 @@ def envelopeSectionSum (E : Submodule Scalar SymmetricEnvelope) :
     have h := E.add_mem ht ha
     simp only [Prod.mk_add_mk, add_zero] at h
     change (x.1.1, (0 : Local × Local) + x.2.1) ∈ E at h
-    simpa only [zero_add] using h⟩
+    simpa only [zero_add] using! h⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 

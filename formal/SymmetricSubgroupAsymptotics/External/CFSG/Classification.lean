@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.External.CFSG.Index
-import Mathlib.GroupTheory.Subgroup.Simple
-import Mathlib.Algebra.Group.TransferInstance
+module
+
+public import SymmetricSubgroupAsymptotics.External.CFSG.Index
+public import Mathlib.GroupTheory.Subgroup.Simple
+public import Mathlib.Algebra.Group.TransferInstance
+
+@[expose] public section
 
 /-!
 # The CFSG exhaustiveness hypothesis

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CoefficientIntegral
-import SymmetricSubgroupAsymptotics.SaddleAssembly
-import SymmetricSubgroupAsymptotics.AsymptoticTransfer
+module
+
+public import SymmetricSubgroupAsymptotics.CoefficientIntegral
+public import SymmetricSubgroupAsymptotics.SaddleAssembly
+public import SymmetricSubgroupAsymptotics.AsymptoticTransfer
+
+@[expose] public section
 
 /-! The relative saddle estimate for the approved explicit benchmarks. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

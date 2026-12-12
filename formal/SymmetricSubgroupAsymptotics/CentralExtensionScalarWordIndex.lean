@@ -8,6 +8,7 @@ import Mathlib.LinearAlgebra.Quotient.Card
 pay one coupled index bound. The central intersection is arbitrary over
 the prime field and belongs to the same radical intersection and join. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CentralExtensionScalarWordIndex
@@ -78,11 +79,11 @@ theorem index_le_of_scalar_words (N : Subgroup P) [N.Normal]
   have hn := CentralLayerOrbitCapacityNumerics.normalized_orbit_capacity 1
     (Nat.card K-1) (Nat.card K) (Nat.card K^(2*m)) M.index
     (Nat.card C) (Nat.card W) L.index (Nat.card K^m)
-    (Nat.card_pos (α := C)) hw (by simpa only [one_mul] using hc) he
+    (Nat.card_pos (α := C)) hw (by simpa only [one_mul] using! hc) he
   apply Nat.le_of_mul_le_mul_right _ (pow_pos (Nat.card_pos (α := K)) m)
   calc
     (Nat.card K^m*(Nat.card K-1))*Nat.card K^m =
         (Nat.card K-1)*Nat.card K^(2*m) := by rw [two_mul,pow_add]; ring
-    _ ≤ M.index*Nat.card K^m := by simpa only [one_mul] using hn
+    _ ≤ M.index*Nat.card K^m := by simpa only [one_mul] using! hn
 
 end SymmetricSubgroupAsymptotics.CentralExtensionScalarWordIndex

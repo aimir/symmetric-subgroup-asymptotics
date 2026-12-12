@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.BinaryTwistedQuartetLoewyCoordinates
 /-! The literal middle chart has exactly the constant-plane kernel on
 the radical. No dimension or head bound is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 namespace SymmetricSubgroupAsymptotics.BinaryTwistedQuartetMiddleKernel
 open BinaryTwistedQuartetPolynomial (Bit Plane cubic)
 open BinaryTwistedQuartetLoewyCoordinates

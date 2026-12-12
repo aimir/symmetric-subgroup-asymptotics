@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryAdmissibleIndexSquare
-import SymmetricSubgroupAsymptotics.CFSGExceptionalSufficientSimpleIndexReduction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryAdmissibleIndexSquare
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalSufficientSimpleIndexReduction
+
+@[expose] public section
 
 /-! After the proved unitary index squares, that residual branch asks
 only for its outer-order budget. Other remaining model bounds stay
 explicit and unchanged. This is not a completed CFSG reduction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

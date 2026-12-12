@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryStarCoverage
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryStarCoverage
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-! Every original D simple-root parameter is recovered from the
 binary pair. Same-side roots follow by star commutators, and both fork
 roots occur in the star itself. Scalar specialization uses only card2. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped CharTwo

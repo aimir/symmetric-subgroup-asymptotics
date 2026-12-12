@@ -18,6 +18,7 @@ finite frames and the proved large-block exhaustion.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

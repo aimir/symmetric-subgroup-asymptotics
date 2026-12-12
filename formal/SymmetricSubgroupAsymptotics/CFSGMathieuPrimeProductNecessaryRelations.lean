@@ -9,6 +9,9 @@ product A=pinnedX*pinnedY. The second represented image is h^-1*A.
 No simplicity, finite capacity, original-model recovery, or converse of
 the relator conditions is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyThreeProductNecessaryRelations

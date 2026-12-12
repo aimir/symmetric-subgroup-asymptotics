@@ -54,7 +54,7 @@ theorem uniform {R : Type} [Group R] (p : R →* Equiv.Perm (Fin 2))
   intro i
   fin_cases i
   · exact ⟨0, 0, by simp⟩
-  · exact ⟨0, 1, by simpa only [pow_one] using hg⟩
+  · exact ⟨0, 1, by simpa only [pow_one] using! hg⟩
 
 theorem normalGen_le {R : Type} [Group R] [Finite R]
     (p : R →* Equiv.Perm (Fin 2)) (g : R) (hg : p g 0 = 1)

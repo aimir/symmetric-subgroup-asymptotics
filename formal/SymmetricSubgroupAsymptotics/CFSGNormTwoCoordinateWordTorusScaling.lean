@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSimpleRootParametrization
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordRootElementSign
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootTorusConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSimpleRootParametrization
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordRootElementSign
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootTorusConjugation
+
+@[expose] public section
 
 /-! Exact torus scaling on a displayed positive-simple Weyl-word chart.
 Integral sign comparison with the selected root parametrization cancels
 from the conjugation formula, leaving its actual lattice coroot weight.
 No choice of signs or field-valued root recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordTorusScaling

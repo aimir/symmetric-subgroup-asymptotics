@@ -14,6 +14,7 @@ complement is nonsoluble.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 
@@ -43,7 +44,7 @@ theorem complementTrace_charge_le_primitiveBound
     (x : Fin w)
     (C : A.ElementaryChart hprimitive)
     (T : FixedTargetCompositionTrace (A.complement x))
-    (hnonsolvable : ¬ IsSolvable (A.complement x)) :
+    (hnonsolvable : ¬ Group.IsSolvable (A.complement x)) :
     ((T.envelope.abelianLength + C.d + 1 : ℕ) : ℝ) ≤
       (8 / 3 : ℝ) * Real.logb 2 w - 4 / 3 := by
   letI : Fact A.p.Prime := C.primeFact

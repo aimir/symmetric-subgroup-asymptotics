@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRelations
-import Mathlib.Tactic.Module
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRelations
+public import Mathlib.Tactic.Module
+
+@[expose] public section
 
 /-! Signed Cartan weights and opposite simple brackets in the actual
 original rational Serre quotient. Divided-power weights are proved by

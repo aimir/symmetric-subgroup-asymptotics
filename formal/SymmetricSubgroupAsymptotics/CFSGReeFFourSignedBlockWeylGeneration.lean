@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourSimpleBlockPeelingGeneration
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleWeylConstantWord
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleNegativeFamily
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterUnipotentGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourSimpleBlockPeelingGeneration
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleWeylConstantWord
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleNegativeFamily
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterUnipotentGeneration
+
+@[expose] public section
 
 /-! The actual two relative Weyl words lie in any subgroup containing
 the four signed simple blocks. The middle proof uses its checked constant
 word with a genuinely negative middle factor. No rank-one recognition
 or equality of source words from lattice actions is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

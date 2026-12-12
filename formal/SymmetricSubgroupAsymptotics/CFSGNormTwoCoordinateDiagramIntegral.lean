@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDiagramMatrices
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralRealization
-import SymmetricSubgroupAsymptotics.CFSGQuadraticRootReindex
-import SymmetricSubgroupAsymptotics.CFSGSerreDiagramFree
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDiagramMatrices
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralRealization
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticRootReindex
+public import SymmetricSubgroupAsymptotics.CFSGSerreDiagramFree
+
+@[expose] public section
 
 /-! Diagram covariance of the SAME integral coordinate Geck realization.
 The integer generators follow by cast injectivity from actual rational

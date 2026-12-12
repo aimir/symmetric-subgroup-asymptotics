@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingMaximalCliques
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4CliqueFlags
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NeighborTwins
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingMaximalCliques
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4CliqueFlags
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NeighborTwins
+
+@[expose] public section
 
 /-! Maximal cliques in the ORIGINAL root-plane residue are literal
 three-space tops or point stars in one of the two genuine maximal-space
 components. Full neighbour fibres are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

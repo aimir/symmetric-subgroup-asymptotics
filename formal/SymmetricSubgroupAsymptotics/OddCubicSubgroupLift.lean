@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.SylowEpimorphismRestriction
 kernel. A Sylow subgroup of its original preimage supplies a cubic lift;
 no independent local lifts or split extension are postulated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OddCubicSubgroupLift
 local instance : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩

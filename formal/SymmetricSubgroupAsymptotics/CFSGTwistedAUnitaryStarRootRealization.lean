@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarRankOneAction
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRootOrthogonality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarRankOneAction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRootOrthogonality
+
+@[expose] public section
 
 /-! Every normalized rank-one coefficient in the actual two-plane shear
 is an element of the original natural central root subgroup at its
 literal singular point. The parameter is divided by the actual norm
 of a chosen representative; no root-line identification is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -35,7 +40,7 @@ theorem starRankOne_eq_conjugate_of_scale (q : CFSG.PrimePower) (s : ℕ)
   have hp : centralRootAxisFunctional q s g x =
       definingFieldAutomorphism q 2 c * unitaryNaturalPair q (s + 3) (starVector q s v) x := by
     rw [← unitaryCentralVector_pair, hgv]
-    exact (by simpa only [one_smul, mul_one] using
+    exact (by simpa only [one_smul, mul_one] using!
       (hermitianPair_smul (definingFieldAutomorphism q 2)
         (signedReversalUnit (q.Extension 2) (s + 3) : Mat (q.Extension 2) (s + 3))
         c 1 (starVector q s v) x))

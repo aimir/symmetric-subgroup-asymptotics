@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitConjugationPolynomial
-import SymmetricSubgroupAsymptotics.CFSGUnitConjugationNilpotence
-import SymmetricSubgroupAsymptotics.CFSGPairSubalgebraQuadraticExponentials
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitConjugationPolynomial
+public import SymmetricSubgroupAsymptotics.CFSGUnitConjugationNilpotence
+public import SymmetricSubgroupAsymptotics.CFSGPairSubalgebraQuadraticExponentials
+
+@[expose] public section
 
 /-! Two-parameter collecting inside the SAME noncommutative algebra.
 Every cubic identity is recovered from a genuine unit conjugation. -/

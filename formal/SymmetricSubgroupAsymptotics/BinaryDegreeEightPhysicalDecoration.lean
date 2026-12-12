@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierDecorationCode
-import SymmetricSubgroupAsymptotics.BinaryCarrierDependentVariableWordProducer
-import SymmetricSubgroupAsymptotics.BinaryDegreeEightCarrierSourceBridge
-import Mathlib.Data.Fintype.Sort
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDecorationCode
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDependentVariableWordProducer
+public import SymmetricSubgroupAsymptotics.BinaryDegreeEightCarrierSourceBridge
+public import Mathlib.Data.Fintype.Sort
+
+@[expose] public section
 
 /-!
 # Bounded physical decorations for varying degree-eight carrier cells
@@ -30,6 +34,7 @@ No assertion about non-eight-point orbits is made here.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 
@@ -197,24 +202,24 @@ theorem routeHeader_injective {N : ℕ} (hN : 4 ≤ N) :
           apply congrArg LocalRouteTag.base
           apply baseDigit_injective
           apply smallDigit_injective hN
-          simpa [routeHeader] using hone
+          simpa [routeHeader] using! hone
       | exceptional b =>
           have hbad : (0 : Fin 8) = 1 := by
             apply smallDigit_injective hN
-            simpa [routeHeader] using hzero
+            simpa [routeHeader] using! hzero
           norm_num at hbad
   | exceptional a =>
       cases b with
       | base b =>
           have hbad : (1 : Fin 8) = 0 := by
             apply smallDigit_injective hN
-            simpa [routeHeader] using hzero
+            simpa [routeHeader] using! hzero
           norm_num at hbad
       | exceptional b =>
           apply congrArg LocalRouteTag.exceptional
           apply Fin.castLE_injective (show 3 ≤ 8 by omega)
           apply smallDigit_injective hN
-          simpa [routeHeader] using hone
+          simpa [routeHeader] using! hone
 
 /-- The reconstruction data for one changed block.  The eight representatives
 record the complete labelled point chart, rather than only its unlabelled
@@ -274,18 +279,18 @@ theorem BlockRecord.encode_injective {N : ℕ} (hN : 4 ≤ N) :
   intro r s hrs
   have hleast : r.leastPoint = s.leastPoint := by
     apply pointSymbol_injective N
-    simpa [BlockRecord.encode] using
+    simpa [BlockRecord.encode] using!
       congrFun hrs (fieldEquiv (.inl 0))
   have hroute : r.route = s.route := by
     apply routeHeader_injective hN
     funext k
-    simpa [BlockRecord.encode] using
+    simpa [BlockRecord.encode] using!
       congrFun hrs (fieldEquiv (.inr (.inl k)))
   have hrepresentatives :
       r.targetRepresentative = s.targetRepresentative := by
     funext k
     apply pointSymbol_injective N
-    simpa [BlockRecord.encode] using
+    simpa [BlockRecord.encode] using!
       congrFun hrs (fieldEquiv (.inr (.inr k)))
   cases r
   cases s
@@ -364,7 +369,7 @@ theorem packTable_injective {N Cold : ℕ} (hN : 4 ≤ N) :
   let q : Fin (Cold * 11) := finProdFinEquiv (b, f)
   let z : Fin (6 * (2 * Cold)) := Fin.castLE (by omega) q
   have hz : z.val < Cold * 11 := by
-    simpa [z] using q.isLt
+    simpa [z] using! q.isLt
   have hfield := congrFun hTU z
   have hbf : finProdFinEquiv.symm q = (b,f) :=
     finProdFinEquiv.symm_apply_apply (b,f)
@@ -374,7 +379,7 @@ theorem packTable_injective {N Cold : ℕ} (hN : 4 ≤ N) :
       (T (finProdFinEquiv.symm q).1) (finProdFinEquiv.symm q).2 =
     optionalBlockEncode hN
       (U (finProdFinEquiv.symm q).1) (finProdFinEquiv.symm q).2 at hfield
-  simpa [hbf] using hfield
+  simpa [hbf] using! hfield
 
 /-- The standard decoration itself is already the exact `12*Cold`-symbol
 budget. -/
@@ -527,6 +532,8 @@ theorem card_le_bound_mul_sum [Finite Actual]
           Nat.card (PhysicalFamily
             (N - binSupport b.1) b.1.1.1 b.1.1.2 (Fin (2 * N))) := by
   letI : Finite (DecorationCode N Cold 6) := inferInstance
+  letI : Finite (Target N Cold) :=
+    BinaryCarrierActualDecoratedTransport.targetFinite _ _
   calc
     Nat.card Actual ≤
         Nat.card (DecorationCode N Cold 6 × Target N Cold) :=
@@ -538,7 +545,8 @@ theorem card_le_bound_mul_sum [Finite Actual]
         ∑ b : RetainedBin N Cold,
           Nat.card (PhysicalFamily
             (N - binSupport b.1) b.1.1.1 b.1.1.2 (Fin (2 * N))) := by
-      rw [decorationCode_card,Nat.card_sigma]
+      rw [decorationCode_card,
+        BinaryCarrierActualDecoratedTransport.Transport.target_card_eq_sum]
 
 /-- A completed varying-cell encoding directly gives the abstract physical
 transport.  No common product cell or fixed global route word occurs in this

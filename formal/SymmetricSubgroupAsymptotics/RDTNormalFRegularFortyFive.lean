@@ -9,6 +9,9 @@ lift offsets, has the normal-F packet for ALL nonabelian normal quotients.
 The finite calculation uses only the complete invariant-axis registry,
 restricted to proper subspaces of the original derived axis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 
@@ -101,14 +104,14 @@ theorem regular45_five_quarters_normalF_packet
       Real.logb 2 (n : ℝ) ≤ k := by
     apply (Real.logb_le_iff_le_rpow (by norm_num : (1 : ℝ) < 2)
       (by exact_mod_cast hn)).mpr
-    simpa only [Real.rpow_natCast, Nat.cast_pow, Nat.cast_ofNat] using
+    simpa only [Real.rpow_natCast, Nat.cast_pow, Nat.cast_ofNat] using!
       (show (n : ℝ) ≤ (2 ^ k : ℕ) by exact_mod_cast hk)
   have hdlog : MarkedC4.ActualNormalFMarkedPeel.commutatorLog (⊤ : Subgroup (U ⧸ N)) ≤ 4 := by
-    simpa using hlog _ 4 Nat.card_pos hd
+    simpa using! hlog _ 4 Nat.card_pos hd
   have hzlog : MarkedC4.ActualNormalFMarkedPeel.centralLog (⊤ : Subgroup (U ⧸ N)) ≤ 3 := by
     simpa only [MarkedC4.ActualNormalFMarkedPeel.centralLog,
       MarkedC4.RDTNormalFInterface.targetCentralizer, Subgroup.coe_top,
-      Subgroup.centralizer_univ, Nat.cast_ofNat] using hlog _ 3 Nat.card_pos hz
+      Subgroup.centralizer_univ, Nat.cast_ofNat] using! hlog _ 3 Nat.card_pos hz
   exact ⟨⊤, inferInstance, by linarith, by linarith⟩
 
 end SymmetricSubgroupAsymptotics.BinaryPairFrame

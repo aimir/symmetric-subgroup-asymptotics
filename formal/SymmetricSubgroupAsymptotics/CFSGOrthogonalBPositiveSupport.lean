@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreEF
-import Mathlib.Tactic.NoncommRing
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreEF
+public import Mathlib.Tactic.NoncommRing
+
+@[expose] public section
 
 /-! Exact support identities of actual B positive roots. They prove the
 extra fourth conjugation coefficient vanishes on simple generators, and

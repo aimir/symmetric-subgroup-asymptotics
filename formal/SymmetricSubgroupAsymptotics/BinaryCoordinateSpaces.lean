@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryInvariantRegistry
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Data.ZMod.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryInvariantRegistry
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.Data.ZMod.Basic
+
+@[expose] public section
 
 /-! Reversible coordinate charts make every retained binary subspace an
 actual submodule. Membership and dimension are consequences of checked
 linear maps; no subspace-cardinality label is trusted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

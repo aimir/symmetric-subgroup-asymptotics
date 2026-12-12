@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7Y1RankTailSource
-import SymmetricSubgroupAsymptotics.BinaryMarkedInvariantsCongr
-import SymmetricSubgroupAsymptotics.BinaryRankTailFiftyOne
-import SymmetricSubgroupAsymptotics.NaturalA4ScalarFourHead
-import SymmetricSubgroupAsymptotics.NaturalA4ComparatorAction
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7Y1RankTailSource
+public import SymmetricSubgroupAsymptotics.BinaryMarkedInvariantsCongr
+public import SymmetricSubgroupAsymptotics.BinaryRankTailFiftyOne
+public import SymmetricSubgroupAsymptotics.NaturalA4ScalarFourHead
+public import SymmetricSubgroupAsymptotics.NaturalA4ComparatorAction
+
+@[expose] public section
 
 /-!
 # Y1: the summed-source rank-tail certificate
@@ -24,6 +28,7 @@ it is meant for the summed-source physical transfer.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -116,7 +121,7 @@ theorem y1RankTail_squareCompletion (b : ℕ) :
     ((b : ℝ) + 2 * rankTail51Tilt b) ^ 2 / 16 -
         (rankTail51Tilt b : ℝ) * (51 / 200) * b ≤
       (b : ℝ) ^ 2 / 16 - (b : ℝ) ^ 2 / 40000 + 1 / 4 := by
-  simpa using rankTail51_squareCompletion b 0
+  simpa using! rankTail51_squareCompletion b 0
 
 /-- The cold slope `153/200` meets the width-eight cold gap at the global
 `ρ = 1/8192`. -/
@@ -282,6 +287,7 @@ private theorem epi_le_completeWeight_of_equiv
     (M : {M : Subgroup R // M.Normal}) (e : Q ≃* R ⧸ M.1) :
     (Nat.card (GroupEpimorphism J Q) : ℝ) ≤
       completeQuotientWeight (R := R) J := by
+  letI : Fintype (Subgroup R) := Fintype.ofFinite _
   have htransport : Nat.card (GroupEpimorphism J Q) =
       Nat.card (GroupEpimorphism J (R ⧸ M.1)) :=
     fusionGroupEpimorphism_card_congr (MulEquiv.refl J) e
@@ -309,7 +315,7 @@ theorem nonbottom_epi_le_weight
     let eN : (A4 ⧸ N.1) ≃*
         (A4 ⧸ alternatingGroup.kleinFour (Fin 4)) :=
       QuotientGroup.congr N.1 (alternatingGroup.kleinFour (Fin 4))
-        (MulEquiv.refl A4) (by simpa using hK)
+        (MulEquiv.refl A4) (by simpa using! hK)
     let eK : (A4 ⧸ alternatingGroup.kleinFour (Fin 4)) ≃*
         (A4 ⧸ NaturalA4ScalarFourHead.top.ker) :=
       QuotientGroup.congr (alternatingGroup.kleinFour (Fin 4))
@@ -318,13 +324,13 @@ theorem nonbottom_epi_le_weight
     let M : {M : Subgroup CyclicThree // M.Normal} := ⟨⊥, inferInstance⟩
     have e : (A4 ⧸ alternatingGroup.kleinFour (Fin 4)) ≃*
         (CyclicThree ⧸ M.1) := by
-      simpa only [M] using eK.trans
+      simpa only [M] using! eK.trans
         ((QuotientGroup.quotientKerEquivOfSurjective
           NaturalA4ScalarFourHead.top NaturalA4ScalarFourHead.top_surjective).trans
             QuotientGroup.quotientBot.symm)
     exact epi_le_completeWeight_of_equiv J M (eN.trans e)
   · let eN : (A4 ⧸ N.1) ≃* (A4 ⧸ (⊤ : Subgroup A4)) :=
-      QuotientGroup.congr N.1 ⊤ (MulEquiv.refl A4) (by simpa using htop)
+      QuotientGroup.congr N.1 ⊤ (MulEquiv.refl A4) (by simpa using! htop)
     let M : {M : Subgroup CyclicThree // M.Normal} := ⟨⊤, inferInstance⟩
     exact epi_le_completeWeight_of_equiv J M
       (eN.trans (quotientTopEquiv A4 CyclicThree))
@@ -341,7 +347,7 @@ theorem scalarFour_polynomial_absorption (b : ℕ) :
     hbq.trans (Nat.mul_le_mul_left 13 hqpow)
   have hqNat : 13 * q ≤ b := by
     dsimp only [q]
-    simpa only [mul_comm] using Nat.div_mul_le_self b 13
+    simpa only [mul_comm] using! Nat.div_mul_le_self b 13
   have hqR : (q : ℝ) ≤ ((1 : ℝ) / 13) * b := by
     have h : (13 : ℝ) * q ≤ b := by exact_mod_cast hqNat
     linarith
@@ -393,7 +399,7 @@ theorem bottom_epi_cold {b : ℕ} (J : Subgroup (Equiv.Perm (Fin b)))
         nlinarith [show (0 : ℝ) ≤ b by positivity]
   calc
     _ ≤ 12 * (((b : ℝ) + 1) *
-        (2 : ℝ) ^ ((51 / 200 : ℝ) * b)) := by simpa [mul_assoc] using hraw
+        (2 : ℝ) ^ ((51 / 200 : ℝ) * b)) := by simpa [mul_assoc] using! hraw
     _ ≤ 12 * (13 * (2 : ℝ) ^ ((1 / 3 : ℝ) * b)) :=
       mul_le_mul_of_nonneg_left (scalarFour_polynomial_absorption b) (by norm_num)
     _ = _ := by ring

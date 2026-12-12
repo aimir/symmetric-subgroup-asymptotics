@@ -7,6 +7,7 @@ characteristic-two field, a matrix with diagonal u and off-diagonal u+1
 commutes with it and has determinant3u+2=u. This supplies every unit as
 an actual centralizer determinant, with no field-size search. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SLThreeCharacteristicTwoOriginCentralizer

@@ -7,6 +7,7 @@ The adjacent transpositions are explicit conjugates of one transposition
 by powers of the actual eight-cycle. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.SymmetricEightTwoGenerators

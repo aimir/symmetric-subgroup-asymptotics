@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairModuleLayerDimension
 layers controls the full dimension of a high-head original submodule.
 Arbitrary affine lift offsets are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 variable {X : Type} [Finite X] {w : ℕ} {U : Subgroup (Equiv.Perm X)}

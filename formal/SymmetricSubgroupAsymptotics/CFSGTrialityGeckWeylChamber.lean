@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSimpleOrbitFlags
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveWordNormalizer
-import SymmetricSubgroupAsymptotics.CFSGIntegralNormTwoSigns
-import Mathlib.Data.ZMod.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSimpleOrbitFlags
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveWordNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGIntegralNormTwoSigns
+public import Mathlib.Data.ZMod.Basic
+
+@[expose] public section
 
 /-! A nonidentity actual D4 Weyl word has a negative simple image.
 If its action commutes with triality, an entire actual relative simple
@@ -64,7 +68,7 @@ private theorem outer_orbit_negative (w : List (Fin 4))
     ∀ i ∈ orbitWord false, ∀ j, (rootAction w (Index i)).val j ≤ 0 := by
   intro i hi
   have h : i = 0 ∨ i = 2 ∨ i = 3 := by simpa only [orbitWord,Bool.false_eq_true,
-    ↓reduceIte,List.mem_cons,List.mem_singleton,List.not_mem_nil,or_false] using hi
+    ↓reduceIte,List.mem_cons,List.mem_singleton,List.not_mem_nil,or_false] using! hi
   rcases h with rfl | rfl | rfl
   · exact h0
   · exact h2
@@ -80,7 +84,7 @@ theorem exists_negative_orbit (w : List (Fin 4)) (hw : linearAction w ≠ 1)
     exact ⟨false,outer_orbit_negative w hi h2 h3⟩
   · refine ⟨true,?_⟩
     intro i him
-    have he : i = 1 := by simpa only [orbitWord,↓reduceIte,List.mem_singleton] using him
+    have he : i = 1 := by simpa only [orbitWord,↓reduceIte,List.mem_singleton] using! him
     subst i
     exact hi
   · have h3 := negative_simple_partner w hcomm 2 hi

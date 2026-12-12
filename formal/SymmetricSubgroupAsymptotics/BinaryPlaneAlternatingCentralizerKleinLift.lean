@@ -78,7 +78,7 @@ theorem beta_kernel_cubic (x : (beta C).ker) : x^3=1 := by
           ht,top_one C o,inv_one,one_smul] at hh
         change (g : Frame).left i*localLinear C i o=
           localLinear C i o*(g : Frame).left i at hh
-        simpa only [map_mul] using congrArg BinaryPlaneWreathNormalGenerators.toThree hh
+        simpa only [map_mul] using! congrArg BinaryPlaneWreathNormalGenerators.toThree hh
     · change PermutationalWreathProduct.rightHom ((g : Frame)^3)=1
       rw [map_pow]
       change (g : Frame).right^3=1
@@ -113,7 +113,7 @@ theorem exists_regular_hom : ∃ lift : R →* C, Function.Injective lift ∧
       (congrArg (fun t : (beta C).ker => (t : centralRegular C)) (beta_kernel_cubic C e heven z))
     apply Subgroup.mem_bot.mpr
     apply (P.isPGroup'.powEquiv (by decide : Nat.Coprime 2 3)).injective
-    simpa only [IsPGroup.powEquiv_apply,one_pow] using hcube
+    simpa only [IsPGroup.powEquiv_apply,one_pow] using! hcube
   let ep : P ≃* regular.range := MulEquiv.ofBijective b ⟨hi,hb⟩
   let lift : R →* C := (centralRegular C).subtype.comp
     ((P : Subgroup (centralRegular C)).subtype.comp

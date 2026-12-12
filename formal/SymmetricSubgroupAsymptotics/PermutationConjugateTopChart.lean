@@ -4,6 +4,7 @@ import Mathlib.Algebra.Group.Subgroup.Pointwise
 /-! A subgroup conjugacy supplies the exact equivariant chart needed for
 wreath transport, including the actual group map on the top. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.PermutationConjugateTopChart

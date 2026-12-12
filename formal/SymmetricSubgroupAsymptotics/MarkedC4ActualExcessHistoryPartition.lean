@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualExcessHistorySelection
 normal chains. This menu is charged once for the entire raw history; its
 fibres retain the same actual marked subgroup for subsequent decoding. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualExcessHistoryPartition
@@ -30,7 +31,7 @@ theorem selectedPlan (J : Family (fun i => ↥(G i)) M) :
 the Case-I density tableau: its tails are the actual recursive sources. -/
 def selectedOrder (J : Family (fun i => ↥(G i)) M) : Equiv.Perm (Fin t) :=
   (finCongr (show t=(selectedList degree G M J).length by
-    simpa only [Finset.card_univ,Fintype.card_fin] using
+    simpa only [Finset.card_univ,Fintype.card_fin] using!
       (ActualTableauPeeling.Plan.length (selectedPlan degree G M J)).symm)).trans
     (List.Nodup.getEquivOfForallMemList (selectedList degree G M J)
       (ActualSelectedOrderPrefix.Plan.nodup (selectedPlan degree G M J)) (by
@@ -73,7 +74,7 @@ theorem card_eq_sum [Finite M] :
 In particular the bound is not multiplied anew at each peel depth. -/
 theorem card_key_le (K : ℕ) (hK : ∀ i,Nat.card (G i)≤K) :
     Nat.card (Key degree G)≤t.factorial*(t+1)^((2^K)*t) := by
-  simpa only [Nat.card_eq_fintype_card] using
+  simpa only [Nat.card_eq_fintype_card] using!
     ActualQuotientTableauMenus.card_order_rows_le (fun i => ↥(G i)) K hK
 
 end SymmetricSubgroupAsymptotics.MarkedC4.ActualExcessHistoryPartition

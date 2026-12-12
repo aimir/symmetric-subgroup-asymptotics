@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHeisenbergFiniteFieldIsotropy
-import Mathlib.Data.Fin.VecNotation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHeisenbergFiniteFieldIsotropy
+public import Mathlib.Data.Fin.VecNotation
+
+@[expose] public section
 
 /-! Arbitrary additive central intersections over the field of three
 elements. Missing the highest parameter excludes the whole vertical line;
 an actual sign flip then kills the graph without larger-field linearity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeCentralGraph
@@ -46,7 +51,7 @@ theorem third_eq_zero_of_flip (hcard : Nat.card K = 3)
   have hz : v 2+v 2 = 0 := AddSubgroup.mem_bot.mp hD
   have htwo : (2 : K) ≠ 0 :=
     CharP.cast_ne_zero_of_ne_of_prime (R := K) (p := 3) (by decide : Nat.Prime 2) (by decide)
-  exact (mul_eq_zero.mp (show (2 : K)*v 2 = 0 by simpa only [two_mul] using hz)).resolve_left htwo
+  exact (mul_eq_zero.mp (show (2 : K)*v 2 = 0 by simpa only [two_mul] using! hz)).resolve_left htwo
 
 theorem eq_horizontal_of_flip_card (hcard : Nat.card K = 3)
     (C : AddSubgroup (Fin 3 → K)) (h1 : vertical K 1 ∉ C)

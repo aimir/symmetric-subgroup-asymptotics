@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.SchurRepresentation
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.RepresentationTheory.Invariants
-import Mathlib.GroupTheory.PGroup
+module
+
+public import SymmetricSubgroupAsymptotics.SchurRepresentation
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.RepresentationTheory.Invariants
+public import Mathlib.GroupTheory.PGroup
+
+@[expose] public section
 
 /-! In defining characteristic, the simple constituents of a finite p-group
 are trivial. The original representation's Schur capacity is therefore
@@ -112,6 +116,7 @@ def pGroupSimpleHomToInvariants [Finite A]
       letI : Finite σ.asModule := Finite.of_equiv A σ.asModuleEquiv.symm.toEquiv
       have h := f.map_smul (MonoidAlgebra.single g (1:ZMod p)) x
       rw [pGroup_simple_module_fixed hG] at h
+      change σ g (σ.asModuleEquiv (f x)) = f x
       simpa only [Representation.single_smul,one_smul] using h.symm)
   map_add' f g := by ext x; rfl
   map_smul' t f := by ext x; rfl

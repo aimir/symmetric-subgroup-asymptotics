@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphisms
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphisms
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 /-! Quantitative bounds for actual finite-field automorphisms. The
 field factor has size at most log₂ of the original field cardinality;
@@ -9,6 +13,7 @@ for a pinned Galois-field presentation its size is exactly the original
 extension exponent. No simple-group outer-automorphism identification
 is assumed or asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -32,7 +37,7 @@ theorem card_ringAut_le_logb_of_primeField (p : ℕ) [Fact p.Prime] [Algebra (ZM
   have hr : (2 : ℝ)^Nat.card (F ≃+* F)≤(Nat.card F : ℝ) := by exact_mod_cast hn
   have hl := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ)<2)
     (by positivity : (0 : ℝ)<(2 : ℝ)^Nat.card (F ≃+* F)) hr
-  simpa only [Real.logb_pow,Real.logb_self_eq_one (by norm_num : (1 : ℝ)<2),mul_one] using hl
+  simpa only [Real.logb_pow,Real.logb_self_eq_one (by norm_num : (1 : ℝ)<2),mul_one] using! hl
 
 /-- Every finite field, with no supplied field presentation or extra
 hypothesis, satisfies the exact field-factor bound used in Lie families. -/

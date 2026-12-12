@@ -5,6 +5,7 @@ import Mathlib.Tactic.FinCases
 
 /-! SAME documented W/e0/23; only the24 saved trajectory boundaries. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix BigOperators

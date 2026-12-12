@@ -7,6 +7,7 @@ its five already checked stabilizer-chain transversals. The base is
 injectivity; the checked actual order443520 then proves surjectivity.
 No group elements, action table, or accepted-image capacity is enumerated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyTwoFiveTransversalCover
@@ -64,39 +65,39 @@ theorem decode_injective : Function.Injective decode := by
   have hi : i = i' := by
     have h := congrArg (fun g : M22 => g.val (0 : Fin 22)) he
     simpa only [decode,Subgroup.coe_mul,Equiv.Perm.mul_apply,
-      fifth_zero,fourth_zero,third_zero,second_zero,first_zero] using h
+      fifth_zero,fourth_zero,third_zero,second_zero,first_zero] using! h
   subst i'
   have h1 : second j * third k * fourth l * fifth m =
       second j' * third k' * fourth l' * fifth m' := by
     apply mul_left_cancel (a := first i)
-    simpa only [decode,mul_assoc] using he
+    simpa only [decode,mul_assoc] using! he
   have hj : j = j' := by
     apply Subtype.ext
     have h := congrArg (fun g : M22 => g.val (1 : Fin 22)) h1
     simpa only [Subgroup.coe_mul,Equiv.Perm.mul_apply,
-      fifth_one,fourth_one,third_one,second_one] using h
+      fifth_one,fourth_one,third_one,second_one] using! h
   subst j'
   have h2 : third k * fourth l * fifth m = third k' * fourth l' * fifth m' := by
     apply mul_left_cancel (a := second j)
-    simpa only [mul_assoc] using h1
+    simpa only [mul_assoc] using! h1
   have hk : k = k' := by
     apply Subtype.ext
     have h := congrArg (fun g : M22 => g.val (2 : Fin 22)) h2
-    simpa only [Subgroup.coe_mul,Equiv.Perm.mul_apply,fifth_two,fourth_two,third_two] using h
+    simpa only [Subgroup.coe_mul,Equiv.Perm.mul_apply,fifth_two,fourth_two,third_two] using! h
   subst k'
   have h3 : fourth l * fifth m = fourth l' * fifth m' := by
     apply mul_left_cancel (a := third k)
-    simpa only [mul_assoc] using h2
+    simpa only [mul_assoc] using! h2
   have hl : l = l' := by
     apply Subtype.ext
     have h := congrArg (fun g : M22 => g.val (5 : Fin 22)) h3
-    simpa only [Subgroup.coe_mul,Equiv.Perm.mul_apply,fifth_five,fourth_five] using h
+    simpa only [Subgroup.coe_mul,Equiv.Perm.mul_apply,fifth_five,fourth_five] using! h
   subst l'
   have h4 : fifth m = fifth m' := mul_left_cancel h3
   have hm : m = m' := by
     apply Subtype.ext
     have h := congrArg (fun g : M22 => g.val (3 : Fin 22)) h4
-    simpa only [fifth_three] using h
+    simpa only [fifth_three] using! h
   subst m'
   rfl
 

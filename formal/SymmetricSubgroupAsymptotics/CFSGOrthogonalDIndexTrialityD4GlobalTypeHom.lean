@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4GlobalTypeCoherence
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4GlobalTypeCoherence
+
+@[expose] public section
 
 /-! The globally coherent type permutation is a genuine homomorphism
 from the ACTUAL original projective D4 automorphism group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

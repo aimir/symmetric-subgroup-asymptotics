@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryDegree16CarrierRouting
-import SymmetricSubgroupAsymptotics.BinaryTransitivePowerSevenBoundary
-import SymmetricSubgroupAsymptotics.FusionActualOrbitCharts
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryDegree16CarrierRouting
+public import SymmetricSubgroupAsymptotics.BinaryTransitivePowerSevenBoundary
+public import SymmetricSubgroupAsymptotics.FusionActualOrbitCharts
+
+@[expose] public section
 
 /-!
 # Physical degree-sixteen axes reach the analytic closure
@@ -17,6 +21,7 @@ the counted object and it does not discard the exterior coordinate.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Pointwise
 
@@ -60,7 +65,7 @@ theorem fusion_axis_map_prod_equiv (K : Subgroup (A × G))
     exact ⟨x,Subgroup.mem_goursatFst.mpr hxy,hx⟩
   · rintro ⟨x,hx,heq⟩
     exact ⟨(x,1),Subgroup.mem_goursatFst.mp hx,
-      by simpa using Prod.ext heq f.map_one⟩
+      by simpa using! Prod.ext heq f.map_one⟩
 
 /-- A first-coordinate equivalence and an automorphism of the exterior carry
 the complete exterior image exactly. -/
@@ -195,7 +200,7 @@ theorem conjugatedModel_exterior (g : Equiv.Perm (Fin 16))
     (W.conjugatedModel g hg).map
         (MonoidHom.snd V (Equiv.Perm (Fin (n-16)))) =
       W.model.map (MonoidHom.snd W.action (Equiv.Perm (Fin (n-16)))) := by
-  simpa using fusion_complement_map_prod_equiv W.model (actionConjugacyEquiv g hg)
+  simpa using! fusion_complement_map_prod_equiv W.model (actionConjugacyEquiv g hg)
     (MulEquiv.refl (Equiv.Perm (Fin (n-16))))
 
 /-- Reconstruction on the original labels: the analytic owner is attached
@@ -260,7 +265,7 @@ theorem carrierResidual_action_order_gt {n : ℕ}
   have hcard : Nat.card W.action ≤ 256 := Nat.le_of_not_gt hlarge
   let C : BinaryOrderSevenCharacterSelection W.action :=
     BinaryTransitivePowerSevenBoundary.selectionOfDegree
-      4 (by decide) W.action (by norm_num) (by simpa using hcard)
+      4 (by decide) W.action (by norm_num) (by simpa using! hcard)
   have haccepted : BinaryDegree16SplitFrontier.AcceptedAxis W.action W.axis :=
     Or.inr ⟨C ⟨W.axis,inferInstance⟩⟩
   exact hH.2 ⟨W,DirectOwner.accepted haccepted⟩
@@ -286,7 +291,7 @@ theorem physical_card_le_direct_add_carrierResidual (n : ℕ) :
     rcases direct_or_carrierResidual hH with hd | hc
     · exact ⟨false,hd⟩
     · exact ⟨true,hc⟩)
-  simpa [A,add_comm] using h
+  simpa [A,add_comm] using! h
 
 /-- A counting-ready physical record.  The original subgroup itself remains
 the object being counted; the witness merely exposes its exact local axis and

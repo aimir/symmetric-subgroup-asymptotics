@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.TransitivePairingCount
-import SymmetricSubgroupAsymptotics.BinaryPairFrameEquivariance
+module
+
+public import SymmetricSubgroupAsymptotics.TransitivePairingCount
+public import SymmetricSubgroupAsymptotics.BinaryPairFrameEquivariance
+
+@[expose] public section
 
 /-!
 # Distinct original pairings realized by binary frames

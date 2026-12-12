@@ -4,6 +4,9 @@ import Mathlib.Tactic.FinCases
 /-! One shared reduced cache in the EXACT selected Suz positive DAG.
 Digit and pack bindings are kernel obligations, not trusted metadata. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix BigOperators

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.OrbitProfileOrbitCriterion
+module
+
+public import SymmetricSubgroupAsymptotics.OrbitProfileOrbitCriterion
+
+@[expose] public section
 
 /-!
 # The actual orbit image of a selected full-profile block
@@ -10,6 +14,7 @@ entire restriction image is the displayed original local action.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -36,7 +41,7 @@ theorem selected_orbit_image (hH : OrbitProfileFullOn U e H)
     rw [← hH.orbit_eq_block htrans i j x]
     exact (MulAction.orbitRel.Quotient.orbit_mk z).symm
   let c : Ω i ≃ o.orbit :=
-    (Equiv.ofInjective (fun y : Ω i => e ⟨i,j,y⟩) hinj).trans (Equiv.setCongr hb)
+    (Equiv.ofInjective (fun y : Ω i => e ⟨i,j,y⟩) hinj).trans (Set.equivOfEq hb)
   have hc (y : Ω i) : (c y : X) = e ⟨i,j,y⟩ := rfl
   have htransport (h : H) (u : U i)
       (hu : ∀ y : Ω i, (h : Equiv.Perm X) (e ⟨i,j,y⟩) =

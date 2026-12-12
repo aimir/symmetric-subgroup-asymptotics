@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.BinaryQuadraticField
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.Matrix.Notation
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryQuadraticField
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.LinearAlgebra.Matrix.Notation
+
+@[expose] public section
 
 /-! The literal clock, shift, Fourier and phase matrices on F4^3.
 All certificates concern these four displayed matrices only. In
 characteristic two, 3=1, so the Fourier matrix needs no scalar square-root
 normalization. This does not assume an order or recognition of GU3(2). -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.QuaternaryPauliMatrices
 open BinaryQuadraticField

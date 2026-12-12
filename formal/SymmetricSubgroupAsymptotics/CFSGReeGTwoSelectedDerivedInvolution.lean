@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoDerivedPairNormalizer
-import SymmetricSubgroupAsymptotics.CFSGInvolutionOrder
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoDerivedPairNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGInvolutionOrder
+
+@[expose] public section
 
 /-! The already constructed DERIVED opposition is square-one and outside
 its actual Sylow normalizer. Every central element normalizes that Sylow,
@@ -8,7 +12,9 @@ original ReeG2 model. No ambient-model recognition, known order,
 simple/finite premise or assumption that fixed opposition lies in the
 derived subgroup is used. The existing torus translate is retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
+set_option synthInstance.maxHeartbeats 200000
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoSelectedDerivedInvolution
 open CFSGReeGTwoFixedModelEquivalence CFSGReeGTwoDerivedBruhat
@@ -32,7 +38,7 @@ def selectedInvolution (m : ℕ) (hm : 1≤m) : CFSG.Models.ReeG2 m :=
 
 theorem selected_square (m : ℕ) (hm : 1≤m) : selectedInvolution m hm ^ 2 = 1 := by
   have hs : (derivedOpposition m hm)^2=1 := by
-    simpa only [pow_two] using derivedOpposition_square m hm
+    simpa only [pow_two] using! derivedOpposition_square m hm
   exact (map_pow (quotientHom m) (derivedOpposition m hm) 2).symm.trans
     ((congrArg (quotientHom m) hs).trans (map_one (quotientHom m)))
 

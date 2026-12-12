@@ -13,6 +13,7 @@ relabeling.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -61,7 +62,7 @@ theorem degreeThreeSignedQuotientPairFrame_top_ker_ne_bot
     apply hframe
     simpa only [degreeThreeSignedQuotientPairFrame,
       BinaryPairFrame.ofEquiv, MonoidHom.comp_apply,
-      MulEquiv.coe_toMonoidHom, MulEquiv.symm_apply_apply] using hxy
+      MulEquiv.coe_toMonoidHom, MulEquiv.symm_apply_apply] using! hxy
   apply hK
   rw [← degreeThreeSignedQuotientPairTop_ker block P,
     MonoidHom.ker_eq_bot_iff]
@@ -140,7 +141,7 @@ theorem degreeThreeSignedQuotientPairChart_frame_top_ker_ne_bot
     BinaryPairFrame.relabelPoints_top_ker_ne_bot F0 e h0
   have h2 : (F1.reindex idx).top.ker ≠ ⊥ :=
     BinaryPairFrame.reindex_top_ker_ne_bot F1 idx h1
-  simpa only [degreeThreeSignedQuotientPairChart, e, F0, F1, idx] using h2
+  simpa only [degreeThreeSignedQuotientPairChart, e, F0, F1, idx] using! h2
 
 end PrimitiveAffineImprimitiveBlockTransfer
 end Non2UnipotentPrefixFiniteMenu

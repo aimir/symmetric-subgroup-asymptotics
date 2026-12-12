@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleWeylWordEquality
-import SymmetricSubgroupAsymptotics.CFSGFFourMiddleWeylWordLists
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFixedWords
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeSimpleWeyl
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleParameterHoms
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleWeylWordEquality
+public import SymmetricSubgroupAsymptotics.CFSGFFourMiddleWeylWordLists
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFixedWords
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeSimpleWeyl
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleParameterHoms
+
+@[expose] public section
 
 /-! The complete faithful norm26 certificate yields a constant
 three-factor identity in the same original ReeF4 ambient Model.
 The two positive factors and the conjugated middle factor remain literal
 fixedMiddleWord values; no unrelated rank-one representation is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleWeylConstantWord
@@ -70,7 +75,7 @@ theorem originalRightWord_middle_factors (m : ℕ) :
   change originalRightWord (Field m)=_ at h
   rw [middleValue_oneRoot,longValue_oneRoot,shortValue_oneRoot] at h
   rw [fixedMiddleWord_zero_one,fixedMiddleWord_one_zero,fixedMiddleWord_one_one]
-  simpa only [oneRoot] using h
+  simpa only [oneRoot] using! h
 
 theorem middleRelativeWeyl_constant_factors (m : ℕ) :
     middleRelativeWeyl m=fixedMiddleWord m 0 1*

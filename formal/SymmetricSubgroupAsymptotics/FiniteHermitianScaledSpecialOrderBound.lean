@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoNormOneWeight
 group even when its signed form first needs a nonzero scalar multiple
 to become Hermitian. Scalar cancellation supplies the actual witnesses. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteHermitianScaledSpecialOrderBound
@@ -50,7 +51,7 @@ private theorem determinant_surjective (q : CFSG.PrimePower)
   have hporig (x y : I → q.Extension 2) :
       hermitianPair sigma H.val (e x) (e y)=hermitianPair sigma H.val x y := by
     apply mul_left_cancel₀ hc
-    simpa only [CFSGHermitianMatrixPullback.scalar_form] using hp x y
+    simpa only [CFSGHermitianMatrixPullback.scalar_form] using! hp x y
   let u : isometries sigma H := ⟨e,hporig⟩
   refine ⟨u,?_⟩
   apply Subtype.ext
@@ -84,6 +85,6 @@ theorem special_card_mul_normOne_le (q : CFSG.PrimePower)
       CFSGTwistedAUnitaryCoordinates.quadratic_normOneUnits_card]
   have hh := isometries_card_le q H c b hb
   rw [hcard,hn] at hh
-  simpa only [Nat.mul_comm] using hh
+  simpa only [Nat.mul_comm] using! hh
 
 end SymmetricSubgroupAsymptotics.FiniteHermitianScaledSpecialOrderBound

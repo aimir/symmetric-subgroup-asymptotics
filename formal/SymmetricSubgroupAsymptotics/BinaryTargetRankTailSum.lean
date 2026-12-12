@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.FiniteTopKernelRankHotTail
 source-summed bound. The cold rank test is on the same complete source;
 the hot term retains every epimorphism. Non-elementary targets are allowed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu

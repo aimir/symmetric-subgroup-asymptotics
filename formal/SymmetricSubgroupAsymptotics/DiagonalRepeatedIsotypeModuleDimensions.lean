@@ -17,6 +17,7 @@ the only place where transitivity of the ambient top is needed later.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -68,7 +69,7 @@ theorem scalarizedStable_fullCoordinates
     ⟨E x.1, ⟨x.1, x.2, rfl⟩⟩
   refine ⟨y, ?_⟩
   change e (x.1 i) = c
-  simpa only [e.apply_symm_apply] using congrArg e hx
+  simpa only [e.apply_symm_apply] using! congrArg e hx
 
 /-- Scalarization preserves the dimension of the original correlated
 submodule. -/
@@ -99,7 +100,7 @@ theorem encode_finrank_pos_of_fullCoordinates
   refine ⟨x, ?_⟩
   intro hzero
   have hz := congrArg (fun y : encode scalar K a ↦ y.1 j) hzero
-  simpa only [hx, Submodule.coe_zero, Pi.zero_apply, one_ne_zero] using hz
+  simpa only [hx, Submodule.coe_zero, Pi.zero_apply, one_ne_zero] using! hz
 
 /-- Numerical two-sign dimension split after scalarization.  The premise
 `component_equidimensional` is designed to be supplied by one ambient-top

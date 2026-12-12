@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBZeroMiddleKernel
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGeneralLinearForm
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBZeroMiddleKernel
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGeneralLinearForm
+
+@[expose] public section
 
 /-! The nonidentity possibility in the zero-middle-point kernel is
 represented by an ACTUAL determinant-one isometry of the SAME original
 natural space. Thus the kernel theorem introduces no extra independent
 factor beyond the checked special-isometry/elementary index. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

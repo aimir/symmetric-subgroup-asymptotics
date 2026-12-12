@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBConjugateRootPlanes
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexForm
-import Mathlib.LinearAlgebra.Matrix.BilinearForm
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBConjugateRootPlanes
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexForm
+public import Mathlib.LinearAlgebra.Matrix.BilinearForm
+
+@[expose] public section
 
 /-! The SAME natural plane labelled by an actual conjugate long-root
 subgroup is totally singular for the original preserved B Gram form.
 This proves a label property; it is not a polar orbit/classifier input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

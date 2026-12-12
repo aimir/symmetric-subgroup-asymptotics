@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalHigherRootCovariance
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalFieldRootWords
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalAutomorphism
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalHigherRootCovariance
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalFieldRootWords
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalAutomorphism
+
+@[expose] public section
 
 /-! Exact all-six positive-root covariance for the literal ORIGINAL
 Ree automorphism. Cubic exceptional action and actual field-tensor beta
 combine to alpha on short directions and beta on long directions, with
 the required minus signs on the 2/4 exchange. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalHigherRootCovariance

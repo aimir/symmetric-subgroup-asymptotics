@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperIsometry
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperIsometry
+
+@[expose] public section
 
 /-! Literal block embedding diag(1,A,1), with its exact determinant and
 signed-form equation. These are symbolic array identities over the actual

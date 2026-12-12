@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourInnerBracketFixedBlocks
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourInnerBracketFixedBlocks
+
+@[expose] public section
 
 /-! The SAME whole middle-square word and its outer-Weyl conjugate.
 Only these two fixed-block corrections are used by the designated inner
 commutator candidate. No individual root is asserted exceptional-fixed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix

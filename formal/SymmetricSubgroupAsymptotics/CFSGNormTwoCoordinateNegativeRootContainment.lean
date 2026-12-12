@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootGenerators
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootElementRange
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootGenerators
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootElementRange
+
+@[expose] public section
 
 /-! Every actual nonpositive lattice-root subgroup lies in literal U-.
 The proof uses the original selected Weyl word and the checked word-sign

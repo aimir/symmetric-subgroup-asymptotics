@@ -1,6 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticAdjointWeylPair
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalWeylCollecting
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticOrthogonalCollecting
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticAdjointWeylPair
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalWeylCollecting
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticOrthogonalCollecting
+public import Mathlib.Algebra.Lie.OfAssociative
+
+@[expose] public section
 
 /-! Two adjacent actual simple Weyl words carry the first simple root
 line to the second, with its parameter unchanged. The proof uses both
@@ -9,6 +14,7 @@ transport; no scalar uniqueness of homogeneous operators is assumed. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoGeckAdjacentPair
 open CFSGIntegerMatrixPairing CFSGNormTwoRootPairing CFSGGeckSerreRepresentation
 open CFSGNormTwoGeckIntegralRealization CFSGSerreQuadraticMatrix
@@ -33,7 +39,8 @@ theorem rational_pair_coefficient (i j : Fin r)
     have hh := weyl_conjugate_adjacent A hs hp b s j i hji
     have hh' : e (canonicalWeyl D ℚ j) (fieldRoot D ℚ false i)=
         ⁅fieldRoot D ℚ false j,fieldRoot D ℚ false i⁆ := by
-      simpa only [CFSGNormTwoGeckParameterizedWeyl.parameterWeyl,canonicalWeyl,
+      simpa only [e, CFSGAlgebraConjugationAction.action_apply,
+        CFSGNormTwoGeckParameterizedWeyl.parameterWeyl,canonicalWeyl,
         Units.val_one,inv_one] using hh
     exact hh'.trans (lie_skew _ _).symm
   have hi : e (canonicalWeyl D ℚ i)
@@ -92,7 +99,7 @@ theorem adjacent_pair_word (K : Type*) [CommRing K] (i j : Fin r)
   have hk := CFSGIntegerMatrixPolynomialTransport.evaluations_eq_of_rational_evaluations K M N hh a
   apply Units.ext
   dsimp only [M,N] at hk
-  simpa only [map_pairWord_val,map_canonicalRoot_val,
-    Polynomial.coe_eval₂RingHom,Polynomial.eval₂_X] using hk
+  rw [map_pairWord_val,map_canonicalRoot_val] at hk
+  simpa only [Polynomial.coe_eval₂RingHom,Polynomial.eval₂_X,pairWord] using hk
 
 end SymmetricSubgroupAsymptotics.CFSGNormTwoGeckAdjacentPair

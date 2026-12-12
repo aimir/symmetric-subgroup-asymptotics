@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryAffineReducedDominantPrimeEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryAffineReducedDominantPrimeEnvelope
+
+@[expose] public section
 
 /-! The exponent128 normalization with actual17/4 entropy.
 Normalizing the actual characteristic cost and the natural top
@@ -6,6 +10,7 @@ ceiling against the original degree. The ceiling error one is paid by
 1/M using the actual M<=t; entropy supplies the two logarithm bounds.
 No desired normalized estimate is accepted as a hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ReducedDominantPrimeCeilingAggregation
 open BinaryAffineDominantPrimeSwitchNumerics
@@ -31,7 +36,7 @@ theorem aggregate_le (q a d t : ℕ) (hq : q.Prime) (ha : 128 ≤ a)
   have hMtR : M ≤ (t : ℝ) := by dsimp only [M]; exact_mod_cast hMt
   have hlower : A ≤ L := by
     have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2) hM0 hMtR
-    simpa only [M,A,L,Real.logb_pow] using hh
+    simpa only [M,A,L,Real.logb_pow] using! hh
   have hd0 : (0 : ℝ) ≤ d := by positivity
   have hsub : 0 ≤ C-m := sub_nonneg.mpr hmC
   have hB0 : 0 ≤ B+1/M := by
@@ -58,12 +63,12 @@ theorem aggregate_le (q a d t : ℕ) (hq : q.Prime) (ha : 128 ≤ a)
     have hh := add_le_add hfirst hratio_le
     rw [heq] at hh ⊢
     apply hh.trans
-    simpa only [M,A,add_assoc] using
+    simpa only [M,A,add_assoc] using!
       BinaryAffineReducedDominantPrimeEnvelope.envelope_le
         q a d hq ha hd1 hd6 C m v hm0 hmC hC hmA hv hvM
   have hceil : (⌈(t : ℝ)/Real.sqrt L⌉₊ : ℝ) ≤ (t : ℝ)/Real.sqrt L+1 :=
     (Nat.ceil_lt_add_one (div_nonneg ht0.le (Real.sqrt_nonneg _))).le
-  have hunit : (1 : ℝ) ≤ (t : ℝ)/M := (le_div_iff₀ hM0).mpr (by simpa using hMtR)
+  have hunit : (1 : ℝ) ≤ (t : ℝ)/M := (le_div_iff₀ hM0).mpr (by simpa using! hMtR)
   have hg : g ≤ (t : ℝ)*B+(t : ℝ)/Real.sqrt L+(t : ℝ)/M := by
     change g ≤ (t : ℝ)*B+(⌈(t : ℝ)/Real.sqrt L⌉₊ : ℝ) at hcost
     linarith only [hcost,hceil,hunit]

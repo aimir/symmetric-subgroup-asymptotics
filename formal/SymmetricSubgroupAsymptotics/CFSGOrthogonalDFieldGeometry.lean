@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
-import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarPointFunctionals
-import SymmetricSubgroupAsymptotics.CFSGProjectiveFieldAction
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldSemilinearDimension
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarPointFunctionals
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveFieldAction
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldSemilinearDimension
+
+@[expose] public section
 
 /-! Coordinate field automorphisms preserve the SAME split quadratic form,
 up to applying the field map to its value. The induced original singular
 point and plane actions retain literal quadratic zero in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDFieldGeometry
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDIndexQuadraticForm

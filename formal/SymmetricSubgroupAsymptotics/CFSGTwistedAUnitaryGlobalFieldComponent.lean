@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianGlobalFieldCoherence
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitarySemilinearPieces
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianGlobalFieldCoherence
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitarySemilinearPieces
+
+@[expose] public section
 
 /-! Higher-Witt-rank original unitary automorphisms have a single field
 component on ALL maximal singular spaces. Actual normalization supplies
 their dimensions, and the proved gallery propagates the common-plane
 uniqueness. Gluing the vector representatives globally remains separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

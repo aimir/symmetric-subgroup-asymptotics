@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Algebra.Field.ZMod
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Algebra.Field.ZMod
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Evaluation separators for actual spaces of binary linear maps.
 The line-slice bound is an explicit hypothesis on the original operator

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalSupport
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryFixedRadicalGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalSupport
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryFixedRadicalGroup
+
+@[expose] public section
 
 /-! Exact natural-coordinate characterization of the actual fixed
 radical. Its diagonal and two-axis displacement support are proved by

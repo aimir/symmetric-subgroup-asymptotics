@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CFSGSupportedAlternatingGeneration
 the supported alternating group required by the checked large-support
 generation theorem, including the actual relabeling of its support. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -71,7 +74,7 @@ theorem alternating_le_of_transitive_extension
     alternatingGroup (Y ⊕ Fin r) ≤ G := by
   apply CFSGSupportedAlternatingGeneration.alternatingGroup_le_of_supported_alternating
     G (leftSupport Y r)
-  · simpa only [leftSupport_card] using hsize
+  · simpa only [leftSupport_card] using! hsize
   · rw [Nat.card_eq_fintype_card, Fintype.card_sum, Fintype.card_fin, leftSupport_card]
     omega
   · rintro _ ⟨a, rfl⟩

@@ -7,6 +7,7 @@ elementary translation chart required by the parabolic recursion. The
 preprimitive premise is explicit; a bare regular p-subgroup is not
 silently treated as an elementary module. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical IsMulCommutative
@@ -31,11 +32,11 @@ theorem subgroup_class_card_le
   have hp : P.p=2 := by
     rcases hdegree with h|h|h
     · exact PrimitiveAffineBinarySmallClassBound.profile_prime_eq_two_of_degree_pow
-        P x 3 (by simpa using h)
+        P x 3 (by simpa using! h)
     · exact PrimitiveAffineBinarySmallClassBound.profile_prime_eq_two_of_degree_pow
-        P x 4 (by simpa using h)
+        P x 4 (by simpa using! h)
     · exact PrimitiveAffineBinarySmallClassBound.profile_prime_eq_two_of_degree_pow
-        P x 5 (by simpa using h)
+        P x 5 (by simpa using! h)
   letI : IsMulCommutative P.V := P.isMulCommutative hprimitive
   letI : CommGroup P.V := inferInstance
   let C := P.elementaryChart hprimitive
@@ -58,17 +59,17 @@ theorem subgroup_class_card_le
     have hb := hc.trans
       (BinaryEightElementSemidirectClassBound.subgroup_class_card_le_twentyFour
         hp hV (P.complementAction x) (P.complementAction_injective x) L)
-    simpa only [classBudget,h8,if_pos rfl] using hb
+    simpa only [classBudget,h8,if_pos rfl] using! hb
   · have hV : Nat.card P.V=16 := (P.card_eq x).trans h16
     have hb := hc.trans
       (BinarySixteenParabolicSubgroupClassBound.subgroup_class_card_le_sevenSeventyTwo
         hp hV (P.complementAction x) (P.complementAction_injective x) L)
-    simpa only [classBudget,h16,if_neg (by decide : (16:ℕ)≠8),if_pos rfl] using hb
+    simpa only [classBudget,h16,if_neg (by decide : (16:ℕ)≠8),if_pos rfl] using! hb
   · have hV : Nat.card P.V=32 := (P.card_eq x).trans h32
     have hb := hc.trans
       (BinaryThirtyTwoParabolicSubgroupClassBound.subgroup_class_card_le_threeFiftyOneTwoForty
         hp hV (P.complementAction x) (P.complementAction_injective x) L)
     simpa only [classBudget,h32,if_neg (by decide : (32:ℕ)≠8),
-      if_neg (by decide : (32:ℕ)≠16)] using hb
+      if_neg (by decide : (32:ℕ)≠16)] using! hb
 
 end SymmetricSubgroupAsymptotics.PrimitiveAffineBinaryParabolicClassBound

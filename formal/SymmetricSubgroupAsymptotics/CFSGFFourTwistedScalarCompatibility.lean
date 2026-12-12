@@ -1,10 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourRelativeScalarIndex
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourRelativeScalarIndex
+public import Mathlib.Algebra.BigOperators.Fin
+
+public import Mathlib.LinearAlgebra.Matrix.ZPow
+@[expose] public section
 
 /-! The middle simple characters of a twisted F4 torus are paired by
 its coefficient endomorphism. This is a commutative-group calculation;
 no fixedness or group realization is inferred from it. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

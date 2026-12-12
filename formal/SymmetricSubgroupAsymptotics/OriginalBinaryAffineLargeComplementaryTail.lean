@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineExactChooseDivisorCost
-import SymmetricSubgroupAsymptotics.ComplementaryLargeIntervalCeilingAggregation
-import SymmetricSubgroupAsymptotics.BinaryGeneralLinearSmallOddMatching
-import SymmetricSubgroupAsymptotics.LargestPrimePowerEntropy
-import SymmetricSubgroupAsymptotics.TraceyElementarySeventeenQuarterEntropy
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineExactChooseDivisorCost
+public import SymmetricSubgroupAsymptotics.ComplementaryLargeIntervalCeilingAggregation
+public import SymmetricSubgroupAsymptotics.BinaryGeneralLinearSmallOddMatching
+public import SymmetricSubgroupAsymptotics.LargestPrimePowerEntropy
+public import SymmetricSubgroupAsymptotics.TraceyElementarySeventeenQuarterEntropy
+
+@[expose] public section
 
 /-! The original arbitrary-top binary affine action is paid on the whole
 large complementary-power interval. The dominant power and the second
@@ -10,6 +14,7 @@ power belong to the actual top factorization. The only generator input
 is the genuine smaller-top coarse ceiling; no scalar-fit premise or
 classification of the component or top is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineLargeComplementaryTail
 open OriginalAffineBlockCharacteristicHead OriginalBinaryAffineExactChooseDivisorCost
@@ -49,7 +54,7 @@ theorem genRank_le_ceiling_of_large_other_power (hp : P.p = 2)
   let m : ℝ := matchingMultiplicity d q
   have ha127 : a ≤ 127 := Nat.le_of_lt_succ ha
   have ht : 2 ≤ t := by
-    simpa only [t,Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [t,Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have hprime := Nat.prime_of_mem_primeFactors hq
   have hd1 : 1 ≤ d := by
     by_contra hh
@@ -97,7 +102,7 @@ theorem genRank_le_ceiling_of_large_other_power (hp : P.p = 2)
         d q hd6 hq2
       have hmPred : m ≤ (d : ℝ)-1 := by
         have hh : m ≤ ((d-1 : ℕ) : ℝ) := by dsimp only [m]; exact_mod_cast hpred
-        simpa only [Nat.cast_sub hd1,Nat.cast_one] using hh
+        simpa only [Nat.cast_sub hd1,Nat.cast_one] using! hh
       refine ⟨hmPred,?_⟩
       have hq32 : q ≤ 32 := by
         simp only [Finset.mem_insert,Finset.mem_singleton] at hsupport
@@ -110,7 +115,7 @@ theorem genRank_le_ceiling_of_large_other_power (hp : P.p = 2)
           rw [show (32 : ℝ) = 2^5 by norm_num,Real.logb_pow,
             Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),mul_one]
           norm_num
-        simpa only [heq] using hh
+        simpa only [heq] using! hh
       have haR : (a : ℝ) ≤ 127 := by exact_mod_cast ha127
       have hh := mul_le_mul_of_nonneg_left hlogq (show (0 : ℝ) ≤ a by positivity)
       rw [hlogM]
@@ -136,7 +141,7 @@ theorem genRank_le_ceiling_of_large_other_power (hp : P.p = 2)
         ring
   have hmin : m*min (ActualWreathChooseDivisorCapacity.primaryRate q a) (1/(v : ℝ)) ≤
       m/(v : ℝ) := by
-    simpa only [div_eq_mul_inv,one_mul] using
+    simpa only [div_eq_mul_inv,one_mul] using!
       mul_le_mul_of_nonneg_left
         (min_le_right (ActualWreathChooseDivisorCapacity.primaryRate q a) (1/(v : ℝ))) hm0
   have hcost : (MarkedC4.genRank J : ℝ) ≤
@@ -146,7 +151,7 @@ theorem genRank_le_ceiling_of_large_other_power (hp : P.p = 2)
   have htopR : (MarkedC4.genRank block.Top : ℝ) ≤
       (traceyPermutationGeneratorCeiling t : ℝ) := by
     exact_mod_cast (show MarkedC4.genRank block.Top ≤ traceyPermutationGeneratorCeiling t by
-      simpa only [t,Fintype.card_eq_nat_card] using htop)
+      simpa only [t,Fintype.card_eq_nat_card] using! htop)
   change (MarkedC4.genRank block.Top : ℝ) ≤
     (⌈(t : ℝ)/Real.sqrt (Real.logb 2 (t : ℝ))⌉₊ : ℝ) at htopR
   have hcost' := hcost.trans (add_le_add le_rfl htopR)
@@ -160,7 +165,7 @@ theorem genRank_le_ceiling_of_large_other_power (hp : P.p = 2)
   have hn : n = 2^d*t := by
     calc
       n = Nat.card block.Fibre * Nat.card block.Points := by
-        simpa only [Nat.card_fin] using block.degree_product.symm
+        simpa only [Nat.card_fin] using! block.degree_product.symm
       _ = 2^d*t := by
         rw [fibre_card_eq_prime_pow_dimension J block P,hp]
         simp only [d,t,Fintype.card_eq_nat_card]

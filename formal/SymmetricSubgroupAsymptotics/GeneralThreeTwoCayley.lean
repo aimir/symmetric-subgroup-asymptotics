@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.GeneralThreeTwoMatrixEncoding
-import Mathlib.Order.Fin.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.GeneralThreeTwoMatrixEncoding
+public import Mathlib.Order.Fin.Basic
+
+@[expose] public section
 
 /-! Selected GL(3,2) pilot. Sparse right-generator edges and predecessor
 words certify the actual matrix group; no multiplication table is emitted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.GeneralThreeTwoCayley

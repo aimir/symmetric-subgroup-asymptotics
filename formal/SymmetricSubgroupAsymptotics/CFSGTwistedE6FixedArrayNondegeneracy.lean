@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6HeisenbergFixedPairing
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6SignedArrayCoordinates
-import SymmetricSubgroupAsymptotics.CFSGQuadraticSignedTracePairing
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6HeisenbergFixedPairing
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6SignedArrayCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticSignedTracePairing
+
+@[expose] public section
 
 /-! Nondegeneracy of the actual descended E6 cocycle.  Symmetrizing a
 literal array, rather than lifting an abstract fixed quotient, supplies
 all test vectors.  The signed quadratic trace is surjective in every
 characteristic, including two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -69,7 +74,7 @@ private theorem exists_dot {L : Type*} [Field L] (a : Fin 10 → L) (ha : a ≠ 
     exact not_not.mp (not_exists.mp h i)
   obtain ⟨i, hi⟩ := hi
   refine ⟨Pi.single i (z / a i), ?_⟩
-  simpa [dot, Pi.single_apply, ite_mul] using (div_mul_cancel₀ z hi)
+  simpa [dot, Pi.single_apply, ite_mul] using! (div_mul_cancel₀ z hi)
 
 private theorem symmetrize_fixed {L : Type*} [AddCommGroup L] (t : L →+ L)
     (ht : Function.Involutive t) (v : L) : t (v + t v) = v + t v := by

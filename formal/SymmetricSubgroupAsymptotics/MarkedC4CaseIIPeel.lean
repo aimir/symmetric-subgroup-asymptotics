@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.MarkedC4PsiAnalysis
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4PsiAnalysis
+
+@[expose] public section
 
 /-!
 # The numerical Case-II marked-C4 peel
@@ -11,6 +15,7 @@ exponent fits inside the exact marked quadratic reserve.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

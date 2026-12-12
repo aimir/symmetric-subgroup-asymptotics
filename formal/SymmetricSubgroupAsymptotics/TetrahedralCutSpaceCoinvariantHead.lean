@@ -6,6 +6,7 @@ import Mathlib.Algebra.Field.ZMod
 its actual Klein differences leaves a one-dimensional cubic-fixed head.
 The quotient map is arbitrary and surjective, not chosen by a census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TetrahedralCutSpaceCoinvariantHead
 abbrev Bit := ZMod 2
@@ -35,7 +36,7 @@ include hq hD0 hD1 in
 theorem finrank_le_one : Module.finrank Bit Q ≤ 1 := by
   have span (v : Vector) : q v=(v 0+v 1+v 2) • q delta := by
     have h := congrArg q (decomposition v)
-    simpa only [map_add,map_smul,hD0,hD1,add_zero] using h
+    simpa only [map_add,map_smul,hD0,hD1,add_zero] using! h
   let f : Bit →ₗ[Bit] Q :=
     { toFun := fun r => r • q delta
       map_add' := fun r s => add_smul r s (q delta)
@@ -45,7 +46,7 @@ theorem finrank_le_one : Module.finrank Bit Q ≤ 1 := by
     obtain ⟨v,rfl⟩ := hq y
     exact ⟨v 0+v 1+v 2,(span v).symm⟩
   have h := f.finrank_le_finrank_of_surjective hf
-  simpa using h
+  simpa using! h
 
 include hq hD0 hD1 in
 theorem projector_heads (T : Module.End Bit Q) (hA : ∀ v,q (A v)=T (q v)) :

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticNeighborPlane
-import SymmetricSubgroupAsymptotics.CFSGTwoDimensionalLinearCompanion
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticNeighborPlane
+public import SymmetricSubgroupAsymptotics.CFSGTwoDimensionalLinearCompanion
+
+@[expose] public section
 
 /-! Intersecting singular two-planes with nonsingular sum have actual
 independent companions with nonzero cross pairing, in any quadratic
 module. This retains Q in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGQuadraticNonorthogonalCompanions
 open CFSGOrthogonalDIndexQuadraticCorrection CFSGOrthogonalDIndexQuadraticNeighborPlane

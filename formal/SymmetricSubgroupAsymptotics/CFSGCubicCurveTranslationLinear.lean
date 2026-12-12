@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldPolynomialCurveSpan
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldPolynomialCurveSpan
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! The actual linear translation of the cubic evaluation curve. Agreement
 on that curve determines a linear action when the field has at least four
 elements. Its endpoint action in characteristic three is a shear. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGCubicCurveTranslationLinear

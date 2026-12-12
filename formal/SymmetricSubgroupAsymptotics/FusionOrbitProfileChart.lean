@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FusionPhysicalCharts
-import SymmetricSubgroupAsymptotics.OrbitProfileFromOrbits
+module
+
+public import SymmetricSubgroupAsymptotics.FusionPhysicalCharts
+public import SymmetricSubgroupAsymptotics.OrbitProfileFromOrbits
+
+@[expose] public section
 
 /-!
 # Physical fusion charts from an exact orbit-image chart
@@ -11,6 +15,7 @@ action is retained without enlargement or independence assumptions.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

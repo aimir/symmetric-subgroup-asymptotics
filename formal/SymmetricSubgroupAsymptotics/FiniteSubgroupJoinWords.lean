@@ -5,6 +5,7 @@ import Mathlib.Data.Fin.Tuple.Basic
 No subgroup-cardinality comparison is used. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.FiniteSubgroupAdjunctionCoverage

@@ -55,7 +55,7 @@ theorem exists_generating_finset_le_local_orbits_mul_width
     exists_leading (fun he => hx (hC (he.trans (map_zero C).symm)))
   let label : W → Fin n := fun x => if hx : x≠0 then (hex x hx).choose else a0
   have hlead (x : W) (hx : x≠0) : HasLeading (C x) (label x) := by
-    simpa only [label,dif_pos hx] using (hex x hx).choose_spec
+    simpa only [label,dif_pos hx] using! (hex x hx).choose_spec
   obtain ⟨v0,hv0⟩ := exists_ne (0 : V)
   let coefficient : W → {v : V // v≠0} := fun x =>
     if hx : x≠0 then ⟨C x (label x),(hlead x hx).1⟩ else ⟨v0,hv0⟩
@@ -68,7 +68,7 @@ theorem exists_generating_finset_le_local_orbits_mul_width
     have horbit := Quotient.exact hcolour
     obtain ⟨l,hl⟩ := horbit
     have hlocal : rho (l : H) (C x (label x))=C y (label y) := by
-      simpa only [coefficient,dif_pos hx,dif_pos hy] using hl
+      simpa only [coefficient,dif_pos hx,dif_pos hy] using! hl
     obtain ⟨g,hg⟩ := same_orbit_cancellation H rho T hfactor rel hunique htri L hL
       (tau.asModuleEquiv x).val (tau.asModuleEquiv y).val
       (label x) (label y) (hlead x hx) (hlead y hy) hrel ⟨l,hlocal⟩
@@ -88,6 +88,6 @@ theorem exists_generating_finset_le_local_orbits_mul_width
     (Module.finrank k M.toSubmodule) hn (fun x => weight (C x))
     rel hrefl label colour w hwidth hcancel
   refine ⟨S,hS,?_⟩
-  simpa only [Nat.card_eq_fintype_card] using hsize
+  simpa only [Nat.card_eq_fintype_card] using! hsize
 
 end SymmetricSubgroupAsymptotics.CoinducedLeadingRows

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreFixedModelEquivalence
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalGraph
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreFixedModelEquivalence
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalGraph
+
+@[expose] public section
 
 /-! Exact transport of the ORIGINAL ReeF4 and Tits definitions into the
 same original F4 Model fixed by the proved involution. The actual derived
 subgroup and its FULL centre quotient are preserved, including at m=0.
 -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.NormalGeneratorTypeSharing
 additive extension estimate, this keeps the maximum of the two ambient
 normal-generator numbers, including arbitrary original normal subgroups. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleEndpointWeyl
-import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleShortAxisConjugation
-import SymmetricSubgroupAsymptotics.ScalarPlaneShearSwapOrbit
-import SymmetricSubgroupAsymptotics.CentralExtensionLayerOrbitIndex
-import Mathlib.Algebra.CharP.Reduced
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleEndpointWeyl
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleShortAxisConjugation
+public import SymmetricSubgroupAsymptotics.ScalarPlaneShearSwapOrbit
+public import SymmetricSubgroupAsymptotics.CentralExtensionLayerOrbitIndex
+public import Mathlib.Algebra.CharP.Reduced
+
+@[expose] public section
 
 /-! Every lower shear is realized by an actual original short root.
 Together with the actual Weyl swap this gives the entire nonzero endpoint
 orbit, including over the field of three elements. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleEndpointOrbit
@@ -83,7 +88,7 @@ theorem source_endpoint_transitive (v w : Fin 2 → K) (hv : v ≠ 0) (hw : w �
   apply ScalarPlaneShearSwapOrbit.transitive (sourceAction K)
     (source_lower_shears K) (sourceWeyl K) (-1 : K) 1
     (neg_ne_zero.mpr one_ne_zero) one_ne_zero
-    (fun z => by simpa only [neg_one_mul,one_mul] using sourceWeyl_endpoint K z) v w hv hw
+    (fun z => by simpa only [neg_one_mul,one_mul] using! sourceWeyl_endpoint K z) v w hv hw
 
 theorem source_endpoint_orbit_card (v : Fin 2 → K) (hv : v ≠ 0) :
     Nat.card (CentralExtensionLayerOrbitIndex.layerOrbit (sourceAction K) (Multiplicative.ofAdd v)) =

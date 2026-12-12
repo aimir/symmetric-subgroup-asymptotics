@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootPartCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalRootFamily
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootPartCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalRootFamily
+
+@[expose] public section
 
 /-! The literal relative-root-generated group surjects onto the SAME
 original triality projective model, and the restriction to its positive

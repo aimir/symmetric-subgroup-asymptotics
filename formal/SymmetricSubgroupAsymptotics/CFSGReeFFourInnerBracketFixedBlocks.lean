@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterKernelBracketRootData
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareRootWordValues
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterKernelBracketRootData
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareRootWordValues
+
+@[expose] public section
 
 /-! The five designated whole blocks for the inner commutator review.
 All five are conjugates of the SAME outer parameter or middle four-cycle.
 This file certifies their actual signed-root supports in characteristic two.
 It asserts no five-block factorization and no new derived membership. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix Classical

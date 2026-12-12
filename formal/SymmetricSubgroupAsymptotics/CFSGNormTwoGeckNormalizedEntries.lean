@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckColumns
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckColumns
+
+@[expose] public section
 
 /-! The actual root-to-root Geck entries reduce to zero or one in the
 norm-two lattice, by the proved root-string coefficient calculation. -/
@@ -21,7 +25,8 @@ theorem E_inl_inr (i j : b.support) (k : Roots A) :
       if j=i ∧ k=negativeIndex A hs hp i then 1 else 0 := by
   classical
   simp only [RootPairing.GeckConstruction.e,Matrix.fromBlocks_apply₁₂,Matrix.of_apply,
-    RootPairing.indexNeg_neg,negativeIndex] <;> split_ifs <;> rfl
+    RootPairing.indexNeg_neg,negativeIndex]
+  split_ifs with h <;> simp only [h, true_and, ↓reduceIte]
 
 theorem E_inr_inl (i k : b.support) (j : Roots A) :
     RootPairing.GeckConstruction.e i (Sum.inr j) (Sum.inl k)=

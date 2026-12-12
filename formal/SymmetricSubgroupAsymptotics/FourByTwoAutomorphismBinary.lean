@@ -7,6 +7,7 @@ import Mathlib.Data.Fin.VecNotation
 generator-image pairs and eight maps on eight points are checked. No full
 function-space or subgroup census is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FourByTwoAutomorphismBinary
 

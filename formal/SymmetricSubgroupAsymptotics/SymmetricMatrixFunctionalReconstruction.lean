@@ -7,6 +7,7 @@ matrices. Its normalized offdiagonal restriction gives a genuinely
 nonzero K-valued polar coefficient; its actual full stabilizer preserves
 the resulting quadratic form. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

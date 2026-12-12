@@ -23,7 +23,7 @@ private def modelEquiv : Model ≃* Row27BinaryPlaneKernelModel.action.range :=
   apply Subtype.ext
   have he := congrArg modelEquiv h
   have hv := congrArg (fun z : Row27BinaryPlaneKernelModel.action.range => z.val) he
-  simpa [coordinates,rangeMap] using hv
+  simpa [coordinates,rangeMap] using! hv
  theorem coordinates_points (k : frame.top.ker) :
     Row27BinaryPlaneKernelModel.action (coordinates k)=(k.val : Equiv.Perm (Fin 12)) := by
   change (modelEquiv (modelEquiv.symm (rangeMap k))).val=_

@@ -1,10 +1,15 @@
-import Mathlib.GroupTheory.Index
-import Mathlib.GroupTheory.GroupAction.Defs
-import Mathlib.Algebra.Group.End
+module
+
+public import Mathlib.GroupTheory.Index
+public import Mathlib.GroupTheory.GroupAction.Defs
+public import Mathlib.Algebra.Group.End
+
+@[expose] public section
 
 /-! The stabilizer of ONE actual permutation type has index at most
 the number of types. This keeps the other two types free to exchange. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4PointTypeIndex
 variable {G T : Type*} [Group G]
@@ -20,7 +25,7 @@ def pointCoset (pi : G →* Equiv.Perm T) (t : T) : G ⧸ pointStabilizer pi t �
     rw [map_mul, map_inv] at hh
     change (pi g)⁻¹ (pi h t) = t at hh
     have hc := congrArg (pi g) hh
-    simpa only [Equiv.Perm.inv_def, Equiv.apply_symm_apply] using hc.symm)
+    simpa only [Equiv.Perm.inv_def, Equiv.apply_symm_apply] using! hc.symm)
 
 theorem pointCoset_injective (pi : G →* Equiv.Perm T) (t : T) :
     Function.Injective (pointCoset pi t) := by

@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4NilpotentLabelledActions
 Both physical degrees, both actual permutation images and all odd choices
 are retained in the target; only original-label maps are auxiliary data. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.NilpotentPhysicalProductEncoding
@@ -67,5 +68,5 @@ theorem moment_le (b r : ℕ) :
       ∑ z : Target b, (Nat.card (z.1.2.2.1 →* Multiplicative (ZMod 4)) : ℝ)^r := by
   have h := (encoding b).homMoment_sum_le r
   rw [PhysicalGridLabels.card_code] at h
-  simpa only [Nat.cast_pow] using h
+  simpa only [Nat.cast_pow] using! h
 end SymmetricSubgroupAsymptotics.MarkedC4.NilpotentPhysicalProductEncoding

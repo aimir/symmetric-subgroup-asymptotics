@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDProjectivePlaneLabel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDProjectivePlaneLabel
+
+@[expose] public section
 
 /-! Scalar extension of the actual fixed-field displacement image.
 The fixed space spans the natural extension-field carrier, so its
 displacement image spans the SAME ambient displacement image. These
 are exact span equalities, not an implicit identification of planes. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

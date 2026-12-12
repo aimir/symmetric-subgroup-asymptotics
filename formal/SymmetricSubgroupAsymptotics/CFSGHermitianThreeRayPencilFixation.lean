@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGLinearThreeRayPencil
-import SymmetricSubgroupAsymptotics.CFSGHermitianSingularRay
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGLinearThreeRayPencil
+public import SymmetricSubgroupAsymptotics.CFSGHermitianSingularRay
+
+@[expose] public section
 
 /-! Three fixed rays on an actual singular generator line force its
 remaining rays fixed when its constructed field component is the identity.
 The representative is allowed a larger ambient codomain. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -16,7 +21,7 @@ omit [Fintype I] in
 private theorem independent_pencil_nonzero (x y : I → K)
     (hxy : LinearIndependent K ![x,y]) (a : K) : x + a • y ≠ 0 := by
   intro he
-  have hh := LinearIndependent.pair_iff.mp hxy 1 a (by simpa only [one_smul] using he)
+  have hh := LinearIndependent.pair_iff.mp hxy 1 a (by simpa only [one_smul] using! he)
   exact one_ne_zero hh.1
 
 theorem hermitian_three_pencil_rays_fix_base

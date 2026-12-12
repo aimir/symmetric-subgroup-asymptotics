@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7NumericalClosure
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7NumericalClosure
+
+@[expose] public section
 
 /-!
 # Concrete interface for the pre-E7 action consumers
@@ -13,6 +17,7 @@ inputs.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

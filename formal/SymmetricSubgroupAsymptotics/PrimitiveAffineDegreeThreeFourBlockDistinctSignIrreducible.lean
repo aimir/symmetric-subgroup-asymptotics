@@ -13,6 +13,7 @@ S3EXC source inequality is used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -169,7 +170,7 @@ theorem degreeThreeFourBlock_quotientRepresentation_irreducible
   · intro k x
     simpa only [coordinates, degreeThreeFourBlockTranslationCoordinateEquiv,
       degreeThreeFourBlockTranslationCoordinateMap,
-      degreeThreeFourBlockSignKernelSource, rho, C, A] using
+      degreeThreeFourBlockSignKernelSource, rho, C, A] using!
       A.diagonal_action k x
   · exact degreeThreeFourBlockTranslationCoordinateEquiv_transport
       block P hr hs hcomponent hbinary hfour

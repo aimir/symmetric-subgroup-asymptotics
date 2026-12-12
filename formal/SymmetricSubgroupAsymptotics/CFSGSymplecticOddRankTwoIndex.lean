@@ -10,6 +10,7 @@ semidirect tail SL2 maps to the original matrix quotient. Its literal
 long centre moves a proper coset by simplicity, and the proved coupled
 stabilizer theorem bounds the degree of that actual action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticOddRankTwoIndex
@@ -42,7 +43,7 @@ theorem projective_field_square_le_proper_index [Finite K] (hTwo : (2 : K) ≠ 0
     rw [projectiveExtensionHom_inl] at he
     have he' : projectiveHom K (central (m := 1) (Multiplicative.ofAdd (1 : K))) =
         projectiveHom K (central (m := 1) (1 : Multiplicative K)) := by
-      simpa only [map_one] using he
+      simpa only [map_one] using! he
     have hz : (Multiplicative.ofAdd (1 : K) : Multiplicative K) = 1 :=
       projective_central_injective K hTwo he'
     exact one_ne_zero (congrArg Multiplicative.toAdd hz)
@@ -51,7 +52,7 @@ theorem projective_field_square_le_proper_index [Finite K] (hTwo : (2 : K) ≠ 0
       (elementaryProjective K 2 ⧸ H) := MulAction.compHom _ (projectiveExtensionHom K hTwo)
   have hb := CFSGHeisenbergSLTwoActionIndex.degree_le_of_central_motion p
     (tailAction K hTwo) (coordinate_action K hTwo) x (Multiplicative.ofAdd (1 : K)) hx
-  simpa only [Subgroup.index_eq_card] using hb
+  simpa only [Subgroup.index_eq_card] using! hb
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticOddRankTwoIndex
 
@@ -75,7 +76,7 @@ theorem typeC_rankTwo_field_square_le_proper_index (q : CFSG.PrimePower)
   have hh := CFSGSymplecticOddRankTwoIndex.projective_field_square_le_proper_index
     q.Field hTwo (H.map e.toMonoidHom) hmap
   have hi : (H.map e.toMonoidHom).index = H.index := H.index_map_equiv e
-  simpa only [q.card_field, hi] using hh
+  simpa only [q.card_field, hi] using! hh
 
 theorem typeC_rankTwo_order_square_le_leastProperIndex (q : CFSG.PrimePower)
     (hTwo : (2 : q.Field) ≠ 0) [IsSimpleGroup (CFSG.Models.C 2 q)] (ell : ℕ)

@@ -8,6 +8,7 @@ import SymmetricSubgroupAsymptotics.SignedPermutationWordPointEvaluation
 The first concrete pilot is originalB, two literal four-cycles. Only finite
 twelve-point period/coverage facts and144 point assignments are checked. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwelveCycleSeedClassBounds
 open CFSG.Certificates.Mathieu12 CFSGMathieuTwelvePresentationWords

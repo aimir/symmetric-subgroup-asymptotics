@@ -9,6 +9,7 @@ Klein lift, and its ternary conjugates, supply the remaining directions.
 The nonsplit source is never replaced by a split extension. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -40,7 +41,7 @@ def sourceNormalSpace (full : Bool) (N : Subgroup (NonsplitSource full)) :
       change sourceTranslation full 1 ∈ N
       rw [map_one]
       exact N.one_mem
-    · simpa only [one_smul] using hx
+    · simpa only [one_smul] using! hx
 
 theorem sourceNormalSpace_conjugate (full : Bool)
     (N : Subgroup (NonsplitSource full)) (hN : N.Normal)
@@ -57,12 +58,12 @@ theorem sourceNormalSpace_difference (full : Bool)
   let t := sourceTranslation full (Multiplicative.ofAdd x)
   have h : g * t * g⁻¹ * t⁻¹ ∈ N := by
     have hc := hN.conj_mem g⁻¹ (N.inv_mem hg) t
-    simpa only [mul_assoc] using N.mul_mem hg hc
+    simpa only [mul_assoc] using! N.mul_mem hg hc
   dsimp only [t] at h
   rw [source_conjugate_translation, ← map_inv, ← map_mul] at h
   change sourceTranslation full
     (Multiplicative.ofAdd (restrictedLinear full g.val.right x - x)) ∈ N
-  simpa only [ofAdd_sub, div_eq_mul_inv] using h
+  simpa only [ofAdd_sub, div_eq_mul_inv] using! h
 
 def sourceSmallBasis (full : Bool) (i : Fin 5) : space full :=
   ⟨basisVector i.castSucc, by
@@ -116,8 +117,8 @@ theorem coverOrbit_decomposition (full : Bool) (x : space full)
       have h := (CharTwo.add_eq_iff_eq_add
         (a := (x : Coordinates) 5)
         (b := (x : Coordinates) 2 + (x : Coordinates) 3 + (x : Coordinates) 4)
-        (c := (0 : Scalar))).mp (by simpa only [add_assoc] using ht)
-      simpa only [zero_add] using h
+        (c := (0 : Scalar))).mp (by simpa only [add_assoc] using! ht)
+      simpa only [zero_add] using! h
     ext i
     fin_cases i <;>
       simp [coverCoefficients, Fin.sum_univ_succ, hx5] <;>
@@ -198,7 +199,7 @@ theorem sourceNormalSpace_diagonals (full : Bool)
     decide +kernel
   rw [e1] at h1
   rw [e01] at h01
-  exact ⟨by simpa only [add_sub_cancel_right] using
+  exact ⟨by simpa only [add_sub_cancel_right] using!
     (sourceNormalSpace full N).sub_mem h01 h1, h1⟩
 
 theorem sourceNormalSpace_coverOrbit (full : Bool)
@@ -215,7 +216,7 @@ theorem sourceNormalSpace_coverOrbit (full : Bool)
     rw [source_lift_u_square full g hg] at h
     exact h
   have hseed : coverSeed full ∈ sourceNormalSpace full N := by
-    simpa only [add_sub_cancel_left] using (sourceNormalSpace full N).sub_mem hs hd
+    simpa only [add_sub_cancel_left] using! (sourceNormalSpace full N).sub_mem hs hd
   have hc (x : space full) (hx : x ∈ sourceNormalSpace full N) :
       restrictedLinear full cElement x ∈ sourceNormalSpace full N :=
     sourceNormalSpace_conjugate full N hN (sourceC full) x hx

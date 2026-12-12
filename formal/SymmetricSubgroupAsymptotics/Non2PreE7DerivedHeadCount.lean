@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7DerivedHead
-import SymmetricSubgroupAsymptotics.Non2PreE7HeadFamilyCount
-import SymmetricSubgroupAsymptotics.PrimeRelativeCharacters
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7DerivedHead
+public import SymmetricSubgroupAsymptotics.Non2PreE7HeadFamilyCount
+public import SymmetricSubgroupAsymptotics.PrimeRelativeCharacters
+
+@[expose] public section
 
 /-!
 # The common-head onto count
@@ -23,6 +27,7 @@ exponent is `b/4`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

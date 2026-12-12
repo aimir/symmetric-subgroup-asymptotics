@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualFullPhysicalWordPeel
 one mark. Their isolated normals are exactly the original monotone chains,
 so later normalization does not introduce another independent normal menu. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualRawProjectionHistory
@@ -56,11 +57,11 @@ theorem mem_factor_iff (J : Subgroup ((∀ i,F i) × M))
     · funext j
       by_cases hji : j=i
       · subst j
-        simpa only [restriction,Pi.mulSingle_eq_same] using he
+        simpa only [restriction,Pi.mulSingle_eq_same] using! he
       · have hv : j.val≠i.val := fun h => hji (Subtype.ext h)
         have ho := (Subgroup.mem_iInf.mp hh.2) ⟨j.val,j.property,hv⟩
         change h.val.1 j.val=(Pi.mulSingle i g : ∀ k : Labels S,F k.val) j
-        simpa [Pi.mulSingle,hji,Ne.symm hji] using ho
+        simpa [Pi.mulSingle,hji,Ne.symm hji] using! ho
     · exact hh.1
   · rintro ⟨z,hz,he⟩
     let h : J := ⟨z,hz⟩
@@ -75,9 +76,9 @@ theorem mem_factor_iff (J : Subgroup ((∀ i,F i) × M))
       have hj := congrArg
         (fun w : Ambient F M S => w.1 ⟨j.val,j.property.1⟩) he
       change z.1 j.val=1
-      simpa [restriction,Pi.mulSingle,hji,Ne.symm hji] using hj
+      simpa [restriction,Pi.mulSingle,hji,Ne.symm hji] using! hj
     · have hi := congrArg (fun w : Ambient F M S => w.1 i) he
       change z.1 i.val=g
-      simpa only [restriction,Pi.mulSingle_eq_same] using hi
+      simpa only [restriction,Pi.mulSingle_eq_same] using! hi
 
 end SymmetricSubgroupAsymptotics.MarkedC4.ActualRawProjectionHistory

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoPairingBounds
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoPairingBounds
+
+@[expose] public section
 
 /-! Actual norm gaps for three steps in two orthogonal norm-two roots.
 These are lattice calculations, independent of a coefficient field or

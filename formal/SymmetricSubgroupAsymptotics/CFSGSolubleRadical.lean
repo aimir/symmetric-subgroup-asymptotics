@@ -14,12 +14,15 @@ is characteristic, and has radical-free quotient. This provides the radical
 step of the soluble-generation induction without a structural hypothesis.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
 
 theorem soluble_subgroup_map {G Q : Type*} [Group G] [Group Q]
-    (f : G →* Q) (M : Subgroup G) [IsSolvable M] : IsSolvable (M.map f) := by
+    (f : G →* Q) (M : Subgroup G) [Group.IsSolvable M] : Group.IsSolvable (M.map f) := by
   let g : M →* M.map f :=
     { toFun := fun x => ⟨f x, ⟨x, x.property, rfl⟩⟩
       map_one' := Subtype.ext f.map_one
@@ -30,11 +33,11 @@ theorem soluble_subgroup_map {G Q : Type*} [Group G] [Group Q]
 
 /-- Normality of the first soluble subgroup suffices for the join. -/
 theorem soluble_sup_of_normal {G : Type*} [Group G]
-    (N M : Subgroup G) [N.Normal] [IsSolvable N] [IsSolvable M] :
-    IsSolvable ↥(N ⊔ M) := by
+    (N M : Subgroup G) [N.Normal] [Group.IsSolvable N] [Group.IsSolvable M] :
+    Group.IsSolvable ↥(N ⊔ M) := by
   let q := QuotientGroup.mk' N
   let R := M.map q
-  letI : IsSolvable R := soluble_subgroup_map q M
+  letI : Group.IsSolvable R := soluble_subgroup_map q M
   have hN : N.map q = ⊥ := by
     apply (Subgroup.map_eq_bot_iff N).mpr
     rw [QuotientGroup.ker_mk']
@@ -55,10 +58,10 @@ theorem soluble_sup_of_normal {G : Type*} [Group G]
   exact ⟨⟨x, hxN⟩, Subtype.ext rfl⟩
 
 theorem exists_largest_soluble_normal (G : Type*) [Group G] [Finite G] :
-    ∃ R : Subgroup G, R.Normal ∧ IsSolvable R ∧
-      ∀ N : Subgroup G, N.Normal → IsSolvable N → N ≤ R := by
+    ∃ R : Subgroup G, R.Normal ∧ Group.IsSolvable R ∧
+      ∀ N : Subgroup G, N.Normal → Group.IsSolvable N → N ≤ R := by
   classical
-  let s : Set (Subgroup G) := {N | N.Normal ∧ IsSolvable N}
+  let s : Set (Subgroup G) := {N | N.Normal ∧ Group.IsSolvable N}
   obtain ⟨R, hR, hmax⟩ := s.toFinite.exists_maximal
     (show s.Nonempty from ⟨⊥, inferInstance, inferInstance⟩)
   letI := hR.1
@@ -81,11 +84,11 @@ instance solubleRadical_normal (G : Type*) [Group G] [Finite G] :
   (Classical.choose_spec (exists_largest_soluble_normal G)).1
 
 instance solubleRadical_soluble (G : Type*) [Group G] [Finite G] :
-    IsSolvable (solubleRadical G) :=
+    Group.IsSolvable (solubleRadical G) :=
   (Classical.choose_spec (exists_largest_soluble_normal G)).2.1
 
 theorem le_solubleRadical {G : Type*} [Group G] [Finite G]
-    (N : Subgroup G) [N.Normal] [IsSolvable N] : N ≤ solubleRadical G :=
+    (N : Subgroup G) [N.Normal] [Group.IsSolvable N] : N ≤ solubleRadical G :=
   (Classical.choose_spec (exists_largest_soluble_normal G)).2.2 N
     inferInstance inferInstance
 
@@ -95,20 +98,20 @@ instance solubleRadical_characteristic (G : Type*) [Group G] [Finite G] :
   intro a
   letI : ((solubleRadical G).map a.toMonoidHom).Normal :=
     Subgroup.Normal.map inferInstance a.toMonoidHom a.surjective
-  letI : IsSolvable ((solubleRadical G).map a.toMonoidHom) :=
+  letI : Group.IsSolvable ((solubleRadical G).map a.toMonoidHom) :=
     soluble_subgroup_map a.toMonoidHom (solubleRadical G)
   exact le_solubleRadical _
 
 /-- Every soluble normal subgroup in the actual radical quotient is
 trivial. Both the kernel and the inverse image remain literal subgroups. -/
 theorem quotient_soluble_normal_eq_bot {G : Type*} [Group G] [Finite G]
-    (N : Subgroup (G ⧸ solubleRadical G)) [N.Normal] [IsSolvable N] : N = ⊥ := by
+    (N : Subgroup (G ⧸ solubleRadical G)) [N.Normal] [Group.IsSolvable N] : N = ⊥ := by
   let q := QuotientGroup.mk' (solubleRadical G)
-  letI : IsSolvable q.ker := by
-    change IsSolvable (QuotientGroup.mk' (solubleRadical G)).ker
+  letI : Group.IsSolvable q.ker := by
+    change Group.IsSolvable (QuotientGroup.mk' (solubleRadical G)).ker
     rw [QuotientGroup.ker_mk']
     infer_instance
-  letI : IsSolvable (N.comap q) := soluble_comap_of_soluble_ker q N
+  letI : Group.IsSolvable (N.comap q) := soluble_comap_of_soluble_ker q N
   have h := Subgroup.map_mono (f := q) (le_solubleRadical (N.comap q))
   rw [Subgroup.map_comap_eq_self_of_surjective (QuotientGroup.mk'_surjective _) N] at h
   have hR : (solubleRadical G).map q = ⊥ := by

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckOrthogonalPairChart
-import SymmetricSubgroupAsymptotics.CFSGFixedOrthogonalPairChart
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckOrthogonalPairChart
+public import SymmetricSubgroupAsymptotics.CFSGFixedOrthogonalPairChart
+
+@[expose] public section
 
 /-! Genuine fixed points of the actual E6 singleton and paired simple
 root products. The paired fixed locus is the coefficient graph b=sigma a,
 using proved unrestricted-product injectivity, in every characteristic. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

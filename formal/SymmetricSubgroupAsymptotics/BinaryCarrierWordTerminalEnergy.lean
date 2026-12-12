@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierWordEnergy
-import SymmetricSubgroupAsymptotics.BinaryCarrierWordTerminal
-import SymmetricSubgroupAsymptotics.BinaryCarrierTerminalCoefficient
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWordEnergy
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWordTerminal
+public import SymmetricSubgroupAsymptotics.BinaryCarrierTerminalCoefficient
+
+@[expose] public section
 
 /-! The numerical reserve for one terminal attachment to a complete
 certified carrier word. The remaining finite terminal factor, polynomial
@@ -8,6 +12,7 @@ loss and original normal-weight mass are explicit, before any asymptotic
 profile summation or owner-acceptance argument.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

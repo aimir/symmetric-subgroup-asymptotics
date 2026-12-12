@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGIntegralQuadraticRootOperators
 in the rank and coefficient ring. These are matrix identities only: no
 source realization faithfulness is inferred from them. -/
 set_option autoImplicit false
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBUniformRootMatrixArithmetic
 open CFSGOrthogonalBSerreMatrices
 variable (R : Type*) [CommRing R] (r : ℕ)

@@ -1,10 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreMatrices
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSerreEF
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreMatrices
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSerreEF
+
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+@[expose] public section
 
 /-! The mixed positive/negative relations for the literal B matrices.
 The terminal coefficients 1 and 2 are retained integrally. -/
 set_option autoImplicit false
 set_option Elab.async false
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreMatrices
 variable (R : Type*) [CommRing R] (r : ℕ)
 

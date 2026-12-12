@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.MarkedC4CaseISplice
-import SymmetricSubgroupAsymptotics.MarkedC4ColumnCompression
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4CaseISplice
+public import SymmetricSubgroupAsymptotics.MarkedC4ColumnCompression
+
+@[expose] public section
 
 /-!
 # Complete numerical Case I with retained source columns
@@ -11,6 +15,7 @@ then invokes the layer-cake splice.  No source column is maximized separately.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

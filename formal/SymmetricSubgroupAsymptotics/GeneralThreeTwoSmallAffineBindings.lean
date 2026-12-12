@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.GeneralThreeTwoRowGenerators
-import SymmetricSubgroupAsymptotics.GeneralThreeTwoPointAction
-import SymmetricSubgroupAsymptotics.SmallAffineSoluble8Row1Order
-import SymmetricSubgroupAsymptotics.SmallAffineSoluble8Row2Order
-import SymmetricSubgroupAsymptotics.FiniteGeneratorEquivWordCertificate
+module
+
+public import SymmetricSubgroupAsymptotics.GeneralThreeTwoRowGenerators
+public import SymmetricSubgroupAsymptotics.GeneralThreeTwoPointAction
+public import SymmetricSubgroupAsymptotics.SmallAffineSoluble8Row1Order
+public import SymmetricSubgroupAsymptotics.SmallAffineSoluble8Row2Order
+public import SymmetricSubgroupAsymptotics.FiniteGeneratorEquivWordCertificate
+
+@[expose] public section
 
 /-! Ordinary-word bindings of the three surviving actual matrix subgroups
 to the fixed degree-eight affine complement representatives. Both small
 point conjugators are actual linear maps. No order-only recognition is used. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 

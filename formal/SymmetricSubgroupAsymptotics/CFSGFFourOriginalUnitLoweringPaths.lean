@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalSignedSourceActions
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalSignedSourceActions
+
+@[expose] public section
 
 /-! Unit-coefficient lowering paths for every displayed signed root.
 These use the checked ORIGINAL source action table, rather than a matrix
@@ -14,12 +18,12 @@ open CFSGFFourOriginalRootFamilyProfile CFSGFFourOriginalSignedActionEntries
 open CFSGFFourOriginalSignedSourceActions
 local notation "A" => CartanMatrix.F₄
 
-private def predecessor (j:Fin 24) : Fin 24:=
+def predecessor (j:Fin 24) : Fin 24:=
   ![0,1,2,3,1,2,3,5,5,6,8,9,9,10,11,12,14,14,16,16,18,20,21,22] j
-private def loweringNode (j:Fin 24) : Fin 4:=
+def loweringNode (j:Fin 24) : Fin 4:=
   ![0,0,0,0,3,2,1,3,1,2,3,3,1,2,1,0,2,0,1,0,0,1,2,3] j
 
-private def stepsWithFuel : ℕ→Fin 24→List (Fin 4)
+def stepsWithFuel : ℕ→Fin 24→List (Fin 4)
   | 0,_=>[]
   | n+1,j=>if j.val<4 then [] else loweringNode j::stepsWithFuel n (predecessor j)
 

@@ -11,6 +11,9 @@ properties*, Pacific J.Math.155(1992), Lemma13, printed p.17:
 https://msp.org/pjm/1992/155-1/pjm-v155-n1-p01-s.pdf.
 There is no composition, nonsolubility, or capacity premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite
@@ -41,7 +44,7 @@ theorem projective_kernel (h : PublishedProjectiveIsomorphism) :
     change projectiveEquiv h (Matrix.ProjGenLinGroup.mk g) = 1 at hg
     apply Matrix.ProjGenLinGroup.mk_eq_one.mp
     apply (projectiveEquiv h).injective
-    simpa only [map_one] using hg
+    simpa only [map_one] using! hg
   · intro hg
     have hm := Matrix.ProjGenLinGroup.mk_eq_one.mpr hg
     change projectiveEquiv h (Matrix.ProjGenLinGroup.mk g) = 1
@@ -65,12 +68,12 @@ theorem scalarCenter_injective : Function.Injective scalarCenter := by
     z.val.val (0 : Fin 2) (0 : Fin 2)) h
   change Matrix.scalar (Fin 2) (u : ZMod 5) 0 0 =
     Matrix.scalar (Fin 2) (v : ZMod 5) 0 0 at hd
-  simpa using hd
+  simpa using! hd
 
 theorem scalarCenter_surjective : Function.Surjective scalarCenter := by
   intro z
   have hz : (z : LinearFive) ∈ scalarFive.range := by
-    simpa only [Matrix.GeneralLinearGroup.center_eq_range_scalar] using z.property
+    simpa only [Matrix.GeneralLinearGroup.center_eq_range_scalar] using! z.property
   obtain ⟨u, hu⟩ := hz
   exact ⟨u, Subtype.ext hu⟩
 
@@ -95,6 +98,6 @@ theorem card_linearFive : Nat.card LinearFive = 480 := by
   letI : Fact (Nat.Prime 5) := ⟨by decide⟩
   have h := Matrix.card_GL_field (𝔽 := ZMod 5) 2
   norm_num [Fin.prod_univ_succ] at h
-  simpa only [LinearFive, Nat.card_eq_fintype_card] using h
+  simpa only [LinearFive, Nat.card_eq_fintype_card] using! h
 
 end SymmetricSubgroupAsymptotics.StandardGLTwoFiveProjective

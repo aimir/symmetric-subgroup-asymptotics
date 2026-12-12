@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGAffineComponentThirtyTwoCapacity
 from local degree25 onward. This replaces the composition-length input by
 actual order estimates and the degree32 Clifford argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.ComponentSource
 

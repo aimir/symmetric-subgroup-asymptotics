@@ -1,15 +1,20 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOutsideWordPositive
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootGenerators
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOrthogonalRootSupport
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLatticeWord
-import SymmetricSubgroupAsymptotics.CFSGExceptionalNormTwoBases
-import SymmetricSubgroupAsymptotics.CFSGExceptionalCartanPositiveDefinite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOutsideWordPositive
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootGenerators
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOrthogonalRootSupport
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLatticeWord
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalNormTwoBases
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalCartanPositiveDefinite
+
+@[expose] public section
 
 /-! The inversion roots of the literal outer paired word are exactly
 its three orthogonal E6 simple roots. Outside coordinates are unchanged,
 and norm two identifies the supported positive root. No root census or
 coefficient-field hypothesis is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix
@@ -56,8 +61,12 @@ theorem outer_negative_iff (k : PositiveRoot A) :
       ∃i∈blockNodes,k.val=coordinateRoot A hd i := by
   constructor
   · intro hk
+    have heven : ∀ i : Fin 6, Even (CartanMatrix.E 6 i i) := by
+      intro i
+      rw [CartanMatrix.E_diag]
+      exact even_two
     have hn := (norm_two_coordinates_one_sign A hs hp
-      (fun i=>by rw [hd i];exact even_two) ho _
+      heven ho _
       (wordRoot A hs hp b₀ s₀ blockWord k.val).property).resolve_left hk
     have hsupport : ∀j,j∉blockNodes→k.val.val j=0 := by
       intro j hj

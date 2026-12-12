@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActiveFiberPermutation
 original nilpotent action. Images, prime-order properties and the shared
 physical budget are constructed, never provided as capacity premises. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.NilpotentCompressedImages

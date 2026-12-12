@@ -42,7 +42,7 @@ private theorem active_card_le (H P A : Subgroup G)
       exact hz p
     · refine ⟨j, ?_⟩
       have hq : inducedDoubleCosetToOrbit H A q.1 = Quotient.mk'' z :=
-        (congrArg (inducedDoubleCosetToOrbit H A) (DoubleCoset.out_eq' H A q.1)).symm
+        (congrArg (inducedDoubleCosetToOrbit H A) (DoubleCoset.out_eq' q.1)).symm
       apply hq.trans
       apply Quotient.sound
       exact (MulAction.orbitRel_apply).mpr hj
@@ -55,7 +55,7 @@ private theorem active_card_le (H P A : Subgroup G)
       ((congrArg (fun j : Fin n =>
         (Quotient.mk'' (representative j) : MulAction.orbitRel.Quotient A (G ⧸ H))) h).trans
           (Classical.choose_spec (chooseOrbit r)).symm)
-  simpa only [Nat.card_eq_fintype_card, Fintype.card_coe, Fintype.card_fin] using
+  simpa only [Nat.card_eq_fintype_card, Fintype.card_coe, Fintype.card_fin] using!
     Nat.card_le_card_of_injective index hinj
 
 local instance normalizerPointCover_three : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
@@ -97,7 +97,7 @@ theorem head_le_twice_cover
       CoinducedOrbitFixedHead.fibreFixedSpace H A (rho.comp f) q = ⊥ := by
     intro q hq
     have hfull : inducedOrbitStabilizer H (P : Subgroup G) q.out = ⊤ := by
-      simpa only [active, Finset.mem_filter, Finset.mem_univ, true_and, not_not] using hq
+      simpa only [active, Finset.mem_filter, Finset.mem_univ, true_and, not_not] using! hq
     exact BinaryCoinducedSylowOrbitHead.fibre_invariants_eq_bot_of_sylow_full_stabilizer
       H P A hPA f hf rho hL hdim hrho q.out hfull
   have hhead := CoinducedNormalizerOrbitHead.subrepresentation_head_le_active

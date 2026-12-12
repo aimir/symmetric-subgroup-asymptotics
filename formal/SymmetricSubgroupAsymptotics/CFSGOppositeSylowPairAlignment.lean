@@ -1,11 +1,16 @@
-import Mathlib.GroupTheory.Sylow
-import Mathlib.Algebra.Group.Subgroup.Pointwise
-import Mathlib.Algebra.Group.Subgroup.Map
+module
+
+public import Mathlib.GroupTheory.Sylow
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+public import Mathlib.Algebra.Group.Subgroup.Map
+
+@[expose] public section
 
 /-! Inner adjustment fixes an actual ordered opposite Sylow pair whenever
 its positive normalizer is transitive on the disjoint Sylow conjugates.
 This does not require a rank-one two-cell decomposition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Pointwise
@@ -31,7 +36,6 @@ theorem exists_inner_fix_pair (P Q : Sylow p G)
     congrArg (fun R : Sylow p G=>(R : Subgroup G)) hα
   have hR : (P : Subgroup G)⊓(α • Q : Subgroup G)=⊥ := by
     have hh := congrArg (fun S : Subgroup G=>S.map α.toMonoidHom) hPQ
-    dsimp only at hh
     rw [Subgroup.map_inf _ _ _ α.injective,Subgroup.map_bot,hαmap] at hh
     exact hh
   obtain ⟨k,hk⟩ := MulAction.exists_smul_eq G P (α • Q)

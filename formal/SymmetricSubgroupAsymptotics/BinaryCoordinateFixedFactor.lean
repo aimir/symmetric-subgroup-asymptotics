@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.BinaryCoordinateSpaces
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCoordinateSpaces
+
+@[expose] public section
 
 /-! A linear factorization certifies the complete fixed preimage using
 only the retained bases. This replaces enumeration of all ambient vectors
 by a checked sparse factor matrix, without assuming a rank or capacity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace BinaryCoordinateSpace

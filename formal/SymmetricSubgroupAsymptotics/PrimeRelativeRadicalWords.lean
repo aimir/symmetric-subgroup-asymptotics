@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalFiniteGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalFiniteGenerators
+
+@[expose] public section
 
 /-! Explicit words identify a relative radical with an already certified
 normal subgroup. Powers use the original normal generators; mixed
 commutators and conjugations use the whole original ambient group.
 There is no numerical rank, normal-list completeness, or p-group premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 open scoped commutatorElement
 
 namespace SymmetricSubgroupAsymptotics

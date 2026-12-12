@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOppositeActionImages
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOppositeActionImages
+
+@[expose] public section
 
 /-! A named Sylow in the SAME original Derived action range is exactly
 the image of the genuinely fixed positive root part of J. This identifies
 concrete subgroup images; it assumes no faithfulness of the source. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

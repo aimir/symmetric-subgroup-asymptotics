@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourIntegralRealization
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralRealization
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRoots
-import SymmetricSubgroupAsymptotics.CFSGQuadraticRootOrthogonalProduct
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourIntegralRealization
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralRealization
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRoots
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticRootOrthogonalProduct
+
+@[expose] public section
 
 /-! The literal positive folded F4 root units are products of the
 corresponding E6 root units. Mixed coefficients are proved over the

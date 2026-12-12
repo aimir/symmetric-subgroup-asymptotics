@@ -72,6 +72,7 @@ bound is requested again, and no missing quotient-socle family is asserted.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

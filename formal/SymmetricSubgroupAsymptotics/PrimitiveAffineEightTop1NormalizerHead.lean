@@ -74,7 +74,7 @@ theorem source_head_le_two {L V : Type} [Group L] [Finite L]
     Module.finrank (ZMod 2)
       (B.toRepresentation.IntertwiningMap (Representation.trivial (ZMod 2) Source (ZMod 2))) ≤ 2 := by
   have hcard : Nat.card L ≤ 3 := by
-    simpa only [stabilizer_card] using Nat.card_le_card_of_surjective f hf
+    simpa only [stabilizer_card] using! Nat.card_le_card_of_surjective f hf
   have hthree : Nat.card L = 3 := by omega
   have hz := BinaryPlaneTernaryInvariants.invariants_eq_bot_of_card_three
     rho hthree hdim hrho
@@ -93,7 +93,7 @@ theorem source_head_le_two {L V : Type} [Group L] [Finite L]
     change IsUnit (3 : ZMod 2)
     rw [hthreeMod]
     exact isUnit_one
-  simpa only [hdim] using
+  simpa only [hdim] using!
     CoinducedTwoOrbitNormalizerHead.subrepresentation_head_le_local_dimension
       stabilizer (rho.comp f) swap movingRepresentative hunit swap_normalizes hzero twoOrbitCover B
 

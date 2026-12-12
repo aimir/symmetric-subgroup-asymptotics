@@ -6,6 +6,9 @@ coinvariant quotients of binary dimension at most two. Its quotient
 kernel contains the entire literal radical, proved by four actual middle
 augmentation words, rather than assumed through a head bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryTwistedQuartetOutsideRadicalHead
 open BinaryTwistedQuartetPolynomial (Bit Plane cubic)
@@ -17,7 +20,7 @@ private theorem cubic_cube : ∀ u : Plane, cubic (cubic (cubic u))=u := by deci
 private theorem cubic_injective : Function.Injective cubic := by
   intro u v h
   have hh := congrArg (fun w => cubic (cubic w)) h
-  simpa only [cubic_cube] using hh
+  simpa only [cubic_cube] using! hh
 private theorem add_self {Q : Type} [AddCommGroup Q] [Module Bit Q] (x : Q) : x+x=0 := by
   rw [← two_smul Bit,show (2 : Bit)=0 by decide,zero_smul]
 private theorem sum_flip (v : Space) : sumBlocks (flipAction v)=sumBlocks v := by
@@ -95,7 +98,7 @@ theorem radical_in_ambient_kernel (v : W) (hnon : sumBlocks v.val≠0) :
     rw [hxm,middle_constant] at hh
     apply hnon
     apply cubic_injective
-    simpa [cubic] using hh
+    simpa [cubic] using! hh
   have hall : ∀ u : Plane, constant u∈K :=
     BinaryTwistedQuartetRadicalSubmodules.all_constants_of_nonconstant_radical
       K hkc hkf hks x hx hxr hxn
@@ -158,7 +161,7 @@ theorem rank_le_two (hq : Function.Surjective q) (v : W) (hnon : sumBlocks v.val
       hinter hqflip hqsecond v hnon w.val hw
     obtain ⟨z,hz,he⟩ := hm
     have hzw : z=w := Subtype.ext he
-    simpa only [hzw] using hz
+    simpa only [hzw] using! hz
   have hker := Submodule.finrank_mono hk
   have hb := beta.finrank_range_add_finrank_ker
   have hqrank := q.finrank_range_add_finrank_ker

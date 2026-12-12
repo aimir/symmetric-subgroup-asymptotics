@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineDominantDivisorCost
-import SymmetricSubgroupAsymptotics.BinaryGeneralLinearSmallPrimeSupport
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineDominantDivisorCost
+public import SymmetricSubgroupAsymptotics.BinaryGeneralLinearSmallPrimeSupport
+
+@[expose] public section
 
 /-! Exact coefficients of the same actual binary GL order used by the
 ordinary chief trace. Only seven integer orders and four odd prime
@@ -7,6 +11,7 @@ valuations are reduced. No linear groups, subgroups, actions or component
 classification rows are enumerated. The translation head is included
 in smallTotal and in the binary matching coefficient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryGeneralLinearSmallExactMultiplicities
 open OriginalBinaryAffineDominantDivisorCost (totalMultiplicity)
@@ -52,10 +57,10 @@ theorem matching_odd_eq (d q : ℕ) (hd : d ≤ 6) (hq : q ≠ 2) :
     rw [matchingMultiplicity,if_neg hq,add_zero,matrix_GL_card_eq_order]
     exact hh ⟨d,by omega⟩ q hmem
   · have hout : q ∉ ({2,3,5,7,31} : Finset ℕ) := by
-      simpa only [Finset.mem_insert,hq,false_or] using hmem
+      simpa only [Finset.mem_insert,hq,false_or] using! hmem
     have hz := matchingMultiplicity_eq_zero d q hd hout
     have hn : q ≠ 3 ∧ q ≠ 5 ∧ q ≠ 7 ∧ q ≠ 31 := by
-      simpa only [Finset.mem_insert,Finset.mem_singleton,not_or] using hmem
+      simpa only [Finset.mem_insert,Finset.mem_singleton,not_or] using! hmem
     rcases hn with ⟨h3,h5,h7,h31⟩
     rw [hz]
     simp only [smallOddMatching,if_neg h3,if_neg h5,if_neg h7,if_neg h31]

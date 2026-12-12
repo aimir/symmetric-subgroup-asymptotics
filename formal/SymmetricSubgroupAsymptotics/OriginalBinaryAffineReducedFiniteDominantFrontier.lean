@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineReducedDominantPrimeTail
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineZeroMatchingPrimeTail
-import SymmetricSubgroupAsymptotics.BinaryGeneralLinearSmallPrimeSupport
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineReducedDominantPrimeTail
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineZeroMatchingPrimeTail
+public import SymmetricSubgroupAsymptotics.BinaryGeneralLinearSmallPrimeSupport
+
+@[expose] public section
 
 /-! The sharpened exponent128 finite PRIME/EXPONENT frontier for the ORIGINAL action.
 The conclusion is a proved rank bound OR a literal arithmetic witness,
@@ -8,6 +12,7 @@ not an assumed frontier or a completed Tracey theorem. The actual top
 can remain large; its complementary coordinate is controlled by the
 checked endpoint proofs, not enumerated as an integer degree. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineReducedFiniteDominantFrontier
 open OriginalAffineBlockCharacteristicHead
@@ -15,10 +20,10 @@ open OriginalAffineBlockCharacteristicHead
 theorem small_prime_power_parameters (q a : ℕ) (hq : q.Prime)
     (ha : 1 ≤ a) (hpow : q^a < 64) : q < 64 ∧ a < 6 := by
   have hqpow : q ≤ q^a := by
-    simpa only [pow_one] using Nat.pow_le_pow_right hq.pos ha
+    simpa only [pow_one] using! Nat.pow_le_pow_right hq.pos ha
   have h2pow := Nat.pow_le_pow_left hq.two_le a
   have ha' : (2 : ℕ)^a < (2 : ℕ)^6 := by
-    simpa only [show (2 : ℕ)^6 = 64 by decide] using h2pow.trans_lt hpow
+    simpa only [show (2 : ℕ)^6 = 64 by decide] using! h2pow.trans_lt hpow
   exact ⟨hqpow.trans_lt hpow,
     (Nat.pow_lt_pow_iff_right (by decide : 1 < (2 : ℕ))).mp ha'⟩
 
@@ -47,7 +52,7 @@ theorem genRank_le_ceiling_or_finite_frontier (hp : P.p = 2)
           (q < 64 ∧ (Fintype.card block.Points).factorization q < 6)) := by
   let t := Fintype.card block.Points
   have ht : 2 ≤ t := by
-    simpa only [t,Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [t,Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   obtain ⟨q,hq,hmax⟩ := LargestPrimePowerEntropy.exists_largest_prime_power t ht
   by_cases ha : 128 ≤ t.factorization q
   · exact Or.inl (OriginalBinaryAffineReducedDominantPrimeTail.genRank_le_ceiling_of_dominant_exponent

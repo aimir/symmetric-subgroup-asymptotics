@@ -9,6 +9,7 @@ import SymmetricSubgroupAsymptotics.Non2PreE7NaturalS4Group
 Row0/1/2 are the original retained top15/16/17. The first two five-generator
 lists are padded only by identity. No graph or normal census is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FourPairY345CentralFrames
 

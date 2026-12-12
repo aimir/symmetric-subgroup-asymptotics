@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNormalizedEntries
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNormalizedEntries
+
+@[expose] public section
 
 /-! Both actual Geck signs are instances of one root-step matrix. This
 lets the same explicit Gram calculation cover E and F. -/
@@ -24,14 +28,14 @@ theorem root_negativeIndex (i : Roots A) :
   rw [RootPairing.root_reflectionPerm,RootPairing.reflection_apply_self]
 
 def rootBlock (a : Roots A) : Matrix (Roots A) (Roots A) ℚ :=
-  fun j k=>if (rootPairing A hs hp).root j=
+  Matrix.of fun j k=>if (rootPairing A hs hp).root j=
     (rootPairing A hs hp).root a+(rootPairing A hs hp).root k then 1 else 0
 
 def stepMatrix (a : Roots A) (i : b.support) :
     Matrix (b.support⊕Roots A) (b.support⊕Roots A) ℚ :=
   Matrix.fromBlocks 0
-    (fun j k=>if j=i ∧ k=negativeIndex A hs hp a then 1 else 0)
-    (fun j k=>if j=a then ((|b.cartanMatrix i k|:ℤ):ℚ) else 0)
+    (Matrix.of fun j k=>if j=i ∧ k=negativeIndex A hs hp a then 1 else 0)
+    (Matrix.of fun j k=>if j=a then ((|b.cartanMatrix i k|:ℤ):ℚ) else 0)
     (rootBlock A hs hp a)
 
 theorem E_eq_step (i : b.support) :
@@ -45,13 +49,29 @@ theorem E_eq_step (i : b.support) :
 theorem F_eq_step (i : b.support) :
     RootPairing.GeckConstruction.f i=stepMatrix A hs hp b (negativeIndex A hs hp i) i := by
   classical
+  have hf : (RootPairing.GeckConstruction.f (b:=b) i :
+        Matrix (b.support⊕Roots A) (b.support⊕Roots A) ℚ) =
+      Matrix.fromBlocks (0 : Matrix b.support b.support ℚ)
+        (Matrix.of fun (j : b.support) (k : Roots A) => if j=i ∧ k=(i:Roots A) then 1 else 0)
+        (Matrix.of fun (j : Roots A) (k : b.support) =>
+          if j=negativeIndex A hs hp i then ((|b.cartanMatrix i k|:ℤ):ℚ) else 0)
+        (Matrix.of fun (j k : Roots A) =>
+          if (rootPairing A hs hp).root j=
+            (rootPairing A hs hp).root k-(rootPairing A hs hp).root i
+          then (((rootPairing A hs hp).chainTopCoeff i k+1:ℕ):ℚ) else 0) := by
+    simp only [RootPairing.GeckConstruction.f,RootPairing.indexNeg_neg,negativeIndex,
+      Nat.cast_add,Nat.cast_one]
+    congr 1 <;> ext j k <;>
+      first | rfl | (simp only [Matrix.of_apply] <;> split_ifs <;>
+        simp_all only [↓reduceIte])
+  rw [hf]
   ext (j|j) (k|k)
   · rfl
-  · simp [RootPairing.GeckConstruction.f,stepMatrix,negativeIndex_involutive A hs hp i]
-  · simp only [RootPairing.GeckConstruction.f,stepMatrix,Matrix.fromBlocks_apply₂₁,
-      Matrix.of_apply,RootPairing.indexNeg_neg,negativeIndex] <;> split_ifs <;> rfl
-  · simp only [RootPairing.GeckConstruction.f,stepMatrix,Matrix.fromBlocks_apply₂₂,
-      Matrix.of_apply,rootBlock,root_negativeIndex,neg_add_eq_sub]
+  · simp only [stepMatrix,Matrix.fromBlocks_apply₁₂,Matrix.of_apply,
+      negativeIndex_involutive A hs hp i] <;> split_ifs <;> rfl
+  · simp only [stepMatrix,Matrix.fromBlocks_apply₂₁,Matrix.of_apply] <;> split_ifs <;> rfl
+  · simp only [stepMatrix,Matrix.fromBlocks_apply₂₂,Matrix.of_apply,
+      rootBlock,root_negativeIndex,neg_add_eq_sub]
     split_ifs with h
     · rw [chainTopCoeff_of_root_sub A hs hp h]
       norm_num

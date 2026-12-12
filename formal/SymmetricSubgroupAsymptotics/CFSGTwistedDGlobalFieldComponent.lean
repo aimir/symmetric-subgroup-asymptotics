@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDMaximalSingularDimension
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPointAction
-import SymmetricSubgroupAsymptotics.CFSGQuadraticMaximalFieldCoherence
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDMaximalSingularDimension
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPointAction
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticMaximalFieldCoherence
+
+@[expose] public section
 
 /-! One actual fixed-field automorphism works on all maximal singular
 spaces for every actual projective automorphism. Local projective
 semilinearity is proved from the original point/plane incidence, and
 field coherence follows from the genuine nonsplit maximal gallery. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDGlobalFieldComponent

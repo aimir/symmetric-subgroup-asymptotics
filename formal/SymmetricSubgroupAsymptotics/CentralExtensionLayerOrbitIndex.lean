@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CentralExtensionSemidirectStabilizer
-import SymmetricSubgroupAsymptotics.SubgroupInvariantSetOrbitIndex
-import Mathlib.Algebra.Group.Action.End
-import Mathlib.Data.Fintype.Card
+module
+
+public import SymmetricSubgroupAsymptotics.CentralExtensionSemidirectStabilizer
+public import SymmetricSubgroupAsymptotics.SubgroupInvariantSetOrbitIndex
+public import Mathlib.Algebra.Group.Action.End
+public import Mathlib.Data.Fintype.Card
+
+@[expose] public section
 
 /-! Orbit bounds on the characteristic layers of the actual radical
 intersection. The projected subgroup and its index are the same in
 both bounds and in the exact cardinal identity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -21,7 +26,7 @@ theorem nonone_card [Finite X] :
     Nat.card {v : X // v ≠ 1} = Nat.card X - 1 := by
   classical
   letI : Fintype X := Fintype.ofFinite X
-  simpa only [Nat.card_eq_fintype_card, Fintype.card_subtype_eq] using
+  simpa only [Nat.card_eq_fintype_card, Fintype.card_subtype_eq] using!
     (Fintype.card_subtype_compl (fun v : X => v = 1))
 
 /-- An invariant subgroup is counted without its identity. No transitivity

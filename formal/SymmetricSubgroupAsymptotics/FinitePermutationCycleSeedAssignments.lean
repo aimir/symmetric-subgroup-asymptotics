@@ -6,6 +6,7 @@ permutation preserves exact periods and different cycles. Combined with a
 rigid base covered by the seed cycles, their finite assignment set bounds
 the SAME actual centralizer. No numerical capacity is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.FinitePermutationCycleSeedAssignments
 open FiniteBaseCentralizerSeedBounds
 

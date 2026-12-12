@@ -19,6 +19,7 @@ theorems after the row has been identified.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -103,7 +104,7 @@ noncomputable def degreeTwoFourPairRepresentativeEnvelope
     (published : PublishedDegreeTwoFourPairClassification)
     (p : PreE7PairActionClass 4) :
     PreE7DegreeTwoPairQuotientSummedEnvelope (preE7PairAction 4 p) := by
-  simpa only [preE7FourPairNonPairAction_literal] using
+  simpa only [preE7FourPairNonPairAction_literal] using!
     (Classical.choice (published p)).quotientSummedEnvelope hZmud lit
 
 /-- The representative package, including the comparator action needed by
@@ -114,7 +115,7 @@ noncomputable def degreeTwoFourPairRepresentativePackage
     (published : PublishedDegreeTwoFourPairClassification)
     (p : PreE7PairActionClass 4) :
     PreE7DegreeTwoPairQuotientSummedPackage (preE7PairAction 4 p) := by
-  simpa only [preE7FourPairNonPairAction_literal] using
+  simpa only [preE7FourPairNonPairAction_literal] using!
     (Classical.choice (published p)).quotientSummedPackage hZmud lit
 
 /-- Dispatch a classified row to its fully proved source theorem. -/

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.TerminalIncidence
+module
+
+public import SymmetricSubgroupAsymptotics.TerminalIncidence
+
+@[expose] public section
 
 /-!
 # Ordered terminal records with actual cohomological splitting tests
@@ -11,6 +15,7 @@ with the original critical-product extension records is a separate step.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

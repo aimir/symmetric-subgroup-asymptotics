@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.RelativeHeadAbelianSupplementCyclicCoverComp
 /-! A cyclic quotient supplies a genuine cyclic supplement to an original
 normal subgroup. The original abelianization cover bounds its relative head. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -24,7 +25,7 @@ namespace SymmetricSubgroupAsymptotics
     have h := congrArg (Subgroup.comap q) hm
     rw [Subgroup.comap_map_eq,Subgroup.comap_top] at h
     change K ⊔ (QuotientGroup.mk' M).ker=⊤ at h
-    simpa only [QuotientGroup.ker_mk'] using h
+    simpa only [QuotientGroup.ker_mk'] using! h
   have hK : IsMulCommutative K := inferInstance
   exact relativeHead_le_two_of_abelianSupplement_cyclicCover_compatible p cover hcover K M hKM hK
 end SymmetricSubgroupAsymptotics

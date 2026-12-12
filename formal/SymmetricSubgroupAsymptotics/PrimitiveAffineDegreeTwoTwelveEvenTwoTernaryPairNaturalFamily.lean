@@ -7,6 +7,7 @@ flip and its prescribed conjugates span every even pair flip; an original
 odd-offset mover then permits generator sharing across pair-sum. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

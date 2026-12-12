@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveDerived
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedGoodSylow
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveCentralQuotient
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveDerived
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedGoodSylow
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveCentralQuotient
+
+@[expose] public section
 
 /-! The full exceptional-fixed group maps to the SAME pinned original
 Ree derived/full-centre quotient when m>0. The equality with its derived
 subgroup is proved, and its positive restriction is injective by the
 already-proved opposed-Sylow quotient argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourPerfectProjection

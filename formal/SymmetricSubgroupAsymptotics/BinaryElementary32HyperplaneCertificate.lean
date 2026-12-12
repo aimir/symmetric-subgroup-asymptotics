@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryLinearSolutionChart
 rows bound every fixed vector for one literal derived hyperplane. No
 assignment enumeration or externally supplied rank bound is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryElementary32FiniteCapacity
@@ -48,6 +51,6 @@ theorem hyperplane_fixed_card_le_of_certificate (c : Fin 32)
       _ = K.inclusion (K.coordinates z.val) := congrArg K.inclusion hcoord
       _ = z.val := (K.mem_iff _).mp z.property.1
   have hc := Nat.card_le_card_of_injective f hf
-  simpa only [Nat.card_fun,Nat.card_fin,Nat.card_zmod] using hc
+  simpa only [Nat.card_fun,Nat.card_fin,Nat.card_zmod] using! hc
 
 end SymmetricSubgroupAsymptotics.BinaryElementary32FiniteCapacity

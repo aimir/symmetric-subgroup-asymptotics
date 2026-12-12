@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PGroupCoinvariantGenerators
-import SymmetricSubgroupAsymptotics.InducedTernaryRestrictionSection
+module
+
+public import SymmetricSubgroupAsymptotics.PGroupCoinvariantGenerators
+public import SymmetricSubgroupAsymptotics.InducedTernaryRestrictionSection
+
+@[expose] public section
 
 /-!
 # Actual generators from the ternary Sylow width
@@ -55,14 +59,14 @@ theorem representationGeneratedBy_of_subgroup_restriction
     intro x
     have hx : x ∈ MH.asSubmodule ↔ x ∈ (⊤ : Submodule k[H]
         rhoH.asModule) := by rw [hMH]
-    simpa only [Submodule.mem_top] using hx
+    simpa only [Submodule.mem_top] using! hx
   refine ⟨vG, ?_⟩
   change W = ⊤
   apply SetLike.ext
   intro x
   have hx : x ∈ M.toSubmodule ↔ x ∈ (⊤ : Submodule k V) := by
     rw [hM]
-  simpa only [Submodule.mem_top] using hx
+  simpa only [Submodule.mem_top] using! hx
 
 variable {G V : Type} [Group G] [Finite G]
   [AddCommGroup V] [Module (ZMod 3) V]
@@ -104,7 +108,7 @@ theorem inducedTernary_uniformSubrepresentationGeneratorBound
     hhead hgenP
   apply representationGeneratedBy_of_subgroup_restriction
     (P : Subgroup G) M.toRepresentation
-  simpa only [MP, Subrepresentation.toRepresentation] using hgenP'
+  simpa only [MP, Subrepresentation.toRepresentation] using! hgenP'
 
 end SymmetricSubgroupAsymptotics
 

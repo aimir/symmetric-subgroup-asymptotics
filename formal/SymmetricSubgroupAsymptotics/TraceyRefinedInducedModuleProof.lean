@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.InducedMinimumCharacteristicBounds
-import SymmetricSubgroupAsymptotics.InducedMinimumCoarseBound
-import SymmetricSubgroupAsymptotics.InducedGenerationCoprimeSylow
-import SymmetricSubgroupAsymptotics.TraceyElementaryLogBudget
-import SymmetricSubgroupAsymptotics.TraceyRefinedAffineInput
+module
+
+public import SymmetricSubgroupAsymptotics.InducedMinimumCharacteristicBounds
+public import SymmetricSubgroupAsymptotics.InducedMinimumCoarseBound
+public import SymmetricSubgroupAsymptotics.InducedGenerationCoprimeSylow
+public import SymmetricSubgroupAsymptotics.TraceyElementaryLogBudget
+public import SymmetricSubgroupAsymptotics.TraceyRefinedAffineInput
+
+@[expose] public section
 
 /-! Unconditional refined induced-module capacities from actual Sylow
 orbits, exact chain widths, Nakayama, and coprime semisimplicity. The least
@@ -39,7 +43,7 @@ theorem half (hs : 2≤H.index) :
   · exact half_of_characteristic_dvd H rho hpdiv
   · obtain ⟨q,hq,hqdiv⟩ := Nat.exists_prime_and_dvd (by omega : H.index≠1)
     have hqp : q≠p := by rintro rfl; exact hpdiv hqdiv
-    have h := primeTo H rho q 1 hq hqp (by simpa only [pow_one] using hqdiv)
+    have h := primeTo H rho q 1 hq hqp (by simpa only [pow_one] using! hqdiv)
     simp only [pow_one] at h
     apply h.trans
     exact div_le_div_of_nonneg_left (by positivity) (by norm_num)
@@ -57,7 +61,7 @@ theorem primePower (q e : ℕ) (hq : q.Prime) (he : H.index=q^e) :
     have hm := mul_le_mul_of_nonneg_left (primeGrid_binomial_mass_one_le q e hq.pos)
       (show (0 : ℝ)≤Module.finrank (ZMod p) V by positivity)
     apply h.trans
-    simpa only [mul_one,he,Nat.cast_pow,mul_div_assoc,mul_assoc] using hm
+    simpa only [mul_one,he,Nat.cast_pow,mul_div_assoc,mul_assoc] using! hm
 
 theorem logarithmic (hs : 2≤H.index) :
     (capacity H rho : ℝ)≤traceyInducedGeneratorCeiling (Module.finrank (ZMod p) V) H.index := by
@@ -99,7 +103,7 @@ theorem logarithmic (hs : 2≤H.index) :
         _ = (2*A^2/3)/u := by ring
   have hother : (capacity H rho : ℝ)*(v : ℝ)≤A := by
     rcases hvchoice with hv1 | ⟨q,hq,hqp,hvq⟩
-    · simpa only [hv1,Nat.cast_one,mul_one] using coarse H rho
+    · simpa only [hv1,Nat.cast_one,mul_one] using! coarse H rho
     · have hqprime := Nat.prime_of_mem_primeFactors hq
       have hdiv : q^s.factorization q∣H.index :=
         (hqprime.pow_dvd_iff_le_factorization hs0).mpr le_rfl
@@ -107,7 +111,7 @@ theorem logarithmic (hs : 2≤H.index) :
       have hqR : (0 : ℝ)<q := by exact_mod_cast hqprime.pos
       have hqpR : (0 : ℝ)<(q : ℝ)^s.factorization q := pow_pos hqR _
       have hmul := (le_div_iff₀ hqpR).mp h
-      simpa only [hvq,Nat.cast_pow] using hmul
+      simpa only [hvq,Nat.cast_pow] using! hmul
   have hLp : 0<L := Real.logb_pos (by norm_num) (by exact_mod_cast (by omega : 1<s))
   have h := TraceyElementaryLogBudget.cap_le_logarithmic
     (capacity H rho) A u v L (by positivity) (by dsimp [A]; positivity)
@@ -118,7 +122,7 @@ theorem logarithmic (hs : 2≤H.index) :
     linarith
   have hceil := Nat.le_ceil (4*A/Real.sqrt L)
   have hfinal := h.trans (hscale.trans hceil)
-  simpa only [traceyInducedGeneratorCeiling,A,a,s,L,mul_assoc] using hfinal
+  simpa only [traceyInducedGeneratorCeiling,A,a,s,L,mul_assoc] using! hfinal
 
 end InducedMinimumUniformCapacity
 

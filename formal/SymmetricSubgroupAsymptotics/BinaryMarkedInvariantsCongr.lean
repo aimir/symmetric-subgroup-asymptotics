@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PrimeSubdirectNormalRank
-import SymmetricSubgroupAsymptotics.RelativeAmbientTransport
-import SymmetricSubgroupAsymptotics.BinarySubdirectInflation
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeSubdirectNormalRank
+public import SymmetricSubgroupAsymptotics.RelativeAmbientTransport
+public import SymmetricSubgroupAsymptotics.BinarySubdirectInflation
+
+@[expose] public section
 
 /-! The three carrier marks are invariant under an actual original group
 equivalence. The derived-normal maximum transports actual attaining normals
@@ -8,6 +12,7 @@ and their whole-ambient actions. The H² defect uses its checked exact
 identification with the relative head of the actual evaluation kernel.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

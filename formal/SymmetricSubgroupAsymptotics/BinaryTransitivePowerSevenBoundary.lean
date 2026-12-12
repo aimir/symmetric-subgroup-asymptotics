@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryTransitivePowerSevenCriterion
-import SymmetricSubgroupAsymptotics.BinaryOrderSevenCharacterFusion
-import SymmetricSubgroupAsymptotics.BinaryTransitivePowerBoundaryFusion
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryTransitivePowerSevenCriterion
+public import SymmetricSubgroupAsymptotics.BinaryOrderSevenCharacterFusion
+public import SymmetricSubgroupAsymptotics.BinaryTransitivePowerBoundaryFusion
+
+@[expose] public section
 
 /-!
 # Power-boundary sources at the proved-from-base binary class rate
@@ -14,6 +18,7 @@ to the counting consumer in this narrow source.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 
@@ -34,12 +39,12 @@ def botCriterionOfDegree (hlarge : 2^k<Nat.card U) :
   have hw : 0<w := by rw [hdegree]; exact pow_pos (by decide : 0<2) _
   letI : Nonempty (Fin w) := ⟨⟨0,hw⟩⟩
   let C := (binaryTransitivePower_sevenCharacterCriterion (G := U) (X := Fin w)
-    k hk (by simpa only [Nat.card_fin] using hdegree) hlarge).transport
+    k hk (by simpa only [Nat.card_fin] using! hdegree) hlarge).transport
       (QuotientGroup.quotientBot (G := U)).symm
   exact {
     dimension := C.dimension
     cardinal := C.cardinal
-    gap := by simpa only [hdegree] using C.gap }
+    gap := by simpa only [hdegree] using! C.gap }
 
 /-- Complete original-normal selection, fixed before any exterior data. -/
 def selectionOfDegree (hcard : Nat.card U≤2^(2^(k-1))) :
@@ -58,7 +63,7 @@ def selectionOfDegree (hcard : Nat.card U≤2^(2^(k-1))) :
       exact .inr (botCriterionOfDegree k hk U hdegree hlarge)
     · have hhalf : 1≤2^(k-1) := Nat.one_le_pow _ _ (by decide)
       have hcard' : Nat.card U≤2^((2^(k-1)-1)+1) := by
-        simpa only [Nat.sub_add_cancel hhalf] using hcard
+        simpa only [Nat.sub_add_cancel hhalf] using! hcard
       exact .inl (BinaryOrderPrunedNontrivialAxes.certificateOfNontrivial
         U N hcard' hN hgap)
 

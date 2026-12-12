@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFiniteWeightFlag
-import SymmetricSubgroupAsymptotics.CFSGMatrixFlagSubgroups
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFiniteWeightFlag
+public import SymmetricSubgroupAsymptotics.CFSGMatrixFlagSubgroups
+
+@[expose] public section
 
 /-! Actual units supported above a finite integer grading generate a
 p-group in defining characteristic. Weight ties are handled by the

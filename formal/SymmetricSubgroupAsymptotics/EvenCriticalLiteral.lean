@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.OrdinaryRemainderAssembly
+module
+
+public import SymmetricSubgroupAsymptotics.OrdinaryRemainderAssembly
+
+@[expose] public section
 
 /-!
 # The literal even critical branch
@@ -9,6 +13,7 @@ retains the underlying physical subgroup through every dependent cast.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -32,14 +37,12 @@ private theorem criticalSubgroupEmbedding_even_raw (N : ℕ)
     ∃ J : EvenCriticalSubgroupsOn ((2*N)/2) (2*N),
       J.val = criticalSubgroupEmbedding (2*N) K := by
   have hn : (2*N) % 2 = 0 := by omega
-  have hdec : instDecidableEqNat ((2*N) % 2) 0 = Decidable.isTrue hn :=
-    Subsingleton.elim _ _
   let j : EvenCriticalSubgroupsOn ((2*N)/2) (2*N) ↪
       Subgroup (Equiv.Perm (Fin (2*N))) :=
     ⟨Subtype.val,Subtype.val_injective⟩
   have h := embedding_cast_apply (if_pos hn) j K
   refine ⟨Eq.mp (if_pos hn) K,?_⟩
-  simp only [criticalSubgroupEmbedding,CriticalSubgroups,hdec]
+  simp only [criticalSubgroupEmbedding,CriticalSubgroups,dif_pos hn,id_eq]
   exact h.symm
 
 private theorem evenCriticalSubgroupsOn_mp_val {R S n : ℕ} (h : R = S)
@@ -69,8 +72,6 @@ theorem evenCriticalSubgroup_has_embedding (N : ℕ) (J : EvenCriticalSubgroups 
     ∃ K : CriticalSubgroups (2*N),
       criticalSubgroupEmbedding (2*N) K = J.val := by
   have hn : (2*N) % 2 = 0 := by omega
-  have hdec : instDecidableEqNat ((2*N) % 2) 0 = Decidable.isTrue hn :=
-    Subsingleton.elim _ _
   have hhalf : (2*N)/2 = N := by omega
   let hB := congrArg (fun R => EvenCriticalSubgroupsOn R (2*N)) hhalf
   let J0 : EvenCriticalSubgroupsOn ((2*N)/2) (2*N) := Eq.mpr hB J
@@ -80,7 +81,7 @@ theorem evenCriticalSubgroup_has_embedding (N : ℕ) (J : EvenCriticalSubgroups 
   let K : CriticalSubgroups (2*N) := Eq.mpr (if_pos hn) J0
   refine ⟨K,?_⟩
   have h := embedding_cast_apply (if_pos hn) j K
-  simp only [criticalSubgroupEmbedding,CriticalSubgroups,hdec]
+  simp only [criticalSubgroupEmbedding,CriticalSubgroups,dif_pos hn,id_eq]
   calc
     _ = j (Eq.mp (if_pos hn) K) := h
     _ = j J0 := by

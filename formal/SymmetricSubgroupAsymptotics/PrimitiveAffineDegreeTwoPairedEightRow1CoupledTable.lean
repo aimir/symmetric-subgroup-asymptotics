@@ -4189,7 +4189,7 @@ theorem quotient_le
         ((states 0).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 0)
             (states 0).toSubmodule h) ≤ 0 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 0) (charts 0).2
       product_le_upper denominatorChart certificate (by
@@ -4234,7 +4234,7 @@ theorem quotient_le
         ((states 1).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 1)
             (states 0).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 1) (charts 0).2
       product_le_upper denominatorChart certificate (by
@@ -4300,7 +4300,7 @@ theorem quotient_le
         ((states 2).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 2)
             (states 0).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 2) (charts 0).2
       product_le_upper denominatorChart certificate (by
@@ -4366,7 +4366,7 @@ theorem quotient_le
         ((states 3).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 3)
             (states 0).toSubmodule h) ≤ 0 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 3) (charts 0).2
       product_le_upper denominatorChart certificate (by
@@ -4432,7 +4432,7 @@ theorem quotient_le
         ((states 4).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 4)
             (states 0).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 4) (charts 0).2
       product_le_upper denominatorChart certificate (by
@@ -4498,7 +4498,7 @@ theorem quotient_le
         ((states 5).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 5)
             (states 0).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 5) (charts 0).2
       product_le_upper denominatorChart certificate (by
@@ -4564,7 +4564,7 @@ theorem quotient_le
         ((states 6).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 6)
             (states 0).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 6) (charts 0).2
       product_le_upper denominatorChart certificate (by
@@ -4630,7 +4630,7 @@ theorem quotient_le
         ((states 7).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 7)
             (states 0).toSubmodule h) ≤ 2 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 7) (charts 0).2
       product_le_upper denominatorChart certificate (by
@@ -4696,7 +4696,7 @@ theorem quotient_le
         ((states 8).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 8)
             (states 0).toSubmodule h) ≤ 0 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 8) (charts 0).2
       product_le_upper denominatorChart certificate (by
@@ -4762,7 +4762,7 @@ theorem quotient_le
         ((states 9).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 9)
             (states 0).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 9) (charts 0).2
       product_le_upper denominatorChart certificate (by
@@ -4828,7 +4828,7 @@ theorem quotient_le
         ((states 10).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 10)
             (states 0).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 10) (charts 0).2
       product_le_upper denominatorChart certificate (by
@@ -4891,7 +4891,7 @@ theorem quotient_le
         ((states 1).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 1)
             (states 1).toSubmodule h) ≤ 0 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 1) (charts 1).2
       product_le_upper denominatorChart certificate (by
@@ -4957,7 +4957,7 @@ theorem quotient_le
         ((states 2).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 2)
             (states 1).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 2) (charts 1).2
       product_le_upper denominatorChart certificate (by
@@ -5023,7 +5023,7 @@ theorem quotient_le
         ((states 3).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 3)
             (states 1).toSubmodule h) ≤ 0 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 3) (charts 1).2
       product_le_upper denominatorChart certificate (by
@@ -5089,7 +5089,7 @@ theorem quotient_le
         ((states 4).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 4)
             (states 1).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 4) (charts 1).2
       product_le_upper denominatorChart certificate (by
@@ -5155,7 +5155,7 @@ theorem quotient_le
         ((states 5).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 5)
             (states 1).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 5) (charts 1).2
       product_le_upper denominatorChart certificate (by
@@ -5221,7 +5221,7 @@ theorem quotient_le
         ((states 6).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 6)
             (states 1).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 6) (charts 1).2
       product_le_upper denominatorChart certificate (by
@@ -5287,7 +5287,7 @@ theorem quotient_le
         ((states 7).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 7)
             (states 1).toSubmodule h) ≤ 2 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 7) (charts 1).2
       product_le_upper denominatorChart certificate (by
@@ -5353,7 +5353,7 @@ theorem quotient_le
         ((states 8).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 8)
             (states 1).toSubmodule h) ≤ 0 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 8) (charts 1).2
       product_le_upper denominatorChart certificate (by
@@ -5419,7 +5419,7 @@ theorem quotient_le
         ((states 9).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 9)
             (states 1).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 9) (charts 1).2
       product_le_upper denominatorChart certificate (by
@@ -5485,7 +5485,7 @@ theorem quotient_le
         ((states 10).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 10)
             (states 1).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 10) (charts 1).2
       product_le_upper denominatorChart certificate (by
@@ -5548,7 +5548,7 @@ theorem quotient_le
         ((states 2).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 2)
             (states 2).toSubmodule h) ≤ 0 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 2) (charts 2).2
       product_le_upper denominatorChart certificate (by
@@ -5614,7 +5614,7 @@ theorem quotient_le
         ((states 4).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 4)
             (states 2).toSubmodule h) ≤ 0 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 4) (charts 2).2
       product_le_upper denominatorChart certificate (by
@@ -5680,7 +5680,7 @@ theorem quotient_le
         ((states 7).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 7)
             (states 2).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 7) (charts 2).2
       product_le_upper denominatorChart certificate (by
@@ -5746,7 +5746,7 @@ theorem quotient_le
         ((states 8).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 8)
             (states 2).toSubmodule h) ≤ 0 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 8) (charts 2).2
       product_le_upper denominatorChart certificate (by
@@ -5812,7 +5812,7 @@ theorem quotient_le
         ((states 9).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 9)
             (states 2).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 9) (charts 2).2
       product_le_upper denominatorChart certificate (by
@@ -5878,7 +5878,7 @@ theorem quotient_le
         ((states 10).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 10)
             (states 2).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 10) (charts 2).2
       product_le_upper denominatorChart certificate (by
@@ -5941,7 +5941,7 @@ theorem quotient_le
         ((states 3).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 3)
             (states 3).toSubmodule h) ≤ 0 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 3) (charts 3).2
       product_le_upper denominatorChart certificate (by
@@ -6007,7 +6007,7 @@ theorem quotient_le
         ((states 4).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 4)
             (states 3).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 4) (charts 3).2
       product_le_upper denominatorChart certificate (by
@@ -6073,7 +6073,7 @@ theorem quotient_le
         ((states 5).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 5)
             (states 3).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 5) (charts 3).2
       product_le_upper denominatorChart certificate (by
@@ -6139,7 +6139,7 @@ theorem quotient_le
         ((states 6).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 6)
             (states 3).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 6) (charts 3).2
       product_le_upper denominatorChart certificate (by
@@ -6205,7 +6205,7 @@ theorem quotient_le
         ((states 7).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 7)
             (states 3).toSubmodule h) ≤ 2 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 7) (charts 3).2
       product_le_upper denominatorChart certificate (by
@@ -6271,7 +6271,7 @@ theorem quotient_le
         ((states 8).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 8)
             (states 3).toSubmodule h) ≤ 0 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 8) (charts 3).2
       product_le_upper denominatorChart certificate (by
@@ -6337,7 +6337,7 @@ theorem quotient_le
         ((states 9).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 9)
             (states 3).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 9) (charts 3).2
       product_le_upper denominatorChart certificate (by
@@ -6403,7 +6403,7 @@ theorem quotient_le
         ((states 10).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 10)
             (states 3).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 10) (charts 3).2
       product_le_upper denominatorChart certificate (by
@@ -6466,7 +6466,7 @@ theorem quotient_le
         ((states 4).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 4)
             (states 4).toSubmodule h) ≤ 0 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 4) (charts 4).2
       product_le_upper denominatorChart certificate (by
@@ -6532,7 +6532,7 @@ theorem quotient_le
         ((states 7).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 7)
             (states 4).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 7) (charts 4).2
       product_le_upper denominatorChart certificate (by
@@ -6598,7 +6598,7 @@ theorem quotient_le
         ((states 8).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 8)
             (states 4).toSubmodule h) ≤ 0 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 8) (charts 4).2
       product_le_upper denominatorChart certificate (by
@@ -6664,7 +6664,7 @@ theorem quotient_le
         ((states 9).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 9)
             (states 4).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 9) (charts 4).2
       product_le_upper denominatorChart certificate (by
@@ -6730,7 +6730,7 @@ theorem quotient_le
         ((states 10).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 10)
             (states 4).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 10) (charts 4).2
       product_le_upper denominatorChart certificate (by
@@ -6793,7 +6793,7 @@ theorem quotient_le
         ((states 5).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 5)
             (states 5).toSubmodule h) ≤ 0 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 5) (charts 5).2
       product_le_upper denominatorChart certificate (by
@@ -6859,7 +6859,7 @@ theorem quotient_le
         ((states 7).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 7)
             (states 5).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 7) (charts 5).2
       product_le_upper denominatorChart certificate (by
@@ -6925,7 +6925,7 @@ theorem quotient_le
         ((states 9).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 9)
             (states 5).toSubmodule h) ≤ 0 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 9) (charts 5).2
       product_le_upper denominatorChart certificate (by
@@ -6991,7 +6991,7 @@ theorem quotient_le
         ((states 10).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 10)
             (states 5).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 10) (charts 5).2
       product_le_upper denominatorChart certificate (by
@@ -7054,7 +7054,7 @@ theorem quotient_le
         ((states 6).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 6)
             (states 6).toSubmodule h) ≤ 0 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 6) (charts 6).2
       product_le_upper denominatorChart certificate (by
@@ -7120,7 +7120,7 @@ theorem quotient_le
         ((states 7).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 7)
             (states 6).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 7) (charts 6).2
       product_le_upper denominatorChart certificate (by
@@ -7186,7 +7186,7 @@ theorem quotient_le
         ((states 9).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 9)
             (states 6).toSubmodule h) ≤ 0 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 9) (charts 6).2
       product_le_upper denominatorChart certificate (by
@@ -7252,7 +7252,7 @@ theorem quotient_le
         ((states 10).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 10)
             (states 6).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 10) (charts 6).2
       product_le_upper denominatorChart certificate (by
@@ -7315,7 +7315,7 @@ theorem quotient_le
         ((states 7).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 7)
             (states 7).toSubmodule h) ≤ 0 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 7) (charts 7).2
       product_le_upper denominatorChart certificate (by
@@ -7381,7 +7381,7 @@ theorem quotient_le
         ((states 9).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 9)
             (states 7).toSubmodule h) ≤ 0 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 9) (charts 7).2
       product_le_upper denominatorChart certificate (by
@@ -7447,7 +7447,7 @@ theorem quotient_le
         ((states 10).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 10)
             (states 7).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 10) (charts 7).2
       product_le_upper denominatorChart certificate (by
@@ -7510,7 +7510,7 @@ theorem quotient_le
         ((states 8).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 8)
             (states 8).toSubmodule h) ≤ 0 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 8) (charts 8).2
       product_le_upper denominatorChart certificate (by
@@ -7576,7 +7576,7 @@ theorem quotient_le
         ((states 9).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 9)
             (states 8).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 9) (charts 8).2
       product_le_upper denominatorChart certificate (by
@@ -7642,7 +7642,7 @@ theorem quotient_le
         ((states 10).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 10)
             (states 8).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 10) (charts 8).2
       product_le_upper denominatorChart certificate (by
@@ -7705,7 +7705,7 @@ theorem quotient_le
         ((states 9).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 9)
             (states 9).toSubmodule h) ≤ 0 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 9) (charts 9).2
       product_le_upper denominatorChart certificate (by
@@ -7771,7 +7771,7 @@ theorem quotient_le
         ((states 10).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 10)
             (states 9).toSubmodule h) ≤ 1 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 10) (charts 9).2
       product_le_upper denominatorChart certificate (by
@@ -7834,7 +7834,7 @@ theorem quotient_le
         ((states 10).toSubmodule ⧸
           binaryCoupledDenominator representation topAmbient (states 10)
             (states 10).toSubmodule h) ≤ 0 := by
-  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using
+  simpa only [PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.states_space] using!
     (binaryCoupledQuotient_finrank_le_of_binaryCertificate
       representation topAmbient (states 10) (charts 10).2
       product_le_upper denominatorChart certificate (by

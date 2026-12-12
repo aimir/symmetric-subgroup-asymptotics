@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoUpperFlag
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOriginalSylow
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentPSubgroups
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoUpperFlag
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOriginalSylow
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentPSubgroups
+
+@[expose] public section
 
 /-! The literal natural upper subgroup in dimension three is Sylow,
 and every element of its full normalizer is triangular.  The latter
 uses the same original-source normalizer theorem on the actual cover. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

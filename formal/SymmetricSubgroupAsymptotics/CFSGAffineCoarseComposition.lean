@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.CFSGFiniteRankCardinality
 This coarse bound is a shared asymptotic foundation, not the sharp
 published primitive composition or normal-generation theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGAffineCoarseComposition
 variable {G X : Type} [Group G] [Finite G] [MulAction G X] [Finite X]

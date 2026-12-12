@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.OriginalAffineBlockCharacteristicHead
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalAffineBlockCharacteristicHead
+
+@[expose] public section
 
 /-! The genuine half-order ordinary cost on an original binary affine
 block action. The bound follows from the already proved actual chief
 trace and the literal translation/complement product. The actual top
 rank remains explicit, with no permutation generator input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineOrderCost
 open OriginalAffineBlockCharacteristicHead

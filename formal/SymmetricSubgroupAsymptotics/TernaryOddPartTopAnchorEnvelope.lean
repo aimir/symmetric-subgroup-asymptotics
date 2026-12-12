@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.TernaryOddPartNonbinaryQuotient
 /-! A two-generator socle and odd part three give one ordinary anchor
 and one relative character on the SAME actual quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 open Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer
@@ -17,7 +18,7 @@ theorem ternaryOddPart_exact_of_dvd_not_binary
   obtain ⟨m, hm⟩ := hthree
   have hmdiv : m ∣ 2^a := by
     apply (Nat.mul_dvd_mul_iff_left (by decide : 0<3)).mp
-    simpa only [hm, Nat.mul_comm (2^a) 3] using hdiv
+    simpa only [hm, Nat.mul_comm (2^a) 3] using! hdiv
   obtain ⟨r, hr, hmr⟩ := (Nat.dvd_prime_pow Nat.prime_two).mp hmdiv
   exact ⟨r, hr, by rw [hm, hmr, Nat.mul_comm]⟩
 
@@ -48,6 +49,6 @@ theorem ternaryOddPart_top_anchor_epi_le
   have h := (anchor.toQuotientEnvelope lit).bound b J
   change (Nat.card (GroupEpimorphism J Q) : ℝ) ≤ (Nat.card (Q ≃* Q) : ℝ)*
     (2 : ℝ)^((degreeTwoPairOrdinaryRelativeProfile 1 1).slope*b) at h
-  simpa [DegreeTwoPairRelativeProfile.slope,degreeTwoPairOrdinaryRelativeProfile] using h
+  simpa [DegreeTwoPairRelativeProfile.slope,degreeTwoPairOrdinaryRelativeProfile] using! h
 
 end SymmetricSubgroupAsymptotics

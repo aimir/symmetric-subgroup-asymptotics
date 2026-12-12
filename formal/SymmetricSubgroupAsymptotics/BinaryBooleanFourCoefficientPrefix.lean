@@ -7,6 +7,9 @@ permutation commuting with the four actual Boolean translations. Only
 sixteen point words and their action on thirteen basis vectors are checked.
 No subgroup, normal, or extension census is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 2000000
@@ -37,7 +40,7 @@ theorem mem_prefixChart (v : V) : v∈prefixChart.space ↔ ∀ j : Fin 16,13≤
   · intro h j hj
     have he := congrFun h j
     change (if h : j.val<13 then v ⟨j.val,by omega⟩ else 0)=v j at he
-    simpa only [dif_neg (by omega : ¬j.val<13)] using he.symm
+    simpa only [dif_neg (by omega : ¬j.val<13)] using! he.symm
   · intro h
     funext j
     change (if h : j.val<13 then v ⟨j.val,by omega⟩ else 0)=v j

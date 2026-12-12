@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveSecondConstraint
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryThirdGlobalColumn
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveSecondConstraint
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryThirdGlobalColumn
+
+@[expose] public section
 
 /-! The checked e3 column gives equality of bits3 and4 on the SAME actual
 covered code. Neither bit is asserted zero; that needs the other entry. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveThirdConstraint
@@ -34,7 +39,7 @@ theorem next_bits_equal_of_commute (u : originalModelFixed 0) (b : Fin 12 → Bo
     outerMatrix*chartMatrix (bitValues b)) 1 2=0 at he
   rw [third_constraint_commutator_entry] at he
   have hh : bitValues b 3+bitValues b 4=0 := by
-    simpa [bitValues,hs.1,hs.2.1,hs.2.2] using he
+    simpa [bitValues,hs.1,hs.2.1,hs.2.2] using! he
   exact equal_of_bool_sum_zero (b 3) (b 4) hh
 
 theorem first_three_zero_next_equal_of_commute (u : originalModelFixed 0)

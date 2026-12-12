@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CharacteristicChiefOrderProductBound
-import Mathlib.Data.Nat.Log
+module
+
+public import SymmetricSubgroupAsymptotics.CharacteristicChiefOrderProductBound
+public import Mathlib.Data.Nat.Log
+
+@[expose] public section
 
 /-! A joint binary order budget on the SAME actual chief profile.
 The defining-characteristic dimensions and all remaining dimensions or
 genuine simple ranks consume one common order bound. They must not each
 be charged the full order independently. No group recognition is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CharacteristicChiefBinaryJointBudget
 open ActualWreathCharacteristicChiefProfile CharacteristicChiefFilteredDimensions
@@ -17,7 +22,7 @@ theorem joint_dimension_le_log {t cost localOrder : ℕ}
       Nat.log 2 localOrder := by
   have hh := CharacteristicChiefOrderProductBound.profile_mixed_order_le P 2
   have hp : 2^(dimensionAt 2 P.charges + otherDimensionAt 2 P.charges + P.simpleRank) ≤
-      localOrder := by simpa only [pow_add, Nat.add_assoc, Nat.mul_assoc] using hh
+      localOrder := by simpa only [pow_add, Nat.add_assoc, Nat.mul_assoc] using! hh
   exact Nat.le_log_of_pow_le (by decide : 1 < (2 : ℕ)) hp
 
 theorem joint_dimension_le_log_of_dvd {t cost localOrder M : ℕ}

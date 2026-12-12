@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAGeneralLinearProductLower
-import SymmetricSubgroupAsymptotics.CFSGTypeAProjectivePointIndex
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAGeneralLinearProductLower
+public import SymmetricSubgroupAsymptotics.CFSGTypeAProjectivePointIndex
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
+
+@[expose] public section
 
 /-! The exact square/index inequality for every original higher-rank
 PSL, obtained by cardinal cancellation from GL and the actual point
 stabilizer. No subgroup classification or SL order formula is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeALeastIndexSquare

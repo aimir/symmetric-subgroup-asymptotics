@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.FinitePermutationRegistry
-import SymmetricSubgroupAsymptotics.BinaryMenuCayley2T1
-import SymmetricSubgroupAsymptotics.BinaryMenuCayley4T1
-import SymmetricSubgroupAsymptotics.BinaryMenuCayley4T2
-import SymmetricSubgroupAsymptotics.BinaryMenuCayley4T3
-import SymmetricSubgroupAsymptotics.BinaryMenuRoots
+module
+
+public import SymmetricSubgroupAsymptotics.FinitePermutationRegistry
+public import SymmetricSubgroupAsymptotics.BinaryMenuCayley2T1
+public import SymmetricSubgroupAsymptotics.BinaryMenuCayley4T1
+public import SymmetricSubgroupAsymptotics.BinaryMenuCayley4T2
+public import SymmetricSubgroupAsymptotics.BinaryMenuCayley4T3
+public import SymmetricSubgroupAsymptotics.BinaryMenuRoots
+
+@[expose] public section
 
 /-!
 # Complete original-action coverage in widths two and four
@@ -15,6 +19,7 @@ acceptance is needed in these widths. Widths eight and sixteen are separate.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 noncomputable section

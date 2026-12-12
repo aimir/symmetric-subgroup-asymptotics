@@ -7,6 +7,8 @@ original normal contains Z; those axes inject into the actual quotient's
 normal menu, while the zero axis costs only the epimorphisms onto G itself.
 No normal-subgroup multiplicity is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] Fintype.ofFinite
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MonolithicCompleteQuotientReduction
@@ -31,7 +33,7 @@ theorem complete_weight_le (Z : Subgroup G) [Z.Normal]
   have hn : (Nat.card Below : ℝ) ≤ 1 := by
     have hi := Nat.card_le_card_of_injective (fun _ : Below => Unit.unit)
       (fun _ _ _ => Subsingleton.elim _ _)
-    simpa using (Nat.cast_le (α := ℝ)).mpr hi
+    simpa using! (Nat.cast_le (α := ℝ)).mpr hi
   have hf (N : Below) : f N.val = (Nat.card (GroupEpimorphism J G) : ℝ) := by
     dsimp only [f]
     exact_mod_cast fusionGroupEpimorphism_card_congr (MulEquiv.refl J)
@@ -76,6 +78,6 @@ theorem complete_weight_le_two (Z : Subgroup G) [Z.Normal]
   have h := add_le_add_right (complete_weight_le M hM J)
     (Nat.card (GroupEpimorphism J G) : ℝ)
   exact (complete_weight_le Z hZ J).trans (by simpa only [add_comm, add_left_comm,
-    add_assoc] using h)
+    add_assoc] using! h)
 
 end SymmetricSubgroupAsymptotics.MonolithicCompleteQuotientReduction

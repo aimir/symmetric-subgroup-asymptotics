@@ -1,6 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegerPairingPositiveDescent
-import SymmetricSubgroupAsymptotics.CFSGNormTwoLatticeReflections
-import SymmetricSubgroupAsymptotics.CFSGIntegerHeightSign
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegerPairingPositiveDescent
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoLatticeReflections
+public import SymmetricSubgroupAsymptotics.CFSGIntegerHeightSign
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+
+@[expose] public section
 
 /-! A genuine norm-four/six reflection step: norm is preserved, height
 strictly drops, and the new vector is nonnegative or has mixed signs.

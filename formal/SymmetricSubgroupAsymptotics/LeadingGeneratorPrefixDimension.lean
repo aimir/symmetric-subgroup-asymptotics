@@ -7,6 +7,9 @@ import Mathlib.LinearAlgebra.Pi
 dimension of the entire module, including their lower coordinate terms.
 This is a dimension estimate, not just a bound for the number of heads. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -47,6 +50,6 @@ theorem finrank_le_of_leading_generators_in_invariant_prefix
     · rw [hall v j (by omega),hall w j (by omega)]
   have h := LinearMap.finrank_le_finrank_of_injective hf
   simpa only [Module.finrank_pi,Module.finrank_self,Finset.sum_const,
-    Finset.card_univ,Fintype.card_fin,smul_eq_mul,mul_one] using h
+    Finset.card_univ,Fintype.card_fin,smul_eq_mul,mul_one] using! h
 
 end SymmetricSubgroupAsymptotics

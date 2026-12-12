@@ -16,6 +16,7 @@ uniform and avoid a normal-subgroup or action census.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -39,7 +40,7 @@ private theorem ceil_div_sqrt_logb_le_self
     have h := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
       (by norm_num : (0 : ℝ) < 2)
       (by exact_mod_cast hs : (2 : ℝ) ≤ s)
-    simpa [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using h
+    simpa [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using! h
   have hsqrt : (1 : ℝ) ≤ Real.sqrt (Real.logb 2 s) :=
     Real.one_le_sqrt.mpr hlog
   have hsqrt0 : 0 < Real.sqrt (Real.logb 2 s) :=
@@ -70,7 +71,7 @@ private theorem ceil_div_sqrt_logb_le_half
     have h := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
       (by norm_num : (0 : ℝ) < 16)
       (by exact_mod_cast hs : (16 : ℝ) ≤ s)
-    simpa only [hlog16] using h
+    simpa only [hlog16] using! h
   have hlog0 : 0 ≤ Real.logb 2 s := le_trans (by norm_num) hlog
   have hsqrt0 : 0 ≤ Real.sqrt (Real.logb 2 s) := Real.sqrt_nonneg _
   have hsqrtSq := Real.sq_sqrt hlog0
@@ -101,7 +102,7 @@ private theorem postFour_inducedCeiling_six_le :
 
 private theorem postFour_permutationCeiling_eighteen_le :
     traceyPermutationGeneratorCeiling 18 ≤ 18 := by
-  simpa [traceyPermutationGeneratorCeiling] using
+  simpa [traceyPermutationGeneratorCeiling] using!
     (ceil_div_sqrt_logb_le_self 18 18 (by norm_num))
 
 private theorem postFour_traceyExponent_six_le :
@@ -120,7 +121,7 @@ private theorem postFour_inducedCeiling_twelve_le :
 
 private theorem postFour_permutationCeiling_thirtySix_le :
     traceyPermutationGeneratorCeiling 36 ≤ 36 := by
-  simpa [traceyPermutationGeneratorCeiling] using
+  simpa [traceyPermutationGeneratorCeiling] using!
     (ceil_div_sqrt_logb_le_self 36 36 (by norm_num))
 
 private theorem postFour_traceyExponent_twelve_le :
@@ -139,7 +140,7 @@ private theorem postFour_inducedCeiling_eighteen_le :
 
 private theorem postFour_permutationCeiling_fiftyFour_le :
     traceyPermutationGeneratorCeiling 54 ≤ 27 := by
-  simpa [traceyPermutationGeneratorCeiling] using
+  simpa [traceyPermutationGeneratorCeiling] using!
     (ceil_div_sqrt_logb_le_half 54 54 27 (by norm_num) (by norm_num))
 
 private theorem postFour_traceyExponent_eighteen_le :
@@ -183,21 +184,21 @@ theorem degreeThreePostFour_translationCoefficient_le_two_rpow
     hTraceyLog hTraceyRefined hTraceyPerm hr
   have hpd := degreeThree_translation_prime_dim block P hr
   have hp : P.p = 3 := by
-    simpa only [localTranslationChart] using hpd.1
+    simpa only [localTranslationChart] using! hpd.1
   have hraw := translationLayerJointCapacity_coefficient_le block P
     hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
   have hcoeffEq : H.coefficient = H₀.coefficient := by
     exact degreeThreeTernaryWidthJointCapacity_coefficient block P
       hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm hr
   rcases hs with hs | hs | hs
-  · have hw : w = 18 := by simpa only [hr, hs] using width_eq block
+  · have hw : w = 18 := by simpa only [hr, hs] using! width_eq block
     have hcoeff : H.coefficient ≤ (3 : ℝ) ^
         traceyAffineCoefficientExponent 1 6
           (traceyInducedGeneratorCeiling 1 6)
           (traceyPermutationGeneratorCeiling 18) 18 3 := by
       rw [hcoeffEq]
       simpa only [H₀, hpd.1, hpd.2, hp, hs, hw,
-        Fintype.card_eq_nat_card] using hraw
+        Fintype.card_eq_nat_card] using! hraw
     refine Or.inl ⟨hs, ?_⟩
     calc
       H.coefficient ≤ (3 : ℝ) ^
@@ -209,14 +210,14 @@ theorem degreeThreePostFour_translationCoefficient_le_two_rpow
           postFour_traceyExponent_six_le
       _ = (2 : ℝ) ^ (648 : ℝ) := by
         norm_num [Real.rpow_natCast]
-  · have hw : w = 36 := by simpa only [hr, hs] using width_eq block
+  · have hw : w = 36 := by simpa only [hr, hs] using! width_eq block
     have hcoeff : H.coefficient ≤ (3 : ℝ) ^
         traceyAffineCoefficientExponent 1 12
           (traceyInducedGeneratorCeiling 1 12)
           (traceyPermutationGeneratorCeiling 36) 36 3 := by
       rw [hcoeffEq]
       simpa only [H₀, hpd.1, hpd.2, hp, hs, hw,
-        Fintype.card_eq_nat_card] using hraw
+        Fintype.card_eq_nat_card] using! hraw
     refine Or.inr (Or.inl ⟨hs, ?_⟩)
     calc
       H.coefficient ≤ (3 : ℝ) ^
@@ -228,14 +229,14 @@ theorem degreeThreePostFour_translationCoefficient_le_two_rpow
           postFour_traceyExponent_twelve_le
       _ = (2 : ℝ) ^ (2560 : ℝ) := by
         norm_num [Real.rpow_natCast]
-  · have hw : w = 54 := by simpa only [hr, hs] using width_eq block
+  · have hw : w = 54 := by simpa only [hr, hs] using! width_eq block
     have hcoeff : H.coefficient ≤ (3 : ℝ) ^
         traceyAffineCoefficientExponent 1 18
           (traceyInducedGeneratorCeiling 1 18)
           (traceyPermutationGeneratorCeiling 54) 54 3 := by
       rw [hcoeffEq]
       simpa only [H₀, hpd.1, hpd.2, hp, hs, hw,
-        Fintype.card_eq_nat_card] using hraw
+        Fintype.card_eq_nat_card] using! hraw
     refine Or.inr (Or.inr ⟨hs, ?_⟩)
     calc
       H.coefficient ≤ (3 : ℝ) ^
@@ -310,7 +311,7 @@ noncomputable def degreeThreePostFourOneSignQuotientEnvelope
         have h := D.completeQuotientWeight_le J
         rw [Non2UnipotentPrefixFiniteMenu.completeQuotientWeight_congr e J]
           at h
-        simpa only [zero_mul, Real.rpow_zero, mul_one] using h }
+        simpa only [zero_mul, Real.rpow_zero, mul_one] using! h }
 
 private theorem two_rpow_oneHundredTwelve_width_le_menuMass
     {w : ℕ} (hw : 18 ≤ w) (b : ℕ) :
@@ -369,7 +370,7 @@ theorem degreeThreePostFourOneSign_coefficient_menu
     block P hr hone
   have hA := degreeThreePostFourOneSignTop_card_le_factorial block P hr
   rcases hHcases with ⟨hs, hH⟩ | ⟨hs, hH⟩ | ⟨hs, hH⟩
-  · have hw : w = 18 := by simpa only [hr, hs] using width_eq block
+  · have hw : w = 18 := by simpa only [hr, hs] using! width_eq block
     have hRpow : Nat.card (preE7NonPairAction w U ⧸ E block P) ≤ 2 ^ 11 := by
       rw [hs] at hR
       exact hR.trans (by norm_num)
@@ -401,7 +402,7 @@ theorem degreeThreePostFourOneSign_coefficient_menu
         norm_num
       _ ≤ _ := two_rpow_oneHundredTwelve_width_le_menuMass
         (hw.symm ▸ (by norm_num : 18 ≤ 18)) b
-  · have hw : w = 36 := by simpa only [hr, hs] using width_eq block
+  · have hw : w = 36 := by simpa only [hr, hs] using! width_eq block
     have hRpow : Nat.card (preE7NonPairAction w U ⧸ E block P) ≤ 2 ^ 30 := by
       rw [hs] at hR
       exact hR.trans (by norm_num)
@@ -434,7 +435,7 @@ theorem degreeThreePostFourOneSign_coefficient_menu
         norm_num
       _ ≤ _ := two_rpow_oneHundredTwelve_width_le_menuMass
         (hw.symm ▸ (by norm_num : 18 ≤ 36)) b
-  · have hw : w = 54 := by simpa only [hr, hs] using width_eq block
+  · have hw : w = 54 := by simpa only [hr, hs] using! width_eq block
     have hRpow : Nat.card (preE7NonPairAction w U ⧸ E block P) ≤ 2 ^ 54 := by
       rw [hs] at hR
       exact hR.trans (by norm_num)
@@ -480,7 +481,7 @@ theorem degreeThreePostFourOneSign_margin
           ternaryWidthCore (Nat.card block.Points)
             ((Nat.card block.Points).factorization 3) := by
   have hw : w = 3 * Nat.card block.Points := by
-    simpa only [hr] using width_eq block
+    simpa only [hr] using! width_eq block
   have hlog : Real.logb 2 3 ≤ 8 / 5 := by
     have hp : (3 : ℝ) ^ (5 : ℕ) < (2 : ℝ) ^ (8 : ℕ) := by norm_num
     have h := Real.logb_lt_logb (by norm_num : (1 : ℝ) < 2)
@@ -488,7 +489,7 @@ theorem degreeThreePostFourOneSign_margin
     simp only [Real.logb_pow,
       Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2), mul_one] at h
     exact (le_div_iff₀ (by norm_num : (0 : ℝ) < 5)).2 (by
-      simpa only [mul_comm] using le_of_lt h)
+      simpa only [mul_comm] using! le_of_lt h)
   have hf6 : (6 : ℕ).factorization 3 = 1 := by decide +kernel
   have hf12 : (12 : ℕ).factorization 3 = 1 := by decide +kernel
   have hf18 : (18 : ℕ).factorization 3 = 2 := by decide +kernel
@@ -525,10 +526,10 @@ noncomputable def degreeThreePostFourOneSignSource
   let Q := degreeThreePostFourOneSignQuotientEnvelope block P hr hone
   let T := translationLayerEnvelopeOver block P H Q
   have hw : w = 3 * Nat.card block.Points := by
-    simpa only [hr] using width_eq block
+    simpa only [hr] using! width_eq block
   have hpd := degreeThree_translation_prime_dim block P hr
   have hp : (elementaryChart block P).p = 3 := by
-    simpa only [elementaryChart, localTranslationChart] using hpd.1
+    simpa only [elementaryChart, localTranslationChart] using! hpd.1
   have hcap : H.capacity = ternaryWidthCore (Nat.card block.Points)
       ((Nat.card block.Points).factorization 3) :=
     degreeThreeTernaryWidthJointCapacity_capacity block P hTraceyHalf
@@ -548,16 +549,16 @@ noncomputable def degreeThreePostFourOneSignSource
           (by norm_num)) H.capacity_nonneg
       exponent_margin := by
         have hm := degreeThreePostFourOneSign_margin block hr hs
-        simpa only [hcap, Nat.cast_add, Nat.cast_ofNat] using hm
+        simpa only [hcap, Nat.cast_add, Nat.cast_ofNat] using! hm
       tail_window := by
         rcases hs with hs | hs | hs
-        · have hw18 : w = 18 := by simpa only [hr, hs] using width_eq block
+        · have hw18 : w = 18 := by simpa only [hr, hs] using! width_eq block
           rw [hw18]
           norm_num [preE7CharacterWindow, preE7CharacterRho, halfDegree]
-        · have hw36 : w = 36 := by simpa only [hr, hs] using width_eq block
+        · have hw36 : w = 36 := by simpa only [hr, hs] using! width_eq block
           rw [hw36]
           norm_num [preE7CharacterWindow, preE7CharacterRho, halfDegree]
-        · have hw54 : w = 54 := by simpa only [hr, hs] using width_eq block
+        · have hw54 : w = 54 := by simpa only [hr, hs] using! width_eq block
           rw [hw54]
           norm_num [preE7CharacterWindow, preE7CharacterRho, halfDegree]
       complete_bound := by
@@ -567,7 +568,7 @@ noncomputable def degreeThreePostFourOneSignSource
           translationLayerEnvelopeOver_eta,
           translationLayerEnvelopeOver_coefficient,
           degreeThreePostFourOneSignQuotientEnvelope, hp, zero_add,
-          zero_mul, Real.rpow_zero, mul_one, add_zero] using h
+          zero_mul, Real.rpow_zero, mul_one, add_zero] using! h
       main_menu := by
         intro b
         exact degreeThreePostFourOneSign_coefficient_menu block P

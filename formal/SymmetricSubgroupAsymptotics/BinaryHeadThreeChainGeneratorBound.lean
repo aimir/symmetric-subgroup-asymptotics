@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.BinaryCommonEightExtraShearLeading
 original module by seven elements. The caller supplies genuine operators
 for each displayed step; no module or normal-subgroup census occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
@@ -56,14 +59,14 @@ theorem binary_generating_finset_le_seven_of_head_three_steps
     cases hp : pairStep c op (BinaryMonomialRaisingWords.index.symm a) with
     | none =>
       have hnone : (none : Option (Fin 32)) = some b := by
-        simpa only [hp, Option.map_none] using hh
+        simpa only [hp, Option.map_none] using! hh
       cases hnone
     | some z =>
       have hsome : (some (BinaryMonomialRaisingWords.index z) : Option (Fin 32)) = some b := by
-        simpa only [hp, Option.map_some] using hh
+        simpa only [hp, Option.map_some] using! hh
       have hz : BinaryMonomialRaisingWords.index z = b := Option.some.inj hsome
       obtain ⟨r, hr⟩ := hstep op _ z hp v
-        (by simpa only [Equiv.apply_symm_apply] using hv)
+        (by simpa only [Equiv.apply_symm_apply] using! hv)
       exact ⟨r, hz ▸ hr⟩
   apply algebra_generating_finset_le_of_chain_successors hd C hC 0
     (colour c) (rank c) (next c) (labels_all c) (advance_all c)

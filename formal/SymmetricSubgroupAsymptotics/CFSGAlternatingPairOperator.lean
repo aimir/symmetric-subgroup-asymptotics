@@ -1,12 +1,17 @@
-import Mathlib.LinearAlgebra.BilinearForm.Basic
-import Mathlib.LinearAlgebra.Span.Defs
-import Mathlib.Algebra.Module.LinearMap.End
-import Mathlib.Tactic.Module
+module
+
+public import Mathlib.LinearAlgebra.BilinearForm.Basic
+public import Mathlib.LinearAlgebra.Span.Defs
+public import Mathlib.Algebra.Module.LinearMap.End
+public import Mathlib.Tactic.Module
+
+@[expose] public section
 
 /-! The literal rank-two skew operator attached to a bilinear form and
 an ordered pair of vectors. A basis change in the SAME two-plane
 scales it by its determinant; no geometric recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGAlternatingPairOperator
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]

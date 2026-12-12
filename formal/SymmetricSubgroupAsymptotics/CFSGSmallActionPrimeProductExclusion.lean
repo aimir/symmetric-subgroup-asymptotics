@@ -7,6 +7,7 @@ points. Eight divisors come from the shared generating-pair theorem;
 the already checked three-generator J4 divisor supplies the ninth.
 All other sporadic tags remain explicit. No order table is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSmallActionPrimeProductExclusion
 open PrimitiveSocleRawStructure

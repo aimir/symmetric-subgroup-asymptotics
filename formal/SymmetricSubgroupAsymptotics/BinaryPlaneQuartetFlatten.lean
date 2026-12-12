@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.BinaryPlanePermutationAffineEquiv
 
 /-! A literal binary eight-coordinate chart for four actual planes. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneQuartetFlatten
 open BinaryPlanePermutationAffineEquiv

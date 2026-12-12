@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Group.Conj
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import Mathlib.Algebra.Group.Conj
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-! A sparse upper certificate for the conjugacy-class count of an actual group.
 Every element is covered by the original row map. Representatives and conjugators
@@ -8,6 +12,7 @@ conjugacy inside the source group. Distinct representatives are not required.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

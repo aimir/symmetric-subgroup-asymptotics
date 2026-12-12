@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryBooleanFourLeadingDerivatives
 of arbitrary triangular errors. No pure translation is required: each
 column error may occupy every monomial below its higher-bit block. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators

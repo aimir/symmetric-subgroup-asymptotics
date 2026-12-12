@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCentre
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCentre
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! Cubing in the actual positive Ree group forgets the second and
 third free coordinates. Its surviving first-coordinate polynomial is
 a permutation, inverse to the actual first torus weight. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCube

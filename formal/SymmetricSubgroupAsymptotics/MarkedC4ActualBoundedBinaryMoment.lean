@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4BoundedNilpotentTargetConvolution
 words, graph fibres, and one global skeleton/history menu. All hypotheses
 below are named ordinary unmarked literature, not project count inputs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualBoundedBinaryMoment

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHalfWeights
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2NormSurjectivity
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHalfWeights
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2NormSurjectivity
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Constructed opposed-half similitudes for the literal signed form.
 The first half is fixed and the second is scaled by its genuine fixed
 multiplier. The odd-dimensional middle is supplied by actual norm
 surjectivity, not an isometry-extension premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators Matrix
@@ -89,7 +94,7 @@ theorem exists_unitaryHalfScale_parameters (q : CFSG.PrimePower) (t : q.Extensio
     (ht : t ≠ 0) (hfixed : definingFieldAutomorphism q 2 t = t) :
     ∃ u : q.Extension 2, u ≠ 0 ∧ definingFieldAutomorphism q 2 u * u = t := by
   obtain ⟨u,hu⟩ := CFSGTwistedA2UnipotentArrays.exists_norm_eq_fixed q t hfixed
-  refine ⟨u,?_,by simpa only [mul_comm] using hu⟩
+  refine ⟨u,?_,by simpa only [mul_comm] using! hu⟩
   intro h
   exact ht (hu.symm.trans (by rw [h,zero_mul]))
 

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedField
-import SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicBlockCoordinates
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedField
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicBlockCoordinates
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 /-! After the last conjugate pair vanishes, the remaining fixed-vector
 coordinates are a literal vector over the actual fixed field. Its
 nonzeroness and split quadratic norm are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankZeroLastCoordinates
@@ -72,6 +77,6 @@ theorem blockVector_splitQ_zero (n : ℕ) (q : CFSG.PrimePower)
   change (fixedField q).subtype
     (∑ i : Fin (n + 2), blockVector n q v hv (Sum.inl i) *
       blockVector n q v hv (Sum.inr i)) = (fixedField q).subtype 0
-  simpa only [map_sum, map_mul, map_zero, blockVector] using hs
+  simpa only [map_sum, map_mul, map_zero, blockVector] using! hs
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankZeroLastCoordinates

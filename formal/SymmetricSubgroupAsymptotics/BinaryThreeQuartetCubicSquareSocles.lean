@@ -159,8 +159,8 @@ theorem quotientSocle {n : ℕ} (e : Fin 12 ≃ Fin 12)
     change (lifted j).right^m.val * (lifted k).right^q.val = c
     rw [hj,hk]
     apply Prod.ext
-    · simpa using hm
-    · simpa using hq
+    · simpa using! hm
+    · simpa using! hq
   let f : K →* Equiv.Perm (Fin 12) := (literalAction e).comp K.subtype
   let q := GeneratedLiteralImage.toTop f (closureGenerators lifted) target (Equiv.refl _)
     (closureGenerators_full lifted) hbinding

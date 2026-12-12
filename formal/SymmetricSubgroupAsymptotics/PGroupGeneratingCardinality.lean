@@ -7,6 +7,7 @@ import Lean.Elab.Tactic.Omega
 increases the subgroup order by at least p. This works for every finite
 p-group, without an elementary-abelian or nilpotency-class assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PGroupGeneratingCardinality
@@ -63,7 +64,7 @@ theorem exists_generating_finset_prime_pow_le (p : ℕ) [hp : Fact p.Prime]
         _ = Nat.card (Subgroup.closure (S' : Set G)) := hb.symm
     apply ih S'
     · rw [show S'.card=S.card+1 from Finset.card_insert_of_notMem hgS,pow_succ]
-      exact (Nat.mul_le_mul_right p hS).trans (by simpa only [Nat.mul_comm] using hfold)
+      exact (Nat.mul_le_mul_right p hS).trans (by simpa only [Nat.mul_comm] using! hfold)
     · have hcard := Subgroup.card_le_card_group (Subgroup.closure (S' : Set G))
       omega
 

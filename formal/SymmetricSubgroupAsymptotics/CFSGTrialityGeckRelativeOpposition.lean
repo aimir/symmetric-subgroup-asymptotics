@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeRootGenerated
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4WordDiscriminant
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeWord
-import Mathlib.Tactic.NormNum
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeRootGenerated
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4WordDiscriminant
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeWord
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! A literal relative opposition word acts as minus one on the D4
 lattice and conjugates the actual fixed positive group to the actual
 fixed negative group. Its matrix word belongs to their generated group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix
@@ -56,7 +61,7 @@ def relativeOpposition (K : Type) [Field K] : (Matrix GeckIndex GeckIndex K)ˣ :
 
 theorem relativeOpposition_fixed (K : Type) [Field K] (sigma : K ≃+* K) :
     unitTwist K sigma (relativeOpposition K) = relativeOpposition K := by
-  simpa only [relativeOpposition, oppositionWord, word_eq_canonicalWord] using
+  simpa only [relativeOpposition, oppositionWord, word_eq_canonicalWord] using!
     relative_word_fixed K sigma oppositionRelativeWord
 
 theorem relativeOpposition_mem_generated (K : Type) [Field K] (sigma : K ≃+* K) :

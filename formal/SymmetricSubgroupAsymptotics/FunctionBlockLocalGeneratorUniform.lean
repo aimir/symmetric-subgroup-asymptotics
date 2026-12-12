@@ -39,7 +39,7 @@ theorem generatedBy
   have hlocal (v : V) : (Pi.single i₀ v : I → V) ∈ S := by
     let seed : V →ₗ[k] (I → V) := LinearMap.single k (fun _ : I => V) i₀
     have he : (∑ j : Fin d, basis.repr v j • seed (basis j)) = seed v := by
-      simpa only [map_sum,map_smul] using congrArg seed (basis.sum_repr v)
+      simpa only [map_sum,map_smul] using! congrArg seed (basis.sum_repr v)
     have hm : (∑ j : Fin d, basis.repr v j • seed (basis j)) ∈ S :=
       S.toSubmodule.sum_mem fun j _ => S.toSubmodule.smul_mem _ (hbasis j)
     change seed v ∈ S

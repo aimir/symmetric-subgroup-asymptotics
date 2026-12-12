@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryElements
-import SymmetricSubgroupAsymptotics.CFSGMatrixPairRotationAction
-import Mathlib.Algebra.CharP.Two
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryElements
+public import SymmetricSubgroupAsymptotics.CFSGMatrixPairRotationAction
+public import Mathlib.Algebra.CharP.Two
+
+@[expose] public section
 
 /-! The binary D fork Weyl word exchanges two crossed coordinate pairs.
 These are actions of the original fork root word, with no replacement
 by a named orthogonal group or an abstract Weyl group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix CharTwo

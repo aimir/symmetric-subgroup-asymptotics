@@ -8,6 +8,9 @@ import Mathlib.Logic.Equiv.Fin.Basic
 outer regularK46/parity0 case. Point-value offsets are transformed to the
 same inner zero/sum coordinates before testing the actual W/R state. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 2000000

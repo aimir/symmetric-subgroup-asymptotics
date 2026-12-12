@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAProjectivePointRoots
-import Mathlib.FieldTheory.Finiteness
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAProjectivePointRoots
+public import Mathlib.FieldTheory.Finiteness
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! The exact original point-root size q^(n-1), obtained from the dual
 hyperplane of forms vanishing on the original nonzero centre vector. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeAProjectivePointRoots
@@ -32,7 +37,7 @@ theorem pointForms_finrank_add_one {v : n→F} (hv : v≠0) :
     Module.finrank F (pointForms v)+1=Fintype.card n := by
   have hh := Module.Dual.finrank_ker_add_one_of_ne_zero (pointEvaluation_ne_zero hv)
   simpa only [pointEvaluation_ker,Subspace.dual_finrank_eq,
-    Module.finrank_fintype_fun_eq_card] using hh
+    Module.finrank_fintype_fun_eq_card] using! hh
 
 theorem pointForms_finrank {v : n→F} (hv : v≠0) :
     Module.finrank F (pointForms v)=Fintype.card n-1 := by

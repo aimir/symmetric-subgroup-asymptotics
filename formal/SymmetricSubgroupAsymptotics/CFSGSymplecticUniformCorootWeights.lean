@@ -6,6 +6,7 @@ Jacobi gives the weight support of every nonzero raising coefficient. -/
 set_option autoImplicit false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUniformCorootWeights
+attribute [local instance 100] LieRing.ofAssociativeRing
 open CFSGSymplecticSerreMatrices CFSGSymplecticOriginalRootCandidates
 open CFSGSymplecticUniformRootCoordinates CFSGSymplecticUniformBlockCoordinates
 open CFSGSymplecticUniformBlockLie CFSGSymplecticUniformBlockBasis

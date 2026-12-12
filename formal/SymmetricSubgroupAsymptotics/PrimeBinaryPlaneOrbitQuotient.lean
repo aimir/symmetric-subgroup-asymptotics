@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.BinaryPlaneDualOrbit
 /-! The binary-plane local orbit coefficient through an actual quotient,
 with the chart prime kept as an explicit binder. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -20,11 +21,11 @@ theorem dualNonzeroOrbitCard_comp_surjective (rho : Representation k B V)
   constructor
   · rintro ⟨a,ha⟩
     refine ⟨f a,?_⟩
-    simpa only [Representation.dual_apply,MonoidHom.comp_apply,map_inv] using ha
+    simpa only [Representation.dual_apply,MonoidHom.comp_apply,map_inv] using! ha
   · rintro ⟨b,hb⟩
     obtain ⟨a,rfl⟩ := hf b
     refine ⟨a,?_⟩
-    simpa only [Representation.dual_apply,MonoidHom.comp_apply,map_inv] using hb
+    simpa only [Representation.dual_apply,MonoidHom.comp_apply,map_inv] using! hb
 
 theorem prime_binaryPlane_dualOrbitCard_eq_one
     {p : ℕ} [Fact p.Prime] {C L W : Type} [Group C] [Finite C] [Group L]

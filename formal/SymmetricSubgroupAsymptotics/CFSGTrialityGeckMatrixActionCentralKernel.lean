@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSourceWordAction
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSourceImageRange
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRawActionKernel
-import SymmetricSubgroupAsymptotics.CFSGSubmoduleActionKernelTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSourceWordAction
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSourceImageRange
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRawActionKernel
+public import SymmetricSubgroupAsymptotics.CFSGSubmoduleActionKernelTransport
+
+@[expose] public section
 
 /-! The actual matrix action on the SAME source-Cartan-transported
 triality image has central kernel. The already proved raw quartic kernel
 theorem is reused via equality of the literal image submodules. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.FusionPhysicalUnion
+module
+
+public import SymmetricSubgroupAsymptotics.FusionPhysicalUnion
+
+@[expose] public section
 
 /-! Physical relabelling commutes with every invariant predicate on the
 complete original subgroup. This retains noncritical filters and earlier
@@ -62,9 +66,9 @@ theorem fusionOrbitFamily_physical_filter
     (hR : ∀ (e : Equiv.Perm (Ω ⊕ Z)) K, R (relabelSubgroup e K) ↔ R K) :
     FusionOrbitFamily U (fun H => P H ∧ R (H.map (fusionOrbitAction U))) =
       {H | H ∈ FusionOrbitFamily U P ∧ R H} := by
-  have hmodel : FusionOrbitModel U
-      (fun H => P H ∧ R (H.map (fusionOrbitAction U))) =
-      (fun K => FusionOrbitModel U P K ∧ R K) := by
+  have hmodel : (· ∈ FusionOrbitModel U
+      (fun H => P H ∧ R (H.map (fusionOrbitAction U)))) =
+      (fun K => K ∈ FusionOrbitModel U P ∧ R K) := by
     ext K
     constructor
     · rintro ⟨⟨H,hP,hRH⟩,rfl⟩

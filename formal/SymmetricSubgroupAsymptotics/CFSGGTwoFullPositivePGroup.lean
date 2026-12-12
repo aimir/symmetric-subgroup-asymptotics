@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoRootDirectionOrder
-import SymmetricSubgroupAsymptotics.CFSGMonomialWeightedSupport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoRootDirectionOrder
+public import SymmetricSubgroupAsymptotics.CFSGMonomialWeightedSupport
+
+@[expose] public section
 
 /-! All six ACTUAL Weyl-conjugate positive root groups generate a
 defining-characteristic p-group in the original folded matrix model.
 Only transported sparse support is used; no group-order formula, Sylow
 maximality or normalizer statement is inferred. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

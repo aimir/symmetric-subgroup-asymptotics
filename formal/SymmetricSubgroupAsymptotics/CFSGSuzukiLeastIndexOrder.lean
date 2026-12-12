@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiModelCardinality
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
-import Mathlib.GroupTheory.Index
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiModelCardinality
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+public import Mathlib.GroupTheory.Index
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! The genuine least-proper-index/order half of the Suzuki model
 bound. The actual Borel has index q²+1 and is proper, so the actual least
 proper index has square smaller than the proved original group order.
 No outer-automorphism estimate is asserted or assumed in this file. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSuzukiLeastIndexOrder
@@ -47,7 +52,7 @@ theorem borel_index_square_lt_order {q : ℕ} (hq : 8 ≤ q) :
   have hm : q^2*2 ≤ q^2*(q-1) := Nat.mul_le_mul_left _ ht
   have hs : q^2+1<q^2*(q-1) := by omega
   have hh := Nat.mul_lt_mul_of_pos_right hs (by omega : 0<q^2+1)
-  simpa only [pow_two] using hh
+  simpa only [pow_two] using! hh
 
 theorem leastProperIndex_le_borel_index (m ell : ℕ)
     (hell : LeastProperIndex (CFSG.Models.Suzuki m) ell) :

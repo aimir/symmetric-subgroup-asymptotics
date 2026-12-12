@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedIsometryExtension
-import SymmetricSubgroupAsymptotics.CFSGHermitianPiecePointCompatibility
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedIsometryExtension
+public import SymmetricSubgroupAsymptotics.CFSGHermitianPiecePointCompatibility
+
+@[expose] public section
 
 /-! A literal unitary point permutation with local linear pieces can be
 aligned on BOTH original opposed coordinate halves by a constructed
 ambient isometry. No transitivity on pairs of target maximal spaces or
 supplied ambient realization is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

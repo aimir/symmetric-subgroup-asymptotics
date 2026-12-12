@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.OriginalKernelArbitraryNormalQuotient
-import SymmetricSubgroupAsymptotics.RegularKernelHomBound
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalKernelArbitraryNormalQuotient
+public import SymmetricSubgroupAsymptotics.RegularKernelHomBound
+
+@[expose] public section
 
 /-!
 # Regular embeddings of binary sections from labelled coordinates
@@ -20,6 +24,7 @@ premise is used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -143,17 +148,20 @@ theorem section_regular_embedding_of_labels [Finite G] [Finite B]
   let F₀ : (E.sectionModule π A N) →ₗ[ZMod 2] (S →₀ ZMod 2) :=
     (Finsupp.linearEquivFunOnFinite (ZMod 2) (ZMod 2) S).symm.toLinearMap.comp Φ
   have hF₀ (m : E.sectionModule π A N) (q : S) : F₀ m q = ℓ (ρS q⁻¹ m) := rfl
+  let T : (S →₀ ZMod 2) ≃ₗ[ZMod 2] MonoidAlgebra (ZMod 2) S :=
+    (MonoidAlgebra.coeffLinearEquiv (ZMod 2)).symm
   let F : ρS.IntertwiningMap (Representation.leftRegular (ZMod 2) S) :=
-    { toLinearMap := F₀
+    { toLinearMap := T.toLinearMap.comp F₀
       isIntertwining' := by
         intro r
         apply LinearMap.ext
         intro m
-        apply Finsupp.ext
-        intro q
-        change F₀ (ρS r m) q =
-          Representation.ofMulAction (ZMod 2) S S r (F₀ m) q
-        rw [Representation.ofMulAction_apply, hF₀, hF₀]
+        ext q
+        change (T (F₀ (ρS r m))).coeff q =
+          (Representation.ofMulAction (ZMod 2) S S r (T (F₀ m))).coeff q
+        rw [Representation.coeff_ofMulAction]
+        change F₀ (ρS r m) q = F₀ m (r⁻¹ • q)
+        rw [hF₀, hF₀]
         have hq : (r⁻¹ • q)⁻¹ = q⁻¹ * r := by
           rw [smul_eq_mul, mul_inv_rev, inv_inv]
         rw [hq, map_mul, Module.End.mul_apply] }
@@ -173,7 +181,7 @@ theorem section_regular_embedding_of_labels [Finite G] [Finite B]
       exact hℓ (labelTop π N hπ b)
     have hσm : σ m = 0 := hκ (hzero.trans (map_zero κ).symm)
     rw [← hsplit m, hσm, map_zero]
-  exact hinj
+  exact T.injective.comp hinj
 
 end OriginalKernelModuleChart
 end SymmetricSubgroupAsymptotics

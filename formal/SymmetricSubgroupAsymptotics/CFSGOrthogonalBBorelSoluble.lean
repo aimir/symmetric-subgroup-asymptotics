@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotent
-import SymmetricSubgroupAsymptotics.CFSGUpperTriangularSoluble
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotent
+public import SymmetricSubgroupAsymptotics.CFSGUpperTriangularSoluble
+
+@[expose] public section
 
 /-! Solubility of the actual B Borel through its SAME faithful upper
 triangular coordinates. No group-order or recognition input appears. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotent
 open CFSGOrthogonalBSerreMatrices
@@ -21,12 +26,12 @@ theorem borelFlagRepresentation_injective (K : Type) [Field K] (n : ℕ) :
   apply Units.ext
   exact (Matrix.reindexAlgEquiv K K (flagEquiv n)).injective h
 
-theorem borel_soluble (K : Type) [Field K] (n : ℕ) : IsSolvable (borel K n) := by
+theorem borel_soluble (K : Type) [Field K] (n : ℕ) : Group.IsSolvable (borel K n) := by
   apply CFSGUpperUnitriangular.soluble_of_faithful_upper_matrix K (n + (1 + n)) (borel K n)
     (borelFlagRepresentation K n) (borelFlagRepresentation_injective K n)
   intro g i j hij
   change (g.val.val : Mat K n) ((flagEquiv n).symm i) ((flagEquiv n).symm j) = 0
   apply g.property
-  simpa only [Equiv.apply_symm_apply] using hij
+  simpa only [Equiv.apply_symm_apply] using! hij
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotent

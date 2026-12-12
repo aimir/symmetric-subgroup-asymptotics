@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryIsotropicPointCoverage
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralPointOrthogonality
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralPointFaithful
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryIsotropicPointCoverage
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralPointOrthogonality
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralPointFaithful
+
+@[expose] public section
 
 /-! The faithful original-model automorphism action is on ALL literal
 signed-isotropic natural point lines, not only a chosen natural orbit.
 Actual vector clearing proves the equality of the two point carriers. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -16,7 +21,7 @@ open CFSGTwistedAUnitaryParameters CFSGSerreOrdinaryTwists
 theorem unitaryCentralVector_ne_zero (q : CFSG.PrimePower) (s : ℕ)
     (g : naturalFixed (s + 3) q) : unitaryCentralVector q s g ≠ 0 := by
   have h := matrixUnit_column_ne_zero g.val.val (0 : Fin (s + 4))
-  simpa only [unitaryCentralVector, Matrix.mulVec_single_one, Matrix.col_apply] using h
+  simpa only [unitaryCentralVector, Matrix.mulVec_single_one, Matrix.col_apply] using! h
 
 theorem unitaryCentralPoints_iff_singular (q : CFSG.PrimePower) (s : ℕ)
     (P : Submodule (q.Extension 2) (Fin (s + 4) → q.Extension 2)) :

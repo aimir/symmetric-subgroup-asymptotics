@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleMultipleFactorOrdinaryTail
-import SymmetricSubgroupAsymptotics.PrimitiveSocleSufficientPairAllDegreeOrdinary
-import SymmetricSubgroupAsymptotics.TraceyCoarseCeilingMonotonicity
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleMultipleFactorOrdinaryTail
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleSufficientPairAllDegreeOrdinary
+public import SymmetricSubgroupAsymptotics.TraceyCoarseCeilingMonotonicity
+
+@[expose] public section
 
 /-! One bounded parameter argument for every primitive multifactor socle
 whose actual simple group has generator rank at most two. No action
 catalogue or pointwise numerical fitting is used. The quotient remains
 the full original socle quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleBoundedMultiplePairOrdinary
 open PrimitiveSocleRawStructure TraceyStrictlySmallerTransitiveActions

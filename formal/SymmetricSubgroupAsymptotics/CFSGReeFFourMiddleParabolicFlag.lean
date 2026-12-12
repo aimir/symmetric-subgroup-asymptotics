@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckSimpleOrbitFlags
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleRootSupport
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterInversionRoots
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativePositiveSubgroups
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedBruhatCover
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylRawWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckSimpleOrbitFlags
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleRootSupport
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterInversionRoots
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativePositiveSubgroups
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedBruhatCover
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylRawWords
+
+@[expose] public section
 
 /-! A genuine proper middle parabolic candidate in the full original
 exceptional-fixed group. The weak integer-height flag is preserved by
@@ -11,6 +15,7 @@ the upper envelope and middle Weyl word, and violated by the outer word.
 No parabolic cell count, original simplicity, or derived identification
 is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix
@@ -62,7 +67,7 @@ theorem middle_word_mem_flag (K : Type) [_root_.Field K] :
     [2,4,3,2,4,3] hz
   have ht := ((triangular_inf_reverse_eq_preserving
     (weight A hs hp E6Base outsideHeight)).ge hpres).2
-  simpa only [word_eq_canonicalWord] using ht
+  simpa only [word_eq_canonicalWord] using! ht
 
 private theorem outer_action_test :
     linearAction [0,5,1] (E6Index 0 : Roots A).val= -(E6Index 0 : Roots A).val := by

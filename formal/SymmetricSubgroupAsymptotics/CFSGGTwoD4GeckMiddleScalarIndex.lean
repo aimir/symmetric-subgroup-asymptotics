@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddlePairingIndex
 central quotient. Every normalizer element is a genuine generated source
 element; original simplicity supplies only a moved coset. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleScalarIndex

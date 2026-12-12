@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedRootWords
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedMatrixData
-import SymmetricSubgroupAsymptotics.CFSGFFourNormPrimeFieldMatrixTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedRootWords
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedMatrixData
+public import SymmetricSubgroupAsymptotics.CFSGFFourNormPrimeFieldMatrixTransport
+
+@[expose] public section
 
 /-! The checked literal matrix tables are the SAME forward and reversed
 root-list prefixes in the original ordered chart. Inverse-prefix equality
 is transferred one-way from actual original Weyl involutions, for arbitrary
 m; no faithfulness or numeric coordinate equality is used for group identity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedPrefixMatrices
@@ -38,15 +43,15 @@ theorem middle_weyl_seed_matrix :
 theorem step_matrix (n : ℕ) :
     wordMatrix (ZMod 2) (stepLetters n)=stepMatrix n := by
   by_cases hn : n%2=0
-  · simpa only [stepLetters,stepMatrix,hn,if_true] using middle_weyl_seed_matrix
-  · simpa only [stepLetters,stepMatrix,hn,if_false] using outer_weyl_seed_matrix
+  · simpa only [stepLetters,stepMatrix,hn,if_true] using! middle_weyl_seed_matrix
+  · simpa only [stepLetters,stepMatrix,hn,if_false] using! outer_weyl_seed_matrix
 
 theorem base_matrix (n : ℕ) :
     wordMatrix (ZMod 2) (baseLetters n)=
       if n%2=0 then CFSGReeFFourBinarySeedMiddleMatrix.matrix else outerMatrix := by
   by_cases hn : n%2=0
-  · simpa only [baseLetters,hn,if_true] using middle_seed_matrix
-  · simpa only [baseLetters,hn,if_false] using outer_seed_matrix
+  · simpa only [baseLetters,hn,if_true] using! middle_seed_matrix
+  · simpa only [baseLetters,hn,if_false] using! outer_seed_matrix
 
 theorem reversed_step_matrix (m n : ℕ) :
     wordMatrix (ZMod 2) (stepLetters n).reverse=stepMatrix n := by

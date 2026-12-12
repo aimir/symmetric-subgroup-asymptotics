@@ -27,6 +27,7 @@ epimorphism count, moment estimate, or asymptotic inequality.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -49,14 +50,14 @@ structure PublishedDegreeTwentyFiveLinearData where
     (P : PrimitiveAffineProfile (preE7NonPairAction 25 U) (Fin 25))
     (_hprimitive : MulAction.IsPreprimitive
       (preE7NonPairAction 25 U) (Fin 25))
-    (x : Fin 25), IsSolvable (P.complement x) →
+    (x : Fin 25), Group.IsSolvable (P.complement x) →
       CentralFourQuotientDatum (P.complement x)
   nonsolubleComposition : ∀ (U : PreE7NonPairActionClass 25)
     (P : PrimitiveAffineProfile (preE7NonPairAction 25 U) (Fin 25))
     (_hprimitive : MulAction.IsPreprimitive
       (preE7NonPairAction 25 U) (Fin 25))
     (x : Fin 25) (T : FixedTargetCompositionTrace (P.complement x)),
-    ¬ IsSolvable (P.complement x) → T.envelope.abelianLength ≤ 3
+    ¬ Group.IsSolvable (P.complement x) → T.envelope.abelianLength ≤ 3
 
 /-- The order corollary of Halasi--Maróti, Theorem 1.1, in the form used
 here.  A soluble irreducible finite linear group is completely reducible and
@@ -72,7 +73,7 @@ def HalasiMarotiSolubleIrreducibleCubeBound : Prop :=
     {G V : Type} [Group G] [Finite G]
     [AddCommGroup V] [Module (ZMod p) V]
     [FiniteDimensional (ZMod p) V] [Finite V],
-    IsSolvable G →
+    Group.IsSolvable G →
       (rho : Representation (ZMod p) G V) →
       Representation.IsIrreducible rho → Function.Injective rho →
         Nat.card G ≤ Nat.card V ^ 3
@@ -127,7 +128,7 @@ theorem degreeEightyOne
     (P : PrimitiveAffineProfile (preE7NonPairAction 81 U) (Fin 81))
     (hprimitive : MulAction.IsPreprimitive
       (preE7NonPairAction 81 U) (Fin 81))
-    (x : Fin 81) (hsolvable : IsSolvable (P.complement x)) :
+    (x : Fin 81) (hsolvable : Group.IsSolvable (P.complement x)) :
     Nat.card (P.complement x) ≤ 81 ^ 3 := by
   let C := P.elementaryChart hprimitive
   letI : Fact P.p.Prime := C.primeFact
@@ -147,8 +148,8 @@ theorem degreeEightyOne
     calc
       Nat.card C.V = Nat.card (Multiplicative C.V) := rfl
       _ = Nat.card P.V := (Nat.card_congr C.equiv.toEquiv).symm
-      _ = 81 := by simpa using P.card_eq x
-  simpa [hcard] using hbound
+      _ = 81 := by simpa using! P.card_eq x
+  simpa [hcard] using! hbound
 
 end HalasiMarotiSolubleIrreducibleCubeBound
 
@@ -190,7 +191,7 @@ theorem degreeTwentySeven_card_le
     (hprimitive : MulAction.IsPreprimitive
       (preE7NonPairAction 27 U) (Fin 27))
     (P : PrimitiveAffineProfile (preE7NonPairAction 27 U) (Fin 27))
-    (x : Fin 27) (hsolvable : IsSolvable (P.complement x)) :
+    (x : Fin 27) (hsolvable : Group.IsSolvable (P.complement x)) :
     Nat.card (P.complement x) ≤ 78 :=
   PrimitiveAffineSmallCatalogueBridge.degreeTwentySeven_card_le
     D.locator D.representativeFacts U hprimitive P x hsolvable
@@ -230,7 +231,7 @@ noncomputable def solubleOddInput
       (P : PrimitiveAffineProfile (preE7NonPairAction 81 U) (Fin 81))
       (_hprimitive : MulAction.IsPreprimitive
         (preE7NonPairAction 81 U) (Fin 81))
-      (x : Fin 81), IsSolvable (P.complement x) →
+      (x : Fin 81), Group.IsSolvable (P.complement x) →
         Nat.card (P.complement x) ≤ 81 ^ 3) :
     PublishedSolublePrimitiveAffineExceptionalOrderInput where
   degreeTwentySeven U P hprimitive x hsolvable :=
@@ -248,7 +249,7 @@ noncomputable def publishedPrimitiveAffineFiniteInput_of_structural
       (P : PrimitiveAffineProfile (preE7NonPairAction 81 U) (Fin 81))
       (_hprimitive : MulAction.IsPreprimitive
         (preE7NonPairAction 81 U) (Fin 81))
-      (x : Fin 81), IsSolvable (P.complement x) →
+      (x : Fin 81), Group.IsSolvable (P.complement x) →
         Nat.card (P.complement x) ≤ 81 ^ 3)
     (degreeFive : ∀ (U : PreE7NonPairActionClass 5)
       (_P : PrimitiveAffineProfile (preE7NonPairAction 5 U) (Fin 5))

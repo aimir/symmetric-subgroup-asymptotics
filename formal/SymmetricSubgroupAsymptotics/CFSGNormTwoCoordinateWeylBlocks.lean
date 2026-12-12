@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoRootSeparatingWeight
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartan
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWordLatticeSupport
-import Mathlib.Logic.Equiv.Option
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoRootSeparatingWeight
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartan
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWordLatticeSupport
+public import Mathlib.Logic.Equiv.Option
+
+@[expose] public section
 
 /-! Actual Weyl words permute one block for each integral root and one
 Cartan block in every finite coordinate norm-two lattice. The positive

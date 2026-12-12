@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckPositiveWordRootSections
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckMatrixTwist
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckPositiveWordRootSections
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckMatrixTwist
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! A fixed literal Weyl word transports paired root sections with the
 same parameter on the two simple axes. This is an actual matrix identity,
 using arbitrary root-line elements rather than chosen sign conventions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

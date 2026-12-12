@@ -4,6 +4,7 @@ import Mathlib.Algebra.Group.Subgroup.Ker
 This applies before any RDT quotient selection; it does not require the
 original subgroup to be full in its ambient physical product. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.SubgroupCharacterGraph

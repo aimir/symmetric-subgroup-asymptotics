@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalUnitTwist
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalImageKernel
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalReversal
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalUnitTwist
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalImageKernel
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalReversal
+
+@[expose] public section
 
 /-! An elementary natural lift whose conjugation commutes with the
 original diagram/field equation is a genuine similitude of the literal

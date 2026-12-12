@@ -10,6 +10,7 @@ orbits. Row130 first adds the opposite translated seed by one conjugate;
 its resulting permutation is exactly the row18 witness. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

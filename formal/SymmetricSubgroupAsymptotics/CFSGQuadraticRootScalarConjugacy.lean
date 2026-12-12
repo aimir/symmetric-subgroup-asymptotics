@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGMatrixCubicUnipotentScalar
-import Mathlib.Tactic.NoncommRing
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMatrixCubicUnipotentScalar
+public import Mathlib.Tactic.NoncommRing
+
+@[expose] public section
 
 /-! Scalar rigidity for an actual quadratic root unit, including its
 nonzero second coefficient. No image restriction is used here. -/

@@ -40,6 +40,7 @@ have separate ordinary-word proofs. Canonical correspondence retains the
 actual checked point conjugators; no abstract-order recognition is used.
 This is one seed case, not the full degree-eight action classification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Sylow128OvergroupCoverage

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPositiveSubspace
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationShortMembership
-import Mathlib.Algebra.BigOperators.Pi
-import Mathlib.Tactic.FieldSimp
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPositiveSubspace
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationShortMembership
+public import Mathlib.Algebra.BigOperators.Pi
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-! Actual short-root words realize every translation on the subspace
 with all negative coordinates zero. In particular they clear a middle
 column while fixing the entire original positive singular subspace. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators Matrix
@@ -32,7 +37,7 @@ def realizedParameters (n : ℕ) : AddSubmonoid (Fin n → K) where
     have hn' : ∀ i, (((h.val : Mat K n) *ᵥ v) (neg n i)) = 0 := by
       intro i
       rw [hv]
-      simpa [positiveEmbedding, neg] using hn i
+      simpa [positiveEmbedding, neg] using! hn i
     have hm : (((h.val : Mat K n) *ᵥ v) (middle n)) = v (middle n) := by
       rw [hv]
       simp [positiveEmbedding, middle]
@@ -89,7 +94,7 @@ theorem exists_clear_positive (s : ℕ) (v : Index (s + 1) → K)
       dsimp [a]
       field_simp [hm]
       ring
-    · simpa [positiveEmbedding, neg, middle, Pi.single_apply] using hn i
+    · simpa [positiveEmbedding, neg, middle, Pi.single_apply] using! hn i
     · cases i
       simp [positiveEmbedding, middle, Pi.single_apply]
 

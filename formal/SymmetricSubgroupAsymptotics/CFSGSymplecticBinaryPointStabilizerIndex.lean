@@ -9,6 +9,7 @@ J and projected subgroup L. The normalized detecting character lives in
 an L-invariant affine half of Ann(J), so the factor2 follows from an
 exact slice count rather than an unsupported prime multiplier. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -26,7 +27,7 @@ omit [CharP K 2] in
 private theorem nonzero_eq_one (hcard : Nat.card K = 2) (c : K) (hc : c ≠ 0) : c = 1 := by
   letI : Fintype K := Fintype.ofFinite K
   have hs : c^2=c := by
-    simpa only [← Nat.card_eq_fintype_card, hcard] using FiniteField.pow_card c
+    simpa only [← Nat.card_eq_fintype_card, hcard] using! FiniteField.pow_card c
   have hp : c*(c-1)=0 := by linear_combination hs
   exact sub_eq_zero.mp ((mul_eq_zero.mp hp).resolve_left hc)
 
@@ -40,9 +41,9 @@ def kernelSubmodule (m : ℕ) (M : Subgroup (PointParabolic K hK m)) :
   smul_mem' c a ha := by
     by_cases hc : c = 0
     · subst c
-      simpa only [zero_smul] using (M.comap SemidirectProduct.inl).one_mem
+      simpa only [zero_smul] using! (M.comap SemidirectProduct.inl).one_mem
     · have hc1 := nonzero_eq_one K hK c hc
-      simpa only [hc1, one_smul] using ha
+      simpa only [hc1, one_smul] using! ha
 
 theorem quotient_card_eq_kernel_index (m : ℕ) (M : Subgroup (PointParabolic K hK m)) :
     Nat.card (CFSGSymplecticBinaryPointRadical.Coordinates K m ⧸ kernelSubmodule K hK m M) =
@@ -92,7 +93,7 @@ theorem semidirect_central_index_lower (s : ℕ) (hs : 0 < s)
   have hb : 2*((2^(s+1)-1)*2^s) ≤ M.index := by
     have hh := (Nat.mul_le_mul_left (Nat.card K) hlower).trans ho
     rw [hfac] at hh
-    simpa only [hK] using hh
+    simpa only [hK] using! hh
   calc
     _ = 2*((2^(s+1)-1)*2^s) := by rw [pow_succ]; ring
     _ ≤ _ := hb

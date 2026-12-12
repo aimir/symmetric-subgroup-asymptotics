@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedOriginalProjection
 generated normalizer. The original projection is faithful on this
 radical because it is faithful on the actual positive root part. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityBinaryMiddleSource

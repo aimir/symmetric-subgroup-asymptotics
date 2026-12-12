@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryAffineDominantPrimeSwitchNumerics
-import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryAffineDominantPrimeSwitchNumerics
+public import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
+
+@[expose] public section
 
 /-! Uniform top-degree scaling for an imprimitive ordinary-generator
 recurrence. The original top count is an arbitrary integer t>=2; no grid,
 prime-power shape or fitted aggregate is assumed. These comparisons reduce
 two-variable source costs to a scalar bound in the genuine local degree. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ImprimitiveTopLogarithmicScaling
 
@@ -31,7 +36,7 @@ theorem sqrt_log_add_le_half_mul (L : ℝ) (hL : 0 ≤ L) (t : ℕ) (ht : 2 ≤ 
       ((t : ℝ)*Real.sqrt (L+1))^2 := by
     rw [mul_pow,mul_pow,Real.sq_sqrt (add_nonneg hL he),
       Real.sq_sqrt (by linarith only [hL] : 0 ≤ L+1)]
-    simpa only [show (2 : ℝ)^2 = 4 by norm_num] using hh
+    simpa only [show (2 : ℝ)^2 = 4 by norm_num] using! hh
   have hc := (sq_le_sq₀ (by positivity : 0 ≤ 2*Real.sqrt (L+Real.logb 2 (t : ℝ)))
     (by positivity : 0 ≤ (t : ℝ)*Real.sqrt (L+1))).mp hs
   nlinarith only [hc]
@@ -43,7 +48,7 @@ theorem sqrt_log_add_le_mul_sqrt_log (L : ℝ) (hL : 0 ≤ L) (t : ℕ) (ht : 2 
   have he : 1 ≤ Real.logb 2 (t : ℝ) := by
     have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
       (by norm_num : (0 : ℝ) < 2) (show (2 : ℝ) ≤ t by exact_mod_cast ht)
-    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using hh
+    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using! hh
   have hh : L+Real.logb 2 (t : ℝ) ≤ (L+1)*Real.logb 2 (t : ℝ) := by
     nlinarith only [mul_nonneg hL (show 0 ≤ Real.logb 2 (t : ℝ)-1 by linarith only [he])]
   have hs : (Real.sqrt (L+Real.logb 2 (t : ℝ)))^2 ≤

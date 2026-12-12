@@ -6,6 +6,7 @@ transports give a companion operator with a local ternary rotation. The
 literal recurrence gives a uniform bound, including correlated submodules. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped MonoidAlgebra BigOperators
 

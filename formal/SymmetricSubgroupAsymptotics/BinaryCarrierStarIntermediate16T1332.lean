@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.PrimeDerivedStarIntermediate
-import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalProfiles16T1332
-import SymmetricSubgroupAsymptotics.BinaryCarrierStarTransport16T1332
-import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalSaturation16T1332
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeDerivedStarIntermediate
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalProfiles16T1332
+public import SymmetricSubgroupAsymptotics.BinaryCarrierStarTransport16T1332
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalSaturation16T1332
+
+@[expose] public section
 
 /-! Exact profiles of every original 16T1332 normal strictly between its
 relative derived radical and D. The parameter is the actual invariant head,
 and the complete vanishing-character space has complementary dimension.
 No list, count or realization of intermediate subspaces is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierStarIntermediate16T1332
@@ -16,7 +21,7 @@ abbrev Original := BinaryCarrierRadicalProfiles16T1332.Original
 abbrev D := commutator Original
 abbrev R := primeRelativeRadical 2 D
 abbrev profile := BinaryCarrierRadicalProfiles16T1332.profile
-private abbrev hker := BinaryCarrierDerived16T1332.evaluationKernel_eq_commutator
+abbrev hker := BinaryCarrierDerived16T1332.evaluationKernel_eq_commutator
 
 def headDimension (N : Subgroup Original) [N.Normal] : ℕ :=
   Module.finrank (ZMod 2) (primeRelativeCharacters 2 N)

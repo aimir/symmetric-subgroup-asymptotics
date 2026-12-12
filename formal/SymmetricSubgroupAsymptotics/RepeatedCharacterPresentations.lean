@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.RepeatedCharacterPartition
-import Mathlib.Data.Fintype.Card
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedCharacterPartition
+public import Mathlib.Data.Fintype.Card
+
+@[expose] public section
 
 /-!
 # A presentation cover for original repeated-character images
@@ -13,6 +17,7 @@ claim that all presentations expand injectively.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

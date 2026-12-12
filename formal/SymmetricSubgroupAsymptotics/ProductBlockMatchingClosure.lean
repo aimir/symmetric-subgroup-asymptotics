@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.ProductBlockFrameGenerators
 This records correlated local matching actions, not arbitrary-subgroup
 inheritance from a wreath product. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ProductBlockFrame
 
@@ -44,7 +47,7 @@ theorem matchingPreserves_inv {u : Equiv.Perm X} {p : Equiv.Perm I}
   have hc := huC (u⁻¹ x) (u⁻¹ y) hsame hdiff
   simp only [Equiv.Perm.inv_def,Equiv.apply_symm_apply] at hc
   apply p.injective
-  simpa only [Equiv.Perm.inv_def,Equiv.apply_symm_apply] using hc.symm
+  simpa only [Equiv.Perm.inv_def,Equiv.apply_symm_apply] using! hc.symm
 
 def matchingPreserving : Subgroup (Equiv.Perm X) where
   carrier := {u | ∃ p, Preserves frame u p ∧ MatchingPreserves frame colour u p}
@@ -77,7 +80,7 @@ theorem ofGenerators_matching (u : Subgroup.closure (Set.range generators)) :
     generators tops h hC u.property
   have he : p = (ofGenerators frame generators tops h).top u :=
     preserves_unique frame hp ((ofGenerators frame generators tops h).intertwine u)
-  simpa only [he] using hpC
+  simpa only [he] using! hpC
 
 end SymmetricSubgroupAsymptotics.ProductBlockFrame
 end

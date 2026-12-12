@@ -11,6 +11,7 @@ original action.  No count is repeated after transport.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -48,7 +49,7 @@ noncomputable def comapEquiv
       have hex : e x ∈ M := hle hx
       rcases hex with ⟨y, hy, hey⟩
       have hxy : x = y := e.injective hey.symm
-      simpa only [hxy] using hy
+      simpa only [hxy] using! hy
     rw [fusionGroupEpimorphism_card_congr (MulEquiv.refl J)
       (QuotientGroup.congr N.1 M e rfl)]
     exact D.lower_axis_cold ⟨M, hM⟩ b J hnot hJ
@@ -58,7 +59,8 @@ noncomputable def comapEquiv
 
 end PreE7CentralProductRankTailData
 
-private abbrev C2 := Multiplicative (ZMod 2)
+-- `C2 := Multiplicative (ZMod 2)` is the public abbreviation imported from
+-- `PrimitiveAffineDegreeSixSmallComparators`; a private copy here would clash with it.
 private abbrev A4 := NaturalA4ScalarFourHead.G
 private abbrev S4 := Equiv.Perm (Fin 4)
 

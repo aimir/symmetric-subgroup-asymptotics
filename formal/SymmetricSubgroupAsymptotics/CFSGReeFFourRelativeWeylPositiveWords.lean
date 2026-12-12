@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOutsideWordConjugation
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleRootDegrees
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOutsideWordConjugation
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleRootDegrees
+
+@[expose] public section
 
 /-! Selected positive root factors under the two ReeF4 relative words.
 The outer word avoids every middle coordinate; the middle word avoids
 the three outer coordinates. Only these bounded families are asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

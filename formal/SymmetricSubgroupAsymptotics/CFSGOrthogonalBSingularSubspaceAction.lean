@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPointAction
-import SymmetricSubgroupAsymptotics.CFSGPolarSubspaceAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPointAction
+public import SymmetricSubgroupAsymptotics.CFSGPolarSubspaceAction
+
+@[expose] public section
 
 /-! The actual original B automorphism action extends to ALL original
 singular subspaces, with reversible original point incidence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneFamilyAction
 open CFSGOrthogonalBSerreMatrices CFSGIncidenceStarReconstruction

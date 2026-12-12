@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationInitialElements
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCoxeterCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationInitialElements
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCoxeterCoordinates
+
+@[expose] public section
 
 /-! Literal diagonal values needed by the odd B filter. The inverse
 coordinate cycle is proved before the diagonal is unfolded, keeping the
 penultimate, last and predecessor coordinates distinct in every rank. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationInitialDiagonalValues
@@ -47,12 +52,12 @@ theorem initialDiagonal_before (s : ℕ) (g : Kˣ) :
     Sum.elim_inl, pos, CFSGOrthogonalBSerreMatrices.neg,
     show CFSGOrthogonalDGenerationForkTorus.pen (s + 1) = penIndex s from rfl,
     show CFSGOrthogonalDGenerationForkTorus.last (s + 1) = lastIndex s from rfl,
-    hp, hl, if_false] using (And.intro (rfl : (1 : K) = 1) (rfl : (1 : K) = 1))
+    hp, hl, if_false] using! (And.intro (rfl : (1 : K) = 1) (rfl : (1 : K) = 1))
 
 theorem inverse_cycle_positive_last (s : ℕ) :
     (coxeterCycle (s + 2)).symm (pos (s + 3) (lastIndex s)) = pos (s + 3) (penIndex s) := by
   have hh : coxeterCycle (s + 2) (pos (s + 3) (penIndex s)) = pos (s + 3) (lastIndex s) := by
-    simpa only [penIndex, lastIndex] using cycle_positive_shift (s + 2) (s + 1) (by omega)
+    simpa only [penIndex, lastIndex] using! cycle_positive_shift (s + 2) (s + 1) (by omega)
   rw [← hh, Equiv.symm_apply_apply]
 
 theorem inverse_cycle_negative_last (s : ℕ) :
@@ -60,13 +65,13 @@ theorem inverse_cycle_negative_last (s : ℕ) :
       CFSGOrthogonalBSerreMatrices.neg (s + 3) (penIndex s) := by
   have hh : coxeterCycle (s + 2) (CFSGOrthogonalBSerreMatrices.neg (s + 3) (penIndex s)) =
       CFSGOrthogonalBSerreMatrices.neg (s + 3) (lastIndex s) := by
-    simpa only [penIndex, lastIndex] using cycle_negative_shift (s + 2) (s + 1) (by omega)
+    simpa only [penIndex, lastIndex] using! cycle_negative_shift (s + 2) (s + 1) (by omega)
   rw [← hh, Equiv.symm_apply_apply]
 
 theorem inverse_cycle_positive_pen (s : ℕ) :
     (coxeterCycle (s + 2)).symm (pos (s + 3) (penIndex s)) = pos (s + 3) (beforeIndex s) := by
   have hh : coxeterCycle (s + 2) (pos (s + 3) (beforeIndex s)) = pos (s + 3) (penIndex s) := by
-    simpa only [penIndex, beforeIndex] using cycle_positive_shift (s + 2) s (by omega)
+    simpa only [penIndex, beforeIndex] using! cycle_positive_shift (s + 2) s (by omega)
   rw [← hh, Equiv.symm_apply_apply]
 
 theorem inverse_cycle_negative_pen (s : ℕ) :
@@ -74,7 +79,7 @@ theorem inverse_cycle_negative_pen (s : ℕ) :
       CFSGOrthogonalBSerreMatrices.neg (s + 3) (beforeIndex s) := by
   have hh : coxeterCycle (s + 2) (CFSGOrthogonalBSerreMatrices.neg (s + 3) (beforeIndex s)) =
       CFSGOrthogonalBSerreMatrices.neg (s + 3) (penIndex s) := by
-    simpa only [penIndex, beforeIndex] using cycle_negative_shift (s + 2) s (by omega)
+    simpa only [penIndex, beforeIndex] using! cycle_negative_shift (s + 2) s (by omega)
   rw [← hh, Equiv.symm_apply_apply]
 
 theorem shiftedDiagonal_values (s : ℕ) (g : Kˣ) :

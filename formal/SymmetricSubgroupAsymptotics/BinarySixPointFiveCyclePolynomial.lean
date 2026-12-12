@@ -10,6 +10,7 @@ under 1+a². The displayed six-dimensional certificate verifies their
 combination without enumerating invariant subspaces. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped MonoidAlgebra BigOperators
 
@@ -103,7 +104,7 @@ theorem uniform_of_actions (j : Fin 2)
         operator j (Pi.single i 1) x) :
     UniformSubrepresentationGeneratorBound rho 1 := by
   apply uniform_of_basis j rho a b
-  simpa only [actualOperator, averagingOperator, ha, hb] using h
+  simpa only [actualOperator, averagingOperator, ha, hb] using! h
 
 end SymmetricSubgroupAsymptotics.BinarySixPointFiveCyclePolynomial
 

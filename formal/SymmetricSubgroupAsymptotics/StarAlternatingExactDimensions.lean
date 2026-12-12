@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.StarAlternatingParameterCapacity
+module
+
+public import SymmetricSubgroupAsymptotics.StarAlternatingParameterCapacity
+
+@[expose] public section
 
 /-! Exact dimensions for a complete star family under genuine parameter
 and vector-space equivalences. A nonzero joint annihilator forces the
 original subspace horizontal. A nonzero parameter subspace has an exact
 common-radical dimension budget. No independent-pair hypothesis is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

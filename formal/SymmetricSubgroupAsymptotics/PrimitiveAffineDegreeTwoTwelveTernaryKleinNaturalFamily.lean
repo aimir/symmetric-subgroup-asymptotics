@@ -9,6 +9,7 @@ polynomial certificate. Each conclusion retains the original top,
 the original twelve-point action, and the stored capacity two. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

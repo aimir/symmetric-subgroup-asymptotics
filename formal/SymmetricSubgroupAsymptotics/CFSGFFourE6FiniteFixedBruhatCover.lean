@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6FiniteWeylMenu
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckCentralTwistedBruhatCell
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckCentralTwistedCellFactors
-import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedPairNormalizer
-import SymmetricSubgroupAsymptotics.CFSGFixedSubgroupConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6FiniteWeylMenu
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckCentralTwistedBruhatCell
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckCentralTwistedCellFactors
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedPairNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGFixedSubgroupConjugation
+
+@[expose] public section
 
 /-! A genuinely fixed finite-menu Bruhat cover of literal J.
 All three variable factors are genuinely fixed and belong to J;
@@ -58,7 +62,7 @@ theorem exists_finite_fixed_cell (K:Type) [Field K] [Finite K] (sigma:K≃+*K)
   let V := inversionEmbedding K (expandRelative r) v
   change g=b*W*V at he
   have hW : unitTwist K sigma W=W := by
-    simpa only [W,word_eq_canonicalWord] using relative_word_fixed K sigma r
+    simpa only [W,word_eq_canonicalWord] using! relative_word_fixed K sigma r
   have ht : unitTwist K sigma (b*W*V)=(1:MatrixGroup K).val*(b*W*V) := by
     change unitTwist K sigma (b*W*V)=1*(b*W*V)
     rw [one_mul,←he]

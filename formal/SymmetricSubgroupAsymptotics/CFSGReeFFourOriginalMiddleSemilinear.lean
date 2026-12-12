@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMiddleTorusAction
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPairDiagonal
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorusScalars
-import SymmetricSubgroupAsymptotics.CFSGCoordinateConjugationNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMiddleTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPairDiagonal
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorusScalars
+public import SymmetricSubgroupAsymptotics.CFSGCoordinateConjugationNormalizer
+
+@[expose] public section
 
 /-! The actual original middle restriction normalizes the literal
 Suzuki torus. Thus its intrinsic first layer is scalar-semilinear over
 the same field. No whole rank-one recognition or Aut lift is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMiddleSemilinear
@@ -32,7 +37,7 @@ theorem middleRestriction_embedding (m : ℕ) (hm : 0<m) (f : pairStabilizer m h
     (rootBlockRestriction m hm true f) (middleRestriction m hm f)
     (middleRestriction_intertwines m hm f) x
   have hv := congrArg (fun z : originalRootBlock m hm true=>z.val) he
-  simpa only [rootBlockRestriction_val] using hv
+  simpa only [rootBlockRestriction_val] using! hv
 
 private theorem middleScalar_outer (m : ℕ) (a : (Field m)ˣ) : middleScalar m a 1=a⁻¹ := by
   change powerHom relativeCartan (fixedTorusTuple m a 1) 1=a⁻¹

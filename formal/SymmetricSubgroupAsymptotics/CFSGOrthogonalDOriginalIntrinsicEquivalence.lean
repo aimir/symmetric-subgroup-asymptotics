@@ -10,6 +10,7 @@ No integral-span, source-faithfulness or target-containment premise remains. -/
 set_option autoImplicit false
 noncomputable section
 open scoped BigOperators
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDOriginalIntrinsicEquivalence
 open CFSG.Models.Chevalley CFSGOrthogonalDSerreMatrices
 open CFSGOrthogonalDOriginalRootCandidates CFSGOrthogonalDIntrinsicIntegralLattice

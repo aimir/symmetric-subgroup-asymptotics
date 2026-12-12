@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentCommutator
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentCommutator
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! The central Suzuki weight is not additive. Thus an additive shear
 intertwining first and central torus weights must vanish. This uses the
 actual theta map on the original field, including its positive guard. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical CharTwo

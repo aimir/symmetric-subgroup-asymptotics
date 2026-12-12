@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDProjectiveUnipotent
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeUnipotentCenter
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSylowCenterFamily
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDProjectiveUnipotent
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeUnipotentCenter
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSylowCenterFamily
+
+@[expose] public section
 
 /-! The whole conjugate highest-root subgroup family is intrinsic in
 the SAME relative central quotient. Its Sylow centre has the proved
 literal fixed-field parameter, and quotient automorphisms act on the
 projected Sylow without any universal-cover lifting assertion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDProjectiveRootFamily

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.BinaryCheckedTransport
-import SymmetricSubgroupAsymptotics.BinaryConjugacyTransport
-import SymmetricSubgroupAsymptotics.BinaryExceptional16T1086
-import SymmetricSubgroupAsymptotics.GeneratedPairBindings.PilotAcceptance16T1086
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCheckedTransport
+public import SymmetricSubgroupAsymptotics.BinaryConjugacyTransport
+public import SymmetricSubgroupAsymptotics.BinaryExceptional16T1086
+public import SymmetricSubgroupAsymptotics.GeneratedPairBindings.PilotAcceptance16T1086
+
+@[expose] public section
 
 /-! The sole shared width-sixteen transport residual is the exact axis
 of the original checked 16T1086 carrier. Only its four-element axis is
 compared; no original-normal or source-row enumeration is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 noncomputable section

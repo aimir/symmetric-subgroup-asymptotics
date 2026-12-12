@@ -6,6 +6,7 @@ import Mathlib.NumberTheory.Divisors
 two-group, or supplies an actual normal subgroup of order13, once the
 normal three-core has been excluded. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.GLThreeThreeNormalNilpotentSplit

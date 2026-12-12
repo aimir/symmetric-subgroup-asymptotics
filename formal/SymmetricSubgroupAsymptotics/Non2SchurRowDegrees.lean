@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.Non2SchurRowProfile
-import SymmetricSubgroupAsymptotics.SchurTargetExtension
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.LinearAlgebra.Dimension.Free
+module
+
+public import SymmetricSubgroupAsymptotics.Non2SchurRowProfile
+public import SymmetricSubgroupAsymptotics.SchurTargetExtension
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.LinearAlgebra.Dimension.Free
+
+@[expose] public section
 
 /-!
 # The first nonfixed Schur degree

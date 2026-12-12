@@ -12,6 +12,7 @@ two-step comparison.  Both cases satisfy the same `2^200` bound.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -74,7 +75,7 @@ theorem degreeThreeFourBlockTwoSignSection_completeQuotientWeight_le
       completeQuotientWeight (R := R) J ≤
           1 * completeQuotientWeight
             (R := DegreeThreeFourBlockTwoSignComparator.QStar) J := by
-        simpa only [one_mul] using hone
+        simpa only [one_mul] using! hone
       _ ≤ (2 ^ 200 : ℝ) * completeQuotientWeight
           (R := DegreeThreeFourBlockTwoSignComparator.QStar) J := by
         apply mul_le_mul_of_nonneg_right

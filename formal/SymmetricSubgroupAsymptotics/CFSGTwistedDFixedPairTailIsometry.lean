@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticHyperbolicPairStabilizer
-import SymmetricSubgroupAsymptotics.CFSGTwistedDOpposedTail
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPolePolar
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticHyperbolicPairStabilizer
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDOpposedTail
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPolePolar
+
+@[expose] public section
 
 /-! Arbitrary fixed-field linear isometries fixing the literal first
 pair restrict to actual isometries of the SAME smaller fixed space.
 No extension-field matrix lift or ambient-component recognition is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPairTailIsometry

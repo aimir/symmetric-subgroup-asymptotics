@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBVectorCoordinates
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexShears
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBVectorCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexShears
+
+@[expose] public section
 
 /-! A SAME-group alternating lower shear clears the remaining negative
 coordinates once the positive vector is e0 and its paired negative
 coordinate is zero. Parameters are explicit literal matrix entries. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -53,7 +58,7 @@ theorem clearNegativeElement_action (h2 : (2 : K) ≠ 0) (s : ℕ)
   · change (Matrix.fromBlocks (Matrix.fromBlocks 1 0
         (alternating (clearNegativeParameters K s y)) 1) 0 0 1 *ᵥ v) (pos (s + 1) i) = _
     simpa [Matrix.fromBlocks_mulVec, pos, Function.comp_def, positivePart,
-      Pi.single_apply, eq_comm] using congrFun hp i
+      Pi.single_apply, eq_comm] using! congrFun hp i
   · simp only [Matrix.fromBlocks_mulVec, Matrix.zero_mulVec, Matrix.one_mulVec,
       zero_add, add_zero, Sum.elim_inl, Sum.elim_inr]
     change (alternating (clearNegativeParameters K s y) *ᵥ positivePart K (s + 1) v) i +
@@ -61,6 +66,6 @@ theorem clearNegativeElement_action (h2 : (2 : K) ≠ 0) (s : ℕ)
     rw [hp, hcolumn]
     change -y i + y i = 0
     exact neg_add_cancel _
-  · simpa [Matrix.fromBlocks_mulVec, middle, Function.comp_def, Pi.single_apply] using hm
+  · simpa [Matrix.fromBlocks_mulVec, middle, Function.comp_def, Pi.single_apply] using! hm
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBVectorCoordinates

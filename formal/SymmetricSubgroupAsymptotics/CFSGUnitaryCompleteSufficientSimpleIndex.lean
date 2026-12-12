@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryCompleteOuterBudget
-import SymmetricSubgroupAsymptotics.CFSGTwistedDCompleteSufficientSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryCompleteOuterBudget
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDCompleteSufficientSimpleIndex
+
+@[expose] public section
 
 /-! All admissible original unitary tags now leave the sufficient-index
 residual, retaining the completed original nonsplit-D branch. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

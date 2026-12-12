@@ -72,9 +72,9 @@ private theorem involution_eq_one_of_card_three
     {L : Type} [Group L] [Finite L] (hL : Nat.card L = 3)
     (x : L) (hx : x ^ 2 = 1) : x = 1 := by
   have h2 : orderOf x ∣ 2 := orderOf_dvd_of_pow_eq_one hx
-  have h3 : orderOf x ∣ 3 := by simpa only [hL] using orderOf_dvd_natCard x
+  have h3 : orderOf x ∣ 3 := by simpa only [hL] using! orderOf_dvd_natCard x
   have h1 : orderOf x ∣ 1 := by
-    simpa only [show Nat.gcd 2 3 = 1 from by decide] using Nat.dvd_gcd h2 h3
+    simpa only [show Nat.gcd 2 3 = 1 from by decide] using! Nat.dvd_gcd h2 h3
   exact orderOf_eq_one_iff.mp (Nat.dvd_one.mp h1)
 
 theorem canonicalLocal_no_card_three_quotient

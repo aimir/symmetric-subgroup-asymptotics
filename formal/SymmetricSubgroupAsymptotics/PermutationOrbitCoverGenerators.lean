@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.RepresentationGeneratorRestrictionMaschke
-import SymmetricSubgroupAsymptotics.PermutationSubrepresentationHead
-import Mathlib.LinearAlgebra.Pi
+module
+
+public import SymmetricSubgroupAsymptotics.RepresentationGeneratorRestrictionMaschke
+public import SymmetricSubgroupAsymptotics.PermutationSubrepresentationHead
+public import Mathlib.LinearAlgebra.Pi
+
+@[expose] public section
 
 /-!
 # Uniform natural-module generators from a small orbit cover

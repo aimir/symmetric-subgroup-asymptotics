@@ -1,6 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveSerreStrings
-import SymmetricSubgroupAsymptotics.CFSGGTwoSerreRepresentation
-import Mathlib.Tactic.Abel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveSerreStrings
+public import SymmetricSubgroupAsymptotics.CFSGGTwoSerreRepresentation
+public import Mathlib.Tactic.Abel
+public import Mathlib.Algebra.Lie.OfAssociative
+
+@[expose] public section
 
 /-! One selected sparse matrix certificate for the ORIGINAL G2 rational
 basis route. This proves the first non-simple vector's actual image; it
@@ -9,6 +14,7 @@ coordinate independence have been proved. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoOriginalBasisMatrixPilot
 open CFSGGTwoOriginalPositiveSerreStrings CFSGGTwoSerreMatrices
 open CFSG.Models.Chevalley

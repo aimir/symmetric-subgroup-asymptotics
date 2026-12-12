@@ -5,6 +5,9 @@ import Mathlib.GroupTheory.GroupAction.Quotient
 eight original point orbits if every local image is nontrivial. Different
 quartets may use different elements; no common local cubic is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.QuartetOddKernelOrbitCover
@@ -68,6 +71,6 @@ omit [Finite X] in
       Quotient.sound (MulAction.mem_orbit (seed j) g)
     rw [hg] at he
     exact he.symm.trans (Quotient.out_eq' o)
-  simpa only [Nat.card_fin] using Nat.card_le_card_of_surjective f hf
+  simpa only [Nat.card_fin] using! Nat.card_le_card_of_surjective f hf
 
 end SymmetricSubgroupAsymptotics.QuartetOddKernelOrbitCover

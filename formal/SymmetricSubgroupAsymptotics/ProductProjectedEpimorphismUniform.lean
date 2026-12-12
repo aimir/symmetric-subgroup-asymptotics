@@ -6,6 +6,9 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 epimorphism theorem. Every normal target subgroup remains available; the
 constant depends only on the common factor-order bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical BigOperators
 
@@ -28,7 +31,7 @@ private theorem genRank_pos_of_surjective {G Q : Type} [Group G] [Group Q]
   obtain ⟨S, hS, hgen⟩ := genRank_spec (G := G)
   have hS0 : S = ∅ := Finset.card_eq_zero.mp (hS.trans hz)
   have ht : (⊥ : Subgroup G) = ⊤ := by simpa only [hS0,
-    Finset.coe_empty, Subgroup.closure_empty] using hgen
+    Finset.coe_empty, Subgroup.closure_empty] using! hgen
   obtain ⟨x, hx⟩ := exists_ne (1 : Q)
   obtain ⟨y, rfl⟩ := hf x
   have hy : y = 1 := by
@@ -60,7 +63,7 @@ theorem epimorphism_card_le {G Q I : Type} [Group G] [Group Q]
     have hMone : 1 ≤ M := hMpos
     have hq : q ≤ k := by
       have h := Nat.log_mono_right (b := 2) hQcard
-      simpa only [Nat.log_pow (by decide : 1 < 2)] using h
+      simpa only [Nat.log_pow (by decide : 1 < 2)] using! h
     have hc : c ≤ M := (Subgroup.card_le_card_group _).trans hQcard
     have hF : Nat.card F ≤ M := (Subgroup.card_le_card_group F).trans hQcard
     have hpoly : (genRank G + 1) ^ q ≤ 2 ^ k * genRank G ^ k := by

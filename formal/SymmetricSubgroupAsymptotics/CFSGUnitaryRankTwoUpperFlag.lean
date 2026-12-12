@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoCentralUpper
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixTriangularUnits
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOppositeDisjoint
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoCentralUpper
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixTriangularUnits
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOppositeDisjoint
+
+@[expose] public section
 
 /-! The actual triangular flag subgroup, its opposite upper group, and
 the central-kernel containment needed to count their quotient images. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

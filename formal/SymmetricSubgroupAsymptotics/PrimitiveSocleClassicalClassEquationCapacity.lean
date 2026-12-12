@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleClassEquationCapacity
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBilinearComponentOrderCube
-import SymmetricSubgroupAsymptotics.CFSGUnitaryIsometryComponentOrderCube
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleClassEquationCapacity
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBilinearComponentOrderCube
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryIsometryComponentOrderCube
+
+@[expose] public section
 
 /-! One class-equation test refines the original B, D, twisted-D and unitary
 component budgets. No new group classification or numerical hypothesis
 is hidden: each sufficient arithmetic condition is displayed literally. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ClassicalClassEquationCapacity
 

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.GrowingMenuMassAbsorption
+module
+
+public import SymmetricSubgroupAsymptotics.GrowingMenuMassAbsorption
+
+@[expose] public section
 
 /-!
 # Checkable certificates for a growing weighted menu mass
@@ -14,6 +18,7 @@ normal-axis count, or local epimorphism estimate is hidden in the bridge.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -76,7 +81,8 @@ private theorem eventually_succ_pow_le_two_rpow
     calc
       (((n + 1 : ℕ) : ℝ) ^ p) * (2 : ℝ) ^ (-γ * n) ≤
           (((2 : ℕ) : ℝ) ^ p) * (2 : ℝ) ^ (-(γ / 2) * n) := by
-        simpa only [Nat.cast_ofNat] using hpoly
+        norm_num only [Nat.cast_ofNat] at hpoly
+        exact hpoly
       _ ≤ (2 : ℝ) ^ ((γ / 2) * n) *
           (2 : ℝ) ^ (-(γ / 2) * n) :=
         mul_le_mul_of_nonneg_right hconst (by positivity)

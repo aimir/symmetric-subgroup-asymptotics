@@ -1,10 +1,14 @@
-import SymmetricSubgroupAsymptotics.TernaryHighOwnedActionDegrees
-import SymmetricSubgroupAsymptotics.DegreeSixBinaryBlockOwner
-import SymmetricSubgroupAsymptotics.DegreeTwelveTopGeometry
-import SymmetricSubgroupAsymptotics.C1TernaryPrimeBaseOwner
-import SymmetricSubgroupAsymptotics.C1BinaryNineTopOwner
-import SymmetricSubgroupAsymptotics.C1FiniteOwnerTransport
-import SymmetricSubgroupAsymptotics.C3HighOrbitDichotomy
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryHighOwnedActionDegrees
+public import SymmetricSubgroupAsymptotics.DegreeSixBinaryBlockOwner
+public import SymmetricSubgroupAsymptotics.DegreeTwelveTopGeometry
+public import SymmetricSubgroupAsymptotics.C1TernaryPrimeBaseOwner
+public import SymmetricSubgroupAsymptotics.C1BinaryNineTopOwner
+public import SymmetricSubgroupAsymptotics.C1FiniteOwnerTransport
+public import SymmetricSubgroupAsymptotics.C3HighOrbitDichotomy
+
+@[expose] public section
 
 /-!
 # Earlier ownership or capacity on the high ternary frontier
@@ -22,6 +26,7 @@ propositions remain explicit hypotheses.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

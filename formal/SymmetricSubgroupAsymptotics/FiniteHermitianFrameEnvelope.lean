@@ -5,6 +5,7 @@ import Mathlib.Tactic.Zify
 The recurrence and frame-step hypotheses are explicit interfaces for
 actual counting lemmas, not assumed group-order estimates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.FiniteHermitianFrameEnvelope
 
@@ -14,8 +15,8 @@ theorem shell_two_sided (q : ℕ) (hq : 2 ≤ q) (B : ℕ → ℕ)
     B (n+1) ≤ q^(2*n+1)+q^n ∧ q^(2*n+1) ≤ B (n+1)+q^n := by
   induction n with
   | zero =>
-    have hh : B 1=q+1 := by simpa [hzero] using hstep 0
-    simpa only [Nat.reduceMul,Nat.reduceAdd,pow_one,pow_zero] using
+    have hh : B 1=q+1 := by simpa [hzero] using! hstep 0
+    simpa only [Nat.reduceMul,Nat.reduceAdd,pow_one,pow_zero] using!
       (show B 1 ≤ q+1 ∧ q ≤ B 1+1 from by omega)
   | succ n ih =>
     have hh := hstep (n+1)

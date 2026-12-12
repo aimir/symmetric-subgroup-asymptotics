@@ -5,6 +5,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 fixes at most three vectors. This follows from its proper fixed subspace;
 no matrix census or supplied fixed-point budget occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteLinearPlaneFixedSpace
 open FiniteLinearPlaneClassBound
@@ -18,7 +19,7 @@ theorem finrank_eq_two [Finite V] (hV : Nat.card V = 9) :
   have hc := Module.natCard_eq_pow_finrank (K := Scalar) (V := V)
   rw [hV, show Nat.card Scalar = 3 from Nat.card_zmod 3] at hc
   apply Nat.pow_right_injective (by decide : 2 ≤ (3 : ℕ))
-  simpa only [show (3 : ℕ)^2=9 by decide] using hc.symm
+  simpa only [show (3 : ℕ)^2=9 by decide] using! hc.symm
 
 def fixedSubspace (e : V ≃ₗ[Scalar] V) : Submodule Scalar V :=
   (e.toLinearMap-LinearMap.id).ker

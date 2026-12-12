@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.BinaryFourSylowOrderFour
-import SymmetricSubgroupAsymptotics.BinaryFourSubgroupArithmetic
-import SymmetricSubgroupAsymptotics.SimpleLeastIndexCompositionChart
-import SymmetricSubgroupAsymptotics.FiniteGroupPrimeMultiplicityGeneratorSaving
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryFourSylowOrderFour
+public import SymmetricSubgroupAsymptotics.BinaryFourSubgroupArithmetic
+public import SymmetricSubgroupAsymptotics.SimpleLeastIndexCompositionChart
+public import SymmetricSubgroupAsymptotics.FiniteGroupPrimeMultiplicityGeneratorSaving
+
+@[expose] public section
 
 /-! Every actual subgroup of binary GL4 needs at most seven ordinary
 generators. Proper subgroups use faithful coset actions, exact order
 multiplicity, and the actual unitriangular order-four argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

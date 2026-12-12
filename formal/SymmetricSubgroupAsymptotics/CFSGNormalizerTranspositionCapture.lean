@@ -6,6 +6,9 @@ import Mathlib.Data.Set.Card
 any transposition to a contained symmetric Sylow two-subgroup. Canonical
 Sylow partners and the at-most-one unmatched point prove this literally. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -34,14 +37,14 @@ theorem swap_mem_sylow_of_small_classes {X : Type*} [Finite X] [DecidableEq X]
   by_cases hx : HasPartner Q x
   · obtain ⟨z, hzx, hxzQ⟩ := hx
     have he : y = z := partner_unique_of_small_classes N hsize hxy (Ne.symm hzx) hxyN (hQN hxzQ)
-    simpa only [he] using hxzQ
+    simpa only [he] using! hxzQ
   by_cases hy : HasPartner Q y
   · obtain ⟨z, hzy, hyzQ⟩ := hy
-    have hyxN : Equiv.swap y x ∈ N := by simpa only [Equiv.swap_comm] using hxyN
+    have hyxN : Equiv.swap y x ∈ N := by simpa only [Equiv.swap_comm] using! hxyN
     have he : x = z := partner_unique_of_small_classes N hsize (Ne.symm hxy) (Ne.symm hzy)
       hyxN (hQN hyzQ)
-    have h : Equiv.swap y x ∈ Q := by simpa only [← he] using hyzQ
-    simpa only [Equiv.swap_comm] using h
+    have h : Equiv.swap y x ∈ Q := by simpa only [← he] using! hyzQ
+    simpa only [Equiv.swap_comm] using! h
   exact False.elim (hxy (unmatched_subsingleton Q hx hy))
 
 end SymmetricSubgroupAsymptotics.CFSGNormalizerTranspositionCapture

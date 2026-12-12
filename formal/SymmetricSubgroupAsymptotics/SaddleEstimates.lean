@@ -1,4 +1,9 @@
-import SymmetricSubgroupAsymptotics.Saddle
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import SymmetricSubgroupAsymptotics.Saddle
+
+@[expose] public section
 
 /-!
 # Quantitative estimates for the positive saddle

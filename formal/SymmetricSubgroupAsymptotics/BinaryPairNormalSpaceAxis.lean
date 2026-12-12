@@ -5,6 +5,8 @@ import SymmetricSubgroupAsymptotics.BinaryPairCoordinateSubgroups
 axis are the same space under the literal inclusion into the flip module. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 

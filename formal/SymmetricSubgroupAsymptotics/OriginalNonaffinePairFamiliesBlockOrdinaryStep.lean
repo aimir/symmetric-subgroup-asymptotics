@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.OriginalNonaffineDisplayedPairBlockOrdinaryStep
-import SymmetricSubgroupAsymptotics.PrimitiveSocleSharpPairFamiliesAllDegreeOrdinary
-import SymmetricSubgroupAsymptotics.PrimitiveSocleSufficientPairAllDegreeOrdinary
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalNonaffineDisplayedPairBlockOrdinaryStep
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleSharpPairFamiliesAllDegreeOrdinary
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleSufficientPairAllDegreeOrdinary
+
+@[expose] public section
 
 /-! Original block consumers for all currently proved pair families.
 The generating pair and sufficient index packet are filled internally
 for the literal model selected by the SAME factor equivalence. No
 simple-two-generation premise or model callback is added. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalNonaffinePairFamiliesBlockOrdinaryStep
 open PrimitiveSocleRawStructure

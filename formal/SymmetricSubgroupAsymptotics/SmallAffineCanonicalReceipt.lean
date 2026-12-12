@@ -9,13 +9,16 @@ and structural simple-normal or projective-quotient maps. Classification
 coverage and standard PSL simplicity are separated from all numerical
 consequences; no representative-facts callback is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
 namespace SmallAffineCanonicalRepresentatives
 
 private def solubleRow (h : PublishedClassification) (r : SmallAffineCatalogueRow)
     (hc : Nat.card (representative r).Carrier = r.complementOrder)
-    (hs : IsSolvable (representative r).Carrier) (hr : r.nonsoluble = false) :
+    (hs : Group.IsSolvable (representative r).Carrier) (hr : r.nonsoluble = false) :
     SmallAffineCatalogueRepresentativeCertificate (locator h) r where
   card_eq := hc
   solvable_iff := ⟨fun _ => hr, fun _ => hs⟩

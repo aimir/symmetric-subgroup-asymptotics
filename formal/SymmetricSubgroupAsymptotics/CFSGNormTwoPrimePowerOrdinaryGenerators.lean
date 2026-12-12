@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoOriginalOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.External.CFSG.Parameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoOriginalOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.External.CFSG.Parameters
+
+@[expose] public section
 
 /-! The exact pinned-field exponent in the actual original ordinary
 root-generator bound. Matrix transport uses an explicit Cartan equality;
 no identification of a natural matrix model is inferred here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoPrimePowerOrdinaryGenerators
@@ -27,7 +32,7 @@ theorem genRank_le_twice_rank_mul_exponent
     A hd hs hp ho q.Field i q.prime
   have he : Module.finrank (ZMod q.prime) q.Field = q.exponent :=
     GaloisField.finrank q.prime (Nat.ne_of_gt q.exponent_pos)
-  simpa only [he] using hh
+  simpa only [he] using! hh
 
 theorem exists_generating_finset
     [IsSimpleGroup (Projective (cartan b₀ s₀) q.Field)] (i : Fin r) :
@@ -38,7 +43,7 @@ theorem exists_generating_finset
     A hd hs hp ho q.Field i q.prime
   have he : Module.finrank (ZMod q.prime) q.Field = q.exponent :=
     GaloisField.finrank q.prime (Nat.ne_of_gt q.exponent_pos)
-  simpa only [he] using hh
+  simpa only [he] using! hh
 
 theorem genRank_le_of_cartan_eq {C : Matrix (Fin r) (Fin r) ℤ}
     (hC : cartan b₀ s₀ = C) [IsSimpleGroup (Projective C q.Field)] (i : Fin r) :

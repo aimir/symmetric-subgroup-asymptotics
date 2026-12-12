@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedTailCardinality
-import SymmetricSubgroupAsymptotics.CFSGTrialityFixedField
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedTailCardinality
+public import SymmetricSubgroupAsymptotics.CFSGTrialityFixedField
+
+@[expose] public section
 
 /-! The fixed coordinate group of each ACTUAL height layer has one
 q-parameter for each long orbit and one q^3-parameter for each short
 orbit. The equivalence retains the literal Frobenius triples. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

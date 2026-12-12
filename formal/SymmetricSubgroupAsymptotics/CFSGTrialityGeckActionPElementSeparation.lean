@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckAmbientPositiveSylow
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPositiveActionInjective
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMatrixActionCentralKernel
-import SymmetricSubgroupAsymptotics.CFSGCentralKernelPElements
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckAmbientPositiveSylow
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPositiveActionInjective
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMatrixActionCentralKernel
+public import SymmetricSubgroupAsymptotics.CFSGCentralKernelPElements
+
+@[expose] public section
 
 /-! The actual common-image action separates ALL defining-characteristic
 p-elements. This keeps opposite intersections intact; no faithfulness of
 the entire rational or integral Lie representation is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

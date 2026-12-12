@@ -5,6 +5,9 @@ permutation. The original physical source group and actual kernel stay
 identified, so the original normal subgroup can be retained throughout a
 degree-eight action-classification argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Pointwise
 

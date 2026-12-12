@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NeighborAutomorphism
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingTriples
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NeighborAutomorphism
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingTriples
+
+@[expose] public section
 
 /-! The original D4 root-plane stabilizer acts on its intrinsic twin
 quotient as an actual Hamming-relation permutation on the three original
 flag-coordinate types. No action on endpoints is supplied externally. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace
@@ -42,7 +47,7 @@ theorem originalFlagPermutation_closed
     (originalFlagPermutation K p f hfix y) ↔
       TwoCoordinates ((neighborTwinQuotientEquiv K) ((neighborTwinQuotientEquiv K).symm x))
         ((neighborTwinQuotientEquiv K) ((neighborTwinQuotientEquiv K).symm y)) at hh
-  simpa only [Equiv.apply_symm_apply] using hh
+  simpa only [Equiv.apply_symm_apply] using! hh
 
 abbrev OriginalResidueFamily := TripleFamily (RootPoints K) (RulingParameters K) (RulingParameters K)
 abbrev OriginalResidueCoordinates := (i : Fin 3) → OriginalResidueFamily K i
@@ -65,6 +70,6 @@ theorem originalResidueCoordinatePermutation_closed (x y : OriginalResidueCoordi
   change ClosedAdjacent (originalResidueCoordinatePermutation K p f hfix x)
     (originalResidueCoordinatePermutation K p f hfix y) ↔
       ClosedAdjacent (e (e.symm x)) (e (e.symm y)) at hh
-  simpa only [Equiv.apply_symm_apply] using hh
+  simpa only [Equiv.apply_symm_apply] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

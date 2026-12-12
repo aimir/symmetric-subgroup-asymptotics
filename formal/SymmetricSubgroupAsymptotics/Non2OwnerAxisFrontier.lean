@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2OwnerCapacityFrontier
-import SymmetricSubgroupAsymptotics.FusionCompleteSourceEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.Non2OwnerCapacityFrontier
+public import SymmetricSubgroupAsymptotics.FusionCompleteSourceEnvelope
+
+@[expose] public section
 
 /-!
 # Normal-axis endgame for the owner-or-capacity frontier
@@ -12,6 +16,7 @@ frontier forward estimate.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped Classical

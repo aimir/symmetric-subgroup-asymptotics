@@ -6,6 +6,7 @@ import Mathlib.GroupTheory.Sylow
 seven-point action has order at most42. The centralizer is bounded by
 evaluation on the literal seven-cycle; no primitive action is classified. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.SevenPointSylowNormalizerBound
@@ -40,7 +41,7 @@ theorem normalizer_card_le (P : Subgroup G) (hP : Nat.card P = 7) :
       subst y
       have hx := Subgroup.mem_centralizer_iff.mp x.2 (g : G) g.2
       change f (g : G) * f x.1 = f x.1 * f (g : G)
-      simpa only [←map_mul] using congrArg f hx⟩
+      simpa only [←map_mul] using! congrArg f hx⟩
   have hc : Function.Injective c := by
     intro x y h
     apply Subtype.ext

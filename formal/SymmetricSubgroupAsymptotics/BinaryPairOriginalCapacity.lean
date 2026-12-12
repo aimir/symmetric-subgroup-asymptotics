@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryPairSubgroupCuts
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairSubgroupCuts
+
+@[expose] public section
 
 /-! Original-group certificate interface for central cuts of pair sections.
 All commutators are computed in U and its literal pair kernel. Capacity

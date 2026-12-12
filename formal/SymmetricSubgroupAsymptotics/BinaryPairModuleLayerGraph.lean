@@ -6,6 +6,9 @@ module state is the graph of one scalar linear form on its actual pair-sum
 layer. This reduces the width-four equality cases to2 or8 sections rather
 than enumerating all sixteen-dimensional invariant submodules. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 
@@ -39,7 +42,7 @@ theorem pairModule_eq_pairSum_preimage_of_constant_top
     have hd : f - g ∈ W.toSubmodule := by
       change F.pairConstant a ∈ W.toSubmodule at haL
       rwa [ha] at haL
-    simpa only [sub_add_cancel] using W.toSubmodule.add_mem hd hg
+    simpa only [sub_add_cancel] using! W.toSubmodule.add_mem hd hg
 
 /-- The same original point module, with a hyperplane constant layer,
 is specified by one scalar form on its retained pair-sum image. -/
@@ -97,6 +100,6 @@ theorem exists_pairModule_graph_of_constant_hyperplane
     have hd : f - g.val ∈ W.toSubmodule := by
       change F.pairConstant a ∈ W.toSubmodule at haL
       rwa [ha] at haL
-    simpa only [sub_add_cancel] using W.toSubmodule.add_mem hd g.property
+    simpa only [sub_add_cancel] using! W.toSubmodule.add_mem hd g.property
 
 end SymmetricSubgroupAsymptotics.BinaryPairFrame

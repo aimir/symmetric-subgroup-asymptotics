@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7Sns2NumericalCatalogue
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7Sns2NumericalCatalogue
+
+@[expose] public section
 
 /-!
 # Local rows for the disjoint numerical/SNS2 catalogue
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -183,7 +188,7 @@ theorem preE7NumericalSns2_local_bound :
       preE7NumericalSns2A, preE7NumericalSns2V,
       preE7NumericalSns2Eta, preE7NumericalSns2Delta,
       preE7NumericalSns2Cutoff, preE7NumericalSns2Alpha,
-      preE7NumericalSns2Theta] using h
+      preE7NumericalSns2Theta] using! h
   · rcases a with a | U
     · let C := PreE7EarlierLocalCertificate.ofSns2
         (preE7Sns2OwnedCertificate a)
@@ -204,7 +209,7 @@ theorem preE7NumericalSns2_local_bound :
         preE7NumericalSns2Alpha, preE7NumericalSns2Theta,
         preE7Sns2OwnedCertificate, preE7Sns2MenuCoefficient,
         preE7Sns2MenuSlope, preE7Sns2MenuExceptional,
-        growingQuotientHotKernel, fusionWidthColdKernel] using h
+        growingQuotientHotKernel, fusionWidthColdKernel] using! h
     · have h := (Residual j.1.1 U).local_bound (n - j.1.1)
       simpa [Nat.sub_add_cancel hwn, preE7NumericalSns2Action,
         preE7NumericalSns2ActionClass,
@@ -213,7 +218,7 @@ theorem preE7NumericalSns2_local_bound :
         preE7NumericalSns2V, preE7NumericalSns2Eta,
         preE7NumericalSns2Delta, preE7NumericalSns2Cutoff,
         preE7NumericalSns2Alpha, preE7NumericalSns2Theta,
-        fusionWidthColdKernel] using h
+        fusionWidthColdKernel] using! h
 
 end Non2UnipotentPrefixFiniteMenu
 end SymmetricSubgroupAsymptotics

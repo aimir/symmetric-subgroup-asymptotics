@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4VerticalHallBase
 /-! The Hall polynomial's entire dependence on the global marking rank
 is quadratic. Higher physical columns introduce NO additional r factor. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualSingleGlobalHallPolynomial
@@ -43,7 +44,7 @@ theorem hall_polynomial_le_single_global (m r : ℕ) (A : Type) [CommGroup A] [F
     calc
       _≤∏ k ∈ Finset.range (2+m),
           ((col A k : ℝ)+1)*(if k<2 then ((r : ℝ)+1) else 1) := by
-        apply Finset.prod_le_prod
+        apply Finset.prod_le_prod₀
         · intro k hk
           positivity
         · intro k hk

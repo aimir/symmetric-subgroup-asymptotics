@@ -6,6 +6,7 @@ already checked simultaneous trace/twisted coordinates. Only the actual
 cubic embedding in the retained top is used; no dimension or capacity
 bound is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TwoBinaryThreePermutationCoordinates
 

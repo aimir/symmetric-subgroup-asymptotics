@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreSignedRootWeights
-import Mathlib.Algebra.Lie.Sl2
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreSignedRootWeights
+public import Mathlib.Algebra.Lie.Sl2
+
+@[expose] public section
 
 /-! A negative simple weight cannot be highest in a finite-dimensional
 image of the actual original rational Serre algebra. Thus a nonzero

@@ -44,6 +44,7 @@ import SymmetricSubgroupAsymptotics.S8Seed3LowNormalizerChunk4
 normalizer or contains an actual larger transitive binary subgroup. All
 finite packets are imported proof obligations, never classification inputs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed3OvergroupCoverage

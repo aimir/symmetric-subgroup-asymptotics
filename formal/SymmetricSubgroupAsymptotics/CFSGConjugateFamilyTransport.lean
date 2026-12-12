@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGConjugateComap
-import SymmetricSubgroupAsymptotics.CFSGRangeFactorCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGConjugateComap
+public import SymmetricSubgroupAsymptotics.CFSGRangeFactorCardinality
+
+@[expose] public section
 
 /-! Finite conjugate-family counts through actual group maps, subgroup
 inclusions and preimages. These bounds need no representation faithfulness. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGConjugateFamilyTransport
@@ -22,7 +27,7 @@ theorem card_family_map_le {G Q : Type*} [Group G] [Group Q] [Finite G]
   have hfactor : ∀ g h, F g = F h → T g = T h := by
     intro g h he
     have hh := congrArg (fun S : Subgroup G => S.map f) he
-    simpa only [F,T,map_conjugate] using hh
+    simpa only [F,T,map_conjugate] using! hh
   have hr : Set.range T = Set.range (fun q : Q =>
       (R.map f).map (MulAut.conj q).toMonoidHom) :=
     hf.range_comp (fun q : Q => (R.map f).map (MulAut.conj q).toMonoidHom)
@@ -40,7 +45,7 @@ theorem card_subgroup_family_le {G : Type*} [Group G]
   apply card_range_le_of_factor F T
   intro g h he
   apply Subgroup.map_injective H.subtype_injective
-  simpa only [F,T,map_conjugate] using he
+  simpa only [F,T,map_conjugate] using! he
 
 theorem card_family_le_of_range {A G : Type*} [Group A] [Group G] [Finite A]
     (f : A →* G) (H R : Subgroup G) (hH : H ≤ f.range) :
@@ -73,6 +78,6 @@ theorem card_comap_image_family_le {G H Q : Type*} [Group G] [Group H] [Group Q]
   intro g h he
   have hh := conjugate_comap_eq_of_conjugate_eq rho R g h he
   have hh' := congrArg (fun S : Subgroup G => S.map f) hh
-  simpa only [T,map_conjugate] using hh'
+  simpa only [T,map_conjugate] using! hh'
 
 end SymmetricSubgroupAsymptotics.CFSGConjugateFamilyTransport

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticTernaryScalars
-import SymmetricSubgroupAsymptotics.CFSGSymplecticFirstTorusShortExtraction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticTernaryScalars
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticFirstTorusShortExtraction
+
+@[expose] public section
 
 /-! Extract the original first short-root line and pure Coxeter word from
 the literal ternary pair, uniformly in every symplectic rank at least two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticTernaryExtraction
 open CFSGSymplecticSerreMatrices CFSGSymplecticTernaryScalars
@@ -30,7 +35,7 @@ theorem pair_extract {K : Type} [Field K] [Finite K]
       (initialShortRoot_add K r) H ha
   have hw : coxeterWeyl K r ∈ H := by
     have he := H.mul_mem (H.inv_mem ha) hy
-    simpa only [cleanMixedWeyl, inv_mul_cancel_left] using he
+    simpa only [cleanMixedWeyl, inv_mul_cancel_left] using! he
   exact ⟨hw, hA, hB⟩
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticTernaryExtraction

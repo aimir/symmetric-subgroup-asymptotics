@@ -8,6 +8,8 @@ kernel contains the common eight-dimensional shear space. Every operator
 below is `u - 1` in the original group algebra; lift offsets are retained. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame

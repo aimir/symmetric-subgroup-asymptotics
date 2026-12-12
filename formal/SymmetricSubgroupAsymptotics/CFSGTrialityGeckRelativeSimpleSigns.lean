@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityRelativeWordLanguage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityRelativeWordLanguage
+
+@[expose] public section
 
 /-! The three outer simple images of an actual relative Weyl word have
 one sign, by literal triality covariance. This is integral root-lattice
 data and makes no field-size or group recognition assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeSimpleSigns

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4PositiveRootCover
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4PositiveRootCover
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootGenerators
+
+@[expose] public section
 
 /-! The TWO folded G2 Cartans primitively detect EVERY positive D4
 lattice root. The 12-root cover is proved; the displayed integer Bezout
 coefficients then give nonzero weights in every nontrivial ring. No
 modular weight-character separation is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix
@@ -90,7 +95,7 @@ theorem exists_foldedWeight_ne_zero (R : Type*) [CommRing R] [Nontrivial R] (k :
     ∃i : Fin 2,(foldedWeight k.val i : R)≠0 := by
   by_contra hn
   have hz : ∀i : Fin 2,(foldedWeight k.val i : R)=0 := by
-    simpa only [not_exists,not_not] using hn
+    simpa only [not_exists,not_not] using! hn
   obtain ⟨a,b,h⟩ := foldedWeights_generate_one k
   have he := congrArg (Int.cast : ℤ→R) h
   simp only [Int.cast_add,Int.cast_mul,Int.cast_one,hz,mul_zero,add_zero] at he

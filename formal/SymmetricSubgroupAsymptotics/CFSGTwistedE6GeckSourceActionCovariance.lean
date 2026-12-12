@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckMatrixActionCovariance
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedA2
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckMatrixActionCovariance
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedA2
+
+@[expose] public section
 
 /-! The entire ORIGINAL E6 model action intertwines the actual
 diagram-field image twist.  In particular genuine elements of the

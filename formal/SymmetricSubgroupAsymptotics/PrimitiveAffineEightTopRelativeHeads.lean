@@ -7,6 +7,7 @@ ambient conjugation action are retained. No historical relative-head
 registry or its native finite reductions occur in this proof. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

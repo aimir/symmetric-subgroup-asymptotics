@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeFourNonzeroCore
 /-! A binary original block kernel forces the actual correlated ternary
 core to vanish, independently of the choice of affine translation chart. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer
@@ -65,10 +68,10 @@ theorem degreeFourTernaryCore_eq_bot_of_original_blockKernel_binary
       obtain ⟨k,hk⟩ := hD ⟨d,hd⟩
       have hthree : IsPGroup 3 (degreeFourLocalBinarySign block P).ker :=
         IsPGroup.of_card (n := 1) (by
-          simpa only [pow_one] using degreeFourLocalBinarySign_ker_card block P hr)
+          simpa only [pow_one] using! degreeFourLocalBinarySign_ker_card block P hr)
       apply (hthree.powEquiv ((by decide : Nat.Coprime 3 2).pow_right k)).injective
       have hc := congrArg (degreeFourTernaryCoordinate block P i) hk
-      simpa only [IsPGroup.powEquiv_apply,map_pow,map_one,one_pow] using hc
+      simpa only [IsPGroup.powEquiv_apply,map_pow,map_one,one_pow] using! hc
     exact congrArg Subtype.val he
   · exact bot_le
 

@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckAmbientPositiveSylow
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRegularFixedPositive
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRegularPositiveUniqueness
-import SymmetricSubgroupAsymptotics.CFSGRegularElementSylowIntersection
-import SymmetricSubgroupAsymptotics.CFSGCentralTwistedCommutatorLift
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckAmbientPositiveSylow
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRegularFixedPositive
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRegularPositiveUniqueness
+public import SymmetricSubgroupAsymptotics.CFSGRegularElementSylowIntersection
+public import SymmetricSubgroupAsymptotics.CFSGCentralTwistedCommutatorLift
+
+@[expose] public section
 
 /-! The full fixed positive subgroup is a Sylow in the ACTUAL fixed
 matrix group and has soluble normalizer. The fixed regular element at
@@ -10,6 +14,7 @@ parameter one forces ambient Sylow containment, including in
 characteristics two and three. Full fixed ambient generation is not
 assumed or asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -48,8 +53,8 @@ theorem fixedPositiveSylow_subgroup (K : Type) [Field K] [Finite K] (σ : K ≃+
 
 theorem fixed_upper_normalizer_soluble (K : Type) [Field K] [Finite K] (σ : K ≃+* K)
     (p : ℕ) [Fact p.Prime] [CharP K p] :
-    IsSolvable (Subgroup.normalizer (FixedUpper K σ : Set (MatrixFixed K σ))) := by
-  letI : IsSolvable (Subgroup.normalizer
+    Group.IsSolvable (Subgroup.normalizer (FixedUpper K σ : Set (MatrixFixed K σ))) := by
+  letI : Group.IsSolvable (Subgroup.normalizer
       ((ambientPositiveSylow K p : Subgroup (MatrixGroup K)) : Set (MatrixGroup K))) := by
     rw [ambientPositiveSylow_subgroup]
     exact ambient_positive_normalizer_soluble K

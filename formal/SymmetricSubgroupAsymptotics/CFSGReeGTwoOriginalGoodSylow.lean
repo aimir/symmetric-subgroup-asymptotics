@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoRootGeneratedNormal
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedCardinalitySylow
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCentralQuotient
-import SymmetricSubgroupAsymptotics.CFSGSylowSubgroupNormalizer
-import SymmetricSubgroupAsymptotics.CFSGGoodSylowPrimeSurjective
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoRootGeneratedNormal
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedCardinalitySylow
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCentralQuotient
+public import SymmetricSubgroupAsymptotics.CFSGSylowSubgroupNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGGoodSylowPrimeSurjective
+
+@[expose] public section
 
 /-! Good defining-prime Sylow witnesses for the literal pinned ReeG2.
 The full fixed group is not asserted perfect or simple. Its actual two-root
@@ -10,6 +14,7 @@ subgroup is normal, lies in the original derived group, and has nontrivial
 normal image in the simple original derived/central quotient. That actual
 surjective image transfers the two-p-subgroup and normalizer witnesses. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalGoodSylow
@@ -60,7 +65,7 @@ theorem rootReeHom_surjective (m : ℕ) (hm : 1≤m)
         ⟨positiveDerivedHom m hm ⟨u,hu⟩,positive_le_generated m hu,rfl⟩
       rw [hb] at huR
       have he : reePositiveHom m hm ⟨u,hu⟩=reePositiveHom m hm 1 := by
-        simpa only [map_one] using (Subgroup.mem_bot.mp huR)
+        simpa only [map_one] using! (Subgroup.mem_bot.mp huR)
       exact False.elim (hne (congrArg Subtype.val (reePositiveHom_injective m hm he)))
     · exact ht
   intro g
@@ -88,7 +93,7 @@ theorem rootGenerated_goodSylowPrime (m : ℕ) : GoodSylowPrime (fixedRootGenera
     obtain ⟨y,hy,he⟩ := hx
     exact (Subtype.ext he : y=x) ▸ hy
   let P : Sylow 3 H := (fixedPositiveSylow m).subtype (positive_le_generated m)
-  have hsol : IsSolvable (Subgroup.normalizer (P:Set H)) :=
+  have hsol : Group.IsSolvable (Subgroup.normalizer (P:Set H)) :=
     soluble_subgroup_normalizer (fixedPositiveGroup m) H (positive_le_generated m)
       (fixed_positive_normalizer_soluble m)
   exact goodSylowPrime_of_two_p_subgroups_and_exists_soluble_normalizer U V hU hV hgen ⟨P,hsol⟩

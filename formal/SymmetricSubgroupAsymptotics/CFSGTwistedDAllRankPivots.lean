@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankChainAction
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeFixedGroup
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTypeAVectorTransitivity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankChainAction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeFixedGroup
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTypeAVectorTransitivity
+
+@[expose] public section
 
 /-! Explicit fixed-field SL pivots in the literal relative-root group
 in every rank at least three, including the genuine rank-three base. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

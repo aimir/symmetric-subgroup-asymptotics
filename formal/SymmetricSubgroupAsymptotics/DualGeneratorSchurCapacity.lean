@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.InducedSubrepresentationCount
-import SymmetricSubgroupAsymptotics.RepresentationCoordinateHeads
-import SymmetricSubgroupAsymptotics.RepresentationDualSubquotientGenerators
-import SymmetricSubgroupAsymptotics.RepresentationHeadExact
-import SymmetricSubgroupAsymptotics.SchurRepresentation
+module
+
+public import SymmetricSubgroupAsymptotics.InducedSubrepresentationCount
+public import SymmetricSubgroupAsymptotics.RepresentationCoordinateHeads
+public import SymmetricSubgroupAsymptotics.RepresentationDualSubquotientGenerators
+public import SymmetricSubgroupAsymptotics.RepresentationHeadExact
+public import SymmetricSubgroupAsymptotics.SchurRepresentation
+
+@[expose] public section
 
 /-!
 # Schur capacity from generators of the contragredient
@@ -50,7 +54,7 @@ theorem intertwiningMap_finrank_le_of_generated_source
     exact DFunLike.congr_fun heq x
   have h := ev.finrank_le_finrank_of_injective hev
   simpa only [Module.finrank_pi_fintype, Finset.sum_const,
-    Finset.card_univ, Fintype.card_fin, Nat.nsmul_eq_mul] using h
+    Finset.card_univ, Fintype.card_fin, Nat.nsmul_eq_mul] using! h
 
 /-- Dualisation is injective on the finite-dimensional intertwining-map
 space. -/
@@ -123,7 +127,7 @@ theorem representationSchurCapacity_le_of_dual_generated
           Module.finrank k S := by
         rw [← tau.asModuleEquiv.finrank_eq]
         exact ((submoduleRepresentationModuleEquiv sigma S).restrictScalars k).finrank_eq.symm
-      simpa only [tau, hfin] using h
+      simpa only [tau, hfin] using! h
     have hhom : Module.finrank k (S →ₗ[k[G]] sigma.asModule) ≤
         H * Module.finrank k S := by
       have h := hdual.trans htarget
@@ -195,7 +199,7 @@ theorem schurSocleMultiplicity_le_nat_mul_end_finrank_of_capacity_le
     calc
       _ ≤ representationSchurCapacity sigma := by
         apply (div_le_iff₀ hdim).2
-        simpa only [representationSchurCapacity] using hhom
+        simpa only [representationSchurCapacity] using! hhom
       _ ≤ H := hcap
   rw [schurSimpleRatio_eq_multiplicity_division
       (k := k) (R := k[G]) (A := sigma.asModule) (X := X)] at hratio

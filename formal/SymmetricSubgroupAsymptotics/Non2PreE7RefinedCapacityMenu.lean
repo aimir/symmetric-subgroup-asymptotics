@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7RefinedCapacityInstances
-import SymmetricSubgroupAsymptotics.GrowingMenuMassLogSquared
-import SymmetricSubgroupAsymptotics.Non2PreE7NonPairMenuMassAggregation
-import SymmetricSubgroupAsymptotics.Non2PreE7NumericalEarlierPackage
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7RefinedCapacityInstances
+public import SymmetricSubgroupAsymptotics.GrowingMenuMassLogSquared
+public import SymmetricSubgroupAsymptotics.Non2PreE7NonPairMenuMassAggregation
+public import SymmetricSubgroupAsymptotics.Non2PreE7NumericalEarlierPackage
+
+@[expose] public section
 
 /-!
 # Complete numerical menu for the refined-capacity template
@@ -13,6 +17,7 @@ applied.  `FWRALL` retains its additive tail in the same menu.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -80,7 +85,7 @@ theorem preE7RefinedCapacityTailCoefficient_nonneg {w : ℕ}
   fusionAxisEnvelopeTotal_nonneg _ _
     ((preE7RefinedCapacityMenuCertificate j).tail_nonneg b)
 
-private theorem source_main_total_bound
+theorem refined_capacity_source_main_total_bound
     (family : PreE7NoPairNoC3EarlierOwnerFamily)
     (hfamily : IsPreE7RefinedCapacityFamily family)
     {w : ℕ} {i : PreE7NonPairActionClass w}
@@ -102,7 +107,7 @@ private theorem source_main_total_bound
       preE7_dzeroCertificate]
   all_goals exact S.coefficient_total_bound b
 
-private theorem source_tail_total_bound
+theorem refined_capacity_source_tail_total_bound
     (family : PreE7NoPairNoC3EarlierOwnerFamily)
     (hfamily : IsPreE7RefinedCapacityFamily family)
     {w : ℕ} {i : PreE7NonPairActionClass w}
@@ -133,7 +138,7 @@ theorem preE7RefinedCapacityMainCoefficient_bound {w : ℕ}
     preE7RefinedCapacityMainCoefficient j b ≤
       (2 : ℝ) ^
         (16 * (w : ℝ) * Real.log ((w + b + 2 : ℕ) : ℝ) ^ 2) :=
-  source_main_total_bound j.1.1.1 j.1.1.2
+  refined_capacity_source_main_total_bound j.1.1.1 j.1.1.2
     (preE7RefinedCapacityMenuSource j) b
 
 theorem preE7RefinedCapacityTailCoefficient_bound {w : ℕ}
@@ -141,7 +146,7 @@ theorem preE7RefinedCapacityTailCoefficient_bound {w : ℕ}
     preE7RefinedCapacityTailCoefficient j b ≤
       (2 : ℝ) ^
         (16 * (w : ℝ) * Real.log ((w + b + 2 : ℕ) : ℝ) ^ 2) :=
-  source_tail_total_bound j.1.1.1 j.1.1.2
+  refined_capacity_source_tail_total_bound j.1.1.1 j.1.1.2
     (preE7RefinedCapacityMenuSource j) b
 
 theorem preE7RefinedCapacityMenuIndex_subquadratic
@@ -183,7 +188,7 @@ theorem preE7RefinedCapacityMainEnvelope :
     have := (Finset.mem_Ico.mp hw).2
     omega
   simpa only [zero_mul, zero_add, one_mul, hwb, Nat.cast_add,
-    Nat.cast_ofNat] using
+    Nat.cast_ofNat] using!
     (preE7RefinedCapacityMainCoefficient_bound j (n - w))
 
 theorem preE7RefinedCapacityTailEnvelope :
@@ -195,7 +200,7 @@ theorem preE7RefinedCapacityTailEnvelope :
     have := (Finset.mem_Ico.mp hw).2
     omega
   simpa only [zero_mul, zero_add, one_mul, hwb, Nat.cast_add,
-    Nat.cast_ofNat] using
+    Nat.cast_ofNat] using!
     (preE7RefinedCapacityTailCoefficient_bound j (n - w))
 
 theorem preE7RefinedCapacityMainMenuMass
@@ -220,7 +225,7 @@ theorem preE7RefinedCapacityTailMenuMass
     (preE7RefinedCapacityMenuIndex_subquadratic hLMM)
     preE7RefinedCapacityTailEnvelope
 
-private theorem source_parameters
+theorem refined_capacity_source_parameters
     (family : PreE7NoPairNoC3EarlierOwnerFamily)
     (hfamily : IsPreE7RefinedCapacityFamily family)
     {w : ℕ} {i : PreE7NonPairActionClass w}
@@ -252,7 +257,7 @@ theorem preE7RefinedCapacityParameters :
         (halfDegree w : ℝ) / 4 - preE7CharacterRho * w / 4 := by
   apply growingQuotientParameterBound_of_entryParameters
   intro w j
-  exact source_parameters j.1.1.1 j.1.1.2
+  exact refined_capacity_source_parameters j.1.1.1 j.1.1.2
     (preE7RefinedCapacityMenuSource j)
 
 /-- One refined-capacity source supplies the exact numerically complete
@@ -265,9 +270,9 @@ noncomputable def preE7RefinedCapacityNumericalPackage
     PreE7EarlierNumericalPackage family w i :=
   .ofComparator
     (preE7_refinedCapacityCertificate family hfamily w i source)
-    (source_parameters family hfamily source)
-    (source_main_total_bound family hfamily source)
-    (source_tail_total_bound family hfamily source)
+    (refined_capacity_source_parameters family hfamily source)
+    (refined_capacity_source_main_total_bound family hfamily source)
+    (refined_capacity_source_tail_total_bound family hfamily source)
 
 end Non2UnipotentPrefixFiniteMenu
 end SymmetricSubgroupAsymptotics

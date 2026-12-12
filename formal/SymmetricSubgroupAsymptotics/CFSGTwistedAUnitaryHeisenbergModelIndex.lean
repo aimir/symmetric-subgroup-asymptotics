@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralProjectiveFaithful
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergDegree
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNormalizerPSubgroups
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralProjectiveFaithful
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergDegree
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNormalizerPSubgroups
+
+@[expose] public section
 
 /-! The Heisenberg lower bound on EVERY proper subgroup of the SAME
 original twisted-A central quotient, rank at least three. Only the
 genuine model simplicity instance is used; actual central conjugacy and
 survival in the centre quotient are proved, not supplied as callbacks. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -31,7 +36,7 @@ theorem conjugate_images_of_equiv {A C G : Type*} [Group A] [Group C] [Group G]
   have hb : b ≠ 1 := fun hh => hy ((congrArg e hh).trans (MulEquiv.map_one e))
   obtain ⟨g, hg⟩ := hconj a b ha hb
   refine ⟨g, ?_⟩
-  simpa only [he] using hg
+  simpa only [he] using! hg
 
 end SymmetricSubgroupAsymptotics.CFSGConjugateImageAction
 

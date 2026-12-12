@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoImageWeylWitness
-import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoImageWeylWitness
+public import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+
+@[expose] public section
 
 /-! Even order for the original simple pinned G₂ projective model.
 The comparison is only with its actual image modulo that image's centre;
 no recognition or natural-representation faithfulness is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoSerreMatrices

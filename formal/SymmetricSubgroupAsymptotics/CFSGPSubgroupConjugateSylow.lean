@@ -1,9 +1,14 @@
-import Mathlib.GroupTheory.Sylow
-import Mathlib.Algebra.Group.Subgroup.Pointwise
+module
+
+public import Mathlib.GroupTheory.Sylow
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+
+@[expose] public section
 
 /-! An actual p-subgroup is contained in a conjugate of a fixed actual
 Sylow. The conjugation orientation is retained as a membership formula. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.CFSGPSubgroupConjugateSylow
@@ -16,7 +21,7 @@ theorem exists_conjugator (P : Subgroup G) (hP : IsPGroup p P) (U : Sylow p G) :
   have he : (U : Subgroup G).map (MulAut.conj a).toMonoidHom = (Q : Subgroup G) := by
     have hh := congrArg (fun R : Sylow p G => (R : Subgroup G)) ha
     simpa only [Sylow.smul_def, Sylow.pointwise_smul_def,
-      Subgroup.pointwise_smul_def] using hh
+      Subgroup.pointwise_smul_def] using! hh
   refine ⟨a, fun x hx => ?_⟩
   have h : x ∈ (U : Subgroup G).map (MulAut.conj a).toMonoidHom := by
     rw [he]

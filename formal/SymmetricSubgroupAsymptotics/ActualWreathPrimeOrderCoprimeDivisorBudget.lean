@@ -5,6 +5,7 @@ on the SAME chief trace. A distinct actual prime-power divisor of the top
 degree therefore pays the genuine prime-to capacity. No independent full
 base or prescribed local module capacity is substituted for the source. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ActualWreathPrimeOrderCoprimeDivisorBudget
 open ActualWreathChiefWeightedPrimeBudget ActualWreathChooseDivisorCapacity
@@ -24,7 +25,7 @@ theorem genRank_le_primeTo_divisor_add_top (S : ActualWreathCompressionState Q I
     (Nat.card_pos (α := S.D)).ne' hp.ne_zero horder
   have hprime : weightedOrder (divisorWeight (Fintype.card I) q a) p =
       divisorWeight (Fintype.card I) q a p := by
-    simpa only [pow_one,Nat.cast_one,one_mul] using
+    simpa only [pow_one,Nat.cast_one,one_mul] using!
       (weightedOrder_prime_pow (divisorWeight (Fintype.card I) q a) (a := 1) hp)
   rw [hprime] at hlocal
   have ht : 0 < Fintype.card I := by omega

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDLinearPieceSimilitude
-import SymmetricSubgroupAsymptotics.CFSGQuadraticSimilitudeGeometry
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDNegativeDilation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDLinearPieceSimilitude
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticSimilitudeGeometry
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDNegativeDilation
+
+@[expose] public section
 
 /-! Whole linear polar realization for the original split quadratic
 space, uniformly in characteristic. Opposed representatives first glue
@@ -8,6 +12,7 @@ to an actual similitude. Removing it fixes both halves; the proved common
 scalar then gives one negative dilation on EVERY singular point. There
 is no orthogonal recognition or arbitrary automorphism-lift premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDLinearPolarSimilitude
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDIndexPositiveSpace

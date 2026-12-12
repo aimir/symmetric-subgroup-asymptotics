@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6CharacteristicTwoQuotientAction
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientSelectedCoefficients
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6CharacteristicTwoQuotientAction
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientSelectedCoefficients
+
+@[expose] public section
 
 /-! Coordinate formulas for the actual two characteristic-two actions.
 The quotient basis is represented by literal fixed-index unit vectors;
 the norm basis is the already checked orbit-sum basis. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

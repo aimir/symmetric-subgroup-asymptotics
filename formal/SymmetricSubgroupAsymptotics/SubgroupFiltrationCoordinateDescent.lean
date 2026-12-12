@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFiniteFixedFiltration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFixedFiltration
+
+@[expose] public section
 
 /-! Coordinate matching along a finite positive filtration proves
 membership in a subgroup. Representatives are elements of the actual
 filtration layer, and their coordinate equality is converted to a literal
 next-layer residual. No exactness of fixed points is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.SubgroupFiltrationCoordinateDescent
 variable {G : Type*} [Group G]

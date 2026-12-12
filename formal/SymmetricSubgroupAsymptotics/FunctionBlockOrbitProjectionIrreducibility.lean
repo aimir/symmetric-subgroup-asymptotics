@@ -5,6 +5,7 @@ nonidentity local orbit gives irreducibility. Local maps need not agree
 between coordinates, so inverse Singer orientations are allowed. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -37,7 +38,7 @@ theorem functionBlock_irreducible_of_three_term_projection_and_local_orbits
   have hall (j : I) (u : V) : Pi.mulSingle j u ∈ S := by
     by_cases hu : u = 1
     · subst u
-      simpa only [Pi.mulSingle_one] using S.one_mem
+      simpa only [Pi.mulSingle_one] using! S.one_mem
     obtain ⟨g,f,hg⟩ := hmove i j
     have hfu : f.symm u ≠ 1 := by
       intro h

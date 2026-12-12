@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualGlobalMarkGeneratorRank
 one marked physical family. Source multiplicity is consumed by the graph,
 not charged a second time outside the fixed-word count. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualWordCharacterGraphs

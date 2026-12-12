@@ -6,6 +6,7 @@ central lifts. Only the already supplied point relabelling and conjugator
 are used. Their target certificates remain separate until the selected
 graph homomorphisms have actually checked. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.FourPairY345CanonicalMatches

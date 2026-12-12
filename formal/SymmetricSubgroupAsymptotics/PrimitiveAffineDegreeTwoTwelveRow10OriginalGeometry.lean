@@ -11,6 +11,7 @@ independent quotient model or adding a rank or module certificate.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveRow10OriginalGeometry

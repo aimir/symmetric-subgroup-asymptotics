@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckMatrixTwist
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckMatrixTwist
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePGroup
+
+@[expose] public section
 
 /-! The literal E6 upper root group and its opposite are preserved by
 the actual diagram--field twist. Their p-group property is inherited

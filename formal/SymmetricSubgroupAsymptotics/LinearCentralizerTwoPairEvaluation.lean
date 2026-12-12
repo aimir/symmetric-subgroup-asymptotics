@@ -5,6 +5,7 @@ import Mathlib.Tactic.FinCases
 centralizer chart. In dimension four over F2 the resulting bound is
 225, with no field-extension or Jordan-form census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.LinearCentralizerTwoPairEvaluation

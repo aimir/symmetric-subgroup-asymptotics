@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalSimpleParameters
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSimpleParameterGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalSimpleParameters
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSimpleParameterGeneration
+
+@[expose] public section
 
 /-! The four exact signed parameter charts generate the whole actual
 original group. Equality on these charts therefore determines an

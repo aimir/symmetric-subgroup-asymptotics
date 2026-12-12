@@ -21,7 +21,7 @@ private theorem eq_one_of_fixed (hI : Nat.card I = 2) (q : Q) (i : I)
   let e : I ≃ Fin 2 := Finite.equivFinOfCardEq hI
   have hsmall : ∀ (s : Equiv.Perm (Fin 2)) (j : Fin 2), s j = j → s = 1 := by decide
   have hperm : e.permCongr (MulAction.toPerm q) = 1 :=
-    hsmall _ (e i) (by simpa only [Equiv.permCongr_apply, Equiv.symm_apply_apply] using congrArg e hi)
+    hsmall _ (e i) (by simpa only [Equiv.permCongr_apply, Equiv.symm_apply_apply] using! congrArg e hi)
   have he : MulAction.toPerm q = 1 := e.permCongrHom.injective
     (hperm.trans (map_one e.permCongrHom).symm)
   apply eq_of_smul_eq_smul (M := Q) (α := I)

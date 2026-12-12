@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticRootActionRange
-import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryProjectiveNontrivial
-import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticRootActionRange
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryProjectiveNontrivial
+public import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+
+@[expose] public section
 
 /-! Actual projective realization of the literal type-C Serre model as
 the central quotient of the independently defined natural elementary

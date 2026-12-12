@@ -1,6 +1,10 @@
-import Mathlib.GroupTheory.Subgroup.Center
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.Tactic.Group
+module
+
+public import Mathlib.GroupTheory.Subgroup.Center
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Unique product coordinates retain literal fixedness under a central
 semilinear difference. The central difference stays entirely in the

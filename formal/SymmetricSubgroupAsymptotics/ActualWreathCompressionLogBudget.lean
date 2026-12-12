@@ -9,6 +9,7 @@ budget for all finite constants in the affine tower.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -116,7 +117,7 @@ private theorem logb_localFactorOrderProduct :
       rw [show Real.logb 2
           ((∏ i : C.ι, Nat.card (C.factor i) : ℕ) : ℝ) =
           ∑ i : C.ι, Real.logb 2 (Nat.card (C.factor i) : ℝ) by
-        simpa using hprod]
+        simpa using! hprod]
       simp only [elementaryLogBudget, semisimpleLogBudget]
       ring
 
@@ -147,7 +148,7 @@ theorem elementaryLogBudget_nonneg :
       groupD' finiteD' phi hphi C next => by
       letI : Group D' := groupD'
       letI : Finite D' := finiteD'
-      simpa only [elementaryLogBudget] using elementaryLogBudget_nonneg next
+      simpa only [elementaryLogBudget] using! elementaryLogBudget_nonneg next
 
 theorem semisimpleLogBudget_nonneg :
     {S : ActualWreathCompressionState Q I} →
@@ -158,7 +159,7 @@ theorem semisimpleLogBudget_nonneg :
         coefficient_le next => by
       letI : Group D' := groupD'
       letI : Finite D' := finiteD'
-      simpa only [semisimpleLogBudget] using semisimpleLogBudget_nonneg next
+      simpa only [semisimpleLogBudget] using! semisimpleLogBudget_nonneg next
   | _, @ActualWreathCompressionTower.semisimple _ _ _ _ _ _ _ _ D'
       groupD' finiteD' phi hphi C next => by
       letI : Group D' := groupD'

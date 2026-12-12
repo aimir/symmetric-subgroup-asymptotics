@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierProfileRows
-import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalProfiles16T1332
-import SymmetricSubgroupAsymptotics.PrimeEvaluationKernelOrder
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierProfileRows
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalProfiles16T1332
+public import SymmetricSubgroupAsymptotics.PrimeEvaluationKernelOrder
+
+@[expose] public section
 
 /-! The three proved small-radical profiles of 16T1332 are exact rows
 for every original normal axis inside R_D. The original group and normal
 axis remain unchanged, without a normal catalogue or weight assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierRadicalRows16T1332
@@ -34,10 +39,10 @@ theorem actualRow_three_cases (N : NormalAxis Original) (hN : N.1 ≤ R) :
     BinaryCarrierWord.actualRow (A := factor) N = ⟨1,2,1,1,4,4⟩ := by
   rw [actualRow_eq_profile]
   rcases BinaryCarrierRadicalProfiles16T1332.normal_profile N.1 hN with h | h | h
-  · exact Or.inl (by simpa only [rowOfProfile, Nat.cast_one] using congrArg rowOfProfile h)
+  · exact Or.inl (by simpa only [rowOfProfile, Nat.cast_one, Nat.cast_ofNat] using congrArg rowOfProfile h)
   · exact Or.inr (Or.inl (by
-      simpa only [rowOfProfile, Nat.cast_one] using congrArg rowOfProfile h))
+      simpa only [rowOfProfile, Nat.cast_one, Nat.cast_ofNat] using congrArg rowOfProfile h))
   · exact Or.inr (Or.inr (by
-      simpa only [rowOfProfile, Nat.cast_one] using congrArg rowOfProfile h))
+      simpa only [rowOfProfile, Nat.cast_one, Nat.cast_ofNat] using congrArg rowOfProfile h))
 
 end SymmetricSubgroupAsymptotics.BinaryCarrierRadicalRows16T1332

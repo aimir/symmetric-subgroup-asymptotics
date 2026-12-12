@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.BinaryMenuCayley8T29
 pilot. Every proof binds only the three literal regular generators.
 No assertion is made for11/21/30/31 or for all transitive eight-point tops. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option maxHeartbeats 400000
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryEightRegularTopCoverDirect

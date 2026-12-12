@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleHomogeneousMinimalNormal
-import SymmetricSubgroupAsymptotics.PrimitiveCatalogueClassificationAssembly
-import Mathlib.GroupTheory.GroupAction.Primitive
-import Mathlib.Algebra.Module.ZMod
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleHomogeneousMinimalNormal
+public import SymmetricSubgroupAsymptotics.PrimitiveCatalogueClassificationAssembly
+public import Mathlib.GroupTheory.GroupAction.Primitive
+public import Mathlib.Algebra.Module.ZMod
+
+@[expose] public section
 
 /-! The affine alternative follows from an actual abelian minimal normal
 subgroup. The primitive action forces transitivity, and commutativity forces
 regularity on the same original point set. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleONanScottHelpers

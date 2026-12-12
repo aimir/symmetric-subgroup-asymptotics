@@ -7,6 +7,7 @@ regular translation group. The further compression has a central binary
 local kernel, including the possibility that this local kernel is trivial.
 The original correlations survive both quotient embeddings. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.OddPrimePowerAffineBlockPairCompression

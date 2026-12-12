@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOuterParameterChart
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortComplementFixedFactor
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOuterParameterChart
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortComplementFixedFactor
+
+@[expose] public section
 
 /-! A genuinely fixed positive element factors through one actual short
 orbit root and a genuinely fixed short complement. The outer parameters
 are proved to be a Frobenius triple by the actual leading-coordinate
 chart; no orbit-parameter or fixed-lifting premise is retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -36,7 +41,7 @@ theorem outerProductHom_twist (K : Type) [Field K] (σ : K ≃+* K)
     false false (σ (a 2).toAdd) (σ (a 0).toAdd)
   have hc3 := CFSGTrialityGeckShortParameterWeyl.outer_roots_commute K 0 2 (by decide)
     false false (σ (a 2).toAdd) (σ (a 1).toAdd)
-  simpa only [mul_assoc] using (hc2.mul_right hc3).eq.symm
+  simpa only [mul_assoc] using! (hc2.mul_right hc3).eq.symm
 
 theorem exists_short_orbit_of_outer_fixed (K : Type) [Field K] (σ : K ≃+* K)
     (o : (Matrix GeckIndex GeckIndex K)ˣ) (ho : o ∈ outerGroup K)

@@ -18,6 +18,7 @@ state conditions using its checked complete normal registry.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -46,7 +47,7 @@ theorem map_quotient (h : IsMinimalNormalAbove N M) :
       (Subgroup.comap (QuotientGroup.mk' N)) hbot
     have hMN : M = N := by
       simpa only [QuotientGroup.comap_map_mk', sup_eq_right.mpr hNM,
-        MonoidHom.comap_bot, QuotientGroup.ker_mk'] using hc
+        MonoidHom.comap_bot, QuotientGroup.ker_mk'] using! hc
     exact hMN.le
   · intro L hL hLne hLM
     let K : Subgroup G := L.comap (QuotientGroup.mk' N)
@@ -63,7 +64,7 @@ theorem map_quotient (h : IsMinimalNormalAbove N M) :
     have hKM : K ≤ M := by
       have hc := Subgroup.comap_mono (f := QuotientGroup.mk' N) hLM
       simpa only [K, QuotientGroup.comap_map_mk',
-        sup_eq_right.mpr hNM] using hc
+        sup_eq_right.mpr hNM] using! hc
     have hKeq : K = M := h.2.2 K
       (hL.comap (QuotientGroup.mk' N))
       (lt_of_le_of_ne hKN (Ne.symm hKne)) hKM
@@ -102,7 +103,7 @@ theorem comap_quotient
     have : K = N := by
       simpa only [QuotientGroup.comap_map_mk',
         sup_eq_right.mpr hKN, MonoidHom.comap_bot,
-        QuotientGroup.ker_mk'] using hc
+        QuotientGroup.ker_mk'] using! hc
     exact hNK.ne this.symm
   have hmapLe : K.map (QuotientGroup.mk' N) ≤ L := by
     rw [Subgroup.map_le_iff_le_comap]
@@ -126,10 +127,10 @@ theorem map_equiv {H : Type} [Group H]
   let L : Subgroup G := E.symm K
   have hNL : N < L := by
     apply E.lt_iff_lt.mp
-    simpa only [L, E.apply_symm_apply] using hNK
+    simpa only [L, E.apply_symm_apply] using! hNK
   have hLM : L ≤ M := by
     apply E.le_iff_le.mp
-    simpa only [L, E.apply_symm_apply] using hKM
+    simpa only [L, E.apply_symm_apply] using! hKM
   have hLNormal : L.Normal := by
     have hback := hK.map e.symm.toMonoidHom e.symm.surjective
     change (E.symm K).Normal at hback
@@ -161,7 +162,6 @@ structure FiniteRelativeSocleGeneratorData
       carrier
 
 attribute [instance]
-  FiniteRelativeSocleGeneratorData.base_normal
   FiniteRelativeSocleGeneratorData.component_fintype
   FiniteRelativeSocleGeneratorData.carrier_normal
 
@@ -204,7 +204,7 @@ noncomputable def mapEquiv {H : Type} [Group H] [Finite H]
         have hback := hK.map_equiv e.symm
         change IsMinimalNormalAbove (E.symm (E N)) (E.symm K) at hback
         have hback' : IsMinimalNormalAbove N (E.symm K) := by
-          simpa only [E.symm_apply_apply] using hback
+          simpa only [E.symm_apply_apply] using! hback
         obtain ⟨i, hi⟩ := D.component_complete
           (E.symm K) hback'
         exact ⟨i, calc
@@ -348,9 +348,9 @@ theorem isMinimalNormalAbove_state_iff (base j : R.State) :
     letI : K.Normal := hK
     obtain ⟨k, hk⟩ := R.complete K
     have hbaseState : R.state base < R.state k := by
-      simpa only [hk] using hbaseK
+      simpa only [hk] using! hbaseK
     have hstateLe : R.state k ≤ R.state j := by
-      simpa only [hk] using hKle
+      simpa only [hk] using! hKle
     exact hk.symm.trans (hminimal k hbaseState hstateLe)
 
 /-- Construct relative-socle data from finite state indices in a complete

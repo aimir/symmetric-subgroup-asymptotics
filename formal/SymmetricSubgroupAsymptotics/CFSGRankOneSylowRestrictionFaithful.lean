@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGRankOneRootOrbit
-import SymmetricSubgroupAsymptotics.CFSGInnerActionFaithfulness
-import Mathlib.GroupTheory.Sylow
-import Mathlib.Algebra.Group.Subgroup.Pointwise
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGRankOneRootOrbit
+public import SymmetricSubgroupAsymptotics.CFSGInnerActionFaithfulness
+public import Mathlib.GroupTheory.Sylow
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+
+@[expose] public section
 
 /-! A genuine two-cell cover makes the root subgroup transitive on the
 other Sylows. For a simple group, an automorphism fixing both opposite
 Sylows and the root subgroup pointwise is therefore the identity.
 This avoids a separate special Weyl-word reconstruction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Pointwise
@@ -25,8 +30,8 @@ theorem exists_root_transport_sylow (P : Sylow p G) (B : Subgroup G) (w : G)
     intro he
     have hh := QuotientGroup.eq.mp he
     have hgB : g ∈ B := by
-      have hi : g⁻¹ ∈ B := by simpa only [mul_one] using hh
-      simpa only [inv_inv] using B.inv_mem hi
+      have hi : g⁻¹ ∈ B := by simpa only [mul_one] using! hh
+      simpa only [inv_inv] using! B.inv_mem hi
     have hgN : g ∈ Subgroup.normalizer (P : Set G) := by rwa [← hBN]
     exact hR (hg.symm.trans (Sylow.smul_eq_iff_mem_normalizer.mpr hgN))
   obtain ⟨u, hu⟩ := CFSGRankOneRootOrbit.exists_root_transport B (P : Subgroup G) w hcover hx

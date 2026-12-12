@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.BinaryDegreeEightLargeNormalIndex
 contain the full correlated pair kernel. Its own index is then two and
 its rank-nine lower bound saturates the original abelianization order. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -65,7 +68,7 @@ theorem fullconstant_normal_abelianization_card
     (hcomm : ⁅F.top.ker, N⁆ ≤ primeRelativeRadical 2 (N ⊓ F.top.ker))
     (hN : 9 ≤ MarkedC4.normalGen N) : Nat.card (Abelianization U) = 1024 := by
   have hi := (F.fullconstant_normal_contains_kernel_and_index_two E hU hzero hH hK N hS hB hindex hcomm).2
-  have hdegree : Nat.card X = 32 := by simpa only [Nat.card_fin] using F.card_points
+  have hdegree : Nat.card X = 32 := by simpa only [Nat.card_fin] using! F.card_points
   exact binary_degree_thirty_two_abelianization_card_of_index_two_normal_nine U hU hdegree N hi hN
 
 end SymmetricSubgroupAsymptotics.BinaryPairFrame

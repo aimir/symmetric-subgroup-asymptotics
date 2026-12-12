@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6ProductTorus
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalRootIntersection
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootLineNormalizers
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6ProductTorus
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalRootIntersection
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootLineNormalizers
+
+@[expose] public section
 
 /-! Actual native product tori normalize both full original Sylow
 subgroups. This uses whole ambient U/V normalization and twist fixedness,
 not generation of folded U by only its simple positive charts. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -52,11 +57,11 @@ theorem original_product_torus_positive (K : Type) [Field K] [Finite K]
     (originalPositiveSylow K p : Subgroup (Projective CartanMatrix.F₄ K)).map
       (MulAut.conj (originalProductTorusHom K x)).toMonoidHom=
       (originalPositiveSylow K p : Subgroup (Projective CartanMatrix.F₄ K)) := by
-  simpa only [rootPart_positive_original_image K p] using original_product_torus_rootPart K x false
+  simpa only [rootPart_positive_original_image K p] using! original_product_torus_rootPart K x false
 
 theorem original_product_torus_negative (K : Type) [Field K] [Finite K]
     [IsSimpleGroup (Projective CartanMatrix.F₄ K)] (x : Fin 4→Kˣ) :
     (originalNegative K).map (MulAut.conj (originalProductTorusHom K x)).toMonoidHom=originalNegative K := by
-  simpa only [rootPart_negative_original_image] using original_product_torus_rootPart K x true
+  simpa only [rootPart_negative_original_image] using! original_product_torus_rootPart K x true
 
 end SymmetricSubgroupAsymptotics.CFSGFFourE6ProductTorusNormalizer

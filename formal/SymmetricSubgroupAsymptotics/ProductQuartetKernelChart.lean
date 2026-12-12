@@ -7,6 +7,8 @@ import SymmetricSubgroupAsymptotics.OriginalKernelSourceEquivTransport
 four physical plane coordinates. No splitting is supplied or inferred. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ProductBlockFrame.QuartetKernel
 open BinaryPlanePermutationAffineEquiv

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6WeylChamber
-import SymmetricSubgroupAsymptotics.CFSGNormTwoPairingBounds
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6WeylChamber
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoPairingBounds
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Every distinct positive E6 root and its diagram partner are
 orthogonal. The proof uses a two-variable anti-invariant lattice norm
@@ -33,7 +37,7 @@ theorem antiInvariant_norm (a b : ℤ) :
     integerPairing CartanMatrix.E₆ (antiInvariantVector a b) (antiInvariantVector a b)=
       4*(a^2-a*b+b^2) := by
   norm_num [antiInvariantVector,integerPairing,Matrix.toBilin'_apply,
-    Matrix.mulVec,dotProduct,Fin.sum_univ_succ,CartanMatrix.E₆]
+    Matrix.mulVec,dotProduct,Fin.sum_univ_succ,CartanMatrix.E₆,CartanMatrix.E_six_eq]
   ring
 
 theorem root_difference_vector (k : Roots CartanMatrix.E₆) :

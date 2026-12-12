@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.OuterFixedElementEvaluationBound
 other generator's actual images. The target is a dependent sum, so overlaps
 between the accepted image sets only increase the resulting upper bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -37,6 +38,6 @@ theorem fixedAutomorphisms_card_le_sum
     exact DFunLike.congr_fun hm z
   have hc := Nat.card_le_card_of_injective eval hinj
   simpa only [Nat.card_sigma,Nat.card_eq_fintype_card,
-    Fintype.card_sigma,Fintype.card_coe] using hc
+    Fintype.card_sigma,Fintype.card_coe] using! hc
 
 end SymmetricSubgroupAsymptotics.FiniteIndexedAutomorphismImageCapacity

@@ -1,12 +1,17 @@
-import Mathlib.GroupTheory.PGroup
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import SymmetricSubgroupAsymptotics.OrbitProfileProduct
+module
+
+public import Mathlib.GroupTheory.PGroup
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import SymmetricSubgroupAsymptotics.OrbitProfileProduct
+
+@[expose] public section
 
 /-! Finite products preserve the actual p-group property. This installs
 binaryity for an original orbit-profile exterior from its actual actions,
 without a common exponent or finite-order bound as an input. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

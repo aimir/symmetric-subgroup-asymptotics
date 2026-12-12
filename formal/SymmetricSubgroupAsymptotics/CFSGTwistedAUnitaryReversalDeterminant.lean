@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalForm
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalForm
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! The SAME signed reversal used in the defining diagram involution
 has determinant one, in every natural dimension. The proof uses its

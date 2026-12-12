@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalMatrixInvolution
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalCartan
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationMonomialAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalMatrixInvolution
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalCartan
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationMonomialAction
+
+@[expose] public section
 
 /-! Exact reversed-generator formulas for the signed anti-diagonal Lie
 map. The imported monomial lemma is generic on matrix units; no D group
@@ -10,6 +14,7 @@ set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
 
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedANaturalMatrices
 variable (K : Type) [Field K] (r : ℕ)
 

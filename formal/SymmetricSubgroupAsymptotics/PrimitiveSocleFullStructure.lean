@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleDirectProduct
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleDirectProduct
+
+@[expose] public section
 
 /-! The FULL socle of a faithful finite primitive action is either affine,
 or a homogeneous nonabelian simple power. The two-minimal-normal regular
 case already supplies its exact diagonal degree form. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleONanScottHelpers
@@ -27,7 +32,7 @@ theorem fullSocle_or_affine_nonempty
     · letI : Subsingleton G := h
       obtain ⟨x,y,hxy⟩ := exists_pair_ne X
       obtain ⟨g,hg⟩ := MulAction.exists_smul_eq G x y
-      exact False.elim (hxy (by simpa only [Subsingleton.elim g 1,one_smul] using hg))
+      exact False.elim (hxy (by simpa only [Subsingleton.elim g 1,one_smul] using! hg))
     · exact h
   letI : Nontrivial G := hGnt
   obtain ⟨E,hE⟩ := exists_minimalNormal (G := G)
@@ -44,7 +49,7 @@ theorem fullSocle_or_affine_nonempty
     exact ⟨.inl {
       toHomogeneousNonabelianChart := D
       transitive := htrans
-      degreeOrMinimal := Or.inl (by simpa only [hs] using hE) }⟩
+      degreeOrMinimal := Or.inl (by simpa only [hs] using! hE) }⟩
   · obtain ⟨hC,hdis,hs,hregularE,hregularC⟩ := centralizer_regular_alternative (X := X) E hE hcomm hc
     have hcommEC : ∀ e : E, ∀ c : C, Commute (e : G) (c : G) := by
       intro e c

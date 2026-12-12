@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveFinalConstraint
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveFinalConstraint
+
+@[expose] public section
 
 /-! An actual common centralizer has at most two elements. The injection
 uses chosen ORIGINAL root-word codes, not the norm representation. The
 three probes need not generate the positive or derived-positive group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveCommonCentralizer
@@ -17,7 +22,7 @@ def CommonCentralizer := {u : originalModelFixed 0 //
   u∈fixedPositive 0 ∧ Commute u (outerInvolution 0) ∧
     Commute u ((fourCycle 0)^2) ∧ Commute u (probes 0 1)}
 
-private def chosenBits (u : CommonCentralizer) : Fin 12 → Bool :=
+def chosenBits (u : CommonCentralizer) : Fin 12 → Bool :=
   Classical.choose (exists_positive_central_code u.val u.property.1
     u.property.2.1 u.property.2.2.1 u.property.2.2.2)
 

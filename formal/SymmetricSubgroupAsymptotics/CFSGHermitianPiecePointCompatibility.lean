@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianSimilitudeLocalAction
-import SymmetricSubgroupAsymptotics.CFSGHermitianPointFunctionals
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianSimilitudeLocalAction
+public import SymmetricSubgroupAsymptotics.CFSGHermitianPointFunctionals
+
+@[expose] public section
 
 /-! Agreement with a local linear piece up to one nonzero scalar gives
 agreement on the actual singular points in its original domain. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSerreCartanAction
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSerrePowers
-import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRepresentation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSerreCartanAction
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSerrePowers
+public import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRepresentation
+
+@[expose] public section
 
 /-! A genuine representation of the pinned rational type-C Serre quotient
 by the literal standard symplectic simple-root matrices. Injectivity of the
@@ -8,6 +12,7 @@ Serre quotient is neither assumed nor asserted. -/
 set_option autoImplicit false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
+attribute [local instance 100] LieRing.ofAssociativeRing
 variable {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (r : ℕ)
 
 theorem map_positive (i : Fin r) :

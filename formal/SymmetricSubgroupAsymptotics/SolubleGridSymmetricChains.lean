@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.FiniteSymmetricChainPairProduct
-import SymmetricSubgroupAsymptotics.PrimeGridSymmetricChains
-import SymmetricSubgroupAsymptotics.SolubleCosetGridCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteSymmetricChainPairProduct
+public import SymmetricSubgroupAsymptotics.PrimeGridSymmetricChains
+public import SymmetricSubgroupAsymptotics.SolubleCosetGridCoordinates
+
+@[expose] public section
 
 /-! Every actual soluble coset grid has a constructive symmetric-chain
 partition. Its actual middle rank bounds antichains, including after the
 numeric reindexing used by the induced representation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics

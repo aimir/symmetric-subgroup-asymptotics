@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.PrimeRelativeRadical
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.Algebra.Module.ZMod
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeRelativeRadical
+public import Mathlib.GroupTheory.Commutator.Basic
+public import Mathlib.Algebra.Module.ZMod
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+
+@[expose] public section
 
 /-! The actual relative-character radical has its group-theoretic
 presentation by all p-th powers in N and the mixed commutator [N,G].

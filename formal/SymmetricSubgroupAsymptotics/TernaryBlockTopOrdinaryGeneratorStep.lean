@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.BinaryWreathOrdinaryGeneratorStep
-import SymmetricSubgroupAsymptotics.TernaryBlockOrdinaryGeneratorInduction
-import SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryWreathOrdinaryGeneratorStep
+public import SymmetricSubgroupAsymptotics.TernaryBlockOrdinaryGeneratorInduction
+public import SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
+
+@[expose] public section
 
 /-! The actual top image, rather than a smaller-degree generator
 hypothesis, controls a correlated three-point block action. The sign
 quotient need not act transitively on its doubled point set. Only its
 literal action on the original block labels is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.TernaryBlockTopOrdinaryGeneratorStep
@@ -55,7 +60,7 @@ theorem sign_quotient_genRank_le [Nontrivial X] :
     MonoidHom.range_eq_top.mpr (compressedTop_surjective b hb x₀ e)
   let E : (rightHom.comp rho).range ≃* Top (G := G) (X := X) :=
     (MulEquiv.subgroupCongr hfull).trans Subgroup.topEquiv
-  simpa only [CoprimeNilpotentProductGenerators.genRank_mulEquiv E] using h
+  simpa only [CoprimeNilpotentProductGenerators.genRank_mulEquiv E] using! h
 
 include b hb x₀ e in
 theorem genRank_le_top_add_twice_half [Nontrivial X] :

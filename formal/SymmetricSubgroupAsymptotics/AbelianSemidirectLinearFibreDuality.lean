@@ -9,6 +9,7 @@ automorphism on every original kernel element. The original two factors
 are swapped only in the explicit coordinate equivalence; both projected
 operators and both fixed-functional conditions remain correlated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.AbelianSemidirectLinearFibreDuality

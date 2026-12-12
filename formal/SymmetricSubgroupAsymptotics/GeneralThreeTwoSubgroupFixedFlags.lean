@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.GeneralThreeTwoActualSubgroupCoverage
-import SymmetricSubgroupAsymptotics.GeneralThreeTwoMatrixRows
-import SymmetricSubgroupAsymptotics.BinaryThreeFixedSubgroups
+module
+
+public import SymmetricSubgroupAsymptotics.GeneralThreeTwoActualSubgroupCoverage
+public import SymmetricSubgroupAsymptotics.GeneralThreeTwoMatrixRows
+public import SymmetricSubgroupAsymptotics.BinaryThreeFixedSubgroups
+
+@[expose] public section
 
 /-! Twelve selected ordinary generator flag certificates in actual GL3(2).
 The finite equations concern only3 generators and3 coordinates per row.
 Generator closure proves each whole row has the stated invariant flag. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 
@@ -50,7 +55,7 @@ theorem row_flag (i : Fin 15) (h4 : i ≠ 4) (h7 : i ≠ 7) (h14 : i ≠ 14) :
       (fun j => by
         change (matrixEquiv (GeneralThreeTwoSubgroupRows.generators i j)).val *ᵥ vector i = vector i
         rw [matrixEquiv_apply]
-        simpa only [hd, Bool.false_eq_true, ↓reduceIte] using hgen j)
+        simpa only [hd, Bool.false_eq_true, ↓reduceIte] using! hgen j)
     rintro g ⟨s, hs, rfl⟩
     exact hfix s hs
   | true =>
@@ -61,7 +66,7 @@ theorem row_flag (i : Fin 15) (h4 : i ≠ 4) (h7 : i ≠ 7) (h14 : i ≠ 14) :
       (fun j => by
         change vector i ᵥ* (matrixEquiv (GeneralThreeTwoSubgroupRows.generators i j)).val = vector i
         rw [matrixEquiv_apply]
-        simpa only [hd, ↓reduceIte] using hgen j)
+        simpa only [hd, ↓reduceIte] using! hgen j)
     rintro g ⟨s, hs, rfl⟩
     exact hfix s hs
 

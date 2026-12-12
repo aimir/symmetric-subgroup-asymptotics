@@ -1,8 +1,13 @@
-import Mathlib.Algebra.Group.Subgroup.Map
-import Mathlib.Logic.Relation
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Map
+public import Mathlib.Logic.Relation
+
+@[expose] public section
 
 /-! Generator edges imply orbit connectedness for an actual generated subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4GeneratedOrbitPaths
 variable {G X : Type*} [Group G]
 
@@ -24,13 +29,15 @@ theorem generated_orbit_reachable (H : Subgroup G) (S : Set G)
         intro g h hg hh
         change Relation.ReflTransGen R x (act (g * h) x)
         rw [hmul]
-        exact hg.trans (Relation.ReflTransGen.lift (act g) (fun _ _ => hact g) hh)
+        exact hg.trans (Relation.ReflTransGen.lift (act g) (fun _ _ => hact g) x (act h x) hh)
       inv_mem' := by
         intro g hg
-        have hh := Relation.ReflTransGen.lift (act g⁻¹) (fun _ _ => hact g⁻¹) hg
+        have hh : Relation.ReflTransGen R (act g⁻¹ x) (act g⁻¹ (act g x)) :=
+          Relation.ReflTransGen.lift (act g⁻¹) (fun _ _ => hact g⁻¹) x (act g x) hg
         have hc : act g⁻¹ (act g x) = x := by rw [← hmul, inv_mul_cancel, hone]
         rw [hc] at hh
-        exact Relation.ReflTransGen.symmetric (fun _ _ => hsym) hh }
+        letI : Std.Symm R := ⟨fun _ _ => hsym⟩
+        exact symm hh }
   have hclosure : Subgroup.closure S ≤ J.map H.subtype := by
     apply (Subgroup.closure_le _).mpr
     intro a ha

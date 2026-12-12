@@ -8,6 +8,9 @@ The supported action is built from extension by the identity. Primitivity
 is proved by blocks; the final three-cycle step is Mathlib's Jordan theorem.
 No simple-group classification or unspecified support-gluing input is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical Pointwise
 
@@ -34,17 +37,18 @@ theorem isPreprimitive_of_supported_alternating
       have he : (k.val.val : Perm X) = Perm.ofSubtype (a : Perm S) := by
         exact (congrArg (fun g : G => (g : Perm X)) ha).symm
       change (k.val.val : Perm X) x ∈ S
-      rw [he, Perm.ofSubtype_apply_of_mem _ hx]
+      rw [he]
+      erw [Perm.ofSubtype_apply_of_mem _ hx]
       exact (a.val ⟨x, hx⟩).property }
   let e : S ≃ A := {
     toFun x := ⟨x, x.property⟩
     invFun x := ⟨x, x.property⟩
     left_inv _ := rfl
     right_inv _ := rfl }
-  have hc : 3 ≤ Nat.card S := by simpa using hsize
+  have hc : 3 ≤ Nat.card S := by simpa using! hsize
   letI : Nontrivial S := by
     apply Fintype.one_lt_card_iff_nontrivial.mp
-    simpa only [Fintype.card_coe] using (show 1 < S.card by omega)
+    simpa only [Fintype.card_coe] using! (show 1 < S.card by omega)
   letI : Nontrivial A := e.nontrivial
   letI : IsPreprimitive (alternatingGroup S) S :=
     alternatingGroup.isPreprimitive_of_three_le_card S hc
@@ -74,7 +78,7 @@ theorem alternatingGroup_le_of_supported_alternating
     (hsize : 3 ≤ S.card) (hhalf : Nat.card X < 2 * S.card)
     (hS : (supportedHom S).range ≤ G) : alternatingGroup X ≤ G := by
   letI := isPreprimitive_of_supported_alternating G S hsize hhalf hS
-  have hthree : 2 < (S : Set X).ncard := by simpa using hsize
+  have hthree : 2 < (S : Set X).ncard := by simpa using! hsize
   rw [Set.two_lt_ncard_iff] at hthree
   obtain ⟨a, b, c, ha, hb, hc, hab, hac, hbc⟩ := hthree
   let t : Perm S := Equiv.swap ⟨a, ha⟩ ⟨b, hb⟩ * Equiv.swap ⟨a, ha⟩ ⟨c, hc⟩

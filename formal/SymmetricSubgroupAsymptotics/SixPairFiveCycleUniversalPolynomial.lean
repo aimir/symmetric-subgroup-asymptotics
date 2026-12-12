@@ -10,6 +10,7 @@ import SymmetricSubgroupAsymptotics.SixPairFiveCycleAllNormalB6
 fixed point. Matrix data are therefore proved, rather than supplied per
 stored action. The actual original correlated kernel is unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SixPairFiveCycleUniversalPolynomial
 open BinarySixPointFiveCyclePolynomial Non2UnipotentPrefixFiniteMenu

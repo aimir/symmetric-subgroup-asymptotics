@@ -12,6 +12,8 @@ radical. No outer splitting or offset-gauge assumption is required. -/
 set_option autoImplicit false
 set_option Elab.async false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -86,7 +88,7 @@ theorem elementary_rank_ten_derived_coordinate_radical
   let beta := F.top.rangeRestrict
   have hbeta : Function.Surjective beta := F.top.rangeRestrict_surjective
   have hk : beta.ker=F.top.ker := MonoidHom.ker_rangeRestrict F.top
-  have hdegree : Nat.card X=32 := by simpa only [Nat.card_fin] using F.card_points
+  have hdegree : Nat.card X=32 := by simpa only [Nat.card_fin] using! F.card_points
   have hexp := binary_degree_thirty_two_rank_ten_abelianization_exponent U hU hdegree hgen
   have hpowker (k : beta.ker) : (k : U)^2=1 := by
     let a : F.top.ker := ⟨k,by rw [←hk];exact k.property⟩

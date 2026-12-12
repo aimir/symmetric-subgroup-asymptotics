@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleCoordinateEquiv
-import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleCentralWords
-import Mathlib.GroupTheory.Subgroup.Center
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleCoordinateEquiv
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleCentralWords
+public import Mathlib.GroupTheory.Subgroup.Center
+
+@[expose] public section
 
 /-! The whole three-coordinate centre of the literal ordinary middle
 complement, including at q=3. Two actual endpoint test elements give the
 reverse centre containment; this is not a guessed Heisenberg recognition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleCentralCoordinates
@@ -99,7 +104,7 @@ theorem center_eq_endpointKer : Subgroup.center (Middle K) = (endpointHom K).ker
     have htest (v : Fin 5 → K) :
         multiplyCoordinates K v (coordinates K u) = multiplyCoordinates K (coordinates K u) v := by
       have h := congrArg (coordinates K) (Subgroup.mem_center_iff.mp hu (word K v))
-      simpa only [coordinates_mul,coordinates_word] using h
+      simpa only [coordinates_mul,coordinates_word] using! h
     have hb : coordinates K u 0 = 0 := by
       have h := congrFun (htest ![0,0,0,1,0]) 4
       change 0+coordinates K u 4+coordinates K u 0*1 = coordinates K u 4+0+0*coordinates K u 3 at h

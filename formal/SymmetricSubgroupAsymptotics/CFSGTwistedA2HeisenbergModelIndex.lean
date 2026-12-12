@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2HeisenbergProjectiveFaithful
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergModelIndex
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2HeisenbergProjectiveFaithful
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergModelIndex
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+
+@[expose] public section
 
 /-! The actual rank-two original model has proper-subgroup index at
 least q squared. Its only structural hypothesis is the genuine model
 simplicity instance; the q >= 3 guard is the classifier-admissible one.
 All central conjugacy and quotient-survival inputs are proved. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

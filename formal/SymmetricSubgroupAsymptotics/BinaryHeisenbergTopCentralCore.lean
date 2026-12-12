@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryHeisenbergEightNaturalHeads
 its specified central involution. The certificate tests only32 original
 top rows and their commutators with the five original generators. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 2000000
@@ -55,7 +58,7 @@ theorem normal_contains_z (T : Subgroup H) [T.Normal] (hT : T ≠ ⊥) : z ∈ T
   · have hm : ⁅BinaryEightOriginalRowActions.heisenbergRow i, generators j⁆ ∈ T := by
       have hn := Subgroup.Normal.conj_mem (H := T) inferInstance
         (BinaryEightOriginalRowActions.heisenbergRow i)⁻¹ (T.inv_mem hg) (generators j)
-      simpa only [commutatorElement_def, mul_assoc] using T.mul_mem hg hn
+      simpa only [commutatorElement_def, mul_assoc] using! T.mul_mem hg hn
     exact eq_of_pointEq h ▸ hm
 
 end SymmetricSubgroupAsymptotics.BinaryHeisenbergTopCentralCore

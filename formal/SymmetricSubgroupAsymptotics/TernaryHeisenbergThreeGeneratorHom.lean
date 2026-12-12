@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.TernaryCubePowerHom
-import SymmetricSubgroupAsymptotics.CFSGHeisenbergNormalFormHom
-import SymmetricSubgroupAsymptotics.CFSGHeisenbergKernelRigidity
-import Mathlib.Algebra.Field.ZMod
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryCubePowerHom
+public import SymmetricSubgroupAsymptotics.CFSGHeisenbergNormalFormHom
+public import SymmetricSubgroupAsymptotics.CFSGHeisenbergKernelRigidity
+public import Mathlib.Algebra.Field.ZMod
+
+@[expose] public section
 
 /-! Three literal cube-one elements, a central commutator, and its
 nontriviality suffice for an actual injective Heisenberg27 homomorphism.

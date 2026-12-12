@@ -5,6 +5,7 @@ All long identities come from the same imported universal braid certificates.
 No Y spider relation, derived-centre quotient, root faithfulness, whole-group
 generation or model-specific nontriviality is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.E6BraidSystemWordAlgebra
 open InvolutionBraidTrace InvolutionBraidPresentation
@@ -49,14 +50,14 @@ private theorem cube_of_braid {K : Type*} [Group K] (x y : K)
     (h : eval S (u++v++u.reverse++w.reverse)=1) :
     eval S u*eval S v*(eval S u)⁻¹=eval S w := by
   have hh : (eval S u*eval S v*(eval S u)⁻¹)*(eval S w)⁻¹=1 := by
-    simpa only [eval,value_append,value_reverse S.generator S.square,mul_assoc] using h
+    simpa only [eval,value_append,value_reverse S.generator S.square,mul_assoc] using! h
   exact mul_inv_eq_one.mp hh
 
  theorem inverse_conjugation_of_identity (u v w : List (Fin 6))
     (h : eval S (u++v++u.reverse++w)=1) :
     eval S u*eval S v*(eval S u)⁻¹=(eval S w)⁻¹ := by
   have hh : (eval S u*eval S v*(eval S u)⁻¹)*eval S w=1 := by
-    simpa only [eval,value_append,value_reverse S.generator S.square,mul_assoc] using h
+    simpa only [eval,value_append,value_reverse S.generator S.square,mul_assoc] using! h
   exact mul_eq_one_iff_eq_inv.mp hh
 
  theorem guide_conjugation_of_identity (i j : Fin 6)
@@ -64,7 +65,7 @@ private theorem cube_of_braid {K : Type*} [Group K] (x y : K)
     (eval S guideW)⁻¹*S.generator i*eval S guideW=S.generator j := by
   have hs (k : Fin 6) : value S.generator [k]=S.generator k := by simp [value]
   have hh : ((eval S guideW)⁻¹*S.generator i*eval S guideW)*S.generator j=1 := by
-    simpa only [eval,value_append,hs,value_reverse S.generator S.square,mul_assoc] using h
+    simpa only [eval,value_append,hs,value_reverse S.generator S.square,mul_assoc] using! h
   have hj : (S.generator j)⁻¹=S.generator j := inv_eq_of_mul_eq_one_right (S.square j)
   apply mul_inv_eq_one.mp
   rw [hj]
@@ -100,22 +101,22 @@ private theorem conjugation_commute {K : Type*} [Group K] (w x y z : K)
 
  theorem theta_commutes_one : Commute (S.generator 1) (eval S thetaWord) := by
   apply theta_commutes_of_identity S 1 4 rfl
-  simpa only [CFSGYE6FirstConjugationBraidPilot.source_word,eval] using
+  simpa only [CFSGYE6FirstConjugationBraidPilot.source_word,eval] using!
     E6UniversalSelectedWordIdentities.FirstTheta.identity_in_system S
 
  theorem theta_commutes_two : Commute (S.generator 2) (eval S thetaWord) := by
   apply theta_commutes_of_identity S 2 3 rfl
-  simpa only [CFSGYE6SecondConjugationBraidPilot.source_word,eval] using
+  simpa only [CFSGYE6SecondConjugationBraidPilot.source_word,eval] using!
     E6UniversalSelectedWordIdentities.SecondTheta.identity_in_system S
 
  theorem theta_commutes_three : Commute (S.generator 3) (eval S thetaWord) := by
   apply theta_commutes_of_identity S 3 2 rfl
-  simpa only [CFSGYE6ThirdConjugationBraidPilot.source_word,eval] using
+  simpa only [CFSGYE6ThirdConjugationBraidPilot.source_word,eval] using!
     E6UniversalSelectedWordIdentities.ThirdTheta.identity_in_system S
 
  theorem theta_commutes_four : Commute (S.generator 4) (eval S thetaWord) := by
   apply theta_commutes_of_identity S 4 1 rfl
-  simpa only [CFSGYE6FourthConjugationBraidPilot.source_word,eval] using
+  simpa only [CFSGYE6FourthConjugationBraidPilot.source_word,eval] using!
     E6UniversalSelectedWordIdentities.FourthTheta.identity_in_system S
 
  theorem raw_a : a S=S.generator 1*S.generator 2 := eval_pair S 1 2
@@ -154,18 +155,18 @@ private theorem conjugation_commute {K : Type*} [Group K] (w x y z : K)
 
  theorem rotation_a : r S*a S*(r S)⁻¹=b S := by
   apply conjugation_of_identity S rotationWord wordA wordB
-  simpa only [CFSGYE6RotationFirstConjugationBraidPilot.source_word,eval] using
+  simpa only [CFSGYE6RotationFirstConjugationBraidPilot.source_word,eval] using!
     E6UniversalSelectedWordIdentities.RotationFirst.identity_in_system S
 
  theorem rotation_b : r S*b S*(r S)⁻¹=c S := by
   apply conjugation_of_identity S rotationWord wordB wordC
-  simpa only [CFSGYE6RotationSecondConjugationBraidCertificate.source_word,eval] using
+  simpa only [CFSGYE6RotationSecondConjugationBraidCertificate.source_word,eval] using!
     E6UniversalSelectedWordIdentities.RotationSecond.identity_in_system S
 
  theorem r_cube : r S^3=1 := by
   have h := E6UniversalSelectedWordIdentities.RotationCube.identity_in_system S
   rw [CFSGYE6RotationCubeBraidCertificate.source_word] at h
-  simpa only [eval,value_append,pow_succ,pow_zero,mul_one,one_mul,mul_assoc] using h
+  simpa only [eval,value_append,pow_succ,pow_zero,mul_one,one_mul,mul_assoc] using! h
 
  theorem rotation_c : r S*c S*(r S)⁻¹=a S := by
   calc
@@ -185,7 +186,7 @@ private theorem conjugation_commute {K : Type*} [Group K] (w x y z : K)
 
  theorem fourier_first : q S*(a S*(b S)⁻¹)*(q S)⁻¹=r S := by
   have hword : eval S (fourierWord++differenceWord++fourierWord.reverse++rotationWord.reverse)=1 := by
-    simpa only [CFSGYE6FourierFirstConjugationBraidCertificate.source_word,eval] using
+    simpa only [CFSGYE6FourierFirstConjugationBraidCertificate.source_word,eval] using!
       E6UniversalSelectedWordIdentities.FourierFirst.identity_in_system S
   have h := conjugation_of_identity S fourierWord differenceWord rotationWord hword
   rw [difference_description] at h
@@ -195,7 +196,7 @@ private theorem conjugation_commute {K : Type*} [Group K] (w x y z : K)
   have hword : eval S (fourierWord++rotationWord++fourierWord.reverse++differenceWord)=1 := by
     simpa only [CFSGYE6FourierSecondConjugationBraidCertificate.source_word,
       CFSGYE6FourierSecondConjugationBraidCertificate.fourierWord,
-      CFSGYE6FourierSecondConjugationBraidCertificate.differenceWord,fourierWord,differenceWord,eval] using
+      CFSGYE6FourierSecondConjugationBraidCertificate.differenceWord,fourierWord,differenceWord,eval] using!
       E6UniversalSelectedWordIdentities.FourierSecond.identity_in_system S
   have h := inverse_conjugation_of_identity S fourierWord rotationWord differenceWord hword
   rw [difference_description] at h

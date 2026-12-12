@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentCharacteristicLayers
-import Mathlib.Algebra.Group.Action.End
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentCharacteristicLayers
+public import Mathlib.Algebra.Group.Action.End
+
+@[expose] public section
 
 /-! Every actual automorphism of U induces an actual additive automorphism
 of the original field via the intrinsic centre quotient. The coordinate
 intertwining identity retains the original first-coordinate map. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

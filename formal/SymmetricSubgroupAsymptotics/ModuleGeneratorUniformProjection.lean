@@ -5,6 +5,7 @@ The actual acting scalar splits the intersections, so an arbitrary
 submodule need not be presumed to split along an abstract direct sum. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

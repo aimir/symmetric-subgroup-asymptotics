@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryPairAffineChart
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairAffineChart
+
+@[expose] public section
 
 /-! Exact affine commutators of original pair actions.
 
@@ -9,6 +13,7 @@ independent flip coordinates, or identification of the normal subgroup
 with that intersection is assumed.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -52,10 +57,10 @@ theorem affine_commutator_mem_normalSpace (u v : U)
       (F.top.rangeRestrict v) (F.affineTranslation u)+F.affineTranslation v)∈
       (F.normalSpace N).map F.kernelSpace.subtype := by
   have hq : QuotientGroup.mk' N (u*v)=QuotientGroup.mk' N (v*u) := by
-    simpa only [map_mul] using
+    simpa only [map_mul] using!
       (Subgroup.mem_center_iff.mp hu (QuotientGroup.mk' N v)).symm
   have h := F.affineTranslation_sub_mem_normalSpace N (u*v) (v*u) ht hq
-  simpa only [F.affineTranslation_mul] using h
+  simpa only [F.affineTranslation_mul] using! h
 
 /-- For an actual denominator inside the pair kernel, centrality itself
 forces the top images to commute. This is the version applied to the
@@ -70,7 +75,7 @@ theorem affine_commutator_mem_normalSpace_of_le_kernel
       (F.normalSpace N).map F.kernelSpace.subtype := by
   apply F.affine_commutator_mem_normalSpace N u v hu
   have hq : QuotientGroup.mk' N (u*v)=QuotientGroup.mk' N (v*u) := by
-    simpa only [map_mul] using
+    simpa only [map_mul] using!
       (Subgroup.mem_center_iff.mp hu (QuotientGroup.mk' N v)).symm
   exact congrArg (QuotientGroup.lift N F.top hN) hq
 

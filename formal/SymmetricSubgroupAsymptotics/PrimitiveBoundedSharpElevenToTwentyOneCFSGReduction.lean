@@ -12,6 +12,7 @@ degree; prime degrees use their actual cyclic complement. The only
 residuals are an actual affine profile at16 or actual Tits/sporadic factor
 data. No induction, published Tracey/MN, or finite catalogue is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveBoundedSharpElevenToTwentyOneCFSGReduction
 open PrimitiveSocleRawStructure TraceySharpHalfDegreeNumerics
@@ -37,7 +38,7 @@ theorem five_le_sharpFloor_of_band (n : ℕ) (hlo : 11 ≤ n) (hhi : n ≤ 21) :
     nlinarith only [hroot,hthree]
   by_cases hb : n ≤ 16
   · exact TinyPrimeTopSharpFloorNumerics.le_sharpFloor_of_square n 5 4 (by omega)
-      (TinyPrimeTopSharpFloorNumerics.log_le_of_pow n 4 (by omega) (by simpa using hb))
+      (TinyPrimeTopSharpFloorNumerics.log_le_of_pow n 4 (by omega) (by simpa using! hb))
       (by have hh := Nat.pow_le_pow_left (show 12 ≤ n by omega) 2; norm_num at hh ⊢; omega)
   · exact TinyPrimeTopSharpFloorNumerics.le_sharpFloor_of_square n 5 5 (by omega)
       (TinyPrimeTopSharpFloorNumerics.log_le_of_pow n 5 (by omega) (by norm_num; omega))
@@ -51,7 +52,7 @@ private theorem prime_of_prime_power_band (p d n : ℕ) (hp : p.Prime)
     rw [hd0,pow_zero] at heq
     omega
   by_cases hd1 : d = 1
-  · simpa only [heq,hd1,pow_one] using hp
+  · simpa only [heq,hd1,pow_one] using! hp
   have hd2 : 2 ≤ d := by omega
   have hp5 : p < 5 := by
     by_contra hh
@@ -79,7 +80,7 @@ private theorem prime_of_prime_power_band (p d n : ℕ) (hp : p.Prime)
       rw [← heq] at hpow
       omega
     have hd : d = 4 := by omega
-    exact (h16 (by simpa only [hd] using heq)).elim
+    exact (h16 (by simpa only [hd] using! heq)).elim
   · have hdle : d ≤ 2 := by
       by_contra hh
       have hpow : 27 ≤ 3^d := Nat.pow_le_pow_right (by decide : 0 < 3) (show 3 ≤ d by omega)
@@ -125,7 +126,7 @@ theorem genRank_le_sharpFloor_of_pair_family (j : CFSG.Index) (hj : PairFamily j
     have hUcard : U.card ≤ 2 := Finset.card_image_le.trans hcard
     obtain ⟨ell,hell⟩ := exists_leastProperIndex D.Simple
     have hm := hp ell (CFSGReduction.leastProperIndex_of_mulEquiv e ell hell)
-    have horder : ell^2 < Nat.card D.Simple := by simpa only [Nat.card_congr e.toEquiv] using hm.1
+    have horder : ell^2 < Nat.card D.Simple := by simpa only [Nat.card_congr e.toEquiv] using! hm.1
     have houter : SufficientOuterOrderBudget ell (Nat.card (Outer D.Simple)) := by
       rw [CFSGReduction.outer_card_congr e]
       exact hm.2
@@ -144,7 +145,7 @@ theorem genRank_le_sharpFloor_or_actual_residual
       ∃ D : NonaffineData J (Fin n), ∃ j : CFSG.Index,
         RemainingModel j ∧ Nonempty (D.Simple ≃* j.Model) := by
   letI : Nontrivial (Fin n) := Finite.one_lt_card_iff_nontrivial.mp
-    (by simpa only [Nat.card_fin] using (show 1 < n by omega))
+    (by simpa only [Nat.card_fin] using! (show 1 < n by omega))
   letI : MulAction.IsPreprimitive J (Fin n) := hprimitive
   obtain ⟨P⟩ := publishedONanScottStructure J (Fin n)
   cases P with
@@ -157,11 +158,11 @@ theorem genRank_le_sharpFloor_or_actual_residual
       exact Or.inl (hg.trans ((by decide : 2 ≤ 5).trans (five_le_sharpFloor_of_band n hlo hhi)))
   | inl D =>
       rcases PrimitiveSocleNonpairDegreeTwentyFour.pair_family_or_actual_remaining_of_degree_below_twenty_four
-        D hCFSG (by simpa only [Nat.card_fin] using (show n < 24 by omega)) with ⟨j,hj,⟨e⟩⟩ | hm
-      · have hlow : 11 ≤ Nat.card (Fin n) := by simpa only [Nat.card_fin] using hlo
-        have hhigh : Nat.card (Fin n) ≤ 21 := by simpa only [Nat.card_fin] using hhi
+        D hCFSG (by simpa only [Nat.card_fin] using! (show n < 24 by omega)) with ⟨j,hj,⟨e⟩⟩ | hm
+      · have hlow : 11 ≤ Nat.card (Fin n) := by simpa only [Nat.card_fin] using! hlo
+        have hhigh : Nat.card (Fin n) ≤ 21 := by simpa only [Nat.card_fin] using! hhi
         have hg := genRank_le_sharpFloor_of_pair_family D j hj e hlow hhigh
-        exact Or.inl (by simpa only [Nat.card_fin] using hg)
+        exact Or.inl (by simpa only [Nat.card_fin] using! hg)
       · obtain ⟨j,hj,e⟩ := hm
         exact Or.inr (Or.inr ⟨D,j,hj,e⟩)
 

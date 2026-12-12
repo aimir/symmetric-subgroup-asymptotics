@@ -44,8 +44,8 @@ abbrev rho := TernaryMonomialCocycle.linearAction b d h1 hm
     huFull.of_injective (LinearSemidirectActualImageKernelChart.inclusion r K)
       (LinearSemidirectActualImageKernelChart.inclusion_injective r K)
   letI : Group.IsNilpotent (Image r K) := hp.isNilpotent
-  letI : IsSolvable pi.ker := solvable_of_solvable_injective (f := E.equiv.symm.toMonoidHom) E.equiv.symm.injective
-  letI : IsSolvable K := solvable_of_ker_le_range pi.ker.subtype pi
+  letI : Group.IsSolvable pi.ker := solvable_of_solvable_injective (f := E.equiv.symm.toMonoidHom) E.equiv.symm.injective
+  letI : Group.IsSolvable K := solvable_of_ker_le_range pi.ker.subtype pi
     (by rw [Subgroup.range_subtype])
   obtain ⟨a,ha⟩ := hp.exists_card_eq
   have hc : Nat.card (Image r K)∣2^a*3 := by rw [ha]; exact dvd_mul_right _ _

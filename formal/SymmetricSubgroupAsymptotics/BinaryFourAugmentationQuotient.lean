@@ -6,6 +6,7 @@ Its elementary-by-cyclic target has quotient-socle bound two, and the
 proved diagonal normal cover transfers that bound to the original model. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

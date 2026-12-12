@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedQuadraticNondegenerate
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedQuadraticNondegenerate
+
+@[expose] public section
 
 /-! The SAME literal relative-root group acts faithfully and linearly
 on its defining-fixed space over the actual fixed field, preserving
 the bundled quadratic form in all characteristics. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -88,7 +93,7 @@ theorem fixedLinearHom_injective (n : ℕ) (q : CFSG.PrimePower) :
     intro v
     have hv := congrArg
       (fun L : fixedSpace n q ≃ₗ[fixedField q] fixedSpace n q => (L v).val) he
-    dsimp only at hv
+    dsimp -failIfUnchanged only at hv
     rw [fixedLinearHom_apply, fixedLinearHom_apply] at hv
     exact hv
   apply Subtype.ext

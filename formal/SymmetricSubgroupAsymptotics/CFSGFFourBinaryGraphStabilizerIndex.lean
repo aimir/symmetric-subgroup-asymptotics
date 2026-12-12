@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryGraphPointLayers
-import SymmetricSubgroupAsymptotics.BinaryNormalCentralEvaluationIndex
-import SymmetricSubgroupAsymptotics.HeisenbergAbelianProductIsotropy
-import SymmetricSubgroupAsymptotics.CentralLayerOrbitCapacityNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryGraphPointLayers
+public import SymmetricSubgroupAsymptotics.BinaryNormalCentralEvaluationIndex
+public import SymmetricSubgroupAsymptotics.HeisenbergAbelianProductIsotropy
+public import SymmetricSubgroupAsymptotics.CentralLayerOrbitCapacityNumerics
+
+@[expose] public section
 
 /-! The actual graph stabilizer supplies ONE radical intersection, ONE
 central intersection, ONE vector image and ONE join index. No separate
 worst-case indices, full Levi image or split extension are substituted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourBinaryGraphStabilizerIndex
@@ -65,7 +70,7 @@ theorem central_capacity (M : Subgroup (Graph K hK))
     hK (liftedRadical K hK) M (pointLift K hK) (pointLift_injective K hK)
     (pointLift_central K hK) (vectorAction K hK) (vectorAction_polar K hK)
     (pointLift_covariance K hK) (exists_Y_transvection K hK) hM (by decide)
-  simpa only [hK,Fintype.card_fin,point_card K hK] using h
+  simpa only [hK,Fintype.card_fin,point_card K hK] using! h
 
 theorem vector_image_card_le (M : Subgroup (Graph K hK))
     (hM : pointLift K hK (Multiplicative.ofAdd ((0,1) : Point K)) ∉

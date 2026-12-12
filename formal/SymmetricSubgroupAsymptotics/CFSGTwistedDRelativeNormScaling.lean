@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankPairedTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankPairedTorus
+
+@[expose] public section
 
 /-! The actual finite-field norm supplies every nonzero fixed-field
 scale of a positive terminal pole, using literal relative torus words. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

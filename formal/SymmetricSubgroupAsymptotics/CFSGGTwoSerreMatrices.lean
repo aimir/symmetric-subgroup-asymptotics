@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreMatrices
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreMatrices
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! The literal triality-folded D4 matrices, with the pinned G₂ node order.
 Node zero is the sum of the three mutually orthogonal outer D4 roots;

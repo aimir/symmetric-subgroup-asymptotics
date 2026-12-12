@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent
+
+@[expose] public section
 
 /-! The original upper symmetric shears, including each coordinate
 long-root word, belong to the actual defining-characteristic U. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent
 open CFSGSymplecticSerreMatrices CFSGMatrixShearUnits

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateFiniteRootMenu
-import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateFiniteRootMenu
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
+
+@[expose] public section
 
 /-! A literal reflection-stable menu for the pinned E6 integer lattice.
 Negative-simple membership, reflection closure, and both menu sizes are

@@ -1,3 +1,5 @@
+module
+
 /-
 Copyright (c) 2026 Rado Kirov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -7,11 +9,13 @@ Authors: Rado Kirov
 https://github.com/ianklatzco/odd-order-lean/tree/22f7b889b7919c0487057b928079b79baf4f2e00/
 leaneval/finite_group_isSolvable_of_card_eq_prime_pow_mul_prime_pow/Submission.
 Upstream attribution and Apache-2.0 license are retained. -/
-import SymmetricSubgroupAsymptotics.External.Burnside.ClassFunction
-import SymmetricSubgroupAsymptotics.External.Burnside.ClassSum
-import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-import Mathlib.RingTheory.Polynomial.RationalRoot
-import Mathlib.RingTheory.Localization.FractionRing
+public import SymmetricSubgroupAsymptotics.External.Burnside.ClassFunction
+public import SymmetricSubgroupAsymptotics.External.Burnside.ClassSum
+public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
+public import Mathlib.RingTheory.Polynomial.RationalRoot
+public import Mathlib.RingTheory.Localization.FractionRing
+
+@[expose] public section
 
 /-!
 # Arithmetic character theory: the ring of class functions, the character predicate, degrees
@@ -173,7 +177,7 @@ theorem Irr.one_spec [Fintype G] :
 @[simp]
 theorem Irr.one_apply [Fintype G] (g : G) : (Irr.one : Irr G) g = 1 := by
   have h := congrArg (fun φ : ClassFunction G => φ g) Irr.one_spec
-  simpa [Representation.classFunction_apply, Representation.trivial_character] using h
+  simpa [Representation.classFunction_apply, Representation.trivial_character] using! h
 
 end IrrOne
 
@@ -287,7 +291,7 @@ theorem ClassFunction.isChar_moduleCharacter :
         ext g
         have := congrArg (fun φ : ClassFunction G => φ g) hχN
         simpa [Representation.classFunction_apply,
-          MonoidAlgebra.moduleCharacter_eq_ofModule'_character] using this
+          MonoidAlgebra.moduleCharacter_eq_ofModule'_character] using! this
       have hsum : MonoidAlgebra.moduleCharacter G M
           = MonoidAlgebra.moduleCharacter G (↥N) + MonoidAlgebra.moduleCharacter G (↥Q) :=
         ClassFunction.ext fun g => MonoidAlgebra.moduleCharacter_add_of_isCompl hQ g
@@ -361,7 +365,7 @@ theorem Irr.exists_degree (χ : Irr G) : ∃ d : ℕ, 0 < d ∧ χ 1 = d := by
   haveI : Nontrivial (↥N) := IsSimpleModule.nontrivial (MonoidAlgebra ℂ G) (↥N)
   refine ⟨Module.finrank ℂ (↥N), Module.finrank_pos, ?_⟩
   have h1 := congrArg (fun φ : ClassFunction G => φ 1) hχ
-  simpa [MonoidAlgebra.moduleCharacter_one] using h1
+  simpa [MonoidAlgebra.moduleCharacter_one] using! h1
 
 /-- **Sum of squares of degrees**: `∑ χ : Irr G, (χ 1)^2 = |G|`, evaluating the second
 orthogonality relation at `g = h = 1`. -/
@@ -405,7 +409,7 @@ theorem Irr.isIntegral_apply (χ : Irr G) (g : G) : IsIntegral ℤ (χ g) := by
   obtain ⟨m, hm⟩ := Module.End.trace_eq_sum_zeta_pow_mul_natCast hn hpow1 hζ
   have hχg : χ g = trace ℂ (↥N) (MonoidAlgebra.actionEnd (↥N) g) := by
     have := congrArg (fun φ : ClassFunction G => φ g) hχ
-    simpa [MonoidAlgebra.moduleCharacter_apply] using this
+    simpa [MonoidAlgebra.moduleCharacter_apply] using! this
   have h1 := hm 1
   simp only [pow_one] at h1
   rw [hχg, h1]
@@ -414,7 +418,7 @@ theorem Irr.isIntegral_apply (χ : Irr G) (g : G) : IsIntegral ℤ (χ g) := by
       Polynomial.monic_X_pow_sub_C 1 hn, ?_⟩
     simp [hζ.pow_eq_one]
   have hnat (n : ℕ) : IsIntegral ℤ (n : ℂ) := by
-    simpa using (isIntegral_algebraMap (R := ℤ) (A := ℂ) (x := (n : ℤ)))
+    simpa using! (isIntegral_algebraMap (R := ℤ) (A := ℂ) (x := (n : ℤ)))
   exact IsIntegral.sum _ fun j _ => IsIntegral.mul (hζI.pow j) (hnat _)
 
 end IsIntegralApply
@@ -599,7 +603,7 @@ theorem Irr.omega_eq (χ : Irr G) (c : ConjClasses G) :
     rw [MonoidAlgebra.trace_centralAction_classSum]
     refine Finset.sum_congr rfl fun x _ => ?_
     have hthis := congrArg (fun φ : ClassFunction G => φ x) hχ
-    simpa using hthis.symm
+    simpa using! hthis.symm
   have hconst : ∀ x ∈ Finset.univ.filter (· ∈ c.carrier), χ x = χ c.out := by
     intro x hx
     rw [Finset.mem_filter] at hx
@@ -615,7 +619,7 @@ theorem Irr.omega_eq (χ : Irr G) (c : ConjClasses G) :
     rw [Finset.sum_congr rfl hconst, Finset.sum_const, hcard, nsmul_eq_mul]
   have hχ1 : χ 1 = (Module.finrank ℂ N : ℂ) := by
     have hthis := congrArg (fun φ : ClassFunction G => φ 1) hχ
-    simpa [MonoidAlgebra.moduleCharacter_one] using hthis
+    simpa [MonoidAlgebra.moduleCharacter_one] using! hthis
   have hkey : (MonoidAlgebra.centralScalarHom N
       ⟨MonoidAlgebra.classSum G c, MonoidAlgebra.classSum_mem_center c⟩) * χ 1
       = (Nat.card c.carrier : ℂ) * χ c.out := by
@@ -759,7 +763,7 @@ theorem Irr.exists_degree_dvd_card (χ : Irr G) :
     rw [if_pos rfl, ClassFunction.cfInner_def] at h
     have hGne : (Fintype.card G : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
     have h2 := congrArg (fun x => (Fintype.card G : ℂ) * x) h
-    simpa [mul_inv_cancel_left₀ hGne] using h2
+    simpa [mul_inv_cancel_left₀ hGne] using! h2
   -- group the sum over `G` by conjugacy classes
   have hpartition : ∑ g : G, χ g * starRingEnd ℂ (χ g)
       = ∑ c : ConjClasses G, (Nat.card c.carrier : ℂ) * (χ c.out * starRingEnd ℂ (χ c.out)) := by
@@ -770,7 +774,7 @@ theorem Irr.exists_degree_dvd_card (χ : Irr G) :
         ConjClasses.mk_eq_mk_iff_isConj.mp (ConjClasses.mk g).out_eq
       have heq : χ (ConjClasses.mk g).out = χ g := by
         have hthis := χ.toClassFunction.apply_eq_of_isConj hcout
-        simpa using hthis
+        simpa using! hthis
       rw [heq]
     rw [hstep, ← Finset.sum_fiberwise' (Finset.univ : Finset G) ConjClasses.mk
       (fun c => χ c.out * starRingEnd ℂ (χ c.out))]

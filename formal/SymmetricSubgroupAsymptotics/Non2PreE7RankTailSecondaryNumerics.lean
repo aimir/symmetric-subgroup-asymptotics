@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7RankTailMainNumerics
-import SymmetricSubgroupAsymptotics.Non2PreE7Sns2SecondaryNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7RankTailMainNumerics
+public import SymmetricSubgroupAsymptotics.Non2PreE7Sns2SecondaryNumerics
+
+@[expose] public section
 
 /-!
 # Secondary numerics for the complete rank-tail catalogue
@@ -9,6 +13,7 @@ already-closed ordinary-plus-SNS2 menu and the fixed-width B6 and Y1 menus.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -24,7 +29,7 @@ noncomputable def preE7B6OwnedMenuEquiv (w : ℕ) :
     rintro ⟨k, ⟨U, hk, hsource⟩⟩
     have hko : k = preE7B6OwnerIndex := by
       apply preE7NoPairNoC3EarlierOwnerEquiv.injective
-      simpa only [preE7B6OwnerIndex_family] using hk
+      simpa only [preE7B6OwnerIndex_family] using! hk
     subst k
     rfl
   right_inv := by intro i; apply Subtype.ext; rfl
@@ -38,13 +43,13 @@ noncomputable def preE7Y1OwnedMenuEquiv (w : ℕ) :
     rintro ⟨k, ⟨U, hk, hsource⟩⟩
     have hko : k = preE7Y1OwnerIndex := by
       apply preE7NoPairNoC3EarlierOwnerEquiv.injective
-      simpa only [preE7Y1OwnerIndex_family] using hk
+      simpa only [preE7Y1OwnerIndex_family] using! hk
     subst k
     rfl
   right_inv := by intro i; apply Subtype.ext; rfl
 
 /-- Forget the presentation tags while retaining each literal action once. -/
-private abbrev PreE7RankTailSecondaryBaseIndex (w : ℕ) :=
+abbrev PreE7RankTailSecondaryBaseIndex (w : ℕ) :=
   PreE7NumericalOwnedIndex w ⊕
     (PreE7Sns2OwnedIndex w ⊕ PreE7NumericalTerminalIndex w)
 
@@ -128,13 +133,13 @@ variable (lit : PreE7CharacterLiterature)
   (Residual : PreE7NumericalRankTailResidualData)
 
 /-- The new additive tail carried only by terminal residual rows. -/
-private def rankTailTerminalT (w : ℕ) :
+def rankTailTerminalT (w : ℕ) :
     PreE7NumericalRankTailIndex w → ℕ → ℝ
   | .terminal t => (Residual w t).T
   | _ => 0
 
 /-- Its slope; nonterminal entries are zero rows. -/
-private def rankTailTerminalTheta (w : ℕ) :
+def rankTailTerminalTheta (w : ℕ) :
     PreE7NumericalRankTailIndex w → ℝ
   | .terminal t => (Residual w t).theta
   | _ => 0
@@ -332,7 +337,7 @@ private theorem preE7RankTail_exceptionalTotal_split (n : ℕ) :
       exact preE7RankTail_exceptionalWidthSum_split lit Residual (n - w) w
     _ = _ := by simp only [Finset.sum_add_distrib]
 
-private theorem preE7RankTail_secondary_split (n : ℕ) :
+theorem preE7RankTail_secondary_split (n : ℕ) :
     growingQuotientSecondaryError 3 (preE7NumericalRankTailT lit Residual)
         (preE7NumericalRankTailX lit Residual) preE7NumericalRankTailA
         (preE7NumericalRankTailTheta Residual) n =
@@ -396,7 +401,7 @@ private theorem rankTailTerminalT_le_D :
   | b6 | y1 | sns2 => exact le_rfl
   | terminal t => exact (Residual w t).T_le_D b
 
-private theorem rankTailTerminalT_nonneg :
+theorem rankTailTerminalT_nonneg :
     ∀ w (j : PreE7NumericalRankTailIndex w) b,
       0 ≤ rankTailTerminalT Residual w j b := by
   intro w j b
@@ -419,7 +424,7 @@ private theorem growingMenuMassBound_mono
     div_le_div_of_nonneg_right (hT w i (n - w)) (hA w i).le)).trans
       (hn w hw)
 
-private theorem rankTailTerminal_menu
+theorem rankTailTerminal_menu
     (hLMM : LucchiniMenegazzoMorigiTransitiveCountInput) :
     GrowingMenuMassBound 3 (rankTailTerminalT Residual)
       preE7NumericalRankTailA :=
@@ -427,7 +432,7 @@ private theorem rankTailTerminal_menu
     preE7NumericalRankTailA_pos
     (preE7NumericalRankTail_mainMenu Residual hLMM)
 
-private theorem rankTailTerminal_gap :
+theorem rankTailTerminal_gap :
     ∀ w (j : PreE7NumericalRankTailIndex w),
       rankTailTerminalTheta Residual w j ≤
         (halfDegree w : ℝ) / 4 - preE7CharacterRho * w / 4 := by
@@ -438,7 +443,7 @@ private theorem rankTailTerminal_gap :
   cases j with
   | terminal t => exact (Residual w t).parameters.tail_gap
   | ordinary | b6 | y1 | sns2 =>
-      simpa only [rankTailTerminalTheta] using hzero
+      simpa only [rankTailTerminalTheta] using! hzero
 
 /-- The complete ordinary/B6/Y1/SNS2 secondary contribution, together with
 the additive tail of every terminal residual row, is exponentially
@@ -484,7 +489,7 @@ noncomputable def preE7NumericalRankTail_secondary
     Eterminal
   exact OrdinaryFrontierClosure.ExponentialForwardEstimate.of_le E 0
     (fun n _ => by
-      simpa only [terminalColdError] using
+      simpa only [terminalColdError] using!
         le_of_eq (preE7RankTail_secondary_split lit Residual n))
 
 end Non2UnipotentPrefixFiniteMenu

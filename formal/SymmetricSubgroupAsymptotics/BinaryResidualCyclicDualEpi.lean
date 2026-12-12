@@ -24,6 +24,7 @@ all quotient actions are recovered from the one literal restriction label.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -59,7 +60,7 @@ theorem terminalTwoResidual_eq_of_ternary_normal_binary_quotient
       rw [← hPbot]
       exact himage
     apply (QuotientGroup.eq_one_iff v).mp
-    simpa using himageBot
+    simpa using! himageBot
 
 /-- An epimorphism carries the literal binary residual onto the target
 binary residual.  This is the `O^2` analogue of `map_derivedSeries_eq`.
@@ -93,7 +94,7 @@ theorem map_terminalTwoResidual_eq [Finite J] [Finite Q]
       apply (QuotientGroup.eq_one_iff (phi j ^ (2 ^ k))).mpr
       have hjF : j ^ (2 ^ k) ∈ F := by
         apply (QuotientGroup.eq_one_iff (j ^ (2 ^ k))).mp
-        simpa only [map_pow] using hk
+        simpa only [map_pow] using! hk
       exact ⟨j ^ (2 ^ k), hjF, map_pow phi j (2 ^ k)⟩
     exact terminalTwoResidual_le Q W hquot
 
@@ -132,9 +133,9 @@ theorem normal_image_le_inf_residual_map [Finite J] [Finite Q]
     change (w : Q) ^ (2 ^ k) ∈ L
     have hjF : j ^ (2 ^ k) ∈ F := by
       apply (QuotientGroup.eq_one_iff (j ^ (2 ^ k))).mp
-      simpa only [map_pow] using hk
+      simpa only [map_pow] using! hk
     refine ⟨j ^ (2 ^ k), ⟨K.pow_mem hjK _, hjF⟩, ?_⟩
-    simpa only [map_pow] using congrArg (fun y : Q => y ^ (2 ^ k)) hjw
+    simpa only [map_pow] using! congrArg (fun y : Q => y ^ (2 ^ k)) hjw
   have htop2 : IsPGroup 2 (⊤ : Subgroup (W ⧸ L')) :=
     hquot2.to_subgroup ⊤
   have htop3 : IsPGroup 3 (⊤ : Subgroup (W ⧸ L')) :=
@@ -147,7 +148,7 @@ theorem normal_image_le_inf_residual_map [Finite J] [Finite Q]
   have hwbot : QuotientGroup.mk' L' w ∈ (⊥ : Subgroup (W ⧸ L')) := by
     rw [← htopbot]
     exact Subgroup.mem_top _
-  have hw1 : QuotientGroup.mk' L' w = 1 := by simpa using hwbot
+  have hw1 : QuotientGroup.mk' L' w = 1 := by simpa using! hwbot
   have hwL' : w ∈ L' := (QuotientGroup.eq_one_iff w).mp hw1
   exact hwL'
 

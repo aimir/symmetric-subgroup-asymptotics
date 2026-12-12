@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2NaturalFaithfulness
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2NaturalFaithfulness
+
+@[expose] public section
 
 /-! An actual homomorphism from natural elementary matrices back to the
 original adjoint A2 group. Its construction uses the proven injective

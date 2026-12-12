@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveUnipotentSeparation
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexJointKernel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveUnipotentSeparation
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexJointKernel
+
+@[expose] public section
 
 /-! Projective commutation of two ACTUAL central-root elements reflects
 to natural commutation in all characteristics. The two rank-one roots

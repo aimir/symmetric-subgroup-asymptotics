@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.SignedPermutationWordPointEvaluation
 encode the corresponding typed maps. Induction retains a typed shadow at
 every intermediate state. No range invariant or capacity is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.SignedPermutationWordPointEncoding
 open SignedPermutationWordPointEvaluation
 

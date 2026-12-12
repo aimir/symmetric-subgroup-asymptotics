@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleNegativeCoordinateFamily
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylRawWords
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOppositeGenerationAssembly
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleNegativeCoordinateFamily
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylRawWords
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOppositeGenerationAssembly
+
+@[expose] public section
 
 /-! The actual middle fixed subgroup is carried into the actual negative
 preimage by the fixed middle Weyl element. This bounded statement uses
 no membership of that Weyl element in the unipotent-generated subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleNegativeFamily

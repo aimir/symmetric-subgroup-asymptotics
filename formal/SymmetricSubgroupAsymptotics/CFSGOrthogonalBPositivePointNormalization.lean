@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPositiveLinearLift
-import SymmetricSubgroupAsymptotics.CFSGPolarSubspacePoints
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPositiveLinearLift
+public import SymmetricSubgroupAsymptotics.CFSGPolarSubspacePoints
+
+@[expose] public section
 
 /-! The inverse of the literal special-isometry extension normalizes
 an actual positive-space projective representative. Every SAME original
 positive singular point is then fixed, while the opposite negative
 space remains preserved. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

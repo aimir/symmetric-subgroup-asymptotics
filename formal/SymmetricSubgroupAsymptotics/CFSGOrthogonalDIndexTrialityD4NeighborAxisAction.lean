@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4LocalDirectionIndex
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingPullbackAxisAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4LocalDirectionIndex
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingPullbackAxisAction
+
+@[expose] public section
 
 /-! The ACTUAL original root-plane stabilizer sends whole original
 neighbour-axis fibres according to its constructed direction hom. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

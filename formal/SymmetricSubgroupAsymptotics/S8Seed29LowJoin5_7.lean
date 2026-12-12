@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.S8Seed29LowModels
 /-! One exact low join above original8T29:models5 and7 give model1.
 Both inclusions follow from ordinary words in actual permutations. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.S8Seed29LowJoin5_7
 open S8Seed29LeftCosets

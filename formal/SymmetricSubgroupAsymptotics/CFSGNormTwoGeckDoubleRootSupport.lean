@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLatticeDegree
-import SymmetricSubgroupAsymptotics.CFSGNormTwoPairingBounds
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckColumns
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLatticeDegree
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoPairingBounds
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckColumns
+
+@[expose] public section
 
 /-! Degree twice a norm-two root has just ONE possible matrix position
 in the actual Geck Cartan/root basis: v_-a maps to v_a. Unlike ordinary
@@ -30,7 +34,7 @@ theorem double_root_weight_pair (a : Roots A) (x y : b.support⊕Roots A)
       change (0 : n→ℤ)=0+(2:ℤ) • a.val at he
       have hz : (2:ℤ) • a.val=0 := by simpa only [zero_add] using he.symm
       have hh := congrArg (fun v : n→ℤ=>integerPairing A v v) hz
-      dsimp only at hh
+      try dsimp only at hh
       rw [htwo] at hh
       norm_num at hh
     | inr k=>

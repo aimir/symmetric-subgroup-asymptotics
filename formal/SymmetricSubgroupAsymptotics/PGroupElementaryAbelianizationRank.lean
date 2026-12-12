@@ -8,6 +8,9 @@ after the actual square-carry obstruction has ruled out higher cyclic
 factors; no elementary-abelianization hypothesis is silently inserted in
 an order bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped commutatorElement
 

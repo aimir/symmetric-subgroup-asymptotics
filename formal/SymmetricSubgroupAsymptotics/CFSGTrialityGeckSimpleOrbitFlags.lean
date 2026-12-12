@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNonnegativeHeightFlag
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixTriangularDegree
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckNormalizerEnvelope
-import SymmetricSubgroupAsymptotics.CFSGTrialityRelativeWordLanguage
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWordLatticeSupport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNonnegativeHeightFlag
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixTriangularDegree
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckNormalizerEnvelope
+public import SymmetricSubgroupAsymptotics.CFSGTrialityRelativeWordLanguage
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWordLatticeSupport
+
+@[expose] public section
 
 /-! Two integral weak flags distinguish the actual outer-three and
 middle-singleton triality Weyl words. This is a flag certificate for
 the relative rank-two minimal-overgroup route, not a BN-pair premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix
@@ -31,7 +36,7 @@ def orbitWord (a : Bool) : List (Fin 4) := if a then [1] else [0,2,3]
 theorem orbitWord_eq_expand (a : Bool) : orbitWord a = expandRelative [a] := by
   cases a <;> rfl
 
-private abbrev coordinate (i : Fin 4) : (Fin 4 → ℤ) →ₗ[ℤ] ℤ := LinearMap.proj i
+abbrev coordinate (i : Fin 4) : (Fin 4 → ℤ) →ₗ[ℤ] ℤ := LinearMap.proj i
 
 def orbitHeight (a : Bool) : (Fin 4 → ℤ) →ₗ[ℤ] ℤ :=
   if a then coordinate 0 + coordinate 2 + coordinate 3 else coordinate 1
@@ -103,7 +108,7 @@ theorem other_simple_weyl_not_mem_orbitFlag (K : Type) [Field K]
         (wordUnit A hs hp Base Index K (orbitWord b) : Matrix GeckIndex GeckIndex K)
         (fun j => -orbitHeight a (latticeWeight A hs hp Base j)) from by
           rw [hweight]
-          simpa only [word_eq_canonicalWord] using hflag)
+          simpa only [word_eq_canonicalWord] using! hflag)
       (Sum.inr (Index (testCoordinate b) : Roots A))
   change orbitHeight a (Index (testCoordinate b) : Roots A).val ≤
     orbitHeight a (linearAction (orbitWord b) (Index (testCoordinate b) : Roots A).val) at hh

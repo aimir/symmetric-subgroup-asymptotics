@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalMiddleFieldAction
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalSignedEndFields
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalMiddleFieldAction
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalSignedEndFields
+
+@[expose] public section
 
 /-! The actual original middle commutator couples the two end A2 fields.
 Its coefficient-one second factor gives field agreement at a=1, also
 in characteristic two. All signed native charts share one field map. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical commutatorElement

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarHermitianMap
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarHermitianMap
+
+@[expose] public section
 
 /-! The explicit inverse Hermitian coefficient map. Every Hermitian
 matrix gives genuine signed central diagonal parameters and an arbitrary
 quadratic-field off-diagonal parameter. This completes an actual additive
 equivalence, rather than assuming surjectivity or a form identification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

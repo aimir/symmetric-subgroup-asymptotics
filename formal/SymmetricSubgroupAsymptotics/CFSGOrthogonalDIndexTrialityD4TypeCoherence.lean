@@ -1,11 +1,16 @@
-import Mathlib.Logic.Relation
-import Mathlib.Logic.Equiv.Basic
+module
+
+public import Mathlib.Logic.Relation
+public import Mathlib.Logic.Equiv.Basic
+
+@[expose] public section
 
 /-! Once the SAME global objects of every type pass through an edge,
 local type permutations agree along that edge and hence throughout a
 connected graph. This generic step is independent of any building or
 classification claim; the actual incidence witnesses must be supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4TypeCoherence
 variable {V C T : Type*} (R : V → V → Prop) (I : V → C → Prop)
   (color : C → T) (f : C → C) (sigma : V → Equiv.Perm T)

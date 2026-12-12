@@ -1,12 +1,17 @@
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Uniform polynomial budgets for an odd-affine local degree in the
 binary window [2^k,2^(k+1)), k>=7. The faithful affine order has real
 logarithm at most (2/3)(k+1)(k+2). Both scalar regimes are paid by
 induction, with no enumeration of prime characteristics or top degrees. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.OddAffineTameOrderTailNumerics
 
 theorem small_log_budget (k : ℕ) (hk : 7 ≤ k) :

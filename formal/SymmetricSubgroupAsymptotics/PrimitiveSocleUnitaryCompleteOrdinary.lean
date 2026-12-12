@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryBoundedOrdinaryProfiles
-import SymmetricSubgroupAsymptotics.PrimitiveSocleUnitaryOneFactorOrdinaryTail
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryBoundedOrdinaryProfiles
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleUnitaryOneFactorOrdinaryTail
+
+@[expose] public section
 
 /-! Every original unitary one-factor primitive ordinary degree. The
 bounded range uses actual field-power index, Frattini/Sylow heads and
 outer multiplicity; the large range uses the proved original Sylow tail.
 No model callback, global permutation bound or induction is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleUnitaryCompleteOrdinary
 open PrimitiveSocleRawStructure

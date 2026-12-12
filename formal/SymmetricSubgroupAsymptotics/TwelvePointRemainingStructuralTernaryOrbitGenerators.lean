@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.TernaryMonomialOrbitUniform
 Transitivity of the actual signed monomial complement makes the full
 four-coordinate module cyclic; no uniform scalar character is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical MonoidAlgebra BigOperators
 namespace SymmetricSubgroupAsymptotics.TwelvePointRemainingStructuralTernaryOrbitGenerators
@@ -35,7 +36,7 @@ theorem generatedBy_orbitCover {n : ℕ} (representative : Fin n → X)
     have hm := S.toSubmodule.smul_mem ((d g (b g (representative j)))⁻¹) hg
     simpa only [mul_one, ← Pi.single_smul, smul_eq_mul,
       inv_mul_cancel₀ (TernaryMonomialOrbitUniform.coefficient_ne_zero b d hone hmul
-        g (b g (representative j)))] using hm
+        g (b g (representative j)))] using! hm
   have hall (v : X → ZMod 3) : v ∈ S := by
     have hdecomp : (∑ i, v i • (Pi.single i 1 : X → ZMod 3)) = v := by
       calc

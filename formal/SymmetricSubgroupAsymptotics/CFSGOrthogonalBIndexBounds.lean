@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexSquare
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexSquare
+
+@[expose] public section
 
 /-! Exact lower, upper and squared least-index consequences for original
 odd B models. This file makes no claim about their outer automorphisms. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
@@ -17,7 +22,7 @@ theorem typeB_odd_order_le_leastProperIndex (r : ℕ) (hr : 3 ≤ r) (q : CFSG.P
     e.symm.isSimpleGroup
   obtain ⟨H, hH, hi⟩ := (leastProperIndex_of_mulEquiv e ell hell).1
   have h := CFSGOrthogonalBIndexRootSubgroup.field_card_le_proper_index q.Field h2 s H hH
-  simpa only [q.card_field, hi] using h
+  simpa only [q.card_field, hi] using! h
 
 theorem typeB_odd_leastProperIndex_mul_field_sub_one (r : ℕ) (hr : 3 ≤ r) (q : CFSG.PrimePower)
     (h2 : (2 : q.Field) ≠ 0) [IsSimpleGroup (CFSG.Models.B r q)]
@@ -27,7 +32,7 @@ theorem typeB_odd_leastProperIndex_mul_field_sub_one (r : ℕ) (hr : 3 ≤ r) (q
   let e := serreProjectiveEquivElementaryProjective q.Field (s + 2) h2
   have h := CFSGOrthogonalBIndexNaturalPoints.elementary_leastProperIndex_mul_field_sub_one
     q.Field h2 s ell (leastProperIndex_of_mulEquiv e ell hell)
-  simpa only [q.card_field] using h
+  simpa only [q.card_field] using! h
 
 theorem typeB_odd_leastProperIndex_bounds (r : ℕ) (hr : 3 ≤ r) (q : CFSG.PrimePower)
     (h2 : (2 : q.Field) ≠ 0) [IsSimpleGroup (CFSG.Models.B r q)]

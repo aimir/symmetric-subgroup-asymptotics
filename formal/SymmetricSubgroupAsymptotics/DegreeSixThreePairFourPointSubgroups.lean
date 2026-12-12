@@ -12,6 +12,9 @@ classification input is used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 open Subgroup MulAction
@@ -45,7 +48,7 @@ def subgroupSixEquiv (H : Subgroup (Equiv.Perm (Fin 4)))
     rw [orderOf_injective H.subtype H.subtype_injective g]
     exact hg
   have hgpow : (g : Equiv.Perm (Fin 4)) ^ 3 = 1 := by
-    simpa only [hgperm] using pow_orderOf_eq_one (g : Equiv.Perm (Fin 4))
+    simpa only [hgperm] using! pow_orderOf_eq_one (g : Equiv.Perm (Fin 4))
   have hgne : (g : Equiv.Perm (Fin 4)) ≠ 1 := by
     intro hz
     rw [hz, orderOf_one] at hgperm
@@ -58,14 +61,14 @@ def subgroupSixEquiv (H : Subgroup (Equiv.Perm (Fin 4)))
   have hfix : ∀ h : H, (h : Equiv.Perm (Fin 4)) p = p := by
     intro h
     have hc : h⁻¹ * g * h ∈ C := by
-      simpa only [inv_inv] using
+      simpa only [inv_inv] using!
         Subgroup.Normal.conj_mem (H := C) inferInstance g
           (Subgroup.mem_zpowers g) h⁻¹
     have hcfix : (h⁻¹ * g * h) • p = p := hCstab hc
     have hh := congrArg (fun x : Fin 4 => h • x) hcfix
     have hgfix : (g : Equiv.Perm (Fin 4)) ((h : Equiv.Perm (Fin 4)) p) =
         (h : Equiv.Perm (Fin 4)) p := by
-      simpa [smul_smul, mul_assoc] using hh
+      simpa [smul_smul, mul_assoc] using! hh
     exact (hp _).mp hgfix
   let s : Finset (Fin 4) := {p}ᶜ
   have hs : s.card = 3 := by
@@ -106,7 +109,7 @@ factor in its order. -/
 def subgroupModel (J : Subgroup (Equiv.Perm (Fin 4)))
     (hthree : 3 ∣ Nat.card J) : Model J := Classical.choice <| by
   have hdiv : Nat.card J ∣ 24 := by
-    simpa only [card_symmetric_four] using Subgroup.card_subgroup_dvd_card J
+    simpa only [card_symmetric_four] using! Subgroup.card_subgroup_dvd_card J
   have hle : Nat.card J ≤ 24 := Nat.le_of_dvd (by decide) hdiv
   rcases small_order_cases ⟨Nat.card J, by omega⟩ hthree hdiv with h | h | h | h
   · letI : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩

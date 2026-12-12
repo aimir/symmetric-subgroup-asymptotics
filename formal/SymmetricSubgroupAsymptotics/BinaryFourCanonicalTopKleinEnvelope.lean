@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.BinaryFourCanonicalLocalMiddleInclusion
 Its conjugation law includes the actual odd reflection. This is an exact
 map on the literal Klein kernel, not a dimension-only replacement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryFourCanonicalTopKleinEnvelope
 open BinaryFourBlockAugmentation BinaryFourSymmetricBlockActions

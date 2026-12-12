@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.GrowingMenuMassEntryCertificate
-import SymmetricSubgroupAsymptotics.BinaryMixtureAbsorption
+module
+
+public import SymmetricSubgroupAsymptotics.GrowingMenuMassEntryCertificate
+public import SymmetricSubgroupAsymptotics.BinaryMixtureAbsorption
+
+@[expose] public section
 
 /-!
 # Growing menu mass from a linear/log-squared entry envelope
@@ -14,6 +18,7 @@ subquadratic width-index count, is a `GrowingMenuMassBound`.  The constants
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -40,7 +45,7 @@ private theorem eventually_const_le_two_rpow
   have hnpos : (0 : ℝ) < n := by
     exact_mod_cast (show 0 < n by omega)
   have hexp' : (2 : ℝ) ^ (-gamma * n) ≤ 1 / (n : ℝ) := by
-    simpa using hexp
+    simpa using! hexp
   have hKn : K ≤ (n : ℝ) :=
     (Nat.le_ceil K).trans
       (by exact_mod_cast (le_max_right 1 ⌈K⌉₊).trans hn)
@@ -109,7 +114,7 @@ theorem growingMenuMassBound_of_linearLogSquared
   have hsquare' :
       (Real.sqrt C * Real.log ((n : ℝ) + 2)) ^ 2 ≤
         delta ^ 2 * (Real.sqrt (n : ℝ)) ^ 2 := by
-    simpa [mul_pow] using hsquare
+    simpa [mul_pow] using! hsquare
   have hsqrtC : (Real.sqrt C) ^ 2 = C := Real.sq_sqrt hC
   have hsqrtN : (Real.sqrt (n : ℝ)) ^ 2 = n := Real.sq_sqrt (by positivity)
   have hdeltaSq : delta ^ 2 = gamma / 4 := by
@@ -117,7 +122,7 @@ theorem growingMenuMassBound_of_linearLogSquared
     rw [Real.sq_sqrt hquarter.le]
   rw [mul_pow, hsqrtC, hdeltaSq, hsqrtN] at hsquare'
   have hlogsq : C * Real.log ((n : ℝ) + 2) ^ 2 ≤ gamma / 4 * n := by
-    simpa only [mul_assoc] using hsquare'
+    simpa only [mul_assoc] using! hsquare'
   have hlogwidth :
       C * (w : ℝ) * Real.log ((n : ℝ) + 2) ^ 2 ≤
         gamma / 4 * w * n := by

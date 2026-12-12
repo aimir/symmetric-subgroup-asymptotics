@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexForm
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexDeterminant
-import Mathlib.LinearAlgebra.Matrix.BilinearForm
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexForm
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexDeterminant
+public import Mathlib.LinearAlgebra.Matrix.BilinearForm
+
+@[expose] public section
 
 /-! Literal determinant-one isometries of the original B Gram matrix.
 The elementary subgroup is included by its checked actual root words. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

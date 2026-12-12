@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeFourZeroCoreResidualAss
 fixed published catalogue and the checked original local head bounds. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

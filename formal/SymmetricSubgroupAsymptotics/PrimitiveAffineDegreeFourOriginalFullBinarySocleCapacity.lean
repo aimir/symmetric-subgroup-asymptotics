@@ -81,7 +81,7 @@ theorem originalFullBinarySocle_generated_le_two
         let y := (canonicalEnvelopeAt hp gamma).asModuleEquiv (j x)
         y.1 0 = 0 ∧ y.1 1 = 0 ∧ y.2.1 = 0 := by
     simpa only [original_envelope_scalar_compatibility,
-      BinaryFourCanonicalTopScalarEnvelope.Support] using
+      BinaryFourCanonicalTopScalarEnvelope.Support] using!
       (originalBinaryTopModuleMap (block := block) (P := P) (C := C) hr hD N)
   obtain ⟨S⟩ := hS
   obtain ⟨j, hj, hs⟩ := hTop
@@ -125,7 +125,7 @@ theorem originalFullBinarySocle_generated_le_two
         (∀ x, ((canonicalEnvelopeAt hp
           (SemidirectProduct.inl.comp gamma)).asModuleEquiv (j x)).1 2 = 0) := by
     simpa only [original_envelope_scalar_compatibility,
-      BinaryFourCanonicalTopScalarEnvelope.Support] using
+      BinaryFourCanonicalTopScalarEnvelope.Support] using!
       (originalBinaryTopModuleMap (block := block) (P := P) (C := C) hr hD N)
   obtain ⟨S⟩ := hS
   obtain ⟨j, hj, hs, hz⟩ := hTop

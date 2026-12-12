@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUpperShearForm
-import Mathlib.Data.Matrix.Basis
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUpperShearForm
+public import Mathlib.Data.Matrix.Basis
+
+@[expose] public section
 
 /-! Actual chain-root commutation on the unchanged B upper shear is
 the alternating congruence equation E_ij B + B E_ji = 0. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotent
 open CFSGOrthogonalBSerreMatrices
 variable {K : Type} [Field K]
@@ -29,7 +34,7 @@ theorem upperShear_chain_commutation (n : ℕ) (B : Matrix (Fin n) (Fin n) K)
     zero_mul, mul_zero, zero_add, add_zero] at he
   simp [Matrix.fromBlocks_multiply] at he
   have he' : -(B * Matrix.single j i 1) = Matrix.single i j 1 * B := by
-    simpa only [mul_neg] using he
+    simpa only [mul_neg] using! he
   rw [← he', neg_add_cancel]
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotent

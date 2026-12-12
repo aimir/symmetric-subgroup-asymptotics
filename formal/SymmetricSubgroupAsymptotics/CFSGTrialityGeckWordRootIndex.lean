@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionParameterRanges
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateExactHeightLayer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionParameterRanges
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateExactHeightLayer
+
+@[expose] public section
 
 /-! All actual positive D4 roots indexed by the literal word parameters
 of the fixed sections. The only reindexing is the proved cycle in the
 top short triple. Exact-height restriction is an actual equivalence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

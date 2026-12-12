@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.PrimeRelativeCharacters
 has order dividing six. Its ambient binary relative head is at most one.
 Only Lagrange arithmetic and the checked S3 normal trichotomy are used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.DihedralTwelveProperNormalHead
 local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
@@ -42,7 +43,7 @@ theorem relative_head_le_one {B : Type} [Group B] [Finite B]
     (hB : Nat.card B=12) (hker : Nat.card beta.ker=2)
     (M : Subgroup B) [M.Normal] (hne : M≠⊤) :
     Module.finrank (ZMod 2) (primeRelativeCharacters 2 M)≤1 := by
-  have hd := (primeCharacters_pow_finrank_dvd_card 2 M).trans
+  have hd := (primeCharacters_pow_finrank_dvd_card' 2 M).trans
     (card_dvd_six beta hbeta hB hker M hne)
   have hdim : Module.finrank (ZMod 2) (PrimeCharacters 2 M)≤1 := by
     by_contra hn

@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4SimpleOrbitSupport
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateZeroFunctionalSupport
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCanonicalSimpleRootLine
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortComplementFactor
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionHeightMembership
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4SimpleOrbitSupport
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateZeroFunctionalSupport
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCanonicalSimpleRootLine
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortComplementFactor
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionHeightMembership
+
+@[expose] public section
 
 /-! The actual zero-functional positive subgroup is exactly the three
 orthogonal outer-root product group or the middle simple root group.
@@ -41,12 +45,12 @@ theorem simple_mem_orbitRootGroup (K : Type) [Field K] (a : Bool)
     (i : Fin 4) (hi : i ∈ orbitWord a) (t : K) :
     canonicalRoot rawData K false i t ∈ orbitRootGroup K a := by
   cases a
-  · have he : i = 0 ∨ i = 2 ∨ i = 3 := by simpa [orbitWord] using hi
+  · have he : i = 0 ∨ i = 2 ∨ i = 3 := by simpa [orbitWord] using! hi
     rcases he with rfl | rfl | rfl
     · exact outer_root_mem K 0 t
     · exact outer_root_mem K 1 t
     · exact outer_root_mem K 2 t
-  · have he : i = 1 := by simpa [orbitWord] using hi
+  · have he : i = 1 := by simpa [orbitWord] using! hi
     subst i
     exact ⟨t,rfl⟩
 

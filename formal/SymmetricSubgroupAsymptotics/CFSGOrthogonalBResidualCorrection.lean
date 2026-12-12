@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHyperbolicTransverseCorrection
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootProductOrthogonality
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailLinearExtension
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHyperbolicTransverseCorrection
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootProductOrthogonality
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailLinearExtension
+
+@[expose] public section
 
 /-! The literal twice-tail is corrected into the orthogonal complement
 of a second plane companion. Its original coordinates give a left
 inverse and preserve the exact original residual Gram norm. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBResidualCorrection

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckIntermediateOvergroup
-import SymmetricSubgroupAsymptotics.CFSGE6GeckSimpleOrbitFlags
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckIntermediateOvergroup
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckSimpleOrbitFlags
+
+@[expose] public section
 
 /-! The four actual folded rank-one overgroups are exactly the minimal
 strict overgroups of the intrinsic upper normalizer, in every group
 J<=L<=P. Integral flags rule out every other simple Weyl representative;
 actual overgroup extraction proves minimality without a BN-pair premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -51,7 +56,7 @@ theorem simpleParabolic_le_intermediate (K : Type) [Field K] (sigma : K≃+*K)
   apply (Subgroup.closure_le _).mpr
   apply Set.singleton_subset_iff.mpr
   apply hJL
-  simpa only [word_eq_canonicalWord,expandRelative,List.append_nil] using
+  simpa only [word_eq_canonicalWord,expandRelative,List.append_nil] using!
     relativeWord_mem_generated K sigma [a]
 
 theorem simpleParabolic_minimal (K : Type) [Field K] [Finite K] (sigma : K≃+*K)

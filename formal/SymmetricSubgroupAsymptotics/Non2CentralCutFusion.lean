@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2CentralCutNumerics
-import SymmetricSubgroupAsymptotics.OriginalCentralCutFusion
+module
+
+public import SymmetricSubgroupAsymptotics.Non2CentralCutNumerics
+public import SymmetricSubgroupAsymptotics.OriginalCentralCutFusion
+
+@[expose] public section
 
 /-!
 # Installing retained section capacity in the central-prefix certificate
@@ -12,6 +16,7 @@ fusion.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped MonoidAlgebra
 

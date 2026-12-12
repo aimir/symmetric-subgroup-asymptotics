@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.OriginalAffineSharpMultiplicityCost
-import SymmetricSubgroupAsymptotics.OriginalAffineTameUniformCost
-import SymmetricSubgroupAsymptotics.AffineSharpMultiplicityCeilingMargin
-import SymmetricSubgroupAsymptotics.OddAffineSharpDyadicMarginNumerics
-import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalAffineSharpMultiplicityCost
+public import SymmetricSubgroupAsymptotics.OriginalAffineTameUniformCost
+public import SymmetricSubgroupAsymptotics.AffineSharpMultiplicityCeilingMargin
+public import SymmetricSubgroupAsymptotics.OddAffineSharpDyadicMarginNumerics
+public import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+
+@[expose] public section
 
 /-! Three actual affine dimension bands, for arbitrary original top.
 Every numerical margin is derived from the literal translation dimension
 and the order of the SAME complement quotient. The only generator bound
 assumed is the actual top's genuinely smaller coarse ceiling. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalAffineSharpDyadicBands
 open OriginalAffineBlockCharacteristicHead
@@ -78,8 +83,8 @@ private theorem genRank_le_of_band (D k₀ : ℕ)
   have hsK : s ≤ (k : ℝ)+1 := by
     have hpow : r ≤ 2^(k+1) := (Nat.lt_pow_succ_log_self (by decide : 1 < 2) r).le
     have hh := IntegerLogSquareRootCeilingCertificate.log_upper r 1 (k+1)
-      (by omega) (by decide) (by simpa only [pow_one] using hpow)
-    simpa only [s,Nat.cast_add,Nat.cast_one,div_one] using hh
+      (by omega) (by decide) (by simpa only [pow_one] using! hpow)
+    simpa only [s,Nat.cast_add,Nat.cast_one,div_one] using! hh
   have hCB : C+2 ≤ B := by
     have hdR : (translationDimension J block P : ℝ) ≤ D := by exact_mod_cast hd
     have hfirst := coefficient_le J block P
@@ -123,7 +128,7 @@ private theorem genRank_le_of_band (D k₀ : ℕ)
   have hreal := AffineSharpMultiplicityCeilingMargin.aggregate_le C s (r : ℝ)
     (MarkedC4.genRank J : ℝ) t hC hs (by positivity) (by positivity) ht hmargin
       (hh.trans (add_le_add le_rfl htopR)) (hl.trans (add_le_add le_rfl htopR))
-  have hdegree : n = r*t := by simpa only [Nat.card_fin] using block.degree_product.symm
+  have hdegree : n = r*t := by simpa only [Nat.card_fin] using! block.degree_product.symm
   have hdegreeR : (n : ℝ) = (r : ℝ)*(t : ℝ) := by exact_mod_cast hdegree
   have hlogn : Real.logb 2 (n : ℝ) = s+Real.logb 2 (t : ℝ) := by
     rw [hdegreeR,Real.logb_mul (by exact_mod_cast hr0) (by exact_mod_cast ht0)]

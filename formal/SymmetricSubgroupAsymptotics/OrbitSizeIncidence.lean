@@ -13,6 +13,7 @@ other orbit actions. This applies both to pair pointing and E8 pointing.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 attribute [local instance] Fintype.ofFinite
@@ -42,7 +43,7 @@ theorem point_injective : Function.Injective (point P) := by
 theorem sum_orbit_card_le [Finite X] :
     (∑ o : Selected P, Nat.card o.val.orbit) ≤ Nat.card X := by
   have h := Nat.card_le_card_of_injective (point P) (point_injective P)
-  simpa only [Nat.card_sigma] using h
+  simpa only [Nat.card_sigma] using! h
 
 /-- An arbitrary selection of actual orbits consumes its full point cost.
 No transitivity or product assumption about the original group is used. -/

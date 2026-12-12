@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.ComplementCount
+module
+
+public import SymmetricSubgroupAsymptotics.ComplementCount
+
+@[expose] public section
 
 /-!
 # Simultaneous coordinate relations and finite fibre bounds
@@ -62,7 +66,7 @@ theorem CoordinatePivotSystem.isolatingVector_apply {c : ι → Module.Dual F E}
     (P : CoordinatePivotSystem c) (i j : P.indices) :
     c j.1 (P.isolatingVector i) = if i = j then 1 else 0 := by
   rw [← P.basis_eq j]
-  simpa only [eq_comm] using
+  simpa only [CoordinatePivotSystem.isolatingVector, eq_comm] using
     (Module.apply_evalEquiv_symm_apply F E (P.basis j) (P.basis.dualBasis i)).trans
       (P.basis.dualBasis_apply_self i j)
 

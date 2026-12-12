@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.Non2TransitiveActionClasses
-import SymmetricSubgroupAsymptotics.FusionOrbitProfileChart
-import SymmetricSubgroupAsymptotics.OrdinaryRemainderNaturality
-import SymmetricSubgroupAsymptotics.RepeatedMarkerOwnerBound
+module
+
+public import SymmetricSubgroupAsymptotics.Non2TransitiveActionClasses
+public import SymmetricSubgroupAsymptotics.FusionOrbitProfileChart
+public import SymmetricSubgroupAsymptotics.OrdinaryRemainderNaturality
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerOwnerBound
+
+@[expose] public section
 
 /-!
 # Physical installation of every original non-2 outside orbit
@@ -14,6 +18,7 @@ predicate is the original ordinary-remainder condition on the same labelled
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

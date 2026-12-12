@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourNormPrimeFieldWords
-import Init.Data.Vector.OfFn
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourNormPrimeFieldWords
+public import Init.Data.Vector.OfFn
+
+@[expose] public section
 
 /-! Materialized intermediate vectors for the checked constant-root action.
 This file only proves evaluation semantics; it asserts no finite inequality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGFFourNormPrimeFieldVectorEvaluation
 open CFSGFFourNormPrimeFieldWords CFSGFFourNormCertificateSparseAction

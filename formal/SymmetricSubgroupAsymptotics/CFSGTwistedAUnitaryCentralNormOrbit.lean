@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralLineAction
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryDerivedCover
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2NormSurjectivity
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralLineAction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryDerivedCover
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2NormSurjectivity
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
+
+@[expose] public section
 
 /-! Every two nonzero actual central parameters are conjugate by an
 actual endpoint-paired torus. The conjugator maps into the SAME original
 derived fixed source and its ACTUAL centre quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -34,7 +39,7 @@ theorem exists_conjugate_centralFixed (q : CFSG.PrimePower) (s : ℕ)
     rw [ha]
     field_simp [hb0]
   refine ⟨pairedTorus q s a, ?_⟩
-  simpa only [hab] using pairedTorus_centralFixed_conjugation q s a b ha0 hb
+  simpa only [hab] using! pairedTorus_centralFixed_conjugation q s a b ha0 hb
 
 def derivedRadicalHom (q : CFSG.PrimePower) (s : ℕ) :
     fixedRadical q (s + 1) →* commutator (Fixed (s + 3) q) :=
@@ -76,7 +81,7 @@ theorem derivedCentralParameter_conjugate (q : CFSG.PrimePower) (s : ℕ)
       (originalDerivedCover q s g)⁻¹ =
     originalDerivedCover q s (centralFixed q (s + 1) y.toAdd.val
       (centralParameters_condition q (s + 1) y.toAdd.val y.toAdd.property))
-  simpa only [map_mul, map_inv] using congrArg (originalDerivedCover q s) hg
+  simpa only [map_mul, map_inv] using! congrArg (originalDerivedCover q s) hg
 
 theorem projectiveCentralParameter_conjugate (q : CFSG.PrimePower) (s : ℕ)
     (x y : Multiplicative (centralParameters q (s + 1))) (hx : x ≠ 1) (hy : y ≠ 1) :
@@ -87,6 +92,6 @@ theorem projectiveCentralParameter_conjugate (q : CFSG.PrimePower) (s : ℕ)
   refine ⟨pi g, ?_⟩
   change pi g * pi (derivedCentralParameterHom q s x) * (pi g)⁻¹ =
     pi (derivedCentralParameterHom q s y)
-  simpa only [map_mul, map_inv] using congrArg pi hg
+  simpa only [map_mul, map_inv] using! congrArg pi hg
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

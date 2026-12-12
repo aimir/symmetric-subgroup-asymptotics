@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.C1NumericalRows
-import SymmetricSubgroupAsymptotics.FusionWidthPhysical
+module
+
+public import SymmetricSubgroupAsymptotics.C1NumericalRows
+public import SymmetricSubgroupAsymptotics.FusionWidthPhysical
+
+@[expose] public section
 
 /-!
 # Original-weight consumers for the bounded c=1 owners
@@ -13,6 +17,7 @@ the action weight.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -50,6 +55,11 @@ theorem c1EarlierPhysical_owner_bound (r : C1EarlierRow)
   have hphysical := div_le_div_of_nonneg_right
     (fusionPhysical_original_weight U P hP)
     (exactBenchmark_pos (b + c1EarlierWidth r)).le
+  have hfU : Fintype.ofFinite (Subgroup U) =
+      (inferInstance : Fintype (Subgroup U)) := Subsingleton.elim _ _
+  have hfJ : Fintype.ofFinite (Subgroup (Equiv.Perm (Fin b))) =
+      (inferInstance : Fintype (Subgroup (Equiv.Perm (Fin b)))) := Subsingleton.elim _ _
+  rw [hfU, hfJ] at hphysical
   have hnorm :
       (Nat.card (FusionOrbitFamily U (FusionAcceptedOrbitPredicate U P)) : ℝ) /
           exactBenchmark (b + c1EarlierWidth r) ≤

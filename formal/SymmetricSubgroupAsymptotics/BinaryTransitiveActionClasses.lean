@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.TransitiveBinaryActionCount
-import Mathlib.Data.Quot
+module
+
+public import SymmetricSubgroupAsymptotics.TransitiveBinaryActionCount
+public import Mathlib.Data.Quot
+
+@[expose] public section
 
 /-!
 # Complete original transitive binary action representatives
@@ -11,6 +15,7 @@ Neither abstract isomorphism nor a supplied catalogue is used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 

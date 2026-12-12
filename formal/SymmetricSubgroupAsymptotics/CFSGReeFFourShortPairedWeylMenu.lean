@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedOrderUpper
-import SymmetricSubgroupAsymptotics.CFSGReeFFourWeightedBruhatNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedOrderUpper
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourWeightedBruhatNumerics
+
+@[expose] public section
 
 /-! Sixteen bounded alternating representatives for the original paired
 Weyl actions. Only the lattice-action comparisons are checked finitely.
@@ -7,6 +11,7 @@ The original fixed-cell cover retains the resulting diagonal residual;
 no equality of original group words follows merely from equal actions.
 The weighted sum is bookkeeping, not a bound for actual cell fibres. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators Classical

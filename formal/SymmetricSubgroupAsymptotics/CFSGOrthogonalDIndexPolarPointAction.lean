@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPointOrthogonality
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPlaneActionFaithful
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPointOrthogonality
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPlaneActionFaithful
+
+@[expose] public section
 
 /-! The actual original projective D automorphism group acts faithfully
 on the original quadratic singular points in ranks>=5, preserving
 their polar relation. No automorphism lift, semilinear realization,
 point-recognition callback or triality claim is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPlaneFamilyAction

@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.BinaryFourCanonicalTopModuleEnvelope
 /-! Internal scalar transport and exhaustive actual-normal-denominator
 case split for the top coordinate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryFourCanonicalTopScalarEnvelope
@@ -47,7 +48,7 @@ theorem s4_top_intertwiner [FiniteDimensional (ZMod p) V]
         beta r * f0 (Multiplicative.ofAdd v) * (beta r)⁻¹ := by
       intro r v
       have h := congrArg e (hconj r v)
-      simpa only [f0,MonoidHom.comp_apply,MulEquiv.coe_toMonoidHom,map_mul,map_inv] using h
+      simpa only [f0,MonoidHom.comp_apply,MulEquiv.coe_toMonoidHom,map_mul,map_inv] using! h
     exact BinaryFourCanonicalTopModuleEnvelope.unquotiented_top_intertwiner
       beta rho f0 hf0 hn0 hb0 hc0
   · exact BinaryFourCanonicalTopModuleEnvelope.nonzero_top_intertwiner
@@ -81,7 +82,7 @@ theorem a4_top_intertwiner
         beta r * f0 (Multiplicative.ofAdd v) * (beta r)⁻¹ := by
       intro r v
       have h := congrArg e (hconj r v)
-      simpa only [f0,MonoidHom.comp_apply,MulEquiv.coe_toMonoidHom,map_mul,map_inv] using h
+      simpa only [f0,MonoidHom.comp_apply,MulEquiv.coe_toMonoidHom,map_mul,map_inv] using! h
     exact BinaryFourCanonicalTopModuleEnvelope.a4_unquotiented_top_intertwiner
       beta rho f0 hf0 hn0 hb0 hc0
   · exact BinaryFourCanonicalTopModuleEnvelope.a4_nonzero_top_intertwiner

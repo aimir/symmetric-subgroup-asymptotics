@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDImageParity
-import SymmetricSubgroupAsymptotics.CFSGTwistedDDerivedPairedRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDImageParity
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDDerivedPairedRoots
+
+@[expose] public section
 
 /-! The SAME original twisted-D model is the central quotient of its
 actual Derived action image. The image's noncentral witness is already
 an explicit original Derived word. Only original model simplicity is
 used; no simplicity or recognition of an ambient untwisted D is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDDerivedProjectiveImage

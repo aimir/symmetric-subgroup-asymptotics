@@ -12,6 +12,7 @@ normality does not depend on an abstract characteristic-subgroup API.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -60,7 +61,7 @@ instance normalKernelCentralOmega_normal (π : Q →* B) :
   · intro a
     let a' : π.ker :=
       ⟨q⁻¹ * a.1 * q,
-        by simpa only [inv_inv] using
+        by simpa only [inv_inv] using!
           Subgroup.Normal.conj_mem inferInstance a.1 a.2 q⁻¹⟩
     have hc := hx.2.1 a'
     change Commute x (q⁻¹ * a.1 * q) at hc

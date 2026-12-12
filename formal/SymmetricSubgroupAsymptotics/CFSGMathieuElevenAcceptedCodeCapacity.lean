@@ -16,6 +16,7 @@ The already proved four-transversal cover and all eleven natural prefix
 certificates supply completeness; only the eight whitelist elements are
 retained. No outer/class/normalization assumption occurs in this module. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuElevenAcceptedCodeCapacity

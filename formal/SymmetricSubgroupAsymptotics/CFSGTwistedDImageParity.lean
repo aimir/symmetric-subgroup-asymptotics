@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalA2Action
-import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearEvenOrder
-import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalA2Action
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearEvenOrder
+public import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+
+@[expose] public section
 
 /-! The actual image of the derived fixed subgroup has a noncentral
 fourth root of one in every characteristic. Simplicity is required only
 for the SAME original twisted project's final central-quotient descent. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement

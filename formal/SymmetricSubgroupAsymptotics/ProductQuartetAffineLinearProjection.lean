@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.BinaryPlaneAlternatingKernelPartition
 Its original translation kernel is binary, and each kernel-coordinate
 linear part is the actual local matrix in the same image. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ProductBlockFrame
 open BinaryPlanePermutationAffineEquiv

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierOriginalCyclicFourHall
-import SymmetricSubgroupAsymptotics.BinaryCarrierCyclicFourProductEnergy
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierOriginalCyclicFourHall
+public import SymmetricSubgroupAsymptotics.BinaryCarrierCyclicFourProductEnergy
+
+@[expose] public section
 
 /-!
 # The carrier reserve on the original thirteen-colour model
@@ -10,6 +14,7 @@ only separates C4 and orders the carrier occurrences; original normalizers
 and multiplicity factorials are unchanged in the physical count.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -23,7 +28,7 @@ local instance subgroupFinite {G : Type*} [Group G] [Finite G] :
 
 attribute [local instance] Fintype.ofFinite
 
-private def exchangeFirstTwo (A B C : Type) [Group A] [Group B] [Group C] :
+def exchangeFirstTwo (A B C : Type) [Group A] [Group B] [Group C] :
     (A × (B × C)) ≃* (B × (A × C)) where
   toFun x := (x.2.1, (x.1, x.2.2))
   invFun x := (x.2.1, (x.1, x.2.2))

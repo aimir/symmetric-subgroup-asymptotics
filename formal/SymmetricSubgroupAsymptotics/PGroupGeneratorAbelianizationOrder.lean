@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimeFrattiniGenerators
-import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
-import Mathlib.GroupTheory.Abelianization.Defs
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeFrattiniGenerators
+public import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
+public import Mathlib.GroupTheory.Abelianization.Defs
+
+@[expose] public section
 
 /-! The full original abelianization has room for the actual ordinary
 Burnside rank. This retains higher cyclic factors rather than presuming
 that the original abelianization is elementary. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics

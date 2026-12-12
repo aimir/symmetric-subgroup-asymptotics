@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRankFourProjection
-import SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSum
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRankFourProjection
+public import SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSum
+
+@[expose] public section
 
 /-! The half-projection of an outside singular vector is anisotropic.
 This is the literal signed norm decomposition, not a Witt-index premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

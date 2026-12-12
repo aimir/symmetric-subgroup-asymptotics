@@ -7,6 +7,7 @@ binary kernel is51/50, below the available width24 comparator margin5/4.
 Every original normal axis and every hot-source map are retained. No
 published twelve-point classification is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.TwelvePairActualComparatorSource
@@ -76,7 +77,7 @@ def data : PreE7DegreeTwoPairSummedSource 24
       intro J _
       unfold fusionCompleteSourceSum completeQuotientWeight completeQuotientCount
       rw [Nat.cast_sum]
-      exact Finset.sum_le_sum (fun N _ =>
+      convert Finset.sum_le_sum (s := Finset.univ) (fun N _ =>
         fusionSurvivingEpiCount_le_groupEpimorphism_card (preE7PairAction 12 p) P N J)
     apply hphysical.trans
     apply (moment_bound p F b).trans_eq

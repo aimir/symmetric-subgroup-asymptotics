@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.Matrix.IsDiag
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.LinearAlgebra.Matrix.IsDiag
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! A matrix entry is a Cartan eigenfunctional when its Cartan matrix is
 diagonal. A unit entry on one known eigenvector identifies the functional

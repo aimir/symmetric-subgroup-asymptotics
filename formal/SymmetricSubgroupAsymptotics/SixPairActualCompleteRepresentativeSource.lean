@@ -9,6 +9,7 @@ blocks give three pairs or two triples in every other top. The geometric
 socle theorems retain each original normal denominator. No 182-action
 source table or per-action certificate is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SixPairActualCompleteRepresentativeSource
 open Non2UnipotentPrefixFiniteMenu

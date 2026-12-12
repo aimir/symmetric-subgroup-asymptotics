@@ -11,6 +11,7 @@ is injective when two is nonzero; no claim is made in characteristic two.
 Membership uses the proved equality of the original elementary group
 with the actual form-preserving matrices. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -65,9 +66,11 @@ theorem central_matrix (z : Multiplicative K) :
     ((elementaryHom K (central z)).val : Mat K 2) =
       1 + Matrix.single (Sum.inl (0 : Fin 2)) (Sum.inr (0 : Fin 2)) (-2 * z.toAdd) := by
   rw [elementaryHom_val]
+  -- `delta` avoids realizing `central.eq_1`, which CFSGSymplecticHeisenbergCoordinates also realizes.
+  delta CFSGHeisenbergCoordinateGroup.central
   ext i j
   rcases i with i | i <;> rcases j with j | j <;> fin_cases i <;> fin_cases j <;>
-    simp [matrix, central, Matrix.single_apply, Matrix.one_apply] <;> ring
+    simp [matrix, Matrix.single_apply, Matrix.one_apply] <;> ring
 
 def projectiveHom : Element K 1 →* elementaryProjective K 2 :=
   (QuotientGroup.mk' (Subgroup.center (elementaryRootGroup K 2))).comp (elementaryHom K)
@@ -84,7 +87,7 @@ theorem projective_central_injective (hTwo : (2 : K) ≠ 0) :
   rw [central_matrix] at hs
   have h02 := congrArg (fun A : Mat K 2 => A (Sum.inl 0) (Sum.inr 0)) hs
   have hz0 : (2 : K) * z.toAdd = 0 := by
-    simpa [Matrix.single_apply, Matrix.one_apply] using h02
+    simpa [Matrix.single_apply, Matrix.one_apply] using! h02
   have he : z.toAdd = 0 := (mul_eq_zero.mp hz0).resolve_left hTwo
   exact congrArg Multiplicative.ofAdd he
 

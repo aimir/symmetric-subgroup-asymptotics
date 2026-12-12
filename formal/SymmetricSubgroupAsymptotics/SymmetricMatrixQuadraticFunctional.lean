@@ -11,6 +11,7 @@ base-field functional is tested on every scalar multiple of every
 rank-one matrix; multiplication duality then recovers K-valued
 quadratic preservation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -89,6 +90,6 @@ theorem preserver_isometry (f : Module.Dual F K) (hf : f ≠ 0)
   rw [(congruenceLinearMap n A.val).map_smul, rankOne_congruence,
     functional_scaled_rankOne, functional_scaled_rankOne] at he
   change f (quadratic n L (A.val.val *ᵥ v) * t) = f (quadratic n L v * t)
-  simpa only [mul_comm] using he
+  simpa only [mul_comm] using! he
 
 end SymmetricSubgroupAsymptotics.SymmetricMatrixQuadraticFunctional

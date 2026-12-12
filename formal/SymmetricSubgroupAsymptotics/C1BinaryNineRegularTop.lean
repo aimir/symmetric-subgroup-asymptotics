@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.C1DegreeNineTopMass
-import SymmetricSubgroupAsymptotics.TernaryThreeGroupRankBudgetOwner
-import SymmetricSubgroupAsymptotics.OriginalKernelLabelRegularEmbedding
-import SymmetricSubgroupAsymptotics.DegreeTwelveKleinCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.C1DegreeNineTopMass
+public import SymmetricSubgroupAsymptotics.TernaryThreeGroupRankBudgetOwner
+public import SymmetricSubgroupAsymptotics.OriginalKernelLabelRegularEmbedding
+public import SymmetricSubgroupAsymptotics.DegreeTwelveKleinCoordinates
+
+@[expose] public section
 
 /-!
 # The binary-nine owner with both structural inputs discharged
@@ -24,6 +28,7 @@ complete source subgroup.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

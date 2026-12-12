@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateExcludedHeight
-import Mathlib.Algebra.Ring.Commute
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateExcludedHeight
+public import Mathlib.Algebra.Ring.Commute
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+@[expose] public section
 
 /-! A positive norm-two coordinate root other than alpha_i has positive
 excluded-i height. This follows from the actual integer norm, not from

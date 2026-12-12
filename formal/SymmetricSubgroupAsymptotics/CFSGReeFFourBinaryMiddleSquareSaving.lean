@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareCommutator
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryAbelianGenerators
-import SymmetricSubgroupAsymptotics.CFSGReeFFourDerivedPositiveCardLower
-import SymmetricSubgroupAsymptotics.FiniteCyclicNormalizerProduct
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareCommutator
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryAbelianGenerators
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourDerivedPositiveCardLower
+public import SymmetricSubgroupAsymptotics.FiniteCyclicNormalizerProduct
+
+@[expose] public section
 
 /-! The actual middle-square commutator reduces every binary abelian
 image to at most four elements. Its literal positive/derived intersection
 and faithful Tits image therefore have at least 1024 elements. No derived
 index-two assertion or two-Sylow generation is used or claimed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryMiddleSquareSaving
@@ -24,10 +29,12 @@ theorem square_image_one {B : Type*} [CommGroup B] (m : ℕ)
     (f : originalModelFixed m →* B) : (f (fourCycle m))^2 = 1 := by
   have h := (Abelianization.commutator_subset_ker f) (square_mem_derived m)
   change f ((fourCycle m)^2) = 1 at h
-  simpa only [map_pow] using h
+  simpa only [map_pow] using! h
 
 private theorem finite_range_card_le_four {B : Type*} [CommGroup B] [Finite B]
     (f : originalModelFixed 0 →* B) : Nat.card f.range ≤ 4 := by
+  letI : Monoid (originalModelFixed 0) :=
+    (inferInstance : Group (originalModelFixed 0)).toDivInvMonoid.toMonoid
   rw [range_eq_two_zpowers]
   refine FiniteCyclicNormalizerProduct.card_join_le_mul
     (f (outerInvolution 0)) (f (fourCycle 0)) 1 ?_ 2 2

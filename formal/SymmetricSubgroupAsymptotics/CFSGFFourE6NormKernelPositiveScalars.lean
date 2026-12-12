@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormActionKernelUpper
-import SymmetricSubgroupAsymptotics.CFSGE6GeckDiagonalSimpleScalars
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormActionKernelUpper
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckDiagonalSimpleScalars
+
+@[expose] public section
 
 /-! An actual norm26 kernel element centralizes every positive ambient
 E6 simple parameter. Pair normalization provides the literal scalars;
 injectivity of the folded norm charts forces them to be one. No original
 F4 quotient, ordinary simplicity, or generated-torus recognition is used. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
@@ -44,7 +49,7 @@ private theorem kernel_orbit_scalar_one (g:J) (hg:g∈(generatedNormAction K).ke
   rw [hk,one_mul,inv_one,mul_one] at h
   have ht:(1:K)=(c:K)*1:=norm_positive_parameter_injective K a h
   apply Units.ext
-  simpa only [mul_one,Units.val_one] using ht.symm
+  simpa only [mul_one,Units.val_one] using! ht.symm
 
 private theorem kernel_paired_scalar_one (g:J) (hg:g∈(generatedNormAction K).ker)
     (j:Fin 2) (c:Kˣ)
@@ -74,7 +79,7 @@ private theorem kernel_fixes_paired (g:J) (hg:g∈(generatedNormAction K).ker) (
   have hp (t:K):g.val*canonicalRoot rawData K false (pairedPartner j) t*g.val⁻¹=
       canonicalRoot rawData K false (pairedPartner j) ((c:K)*t) := by
     have h:=congrArg (unitTwist K (RingEquiv.refl K)) (hc t)
-    simpa only [map_mul,map_inv,hfix,unitTwist_root,RingEquiv.refl_apply] using h
+    simpa only [map_mul,map_inv,hfix,unitTwist_root,RingEquiv.refl_apply] using! h
   have hpair (t:K):g.val*rawPairedHom K (RingEquiv.refl K) false j (Multiplicative.ofAdd t)*g.val⁻¹=
       rawPairedHom K (RingEquiv.refl K) false j (Multiplicative.ofAdd ((c:K)*t)) := by
     change g.val*(canonicalRoot rawData K false (pairedNode j) t*
@@ -85,8 +90,8 @@ private theorem kernel_fixes_paired (g:J) (hg:g∈(generatedNormAction K).ker) (
       _=_ := by rw [hc,hp];rfl
   have hc1:c=1:=kernel_paired_scalar_one K g hg j c hpair
   subst c
-  exact ⟨fun t=>by simpa only [Units.val_one,one_mul] using hc t,
-    fun t=>by simpa only [Units.val_one,one_mul] using hp t⟩
+  exact ⟨fun t=>by simpa only [Units.val_one,one_mul] using! hc t,
+    fun t=>by simpa only [Units.val_one,one_mul] using! hp t⟩
 
 private theorem kernel_fixes_singleton (g:J) (hg:g∈(generatedNormAction K).ker) (j:Fin 2) :
     ∀t:K,g.val*canonicalRoot rawData K false (node j) t*g.val⁻¹=
@@ -96,7 +101,7 @@ private theorem kernel_fixes_singleton (g:J) (hg:g∈(generatedNormAction K).ker
   have hc1:c=1:=kernel_singleton_scalar_one K g hg j c hc
   subst c
   intro t
-  simpa only [Units.val_one,one_mul] using hc t
+  simpa only [Units.val_one,one_mul] using! hc t
 
 theorem kernel_fixes_ambient_positive (g:J) (hg:g∈(generatedNormAction K).ker)
     (i:Fin 6) (t:K) :
@@ -115,6 +120,6 @@ theorem kernel_commutes_ambient_positive (g:J) (hg:g∈(generatedNormAction K).k
     (i:Fin 6) (t:K) : Commute g.val (canonicalRoot rawData K false i t) := by
   have h:=congrArg (fun u:(Matrix GeckIndex GeckIndex K)ˣ=>u*g.val)
     (kernel_fixes_ambient_positive K g hg i t)
-  simpa only [mul_assoc,inv_mul_cancel,mul_one] using h
+  simpa only [mul_assoc,inv_mul_cancel,mul_one] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGFFourE6NormKernelPositiveScalars

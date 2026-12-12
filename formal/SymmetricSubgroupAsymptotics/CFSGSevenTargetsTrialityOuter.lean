@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGTrialityCompleteSufficientSimpleIndex
 callbacks. Five published inputs, CFSG and two smaller explicit model
 callbacks remain; this statement is not a CFSG-only T1 theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu

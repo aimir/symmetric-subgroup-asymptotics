@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairScalarGraphCharts
 to vanish. The acting elements are constructed in the original subgroup;
 no separate action-identification hypothesis remains in these adapters. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -71,7 +74,7 @@ theorem regular_parity_original_zero_graph
     rwa [← F.originalCoordinateSubrepresentation_head W]
   have he := BinaryRegular46GraphHeadRigidity.form_eq_zero_of_large_head
     F.originalCoordinateRepresentation u (F.originalCoordinateSubrepresentation W) p hp hact hhead
-  simpa only [he] using hp
+  simpa only [he] using! hp
 
 /-- The original Heisenberg template has the same exact zero-graph
 conclusion, using its four original selected top involutions. -/
@@ -107,7 +110,7 @@ theorem heisenberg_parity_original_zero_graph
     rwa [← F.originalCoordinateSubrepresentation_head W]
   have he := BinaryHeisenberg14GraphHeadRigidity.form_eq_zero_of_large_head
     F.originalCoordinateRepresentation u (F.originalCoordinateSubrepresentation W) p hp hact hhead
-  simpa only [he] using hp
+  simpa only [he] using! hp
 
 end BinaryPairFrame
 end SymmetricSubgroupAsymptotics

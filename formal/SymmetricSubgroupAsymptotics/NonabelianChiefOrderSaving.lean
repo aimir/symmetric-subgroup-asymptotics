@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.UniqueMinimalNormalAbelianLength
 This argument does not require a unique minimal normal subgroup and so
 also applies in the presence of central abelian direct factors. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics
@@ -22,7 +23,7 @@ theorem actualChiefSeriesAbelianLength_add_nonabelian_order_le
         (s.subgroup i.castSucc).relIndex (s.subgroup i.succ) := by
     have h := Subgroup.relIndex_ker (s.subgroup i.succ)
       (QuotientGroup.mk' (s.subgroup i.castSucc))
-    simpa only [QuotientGroup.ker_mk', normalChainQuotient] using h.symm
+    simpa only [QuotientGroup.ker_mk', normalChainQuotient] using! h.symm
   have hp (i : Fin s.length) :
       chiefAbelianLength (normalChainQuotient (s.subgroup i.castSucc) (s.subgroup i.succ)) +
           (if i = j then ArithmeticFunction.cardFactors

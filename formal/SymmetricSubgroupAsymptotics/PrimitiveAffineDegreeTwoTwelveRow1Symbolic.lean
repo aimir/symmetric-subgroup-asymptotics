@@ -8,6 +8,7 @@ and twelve point identities close its quotient-socle and natural-module
 bounds through generic structural theorems. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

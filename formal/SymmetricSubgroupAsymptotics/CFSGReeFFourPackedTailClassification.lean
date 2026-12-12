@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPackedTailSixteenPilot
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPackedTailSixteenPilot
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! The complete ten-bit classification, checked in thirty-two fixed
 chunks of thirty-two masks.  Each chunk uses kernel reduction of the
 same compact predicate whose prescribed sixteen-mask pilot passed.
 There is no enumeration of group elements or automorphisms. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourPackedTailClassification
 open CFSGReeFFourPackedTailSixteenPilot

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCommutatorSeeds
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCommutatorSeeds
+
+@[expose] public section
 
 /-! The literal commutator pairing between an arbitrary first-coordinate
 representative and an arbitrary element of its first-coordinate kernel.
 Both elements can therefore be taken in the same arbitrary subgroup.
 No extension-field linearity of their coordinate images is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -46,6 +51,6 @@ theorem product_mem_central_preimage (m : ℕ) (L : Subgroup (fixedPositiveGroup
   rw [kernel_commutator m x y hy0] at hh
   have hn := L.inv_mem hh
   change centralHom m (Multiplicative.ofAdd _) ∈ L
-  simpa only [← map_inv, ← ofAdd_neg, neg_mul, neg_neg] using hn
+  simpa only [← map_inv, ← ofAdd_neg, neg_mul, neg_neg] using! hn
 
 end SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveRectangularCommutator

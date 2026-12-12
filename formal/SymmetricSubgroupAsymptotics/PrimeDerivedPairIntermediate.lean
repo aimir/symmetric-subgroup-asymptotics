@@ -1,19 +1,27 @@
-import SymmetricSubgroupAsymptotics.LinearFamilyPairKernels
-import SymmetricSubgroupAsymptotics.PrimeDerivedVanishingCenter
-import SymmetricSubgroupAsymptotics.PrimeRelativeVanishingOrder
-import SymmetricSubgroupAsymptotics.NormalSubgroupSaturationHeadBounds
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.LinearFamilyPairKernels
+public import SymmetricSubgroupAsymptotics.PrimeDerivedVanishingCenter
+public import SymmetricSubgroupAsymptotics.PrimeRelativeVanishingOrder
+public import SymmetricSubgroupAsymptotics.NormalSubgroupSaturationHeadBounds
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Exact invariants of arbitrary original normals strictly between the
 relative derived radical and the derived group in a three-parameter pair
 family. Complete vanishing subspaces and actual nonempty saturation words
 replace any enumeration of intermediate planes. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
 
 variable (p : ℕ) [Fact p.Prime] {G : Type*} [Group G] [Finite G]
+
+local instance pairIntermediateDerivedCharacterAddCommGroup :
+    AddCommGroup (primeRelativeCharacters p (commutator G)) := Submodule.addCommGroup _
 
 def pairIntermediateParameterDimension (N : Subgroup G) : ℕ :=
   Module.finrank (ZMod p) (derivedCharactersVanishingOn p N)
@@ -100,11 +108,14 @@ theorem pairDerived_intermediate_invariants
   have hcommon : Module.finrank (ZMod p) (derivedVanishingCommonRadical p hker N) =
       if ell = 1 then 2 else 0 := by
     rcases hcases with h1 | h2
-    · have h := linearFamily_iInf_ker_finrank_of_finrank_one
+    · have h := linearFamily_iInf_ker_finrank_of_finrank_one (k := ZMod p) (L := primeRelativeCharacters p (commutator G))
+        (V := PrimeAbelianization p G) (U := Module.Dual (ZMod p) (PrimeAbelianization p G))
         (derivedEvaluationBilinearMap p hker) (derivedCharactersVanishingOn p N) 2 hsingle h1
       change Module.finrank (ZMod p) (derivedVanishingCommonRadical p hker N) = 2 at h
-      simpa only [h1, if_pos rfl] using h
-    · have hz := linearFamily_iInf_ker_eq_bot_of_two_le
+      simp only [h1, ↓reduceIte]
+      exact h
+    · have hz := linearFamily_iInf_ker_eq_bot_of_two_le (k := ZMod p) (L := primeRelativeCharacters p (commutator G))
+        (V := PrimeAbelianization p G) (U := Module.Dual (ZMod p) (PrimeAbelianization p G))
         (derivedEvaluationBilinearMap p hker) (derivedCharactersVanishingOn p N) hpair
         (show 2 ≤ ell by omega)
       change derivedVanishingCommonRadical p hker N = ⊥ at hz

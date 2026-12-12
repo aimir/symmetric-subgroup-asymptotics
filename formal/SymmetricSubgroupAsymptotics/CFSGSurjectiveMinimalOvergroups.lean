@@ -1,10 +1,15 @@
-import Mathlib.Algebra.Group.Subgroup.Ker
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Ker
+
+@[expose] public section
 
 /-! Minimal overgroups descend through a surjection whose kernel lies
 in the lower subgroup. The same correspondence transports an actual
 exhaustive family and preserves its distinct labels. These are ordinary
 subgroup map/comap arguments, with no simplicity or model premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGSurjectiveMinimalOvergroups
 variable {G Q : Type*} [Group G] [Group Q] (f : G →* Q)
@@ -24,18 +29,18 @@ theorem map_minimal_overgroup (hf : Function.Surjective f)
   intro H hBH hHP
   have hBC : B < H.comap f := by
     have h := (Subgroup.comap_lt_comap_of_surjective hf).mpr hBH
-    simpa only [Subgroup.comap_map_eq_self hker] using h
+    simpa only [Subgroup.comap_map_eq_self hker] using! h
   have hCP : H.comap f ≤ P := by
     have h := Subgroup.comap_mono (f := f) hHP
-    simpa only [Subgroup.comap_map_eq_self (hker.trans hBP.le)] using h
+    simpa only [Subgroup.comap_map_eq_self (hker.trans hBP.le)] using! h
   have he := congrArg (fun S : Subgroup G => S.map f) (hmin _ hBC hCP)
-  simpa only [Subgroup.map_comap_eq_self_of_surjective hf] using he
+  simpa only [Subgroup.map_comap_eq_self_of_surjective hf] using! he
 
 theorem comap_strict_overgroup (hf : Function.Surjective f)
     {B : Subgroup G} (hker : f.ker ≤ B) {P : Subgroup Q}
     (hBP : B.map f < P) : B < P.comap f := by
   have h := (Subgroup.comap_lt_comap_of_surjective hf).mpr hBP
-  simpa only [Subgroup.comap_map_eq_self hker] using h
+  simpa only [Subgroup.comap_map_eq_self hker] using! h
 
 theorem comap_minimal_overgroup {B : Subgroup G} (hker : f.ker ≤ B) {P : Subgroup Q}
     (hmin : ∀ H : Subgroup Q, B.map f < H → H ≤ P → H = P) :
@@ -44,7 +49,7 @@ theorem comap_minimal_overgroup {B : Subgroup G} (hker : f.ker ≤ B) {P : Subgr
   have hmap := hmin (H.map f) (map_lt_map_of_kernel_le f hker hBH)
     (Subgroup.map_le_iff_le_comap.mpr hHP)
   have he := congrArg (fun S : Subgroup Q => S.comap f) hmap
-  simpa only [Subgroup.comap_map_eq_self (hker.trans hBH.le)] using he
+  simpa only [Subgroup.comap_map_eq_self (hker.trans hBH.le)] using! he
 
 theorem minimal_overgroup_family_surjective (hf : Function.Surjective f)
     {B : Subgroup G} (hker : f.ker ≤ B) {I : Type*} (P : I → Subgroup G)

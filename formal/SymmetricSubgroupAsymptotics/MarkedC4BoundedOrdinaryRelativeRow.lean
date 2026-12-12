@@ -5,6 +5,7 @@ The SAME boundedNilpotentCount family is passed to the physical product
 construction. Actual cores, tuples, recovery and Hom weights are constructed
 by OrbitCutoffFamilies.relativeRow, not postulated as literature input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.BoundedOrdinaryRelativeRow
@@ -38,7 +39,7 @@ def relativeRow
   apply OrbitCutoffFamilies.relativeRow C b (tupleLength C b) ?_
     (tupleCost C) (alphabet_bound C b)
   intro G
-  letI : IsSolvable G.1 := G.2.1
+  letI : Group.IsSolvable G.1 := G.2.1
   obtain ⟨K,S,hnil,hcard,hgen⟩ :=
     bounded_nilpotent_generation hsub hseven hKP G.1 G.2.2
   refine ⟨K,S,hnil,?_,hgen⟩

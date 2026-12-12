@@ -6,6 +6,7 @@ import Mathlib.Algebra.BigOperators.Fin
 The complement factor is the full actual GL of dimension n-2; no
 classical-form nondegeneracy or isometry classification is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -52,7 +53,7 @@ theorem linearEquiv_card_eq_orderProduct [Finite K] [Module.Finite K V] :
     _ = Nat.card (Matrix.GeneralLinearGroup (Fin (Module.finrank K V)) K) :=
       Nat.card_congr e.toEquiv.symm
     _ = _ := by
-      simpa only [orderProduct, Nat.card_eq_fintype_card] using
+      simpa only [orderProduct, Nat.card_eq_fintype_card] using!
         (Matrix.card_GL_field (𝔽 := K) (Module.finrank K V))
 
 /-- The exact actual GL_n formula, with its two frame choices and full complement. -/
@@ -63,7 +64,7 @@ theorem generalLinear_card_add_two [Finite K] (n : ℕ) :
   letI : Fintype K := Fintype.ofFinite K
   have hc (k : ℕ) : Nat.card (Matrix.GeneralLinearGroup (Fin k) K) =
       orderProduct (Nat.card K) k := by
-    simpa only [orderProduct, Nat.card_eq_fintype_card] using
+    simpa only [orderProduct, Nat.card_eq_fintype_card] using!
       (Matrix.card_GL_field (𝔽 := K) k)
   rw [hc, hc, orderProduct_add_two]
 

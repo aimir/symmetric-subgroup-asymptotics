@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.AlternatingFourBinaryActualPolynomialUniform
 /-! Uniform two for an actual normalized cubic-twisted quartet action.
 The two operators are identified before invoking the literal certificate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryTwistedQuartetNormalizedUniform
 open BinaryPlanePermutationAffineEquiv

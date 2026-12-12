@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7Sns2SecondaryNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7Sns2SecondaryNumerics
+
+@[expose] public section
 
 /-!
 # Complete numerical/SNS2 closure of the pre-E7 residual
@@ -10,6 +14,7 @@ the enlarged ordinary-plus-SNS2 first-owner predicate.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 

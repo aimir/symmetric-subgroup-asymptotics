@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierParameterProfiles
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierParameterProfiles
+
+@[expose] public section
 
 /-! The shared exact (a,T) physical bin belongs to the complete original
 profile family at support 2a+4T. This installs the original small-support
 estimate in the same bin interface as the Hall and reserve regimes. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

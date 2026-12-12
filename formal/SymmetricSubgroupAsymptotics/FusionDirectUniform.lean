@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.FusionDirectDecay
+module
+
+public import SymmetricSubgroupAsymptotics.FusionDirectDecay
+
+@[expose] public section
 
 /-! Uniform first-moment coefficients with the quadratic width loss
 retained. The original factorial pointing, normalizer divisor and both
@@ -7,6 +11,7 @@ parity coefficients are inherited from the exact benchmark ratio.
 These pointwise estimates do not assert a bound on a varying menu, an
 actual physical cover, or the total subgroup sequence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

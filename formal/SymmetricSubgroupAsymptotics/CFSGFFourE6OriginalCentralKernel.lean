@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6ActionCentralKernel
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalProjection
-import SymmetricSubgroupAsymptotics.CFSGPGeneratedCentralKernel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6ActionCentralKernel
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalProjection
+public import SymmetricSubgroupAsymptotics.CFSGPGeneratedCentralKernel
+
+@[expose] public section
 
 /-! The projection from the literal folded F4 matrix group to the
 ORIGINAL projective model has central kernel. The first restricted-action

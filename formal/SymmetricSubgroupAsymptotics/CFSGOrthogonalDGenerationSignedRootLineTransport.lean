@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationRootLineTransport
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSignedRootConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationRootLineTransport
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSignedRootConjugation
+
+@[expose] public section
 
 /-! All-parameter transport by the actual signed D Coxeter word. Its
 nonzero sign ratio is absorbed by an explicit division of the requested

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FusionPhysicalCount
-import Mathlib.GroupTheory.Perm.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.FusionPhysicalCount
+public import Mathlib.GroupTheory.Perm.Finite
+
+@[expose] public section
 
 /-!
 # Extracting the complete model from an actual distinguished orbit
@@ -89,7 +93,7 @@ theorem fusionDeletedModel_mem_family [Finite Ω] [Finite Z]
       (MonoidHom.fst (Equiv.Perm Ω) (Equiv.Perm Z))=U)
     (P : Subgroup (U × Equiv.Perm Z) → Prop) (hP : P (fusionDeletedModel U K)) :
     K ∈ FusionOrbitFamily U (FusionAcceptedOrbitPredicate U P) := by
-  have hm : FusionOrbitModel U (FusionAcceptedOrbitPredicate U P) K :=
+  have hm : K ∈ FusionOrbitModel U (FusionAcceptedOrbitPredicate U P) :=
     ⟨⟨fusionDeletedModel U K,fusionDeletedModel_full U K hprojection,hP⟩,
       fusionDeletedModel_recovers U K hblock hprojection⟩
   exact ⟨(1,⟨K,hm⟩),by simp⟩

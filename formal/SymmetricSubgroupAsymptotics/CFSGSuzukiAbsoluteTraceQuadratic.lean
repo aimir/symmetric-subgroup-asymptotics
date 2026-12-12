@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiAbsoluteTrace
-import Mathlib.LinearAlgebra.QuadraticForm.Radical
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiAbsoluteTrace
+public import Mathlib.LinearAlgebra.QuadraticForm.Radical
+
+@[expose] public section
 
 /-! The actual odd-dimensional prime-field quadratic form attached to
 Suzuki squares. Its polar radical is precisely the prime-field line,
 and that line is anisotropic. The true quadratic radical is therefore
 zero even though the polar bilinear form is degenerate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -40,7 +45,7 @@ theorem polar_kernel_iff (m : ℕ) (a : Field m) :
     apply trace_product_separating m
     intro b
     have h := congrArg (fun l : Field m →ₗ[ZMod 2] ZMod 2 => l b) ha
-    simpa only [polar_apply, LinearMap.zero_apply] using h
+    simpa only [polar_apply, LinearMap.zero_apply] using! h
   · intro ha
     apply LinearMap.ext
     intro b

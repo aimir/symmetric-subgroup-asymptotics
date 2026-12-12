@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeEightThreeImages
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeEightThreeImages
+
+@[expose] public section
 
 /-! Absorb the proved actual matrix conjugator into the original
 translation chart. The resulting complement range is literally one of
 the three checked models, with the original conjugation action retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineProfile

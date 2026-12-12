@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryLowRankSemilinearPieces
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedPairing
-import SymmetricSubgroupAsymptotics.CFSGHermitianOpposedPieceFields
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryLowRankSemilinearPieces
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedPairing
+public import SymmetricSubgroupAsymptotics.CFSGHermitianOpposedPieceFields
+
+@[expose] public section
 
 /-! Original unitary automorphisms have one actual quadratic-field
 component on the literal standard/opposite pair, including polar rank
 two. Original nondegenerate cross-pairing forces equality of the two
 constructed local components. Global coherence is a subsequent step. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

@@ -121,7 +121,7 @@ theorem degreeThreeKernelZeroTop_margin
           ternaryWidthCore (Nat.card block.Points)
             ((Nat.card block.Points).factorization 3) := by
   have hw : w = 3 * Nat.card block.Points := by
-    simpa only [hr] using width_eq block
+    simpa only [hr] using! width_eq block
   have hlog : Real.logb 2 3 ≤ 8 / 5 := by
     have hp : (3 : ℝ) ^ (5 : ℕ) < (2 : ℝ) ^ (8 : ℕ) := by norm_num
     have h := Real.logb_lt_logb (by norm_num : (1 : ℝ) < 2)
@@ -129,7 +129,7 @@ theorem degreeThreeKernelZeroTop_margin
     simp only [Real.logb_pow,
       Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2), mul_one] at h
     exact (le_div_iff₀ (by norm_num : (0 : ℝ) < 5)).2 (by
-      simpa only [mul_comm] using le_of_lt h)
+      simpa only [mul_comm] using! le_of_lt h)
   have hf3 : (3 : ℕ).factorization 3 = 1 := by decide +kernel
   have hf6 : (6 : ℕ).factorization 3 = 1 := by decide +kernel
   have hf12 : (12 : ℕ).factorization 3 = 1 := by decide +kernel
@@ -175,23 +175,23 @@ noncomputable def degreeThreeKernelZeroTopSource
   have hs2 : 2 ≤ Nat.card block.Points := by
     rcases hs with hs | hs | hs | hs <;> omega
   have hw : w = 3 * Nat.card block.Points := by
-    simpa only [hr] using width_eq block
+    simpa only [hr] using! width_eq block
   have hcoeff₀ := translationLayerJointCapacity_coefficient_le block P
     hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
   have hp : P.p = 3 := by
-    simpa only [localTranslationChart] using hpd.1
+    simpa only [localTranslationChart] using! hpd.1
   have hcoeff : H₀.coefficient ≤ (3 : ℝ) ^
       traceyAffineCoefficientExponent 1 (Nat.card block.Points)
         (traceyInducedGeneratorCeiling 1 (Nat.card block.Points))
         (traceyPermutationGeneratorCeiling w) w 3 := by
-    simpa only [H₀, hpd.1, hpd.2, hp, Fintype.card_eq_nat_card] using hcoeff₀
+    simpa only [H₀, hpd.1, hpd.2, hp, Fintype.card_eq_nat_card] using! hcoeff₀
   have hD₀ := degreeThreeTranslationCoefficient_bound
     (Nat.card block.Points) w hs2 hw H₀.coefficient hcoeff
   have hD : ∀ b : ℕ, H.coefficient ≤
       (2 : ℝ) ^ (affineComponentWidthCost w +
         8 * (w : ℝ) * Real.logb 2 (b + 1)) := by
     intro b
-    simpa only [H, degreeThreeTernaryWidthJointCapacity_coefficient, H₀] using
+    simpa only [H, degreeThreeTernaryWidthJointCapacity_coefficient, H₀] using!
       hD₀ b
   let T := translationLayerEnvelopeOver block P H Q
   apply RelativeCompleteSourceEnvelope.toRankTailSourceOrYonedaTopOfMargin
@@ -209,15 +209,15 @@ noncomputable def degreeThreeKernelZeroTopSource
     simpa only [T, translationLayerEnvelopeOver,
       RelativeCompleteSourceEnvelope.elementaryStep,
       Q, degreeThreeKernelZeroTopEnvelope,
-      RelativeCompleteSourceEnvelope.identity, add_zero] using
+      RelativeCompleteSourceEnvelope.identity, add_zero] using!
         mul_nonneg (div_nonneg hlog hp0) H.capacity_nonneg
   · simpa only [T, translationLayerEnvelopeOver,
       RelativeCompleteSourceEnvelope.elementaryStep,
       Q, degreeThreeKernelZeroTopEnvelope,
-      RelativeCompleteSourceEnvelope.identity] using hs2
+      RelativeCompleteSourceEnvelope.identity] using! hs2
   · have hm := degreeThreeKernelZeroTop_margin block hr hs
     have hep : (elementaryChart block P).p = 3 := by
-      simpa only [elementaryChart, localTranslationChart] using hpd.1
+      simpa only [elementaryChart, localTranslationChart] using! hpd.1
     have hHcap : H.capacity =
         ternaryWidthCore (Nat.card block.Points)
           ((Nat.card block.Points).factorization 3) := by
@@ -226,12 +226,12 @@ noncomputable def degreeThreeKernelZeroTopSource
     simpa only [T, translationLayerEnvelopeOver,
       RelativeCompleteSourceEnvelope.elementaryStep,
       Q, degreeThreeKernelZeroTopEnvelope,
-      RelativeCompleteSourceEnvelope.identity, add_zero, hHcap, hep] using hm
+      RelativeCompleteSourceEnvelope.identity, add_zero, hHcap, hep] using! hm
   · intro b
     simpa only [T, translationLayerEnvelopeOver,
       RelativeCompleteSourceEnvelope.elementaryStep,
       Q, degreeThreeKernelZeroTopEnvelope,
-      RelativeCompleteSourceEnvelope.identity, mul_one] using hD b
+      RelativeCompleteSourceEnvelope.identity, mul_one] using! hD b
 
 end PrimitiveAffineImprimitiveBlockTransfer
 end Non2UnipotentPrefixFiniteMenu

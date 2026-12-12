@@ -6,6 +6,7 @@ import Mathlib.Tactic.FinCases
 tuple is an actual root adjunction or its displayed normalizer image.
 This definition makes no completeness or numerical order assertion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed29LowModels

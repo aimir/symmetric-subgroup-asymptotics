@@ -8,6 +8,7 @@ surjection. The cyclic pair-module bound contributes one more generator.
 No ambient normal-generator bound is inherited by an arbitrary subgroup. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

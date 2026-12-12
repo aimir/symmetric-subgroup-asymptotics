@@ -6,6 +6,9 @@ HasExcess can be attained by a proper original normal; that case is
 transported to the original source rank before invoking the five templates.
 No excess theorem or classification premise is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 open MarkedC4 MarkedC4.RDTExcessStructure

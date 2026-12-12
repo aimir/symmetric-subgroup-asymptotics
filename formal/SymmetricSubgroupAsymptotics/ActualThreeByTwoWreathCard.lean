@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.ActualBlockWreathEmbedding
-import Mathlib.Data.Fintype.Perm
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.ActualBlockWreathEmbedding
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! A faithful original three-by-two block action has group order dividing
 72. This is a divisibility statement from its actual wreath embedding,
 not a bound inherited by arbitrary subgroup normal generators. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

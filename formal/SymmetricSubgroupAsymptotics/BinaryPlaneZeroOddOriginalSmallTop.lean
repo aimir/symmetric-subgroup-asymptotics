@@ -6,6 +6,8 @@ linear top has order at most two, the SAME full quotient has order at
 most eight. No assertion is made about the full original group order. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneZeroOddOriginalSmallTop
 open BinaryPlanePermutationAffineEquiv
@@ -38,8 +40,8 @@ theorem quotient_card_le_eight (U : Subgroup (Equiv.Perm (Fin 16)))
     omega
   have hsa : s a=1 := by
     rcases hc with hc | hc
-    · simpa only [hc,pow_one] using (pow_card_eq_one' (x := s a))
-    · have h2 : (s a)^2=1 := by simpa only [hc] using (pow_card_eq_one' (x := s a))
+    · simpa only [hc,pow_one] using! (pow_card_eq_one' (x := s a))
+    · have h2 : (s a)^2=1 := by simpa only [hc] using! (pow_card_eq_one' (x := s a))
       have h3 : (s a)^3=1 := by rw [← map_pow,hac,map_one]
       have he : (s a)^3=s a := by rw [pow_succ,h2,one_mul]
       exact he.symm.trans h3

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGAdditiveLinePreservingMap
-import SymmetricSubgroupAsymptotics.CFSGLinearFunctionalKernels
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGAdditiveLinePreservingMap
+public import SymmetricSubgroupAsymptotics.CFSGLinearFunctionalKernels
+
+@[expose] public section
 
 /-! Two nondegenerate sesquilinear dualities with the same literal
 zero-pairing tests have a common nonzero multiplier and the same field
 component. No involution, characteristic or finite-field premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSesquilinearKernelRigidity
@@ -71,7 +76,7 @@ theorem common_scalar_and_field
   rw [hform, hform, hD] at hh
   have he := congrArg (fun f : Module.Dual K (I → K) => f w₀) hh
   have he' : (sigma a * D v₀ w₀) * sigma b = (sigma a * D v₀ w₀) * tau b := by
-    simpa only [LinearMap.smul_apply, smul_eq_mul, mul_assoc, mul_comm, mul_left_comm] using he
+    simpa only [LinearMap.smul_apply, smul_eq_mul, mul_assoc, mul_comm, mul_left_comm] using! he
   exact mul_left_cancel₀ (mul_ne_zero hc hw₀) he'
 
 end SymmetricSubgroupAsymptotics.CFSGSesquilinearKernelRigidity

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationFiniteFields
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryModelGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationFiniteFields
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryModelGeneration
+
+@[expose] public section
 
 /-! Actual central-quotient and original untransposed type-D model
 transport. The nonbinary pair and the previously proved binary pair cover
 every prime-power field, with exactly the original rank-four guard. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -20,7 +25,7 @@ theorem projective_exists_generating_pair (s : ℕ) (hcard : 3 ≤ Nat.card K) :
   refine ⟨pi x, pi y, ?_⟩
   have he := congrArg (Subgroup.map pi) hxy
   simpa only [MonoidHom.map_closure, Set.image_insert_eq, Set.image_singleton,
-    Subgroup.map_top_of_surjective pi (QuotientGroup.mk'_surjective _)] using he
+    Subgroup.map_top_of_surjective pi (QuotientGroup.mk'_surjective _)] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationModels
 
@@ -36,7 +41,7 @@ theorem typeD_nonbinary_twoGenerated (s : ℕ) (q : CFSG.PrimePower) (hq : 3 ≤
   have he := congrArg (Subgroup.map e.symm.toMonoidHom) hxy
   simpa only [MonoidHom.map_closure, Set.image_insert_eq, Set.image_singleton,
     Subgroup.map_top_of_surjective e.symm.toMonoidHom e.symm.surjective,
-    Finset.coe_insert, Finset.coe_singleton] using he
+    Finset.coe_insert, Finset.coe_singleton] using! he
 
 theorem typeD_twoGenerated (s : ℕ) (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.D (s + 4) q)] : TwoGenerated (CFSG.Models.D (s + 4) q) := by

@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.BinaryCharacterEnvelope
 satisfy an actual fourth-power bound; coprime original-support compression
 then gives the precise published1.52 interface without overlapping supports. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.NilpotentConjugacyClassProof
 
@@ -51,6 +54,6 @@ theorem class_card_le (G X : Type) [Group G] [Finite G]
 theorem nilpotentConjugacyClassInput : NilpotentConjugacyClassInput := by
   intro b P hP
   letI : Group.IsNilpotent P := hP
-  simpa only [Nat.card_fin] using class_card_le P (Fin b)
+  simpa only [Nat.card_fin] using! class_card_le P (Fin b)
 
 end SymmetricSubgroupAsymptotics.NilpotentConjugacyClassProof

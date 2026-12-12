@@ -1,11 +1,16 @@
-import Mathlib.GroupTheory.GroupAction.CardCommute
-import Mathlib.GroupTheory.IndexNormal
-import Mathlib.Tactic
+module
+
+public import Mathlib.GroupTheory.GroupAction.CardCommute
+public import Mathlib.GroupTheory.IndexNormal
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-! Commuting-pair counting across one actual index-two subgroup.
 An outside element has its centralizer in the kernel detected by a fixed
 projection. All four source rectangles remain in the count. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.IndexTwoConjugacyClassCount

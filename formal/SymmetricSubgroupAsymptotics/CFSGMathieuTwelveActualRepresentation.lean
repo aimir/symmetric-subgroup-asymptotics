@@ -8,6 +8,7 @@ original12-point generated subgroup. Inherited pinned simplicity and a
 nonidentity image imply injectivity and order divisibility by95040.
 No surjectivity or identification of the two group models is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwelveActualRepresentation

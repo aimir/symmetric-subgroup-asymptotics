@@ -7,6 +7,7 @@ three-point block orbit and one three-point kernel orbit provide the nine
 points without choosing or enumerating a subgroup. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -34,8 +35,8 @@ theorem three_mul_moving_add_six_le (hP : IsPGroup 3 P)
         intro o _
         by_cases ho : o = q
         · subst o
-          simpa only [if_true, Nat.reduceAdd] using hq₀
-        · simpa only [if_neg ho, Nat.add_zero] using three_le_moving_orbit P X hP o)
+          simpa only [if_true, Nat.reduceAdd] using! hq₀
+        · simpa only [if_neg ho, Nat.add_zero] using! three_le_moving_orbit P X hP o)
   exact hsum.trans (Nat.card_le_card_of_injective
     (movingPoint P X) (movingPoint_injective P X))
 

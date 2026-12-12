@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleModelPairOrdinaryTail
-import SymmetricSubgroupAsymptotics.SmallSharpOuterPairNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleModelPairOrdinaryTail
+public import SymmetricSubgroupAsymptotics.SmallSharpOuterPairNumerics
+
+@[expose] public section
 
 /-! A literal generating pair and sharp outer-order bound pay every degree.
 Small degrees use the actual integral outer prime multiplicity; no action
 catalogue, exceptional-family callback or generator conjecture is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleModelSharpPairAllDegreeOrdinary
 open PrimitiveSocleRawStructure

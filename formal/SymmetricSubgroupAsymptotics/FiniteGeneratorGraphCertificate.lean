@@ -5,6 +5,7 @@ Only right-generator transitions, inverse rows and positive words are
 checked. They prove an actual homomorphism on the original generated
 subgroup; generator images alone are never treated as a homomorphism. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -38,7 +39,7 @@ private theorem right_word (i : I) (w : List J) :
   | cons j w ih =>
       obtain ⟨k, hk⟩ := ih (C.step i j)
       refine ⟨k, ?_⟩
-      simpa only [List.map_cons, List.prod_cons, C.step_eq, mul_assoc] using hk
+      simpa only [List.map_cons, List.prod_cons, C.step_eq, mul_assoc] using! hk
 
 private def rangeSubgroup : Subgroup (G × H) where
   carrier := Set.range C.state

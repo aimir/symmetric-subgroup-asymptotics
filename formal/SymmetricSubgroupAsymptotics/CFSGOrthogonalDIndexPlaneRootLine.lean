@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPairOperator
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPairOperator
+
+@[expose] public section
 
 /-! A natural two-plane determines the whole actual conjugate D
 highest-root subgroup. This is a direct same-coordinate statement in
 the original elementary group, valid also in characteristic two. It
 does not assert an abstract automorphism/geometry classification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -60,11 +65,11 @@ theorem conjugate_root_element_of_plane_eq (s : ℕ)
       (((h * highestRoot K s (a * d) * h⁻¹).val : Mat K (s + 4)) - 1) := by
     ext i j
     have hx := congrFun (LinearMap.congr_fun he (Pi.single j 1)) i
-    simpa only [Matrix.mulVecLin_apply, Matrix.mulVec_single_one] using hx
+    simpa only [Matrix.mulVecLin_apply, Matrix.mulVec_single_one] using! hx
   apply Subtype.ext
   apply Units.ext
   have hm' := congrArg (fun M : Mat K (s + 4) => M + 1) hm
-  simpa only [sub_add_cancel] using hm'
+  simpa only [sub_add_cancel] using! hm'
 
 private theorem conjugateRootLine_le_of_plane_eq (s : ℕ)
     (g h : elementaryRootGroup K (s + 4))

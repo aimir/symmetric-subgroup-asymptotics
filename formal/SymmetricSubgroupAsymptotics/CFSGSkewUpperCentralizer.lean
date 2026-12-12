@@ -1,11 +1,16 @@
-import Mathlib.LinearAlgebra.Matrix.Symmetric
-import Mathlib.Data.Matrix.Basis
-import Mathlib.Tactic.Ring
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Symmetric
+public import Mathlib.Data.Matrix.Basis
+public import Mathlib.Tactic.Ring
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Concrete alternating matrices annihilated by every positive GL
 root commutator have exactly one possible highest skew pair. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGSkewUpperCentralizer
 variable {K : Type} [Field K] {n : ℕ}
 
@@ -13,9 +18,9 @@ private theorem row_zero (B : Matrix (Fin n) (Fin n) K) (i j k : Fin n)
     (hk : k ≠ i)
     (he : Matrix.single i j 1 * B + B * Matrix.single j i 1 = 0) : B j k = 0 := by
   have h := congrArg (fun M : Matrix (Fin n) (Fin n) K => M i k) he
-  dsimp only at h
+  dsimp -failIfUnchanged only at h
   simpa only [Matrix.add_apply, Matrix.single_mul_apply_same, one_mul,
-    Matrix.mul_single_apply_of_ne (1 : K) j i i k hk B, add_zero, Matrix.zero_apply] using h
+    Matrix.mul_single_apply_of_ne (1 : K) j i i k hk B, add_zero, Matrix.zero_apply] using! h
 
 theorem skew_upper_centralizer (r : ℕ) (hr : 0 < r)
     (B : Matrix (Fin (r + 1)) (Fin (r + 1)) K)

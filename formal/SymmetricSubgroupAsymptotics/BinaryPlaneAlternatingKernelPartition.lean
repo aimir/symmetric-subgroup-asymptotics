@@ -61,7 +61,7 @@ private theorem conjugate_mem_iff (h : C) (g : oddKernel C) (i : Fin 4) :
   · intro he
     have hc := congrArg (fun z => ((h : Frame).left ((h : Frame).right • i))⁻¹*z*
       (h : Frame).left ((h : Frame).right • i)) he
-    simpa [mul_assoc] using hc
+    simpa [mul_assoc] using! hc
   · intro he
     rw [he,mul_one,mul_inv_cancel]
 
@@ -112,7 +112,7 @@ theorem partition : (∀ i, localKernel C i=localKernel C 0) ∨
       have hm := congrArg
         (fun K : Subgroup (oddKernel C) => K.map
           (MulAut.conjNormal h : MulAut (oddKernel C)).toMonoidHom) he
-      dsimp only at hm
+      try dsimp only at hm
       rw [kernel_map C h i,kernel_map C h j,hi,hj] at hm
       exact hm
 
@@ -128,7 +128,7 @@ theorem rankOne_card (hO : oddKernel C≠⊥)
     apply localLinear_joint C
     intro i
     have hi : g∈localKernel C i := (he i).symm ▸ hg
-    simpa only [map_one] using hi
+    simpa only [map_one] using! hi
   let f : oddKernel C → {p : Equiv.Perm (Fin 3) // p^3=1} :=
     fun g => ⟨toThree (localLinear C 0 g),by rw [← map_pow,local_cubic,map_one]⟩
   have hf : Function.Injective f := by

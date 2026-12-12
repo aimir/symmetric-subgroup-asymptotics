@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPairedFixedRoots
-import SymmetricSubgroupAsymptotics.CFSGSerreOrthogonalNodeCommutation
-import SymmetricSubgroupAsymptotics.CFSGCommutingPairedWord
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPairedFixedRoots
+public import SymmetricSubgroupAsymptotics.CFSGSerreOrthogonalNodeCommutation
+public import SymmetricSubgroupAsymptotics.CFSGCommutingPairedWord
+
+@[expose] public section
 
 /-! The actual original paired fixed torus word separates into two
 orthogonal-node words. No rank-one identity or root additivity on the
 original Serre source is asserted; natural images are computed later. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDPairedTorusWords

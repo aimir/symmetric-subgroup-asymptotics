@@ -10,6 +10,7 @@ Only integer block-degree geometry is split, never a permutation-group
 catalogue. No smaller/global Tracey or MN hypothesis is assumed. Affine
 primitive and affine-block sharp questions are separate from this result. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalNonaffineBoundedSharpCFSGReduction
 open PrimitiveSocleRawStructure OriginalBlockOrdinaryCompressionState
@@ -21,7 +22,7 @@ theorem six_le_sharpFloor_of_band (n : ℕ) (hlo : 14 ≤ n) (hhi : n ≤ 21) :
     6 ≤ sharpFloor n := by
   by_cases hb : n ≤ 16
   · exact TinyPrimeTopSharpFloorNumerics.le_sharpFloor_of_square n 6 4 (by omega)
-      (TinyPrimeTopSharpFloorNumerics.log_le_of_pow n 4 (by omega) (by simpa using hb))
+      (TinyPrimeTopSharpFloorNumerics.log_le_of_pow n 4 (by omega) (by simpa using! hb))
       (by have hh := Nat.pow_le_pow_left hlo 2; norm_num at hh ⊢; omega)
   · exact TinyPrimeTopSharpFloorNumerics.le_sharpFloor_of_square n 6 5 (by omega)
       (TinyPrimeTopSharpFloorNumerics.log_le_of_pow n 5 (by omega) (by norm_num; omega))
@@ -34,12 +35,12 @@ variable {n : ℕ} (J : Subgroup (Equiv.Perm (Fin n)))
 private theorem prime_top_rank (ht : Nat.card block.Points = 2 ∨ Nat.card block.Points = 3) :
     MarkedC4.genRank block.Top ≤ Nat.card block.Points - 1 := by
   have hcard : Nat.card block.Top ≤ (Nat.card block.Points).factorial := by
-    simpa only [Nat.card_perm] using Nat.card_le_card_of_injective
+    simpa only [Nat.card_perm] using! Nat.card_le_card_of_injective
       (MulAction.toPermHom block.Top block.Points) MulAction.toPerm_injective
   rcases ht with ht | ht
   · rw [ht] at hcard ⊢
     exact FiniteGroupBinaryOrderGenerators.genRank_le_of_card_le_two_pow block.Top 1
-      (by simpa using hcard)
+      (by simpa using! hcard)
   · rw [ht] at hcard ⊢
     norm_num only [Nat.factorial_succ,Nat.factorial_zero] at hcard
     by_contra hh
@@ -60,7 +61,7 @@ theorem genRank_le_sharpFloor_of_actual_pair_packet (hsmall : n < 22)
     (houter : SufficientOuterOrderBudget ell (Nat.card (Outer D.Simple))) :
     MarkedC4.genRank J ≤ sharpFloor n := by
   have hproduct : Nat.card block.Fibre * Nat.card block.Points = n := by
-    simpa only [Nat.card_fin] using block.degree_product
+    simpa only [Nat.card_fin] using! block.degree_product
   have ht2 := block.degrees_ge_two.2
   have hell5 : 5 ≤ ell := nonabelianSimple_leastProperIndex_five_le
     (fun hh => D.noncommutative (isMulCommutative_iff.mpr hh)) hell.1
@@ -84,7 +85,7 @@ theorem genRank_le_sharpFloor_of_actual_pair_packet (hsmall : n < 22)
         J block D hr ht ell hell horder
       have hn : n = 10 := by rw [hr,ht] at hproduct; omega
       have hf : 4 ≤ sharpFloor n := by
-        simpa only [hn] using SmallPrimeTopSharpFloorCertificates.four_le_sharpFloor_ten
+        simpa only [hn] using! SmallPrimeTopSharpFloorCertificates.four_le_sharpFloor_ten
       exact hg.trans hf
     have hprime : (Fintype.card block.Points).Prime := by rw [Fintype.card_eq_nat_card,ht]; decide
     have htop := prime_top_rank J block (Or.inl ht)
@@ -98,7 +99,7 @@ theorem genRank_le_sharpFloor_of_actual_pair_packet (hsmall : n < 22)
       have hg : MarkedC4.genRank J ≤ 5 := by omega
       have hn : n = 12 := by rw [hr6,ht] at hproduct; omega
       have hf : 5 ≤ sharpFloor n := by
-        simpa only [hn] using TinyPrimeTopSharpFloorNumerics.five_le_sharpFloor_twelve
+        simpa only [hn] using! TinyPrimeTopSharpFloorNumerics.five_le_sharpFloor_twelve
       exact hg.trans hf
     · have hg : MarkedC4.genRank J ≤ 6 := by omega
       have hn : 14 ≤ n := by rw [ht] at hproduct; omega
@@ -119,7 +120,7 @@ theorem genRank_le_sharpFloor_of_actual_pair_packet (hsmall : n < 22)
       have hg : MarkedC4.genRank J ≤ 8 := by omega
       have hn : n = 21 := by rw [hr7,ht] at hproduct; omega
       have hf : 8 ≤ sharpFloor n := by
-        simpa only [hn] using TinyPrimeTopSharpFloorNumerics.eight_le_sharpFloor_twenty_one
+        simpa only [hn] using! TinyPrimeTopSharpFloorNumerics.eight_le_sharpFloor_twenty_one
       exact hg.trans hf
   · have hr : Nat.card block.Fibre = 5 := by rw [ht] at hproduct; omega
     have hout2 := OriginalNonaffinePrimeTopTinySharpStep.outer_cardFactors_le_two_of_degree_le_six
@@ -151,7 +152,7 @@ theorem genRank_le_sharpFloor_of_actual_pair_packet (hsmall : n < 22)
     have hg : MarkedC4.genRank J ≤ 8 := by exact_mod_cast hgR
     have hn : n = 20 := by rw [hr,ht] at hproduct; omega
     have hf : 8 ≤ sharpFloor n := by
-      simpa only [hn] using SmallPrimeTopSharpFloorCertificates.eight_le_sharpFloor_twenty
+      simpa only [hn] using! SmallPrimeTopSharpFloorCertificates.eight_le_sharpFloor_twenty
     exact hg.trans hf
 
 theorem genRank_le_sharpFloor_of_pair_family (j : CFSG.Index) (hj : PairFamily j)
@@ -173,7 +174,7 @@ theorem genRank_le_sharpFloor_of_pair_family (j : CFSG.Index) (hj : PairFamily j
     have hUcard : U.card ≤ 2 := Finset.card_image_le.trans hcard
     obtain ⟨ell,hell⟩ := exists_leastProperIndex D.Simple
     have hm := hp ell (CFSGReduction.leastProperIndex_of_mulEquiv e ell hell)
-    have horder : ell^2 < Nat.card D.Simple := by simpa only [Nat.card_congr e.toEquiv] using hm.1
+    have horder : ell^2 < Nat.card D.Simple := by simpa only [Nat.card_congr e.toEquiv] using! hm.1
     have houter : SufficientOuterOrderBudget ell (Nat.card (Outer D.Simple)) := by
       rw [CFSGReduction.outer_card_congr e]
       exact hm.2
@@ -187,7 +188,7 @@ theorem genRank_le_sharpFloor_or_actual_remaining_model (hCFSG : CFSG.CFSGClassi
       ∃ j : CFSG.Index, RemainingModel j ∧ Nonempty (D.Simple ≃* j.Model) := by
   have ht := block.degrees_ge_two.2
   have hproduct : Nat.card block.Fibre * Nat.card block.Points = n := by
-    simpa only [Nat.card_fin] using block.degree_product
+    simpa only [Nat.card_fin] using! block.degree_product
   have hr : Nat.card block.Fibre < 24 := by
     have hh := (Nat.mul_le_mul_left (Nat.card block.Fibre) ht).trans_eq hproduct
     omega

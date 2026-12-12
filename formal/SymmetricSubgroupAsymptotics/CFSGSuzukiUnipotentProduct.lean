@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentBorel
-import SymmetricSubgroupAsymptotics.CFSGSuzukiDiagonalTorus
-import Mathlib.Algebra.Group.Subgroup.Pointwise
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentBorel
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiDiagonalTorus
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+
+@[expose] public section
 
 /-! Exact product coordinates for the actual Suzuki Borel envelope.
 The normalization uses the proved inverse field parameter map, and every
 factor remains an original unipotent or an original torus element. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Pointwise
 namespace SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotent
@@ -43,7 +48,7 @@ theorem original_torus_eq_normalized (m : ℕ) (c : (Field m)ˣ) :
     intro h
     apply Units.ne_zero c
     apply (inverseTheta m).injective
-    simpa only [map_zero] using h
+    simpa only [map_zero] using! h
   let d : (Field m)ˣ := Units.mk0 (torusParameter m (c : Field m))
     (mul_ne_zero (Units.ne_zero c) hi)
   refine ⟨d, ?_⟩
@@ -72,7 +77,7 @@ theorem normalizedTorus_normalizes_unipotent (m : ℕ) :
     change normalizedTorusElement m c * u * (normalizedTorusElement m c)⁻¹ ∈ unipotentSubgroup m at hu
     have h := hconj c⁻¹ _ hu
     simpa only [← normalizedTorus_inv, inv_inv, mul_assoc, inv_mul_cancel_left,
-      inv_mul_cancel_right, inv_mul_cancel, mul_one] using h
+      inv_mul_cancel_right, inv_mul_cancel, mul_one] using! h
 
 theorem borelEnvelope_eq_unipotent_sup_torus (m : ℕ) :
     borelEnvelope m = unipotentSubgroup m ⊔ (normalizedTorusHom m).range := by

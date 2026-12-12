@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointAxisCoefficients
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointNormalizerAction
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleWeylCubeSigns
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortOrbitCommutator
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointAxisCoefficients
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointNormalizerAction
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleWeylCubeSigns
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortOrbitCommutator
+
+@[expose] public section
 
 /-! Genuine first and last root-word sections of the endpoint axes. Their
 coordinate signs are primitive integral units. Membership of the final
 root line is obtained by the actual normalizing short Weyl word. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointRootSections
@@ -33,7 +38,7 @@ theorem first_root_coordinate (K : Type) [Field K] [Finite K]
   apply Subtype.ext
   have hf := congrArg (fun z : CFSGTrialityGeckMiddleRadicalQuotient.Raw K =>
     firstLayer middleWeight z) hu
-  dsimp only at hf
+  dsimp -failIfUnchanged only at hf
   rw [cubeWord_firstLayer] at hf
   exact (coordinate_spec K u).trans (hf.trans (embedding_first_axis K b).symm)
 
@@ -51,7 +56,7 @@ theorem final_root_coordinates : ∃ d : ℤ, (d=1 ∨ d= -1) ∧
   apply Subtype.ext
   have hf := congrArg (fun z : CFSGTrialityGeckMiddleRadicalQuotient.Raw K =>
     firstLayer middleWeight z) hu
-  dsimp only at hf
+  dsimp -failIfUnchanged only at hf
   rw [cubeWord_firstLayer] at hf
   exact (coordinate_spec K u).trans (hf.trans hb.symm)
 

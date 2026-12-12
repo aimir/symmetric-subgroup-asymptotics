@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveRaw
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeSimpleSigns
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNegativeSimpleWord
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortOrbitCommutator
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveRaw
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeSimpleSigns
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNegativeSimpleWord
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortOrbitCommutator
+
+@[expose] public section
 
 /-! Two literal fixed root tests detect a non-opposite relative Weyl
 cell. The outer test is the whole short Frobenius-orbit word, so no

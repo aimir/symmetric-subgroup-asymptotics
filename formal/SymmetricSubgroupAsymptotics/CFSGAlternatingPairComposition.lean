@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGAlternatingPairOperator
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingPairOperator
+
+@[expose] public section
 
 /-! Exact composition of two skew pair operators with a shared
 singular vector. This distinguishes shared-point configurations from
 mutual orthogonality; commutation alone loses that distinction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGAlternatingPairOperator
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]

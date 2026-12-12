@@ -17,6 +17,7 @@ Source SHA-256: 5bf601ab955805b0a33767ddbea9f6c8c9fe33fe60d0302164f21d6ed15b3173
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped MonoidAlgebra BigOperators
 

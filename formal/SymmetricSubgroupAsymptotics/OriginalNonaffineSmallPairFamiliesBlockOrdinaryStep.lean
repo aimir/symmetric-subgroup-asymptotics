@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.OriginalNonaffineSmallPairBlockOrdinaryStep
-import SymmetricSubgroupAsymptotics.OriginalNonaffinePairFamiliesBlockOrdinaryStep
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalNonaffineSmallPairBlockOrdinaryStep
+public import SymmetricSubgroupAsymptotics.OriginalNonaffinePairFamiliesBlockOrdinaryStep
+
+@[expose] public section
 
 /-! Actual pair-family consumers at every local degree >=10. The same
 indexed model witness supplies its proved ordinary pair and sufficient
 index packet internally. Local degrees below10 remain explicit. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalNonaffineSmallPairFamiliesBlockOrdinaryStep
 open PrimitiveSocleRawStructure

@@ -6,6 +6,9 @@ import Mathlib.Data.Fintype.Card
 layer. A singleton leaves a Boolean-three antichain of size at most three;
 complementation handles rank three. No families are enumerated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -40,7 +43,7 @@ private theorem boolean_four_antichain_card_le_four_of_singleton
     exact hA (Finset.mem_of_mem_erase hs) (Finset.mem_of_mem_erase ht)
       (fun he => hne (congrArg f he)) hst
   have hT : Fintype.card T = 3 := by
-    simpa only [T, Fintype.card_fin, Fintype.card_subtype_eq] using
+    simpa only [T, Fintype.card_fin, Fintype.card_subtype_eq] using!
       (Fintype.card_subtype_compl (fun j : Fin 4 => j = i))
   have hb := hB.sperner
   rw [hT] at hb
@@ -75,7 +78,7 @@ theorem boolean_four_antichain_five_member_card
     intro he
     have hcomp : IsAntichain (· ⊆ ·) (A.image (compl : Finset (Fin 4) → Finset (Fin 4)) :
         Set (Finset (Fin 4))) := by
-      simpa only [Finset.coe_image] using hA.image_compl
+      simpa only [Finset.coe_image] using! hA.image_compl
     have hsc : sᶜ.card = 1 := by rw [Finset.card_compl, Fintype.card_fin, he]
     obtain ⟨i, hi⟩ := Finset.card_eq_one.mp hsc
     have hmem : {i} ∈ A.image (compl : Finset (Fin 4) → Finset (Fin 4)) := by

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAVectorTransitivity
-import Mathlib.Data.Matrix.Block
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAVectorTransitivity
+public import Mathlib.Data.Matrix.Block
+
+@[expose] public section
 
 /-! The actual determinant-one block embedding fixing one original
 coordinate. Its action on the other coordinates is the original SL action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeABlockEmbedding

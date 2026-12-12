@@ -5,6 +5,7 @@ actual marked source. Every relevant marked normal subgroup has mark zero,
 maps into the SAME physical derived/tail-kernel intersection, and retains
 its actual ambient normal-generator number. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualMarkedNormalBudgetTransport

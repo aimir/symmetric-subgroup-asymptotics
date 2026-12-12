@@ -43,7 +43,7 @@ def pairConstantIntertwiner :
   isIntertwining' u := by
     apply LinearMap.ext
     intro a
-    simpa only [LinearMap.comp_apply] using (F.pairConstant_action u a).symm
+    simpa only [LinearMap.comp_apply] using! (F.pairConstant_action u a).symm
 
 theorem pairConstantIntertwiner_injective :
     Function.Injective F.pairConstantIntertwiner :=
@@ -70,7 +70,7 @@ def pairSumIntertwiner :
           f (F.frame (F.top u⁻¹ i, 0)) +
             f (F.frame (F.top u⁻¹ i, 1)) := by
       fin_cases b <;> simp [add_comm]
-    simpa only [map_inv] using hsum (F.offset u⁻¹ i)
+    simpa only [map_inv] using! hsum (F.offset u⁻¹ i)
 
 /-- A linear right inverse to pair-sum, obtained by putting the requested
 coordinate on the zero point of each pair. -/

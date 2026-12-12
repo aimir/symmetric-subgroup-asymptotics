@@ -7,6 +7,7 @@ full-socle factor; every nonzero normal quotient has order at most ten.
 Consequently three actual normal generators suffice for each quotient
 socle. This does not assert that the normal lattice is a chain. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure

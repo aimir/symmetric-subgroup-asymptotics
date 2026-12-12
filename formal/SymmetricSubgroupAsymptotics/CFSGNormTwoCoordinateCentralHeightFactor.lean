@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCenterHeightLeading
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHighestRootCentral
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHighestRoot
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingHom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCenterHeightLeading
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHighestRootCentral
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHighestRoot
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingHom
+
+@[expose] public section
 
 /-! A central actual h-tail element factors by a central dominant-root
 factor and an actual next-tail remainder. All other height parameters

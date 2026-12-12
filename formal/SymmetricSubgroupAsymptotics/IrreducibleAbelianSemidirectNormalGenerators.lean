@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.SemidirectAbelianCentralizer
-import SymmetricSubgroupAsymptotics.NormalCoverGeneratorTransfer
+module
+
+public import SymmetricSubgroupAsymptotics.SemidirectAbelianCentralizer
+public import SymmetricSubgroupAsymptotics.NormalCoverGeneratorTransfer
+
+@[expose] public section
 
 /-! A faithful irreducible action on an abelian group retains a positive
 uniform normal-generator bound from its complement. This version uses
 subgroups of the actual translation coordinates, with no chosen basis. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -51,7 +56,7 @@ theorem translation_inter_ne_bot (hφ : Function.Injective φ)
       refine ⟨?_, (translations φ).mul_mem
         ((translations_normal φ).conj_mem v hv x) ((translations φ).inv_mem hv)⟩
       have hi := hN.conj_mem x⁻¹ (N.inv_mem hx) v
-      simpa only [mul_assoc] using N.mul_mem hx hi
+      simpa only [mul_assoc] using! N.mul_mem hx hi
     have he : x * v * x⁻¹ * v⁻¹ = 1 := Subgroup.mem_bot.mp (hbot ▸ hc)
     calc
       x * v = (x * v * x⁻¹ * v⁻¹) * (v * x) := by group
@@ -69,7 +74,7 @@ theorem normal_cover (hφ : Function.Injective φ) (hirr : Irreducible φ)
     change (inl (φ h v) : V ⋊[φ] H) ∈ N
     rw [inl_aut]
     have hc := hN.conj_mem (inl v) hv (inr h)
-    simpa only [map_inv] using hc
+    simpa only [map_inv] using! hc
   have hSne : S ≠ ⊥ := by
     obtain ⟨g, hg, hg1⟩ := (N ⊓ translations φ).bot_or_exists_ne_one.resolve_left
       (translation_inter_ne_bot φ hφ N hN hNb)

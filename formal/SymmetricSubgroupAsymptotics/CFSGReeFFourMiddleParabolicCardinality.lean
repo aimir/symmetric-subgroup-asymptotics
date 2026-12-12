@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedBorelCardinality
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleParabolicFlag
-import SymmetricSubgroupAsymptotics.CFSGTwoBruhatCellsCardinality
-import SymmetricSubgroupAsymptotics.CFSGReeFFourWeightedFixedOrderUpper
-import SymmetricSubgroupAsymptotics.CFSGReeFFourParabolicIndexNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedBorelCardinality
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleParabolicFlag
+public import SymmetricSubgroupAsymptotics.CFSGTwoBruhatCellsCardinality
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourWeightedFixedOrderUpper
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourParabolicIndexNumerics
+
+@[expose] public section
 
 /-! Two disjoint actual cells inside the proper middle parabolic give
 its order lower bound and hence its index upper bound. All source block,
 normalizer and nontriviality premises are discharged here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleParabolicCardinality

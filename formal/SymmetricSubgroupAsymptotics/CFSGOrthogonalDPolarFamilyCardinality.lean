@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFinitePermutationEncoding
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSemilinearPolarSimilitude
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDLinearSimilitudeCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFinitePermutationEncoding
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSemilinearPolarSimilitude
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDLinearSimilitudeCoordinates
+
+@[expose] public section
 
 /-! A faithful family of permutations of the actual quadratic D points
 and planes is bounded by the actual GO point image and the field factor.
@@ -8,6 +12,7 @@ This applies already in rank four and does not require a full-group
 automorphism action on points. It therefore supports point-type subgroups.
 The geometric hypotheses are exactly literal incidence and orthogonality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDPolarFamilyCardinality
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDIndexBundledQuadratic
@@ -46,7 +51,7 @@ theorem point_family_card_le_pointImage_mul_field {A : Type*}
   have h := CFSGFinitePermutationEncoding.card_le_normalization_mul_realization
     points faithful (fun σ : K ≃+* K => pointEquiv σ.symm (s+4))
     (fun R : (pointHom K (s+4)).range => R.val) hd
-  simpa only [mul_comm] using h
+  simpa only [mul_comm] using! h
 
 theorem point_family_card_le_quadratic_mul_field {A : Type*}
     (points : A → Equiv.Perm (Points (splitQuadraticForm K (s+4))))

@@ -8,6 +8,7 @@ elementary symplectic groups and their actual point stabilizers. The
 same finite primary code supplies rank one and the higher-rank steps;
 no separate rank-one classification or class-count premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

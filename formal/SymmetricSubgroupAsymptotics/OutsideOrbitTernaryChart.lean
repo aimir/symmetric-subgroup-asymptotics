@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.OutsideOrbitDegreeThree
-import SymmetricSubgroupAsymptotics.C1PhysicalWeight
+module
+
+public import SymmetricSubgroupAsymptotics.OutsideOrbitDegreeThree
+public import SymmetricSubgroupAsymptotics.C1PhysicalWeight
+
+@[expose] public section
 
 /-!
 # The residual degree-three orbit in the c=1 model
@@ -11,6 +15,7 @@ made: the conclusion is equality of the relabelled permutation subgroups.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

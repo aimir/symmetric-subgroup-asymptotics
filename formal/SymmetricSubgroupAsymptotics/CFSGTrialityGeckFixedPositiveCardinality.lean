@@ -1,13 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedCoordinateCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedCoordinateCardinality
+
+@[expose] public section
 
 /-! The literal triality-fixed positive matrix group has exactly q^12
 members. Five actual height kernels contribute q^4,q^3,q^3,q,q. This
 counts fixed coordinates, not a supplied exceptional group-order formula. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveCardinality
+attribute [local instance] CFSGTrialityGeckHeightQuotientTwist.quotientGroup
 open CFSGTrialityGeckFixedTailCardinality CFSGTrialityGeckFixedCoordinateCardinality
 open CFSGTrialityGeckFixedPositiveGeneration CFSGTrialityGeckFixedCoordinateDecomposition
 open CFSGTrialityGeckWordRootIndex CFSGTrialityGeckSectionRootLabels
@@ -127,7 +133,7 @@ theorem fixedPositive_card (q : CFSG.PrimePower) :
     (Nat.card_congr (MulEquiv.subgroupCongr
       (fixedTail_one_eq (q.Extension 3) (definingFieldAutomorphism q 3))).toEquiv).symm
   have h6 : a 6 = 1 := by
-    simpa only [Subgroup.card_bot] using Nat.card_congr (MulEquiv.subgroupCongr
+    simpa only [Subgroup.card_bot] using! Nat.card_congr (MulEquiv.subgroupCongr
       (fixedTail_six_eq_bot (q.Extension 3) (definingFieldAutomorphism q 3))).toEquiv
   have hc1 : c 1 = q.order^4 := coordinates_card_one q
   have hc2 : c 2 = q.order^3 := coordinates_card_two q

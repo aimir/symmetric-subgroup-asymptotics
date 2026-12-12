@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalSignedWeylTransport
-import SymmetricSubgroupAsymptotics.CFSGWeylWordBruhatCover
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalSignedWeylTransport
+public import SymmetricSubgroupAsymptotics.CFSGWeylWordBruhatCover
+
+@[expose] public section
 
 /-! Uniform opposite-root transport for arbitrary literal Weyl words.
 The same sign flip and scalar apply to BOTH members of each opposite
 pair. This supplies the actual root alternative in local Bruhat
 multiplication, without a pre-existing BN-pair. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoOriginalWeylRootDichotomy
@@ -32,7 +37,7 @@ theorem inverse_signed_transport (i : Fin 2) (neg : Bool) (j : Fin 6) (t : K) :
     (coefficient K i (targetIndex i j)*t)
   rw [targetSign_twice,targetIndex_involutive,←mul_assoc,coefficient_sq,one_mul] at he
   have hh := congrArg (fun x : Model A K=>(simpleWeyl K i)⁻¹*x*simpleWeyl K i) he
-  dsimp only at hh
+  dsimp -failIfUnchanged only at hh
   rw [undo] at hh
   exact hh.symm
 

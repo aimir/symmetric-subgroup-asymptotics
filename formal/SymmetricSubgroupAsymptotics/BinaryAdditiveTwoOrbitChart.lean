@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryRegularFourCoordinates
-import SymmetricSubgroupAsymptotics.TransitiveTwoRegularOrbitCenter
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryRegularFourCoordinates
+public import SymmetricSubgroupAsymptotics.TransitiveTwoRegularOrbitCenter
+
+@[expose] public section
 
 /-! An additive chart constructed from the original two regular orbits.
 
@@ -9,6 +13,7 @@ used to transport the second orbit; no outside-square or splitting
 hypothesis is introduced.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Pointwise
 
@@ -105,7 +110,7 @@ def ofRegularOrbits : BinaryAdditiveTwoOrbitChart (X := X) H := by
     have he := congrFun (hf h⁻¹) (e (Sum.inl 0))
     change f ((((h⁻¹:H)⁻¹):G) • e (Sum.inl 0))=f (e (Sum.inl 0)) at he
     have he' : f ((h:G) • e (Sum.inl 0))=f (e (Sum.inl 0)) := by
-      simpa only [Subgroup.coe_inv,inv_inv] using he
+      simpa only [Subgroup.coe_inv,inv_inv] using! he
     rw [hleft,add_zero,hh] at he'
     exact he'
 

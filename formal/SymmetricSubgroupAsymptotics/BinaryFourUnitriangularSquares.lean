@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGUpperUnitriangular
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUpperUnitriangular
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! A six-coordinate certificate for the ACTUAL upper-unitriangular subgroup
 of SL4(F2). Only the 64 coordinate tuples are counted. No enumeration of GL4,
 its subgroups, or affine actions is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix

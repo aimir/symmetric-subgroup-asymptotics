@@ -7,6 +7,7 @@ maps are proved multiplicative from their actual diagonal matrices, and
 their commuting product surjects onto the subgroup they generate.  This
 does not identify the full diagonal normalizer with this torus. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoGeckTorusCardinality
@@ -71,7 +72,7 @@ theorem torus_card_le_units_pow [Finite K] :
   have h:=Nat.card_le_card_of_surjective (allToriHom A hs hp b s K).rangeRestrict
     (allToriHom A hs hp b s K).rangeRestrict_surjective
   rw [allToriHom_range] at h
-  simpa only [Nat.card_fun,Nat.card_fin] using h
+  simpa only [Nat.card_fun,Nat.card_fin] using! h
 
 theorem torus_card_le_field_pow [Finite K] :
     Nat.card (torusGroup A hs hp b s K)≤Nat.card K^r := by

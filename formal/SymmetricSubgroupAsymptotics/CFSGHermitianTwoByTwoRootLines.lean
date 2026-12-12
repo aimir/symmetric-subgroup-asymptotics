@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoCentroid
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoCentroid
+
+@[expose] public section
 
 /-! Literal fixed-scalar rank-one root lines inside the actual Hermitian
 coefficient group. Their common additive centroid is proved to be the
 fixed-scalar endomorphisms, and conjugation by a root-line permutation
 therefore transports actual scalars to actual scalars. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -93,6 +98,6 @@ theorem rootLinePermutation_transports_scalars (sigma : K ≃+* K)
   intro A
   have hh := congrArg (fun f : parameters sigma →+ parameters sigma => f (E A)) he
   change E (fixedScaleHom sigma a ha (E.symm (E A))) = fixedScaleHom sigma b hb (E A) at hh
-  simpa only [AddEquiv.symm_apply_apply] using hh
+  simpa only [AddEquiv.symm_apply_apply] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoRankOne

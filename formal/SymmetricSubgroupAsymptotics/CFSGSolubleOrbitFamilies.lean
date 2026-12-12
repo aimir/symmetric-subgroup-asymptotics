@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.LargeOrbitGeneratorConsequencesFamilies
 
 /-! The original correlated finite orbit family, with no sharp primitive input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGSolubleOrbitConsequences
@@ -12,7 +15,7 @@ open MarkedC4 LargeOrbitGeneratorConsequences
 point actions, still retaining its original correlated source. -/
 theorem family_generator_bound
     (hTracey : TraceyRefinedInducedModuleInput)
-    (G : Type) [Group G] [Finite G] [IsSolvable G]
+    (G : Type) [Group G] [Finite G] [Group.IsSolvable G]
     (n : ℕ) (X : Fin n → Type)
     [∀ i, Fintype (X i)] [∀ i, Nonempty (X i)]
     (f : G →* ∀ i, Equiv.Perm (X i))
@@ -25,6 +28,6 @@ theorem family_generator_bound
     (ActionShape.ofFamily n X) G (ActionShape.familyHom n X f)
     (ActionShape.familyHom_injective n X f hf)
     (ActionShape.familyHom_profile n X f ht)
-  simpa only [ActionShape.weight_ofFamily] using h
+  simpa only [ActionShape.weight_ofFamily] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGSolubleOrbitConsequences

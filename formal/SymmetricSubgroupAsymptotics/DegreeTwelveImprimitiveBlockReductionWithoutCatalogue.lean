@@ -18,6 +18,7 @@ blind scan through all 301 transitive actions.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -55,12 +56,12 @@ theorem degreeTwelve_high_imprimitive_minimalBlock_data_without_catalogue
     Classical.choice (originalMinimalBlock_nonempty ω₀ himprimitive)
   let r := Nat.card D.Fibre
   let s := Nat.card D.Points
-  have hr : 2 ≤ r := by simpa only [r] using D.degrees_ge_two.1
-  have hs : 2 ≤ s := by simpa only [s] using D.degrees_ge_two.2
+  have hr : 2 ≤ r := by simpa only [r] using! D.degrees_ge_two.1
+  have hs : 2 ≤ s := by simpa only [s] using! D.degrees_ge_two.2
   have hrs : r * s = 12 := by
     rw [D.degree_product, hDegree]
   letI : Nontrivial D.Fibre :=
-    Finite.one_lt_card_iff_nontrivial.mp (by simpa only [r] using hr)
+    Finite.one_lt_card_iff_nontrivial.mp (by change 1 < r; omega)
   letI : Finite D.Component :=
     Finite.of_surjective
       (originalBlockFibreAction D.map D.map_equivariant D.base).rangeRestrict
@@ -68,7 +69,7 @@ theorem degreeTwelve_high_imprimitive_minimalBlock_data_without_catalogue
   letI : MulAction.IsPreprimitive D.Component D.Fibre := D.component_preprimitive
   obtain ⟨c, hc⟩ := hChief D.Component D.Fibre
   let v := actualChiefSeriesTernaryWeight c
-  have hv : v ≤ r / 3 := by simpa only [v, r] using hc
+  have hv : v ≤ r / 3 := by simpa only [v, r] using! hc
   letI : MulAction.IsPretransitive D.Top D.Points := D.top_pretransitive
   letI : FaithfulSMul D.Top D.Points := D.top_faithful
   letI : Finite D.Top := D.top_finite
@@ -77,9 +78,9 @@ theorem degreeTwelve_high_imprimitive_minimalBlock_data_without_catalogue
   let t := Module.finrank (ZMod 3) (primeRelativeCharacters 3 T)
   let d := Module.finrank (ZMod 3) (primeRelativeCharacters 3 N)
   have hd : d ≤ v * ternaryIndexWidth s + t := by
-    simpa only [d, v, s, t, T] using D.head_bound_nat N c
+    simpa only [d, v, s, t, T] using! D.head_bound_nat N c
   have ht : t ≤ ternaryStabilityBound s := by
-    simpa only [t, s, T] using
+    simpa only [t, s, T] using!
       (transitiveTernaryHead_stability_without_catalogue_of_ne_ten
         hChief hgen hindex published8 h18 (by
           change s≠10
@@ -139,16 +140,16 @@ theorem degreeTwelve_high_imprimitive_minimalBlock_data_without_catalogue
       have hd1 : d ≤ 1 := by
         have := hd.trans (Nat.add_le_add_right
           (Nat.mul_le_mul_right (ternaryIndexWidth s) hv1) t)
-        simpa only [h62.2, ternaryIndexWidth_two, mul_one, ht0, add_zero] using this
+        simpa only [h62.2, ternaryIndexWidth_two, mul_one, ht0, add_zero] using! this
       omega
   have hv1 : v ≤ 1 := by
     rcases horient with h34 | h43
-    · simpa only [h34.1] using hv
-    · simpa only [h43.1] using hv
+    · simpa only [h34.1] using! hv
+    · simpa only [h43.1] using! hv
   have ht1 : t ≤ 1 := by
     rcases horient with h34 | h43
-    · simpa only [h34.2, ternaryStabilityBound_four] using ht
-    · simpa only [h43.2, ternaryStabilityBound_three] using ht
+    · simpa only [h34.2, ternaryStabilityBound_four] using! ht
+    · simpa only [h43.2, ternaryStabilityBound_three] using! ht
   have hwidth : ternaryIndexWidth s = 1 := by
     rcases horient with h34 | h43
     · simp only [h34.2, ternaryIndexWidth_four]
@@ -171,10 +172,10 @@ theorem degreeTwelve_high_imprimitive_minimalBlock_data_without_catalogue
     rw [hwidth, mul_one, ht0, add_zero, hdEq] at hd
     omega
   refine ⟨ω₀, D, c, ?_, ?_, ?_, ?_⟩
-  · simpa only [r, s] using horient
-  · simpa only [v] using hvEq
-  · simpa only [t, T] using htEq
-  · simpa only [d] using hdEq
+  · simpa only [r, s] using! horient
+  · simpa only [v] using! hvEq
+  · simpa only [t, T] using! htEq
+  · simpa only [d] using! hdEq
 
 end SymmetricSubgroupAsymptotics
 

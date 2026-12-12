@@ -11,6 +11,7 @@ the exact semidirect equivalence, these certify all eight original tops.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -121,7 +122,7 @@ theorem same_block_iff_translation (r : Fin 8) (x y : Fin 12) :
   constructor
   · intro hxy
     have hb : (pointChart (phase r) x).2 = (pointChart (phase r) y).2 := by
-      simpa only [chart_block] using hxy
+      simpa only [chart_block] using! hxy
     let v := fillCore r (pointChart (phase r) x).2
       ((pointChart (phase r) y).1 - (pointChart (phase r) x).1)
     refine ⟨Multiplicative.ofAdd v, ?_⟩
@@ -140,7 +141,7 @@ theorem same_block_iff_translation (r : Fin 8) (x y : Fin 12) :
       ((modelOriginalEquiv r (SemidirectProduct.inl v) : Equiv.Perm (Fin 12)) x)).2 =
       (pointChart (phase r) y).2 at h
     rw [chart_translation_apply] at h
-    simpa only [chart_block] using h
+    simpa only [chart_block] using! h
 
 theorem original_transitive (r : Fin 8) :
     MulAction.IsPretransitive (degreeTwoFourTernaryInterface r).top (Fin 12) := by

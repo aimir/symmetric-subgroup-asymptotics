@@ -26,6 +26,7 @@ import SymmetricSubgroupAsymptotics.S8Seed9HighChunk12
 are interchanged in pairs by the selected normalizer. Every incomparable
 join contains an actual larger binary subgroup. Original points retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed9OvergroupCoverage
@@ -449,7 +450,7 @@ theorem low_join_2_3 : Escape (rows 2 ⊔ rows 3) := by
     S8Seed9NormalizerRoots.normalizer (rows 1 ⊔ rows 4) low_join_1_4
   rw [Subgroup.smul_sup,S8Seed9LowRelations.normalizer_one,
     S8Seed9LowRelations.normalizer_four] at h
-  simpa only [sup_comm] using h
+  simpa only [sup_comm] using! h
 
 theorem join_property (i j : Fin 5) : LowOrEscape (rows i ⊔ rows j) := by
   fin_cases i <;> fin_cases j
@@ -501,7 +502,7 @@ theorem low_or_escape_of_conjugate (U Q : Subgroup Ambient) (hQU : Q ≤ U)
   · exact Or.inl ⟨i, c, hi⟩
   · right
     have h := PermutationPrimePowerSeedEscape.conjugate 2 16 c⁻¹ _ hescape
-    simpa only [map_inv, inv_smul_smul] using h
+    simpa only [map_inv, inv_smul_smul] using! h
 
 end SymmetricSubgroupAsymptotics.S8Seed9OvergroupCoverage
 end

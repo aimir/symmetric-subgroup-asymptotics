@@ -16,6 +16,7 @@ No finite subgroup catalogue of `GL(2,3)` occurs here.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -47,7 +48,7 @@ theorem degreeNine_translationParameters
     C.equiv.symm.injective
   have hdegree : 9 = P.p ^ C.d := by
     rw [← hr]
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
       P.degree_eq_prime_pow_finrank C.equiv (origin block)
   exact prime_pow_positive_injective (d := C.d) (e := 2)
     P.p_prime (by norm_num : Nat.Prime 3) C.d_pos (by norm_num)
@@ -152,7 +153,7 @@ theorem degreeNineLinearBlockKernel_eq_bot_of_coordinate_range_eq_bot
       apply Subtype.ext
       simp [k₀]
     rw [htop, hkconj, hk₀, mul_one, mul_inv_cancel] at hconj
-    simpa only [map_one] using hconj
+    simpa only [map_one] using! hconj
   exact congrArg Subtype.val hkone
 
 /-- In the nonzero whole-kernel branch every literal coordinate range is
@@ -186,7 +187,7 @@ theorem degreeNine_translation_le_wholeCorePreimage :
     degreeNineLinearBlockKernel block P
   have heone : QuotientGroup.mk' (E block P) e = 1 :=
     (QuotientGroup.eq_one_iff e).mpr he
-  simpa only [heone] using
+  simpa only [heone] using!
     (Subgroup.one_mem (degreeNineLinearBlockKernel block P))
 
 /-- If the whole linear block kernel vanishes, its original preimage is
@@ -399,7 +400,7 @@ theorem degreeNineWholeBlockTop_primeSectionalRank
     PrimeSectionalRankBound p block.Top
       (Nat.card block.Points / p) := by
   intro K
-  simpa only [Fintype.card_eq_nat_card] using
+  simpa only [Fintype.card_eq_nat_card] using!
     (permutation_primeCharacterRank_le p K block.Points)
 
 /-- The retained top is a quotient section of the literal block top. -/

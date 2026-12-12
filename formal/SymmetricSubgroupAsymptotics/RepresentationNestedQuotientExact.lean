@@ -192,7 +192,7 @@ noncomputable def nestedQuotientMapKernelEquiv
     apply (Submodule.Quotient.eq _).mpr
     have hmem : i (c.1 - d.1) ∈ A.toSubmodule := by
       have hquot := congrArg Subtype.val hxy
-      simpa only [map_sub] using (Submodule.Quotient.eq _).mp hquot
+      simpa only [map_sub] using! (Submodule.Quotient.eq _).mp hquot
     exact hmem
   · intro z
     obtain ⟨b, hb⟩ :=
@@ -224,7 +224,7 @@ noncomputable def nestedQuotientMapKernelEquiv
     apply (Submodule.Quotient.eq _).mpr
     change i c - b.1 ∈ A
     rw [hc]
-    simpa only [sub_sub_cancel_left] using A.toSubmodule.neg_mem ha
+    simpa only [sub_sub_cancel_left] using! A.toSubmodule.neg_mem ha
 
 end SymmetricSubgroupAsymptotics
 

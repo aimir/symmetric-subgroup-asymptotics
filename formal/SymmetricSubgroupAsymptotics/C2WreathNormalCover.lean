@@ -55,7 +55,7 @@ theorem centralizing_base_eq_one (hcenter : Subgroup.center A = ⊥)
       simpa only [mul_left', hr, swapAut_gen, swapAut_one, left_inl,
         right_inl, Prod.fst_mul, mul_one] using h
     exact (ha (mul_right_cancel (show a * g.left.1 = 1 * g.left.1 by
-      simpa only [one_mul] using he.symm))).elim
+      simpa only [one_mul] using! he.symm))).elim
 
 theorem normal_inter_base_ne_bot (hcenter : Subgroup.center A = ⊥)
     (N : Subgroup (W A)) (hN : N.Normal) (hNb : N ≠ ⊥) :
@@ -74,7 +74,7 @@ theorem normal_inter_base_ne_bot (hcenter : Subgroup.center A = ⊥)
   have hc : g * inl v * g⁻¹ * (inl v)⁻¹ ∈ N ⊓ B := by
     refine ⟨?_, B.mul_mem ((inferInstance : B.Normal).conj_mem _ hv g) (B.inv_mem hv)⟩
     have hi := hN.conj_mem g⁻¹ (N.inv_mem hg) (inl v)
-    simpa only [mul_assoc] using N.mul_mem hg hi
+    simpa only [mul_assoc] using! N.mul_mem hg hi
   have he : g * inl v * g⁻¹ * (inl v)⁻¹ = 1 := Subgroup.mem_bot.mp (hb ▸ hc)
   calc
     g * inl v = (g * inl v * g⁻¹ * (inl v)⁻¹) * (inl v * g) := by group
@@ -100,7 +100,7 @@ theorem first_inter_ne_bot (hcenter : Subgroup.center A = ⊥)
     · exact ⟨g.left, hginl ▸ hg.1, hfirst⟩
     · refine ⟨(g.left.2, g.left.1), ?_, hsecond⟩
       have hc := hN.conj_mem (inl g.left) (hginl ▸ hg.1) (inr gen)
-      simpa only [← map_inv, ← inl_aut, swapAut_gen] using hc
+      simpa only [← map_inv, ← inl_aut, swapAut_gen] using! hc
   obtain ⟨v, hv, hv1⟩ := hex
   intro hbot
   have hz : v.1 ∈ Subgroup.center A := by
@@ -118,7 +118,7 @@ theorem first_inter_ne_bot (hcenter : Subgroup.center A = ⊥)
     have hc : firstFactor (v.1 * a * v.1⁻¹ * a⁻¹) ∈ N := by
       rw [heq]
       have hi := hN.conj_mem (inl v)⁻¹ (N.inv_mem hv) (firstFactor a)
-      simpa only [mul_assoc] using N.mul_mem hv hi
+      simpa only [mul_assoc] using! N.mul_mem hv hi
     have he : v.1 * a * v.1⁻¹ * a⁻¹ = 1 :=
       Subgroup.mem_bot.mp (hbot ▸ (show _ ∈ N.comap firstFactor from hc))
     calc
@@ -139,8 +139,8 @@ theorem product_normal_cover (hcenter : Subgroup.center A = ⊥)
   have hb : (inl (b, 1) : W A) ∈ N := hK hab.2
   have hb' : (inl (1, b) : W A) ∈ N := by
     have hc := hN.conj_mem (inl (b, 1)) hb (inr gen)
-    simpa only [← map_inv, ← inl_aut, swapAut_gen] using hc
-  simpa only [← map_mul, Prod.mk_mul_mk, mul_one, one_mul] using N.mul_mem ha hb'
+    simpa only [← map_inv, ← inl_aut, swapAut_gen] using! hc
+  simpa only [← map_mul, Prod.mk_mul_mk, mul_one, one_mul] using! N.mul_mem ha hb'
 
 theorem simple_kernel_normal_cover [IsSimpleGroup A]
     (hcenter : Subgroup.center A = ⊥)

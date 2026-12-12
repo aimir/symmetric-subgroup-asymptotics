@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.DegreeTwelveNineTranslations
-import SymmetricSubgroupAsymptotics.OriginalKernelArbitraryNormalQuotient
+module
+
+public import SymmetricSubgroupAsymptotics.DegreeTwelveNineTranslations
+public import SymmetricSubgroupAsymptotics.OriginalKernelArbitraryNormalQuotient
+
+@[expose] public section
 
 /-!
 # An intrinsic binary-base owner with the whole nine-translation quotient
@@ -21,6 +25,7 @@ transitivity of the ambient nine labels.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -265,7 +270,8 @@ def fourByThree_nineTopOwnerWitness
     action_transitive := hNine.2.2.2
     conjugation := fun a s => ?_ }
   · have h := DegreeTwelveFourBlockCore.core_card_le D.topMap ρ hρ
-    simpa only [hPoints] using h
+    norm_num only [hPoints] at h
+    exact h
   · exact DegreeTwelveNineTranslations.originalLocalPermutation_conjugation D.map D.map_equivariant e a s
 
 /-- Structural owner installation; no final counting premise is introduced. -/

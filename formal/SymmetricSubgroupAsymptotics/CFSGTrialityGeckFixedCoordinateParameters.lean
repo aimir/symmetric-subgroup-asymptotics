@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckHeightCoordinateAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckHeightCoordinateAction
+
+@[expose] public section
 
 /-! Fixed classes in the actual height quotient have the literal
 one-parameter Frobenius triples.  These equations use the checked action
 on the word-root chart, including the cyclic reindexing of its top layer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

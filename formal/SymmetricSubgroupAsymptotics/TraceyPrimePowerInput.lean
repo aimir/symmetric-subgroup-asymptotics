@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.RepresentationGeneratorHead
-import Mathlib.RepresentationTheory.Induced
-import Mathlib.RepresentationTheory.Subrepresentation
-import Mathlib.GroupTheory.PGroup
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import SymmetricSubgroupAsymptotics.RepresentationGeneratorHead
+public import Mathlib.RepresentationTheory.Induced
+public import Mathlib.RepresentationTheory.Subrepresentation
+public import Mathlib.GroupTheory.PGroup
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 
 /-! A precise permitted literature interface, specialized to finite
 p-groups in the prime field. Tracey, "Minimal generation of transitive

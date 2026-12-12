@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.BinaryNormalFiniteEntry8
-import SymmetricSubgroupAsymptotics.GeneratedPair8.Installed8T10
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryNormalFiniteEntry8
+public import SymmetricSubgroupAsymptotics.GeneratedPair8.Installed8T10
+
+@[expose] public section
 
 /-! All original normal states of 8T10 enter their checked finite branch.
 Character counting and the whole-family weighted sum remain separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 noncomputable section

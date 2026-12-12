@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeEdges
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortComplementUnique
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixBlockProjection
-import SymmetricSubgroupAsymptotics.CFSGAlgebraConjugationAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeEdges
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortComplementUnique
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixBlockProjection
+public import SymmetricSubgroupAsymptotics.CFSGAlgebraConjugationAction
+
+@[expose] public section
 
 /-! The actual canonical outer words act on cube first coefficients by
 integral unit edge maps. Linearity is literal matrix conjugation; its
@@ -48,7 +52,7 @@ theorem zero_bit_linear_sign (a : Cube) (j : Fin 3) (hbit : a j = 0) :
   have hp := outerWord_preserving K j t
   have hpinv := (preservingUnits (K := K) middleWeight).inv_mem hp
   have h := congrArg (fun z : UnitsD4 K => firstLayer middleWeight z) (hedge K t 1)
-  dsimp only at h
+  dsimp -failIfUnchanged only at h
   rw [firstLayer_conjugate K middleWeight _ _ hp hpinv,
     firstLayer_mul middleWeight _ _
       (cubeWord_strict K (Function.update a j 1) ((ε:K)*(1*t))) (cubeWord_strict K a 1)] at h
@@ -67,7 +71,7 @@ theorem one_bit_linear_fixed (K : Type) [Field K] (a : Cube) (j : Fin 3)
     rw [hcomm.eq]
     group
   have h := congrArg (fun z : UnitsD4 K => firstLayer middleWeight z) he
-  dsimp only at h
+  dsimp -failIfUnchanged only at h
   rw [firstLayer_conjugate K middleWeight _ _ hp hpinv] at h
   simp only [cubeWord_firstLayer, one_smul] at h
   exact h

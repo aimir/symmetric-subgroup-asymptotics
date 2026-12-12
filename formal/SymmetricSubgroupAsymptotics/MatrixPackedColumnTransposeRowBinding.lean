@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MatrixModelSelectedRowVectorReflection
 using ONLY a pure packed-Nat transpose certificate. No native coefficient
 string is decoded again, and no field/group/order assumption is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.MatrixPackedColumnTransposeRowBinding
 open MatrixNaturalRowDotReflection
 

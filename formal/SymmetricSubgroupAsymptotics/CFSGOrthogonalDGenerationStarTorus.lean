@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationInitialRootMatrices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationInitialRootMatrices
+
+@[expose] public section
 
 /-! The literal SL2 torus on the recovered star root. Its membership
 uses the two actual star root lines, and its diagonal acts at coordinates
 1 and last. This is the torus used after conjugating the whole subgroup
 in the second endpoint geometry. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationStarTorus
@@ -43,7 +48,7 @@ theorem starTorus_coe (s : ℕ) (g : Kˣ) :
     constructor
     · intro h
       have hh := congrArg (starPermutation s) h
-      simpa [starPermutation] using hh
+      simpa [starPermutation] using! hh
     · rintro rfl
       simp [starPermutation]
   have hl (i : Fin (s + 4)) : starPermutation s i = last (s + 2) ↔ i = last (s + 2) := by

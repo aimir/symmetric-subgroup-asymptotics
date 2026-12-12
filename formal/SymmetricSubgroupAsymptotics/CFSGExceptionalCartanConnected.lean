@@ -1,6 +1,11 @@
-import Mathlib.Data.Matrix.Cartan
-import Mathlib.Logic.Relation
-import Mathlib.Tactic.FinCases
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+public import Mathlib.Logic.Relation
+public import Mathlib.Tactic.FinCases
+
+public import Mathlib.LinearAlgebra.Matrix.Defs
+@[expose] public section
 
 /-! Explicit paths in the three literal exceptional simply-laced Cartan graphs. -/
 set_option autoImplicit false
@@ -17,7 +22,8 @@ private theorem connected_of_zero {n : ℕ} [NeZero n] (A : Matrix (Fin n) (Fin 
     change A b a=A a b at he
     rwa [he]
   intro i j
-  exact ((Relation.ReflTransGen.symmetric hr) (h i)).trans (h j)
+  letI : Std.Symm (fun a b => A a b ≠ 0) := { symm := hr }
+  exact ((Relation.ReflTransGen.stdSymm (r := fun a b => A a b ≠ 0)).symm 0 i (h i)).trans (h j)
 
 theorem E8_connected : ∀ i j,
     Relation.ReflTransGen (fun a b=>CartanMatrix.E₈ a b≠0) i j := by

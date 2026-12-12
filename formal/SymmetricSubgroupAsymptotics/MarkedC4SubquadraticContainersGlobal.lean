@@ -6,6 +6,9 @@ menu. The retained labelled transitive-count input supplies it; the sharper
 Pyber representative estimate is not an input to this assembly. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open Filter
 

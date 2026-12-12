@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMixedTracePencil
-import SymmetricSubgroupAsymptotics.CFSGHermitianRankTwoSingularSection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMixedTracePencil
+public import SymmetricSubgroupAsymptotics.CFSGHermitianRankTwoSingularSection
+
+@[expose] public section
 
 /-! The actual rank-four five-space discharges the generic signed-trace
 pencil and singular-section theorem. The middle action stays separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

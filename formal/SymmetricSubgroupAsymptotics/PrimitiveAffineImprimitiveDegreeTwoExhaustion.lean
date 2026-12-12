@@ -16,6 +16,7 @@ central-binomial rate; the mixed tail uses the retained binary valuation.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -92,7 +93,7 @@ noncomputable def of_degreeTwo_largePrime
     block P q e 2 hq he hdiv hmax (by norm_num)
       (component_card_dvd_2 block P hr)
   apply smallAffine_even_budget_margin 2 (blocks block) w
-      (by simpa only [hr] using width_eq block)
+      (by simpa only [hr] using! width_eq block)
       (by
         rw [width_eq block, hr]
         exact ⟨Nat.card block.Points, by ring⟩)
@@ -128,7 +129,7 @@ noncomputable def of_degreeTwo_ternaryTwo
     block P 3 e 2 (by norm_num) (by omega) hdiv hmax (by norm_num)
       (component_card_dvd_2 block P hr)
   apply smallAffine_even_budget_margin 2 (blocks block) w
-      (by simpa only [hr] using width_eq block)
+      (by simpa only [hr] using! width_eq block)
       (by
         rw [width_eq block, hr]
         exact ⟨Nat.card block.Points, by ring⟩)
@@ -171,7 +172,7 @@ noncomputable def of_degreeTwo_binaryPrimePowerNine
     block P 2 e 2 Nat.prime_two (by omega) hs (by norm_num)
       (component_card_dvd_2 block P hr)
   apply smallAffine_even_budget_margin 2 (blocks block) w
-      (by simpa only [hr] using width_eq block)
+      (by simpa only [hr] using! width_eq block)
       (by
         rw [width_eq block, hr]
         exact Even.mul_left (even_iff_two_dvd.mpr
@@ -219,7 +220,7 @@ noncomputable def of_degreeTwo_binaryEleven
     block P 2 e 2 Nat.prime_two (by omega) hdiv hmax (by norm_num)
       (component_card_dvd_2 block P hr)
   apply smallAffine_even_budget_margin 2 (blocks block) w
-      (by simpa only [hr] using width_eq block)
+      (by simpa only [hr] using! width_eq block)
       (by
         rw [width_eq block, hr]
         exact Even.mul_left (even_iff_two_dvd.mpr
@@ -252,7 +253,7 @@ noncomputable def degreeTwoExhaustion
   · let E := ExactPrimaryDivisor.ofPrimeDvd (blocks_ne_zero block)
       (by norm_num : Nat.Prime 3) (dvd_trans (by norm_num : 3 ∣ 3 ^ 2) h9)
     have he : 2 ≤ E.e := by
-      simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using
+      simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using!
         (valuation_ge_of_pow_dvd block (by norm_num : Nat.Prime 3) h9)
     exact .inl (of_degreeTwo_ternaryTwo hTraceyHalf hTraceyLog
       hTraceyRefined hTraceyPerm block P hr E.e he E.pow_dvd
@@ -262,7 +263,7 @@ noncomputable def degreeTwoExhaustion
     · let E := ExactPrimaryDivisor.ofPrimeDvd (blocks_ne_zero block)
         Nat.prime_two (dvd_trans (by norm_num : 2 ∣ 2 ^ 11) h2048)
       have he : 11 ≤ E.e := by
-        simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using
+        simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using!
           (valuation_ge_of_pow_dvd block Nat.prime_two h2048)
       exact .inl (of_degreeTwo_binaryEleven hTraceyHalf hTraceyLog
         hTraceyRefined hTraceyPerm block P hr E.e he E.pow_dvd
@@ -273,11 +274,11 @@ noncomputable def degreeTwoExhaustion
       have hk : blocks block = 3 * k := by
         have hk0 := Classical.choose_spec h3
         change blocks block = 3 * k at hk0
-        simpa [Nat.mul_comm] using hk0
+        simpa [Nat.mul_comm] using! hk0
       have hkdiv : k ∣ 2 ^ 10 := by
         have hmul : 3 * k ∣ 3 * 2 ^ 10 := by
           rw [hk] at hdvd
-          simpa [Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc] using hdvd
+          simpa [Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc] using! hdvd
         exact Nat.dvd_of_mul_dvd_mul_left (by norm_num : 0 < 3) hmul
       let a := Classical.choose ((Nat.dvd_prime_pow Nat.prime_two).mp hkdiv)
       have haspec := Classical.choose_spec
@@ -289,22 +290,22 @@ noncomputable def degreeTwoExhaustion
     · let E := ExactPrimaryDivisor.ofPrimeDvd (blocks_ne_zero block)
         Nat.prime_two (dvd_trans (by norm_num : 2 ∣ 2 ^ 9) h512)
       have he : 9 ≤ E.e := by
-        simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using
+        simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using!
           (valuation_ge_of_pow_dvd block Nat.prime_two h512)
       have hdvd : blocks block ∣ 2 ^ E.e := by
-        simpa only [pow_zero, mul_one] using
+        simpa only [pow_zero, mul_one] using!
           (dvd_binary_ternary_bounded (a := E.e) (b := 0)
           (blocks_ne_zero block) hlarge
           E.pow_succ_not_dvd (by
-            simpa only [Nat.zero_add, pow_one] using h3))
+            simpa only [Nat.zero_add, pow_one] using! h3))
       have hs : blocks block = 2 ^ E.e :=
         Nat.dvd_antisymm hdvd E.pow_dvd
       exact .inl (of_degreeTwo_binaryPrimePowerNine hTraceyHalf hTraceyLog
         hTraceyRefined hTraceyPerm block P hr E.e he hs)
     · have hdvd : blocks block ∣ 2 ^ 8 := by
-        simpa using dvd_binary_ternary_bounded (a := 8) (b := 0)
+        simpa using! dvd_binary_ternary_bounded (a := 8) (b := 0)
           (blocks_ne_zero block) hlarge h512
-            (by simpa only [Nat.zero_add, pow_one] using h3)
+            (by simpa only [Nat.zero_add, pow_one] using! h3)
       let a := Classical.choose ((Nat.dvd_prime_pow Nat.prime_two).mp hdvd)
       have haspec := Classical.choose_spec
         ((Nat.dvd_prime_pow Nat.prime_two).mp hdvd)
@@ -313,7 +314,7 @@ noncomputable def degreeTwoExhaustion
       have ha1 : 1 ≤ a := by
         by_contra ha0
         have : a = 0 := by omega
-        have hs1 : blocks block = 1 := by simpa [this] using hsa
+        have hs1 : blocks block = 1 := by simpa [this] using! hsa
         have hs2 := block.degrees_ge_two.2
         change 2 ≤ blocks block at hs2
         omega

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticPolarity
-import SymmetricSubgroupAsymptotics.CFSGLinearFunctionalKernels
-import SymmetricSubgroupAsymptotics.CFSGLinePreservingLinearMap
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticPolarity
+public import SymmetricSubgroupAsymptotics.CFSGLinearFunctionalKernels
+public import SymmetricSubgroupAsymptotics.CFSGLinePreservingLinearMap
+
+@[expose] public section
 
 /-! An actual linear equivalence preserving all zero-pairing tests is
 an alternating similitude. The multiplier is derived from literal
 functionals, rather than supplied by a recognition hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticLinearSimilitudes
 open CFSGSymplecticSerreMatrices CFSGSymplecticTransvectionGeometry
@@ -34,7 +39,7 @@ theorem pulledDual_ne_zero (n : ℕ) (e : (Index n → K) ≃ₗ[K] (Index n →
   intro h
   have hh := congrArg (fun f : Module.Dual K (Index n → K) => f (e.symm w)) h
   change pairing n (e v) (e (e.symm w)) = 0 at hh
-  exact hw (by simpa only [e.apply_symm_apply] using hh)
+  exact hw (by simpa only [e.apply_symm_apply] using! hh)
 
 theorem exists_multiplier (n : ℕ) (hn : 0 < n)
     (e : (Index n → K) ≃ₗ[K] (Index n → K))

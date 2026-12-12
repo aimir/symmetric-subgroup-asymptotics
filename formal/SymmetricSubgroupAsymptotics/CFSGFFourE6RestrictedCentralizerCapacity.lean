@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6RootFieldEmbedding
-import SymmetricSubgroupAsymptotics.CFSGFFourE6CentralizerCapacity
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeRootGenerated
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6RootFieldEmbedding
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6CentralizerCapacity
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeRootGenerated
+
+@[expose] public section
 
 /-! Nine actual parameters from a sigma-fixed embedded coefficient
 field, INSIDE the target field's literal semilinear fixed-U centralizer.
@@ -9,6 +13,7 @@ lies in the corresponding K-generated subgroup, which centralizes the
 FULL K root line; centralizing only the embedded F points is never used.
 No fixed-group recognition or original-source faithfulness is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

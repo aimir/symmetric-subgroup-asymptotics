@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CriticalProducts
-import SymmetricSubgroupAsymptotics.CriticalProfileAssembly
+module
+
+public import SymmetricSubgroupAsymptotics.CriticalProducts
+public import SymmetricSubgroupAsymptotics.CriticalProfileAssembly
+
+@[expose] public section
 
 /-! Indexed original-action groups transported to the concrete binary product. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

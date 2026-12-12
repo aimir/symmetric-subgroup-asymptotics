@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualHistoryKeyFibre
 The whole order/normal-chain menu is charged ONCE, the stopping cost ONCE,
 and the single vertical Hall polynomial ONCE. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualGlobalHistoryBound
@@ -52,7 +53,7 @@ theorem card_le
       letI : Fintype (Fibre n G (ActualGlobalMarkGeneratorRank.Marks r) q) := Fintype.ofFinite _
       have hz : Nat.card (Fibre n G (ActualGlobalMarkGeneratorRank.Marks r) q)=0 := by
         simp [Nat.card_eq_fintype_card]
-      simpa only [hz,Nat.cast_zero] using hR
+      simpa only [hz,Nat.cast_zero] using! hR
   have hpartition := card_eq_sum n G (ActualGlobalMarkGeneratorRank.Marks r)
   have hs : (Nat.card (ActualFullPhysicalWordPeel.Family (fun i => ↥(G i))
       (ActualGlobalMarkGeneratorRank.Marks r)) : ℝ) ≤ (Nat.card (Key n G) : ℝ)*R := by
@@ -63,6 +64,6 @@ theorem card_le
   have hk : (Nat.card (Key n G) : ℝ) ≤ menuCost t K := by
     unfold menuCost
     exact_mod_cast card_key_le n G K hK
-  simpa only [R,mul_assoc] using hs.trans (mul_le_mul_of_nonneg_right hk hR)
+  simpa only [R,mul_assoc] using! hs.trans (mul_le_mul_of_nonneg_right hk hR)
 
 end SymmetricSubgroupAsymptotics.MarkedC4.ActualGlobalHistoryBound

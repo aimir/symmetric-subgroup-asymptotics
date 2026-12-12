@@ -1,10 +1,15 @@
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! The two literal parameters 1 and -1 recover both coefficients of a
 quadratic root polynomial in odd characteristic. No exponential truncation
 or characteristic-zero argument is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGQuadraticParameterCentralizer
 variable {K I : Type*} [Field K] [Fintype I] [DecidableEq I]
 

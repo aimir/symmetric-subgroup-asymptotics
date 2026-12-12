@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryS16SourceOrbitPartition
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16SourceOrbitPartition
+
+@[expose] public section
 
 /-!
 # Recorded status under the S16 source-orbit matching
@@ -10,6 +14,7 @@ degree discriminator.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 open scoped Classical
@@ -45,7 +50,7 @@ theorem sourceOrbitEquiv_recorded
       BinaryS16DirectPhysicalTarget.blocks C K := by
     simpa only [BinaryS16DirectPhysicalEncoding.blocks,
       BinaryS16DirectPhysicalEncoding.rawBlocks,
-      BinaryS16DirectPhysicalTarget.blocks] using hblocks
+      BinaryS16DirectPhysicalTarget.blocks] using! hblocks
   obtain ⟨p,hp,_hp_unique⟩ := matching_recordedOrbit_of_blocks_eq C
     hblocksTarget
     (⟨o,ho⟩ : RecordedOrbit (subgroup C H) (residualSector C H))
@@ -98,7 +103,7 @@ theorem sourceOrbitEquiv_recordAt
           BinaryS16DirectPhysicalTarget.blocks C K := by
         simpa only [BinaryS16DirectPhysicalEncoding.blocks,
           BinaryS16DirectPhysicalEncoding.rawBlocks,
-          BinaryS16DirectPhysicalTarget.blocks] using hblocks
+          BinaryS16DirectPhysicalTarget.blocks] using! hblocks
       obtain ⟨q,hq,_hq_unique⟩ := matching_recordedOrbit_of_blocks_eq C
         hblocksTarget.symm
         (⟨(sourceOrbitEquiv C hblocks htarget) o,hp⟩ :

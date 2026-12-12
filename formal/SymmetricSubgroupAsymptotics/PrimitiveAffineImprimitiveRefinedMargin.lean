@@ -14,6 +14,7 @@ count.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -54,7 +55,7 @@ noncomputable def of_refinedFactorBudget
       heta0.trans (refinedWeightedFactorBudget_mono_of_dvd rate hrate
         (Nat.card_pos (α := block.Component)).ne' hn hdiv)
     have hv : T.envelope.v = Nat.card block.Points := by
-      simpa only [T, tower, Fintype.card_eq_nat_card] using
+      simpa only [T, tower, Fintype.card_eq_nat_card] using!
         ActualWreathCompressionTower.envelope_v T
     change preE7CharacterRho * w ≤
       ((evenWidth w : ℝ) - T.envelope.v) / 8 - T.envelope.eta
@@ -80,12 +81,12 @@ noncomputable def of_integralRefinedFactorBudget
     let tr := trace hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P
     let T := tower hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P
     have hintegral : T.IntegralCapacities := by
-      simpa only [T, tower, tr, trace] using tr.integralCapacities
+      simpa only [T, tower, tr, trace] using! tr.integralCapacities
     have heta : T.envelope.eta ≤ integralRefinedWeightedFactorBudget rate n :=
       T.envelope_eta_le_integralRefinedFactorBudget_of_dvd hintegral rate hrate
         hcapacity n hn hdiv
     have hv : T.envelope.v = Nat.card block.Points := by
-      simpa only [T, tower, Fintype.card_eq_nat_card] using
+      simpa only [T, tower, Fintype.card_eq_nat_card] using!
         ActualWreathCompressionTower.envelope_v T
     change preE7CharacterRho * w ≤
       ((evenWidth w : ℝ) - T.envelope.v) / 8 - T.envelope.eta
@@ -111,10 +112,10 @@ noncomputable def of_integralTraceyPrimary
       (ActualWreathCompressionTower.traceyPrimaryRate_nonneg
         (Nat.card block.Points) q e) n hn hdiv
   · let T := tower hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P
-    simpa only [Fintype.card_eq_nat_card] using
+    simpa only [Fintype.card_eq_nat_card] using!
       (ActualWreathCompressionTower.capacityRateBound_traceyPrimary
-        q e hq he (by simpa only [Fintype.card_eq_nat_card] using hqdiv)
-          (by simpa only [Fintype.card_eq_nat_card] using hqmax) T)
+        q e hq he (by simpa only [Fintype.card_eq_nat_card] using! hqdiv)
+          (by simpa only [Fintype.card_eq_nat_card] using! hqmax) T)
   · exact hmargin
 
 /-- Integral construction at an exact prime-power block count. -/
@@ -133,9 +134,9 @@ noncomputable def of_integralTraceyPrimePower
       (ActualWreathCompressionTower.traceyPrimePowerRate_nonneg q e)
       n hn hdiv
   · let T := tower hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P
-    simpa only [Fintype.card_eq_nat_card] using
+    simpa only [Fintype.card_eq_nat_card] using!
       (ActualWreathCompressionTower.capacityRateBound_traceyPrimePower
-        q e hq he (by simpa only [Fintype.card_eq_nat_card] using hs) T)
+        q e hq he (by simpa only [Fintype.card_eq_nat_card] using! hs) T)
   · exact hmargin
 
 /-- Select Tracey's sharp primary bound at an exact prime-power divisor of
@@ -158,10 +159,10 @@ noncomputable def of_traceyPrimary
       (ActualWreathCompressionTower.traceyPrimaryRate_nonneg
         (Nat.card block.Points) q e) n hn hdiv
   · let T := tower hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P
-    simpa only [Fintype.card_eq_nat_card] using
+    simpa only [Fintype.card_eq_nat_card] using!
       (ActualWreathCompressionTower.capacityRateBound_traceyPrimary
-        q e hq he (by simpa only [Fintype.card_eq_nat_card] using hqdiv)
-          (by simpa only [Fintype.card_eq_nat_card] using hqmax) T)
+        q e hq he (by simpa only [Fintype.card_eq_nat_card] using! hqdiv)
+          (by simpa only [Fintype.card_eq_nat_card] using! hqmax) T)
   · exact hmargin
 
 /-- At an exact prime-power block count, select the soluble-transitive
@@ -181,9 +182,9 @@ noncomputable def of_traceyPrimePower
       (ActualWreathCompressionTower.traceyPrimePowerRate_nonneg q e)
       n hn hdiv
   · let T := tower hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P
-    simpa only [Fintype.card_eq_nat_card] using
+    simpa only [Fintype.card_eq_nat_card] using!
       (ActualWreathCompressionTower.capacityRateBound_traceyPrimePower
-        q e hq he (by simpa only [Fintype.card_eq_nat_card] using hs) T)
+        q e hq he (by simpa only [Fintype.card_eq_nat_card] using! hs) T)
   · exact hmargin
 
 end ComponentSource

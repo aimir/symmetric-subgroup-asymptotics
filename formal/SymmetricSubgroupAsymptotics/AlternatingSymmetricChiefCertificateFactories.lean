@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.SmallAffineChiefOrderSavingCertificate
 quotients. The premises concern literal maps and numerical order budgets;
 no chief-series or affine-capacity conclusion is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
@@ -37,7 +38,7 @@ def simpleQuotient [IsSimpleGroup S] (cap : ℕ)
       noncommutative := top_noncommutative hnc
       le_every_nontrivial_normal := by
         intro K hK hne
-        rcases IsSimpleGroup.eq_bot_or_eq_top_of_normal K hK with hb | ht
+        rcases (haveI := hK; IsSimpleGroup.eq_bot_or_eq_top_of_normal K) with hb | ht
         · exact False.elim (hne hb)
         · rw [ht]
       order_budget := by
@@ -49,14 +50,14 @@ def simpleQuotient [IsSimpleGroup S] (cap : ℕ)
 private theorem alternating_noncommutative (n : ℕ) (hn : 5 ≤ n) :
     ¬ IsMulCommutative (alternatingGroup (Fin n)) := by
   rw [alternatingGroup.isMulCommutative_iff_card_le_three]
-  simpa using (show ¬ n ≤ 3 by omega)
+  simpa using! (show ¬ n ≤ 3 by omega)
 
 def alternatingQuotient (n : ℕ) (hn : 5 ≤ n) (cap : ℕ)
     (f : G →* alternatingGroup (Fin n)) (hf : Function.Surjective f)
     (hbudget : ArithmeticFunction.cardFactors (Nat.card G) ≤
       ArithmeticFunction.cardFactors (Nat.card (alternatingGroup (Fin n)))+cap) :
     SmallAffineChiefOrderSavingCertificate G cap := by
-  letI := alternatingGroup.isSimpleGroup (α := Fin n) (by simpa using hn)
+  letI := alternatingGroup.isSimpleGroup (α := Fin n) (by simpa using! hn)
   exact simpleQuotient cap f hf (alternating_noncommutative n hn) hbudget
 
 def symmetricQuotient (n : ℕ) (hn : 5 ≤ n) (cap : ℕ)
@@ -77,7 +78,7 @@ def symmetricQuotient (n : ℕ) (hn : 5 ≤ n) (cap : ℕ)
         intro K hK hne
         letI : K.Normal := hK
         letI : Nontrivial K := K.nontrivial_iff_ne_bot.mpr hne
-        exact Equiv.Perm.alternatingGroup_le_of_normal (by simpa using hn) inferInstance
+        exact Equiv.Perm.alternatingGroup_le_of_normal (by simpa using! hn) inferInstance
       order_budget := hbudget }
 
 def alternatingEquiv (n : ℕ) (hn : 5 ≤ n) (e : G ≃* alternatingGroup (Fin n)) :

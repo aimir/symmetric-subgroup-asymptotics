@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalHead16T1547
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalHead16T1547
+
+@[expose] public section
 
 /-! The second relative radical of the actual 16T1547 derived radical
 is its original central subgroup of order two. All square and mixed
@@ -6,6 +10,7 @@ tests use the eight existing rows and the six original ambient
 generators. Consequences apply to every whole-original-group normal
 subgroup inside R, without a list of normal planes. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -16,13 +21,13 @@ abbrev Original := BinaryCarrierRadicalHead16T1547.Original
 abbrev D := commutator Original
 abbrev R := primeRelativeRadical 2 D
 abbrev Z := BinaryCarrierRadicalHead16T1547.Z
-private abbrev g := BinaryActionData16.node1547Generators
-private abbrev ambient := closureGenerators g
-private abbrev rows := BinaryCarrierDerivedRadical16T1547.elements
-private abbrev ambientRows := BinaryCarrierDerivedRadical16T1547.ambientRows
-private abbrev saturation := BinaryCarrierRadicalHead16T1547.certificate
+abbrev g := BinaryActionData16.node1547Generators
+abbrev ambient := closureGenerators g
+abbrev rows := BinaryCarrierDerivedRadical16T1547.elements
+abbrev ambientRows := BinaryCarrierDerivedRadical16T1547.ambientRows
+abbrev saturation := BinaryCarrierRadicalHead16T1547.certificate
 
-private def mixedHit : Fin 8 → Fin 6 → Bool :=
+def mixedHit : Fin 8 → Fin 6 → Bool :=
   ![![false,false,false,false,false,false],
     ![false,false,false,false,false,false],
     ![false,false,false,false,true,false],
@@ -82,10 +87,12 @@ theorem rows_mixed (i : Fin 8) (j : Fin 6) :
     rw [BinaryCarrierDerivedRadical16T1547.elements_coe,
       BinaryCarrierDerivedRadical16T1547.elements_coe]
     simpa only [h, ↓reduceIte] using mixed_pointwise i j x
-  · simp only [h, ↓reduceIte]
+  · simp only [h]
     change ⁅(rows i : Equiv.Perm (Fin 16)), g j⁆ x = x
     rw [BinaryCarrierDerivedRadical16T1547.elements_coe]
-    simpa only [h, ↓reduceIte] using mixed_pointwise i j x
+    have hx := mixed_pointwise i j x
+    simp only [h, Bool.false_eq_true, ↓reduceIte] at hx
+    exact hx
 
 private theorem first_row_fixed : ∀ j : Fin 6, mixedHit 1 j = false := by
   decide +kernel

@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryFiveHyperplaneCover
 literal original word rows bound the top factor. The two factors use the
 same displacement subspace and the exact eleven-dimensional kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

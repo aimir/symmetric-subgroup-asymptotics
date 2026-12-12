@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierMixtureCompletion
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierMixtureCompletion
+
+@[expose] public section
 
 /-! Relabelling closure of literal profile unions and of the complete
 finite-alphabet mixture. Relabelling changes the existential chart, leaving
 the original model subgroup and its predicate unchanged. Thus no invariance
 assumption on that model predicate is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

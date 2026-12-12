@@ -9,6 +9,7 @@ common affine width cost, uniformly in the block count and source degree.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -44,7 +45,7 @@ theorem degreeThreeTranslationCoefficient_bound
         (by norm_num : (0 : ℝ) < 3) (by norm_num : (3 : ℝ) ≤ 4)
       simpa [show (4 : ℝ) = 2 ^ (2 : ℕ) by norm_num,
         Real.logb_pow,
-        Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using h
+        Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using! h
     dsimp [X]
     linarith
   have hXsq : X ^ 2 ≤ (4 : ℝ) ^ 2 := by nlinarith
@@ -65,7 +66,7 @@ theorem degreeThreeTranslationCoefficient_bound
       X * (A : ℝ) ≤
           4 * (s : ℝ) ^ 2 / q * X ^ 2 + B * X := by
         simpa only [X, A, q, B, one_mul, Nat.cast_ofNat,
-          Nat.cast_add, Nat.cast_one] using hraw
+          Nat.cast_add, Nat.cast_one] using! hraw
       _ ≤ 4 * (s : ℝ) ^ 2 / q * (4 : ℝ) ^ 2 + B * 4 :=
         add_le_add (mul_le_mul_of_nonneg_left hXsq hA0)
           (mul_le_mul_of_nonneg_left hX4 hB0)
@@ -93,7 +94,7 @@ theorem degreeThreeTranslationCoefficient_bound
     rw [← Real.rpow_natCast (3 : ℝ) A]
     exact hpowReal
   calc
-    C ≤ (3 : ℝ) ^ A := by simpa only [A] using hC
+    C ≤ (3 : ℝ) ^ A := by simpa only [A] using! hC
     _ = (2 : ℝ) ^ (X * (A : ℝ)) := hpow
     _ ≤ (2 : ℝ) ^ affineComponentCoefficientExponent 3 s w b :=
       Real.rpow_le_rpow_of_exponent_le (by norm_num) hexp

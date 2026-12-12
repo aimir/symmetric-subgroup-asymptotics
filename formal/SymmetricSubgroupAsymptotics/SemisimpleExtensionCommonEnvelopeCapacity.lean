@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.ModuleSubquotientGeneratorBound
 common envelope. Its generator slots control the entire semisimple target. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHalfScale
-import SymmetricSubgroupAsymptotics.CFSGHermitianSimilitudeLocalAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHalfScale
+public import SymmetricSubgroupAsymptotics.CFSGHermitianSimilitudeLocalAction
+
+@[expose] public section
 
 /-! The literal half-scaling equivalence belongs to the actual signed
 similitude subgroup. Its action fixes both original opposed point sets
 and has the displayed strong-mixed ray formula. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
@@ -29,7 +34,7 @@ theorem unitaryHalfSimilitude_fix_standard_point (q : CFSG.PrimePower) (r : ℕ)
   apply le_antisymm
   · rintro x ⟨y,hy,rfl⟩
     change unitaryHalfScale q r t u y ∈ P.val
-    simpa only [unitaryHalfScale_fix_standard q r t u y (hP hy)] using hy
+    simpa only [unitaryHalfScale_fix_standard q r t u y (hP hy)] using! hy
   · intro x hx
     refine ⟨x,hx,?_⟩
     exact unitaryHalfScale_fix_standard q r t u x (hP hx)

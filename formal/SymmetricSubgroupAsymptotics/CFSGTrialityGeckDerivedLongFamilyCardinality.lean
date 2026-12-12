@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDerivedLongLine
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedRootFamilyCardinality
-import SymmetricSubgroupAsymptotics.CFSGConjugateFamilyTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDerivedLongLine
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedRootFamilyCardinality
+public import SymmetricSubgroupAsymptotics.CFSGConjugateFamilyTransport
+
+@[expose] public section
 
 /-! The conjugate family in the SAME original derived action image is
 a cardinality factor of the already counted full fixed-matrix family. -/

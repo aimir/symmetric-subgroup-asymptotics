@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedQuadraticSpace
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeTorusParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedQuadraticSpace
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeTorusParameters
+
+@[expose] public section
 
 /-! Exact fixed-field linear parameters on the SAME defining-fixed
 space: two untouched coordinate strings and one quadratic-extension
 coordinate. The actual quadratic form is dot(x,y)+Norm(a), retaining
 the anisotropic final plane in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -55,7 +60,7 @@ theorem norm_coe (q : CFSG.PrimePower) (a : q.Extension 2) :
     (K := fixedField q) (K' := q.Extension 2) (x := a)
   rw [CFSGTwistedANaturalMatrices.extension_two_card, fixedField_card,
     CFSGTwistedA2UnipotentArrays.normExponent] at he
-  simpa only [pow_succ, definingFieldAutomorphism_apply, mul_comm] using he
+  simpa only [pow_succ, definingFieldAutomorphism_apply, mul_comm] using! he
 
 theorem quadratic_parameters (n : ℕ) (q : CFSG.PrimePower) (x : Parameters n q) :
     fixedQuadraticForm n q ((linearParameters n q).symm x) =

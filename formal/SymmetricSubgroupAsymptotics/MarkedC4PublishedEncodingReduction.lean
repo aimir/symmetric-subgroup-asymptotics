@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.MarkedC4ProductEncoding
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4ProductEncoding
+
+@[expose] public section
 
 /-!
 # Marked transport from the literal RDT encodings
@@ -17,6 +21,7 @@ is the uniform two-variable epsilon calculation.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -86,7 +91,7 @@ theorem relativeGeneratorEncodingError_negligible
       rw [div_le_one (by positivity : 0 < |K| + 1)]
       linarith
     have hεratio : (ε / 2) * (|K| / (|K| + 1)) ≤ ε / 2 := by
-      simpa only [mul_one] using
+      simpa only [mul_one] using!
         (mul_le_mul_of_nonneg_left hratio (by positivity : 0 ≤ ε / 2))
     calc
       (2 : ℝ) * r * l b ≤

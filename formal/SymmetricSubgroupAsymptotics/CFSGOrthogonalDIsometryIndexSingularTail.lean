@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailLinearExtension
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspacePoints
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticNeighborPlane
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailLinearExtension
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspacePoints
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticNeighborPlane
+
+@[expose] public section
 
 /-! A SAME-Q singular subspace containing the first singular axis
 has an actual split-D tail of dimension one less. The kernel is the
 literal first line. Quadratic zero, rather than polar-zero alone, is
 retained everywhere, so the result includes characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexSingularTail
@@ -20,7 +25,7 @@ theorem first_nonzero (n : ℕ) :
     (Pi.single (Sum.inl (0 : Fin (n + 1))) 1 : Index (n + 1) → K) ≠ 0 := by
   intro h
   have he := congrFun h (Sum.inl (0 : Fin (n + 1)))
-  exact one_ne_zero (by simpa only [Pi.single_eq_same, Pi.zero_apply] using he)
+  exact one_ne_zero (by simpa only [Pi.single_eq_same, Pi.zero_apply] using! he)
 
 theorem tail_first_zero (n : ℕ) :
     tailRestrictionLinear K n (Pi.single (Sum.inl (0 : Fin (n + 1))) 1) = 0 := by

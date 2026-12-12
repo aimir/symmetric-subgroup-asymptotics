@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoLatticeReflections
-import Mathlib.Tactic.Module
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoLatticeReflections
+public import Mathlib.Tactic.Module
+
+@[expose] public section
 
 /-! The A2 reflection cube on the original bilinear lattice. The proof
 uses the four actual Cartan pairings, not a Weyl-group presentation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGA2ReflectionCube
 open CFSGNormTwoLatticeReflections

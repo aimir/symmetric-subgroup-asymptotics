@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAProjectivePointRoots
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAProjectivePointRoots
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! A projective transvection in dimension at least three has a unique
 actual determinant-one transvection representative. Two representatives
@@ -8,6 +12,7 @@ have a common nonzero fixed vector, so the possible central scalar is
 one. Consequently its centre line and axis are well defined in the
 original vector space, before any abstract-automorphism recognition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeAProjectivePointRoots
@@ -63,13 +68,13 @@ theorem transvectionSL_eq_of_projective_eq (hn : 3≤Fintype.card n)
     (he : projection (transvectionSL hf)=projection (transvectionSL hg)) :
     transvectionSL hf=transvectionSL hg := by
   obtain ⟨x,hx,hfx,hgx⟩ := exists_nonzero_joint_kernel f g
-    (by simpa only [Module.finrank_fintype_fun_eq_card] using hn)
+    (by simpa only [Module.finrank_fintype_fun_eq_card] using! hn)
   obtain ⟨r,_hr,hrfg⟩ := projection_eq_implies_scalar_mul _ _ he
   have hv : (transvectionSL hf).toLin' x=r • (transvectionSL hg).toLin' x := by
     change Matrix.toLin' (transvectionSL hf).val x=r • Matrix.toLin' (transvectionSL hg).val x
     rw [hrfg,Matrix.toLin'_mul_apply,scalar_toLin'_apply]
   have hr : r=1 := smul_left_injective F hx (by
-    simpa only [transvectionSL_apply,hfx,hgx,zero_smul,add_zero,one_smul] using hv.symm)
+    simpa only [transvectionSL_apply,hfx,hgx,zero_smul,add_zero,one_smul] using! hv.symm)
   apply Subtype.ext
   rw [hrfg,hr,map_one,one_mul]
 
@@ -81,7 +86,7 @@ theorem transvection_linearMap_eq_of_projective_eq (hn : 3≤Fintype.card n)
     (transvectionSL_eq_of_projective_eq hn hf hg he)
   change Matrix.toLin' (LinearMap.toMatrix' (LinearMap.transvection f v))=
     Matrix.toLin' (LinearMap.toMatrix' (LinearMap.transvection g w)) at hm
-  simpa only [Matrix.toLin'_toMatrix'] using hm
+  simpa only [Matrix.toLin'_toMatrix'] using! hm
 
 theorem centre_eq_of_projective_transvection_eq (hn : 3≤Fintype.card n)
     {f g : Dual F (n→F)} {v w : n→F} (hf : f v=0) (hg : g w=0)

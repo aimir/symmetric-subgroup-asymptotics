@@ -95,7 +95,7 @@ theorem original_head_le_four (j : Fin 5)
     intro z
     obtain ⟨i, m, hm⟩ := point_cover j z
     exact ⟨i, m.val, hm⟩
-  simpa only [hdim, Nat.reduceMul] using
+  simpa only [hdim, Nat.reduceMul] using!
     CoinducedOddPointOrbitCover.binary_head_le_of_odd_cyclic_cover
       x (element j) 15 (by decide) (element_pow_fifteen j) representatives hcover rho B
 

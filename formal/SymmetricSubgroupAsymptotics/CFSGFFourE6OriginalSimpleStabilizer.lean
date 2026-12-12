@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalSimpleParameters
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalPairAlignment
-import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyStabilizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalSimpleParameters
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalPairAlignment
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyStabilizer
+
+@[expose] public section
 
 /-! Literal original opposed-Sylow and signed-simple-chart stabilizers.
 The definitions build in no permutation or field action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalSimpleStabilizer

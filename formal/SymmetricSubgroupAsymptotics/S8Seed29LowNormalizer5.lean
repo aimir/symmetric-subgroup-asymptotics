@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.S8Seed29LowModels
 /-! Actual selected-normalizer invariance of the middle atom above8T29.
 Both generator inclusions are checked by ordinary words. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed29LowNormalizer5

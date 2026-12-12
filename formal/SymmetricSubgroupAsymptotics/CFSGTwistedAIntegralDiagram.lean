@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedARationalDiagram
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalDiagramScalars
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedARationalDiagram
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalDiagramScalars
+
+@[expose] public section
 
 /-! The actual integral-lattice and tensor-base-change diagram action
 intertwines with the signed anti-diagonal map on the same natural matrix

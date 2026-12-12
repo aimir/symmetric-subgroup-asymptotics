@@ -1,6 +1,10 @@
-import Mathlib.GroupTheory.GroupAction.FixedPoints
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import Mathlib.GroupTheory.GroupAction.FixedPoints
+public import Mathlib.GroupTheory.GroupAction.Quotient
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+@[expose] public section
 
 /-!
 # A derangement in every finite nontrivial transitive action
@@ -13,6 +17,7 @@ Burnside's lemma for a transitive action.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

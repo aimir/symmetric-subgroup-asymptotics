@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.FiniteConjugacyCentralizerCoordinates
-import SymmetricSubgroupAsymptotics.FiniteNormalJoinWordRegistry
-import SymmetricSubgroupAsymptotics.BinaryPairFrames
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteConjugacyCentralizerCoordinates
+public import SymmetricSubgroupAsymptotics.FiniteNormalJoinWordRegistry
+public import SymmetricSubgroupAsymptotics.BinaryPairFrames
+
+@[expose] public section
 
 /-!
 # Selected finite witness schema for one six-pair action
@@ -14,6 +18,7 @@ completeness flag is accepted.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

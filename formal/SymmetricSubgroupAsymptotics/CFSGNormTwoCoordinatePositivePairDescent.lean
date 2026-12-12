@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateReflectionSigns
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylLatticeLinear
-import SymmetricSubgroupAsymptotics.CFSGIntegerPairingReflectionDescent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateReflectionSigns
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylLatticeLinear
+public import SymmetricSubgroupAsymptotics.CFSGIntegerPairingReflectionDescent
+
+@[expose] public section
 
 /-! Genuine simultaneous descent of an adjacent positive-root pair.
 Reflecting a nonsimple first root in a positively paired simple root

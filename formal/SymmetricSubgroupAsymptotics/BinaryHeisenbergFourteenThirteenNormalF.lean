@@ -11,6 +11,8 @@ two. Centrality, zero top image, and the required strict invariant interval
 are derived internally. Neither inner nor outer extension is split. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -113,12 +115,12 @@ theorem heisenberg14_thirteen_small_normalF_packet
     obtain ⟨k,hk,hbits⟩ := (F.mem_ambientAxis N (E.pairConstant a.val)).mp ha
     have hc := F.central_kernel_bits_constant k (hNZ hk) (E.frame (i,0)) (E.frame (0,0))
     rw [hbits] at hc
-    simpa only [E.pairConstant_frame] using hc
+    simpa only [E.pairConstant_frame] using! hc
   have hAle : A.toSubmodule≤S.toSubmodule := by
     intro a ha
     have he : a=a 0 • (fun _ : Fin 8 => (1 : ZMod 2)) := by
       funext i
-      simpa only [Pi.smul_apply,smul_eq_mul,mul_one] using hconstant ⟨a,ha⟩ i
+      simpa only [Pi.smul_apply,smul_eq_mul,mul_one] using! hconstant ⟨a,ha⟩ i
     rw [he]
     exact S.toSubmodule.smul_mem (a 0) honeS
   have hAS : A.toSubmodule<S.toSubmodule := by

@@ -194,9 +194,9 @@ theorem hom_mem_of_pair (f : R →* Equiv.Perm (Fin 12))
     rcases hz with rfl | rfl
     · exact hx
     · exact hy
-  | one => simpa only [map_one] using T.one_mem
-  | mul u v _ _ hu hv => simpa only [map_mul] using T.mul_mem hu hv
-  | inv u _ hu => simpa only [map_inv] using T.inv_mem hu
+  | one => simpa only [map_one] using! T.one_mem
+  | mul u v _ _ hu hv => simpa only [map_mul] using! T.mul_mem hu hv
+  | inv u _ hu => simpa only [map_inv] using! T.inv_mem hu
 
 theorem literal_range (b : R →* Equiv.Perm (Fin 4)) (s : R →* (ZMod 3)ˣ)
     {n : ℕ} (generators : Fin n → Equiv.Perm (Fin 12)) (lifts : Fin n → Model s)

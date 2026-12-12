@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.TransitiveSixSylowTrivialQuotient
-import SymmetricSubgroupAsymptotics.BinaryPairSectionInvariantBound
+module
+
+public import SymmetricSubgroupAsymptotics.TransitiveSixSylowTrivialQuotient
+public import SymmetricSubgroupAsymptotics.BinaryPairSectionInvariantBound
+
+@[expose] public section
 
 /-! The exact surviving pair kernel in any binary quotient of a
 transitive six-pair action has at most four elements. All sections use
 the literal normal denominator of the original action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace BinaryPairFrame
@@ -66,7 +71,7 @@ theorem binary_quotient_kernel_section_card_le_four
     Nat.card (F.kernelSpace ⧸ F.normalSpace N) ≤ 4 := by
   have hc : Nat.card (F.kernelSpace ⧸ F.normalSpace N) =
       2 ^ Module.finrank (ZMod 2) (F.kernelSpace ⧸ F.normalSpace N) := by
-    simpa only [Nat.card_zmod] using
+    simpa only [Nat.card_zmod] using!
       (Module.natCard_eq_pow_finrank (K := ZMod 2)
         (V := F.kernelSpace ⧸ F.normalSpace N))
   rw [hc]

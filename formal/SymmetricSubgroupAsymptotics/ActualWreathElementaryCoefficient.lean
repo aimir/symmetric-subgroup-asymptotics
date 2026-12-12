@@ -10,6 +10,7 @@ budget of the local component.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
 noncomputable section
 open scoped Classical
@@ -32,7 +33,7 @@ private theorem one_le_primeLog (p : ℕ) (hp : p.Prime) :
   have hpR : (2 : ℝ) ≤ (p : ℝ) := by exact_mod_cast hp.two_le
   have h := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
     (by norm_num : (0 : ℝ) < 2) hpR
-  simpa [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using h
+  simpa [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using! h
 
 /-- One elementary layer is paid by its share `x = a log₂ p` of the exact
 local-order budget.  The deliberately coarse `v/p ≤ v` keeps the statement
@@ -191,7 +192,7 @@ theorem elementaryLogSquareBudget_le_sq :
       groupD' finiteD' phi hphi C next => by
       letI : Group D' := groupD'
       letI : Finite D' := finiteD'
-      simpa only [elementaryLogSquareBudget, elementaryLogBudget] using
+      simpa only [elementaryLogSquareBudget, elementaryLogBudget] using!
         elementaryLogSquareBudget_le_sq next
 
 /-- Tower-wide elementary coefficient bound before substituting the local
@@ -237,7 +238,7 @@ theorem elementaryCoefficientLogCost_le
   | @semisimple S D' groupD' finiteD' phi hphi C next ih =>
       letI : Group D' := groupD'
       letI : Finite D' := finiteD'
-      simpa only [elementaryCoefficientLogCost, elementaryLogBudget] using ih
+      simpa only [elementaryCoefficientLogCost, elementaryLogBudget] using! ih
 
 end ActualWreathCompressionTower
 end SymmetricSubgroupAsymptotics

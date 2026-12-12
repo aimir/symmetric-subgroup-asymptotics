@@ -6,6 +6,7 @@ transpose reverses a bracket; the literal path sign cancels the accumulated
 sign. No ordinary-transpose Lie homomorphism is assumed. -/
 set_option autoImplicit false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDSignedPathImages
 open CFSG.Models.Chevalley CFSGSerreDiagram CFSGOrthogonalDSerreMatrices
 open CFSGOrthogonalDOriginalRootCandidates CFSGOrthogonalDOriginalIntegralAction

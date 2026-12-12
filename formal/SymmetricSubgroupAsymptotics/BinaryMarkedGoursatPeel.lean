@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.FullSubdirectGoursat
-import SymmetricSubgroupAsymptotics.BinaryMarkedSubdirect
-import SymmetricSubgroupAsymptotics.BinaryStructuredEpiPolynomial
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import SymmetricSubgroupAsymptotics.FullSubdirectGoursat
+public import SymmetricSubgroupAsymptotics.BinaryMarkedSubdirect
+public import SymmetricSubgroupAsymptotics.BinaryStructuredEpiPolynomial
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 
 /-! One genuine weighted carrier peel over a fixed complete tail. Each
 literal normal axis has its actual character/radical row and actual target
@@ -10,6 +14,7 @@ nonnegative original weights remain attached to their literal axes.
 No finite row values, domination matrix, or carrier coverage is assumed.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

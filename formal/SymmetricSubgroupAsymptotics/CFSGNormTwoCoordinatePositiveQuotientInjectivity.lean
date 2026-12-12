@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalRootGeneration
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveCenter
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePGroup
-import SymmetricSubgroupAsymptotics.CFSGPGroupNormalCenterIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalRootGeneration
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveCenter
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePGroup
+public import SymmetricSubgroupAsymptotics.CFSGPGroupNormalCenterIntersection
+
+@[expose] public section
 
 /-! Actual U-injectivity for EVERY nontrivial surjective quotient of the
 canonical matrix group, in rank at least two over a finite field. A

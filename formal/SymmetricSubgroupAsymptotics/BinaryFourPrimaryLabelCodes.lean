@@ -9,6 +9,7 @@ Only weighted multisets are enumerated, never matrices, group elements
 or permutation actions. Actual irreducible-label membership is a
 separate theorem and is not an input to this finite count. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.BinaryFourPrimaryLabelCodes
 
@@ -58,7 +59,7 @@ theorem mem_codes_weight (m : Multiset Label) : m∈codes (weight m) := by
     rw [dif_pos hle]
     apply Finset.mem_image.mpr
     refine ⟨m,?_,rfl⟩
-    simpa only [show (labelWeight a+weight m-1)+1-labelWeight a=weight m by omega] using ih
+    simpa only [show (labelWeight a+weight m-1)+1-labelWeight a=weight m by omega] using! ih
 
 theorem card_codes_four : (codes 4).card=14 := by decide +kernel
 

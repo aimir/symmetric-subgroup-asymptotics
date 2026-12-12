@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicOuterCentralizerLift
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOrderedTailMaskCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTitsDerivedCentralQuotientEquivalence
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOppositionOuterWord
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicOuterCentralizerLift
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOrderedTailMaskCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTitsDerivedCentralQuotientEquivalence
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOppositionOuterWord
+
+@[expose] public section
 
 /-! Every literal pair-fixer image of x has a SAME original ordered
 source satisfying the fixed involution/reflection/odd-product conditions.
@@ -9,6 +13,7 @@ All relations lift through the proved FULL quotient equivalence. This is
 a necessary-condition theorem, not the finite three-code classification
 or an evaluation-injectivity/outer-cardinality assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTitsOuterImageOrderedConstraints
@@ -22,13 +27,23 @@ open CFSGReeFFourFixedModelEquivalence CFSGReeFFourFieldParameters
 open CFSGReeFFourOriginalPositiveSylow CFSGReeFFourOuterThreeWord
 open CFSGReeFFourOuterCentralizingReflection CFSGReeFFourOppositionFixedPositiveNegative
 open CFSGReeFFourAmbientCentralQuotientAction
-private abbrev D := commutator (originalModelFixed 0)
-private abbrev opposite : MulAut D := MulAut.conjNormal (oppositionFixed 0)
+abbrev D := commutator (originalModelFixed 0)
+local instance fixedMonoid : Monoid (originalModelFixed 0) :=
+  (inferInstance : Group (originalModelFixed 0)).toDivInvMonoid.toMonoid
+local instance fixedMulOneClass : MulOneClass (originalModelFixed 0) := fixedMonoid.toMulOneClass
+local instance fixedMulOne : MulOne (originalModelFixed 0) := fixedMulOneClass.toMulOne
+
+local instance derivedMonoid : Monoid (D) :=
+  (inferInstance : Group (D)).toDivInvMonoid.toMonoid
+local instance derivedMulOneClass : MulOneClass (D) := derivedMonoid.toMulOneClass
+local instance derivedMulOne : MulOne (D) := derivedMulOneClass.toMulOne
+
+abbrev opposite : MulAut D := MulAut.conjNormal (oppositionFixed 0)
 
 private theorem outer_square : (originalOuterRoot 0)^2=1 := by
   have hs : (derivedOuterRoot 0)^2=1 := Subtype.ext (outerInvolution_square 0)
-  exact (map_pow (derivedReeHom 0) (derivedOuterRoot 0) 2).symm.trans
-    ((congrArg (derivedReeHom 0) hs).trans (map_one (derivedReeHom 0)))
+  exact (MonoidHom.map_pow (derivedReeHom 0) (derivedOuterRoot 0) 2).symm.trans
+    ((congrArg (derivedReeHom 0) hs).trans ((derivedReeHom 0).map_one'))
 
 private theorem outer_ne_one : originalOuterRoot 0≠1 := by
   intro hx

@@ -8,6 +8,7 @@ forms. A key records two cyclic coefficients, one repeated diagonal
 scalar, or one Jordan scalar. Equal keys give actual GL3 conjugacy; the
 proved generic GL-to-SL fibre bound charges gcd(q-1,3). -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -80,7 +81,7 @@ theorem key_fibre_card_le_gcd [Finite K] (k : Key K) :
         ConjClasses.map Matrix.SpecialLinearGroup.toGL c =
           ConjClasses.mk (Matrix.SpecialLinearGroup.toGL A)} => z.val) h
     exact (Nat.card_le_card_of_injective encode hi).trans
-      (by simpa only [Fintype.card_fin] using
+      (by simpa only [Fintype.card_fin] using!
         SpecialLinearConjugacyFibre.class_fibre_card_le_gcd K (Fin 3) A)
   · letI : IsEmpty {c : ConjClasses (SL K) // classKey K c = k} := ⟨fun c => he ⟨c⟩⟩
     simp only [Nat.card_of_isEmpty, Nat.zero_le]
@@ -114,6 +115,6 @@ theorem class_card_le_three_mul [Finite K] :
 
 theorem class_card_le_of_gcd_eq_one [Finite K] (hg : (Nat.card K - 1).gcd 3 = 1) :
     Nat.card (ConjClasses (SL K)) ≤ (Nat.card K)^2 + 2 * Nat.card K := by
-  simpa only [hg, one_mul] using class_card_le K
+  simpa only [hg, one_mul] using! class_card_le K
 
 end SymmetricSubgroupAsymptotics.SLThreeConjugacyClassBound

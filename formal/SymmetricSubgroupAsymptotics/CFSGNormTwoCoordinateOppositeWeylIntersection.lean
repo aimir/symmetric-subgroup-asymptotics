@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeNormalizerIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeNormalizerIntersection
+
+@[expose] public section
 
 /-! The actual rank-one Weyl parabolic has the same simple-root
 intersection as the full negative-normalizer/simple-root join. -/

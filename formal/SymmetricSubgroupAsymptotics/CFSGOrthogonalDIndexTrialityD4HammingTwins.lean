@@ -1,10 +1,15 @@
-import Mathlib.Logic.Equiv.Defs
+module
+
+public import Mathlib.Logic.Equiv.Defs
+
+@[expose] public section
 
 /-! In a three-factor Hamming residue, distinct coordinate triples
 have distinct closed neighbourhoods. Under a surjective coordinate
 map this identifies true-twin fibres exactly, without a coherence or
 building-classification assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingTwins
 variable {A B C X : Type*} [Nontrivial A] [Nontrivial B] [Nontrivial C]
 

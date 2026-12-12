@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualFixedNormalWordPeel
 peel. This carries the global menu into the smaller source without charging
 another menu and identifies the current normalization menu exactly. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualHistorySchedule

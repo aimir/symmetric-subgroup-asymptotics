@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRationalForm
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBElementaryGroup
-import Mathlib.Algebra.Module.Torsion.Free
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRationalForm
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBElementaryGroup
+public import Mathlib.Algebra.Module.Torsion.Free
+
+@[expose] public section
 
 /-! The actual quadratic B root matrices preserve the literal Gram
 matrix in odd characteristic. The quadratic coefficient is retained;
 only the proved relation X²=2Y is divided by two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexForm
@@ -36,9 +41,9 @@ theorem root_preserves (h2 : (2 : K) ≠ 0) (r : ℕ) (neg : Bool) (i : Fin r) (
       · exact negative_mem_orthogonal K r i
     rw [mem_skewAdjointMatricesLieSubalgebra, mem_skewAdjointMatricesSubmodule] at h
     change (rootMatrix K r neg i).transpose * gram K r = gram K r * (-rootMatrix K r neg i) at h
-    simpa only [mul_neg] using h
+    simpa only [mul_neg] using! h
   have hXX : rootMatrix K r neg i * rootMatrix K r neg i = (2 : K) • rootSecond K r neg i := by
-    simpa only [two_smul] using rootMatrix_square K r neg i
+    simpa only [two_smul] using! rootMatrix_square K r neg i
   have hY := second_adjoint h2 (gram K r) _ _ hX hXX
   have he : (rootTransvection K r neg i t : Mat K r).transpose * gram K r =
       gram K r * (↑((rootTransvection K r neg i t)⁻¹) : Mat K r) := by

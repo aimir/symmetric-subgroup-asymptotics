@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckLongA2Commutator
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalFixedSections
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckLongA2Commutator
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalFixedSections
+
+@[expose] public section
 
 /-! Every positive long section acts as a member of the DERIVED original
 triality fixed subgroup.  A literal A2 commutator gives the highest long
 root; actual fixed Weyl transports give the other two.  No small-field
 exception, division by two or three, or source-faithfulness premise occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical commutatorElement

@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateGeneratedSimpleLine
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckGeneratedLieInvariance
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRootWordOrbit
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWordLatticeSupport
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateGeneratedSimpleLine
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckGeneratedLieInvariance
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRootWordOrbit
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWordLatticeSupport
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartan
+
+@[expose] public section
 
 /-! Arbitrary-root line recognition INSIDE the original generated rational
 Geck Lie algebra. A literal integral reflection word reduces the degree
@@ -25,7 +29,7 @@ variable {r : ℕ}
 
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
-private abbrev CoordMat := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) ℚ
+abbrev CoordMat := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) ℚ
 local notation "Mat" => CoordMat A hd hs hp ho
 local notation "ell" => latticeWeight A hs hp b₀
 local notation "act" => CFSGAlgebraConjugationAction.action ℚ Mat

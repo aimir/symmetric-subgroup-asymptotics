@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedPairingValues
-import SymmetricSubgroupAsymptotics.ScalarExtensionSpanningPairing
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedPairingValues
+public import SymmetricSubgroupAsymptotics.ScalarExtensionSpanningPairing
+
+@[expose] public section
 
 /-! The actual fixed middle quotient carries a nondegenerate alternating
 pairing over its literal fixed field. Its nondegeneracy is descended from
 the original coefficient space using the proved full extension-field span,
 without averaging by the cubic degree. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

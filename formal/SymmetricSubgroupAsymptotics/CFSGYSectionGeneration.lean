@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.ConnectedInvolutionDerivedGeneration
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.YGroups
+module
+
+public import SymmetricSubgroupAsymptotics.ConnectedInvolutionDerivedGeneration
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.YGroups
+
+@[expose] public section
 
 /-! Explicit ordinary generation bounds for the four actual central
 quotients of Y-derived subgroups. The generator counts are 8,9,10,10.

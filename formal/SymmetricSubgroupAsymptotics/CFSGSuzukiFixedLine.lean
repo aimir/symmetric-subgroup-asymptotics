@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentGroup
+
+@[expose] public section
 
 /-! The actual Suzuki unipotent subgroup fixes exactly its last coordinate
 line. Consequently its matrix normalizer has zero last-column entries in
 the first three rows. This is the normalizer exclusion needed for the
 nontriangular Bruhat cell; no Bruhat or whole-group order premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 
@@ -19,7 +24,7 @@ theorem twistedArray_fixed_iff {K : Type*} [CommRing K] [CharP K 2]
   · intro hv
     have h0 := congrArg (fun w : Fin 4 → K => w 2) (hv 0 1)
     have h0' : v 0 + v 2 = v 2 := by
-      simpa [twistedArray, Matrix.mulVec, dotProduct, Fin.sum_univ_succ] using h0
+      simpa [twistedArray, Matrix.mulVec, dotProduct, Fin.sum_univ_succ] using! h0
     have hv0 : v 0 = 0 := add_eq_right.mp h0'
     have h1 := congrArg (fun w : Fin 4 → K => w 3) (hv 0 1)
     simp [twistedArray, Matrix.mulVec, dotProduct, Fin.sum_univ_succ, hv0] at h1
@@ -52,7 +57,7 @@ theorem last_column_zero_of_root_transport {K : Type*} [CommRing K] [CharP K 2]
       _ = A.mulVec ((twistedArray t c d).mulVec e) := (Matrix.mulVec_mulVec _ _ _).symm
       _ = _ := by rw [he]
   have hh := (twistedArray_fixed_iff t (A.mulVec e)).mp hf
-  simpa [e,lastBasisVector,Matrix.mulVec,dotProduct,Fin.sum_univ_succ] using hh
+  simpa [e,lastBasisVector,Matrix.mulVec,dotProduct,Fin.sum_univ_succ] using! hh
 
 theorem normalizer_last_column (m : ℕ) (A : Ambient m)
     (hA : A ∈ Subgroup.normalizer (unipotentSubgroup m : Set (Ambient m))) :
@@ -70,6 +75,6 @@ theorem normalizer_last_column (m : ℕ) (A : Ambient m)
       _ = _ := congrArg (fun z : Ambient m => A * z) hcd
   refine ⟨c,d,?_⟩
   have hm := congrArg (fun g : Ambient m => (g : Mat m)) hh
-  simpa only [Units.val_mul,unipotentElement_coe,unipotent_eq_twistedArray] using hm
+  simpa only [Units.val_mul,unipotentElement_coe,unipotent_eq_twistedArray] using! hm
 
 end SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotent

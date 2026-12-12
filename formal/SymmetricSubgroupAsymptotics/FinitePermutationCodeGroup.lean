@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.FinitePermutationEncoding
 /-! Executable group operations on faithful finite-permutation codes. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylIntersectionFactor
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylIntersectionFactor
+
+@[expose] public section
 
 /-! Exact cardinality and root-support recognition of the actual two
 Weyl sign intersections. The existing unique product factorization and
 independent supported root parameters give both upper and lower bounds.
 No normality or collecting order is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -40,11 +45,11 @@ theorem parameter_mem_part (K : Type) [Field K] (w : List (Fin r)) (neg : Bool)
     | false =>
       have hk : ∀i,0≤(wordRoot A hs hp b₀ s₀ w k.val.val).val i := by
         simpa only [signRoots,Bool.false_eq_true,if_false,Finset.mem_filter,
-          Finset.mem_univ,true_and] using k.property
+          Finset.mem_univ,true_and] using! k.property
       exact positive_root_subgroup_le A hd hs hp ho K _ hk
     | true =>
       have hk : ¬∀i,0≤(wordRoot A hs hp b₀ s₀ w k.val.val).val i := by
-        simpa only [signRoots,if_true,Finset.mem_filter,Finset.mem_univ,true_and] using k.property
+        simpa only [signRoots,if_true,Finset.mem_filter,Finset.mem_univ,true_and] using! k.property
       have hn := (norm_two_coordinates_one_sign A hs hp
         (fun i=>by rw [hd i];exact even_two) ho _
         (wordRoot A hs hp b₀ s₀ w k.val.val).property).resolve_left hk
@@ -72,7 +77,7 @@ theorem wordSignPart_card (K : Type) [Field K] [Finite K]
   let T := signRoots A hd hs hp ho w true
   have hsum : S.card+T.card=Nat.card (PositiveRoot A) := by
     simpa only [S,T,signRoots,Bool.false_eq_true,if_false,if_true,
-      Finset.card_univ,Nat.card_eq_fintype_card] using
+      Finset.card_univ,Nat.card_eq_fintype_card] using!
       (Finset.card_filter_add_card_filter_not (s:=Finset.univ)
         (fun k : PositiveRoot A=>∀i,0≤(wordRoot A hs hp b₀ s₀ w k.val).val i))
   have he := Nat.card_congr (Equiv.ofBijective _

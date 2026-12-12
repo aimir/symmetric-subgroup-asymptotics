@@ -6,6 +6,7 @@ family: the primitive branch has a constructed complete source, and every
 remaining action carries an actual three-pair or two-triple product frame.
 No stored action number or finite normal metadata enters this partition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.SixPairActualTopGeometry
@@ -23,7 +24,7 @@ def imprimitiveGeometry (P : Subgroup (Equiv.Perm (Fin 6)))
   obtain ⟨D⟩ := originalMinimalBlock_nonempty (A := P) (0 : Fin 6) hp
   obtain ⟨hf,hi⟩ := D.degrees_ge_two
   have hprod : Nat.card D.Fibre*Nat.card D.Points=6 := by
-    simpa only [Nat.card_fin] using D.degree_product
+    simpa only [Nat.card_fin] using! D.degree_product
   have hcases : (Nat.card D.Fibre=2 ∧ Nat.card D.Points=3) ∨
       (Nat.card D.Fibre=3 ∧ Nat.card D.Points=2) := by
     have hsmall : Nat.card D.Fibre=2 ∨ Nat.card D.Points=2 := by

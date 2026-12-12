@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.CFSGActionSubgroupMove
 The selected cross seed connects the first two outsiders. In the three-point
 case the last outsider cannot remain a fixed point of the actual Sylow. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

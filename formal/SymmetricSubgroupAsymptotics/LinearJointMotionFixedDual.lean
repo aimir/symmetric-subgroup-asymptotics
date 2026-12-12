@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.FiniteLinearJointMotionDuality
 the functionals fixed by both original operators. This keeps the pair
 correlated: no separate fixed-space maximum or orbit census is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.LinearJointMotionFixedDual
@@ -26,13 +27,13 @@ theorem mem_dual_kernel_iff (A B : V →ₗ[K] V) (ℓ : Module.Dual K V) :
       apply sub_eq_zero.mp
       simpa only [jointMotion, LinearMap.coprod_apply, LinearMap.sub_apply,
         LinearMap.id_apply, LinearMap.neg_apply, map_zero, sub_zero,
-        neg_zero, add_zero, map_sub] using hp (v, 0)
+        neg_zero, add_zero, map_sub] using! hp (v, 0)
     · intro v
       apply sub_eq_zero.mp
       apply neg_eq_zero.mp
       simpa only [jointMotion, LinearMap.coprod_apply, LinearMap.sub_apply,
         LinearMap.id_apply, LinearMap.neg_apply, map_zero, sub_zero,
-        zero_add, map_neg, map_sub] using hp (0, v)
+        zero_add, map_neg, map_sub] using! hp (0, v)
   · rintro ⟨hA, hB⟩
     change (jointMotion A B).dualMap ℓ = 0
     apply LinearMap.ext

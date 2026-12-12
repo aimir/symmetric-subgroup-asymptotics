@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2SchurRowProfile
-import SymmetricSubgroupAsymptotics.Non2CoupledSchurNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.Non2SchurRowProfile
+public import SymmetricSubgroupAsymptotics.Non2CoupledSchurNumerics
+
+@[expose] public section
 
 /-!
 # Structural certificates for actual nonfixed Schur rows

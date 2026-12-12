@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.SylowEpimorphismRestriction
-import SymmetricSubgroupAsymptotics.BinaryRegularKleinWreathCoordinates
-import Mathlib.GroupTheory.GroupAction.ConjAct
-import Mathlib.Algebra.CharP.Two
+module
+
+public import SymmetricSubgroupAsymptotics.SylowEpimorphismRestriction
+public import SymmetricSubgroupAsymptotics.BinaryRegularKleinWreathCoordinates
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+public import Mathlib.Algebra.CharP.Two
+
+@[expose] public section
 
 /-! Actual Sylow and conjugation-kernel bridge for a normal cubic line.
 The block-kernel injectivity input is precisely the structural endpoint
 of the monomial subquotient lemma, not a normal-generator bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -38,12 +43,12 @@ theorem automorphism_card_le_two {K : Type} [Group K] (e : K ≃* Cubic) :
     intro h
     have he := congrArg e h
     have hn : cubicGenerator≠1 := by decide +kernel
-    exact hn (by simpa only [u,MulEquiv.apply_symm_apply,map_one] using he)
+    exact hn (by simpa only [u,MulEquiv.apply_symm_apply,map_one] using! he)
   let eval : MulAut K → {z : Cubic // z≠1} := fun f =>
     ⟨e (f u),by
       intro h
-      have hf : f u=1 := e.injective (by simpa only [map_one] using h)
-      exact hu (f.injective (by simpa only [map_one] using hf))⟩
+      have hf : f u=1 := e.injective (by simpa only [map_one] using! h)
+      exact hu (f.injective (by simpa only [map_one] using! hf))⟩
   have hinj : Function.Injective eval := by
     intro f g he
     have hfg : f u=g u := e.injective (congrArg Subtype.val he)
@@ -52,7 +57,7 @@ theorem automorphism_card_le_two {K : Type} [Group K] (e : K ≃* Cubic) :
     obtain ⟨n,hn⟩ := cubic_cover (e x)
     have hx : x=u^n.val := by
       apply e.injective
-      simpa only [u,map_pow,MulEquiv.apply_symm_apply] using hn.symm
+      simpa only [u,map_pow,MulEquiv.apply_symm_apply] using! hn.symm
     rw [hx,map_pow,map_pow,hfg]
   letI : Finite (MulAut K) := Finite.of_injective eval hinj
   have hcard : Nat.card {z : Cubic // z≠1}=2 := by
@@ -107,7 +112,7 @@ theorem exists_commuting_involution
     intro h
     apply hx
     apply hinj
-    simpa only [MonoidHom.comp_apply,map_one] using h
+    simpa only [MonoidHom.comp_apply,map_one] using! h
   have hsq : x^2=1 := by
     apply hinj
     change top (((x : (P : Subgroup G)) : G)^2)=top 1

@@ -18,6 +18,7 @@ two independent maxima.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -109,7 +110,7 @@ theorem degreeThreeFourBlockBinaryAcceptedTopTerm_le_exactTerminalCell
   cases hchoice : degreeThreeFourBlockBinaryCertifiedAxisChoice
       block P hr hs hcomponent hbinary D with
   | direct A =>
-      simpa only [degreeThreeFourBlockBinaryExactTerminalCell, hchoice] using
+      simpa only [degreeThreeFourBlockBinaryExactTerminalCell, hchoice] using!
         degreeThreeFourBlockBinaryAcceptedTopTerm_direct_le block P
           hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
           hr hs hcomponent hbinary
@@ -269,13 +270,13 @@ noncomputable def residualChoice
           block P hr hs hcomponent hbinary b) le_rfl
         (by
           simpa only [source, zero_mul, zero_add, Finset.sum_const_zero,
-            add_zero] using
+            add_zero] using!
             degreeThreeFourBlockBinaryTerminalSummed_le_exactTerminalRaw
               block P hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
               hr hs hcomponent hbinary X.criticalOwner b)
     simpa [source, preE7EmptyCellAlpha,
       degreeThreeFourBlockBinaryExactTerminalNormalized,
-      fusionWidthColdKernel, ordinarySubgroupRatio] using h
+      fusionWidthColdKernel, ordinarySubgroupRatio] using! h
 
 /-- Final construction-facing source for the corrected exact family. -/
 noncomputable def source

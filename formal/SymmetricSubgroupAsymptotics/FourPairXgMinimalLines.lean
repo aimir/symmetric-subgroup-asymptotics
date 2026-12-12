@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.FourPairBinarySocleLines
 /-! Two actual invariant Klein lines spanning the literal Xg kernel.
 All finite equations are on original eight-point permutations. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace FourPairXgMinimalLines
@@ -58,7 +59,7 @@ instance line_normal (j : Fin 2) : (line j).Normal := by
       obtain ⟨k, hk⟩ := normalizer_checked j g i
       rw [hk]
       exact Subgroup.subset_closure (Set.mem_range_self k))
-  simpa only [line_closure] using h
+  simpa only [line_closure] using! h
 
 private theorem cycle_checked : ∀ j : Fin 2,
     u j ≠ 1 ∧

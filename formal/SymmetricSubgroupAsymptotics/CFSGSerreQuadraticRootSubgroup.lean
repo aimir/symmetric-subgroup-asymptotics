@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRootAdditive
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRootAdditive
+
+@[expose] public section
 
 /-! The actual parameter range of one canonical root unit is already
 a subgroup. No injectivity or field restriction is needed. -/

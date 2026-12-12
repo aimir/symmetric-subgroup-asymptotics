@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckGram
-import Mathlib.Algebra.Lie.SkewAdjoint
-import Mathlib.Tactic.Linarith
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckGram
+public import Mathlib.Algebra.Lie.SkewAdjoint
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! Sparse entries of the actual height form. Its skew condition kills the
 opposite-root entry needed by the fourth conjugation coefficient. -/
@@ -19,7 +23,8 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 theorem gram_mul_root (X : Matrix (b.support⊕Roots A) (b.support⊕Roots A) ℚ)
     (i : Roots A) (j : b.support⊕Roots A) :
     (gram A hs hp b*X) (.inr i) j=rootSign A i*X (.inr (negativeIndex A hs hp i)) j := by
-  simp [gram,rootGram,CFSGWeightedPermutationGram.gram,negativePerm,
+  simp [Matrix.of_apply,Matrix.fromBlocks_apply₁₁,Matrix.fromBlocks_apply₁₂,
+    Matrix.fromBlocks_apply₂₁,Matrix.fromBlocks_apply₂₂,Function.Involutive.toPerm,gram,rootGram,CFSGWeightedPermutationGram.gram,negativePerm,
     Matrix.mul_apply,Fintype.sum_sum_type,ite_mul]
 
 theorem transpose_mul_gram_root (X : Matrix (b.support⊕Roots A) (b.support⊕Roots A) ℚ)
@@ -40,7 +45,6 @@ theorem opposite_entry_zero (X : Matrix (b.support⊕Roots A) (b.support⊕Roots
   change X.transpose*gram A hs hp b=gram A hs hp b*(-X) at hX
   have hh := congrArg (fun M : Matrix (b.support⊕Roots A) (b.support⊕Roots A) ℚ=>
     M (.inr i) (.inr i)) hX
-  dsimp only at hh
   rw [transpose_mul_gram_root A hs hp b,gram_mul_root A hs hp b] at hh
   simp only [Matrix.neg_apply] at hh
   have hz : rootSign A i*X (.inr (negativeIndex A hs hp i)) (.inr i)=0 := by

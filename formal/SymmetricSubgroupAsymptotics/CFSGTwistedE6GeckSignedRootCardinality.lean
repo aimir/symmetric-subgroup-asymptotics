@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalSignedRootAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalSignedRootAction
+
+@[expose] public section
 
 /-! Intrinsically recovered original root charts retain their actual
 sizes q^2 on paired labels and q on singleton labels. Thus the proved
 signed root permutation preserves the two literal label classes. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSignedRootCardinality
@@ -45,7 +50,7 @@ theorem root_permutation_preserves_shape (q : CFSG.PrimePower)
       originalSignedRoot q false (sigma a)) (a : Fin 4) :
     (sigma a).val<2 ↔ a.val<2 := by
   have hc := congrArg (fun S : Subgroup (CFSG.Models.TwistedE6 q)=>Nat.card S) (hsigma a)
-  dsimp only at hc
+  dsimp -failIfUnchanged only at hc
   rw [Subgroup.card_map_of_injective f.injective,originalSignedRoot_card,originalSignedRoot_card] at hc
   have hq : 2≤q.order := by
     rw [←q.card_field]

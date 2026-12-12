@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedTailLinear
-import SymmetricSubgroupAsymptotics.CFSGTwistedDHighestPairOperator
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedTailLinear
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDHighestPairOperator
+
+@[expose] public section
 
 /-! Literal fixed-field embedding and restriction after the first two
 hyperbolic pairs. The retained tail is the SAME defining-fixed quadratic
 space; both first positive axes are perpendicular to its image. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDDoubleTailEmbedding

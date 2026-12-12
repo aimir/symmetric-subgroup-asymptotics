@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryDegreeEightBaseRoutes
-import SymmetricSubgroupAsymptotics.BinaryFiniteEntryCoverage8
-import SymmetricSubgroupAsymptotics.BinaryCarrierOriginal
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryDegreeEightBaseRoutes
+public import SymmetricSubgroupAsymptotics.BinaryFiniteEntryCoverage8
+public import SymmetricSubgroupAsymptotics.BinaryCarrierOriginal
+
+@[expose] public section
 
 /-!
 # Physical analytic closure in degree eight
@@ -15,6 +19,7 @@ literal source and ambient axis equations.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Pointwise
 
@@ -61,7 +66,7 @@ theorem baseAlphabetAxis_map {U : Subgroup (Equiv.Perm (Fin 8))}
     (baseAlphabetAxis b g hg N).map (baseActionEquiv b).toMonoidHom =
       actionConjugacyNormal g hg N := by
   rw [baseAlphabetAxis,Subgroup.map_map]
-  simpa using Subgroup.map_id (actionConjugacyNormal g hg N)
+  simpa using! Subgroup.map_id (actionConjugacyNormal g hg N)
 
 /-- The eight omitted indices are exactly the images of `Base`. -/
 theorem mem_baseIndices_iff (i : Fin 26) :
@@ -189,7 +194,7 @@ theorem AxisSlot.map_equiv_eq_ker_of_comp_ker
     refine ⟨e.symm b,?_,e.apply_symm_apply b⟩
     rw [← hker]
     change α (e (e.symm b)) = 1
-    simpa using hb
+    simpa using! hb
 
 /-- The `8T16` transport is an exact source-alphabet slot. -/
 def t16AxisSlot (i : Fin 26)

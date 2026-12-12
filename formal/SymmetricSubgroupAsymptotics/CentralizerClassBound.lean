@@ -7,6 +7,7 @@ import Mathlib.Tactic.Ring
 every actual subgroup. The identity fibre is counted separately; no
 monotonicity of conjugacy-class counts under subgroup inclusion is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -74,7 +75,7 @@ theorem class_card_le_of_injective {A : Type*} [Group A] [Finite A]
     (fun h : {h : A // Commute a h} =>
       (⟨f h.val,by
         have he := congrArg f h.property
-        simpa only [map_mul] using he⟩ : {h : G // Commute (f a) h}))
+        simpa only [map_mul] using! he⟩ : {h : G // Commute (f a) h}))
   intro x y hxy
   exact Subtype.ext (hf (congrArg Subtype.val hxy))
 

@@ -54,12 +54,12 @@ theorem mem_scalars_iff (g : G) :
     refine ⟨a,?_⟩
     change Matrix.scalar (Fin 3) a=LinearMap.toMatrix b b (rho g) at ha
     have he := congrArg (Matrix.toLin b b) ha
-    simpa only [Matrix.toLin_toMatrix,Matrix.toLin_scalar] using he.symm
+    simpa only [Matrix.toLin_toMatrix,Matrix.toLin_scalar] using! he.symm
   · rintro ⟨a,ha⟩
     refine ⟨a,?_⟩
     change Matrix.scalar (Fin 3) a=LinearMap.toMatrix b b (rho g)
     rw [ha]
-    simpa only [Module.algebraMap_end_eq_smul_id] using
+    simpa only [Module.algebraMap_end_eq_smul_id] using!
       (LinearMap.toMatrix_algebraMap b a).symm
 
 theorem scalars_le_center (hf : Function.Injective rho) :
@@ -69,7 +69,7 @@ theorem scalars_le_center (hf : Function.Injective rho) :
   intro g
   apply matrixMap_injective rho b hf
   have he := Subgroup.mem_center_iff.mp hz (matrixMap rho b g)
-  simpa only [map_mul] using he
+  simpa only [map_mul] using! he
 
 theorem scalars_ne_top (hrho : Representation.IsIrreducible rho) :
     scalars rho b≠⊤ := by

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateOrbitCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateOrbitCardinality
+
+@[expose] public section
 
 /-! Charge a conjugacy image along an actual group homomorphism to the
 comap of the pointwise centralizer. No injectivity of the action hom is
 required for this finite orbit bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHomConjugateOrbitCardinality

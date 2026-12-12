@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCartanDiagramRoots
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartan
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordDegree
-import SymmetricSubgroupAsymptotics.CFSGIntegerHeightSign
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCartanDiagramRoots
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartan
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordDegree
+public import SymmetricSubgroupAsymptotics.CFSGIntegerHeightSign
+
+@[expose] public section
 
 /-! Actual Cartan diagram permutations transport the integral reflection
 words and preserve positive root heights. This supplies word-independent

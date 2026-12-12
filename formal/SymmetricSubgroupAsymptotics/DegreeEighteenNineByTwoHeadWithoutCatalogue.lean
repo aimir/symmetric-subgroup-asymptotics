@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveTernaryStrictHeadAwayFromTenTwelve
 /-! The actual9×2 degree18 coordinate proof uses only the proved primitive9
 relative-head bound. It does not use the degree18 stability theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -50,7 +51,7 @@ theorem degreeEighteen_nineByTwo_ternaryHead_le_two_without_catalogue
       D.map D.map_equivariant D.base
     funext x
     have h := congrFun hkl (eX x)
-    simpa only [ρ, eX, Equiv.symm_apply_apply] using h
+    simpa only [ρ, eX, Equiv.symm_apply_apply] using! h
   have hcomponent : ∀ (_i : Fin 2) (M : Subgroup D.Component) (hM : M.Normal),
       letI := hM
       Module.finrank (ZMod 3) (primeRelativeCharacters 3 M) ≤ 1 := by
@@ -85,7 +86,7 @@ theorem degreeEighteen_nineByTwo_ternaryHead_le_two_without_catalogue
     have h := primeRelativeHead_faithful_family_le 3 2
       (fun _ : Fin 2 => D.Component) ρ₀ honto₀ hfaithful₀
       (fun _ => 1) hcomponent P₀
-    simpa using h
+    simpa using! h
   have hIntersection₀ : Module.finrank (ZMod 3)
       (primeRelativeCharacters 3 (N ⊓ K₀)) ≤ 2 :=
     (primeRelativeHead_inf_le_subgroupOf 3 N K₀).trans hP₀
@@ -93,7 +94,7 @@ theorem degreeEighteen_nineByTwo_ternaryHead_le_two_without_catalogue
   letI : T.Normal := originalNormalRange_normal D.topMap N
   have hTopCard : Nat.card D.Top = 2 := D.twoBlock_top_card hPoints
   have hTopPGroup : IsPGroup 2 D.Top :=
-    IsPGroup.of_card (n := 1) (by simpa using hTopCard)
+    IsPGroup.of_card (n := 1) (by simpa using! hTopCard)
   have hTzero : Module.finrank (ZMod 3)
       (primeRelativeCharacters 3 T) = 0 :=
     primeRelativeHead_power_group 3 T 2 (by decide) (hTopPGroup.to_subgroup T)
@@ -105,7 +106,7 @@ theorem degreeEighteen_nineByTwo_ternaryHead_le_two_without_catalogue
           (primeRelativeCharacters 3
             (normalChainQuotient D.topMap.ker N)) at hchain
   rw [primeRelativeHead_original_range 3 D.topMap N, hTzero] at hchain
-  exact hchain.trans (by simpa using hIntersection₀)
+  exact hchain.trans (by simpa using! hIntersection₀)
 
 end OriginalMinimalBlock
 end SymmetricSubgroupAsymptotics

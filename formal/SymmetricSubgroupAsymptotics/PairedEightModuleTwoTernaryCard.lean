@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoPairedEightSharedTop
 /-! Actual cardinal bindings for the six two-generator natural-module tops.
 No abstract family name or order-only action recognition is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.DegreeTwoPairedEightSharedTops
 

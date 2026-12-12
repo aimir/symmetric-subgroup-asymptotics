@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PrimeCharacterGenerators
-import Mathlib.GroupTheory.GroupAction.Primitive
-import Mathlib.Data.Nat.Log
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeCharacterGenerators
+public import Mathlib.GroupTheory.GroupAction.Primitive
+public import Mathlib.Data.Nat.Log
+
+@[expose] public section
 
 /-! The entire primitive degree≥34 three-twentieths tail.
 
@@ -14,6 +18,7 @@ The relative-head comparison and all infinite-tail arithmetic are proved
 here. No finite classification or three-twentieths conclusion is assumed.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

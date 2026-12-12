@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveCardinality
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDerivedSylowNormalizer
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPositiveActionInjective
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveCardinality
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDerivedSylowNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPositiveActionInjective
+
+@[expose] public section
 
 /-! The SAME original Derived action range has an actual Sylow whose
 cardinality is q^12. The fixed-positive chart is transported through the
 proved preimage Sylow and its actual action; no faithful Lie source is
 assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -22,7 +27,7 @@ local instance (q : CFSG.PrimePower) : Fact q.prime.Prime := ⟨q.prime_isPrime�
 
 abbrev DerivedImage (q : CFSG.PrimePower) := (derivedImageAction q).range
 
-private def fixedInclusionEquiv {G : Type*} [Group G] (A B : Subgroup G) (hAB : A ≤ B)
+def fixedInclusionEquiv {G : Type*} [Group G] (A B : Subgroup G) (hAB : A ≤ B)
     (F : MulAut A) (T : MulAut B)
     (hcov : ∀ a : A,(T ⟨a.val,hAB a.property⟩).val = (F a).val) :
     ((A.subgroupOf B).subgroupOf (CFSGCentralTwistedCommutatorLift.fixedSubgroup T)) ≃*

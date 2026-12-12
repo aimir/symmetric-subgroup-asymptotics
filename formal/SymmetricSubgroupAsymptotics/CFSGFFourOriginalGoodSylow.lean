@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6GoodSylow
-import SymmetricSubgroupAsymptotics.CFSGFFourFullRootAction
-import SymmetricSubgroupAsymptotics.CFSGFFourModelEvenOrder
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6GoodSylow
+public import SymmetricSubgroupAsymptotics.CFSGFFourFullRootAction
+public import SymmetricSubgroupAsymptotics.CFSGFFourModelEvenOrder
+
+@[expose] public section
 
 /-! Good Sylow data for the ORIGINAL simple F4 Serre projective model.
 The full literal folded group surjects onto its SAME original action

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourQuadraticPositive
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralQuadratic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourQuadraticPositive
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralQuadratic
+
+@[expose] public section
 
 /-! Literal integral lifts of the folded E6 H/E/F matrices and of their
 quadratic coefficients. The negative coefficient uses actual integral

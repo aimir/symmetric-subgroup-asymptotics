@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryConjugation
+
+@[expose] public section
 
 /-! The binary D generating pair as literal elements of the original
 elementary subgroup. Powers isolate a disjoint last chain root and an
 A1 rotation on the first two hyperbolic pairs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped CharTwo

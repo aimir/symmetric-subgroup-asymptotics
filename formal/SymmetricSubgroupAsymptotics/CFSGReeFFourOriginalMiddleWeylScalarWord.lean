@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeMiddleField
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalCommonPositiveActions
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleWeylConstantWord
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeMiddleField
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalCommonPositiveActions
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleWeylConstantWord
+
+@[expose] public section
 
 /-! The genuine middle constant word remains a literal source word
 when the negative middle scalar is retained. Its projection describes
 the image of W under a normalized ORIGINAL automorphism. No scalar
 constraint or quotient-automorphism lift is assumed here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMiddleWeylScalarWord
@@ -79,10 +84,10 @@ theorem pair_image_middle_weyl_scaled_word (m : ℕ) (hm : 0<m) (f : pairStabili
     f.val (originalMiddleWeyl m hm)=fixedToOriginal m hm (scaledMiddleWeylWord m c) := by
   have h01 : f.val (originalMiddleEmbedding m hm (CFSGSuzukiUnipotent.coordinateElement m 0 1))=
       originalMiddleEmbedding m hm (CFSGSuzukiUnipotent.coordinateElement m 0 1) := by
-    simpa only [map_zero,map_one] using positive_coordinate_field_action m hm f tau hfields 0 1
+    simpa only [map_zero,map_one] using! positive_coordinate_field_action m hm f tau hfields 0 1
   have h11 : f.val (originalMiddleEmbedding m hm (CFSGSuzukiUnipotent.coordinateElement m 1 1))=
       originalMiddleEmbedding m hm (CFSGSuzukiUnipotent.coordinateElement m 1 1) := by
-    simpa only [map_one] using positive_coordinate_field_action m hm f tau hfields 1 1
+    simpa only [map_one] using! positive_coordinate_field_action m hm f tau hfields 1 1
   have h10 := negativeMiddleAction_embedding m hm f (CFSGSuzukiUnipotent.coordinateElement m 1 0)
   rw [hc] at h10
   exact (map_three f.val.toMonoidHom _ _ _ _ _ _ _ (original_middle_weyl_word m hm)

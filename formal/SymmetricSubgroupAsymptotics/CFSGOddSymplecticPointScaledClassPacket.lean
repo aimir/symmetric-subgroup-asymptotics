@@ -9,6 +9,7 @@ proved order and outer bounds therefore feed one
 class-equation proof in every rank at least three. No class count for
 an arbitrary subgroup is inferred by enlargement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOddSymplecticPointScaledClassPacket
@@ -82,7 +83,7 @@ theorem typeC_scaled_class_cube_le_proper_index (r : ℕ) (hr : 3 ≤ r)
   have hTwo : (2 : q.Field) ≠ 0 :=
     CharP.cast_ne_zero_of_ne_of_prime (R := q.Field) (p := q.prime) Nat.prime_two hodd
   have hout : Nat.card (Outer (CFSG.Models.C r q)) ≤ 3*q.exponent := by
-    simpa only [CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q] using
+    simpa only [CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q] using!
       typeC_outer_card_le r (by omega) q
   apply scaled_of_point_index r q.order hr hq hn
     (CFSGSymplecticSharpOrderUpper.typeC_order_le_quadratic_power r (by omega) q)

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.TernaryIndexWidthValues
-import Mathlib.Tactic.Linarith
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryIndexWidthValues
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! Concrete degree envelopes for ternary relative stability. The degree
 eighteen value is the sharper retained finite input; its total degree is
 therefore bypassed by the scalar induction. No group/classification input
 is used in this arithmetic module. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics
 
 def ternaryStabilityBound (w : ℕ) : ℕ :=

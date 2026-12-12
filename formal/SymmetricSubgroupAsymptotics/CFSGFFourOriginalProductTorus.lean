@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalGeneratedEquivalence
-import SymmetricSubgroupAsymptotics.CFSGFFourE6ProductTorusAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalGeneratedEquivalence
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6ProductTorusAction
+
+@[expose] public section
 
 /-! The literal four-coordinate product torus and its signed scalar
 action in the same original F4 Model. The construction pulls back the
 proved generated-group homomorphism through the unconditional Model
 equivalence, so no ordinary projective simplicity is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

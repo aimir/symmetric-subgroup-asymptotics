@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryEightHighTopReduction
 small-top route or reindexed to one of three actual large tops. The source
 U and every original normal subgroup are unchanged by this point chart. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical Pointwise
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame

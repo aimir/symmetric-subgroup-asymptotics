@@ -8,6 +8,7 @@ an eight-element space has at most five conjugacy classes. The same
 action is transported to the multiplicative type tag and acts faithfully
 on the literal four-element complement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

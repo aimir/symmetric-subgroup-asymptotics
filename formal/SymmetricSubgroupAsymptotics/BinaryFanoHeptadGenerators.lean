@@ -7,6 +7,7 @@ action. All fixed permutation equalities concern only seven or eight
 labels; no alternating group is enumerated. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -47,7 +48,7 @@ theorem generators7 :
       alternatingGroup (Fin 7) := by
   apply evenPairClosure_eq_alternating (by norm_num)
     beta7 (Equiv.swap (1 : Fin 7) 2) alpha7 (Equiv.swap_inv _ _)
-  · simpa only [beta7, show finRotate 7 (1 : Fin 7) = 2 from rfl] using
+  · simpa only [beta7, show finRotate 7 (1 : Fin 7) = 2 from rfl] using!
       Equiv.Perm.closure_cycle_adjacent_swap
         (isCycle_finRotate_of_le (by decide))
         (support_finRotate_of_le (by decide)) (1 : Fin 7)
@@ -96,7 +97,7 @@ theorem closure_pair_subtype_top {G : Type*} [Group G] (A : Subgroup G)
     Subgroup.closure ({a, b} : Set A) = ⊤ := by
   apply Subgroup.map_injective A.subtype_injective
   rw [MonoidHom.map_closure, ← MonoidHom.range_eq_map, Subgroup.range_subtype]
-  simpa only [Set.image_insert_eq, Set.image_singleton] using h
+  simpa only [Set.image_insert_eq, Set.image_singleton] using! h
 
 theorem source7_generators : Subgroup.closure ({b7, a7} : Set Source7) = ⊤ :=
   closure_pair_subtype_top _ _ _ generators7

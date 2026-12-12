@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootComponents
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPrefixPerpendicular
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPrefixDimension
-import SymmetricSubgroupAsymptotics.CFSGQuadraticFlagConjugator
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootComponents
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPrefixPerpendicular
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPrefixDimension
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticFlagConjugator
+
+@[expose] public section
 
 /-! In every actual elementary D group of rank at least four, preserving
 all but the last positive prefix forces triangularity. Genuine quadratic
 component parity excludes the last pair interchange, in every field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

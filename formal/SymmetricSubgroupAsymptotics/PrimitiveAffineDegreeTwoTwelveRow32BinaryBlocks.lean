@@ -127,13 +127,13 @@ theorem augmentation_mem_iff (v : PrimitiveAffineDegreeTwoTwelveRow32Augmentatio
   constructor
   · rintro ⟨h0, h1, h2⟩ i
     fin_cases i
-    · simpa [PrimitiveAffineDegreeTwoTwelveRow32AugmentationGenerators.point, Fin.sum_univ_succ, add_assoc] using h0
-    · simpa [PrimitiveAffineDegreeTwoTwelveRow32AugmentationGenerators.point, Fin.sum_univ_succ, add_assoc] using h1
-    · simpa [PrimitiveAffineDegreeTwoTwelveRow32AugmentationGenerators.point, Fin.sum_univ_succ, add_assoc] using h2
+    · simpa [PrimitiveAffineDegreeTwoTwelveRow32AugmentationGenerators.point, Fin.sum_univ_succ, add_assoc] using! h0
+    · simpa [PrimitiveAffineDegreeTwoTwelveRow32AugmentationGenerators.point, Fin.sum_univ_succ, add_assoc] using! h1
+    · simpa [PrimitiveAffineDegreeTwoTwelveRow32AugmentationGenerators.point, Fin.sum_univ_succ, add_assoc] using! h2
   · intro h
-    exact ⟨by simpa [PrimitiveAffineDegreeTwoTwelveRow32AugmentationGenerators.point, Fin.sum_univ_succ, add_assoc] using h 0,
-      by simpa [PrimitiveAffineDegreeTwoTwelveRow32AugmentationGenerators.point, Fin.sum_univ_succ, add_assoc] using h 1,
-      by simpa [PrimitiveAffineDegreeTwoTwelveRow32AugmentationGenerators.point, Fin.sum_univ_succ, add_assoc] using h 2⟩
+    exact ⟨by simpa [PrimitiveAffineDegreeTwoTwelveRow32AugmentationGenerators.point, Fin.sum_univ_succ, add_assoc] using! h 0,
+      by simpa [PrimitiveAffineDegreeTwoTwelveRow32AugmentationGenerators.point, Fin.sum_univ_succ, add_assoc] using! h 1,
+      by simpa [PrimitiveAffineDegreeTwoTwelveRow32AugmentationGenerators.point, Fin.sum_univ_succ, add_assoc] using! h 2⟩
 
 /-- An extremal binary head forces equality with the literal augmentation
 sum, within the original top module. -/

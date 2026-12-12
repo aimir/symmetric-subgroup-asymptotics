@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOppositePairData
-import SymmetricSubgroupAsymptotics.CFSGOppositeSylowPairAlignment
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOppositePairData
+public import SymmetricSubgroupAsymptotics.CFSGOppositeSylowPairAlignment
+
+@[expose] public section
 
 /-! Every actual automorphism of the original simple projective Serre
 group can be adjusted by an actual inner automorphism to preserve BOTH
 literal positive and negative subgroups. No automorphism lift is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Pointwise
@@ -62,9 +67,9 @@ theorem original_exists_inner_fix_pair
   refine ⟨g,?_,?_⟩
   · have hh := congrArg (fun R : Sylow p G=>(R : Subgroup G)) hgP
     change (P : Subgroup G).map (MulAut.conj g*f).toMonoidHom=(P : Subgroup G) at hh
-    simpa only [hP] using hh
+    simpa only [hP] using! hh
   · have hh := congrArg (fun R : Sylow p G=>(R : Subgroup G)) hgQ
     change (Q : Subgroup G).map (MulAut.conj g*f).toMonoidHom=(Q : Subgroup G) at hh
-    simpa only [hQ] using hh
+    simpa only [hQ] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalPairAlignment

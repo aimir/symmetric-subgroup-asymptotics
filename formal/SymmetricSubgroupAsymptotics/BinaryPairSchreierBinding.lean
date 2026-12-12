@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.BinaryPairSharedBinding
-import SymmetricSubgroupAsymptotics.SchreierKernelGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairSharedBinding
+public import SymmetricSubgroupAsymptotics.SchreierKernelGenerators
+
+@[expose] public section
 
 /-! A quotient-sized Schreier certificate identifies the entire literal
 flip kernel. No original-group enumeration or declared order is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 variable {X H ι : Type} [Group H] {w d : ℕ} {U : Subgroup (Equiv.Perm X)}
@@ -25,7 +30,9 @@ theorem mem_coordinateSubgroup_of_action
   apply (F.kernel_mem_coordinateSubgroup C k).mpr
   have hb : F.bits k=v := by
     funext i
-    simpa only [zero_add] using congrArg Prod.snd (h (i,0))
+    have he := congrArg Prod.snd (h (i,0))
+    simp only [zero_add] at he
+    exact he
   rwa [hb]
 
 /-- All actual Schreier generators lie in the proposed flip chart, and

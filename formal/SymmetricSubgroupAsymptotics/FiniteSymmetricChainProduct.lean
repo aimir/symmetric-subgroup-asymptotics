@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.FiniteSymmetricChains
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteSymmetricChains
+
+@[expose] public section
 
 /-! A constructive symmetric-chain partition survives adjoining one
 finite chain. This iterates to every mixed-prime coset grid. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.FiniteSymmetricChains

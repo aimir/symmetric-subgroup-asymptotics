@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGUnitaryTwoAxisNorm
 each nonzero signed norm level in vector dimension at least three.
 The proof composes actual pivot, torus, radical, and central-root words. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

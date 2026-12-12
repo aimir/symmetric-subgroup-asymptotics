@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.SubdirectTailImage
-import Mathlib.GroupTheory.PGroup
-import Mathlib.Algebra.Group.PUnit
+module
+
+public import SymmetricSubgroupAsymptotics.SubdirectTailImage
+public import Mathlib.GroupTheory.PGroup
+public import Mathlib.Algebra.Group.PUnit
+
+@[expose] public section
 
 /-! Ordered products of the actual finite binary carrier groups. Coordinate
 fullness is defined by the original coordinate homomorphisms, and peeling
 records the literal suffix image rather than the whole suffix product. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

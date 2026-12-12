@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreMatrices
-import Mathlib.Algebra.Lie.SkewAdjoint
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreMatrices
+public import Mathlib.Algebra.Lie.SkewAdjoint
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! The literal natural D root matrices preserve the hyperbolic form.
 This shared matrix identity imposes no source faithfulness assumption. -/

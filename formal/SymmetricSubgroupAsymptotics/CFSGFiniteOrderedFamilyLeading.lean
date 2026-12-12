@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFiniteQuotientFamilyProduct
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixHighLayerProducts
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFiniteQuotientFamilyProduct
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixHighLayerProducts
+
+@[expose] public section
 
 /-! The leading coefficient of a fixed ordered finite family. No
 commutativity of its matrix factors is used. -/

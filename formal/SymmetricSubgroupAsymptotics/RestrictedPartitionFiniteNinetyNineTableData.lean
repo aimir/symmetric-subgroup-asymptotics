@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.RestrictedPartitionFiniteTableCertificate
 scalar inequalities are reduced. No partition, composition, group,
 or permutation action is enumerated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.RestrictedPartitionFiniteNinetyNineTableData
 open RestrictedPartitionFiniteTableCertificate
@@ -134,12 +135,12 @@ theorem partition_binary_capacity (m : ℕ) (hm : 7 ≤ m) (hmax : m≤99) :
     ((2*Nat.card (Nat.Partition m)+1)*2^(m-1))^3≤5^(2*m+1) := by
   rw [partition_card_eq_entry m hmax]
   have h := binary_capacity ⟨m-7,by omega⟩
-  simpa only [Nat.sub_add_cancel hm] using h
+  simpa only [Nat.sub_add_cancel hm] using! h
 
 theorem partition_ternary_capacity (m : ℕ) (hm : 7 ≤ m) (hmax : m≤99) :
     (3^(m+1)*(2*Nat.card (Nat.Partition m)))^3≤5^(3*m+2) := by
   rw [partition_card_eq_entry m hmax]
   have h := ternary_capacity ⟨m-7,by omega⟩
-  simpa only [Nat.sub_add_cancel hm] using h
+  simpa only [Nat.sub_add_cancel hm] using! h
 
 end SymmetricSubgroupAsymptotics.RestrictedPartitionFiniteNinetyNineTableData

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightLeading
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightFiltration
-import Mathlib.Algebra.Group.Subgroup.Pointwise
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightLeading
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightFiltration
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+
+@[expose] public section
 
 /-! EVERY element of the actual h-tail has no matrix coefficient below
 height h. Generator inverses are the same actual root with negative
@@ -19,7 +23,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
     [Fintype (Roots A)] [DecidableEq (Roots A)]
     [(rootPairing A hs hp).IsReduced] [(rootPairing A hs hp).IsIrreducible]
 local notation "b₀" => coordinateBase A hd hs hp ho
-private abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
+abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
 
 theorem selected_root_belowCut (K : Type) [Field K] (h : ℤ) (hh : 0<h)
     (k : Roots A) (hk : h≤height k.val) (a : K) :

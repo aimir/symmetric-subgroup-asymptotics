@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.WeightedCounting
+module
+
+public import SymmetricSubgroupAsymptotics.WeightedCounting
+
+@[expose] public section
 
 /-!
 # Numerical hot/cold fusion

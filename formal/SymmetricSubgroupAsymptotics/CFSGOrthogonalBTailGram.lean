@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailVectorAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularCoordinates
-import Mathlib.LinearAlgebra.Matrix.BilinearForm
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailVectorAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularCoordinates
+public import Mathlib.LinearAlgebra.Matrix.BilinearForm
+
+@[expose] public section
 
 /-! The original first-pair/tail coordinates preserve the original Gram
 norm when the paired negative head is zero. The original tail action
 fixes the first positive vector exactly. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix BigOperators
@@ -35,13 +40,13 @@ theorem vector_eq_first_of_tail_zero (n : ℕ) (v : Index (n + 1) → K)
   · refine Fin.cases ?_ (fun j => ?_) i
     · simp [pos]
     · have hh := congrFun ht (pos n j)
-      simpa [tailRestriction, tailIndex, pos, Pi.single_apply] using hh
+      simpa [tailRestriction, tailIndex, pos, Pi.single_apply] using! hh
   · refine Fin.cases ?_ (fun j => ?_) i
-    · simpa [pos, neg, Pi.single_apply] using hn
+    · simpa [pos, neg, Pi.single_apply] using! hn
     · have hh := congrFun ht (neg n j)
-      simpa [tailRestriction, tailIndex, pos, neg, Pi.single_apply] using hh
+      simpa [tailRestriction, tailIndex, pos, neg, Pi.single_apply] using! hh
   · have hh := congrFun ht (middle n)
-    simpa [tailRestriction, tailIndex, pos, middle, Pi.single_apply] using hh
+    simpa [tailRestriction, tailIndex, pos, middle, Pi.single_apply] using! hh
 
 theorem tailElementaryHom_fixes_first_positive (n : ℕ) (g : elementaryRootGroup K n) :
     ((tailElementaryHom K n g).val : Mat K (n + 1)) *ᵥ Pi.single (pos (n + 1) 0) 1 =
@@ -73,12 +78,12 @@ theorem vector_eq_first_add_tail_basis (s : ℕ) (v : Index (s + 2) → K)
       have hsucc : j.succ = (1 : Fin (s + 2)) ↔ j = 0 := by
         change j.succ = (0 : Fin (s + 1)).succ ↔ j = 0
         exact Fin.succ_inj
-      simpa [tailRestriction, tailIndex, pos, Pi.single_apply, eq_comm, hsucc] using hh
+      simpa [tailRestriction, tailIndex, pos, Pi.single_apply, eq_comm, hsucc] using! hh
   · refine Fin.cases ?_ (fun j => ?_) i
-    · simpa [pos, neg, Pi.single_apply] using hn
+    · simpa [pos, neg, Pi.single_apply] using! hn
     · have hh := congrFun ht (neg (s + 1) j)
-      simpa [tailRestriction, tailIndex, pos, neg, Pi.single_apply] using hh
+      simpa [tailRestriction, tailIndex, pos, neg, Pi.single_apply] using! hh
   · have hh := congrFun ht (middle (s + 1))
-    simpa [tailRestriction, tailIndex, pos, middle, Pi.single_apply] using hh
+    simpa [tailRestriction, tailIndex, pos, middle, Pi.single_apply] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailCoordinates

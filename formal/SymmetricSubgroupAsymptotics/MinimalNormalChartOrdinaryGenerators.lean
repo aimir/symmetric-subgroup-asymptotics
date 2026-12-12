@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.MinimalNormalInternalFactorOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.SemisimpleNormalChart
-import Mathlib.Algebra.Group.Pi.Lemmas
+module
+
+public import SymmetricSubgroupAsymptotics.MinimalNormalInternalFactorOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.SemisimpleNormalChart
+public import Mathlib.Algebra.Group.Pi.Lemmas
+
+@[expose] public section
 
 /-! A heterogeneous actual semisimple chart of a minimal normal subgroup
 costs the genuine ordinary rank of one selected internal simple factor.
 The factor's type is retained. No homogeneous-coordinate replacement,
 simple two-generation, or nonabelian minimal-normal '+1' is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.MinimalNormalChartOrdinaryGenerators
 
@@ -22,7 +27,7 @@ theorem genRank_le_factor {G : Type} [Group G] [Finite G]
     intro x y hxy
     have h := congrArg (fun a : E => C.equiv a i) hxy
     simpa only [f, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
-      MulEquiv.apply_symm_apply, MonoidHom.mulSingle_apply, Pi.mulSingle_eq_same] using h
+      MulEquiv.apply_symm_apply, MonoidHom.mulSingle_apply, Pi.mulSingle_eq_same] using! h
   let A : Subgroup E := f.range
   letI : A.Normal := {
     conj_mem := by

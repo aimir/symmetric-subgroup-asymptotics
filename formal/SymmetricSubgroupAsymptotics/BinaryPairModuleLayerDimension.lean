@@ -5,6 +5,9 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 same correlated original point submodule. A reversible chart is identified
 by basis containment and this exact dimension, without assignment census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 

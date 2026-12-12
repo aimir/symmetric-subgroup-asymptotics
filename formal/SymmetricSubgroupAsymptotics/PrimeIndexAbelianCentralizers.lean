@@ -9,6 +9,7 @@ together with the original kernel. Its fixed subgroup in that kernel
 is exactly the intersection with the original group centre, independent
 of the outside representative. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimeIndexAbelianCentralizers
 variable {G : Type*} [Group G]
@@ -22,7 +23,7 @@ theorem overgroup_eq_top_of_prime_index (N K : Subgroup G) (p : ℕ) (hp : p.Pri
     rw [hindex,hpK] at hr
     have hr1 : N.relIndex K=1 := by
       apply Nat.mul_right_cancel (m:=p) hp.pos
-      simpa only [one_mul] using hr
+      simpa only [one_mul] using! hr
     exact False.elim (hxN (Subgroup.relIndex_eq_one.mp hr1 hx))
 
 variable (N : Subgroup G) [IsMulCommutative N]

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldFrobeniusEmbedding
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsParameters
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedField
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldFrobeniusEmbedding
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsParameters
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedField
+
+@[expose] public section
 
 /-! Every actual quadratic Frobenius-fixed field automorphism extends to
 the SAME original quadratic extension. A power of its arithmetic
 Frobenius gives the extension and commutes with the defining involution.
 There is no field-extension or semilinear-recognition hypothesis here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedField

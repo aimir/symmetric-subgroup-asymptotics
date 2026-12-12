@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CoordinateIncidence
-import SymmetricSubgroupAsymptotics.HyperbolicFrames
+module
+
+public import SymmetricSubgroupAsymptotics.CoordinateIncidence
+public import SymmetricSubgroupAsymptotics.HyperbolicFrames
+
+@[expose] public section
 
 /-!
 # Joint quadratic relations among actual surjective maps

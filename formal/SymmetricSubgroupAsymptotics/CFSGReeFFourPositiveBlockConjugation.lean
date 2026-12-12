@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourCoordinatePositiveFamilies
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourCoordinatePositiveFamilies
+
+@[expose] public section
 
 /-! A finite root-sign certificate transports a whole actual outer or
 middle coordinate block into the positive group. The field parameters
 are unrestricted; only the integral signs of the displayed three or six
 root factors enter the premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

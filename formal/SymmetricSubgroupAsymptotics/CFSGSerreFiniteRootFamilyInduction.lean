@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreRootFamilyLoweringInduction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreRootFamilyLoweringInduction
+
+@[expose] public section
 
 /-! A whole finite-family certificate for genuine original Serre source
 actions. Base Cartan raises, simple lowerings, actual parent paths and

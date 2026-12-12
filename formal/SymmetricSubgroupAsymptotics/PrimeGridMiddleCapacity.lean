@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.PrimeGridMiddleBound
-import SymmetricSubgroupAsymptotics.CentralBinomialSquareRootBound
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeGridMiddleBound
+public import SymmetricSubgroupAsymptotics.CentralBinomialSquareRootBound
+
+@[expose] public section
 
 /-! Real numerical capacities from the proved integer middle counts. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

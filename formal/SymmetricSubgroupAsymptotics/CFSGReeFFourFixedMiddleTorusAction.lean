@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleProductTorusAction
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorusScalarCompatibility
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFixedWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleProductTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorusScalarCompatibility
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFixedWords
+
+@[expose] public section
 
 /-! All actual fixed torus elements act on the literal fixed middle
 word with the Suzuki two-coordinate weights. The computation remains
 in the same original F4 Model before any central quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourFixedMiddleTorusAction

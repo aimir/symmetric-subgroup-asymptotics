@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMonomialEntries
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMonomialEntries
+
+@[expose] public section
 
 /-! Two-axis displacement support is transported by the actual monomial
 permutation, retaining its nonzero row weights. This statement applies to

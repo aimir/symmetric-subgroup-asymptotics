@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianIsotropicExtension
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianIsotropicExtension
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+@[expose] public section
 
 /-! A maximal singular space can be exchanged towards another one:
 the new space gains a vector in the target and loses at most one
 dimension of intersection with the old space. This is the concrete
 gallery step needed to propagate local semilinear field components. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
@@ -18,14 +23,14 @@ def pairRightLinear (y : I → K) : (I → K) →ₗ[K] K where
   map_add' x z := hermitianPair_add_right sigma H y x z
   map_smul' a x := by
     have hh := hermitianPair_smul sigma H 1 a y x
-    simpa only [one_smul, map_one, one_mul, RingHom.id_apply, smul_eq_mul] using hh
+    simpa only [one_smul, map_one, one_mul, RingHom.id_apply, smul_eq_mul] using! hh
 
 theorem finrank_inf_ker_add_one_ge (S : Submodule K (I → K))
     (phi : (I → K) →ₗ[K] K) :
     Module.finrank K S ≤ Module.finrank K ↥(S ⊓ phi.ker) + 1 := by
   let f : S →ₗ[K] K := phi.comp S.subtype
   have hr : Module.finrank K f.range ≤ 1 := by
-    simpa using (Submodule.finrank_le (R := K) f.range)
+    simpa using! (Submodule.finrank_le (R := K) f.range)
   have hn := f.finrank_range_add_finrank_ker
   have he : f.ker.map S.subtype = S ⊓ phi.ker := by
     ext x

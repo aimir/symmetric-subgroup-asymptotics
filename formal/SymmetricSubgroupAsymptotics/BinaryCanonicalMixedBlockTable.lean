@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryDegreeEightSixteenPhysicalDecoration
-import Mathlib.Data.Fintype.Sort
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryDegreeEightSixteenPhysicalDecoration
+public import Mathlib.Data.Fintype.Sort
+
+@[expose] public section
 
 /-!
 # Canonical mixed block tables from finite record families
@@ -11,6 +15,7 @@ block table, and all remaining entries are padded by `none`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -50,9 +55,9 @@ noncomputable def canonicalMixedBlockTableOfRecords
       by_contra hj
       simp [table,hj] at hrj
     have hri' : record (enum ⟨i.val,hi⟩) = ri := by
-      simpa [table,hi] using hri
+      simpa [table,hi] using! hri
     have hrj' : record (enum ⟨j.val,hj⟩) = rj := by
-      simpa [table,hj] using hrj
+      simpa [table,hj] using! hrj
     rw [← hri',← hrj',hrecord,hrecord]
     have hindices :
         (⟨i.val,hi⟩ : Fin (Fintype.card I)) < ⟨j.val,hj⟩ :=
@@ -112,7 +117,7 @@ theorem canonicalMixedBlockTableOfRecords_exists_of_eq_some
     Fintype.orderIsoFinOfCardEq I rfl
   by_cases hj : j.val < Fintype.card I
   · refine ⟨hj,enum ⟨j.val,hj⟩,?_⟩
-    simpa [canonicalMixedBlockTableOfRecords,hj] using hr
+    simpa [canonicalMixedBlockTableOfRecords,hj] using! hr
   · simp [canonicalMixedBlockTableOfRecords,hj] at hr
 
 /-- Equality of two canonical padded tables matches every source record on

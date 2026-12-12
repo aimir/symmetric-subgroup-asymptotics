@@ -32,6 +32,7 @@ separate project proofs at the actual retained group.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical MonoidAlgebra
 attribute [local instance] Fintype.ofFinite
@@ -61,7 +62,7 @@ theorem traceyBinarySolubleFormulaBounds_two_le
   · let a := s.factorization 2
     have hsEq : s = 2 ^ a := by
       have hdecomp := Nat.ordProj_mul_ordCompl_eq_self s 2
-      simpa [a, ho1] using hdecomp.symm
+      simpa [a, ho1] using! hdecomp.symm
     have ha1 : 1 ≤ a := by
       by_contra ha
       have ha0 : a = 0 := by omega
@@ -73,7 +74,7 @@ theorem traceyBinarySolubleFormulaBounds_two_le
       rw [hK, hsEq] at hmain
       exact Nat.le_of_mul_le_mul_left hmain (pow_pos (by decide) a)
     exact (Nat.mul_le_mul_left 2 hd).trans (by
-      simpa [hsEq] using binary_middle_twice_le_power a ha1)
+      simpa [hsEq] using! binary_middle_twice_le_power a ha1)
   · have hs2 : s ≠ 2 := by
       intro hsEq
       subst s
@@ -155,7 +156,7 @@ def TraceySolubleOrbitInducedModuleInput : Prop :=
     (V : Type) [AddCommGroup V] [Module (ZMod 2) V]
       [FiniteDimensional (ZMod 2) V]
     (rho : Representation (ZMod 2) (MulAction.stabilizer G i) V)
-    (N : Subgroup G) [IsSolvable N]
+    (N : Subgroup G) [Group.IsSolvable N]
     (P : Subgroup N), IsTwoComplement P →
     ∀ M : Subrepresentation
       (Representation.ind (MulAction.stabilizer G i).subtype rho),

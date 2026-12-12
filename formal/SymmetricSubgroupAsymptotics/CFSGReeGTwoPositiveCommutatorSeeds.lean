@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveFirstQuotient
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveFirstQuotient
+public import Mathlib.Tactic.Group
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Actual U3 commutators fill its whole centre. Their c-coordinates
 contain a nonzero skew-alpha product for every m>=1. These are literal
 chart identities; no rank, order or ambient-derived assumption is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCommutatorSeeds
@@ -37,7 +42,7 @@ theorem centralHom_mem_commutator (m : ℕ) (d : Field m) :
       commutator (fixedPositiveGroup m) :=
     Subgroup.commutator_mem_commutator (by trivial) (by trivial)
   rw [middle_first_commutator] at hh
-  simpa only [neg_mul_neg,one_mul] using hh
+  simpa only [neg_mul_neg,one_mul] using! hh
 
 theorem center_le_commutator (m : ℕ) :
     Subgroup.center (fixedPositiveGroup m)≤commutator (fixedPositiveGroup m) := by
@@ -61,7 +66,7 @@ theorem first_first_commutator_middle (m : ℕ) (a b : Field m) :
   have hh := congrArg (coordinates m) he
   simp only [coordinates_mul,coordinates_chart] at hh
   have hc : coordinates m u 1-a*alphaEquiv m b = -b*alphaEquiv m a := by
-    simpa [productCoordinates,hzero,sub_eq_add_neg] using congrFun hh 1
+    simpa [productCoordinates,hzero,sub_eq_add_neg] using! congrFun hh 1
   change coordinates m u 1=_
   calc
     coordinates m u 1=(coordinates m u 1-a*alphaEquiv m b)+a*alphaEquiv m b := by ring
@@ -81,6 +86,6 @@ theorem exists_nonzero_commutator_middle (m : ℕ) (hm : 1≤m) :
   refine ⟨⁅fixedPositiveChart m ![1,0,0],fixedPositiveChart m ![(t : Field m),0,0]⁆,
     Subgroup.commutator_mem_commutator (by trivial) (by trivial),?_⟩
   rw [first_first_commutator_middle]
-  simpa only [map_one,one_mul,mul_one,alphaEquiv_apply,sub_ne_zero] using hne
+  simpa only [map_one,one_mul,mul_one,alphaEquiv_apply,sub_ne_zero] using! hne
 
 end SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCommutatorSeeds

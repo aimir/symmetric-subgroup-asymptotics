@@ -14,7 +14,7 @@ namespace SymmetricSubgroupAsymptotics.BinaryKernelSchurOriginalQuotientSocles
 open OriginalKernelModuleChart
 local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
 
-theorem quotientSocle {G B X : Type} [Group G] [Finite G] [IsSolvable G]
+theorem quotientSocle {G B X : Type} [Group G] [Finite G] [Group.IsSolvable G]
     [Group B] [Finite B] [Finite X] [MulAction G X] [FaithfulSMul G X]
     (hX : Nat.card X=12) (pi : G →* B) (hpi : Function.Surjective pi)
     (A : Rep.{0} (ZMod 2) B) [FiniteDimensional (ZMod 2) A]
@@ -24,7 +24,7 @@ theorem quotientSocle {G B X : Type} [Group G] [Finite G] [IsSolvable G]
     (hhead : ∀ (M : Subgroup G) [M.Normal],
       Module.finrank (ZMod 2) (primeRelativeCharacters 2 M)≤2)
     (N : Subgroup G) [N.Normal] : SocleNormalGeneratorBound (G ⧸ N) 2 := by
-  letI : IsSolvable (G ⧸ N) := solvable_of_surjective (QuotientGroup.mk'_surjective N)
+  letI : Group.IsSolvable (G ⧸ N) := solvable_of_surjective (QuotientGroup.mk'_surjective N)
   let K := E.sectionRepresentation pi A N
   letI : FiniteDimensional (ZMod 2) K := by
     change FiniteDimensional (ZMod 2) (E.sectionModule pi A N)
@@ -44,7 +44,7 @@ theorem quotientSocle {G B X : Type} [Group G] [Finite G] [IsSolvable G]
   have hsection := binarySectionalRankBound_of_faithful_permutation_quotient
     (X := X) (QuotientGroup.mk' N) (QuotientGroup.mk'_surjective N)
   have hrank : PrimeSectionalRankBound 2 (G ⧸ N) 6 := by
-    simpa only [hX] using hsection
+    simpa only [hX] using! hsection
   exact BinaryKernelSchurSocleTwo.socle_two (base pi N) (base_surjective pi N)
     hk hD (hno.of_surjective (QuotientGroup.mk' N) (QuotientGroup.mk'_surjective N))
     hrank (TwelvePointRemainingStructural.centralOmega_quotient_finrank_le_allRelativeHeads 2 hhead N)

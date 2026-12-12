@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierCanonicalCertifiedWord
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierCanonicalCertifiedWord
+
+@[expose] public section
 
 /-!
 # Recovering positive cells from certified retained support
@@ -9,6 +13,7 @@ through the canonical word.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 
@@ -61,7 +66,7 @@ theorem canonicalCertifiedWord_hasPositiveOccurrence_of_Cold_pos
     (W : CanonicalCertifiedWord Omega U H C N Cold)
     (hCold : 0 < Cold) : W.HasPositiveOccurrence := by
   have hsum : 0 < ∑ q, W.oldSupport q := by
-    simpa [W.oldSupport_sum] using hCold
+    simpa [W.oldSupport_sum] using! hCold
   obtain ⟨q,hq,hqpos⟩ := (Finset.sum_pos_iff.mp hsum)
   exact ⟨q,certifiedSlot_hasNoncritical_of_old_pos (W.certified q) hqpos⟩
 

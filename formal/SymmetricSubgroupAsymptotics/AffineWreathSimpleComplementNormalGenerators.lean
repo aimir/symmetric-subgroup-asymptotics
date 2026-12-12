@@ -29,7 +29,7 @@ theorem center_eq_bot_of_irreducible [Nontrivial R] (hirr : Irreducible R) :
     (inr r)
   have hv := congrArg (fun g : Aff R ↦ g.left.toAdd) h
   change 0 + (r : GLV p d) v = v + (1 : GLV p d) 0 at hv
-  simpa only [map_zero, add_zero, zero_add] using hv
+  simpa only [map_zero, add_zero, zero_add] using! hv
 
 theorem wreath_normal_generating_singletons [IsSimpleGroup R]
     (hirr : Irreducible R) (hcenter : Subgroup.center R = ⊥)

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixActions
-import SymmetricSubgroupAsymptotics.CFSGQuadraticRootScalarConjugacy
-import SymmetricSubgroupAsymptotics.CFSGUnitConjugation
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixActions
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticRootScalarConjugacy
+public import SymmetricSubgroupAsymptotics.CFSGUnitConjugation
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Centre-free quotient of an actual quadratic-root matrix group with
 proved scalar centre. Scalar rigidity is cubic, and the proof commutes

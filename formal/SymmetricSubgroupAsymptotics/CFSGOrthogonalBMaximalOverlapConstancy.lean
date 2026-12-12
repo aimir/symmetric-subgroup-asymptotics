@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGGeneratedOrbitConstancy
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSimpleMaximalOverlap
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBMaximalSubspaceOrbit
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationElements
-import SymmetricSubgroupAsymptotics.CFSGMatrixSubspaceUnitAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGeneratedOrbitConstancy
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSimpleMaximalOverlap
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBMaximalSubspaceOrbit
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationElements
+public import SymmetricSubgroupAsymptotics.CFSGMatrixSubspaceUnitAction
+
+@[expose] public section
 
 /-! The original maximal singular B spaces are connected by overlaps
 of codimension at most one. Every translated simple-root step has the
 proved overlap dimension; actual root-word transitivity supplies all
 vertices. Thus any locally constant field assignment is globally constant. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBMaximalOverlapConstancy
@@ -59,7 +64,7 @@ theorem constant_on_maximal_spaces {Y : Type*} (h2 : (2 : K) ≠ 0) (n : ℕ)
   obtain ⟨g,hg⟩ := exists_normalize_full_rank K h2 n W hW
   have hi := congrArg (fun T : Submodule K (Index n→K)=>
     T.map (Matrix.mulVecLin ((g.val⁻¹ : (Mat K n)ˣ) : Mat K n))) hg
-  dsimp only at hi
+  dsimp -failIfUnchanged only at hi
   rw [←CFSGMatrixSubspaceUnitAction.map_mul,inv_mul_cancel,Units.val_one,
     CFSGMatrixSubspaceUnitAction.map_one] at hi
   have he : W=naturalSubspace K h2 n g⁻¹ P := Subtype.ext hi

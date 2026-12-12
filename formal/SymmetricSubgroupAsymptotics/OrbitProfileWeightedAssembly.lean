@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.OrbitProfileAssembly
+module
+
+public import SymmetricSubgroupAsymptotics.OrbitProfileAssembly
+
+@[expose] public section
 
 /-!
 # Exact assembly with finite marks on actual subgroups
@@ -11,6 +15,7 @@ The statements concern actual subgroup sums, not counts of presentations.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 attribute [local instance] Fintype.ofFinite

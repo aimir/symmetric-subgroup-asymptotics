@@ -16,6 +16,7 @@ assumption that the ambient source is a 2-group.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 noncomputable section
 open scoped Classical
@@ -59,12 +60,12 @@ theorem coordinateSignFunction_ne_zero_of_count_eq_two
     intro j
     obtain ⟨t, ht⟩ := MulAction.exists_smul_eq F.top.range i j
     obtain ⟨u, rfl⟩ := F.top.rangeRestrict_surjective t
-    have htop : F.top u i = j := by simpa using ht
+    have htop : F.top u i = j := by simpa using! ht
     rw [← htop]
     funext k
     have hleft : F.bits k (F.top u i) = 0 := by
       have hconj := F.bits_conjNormal u⁻¹ k i
-      simpa only [map_inv, inv_inv] using hconj.symm.trans
+      simpa only [map_inv, inv_inv] using! hconj.symm.trans
         (congrFun hi (MulAut.conjNormal u⁻¹ k))
     exact hleft.trans (congrFun hi k).symm
   have hone : Nat.card (CoordinateSign F) = 1 := by
@@ -127,11 +128,11 @@ private theorem coordinateSign_eq_first_or_second
   · left
     apply e.injective
     simpa only [e, coordinateSign_twoSignCoordinate,
-      Equiv.apply_symm_apply] using Fin.ext hzero
+      Equiv.apply_symm_apply] using! Fin.ext hzero
   · right
     apply e.injective
     simpa only [e, coordinateSign_twoSignCoordinate,
-      Equiv.apply_symm_apply] using Fin.ext hone
+      Equiv.apply_symm_apply] using! Fin.ext hone
 
 /-- The two evaluations separate the complete pair kernel. -/
 theorem twoSignKernelHom_injective
@@ -238,7 +239,7 @@ theorem twoSignKernelHom_surjective
     have he := congrArg (Finite.equivFinOfCardEq htwo) hsign
     have h01 : (0 : Fin 2) = 1 := by
       simpa only [i0, i1, coordinateSign_twoSignCoordinate,
-        Equiv.apply_symm_apply] using he
+        Equiv.apply_symm_apply] using! he
     exact Fin.zero_ne_one h01
   exact c2_character_prod_surjective
     (coordinateSignHom F i0) (coordinateSignHom F i1) h0 h1 hne
@@ -395,7 +396,7 @@ noncomputable def twoSignTopCentralAxis
     constructor
     intro z hz u
     have hzc := twoSignCentralAxis_le_center F htwo hz
-    simpa [Subgroup.mem_center_iff.mp hzc u, mul_assoc] using hz
+    simpa [Subgroup.mem_center_iff.mp hzc u, mul_assoc] using! hz
   letI : C.Normal := hCnormal
   exact
     { C := C
@@ -421,7 +422,7 @@ noncomputable def twoSignKernelCentralSeries
     constructor
     intro z hz u
     have hzc := twoSignCentralAxis_le_center F htwo hz
-    simpa [Subgroup.mem_center_iff.mp hzc u, mul_assoc] using hz
+    simpa [Subgroup.mem_center_iff.mp hzc u, mul_assoc] using! hz
   letI : C.Normal := hCnormal
   exact binaryNormalKernelCentralSeries_of_central_order_two
     F.top.ker C

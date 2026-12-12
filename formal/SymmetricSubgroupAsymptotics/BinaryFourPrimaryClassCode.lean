@@ -7,6 +7,7 @@ of dimension four injects its conjugacy classes into the proved fourteen
 weighted coefficient codes. Equal codes match actual polynomial powers
 and construct an intertwiner; chosen charts need not be canonical. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -144,6 +145,6 @@ theorem classCode_injective (hK : Fintype.card K=2) (hV : Module.finrank K V=4) 
 theorem class_card_le_fourteen (hK : Fintype.card K=2) (hV : Module.finrank K V=4) :
     Nat.card (ConjClasses (LinearMap.GeneralLinearGroup K V))≤14 := by
   have hc := Nat.card_le_card_of_injective (classCode hK hV) (classCode_injective hK hV)
-  simpa only [Nat.card_eq_fintype_card,Fintype.card_coe,card_codes_four] using hc
+  simpa only [Nat.card_eq_fintype_card,Fintype.card_coe,card_codes_four] using! hc
 
 end SymmetricSubgroupAsymptotics.BinaryFourPrimaryClassCode

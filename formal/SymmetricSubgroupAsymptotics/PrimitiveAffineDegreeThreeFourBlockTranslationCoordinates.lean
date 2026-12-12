@@ -20,6 +20,7 @@ branch.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -82,7 +83,7 @@ theorem degreeThreeFourBlock_translationIntersection_ne_bot
       w = Nat.card block.Fibre * Nat.card block.Points := width_eq block
       _ = 12 := by rw [hr, hs]
   have hwdiv : w ∣ Nat.card (preE7NonPairAction w U) := by
-    simpa only [Nat.card_fin] using
+    simpa only [Nat.card_fin] using!
       (transitive_natCard_dvd_group_natCard
         (B := preE7NonPairAction w U) (X := Fin w) basePoint)
   have hthreeU : 3 ∣ Nat.card (preE7NonPairAction w U) := by
@@ -116,7 +117,7 @@ theorem degreeThree_translationCoordinate_surjective_of_ne_bot
     apply he
     apply coordinates_injective block P
     funext j
-    simpa only [map_one] using hnone j
+    simpa only [map_one] using! hnone j
   obtain ⟨i₀, hi₀⟩ := hexists
   letI : MulAction.IsPretransitive block.Top block.Points :=
     block.top_pretransitive
@@ -151,7 +152,7 @@ theorem degreeThree_translationCoordinate_surjective_of_ne_bot
     intro hzero
     apply hraw
     apply (localKernelEquiv block P).symm.injective
-    simpa only [coordinate, MonoidHom.comp_apply, map_one] using hzero
+    simpa only [coordinate, MonoidHom.comp_apply, map_one] using! hzero
   have hrange_ne : (coordinate block P i).range ≠ ⊥ := by
     rw [Subgroup.ne_bot_iff_exists_ne_one]
     exact ⟨⟨coordinate block P i e', ⟨e', rfl⟩⟩, by

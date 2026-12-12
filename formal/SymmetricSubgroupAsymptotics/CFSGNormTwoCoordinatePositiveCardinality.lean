@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeightFactorEquiv
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveHeightPartition
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveHeightNormalForm
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeightFactorEquiv
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveHeightPartition
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveHeightNormalForm
+
+@[expose] public section
 
 /-! Exact cardinality of the ACTUAL Geck positive subgroup in every
 coefficient field: one independent field parameter for each ORIGINAL

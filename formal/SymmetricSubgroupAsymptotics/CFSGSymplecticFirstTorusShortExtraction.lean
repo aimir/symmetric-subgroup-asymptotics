@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCleanLongPropagation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCleanLongPropagation
+
+@[expose] public section
 
 /-! The actual first-coordinate torus extracts a nonzero first short
 root from the cleaned mixed word. The two commuting coordinate tori
 and all scaling identities are proved on the original natural matrices. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
 

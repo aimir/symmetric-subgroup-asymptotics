@@ -10,6 +10,7 @@ certifies a uniform two-generator bound for the complete normal registry.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

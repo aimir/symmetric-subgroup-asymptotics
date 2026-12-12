@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAEndpointFixedRoots
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnitRootTwist
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryFixedRadicalGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAEndpointFixedRoots
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnitRootTwist
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryFixedRadicalGroup
+
+@[expose] public section
 
 /-! Genuine endpoint-paired units and a paired Weyl word in the actual
 natural defining-fixed group. The endpoint commutation is proved on the

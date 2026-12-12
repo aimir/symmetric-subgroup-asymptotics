@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveRecoveredNumerics
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveNumericalInstances
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveRecoveredNumerics
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveNumericalInstances
+
+@[expose] public section
 
 /-!
 # The abstract S4 complete source at width six
@@ -16,6 +20,7 @@ identification separately.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -60,7 +65,7 @@ def model : PreE7NormalComparatorModel 6 i where
   tail_window := by
     norm_num [preE7CharacterWindow, preE7CharacterRho, halfDegree]
 
-private theorem aut_tail_le :
+theorem aut_tail_le :
     (2 : ℝ) * Nat.card (Perm (Fin 4) ≃* Perm (Fin 4)) ≤
       (2 : ℝ) ^ (144 : ℝ) := by
   let G := Perm (Fin 4)

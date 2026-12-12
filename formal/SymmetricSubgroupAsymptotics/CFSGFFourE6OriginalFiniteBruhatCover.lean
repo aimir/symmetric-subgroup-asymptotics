@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6FiniteFixedBruhatCover
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalPairScalarAction
-import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedPositiveCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6FiniteFixedBruhatCover
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalPairScalarAction
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedPositiveCardinality
+
+@[expose] public section
 
 /-! The finite fixed Bruhat cover passes through the literal surjection
 onto the ORIGINAL F4 model. Only elements are lifted. The positive-factor
@@ -52,7 +56,7 @@ theorem exists_original_finite_cell (K:Type) [Field K] [Finite K]
   refine ⟨⟨_,huO⟩,⟨_,hdO⟩,i,⟨_,hvO⟩,?_⟩
   have hx : x=U*D*W*V := Subtype.ext he
   have hm := congrArg (generatedToOriginal K) hx
-  simpa only [map_mul,originalMenuWord,W] using hm
+  simpa only [map_mul,originalMenuWord,W] using! hm
 
 theorem originalPositiveSylow_card_le (K:Type) [Field K] [Finite K]
     (p:ℕ) [Fact p.Prime] [CharP K p] [IsSimpleGroup (Projective CartanMatrix.F₄ K)] :

@@ -33,7 +33,7 @@ theorem isPGroup_of_kernel_and_target
     (hker : IsPGroup 2 pi.ker) (hB : IsPGroup 2 B) : IsPGroup 2 Q := by
   have h := (hB.to_subgroup (⊤ : Subgroup B)).comap_of_ker_isPGroup pi hker
   have htop : IsPGroup 2 (⊤ : Subgroup Q) := by
-    simpa only [Subgroup.comap_top] using h
+    simpa only [Subgroup.comap_top] using! h
   exact htop.of_equiv Subgroup.topEquiv
 
 /-- Rank bounds alone construct the literal one-binary-prefix orbit

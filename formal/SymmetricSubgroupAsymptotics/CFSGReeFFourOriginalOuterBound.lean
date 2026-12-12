@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalSignedMiddleField
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalSignedOuterField
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalCommonPositiveActions
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalSignedBlockGeneration
-import SymmetricSubgroupAsymptotics.CFSGOuterCardinalityNormalForms
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsBounds
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalSignedMiddleField
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalSignedOuterField
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalCommonPositiveActions
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalSignedBlockGeneration
+public import SymmetricSubgroupAsymptotics.CFSGOuterCardinalityNormalForms
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsBounds
+
+@[expose] public section
 
 /-! Actual outer classes of the original Ree quotient are counted by
 their common field map after actual inner normalization. The same map
@@ -11,6 +15,7 @@ acts on all four signed root blocks, which generate the original group.
 Neither a quotient automorphism lift nor positive-only faithfulness is
 assumed. The Tits parameter remains separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

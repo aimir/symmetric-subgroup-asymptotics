@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.BinaryMenuCayley8T26
-import SymmetricSubgroupAsymptotics.BinaryCarrierEpimorphism8T27To28
-import SymmetricSubgroupAsymptotics.BinaryCarrierEpimorphism8T35To18
-import SymmetricSubgroupAsymptotics.BinaryCarrierEpimorphism8T35To29
-import SymmetricSubgroupAsymptotics.BinaryCarrierEpimorphism8T35To31
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryMenuCayley8T26
+public import SymmetricSubgroupAsymptotics.BinaryCarrierEpimorphism8T27To28
+public import SymmetricSubgroupAsymptotics.BinaryCarrierEpimorphism8T35To18
+public import SymmetricSubgroupAsymptotics.BinaryCarrierEpimorphism8T35To29
+public import SymmetricSubgroupAsymptotics.BinaryCarrierEpimorphism8T35To31
+
+@[expose] public section
 
 /-! The seven fixed degree-eight carrier routes, on the original literal
 permutation subgroups. Three routes are identities; the other four use the
@@ -10,6 +14,7 @@ checked original-generator epimorphisms. Every source and target action
 has its original eight points. No action conjugacy, normalizer equality,
 profile weight or complete-normal-registry result is asserted here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierRoutes8

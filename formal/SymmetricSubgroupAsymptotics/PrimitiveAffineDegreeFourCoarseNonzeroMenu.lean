@@ -75,7 +75,7 @@ theorem degreeFourTranslationMinimal_card_ge_four
   letI : Fact (Nat.Prime 2) := ⟨by norm_num⟩
   have hxorder : orderOf x = 2 := orderOf_eq_prime hxpow hxne
   have hdvd : 2 ∣ Nat.card M := by
-    simpa only [hxorder] using orderOf_dvd_natCard x
+    simpa only [hxorder] using! orderOf_dvd_natCard x
   obtain ⟨k, hk⟩ := hdvd
   have hcard : Nat.card M = 2 := by
     have hpos : 0 < Nat.card M := Nat.card_pos
@@ -164,7 +164,7 @@ theorem degreeFourRetainedBlockKernelDisjoint_normalGen_le_blocks
     R q hq H (degreeFiveRestrictedRetainedTopMap block P N H)
     (degreeFiveRestrictedRetainedTopMap_injective_of_disjoint
       block P N H hdisjoint)
-    (by simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2)
+    (by simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2)
 
 /-- A selected socle part disjoint from the retained block kernel inherits
 the sharp bound from the exact quotient section of the actual block top.
@@ -245,7 +245,7 @@ theorem degreeFourLinearCoordinate_range_ne_bot_of_nonzeroTernaryCore
       S (localMap block P) :=
     ⟨d.1, by
       simpa only [S, CliffordHomogeneousRestriction.linearBlockKernel,
-        initialState, quotientEmbedding] using
+        initialState, quotientEmbedding] using!
           degreeFourTernaryCore_le_blockKernel block P d.2⟩
   have hk : CliffordHomogeneousRestriction.linearCoordinate
       S (localMap block P) i k ≠ 1 := by
@@ -326,7 +326,7 @@ noncomputable def degreeFourNonzeroRetainedSocleGeneratorBound
       S (localMap block P) ≤ N' := by
     simpa only [N', S, C,
       CliffordHomogeneousRestriction.elementaryKernel,
-      ActualWreathAffineCapacity.K, initialState] using hretained
+      ActualWreathAffineCapacity.K, initialState] using! hretained
   have hmax :=
     hClifford.normalGen_socle_le_max_retainedElementary_coreCentral
       S (localMap block P) (localMap_surjective block P) C
@@ -352,7 +352,7 @@ noncomputable def degreeFourNonzeroRetainedSocleGeneratorBound
         CliffordHomogeneousRestriction.retainedCoreImage,
         CliffordHomogeneousRestriction.corePreimage,
         CliffordHomogeneousRestriction.linearBlockKernel,
-        initialState, quotientEmbedding] using
+        initialState, quotientEmbedding] using!
           hClifford.trivialActionSoclePart_inf_retainedCore_eq_bot
             S (localMap block P) (localMap_surjective block P) C
             hirr hfaith hcoord N' hretained'

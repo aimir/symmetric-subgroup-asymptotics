@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairArbitraryNormalCenter
 pair kernel. It forgets conditions only after retaining both joint
 factors, so no quotient center is confused with the original top center. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 variable {X : Type} [Finite X] {w : ℕ} {U : Subgroup (Equiv.Perm X)}

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRelations
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRelations
+
+@[expose] public section
 
 /-! Each actual simple-root adjoint is locally nilpotent on the literal
 Serre quotient, with a point-dependent exponent. This is not a uniform

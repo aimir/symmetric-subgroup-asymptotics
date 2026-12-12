@@ -71,7 +71,7 @@ theorem coordinate_conjugation (L0 : Family pi) (C : Chart pi e xi iota)
     _=(xi z.val).left (q • x) := C.coordinate_compatible z (q • x)
     _=(xi s*xi n.val*(xi s)⁻¹).left (q • x) := congrArg (fun w => w.left (q • x)) hmap
     _=(xi s).left (q • x)*(xi n.val).left x*((xi s).left (q • x))⁻¹ := by
-      simpa only [hmove] using conj_left_at_moved (xi s) (xi n.val) hfix x
+      simpa only [hmove] using! conj_left_at_moved (xi s) (xi n.val) hfix x
     _=_ := by rw [hncoord]
 
 theorem coordinate_dependency (L0 : Family pi) (C : Chart pi e xi iota) :

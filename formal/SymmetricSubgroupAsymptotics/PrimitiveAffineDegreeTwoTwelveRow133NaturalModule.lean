@@ -72,9 +72,10 @@ private theorem augmentation_matrix_action (i j : Fin 4) (x : augmentation.asSub
     _ = Pi.single i (rectangularCoordinates (augmentationChart.coordinates x.1) j) :=
       rectangularCoordinates.apply_symm_apply _
 
+set_option maxHeartbeats 1000000 in
 theorem augmentation_uniform (W : Submodule ActingRing augmentation.asSubmodule) :
     ModuleGeneratedBy ActingRing W 1 :=
-  ModuleGeneratedBy.one_of_matrixUnits (by decide : 2 ≤ 4) augmentationCoordinates
+  ModuleGeneratedBy.one_of_matrixUnits (R := ActingRing) (M := augmentation.asSubmodule) (by decide : 2 ≤ 4) augmentationCoordinates
     matrixScalar augmentation_matrix_action W
 
 private theorem projection_constants (x : constants.asSubmodule) :

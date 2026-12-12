@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootDisplacements
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPairProductQuadratic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootDisplacements
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPairProductQuadratic
+
+@[expose] public section
 
 /-! Every actual root displacement has Q-singular image. In a shared-
 axis presentation, actual root-product membership therefore forces the
 remaining two vectors to be polar-orthogonal, including characteristic
 two. The hypotheses retain the exact original displacement operators. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootDisplacements

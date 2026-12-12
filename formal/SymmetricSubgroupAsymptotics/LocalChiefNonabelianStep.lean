@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.MinimalNormalSubdirect
-import SymmetricSubgroupAsymptotics.LocalChiefQuotientCoordinates
-import SymmetricSubgroupAsymptotics.ChiefTernaryFiltration
+module
+
+public import SymmetricSubgroupAsymptotics.MinimalNormalSubdirect
+public import SymmetricSubgroupAsymptotics.LocalChiefQuotientCoordinates
+public import SymmetricSubgroupAsymptotics.ChiefTernaryFiltration
+
+@[expose] public section
 
 /-! Nonabelian actual local chief factors install zero ternary steps.
 Their original ambient-normal coordinate ranges are proved to vanish or

@@ -11,6 +11,7 @@ noncommutative group. A literal prime product relator therefore supplies
 an actual element of that prime order, and excludes faithful actions of
 smaller degree. This uses neither a known model order nor a catalogue. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.GeneratingPairPrimeProductOrder
@@ -55,13 +56,13 @@ theorem prime_dvd_presented_card (rels : List (FreeGroup (Fin 2)))
   have h := PresentedGroup.one_of_mem
     (rels := {w | w ∈ rels})
     (x := (FreeGroup.of (0 : Fin 2)*FreeGroup.of (1 : Fin 2))^p) hrel
-  simpa only [g,map_pow,map_mul,PresentedGroup.of] using h
+  simpa only [g,map_pow,map_mul,PresentedGroup.of] using! h
 
 theorem degree_ge_of_prime_divisor {X : Type} [Finite X]
     (f : G →* Equiv.Perm X) (hf : Function.Injective f)
     (p : ℕ) (hp : p.Prime) (hdiv : p ∣ Nat.card G) : p ≤ Nat.card X := by
   have hd : Nat.card G ∣ (Nat.card X).factorial := by
-    simpa only [Nat.card_perm] using Subgroup.card_dvd_of_injective f hf
+    simpa only [Nat.card_perm] using! Subgroup.card_dvd_of_injective f hf
   exact hp.dvd_factorial.mp (hdiv.trans hd)
 
 end SymmetricSubgroupAsymptotics.GeneratingPairPrimeProductOrder

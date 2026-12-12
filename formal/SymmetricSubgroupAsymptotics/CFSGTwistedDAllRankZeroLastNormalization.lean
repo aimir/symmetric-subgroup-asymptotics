@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankBlockAction
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankZeroLastCoordinates
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularVectorOrbit
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankBlockAction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankZeroLastCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularVectorOrbit
+
+@[expose] public section
 
 /-! The actual retained smaller split-D block normalizes every nonzero
 fixed singular vector with zero final pair, including rank three. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -38,7 +43,7 @@ theorem exists_normalize (n : ℕ) (q : CFSG.PrimePower)
     rw [hu]
     have h := scalarBlockHom_action n q g.val v x
       (fun j => (blockVector_val n q v hv j).symm) i
-    simpa only [hg] using h
+    simpa only [hg] using! h
   refine ⟨u, ?_⟩
   funext z
   obtain ⟨z, rfl⟩ := (blockEquiv (n + 2)).surjective z

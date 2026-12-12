@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleTypeDCompleteOneFactorOrdinaryTail
-import SymmetricSubgroupAsymptotics.PrimitiveSocleModelSharpPairAllDegreeOrdinary
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleTypeDCompleteOneFactorOrdinaryTail
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleModelSharpPairAllDegreeOrdinary
+
+@[expose] public section
 
 /-! A displayed pair with the proved sufficient outer budget pays every
 one-factor degree. The small sufficient-budget branch uses integral
 prime multiplicity. In particular this removes the rank-four D cutoff
 without replacing its actual sufficient bound by a sharp conjecture. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleSufficientPairAllDegreeOrdinary
 open PrimitiveSocleRawStructure
@@ -16,7 +21,7 @@ theorem six_le_ceiling (n : ℕ) (hn : 12≤n) :
   · have hlog : 1≤Real.logb 2 (n:ℝ) := by
       have hh := Real.logb_le_logb_of_le (by norm_num : (1:ℝ)<2)
         (by norm_num : (0:ℝ)<2) (by exact_mod_cast (show 2≤n by omega) : (2:ℝ)≤n)
-      simpa only [Real.logb_self_eq_one (by norm_num : (1:ℝ)<2)] using hh
+      simpa only [Real.logb_self_eq_one (by norm_num : (1:ℝ)<2)] using! hh
     have hh := (UnitLogOrdinaryGeneratorTail.aggregate_le n hlarge).trans
       (Nat.le_ceil ((n:ℝ)/Real.sqrt (Real.logb 2 (n:ℝ))))
     change Real.logb 2 (n:ℝ)+5≤(traceyPermutationGeneratorCeiling n:ℝ) at hh
@@ -25,7 +30,7 @@ theorem six_le_ceiling (n : ℕ) (hn : 12≤n) :
   · change 6≤⌈(n:ℝ)/Real.sqrt (Real.logb 2 (n:ℝ))⌉₊
     apply IntegerLogSquareRootCeilingCertificate.le_ceil_of_square n 1 5 6
       (by omega) (by decide) (by decide)
-    · simpa using (show n≤32 by omega)
+    · simpa using! (show n≤32 by omega)
     · nlinarith
 
 theorem small_multiplicity_le (n ell out : ℕ) (hn : 5≤n) (hsmall : n<32)

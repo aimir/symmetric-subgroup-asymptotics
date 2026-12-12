@@ -4,6 +4,9 @@ import Mathlib.GroupTheory.Sylow
 /-! Every symmetric Sylow two-subgroup on at least two points has an
 odd permutation. This is an index argument for the literal sign kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

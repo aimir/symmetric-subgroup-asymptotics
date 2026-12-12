@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualNeighborCount
-import SymmetricSubgroupAsymptotics.CFSGTwoPlaneIntersectionCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualNeighborCount
+public import SymmetricSubgroupAsymptotics.CFSGTwoPlaneIntersectionCoordinates
+
+@[expose] public section
 
 /-! Disjoint original D two-planes have at most (q+1)^2 common
 quadratic-adjacency neighbours. The two actual intersection points
 determine each neighbour; no orthogonal-group recognition is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexDisjointCommonNeighbors
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDIndexResidualNeighborCount

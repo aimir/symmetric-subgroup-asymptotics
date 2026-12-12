@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGProjectiveAffineDiagonal
-import SymmetricSubgroupAsymptotics.CFSGFieldPermutationOperations
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveAffineDiagonal
+public import SymmetricSubgroupAsymptotics.CFSGFieldPermutationOperations
+
+@[expose] public section
 
 /-! Two original projective-line configurations force the common
 coordinate permutation of a fixed-frame collineation to be a field automorphism. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical LinearAlgebra.Projectivization
@@ -34,7 +39,7 @@ private theorem determinant_of_onLine (p q r : n→F)
   obtain ⟨b,rfl⟩ := Submodule.mem_span_singleton.mp hy
   have h0 := congrArg (fun x : Vector (F:=F) (n:=n) => x (Sum.inl ())) he
   have hab : a+b=1 := by
-    simpa only [Pi.add_apply,Pi.smul_apply,smul_eq_mul,vector_zeroCoord,mul_one] using h0
+    simpa only [Pi.add_apply,Pi.smul_apply,smul_eq_mul,vector_zeroCoord,mul_one] using! h0
   have ha : a=1-b := eq_sub_of_add_eq hab
   have hi := congrArg (fun x : Vector (F:=F) (n:=n) => x (Sum.inr i)) he
   have hj := congrArg (fun x : Vector (F:=F) (n:=n) => x (Sum.inr j)) he
@@ -53,19 +58,19 @@ private theorem determinant_common
       (commonCoordinate f hf i0 (r i)-commonCoordinate f hf i0 (p i)) := by
   have hh : OnLine (point (affinePermutation f hf r))
       (point (affinePermutation f hf p)) (point (affinePermutation f hf q)) := by
-    simpa only [point_affinePermutation] using (f.property _ _ _).mpr hr
-  simpa only [affinePermutation_commonCoordinate f hf b0 hs i0] using
+    simpa only [point_affinePermutation] using! (f.property _ _ _).mpr hr
+  simpa only [affinePermutation_commonCoordinate f hf b0 hs i0] using!
     determinant_of_onLine _ _ _ hh i j
 
 private def plane (i j : n) (a b : F) : n→F := Pi.single i a+Pi.single j b
 
-private theorem commonCoordinate_zero
+theorem commonCoordinate_zero
     (f : collineationGroup (F:=F) (n:=Unit⊕n))
     (hf : ∀k : Unit⊕n,f.val (basisPoint (F:=F) k)=basisPoint (F:=F) k) (i : n) :
     commonCoordinate f hf i 0=0 :=
   CFSGAffineCoordinateExtraction.coordinateEquiv_zero _ _ (affinePermutation_zero f hf) i
 
-private theorem commonCoordinate_one
+theorem commonCoordinate_one
     (f : collineationGroup (F:=F) (n:=Unit⊕n))
     (hf : ∀k : Unit⊕n,f.val (basisPoint (F:=F) k)=basisPoint (F:=F) k)
     (b0 : Unit⊕n) (hs : f.val (sumPoint (F:=F) b0)=sumPoint (F:=F) b0) (i : n) :
@@ -82,7 +87,7 @@ theorem commonCoordinate_mul
     ((1-b) • (0 : n→F)+b • plane i j 1 a)
     (onLine_affine_combination 0 (plane i j 1 a) b) i j
   simpa [plane,Pi.single_apply,hij,Ne.symm hij,commonCoordinate_zero,
-    commonCoordinate_one f hf b0 hs,mul_comm] using hh
+    commonCoordinate_one f hf b0 hs,mul_comm] using! hh
 
 theorem commonCoordinate_complement
     (f : collineationGroup (F:=F) (n:=Unit⊕n))
@@ -96,7 +101,7 @@ theorem commonCoordinate_complement
   have hn : (1 : F)-(1-a)=a := by ring
   have he : -commonCoordinate f hf i (1-a)=commonCoordinate f hf i a-1 := by
     simpa [plane,Pi.single_apply,hij,Ne.symm hij,hn,commonCoordinate_zero,
-      commonCoordinate_one f hf b0 hs] using hh
+      commonCoordinate_one f hf b0 hs] using! hh
   apply neg_injective
   rw [he]
   ring

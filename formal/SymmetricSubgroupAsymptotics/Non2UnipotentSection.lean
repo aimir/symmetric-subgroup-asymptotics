@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.RepresentationJointDisplacement
-import SymmetricSubgroupAsymptotics.PermutationOrbitHeadSection
-import SymmetricSubgroupAsymptotics.RepresentationGeneratorHead
-import SymmetricSubgroupAsymptotics.TerminalContraction
+module
+
+public import SymmetricSubgroupAsymptotics.RepresentationJointDisplacement
+public import SymmetricSubgroupAsymptotics.PermutationOrbitHeadSection
+public import SymmetricSubgroupAsymptotics.RepresentationGeneratorHead
+public import SymmetricSubgroupAsymptotics.TerminalContraction
+
+@[expose] public section
 
 /-!
 # The exact two-step unipotent section

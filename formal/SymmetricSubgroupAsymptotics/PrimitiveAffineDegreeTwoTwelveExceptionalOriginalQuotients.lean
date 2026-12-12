@@ -17,6 +17,7 @@ the per-row obligations merely by giving their branch a name.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

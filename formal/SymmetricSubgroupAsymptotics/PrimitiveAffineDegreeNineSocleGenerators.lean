@@ -1,13 +1,17 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineImprimitiveBlockTransfer
-import SymmetricSubgroupAsymptotics.ElementaryGroupSocle
-import SymmetricSubgroupAsymptotics.FiniteSocleNormalGenerators
-import SymmetricSubgroupAsymptotics.NormalGeneratorTypeSharing
-import SymmetricSubgroupAsymptotics.PrimePrimarySocleTypeSharing
-import SymmetricSubgroupAsymptotics.PrimeRelativeHeadZeroAbsorption
-import SymmetricSubgroupAsymptotics.PrimeFrattiniGenerators
-import SymmetricSubgroupAsymptotics.PrimitiveAffineMediumOddSource
-import SymmetricSubgroupAsymptotics.SocleNormalGeneratorNumber
-import SymmetricSubgroupAsymptotics.SocleGeneratorCharacterInterval
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineImprimitiveBlockTransfer
+public import SymmetricSubgroupAsymptotics.ElementaryGroupSocle
+public import SymmetricSubgroupAsymptotics.FiniteSocleNormalGenerators
+public import SymmetricSubgroupAsymptotics.NormalGeneratorTypeSharing
+public import SymmetricSubgroupAsymptotics.PrimePrimarySocleTypeSharing
+public import SymmetricSubgroupAsymptotics.PrimeRelativeHeadZeroAbsorption
+public import SymmetricSubgroupAsymptotics.PrimeFrattiniGenerators
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineMediumOddSource
+public import SymmetricSubgroupAsymptotics.SocleNormalGeneratorNumber
+public import SymmetricSubgroupAsymptotics.SocleGeneratorCharacterInterval
+
+@[expose] public section
 
 /-!
 # Socle generators for the degree-nine affine component
@@ -37,12 +41,13 @@ pre-`E7` source.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative commutatorElement
 
 namespace SymmetricSubgroupAsymptotics
 
-private abbrev LiteralNormalAxis (G : Type) [Group G] :=
+abbrev DegreeNineSocleNormalAxis (G : Type) [Group G] :=
   {N : Subgroup G // N.Normal}
 
 /-! ## Normal generation through a normal cut -/
@@ -91,7 +96,7 @@ theorem normalGen_normalSubgroup_le_of_selfSocle_card
   rw [← hself]
   apply normalGen_finiteGroupSocle_le_of_card H m t hm hmin
   rw [hself]
-  simpa using hcard
+  simpa using! hcard
 
 /-- Normal-generator number is subadditive under joins of ambient-normal
 subgroups. -/
@@ -213,7 +218,7 @@ private theorem finset_sup_isPGroup
     IsPGroup p
       (S.sup (fun M : Subgroup G => M) : Subgroup G) := by
   induction S using Finset.induction_on with
-  | empty => simpa using (IsPGroup.of_bot (p := p) (G := G))
+  | empty => simpa using! (IsPGroup.of_bot (p := p) (G := G))
   | @insert M S hMS ih =>
       have hM := hS M (Finset.mem_insert_self M S)
       letI : M.Normal := hM.1
@@ -282,7 +287,7 @@ theorem degreeNine_translationPrime
     C.equiv.symm.injective
   have hdegree : 9 = P.p ^ C.d := by
     rw [← hr]
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
       P.degree_eq_prime_pow_finrank C.equiv (origin block)
   exact (prime_pow_positive_injective (d := C.d) (e := 2)
     P.p_prime (by norm_num : Nat.Prime 3) C.d_pos (by norm_num)
@@ -334,12 +339,12 @@ theorem degreeNine_translation_card_le
 /-- The retained translation subgroup in an arbitrary literal normal
 quotient. -/
 abbrev degreeNineTranslationImage
-    (N : LiteralNormalAxis (preE7NonPairAction w U)) :
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U)) :
     Subgroup (preE7NonPairAction w U ⧸ N.1) :=
   (E block P).map (QuotientGroup.mk' N.1)
 
 instance degreeNineTranslationImage_normal
-    (N : LiteralNormalAxis (preE7NonPairAction w U)) :
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U)) :
     (degreeNineTranslationImage block P N).Normal :=
   Subgroup.Normal.map inferInstance (QuotientGroup.mk' N.1)
     (QuotientGroup.mk'_surjective N.1)
@@ -347,18 +352,18 @@ instance degreeNineTranslationImage_normal
 /-- A retained normal axis (`E ≤ N` excluded) leaves a genuinely nonzero
 translation image in the quotient. -/
 theorem degreeNineTranslationImage_ne_bot
-    (N : LiteralNormalAxis (preE7NonPairAction w U))
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U))
     (hN : ¬ E block P ≤ N.1) :
     degreeNineTranslationImage block P N ≠ ⊥ := by
   intro hbot
   apply hN
   have hle := (Subgroup.map_eq_bot_iff
     (H := E block P) (f := QuotientGroup.mk' N.1)).mp hbot
-  simpa only [QuotientGroup.ker_mk'] using hle
+  simpa only [QuotientGroup.ker_mk'] using! hle
 
 /-- The literal quotient translation image remains commutative. -/
 theorem degreeNineTranslationImage_commute
-    (N : LiteralNormalAxis (preE7NonPairAction w U))
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U))
     (x y : degreeNineTranslationImage block P N) : Commute x y := by
   let q := QuotientGroup.mk' N.1
   let f : E block P →* degreeNineTranslationImage block P N :=
@@ -370,7 +375,7 @@ theorem degreeNineTranslationImage_commute
 /-- The literal quotient translation image still has exponent three. -/
 theorem degreeNineTranslationImage_pow_three
     (hr : Nat.card block.Fibre = 9)
-    (N : LiteralNormalAxis (preE7NonPairAction w U))
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U))
     (x : degreeNineTranslationImage block P N) : x ^ 3 = 1 := by
   let q := QuotientGroup.mk' N.1
   let f : E block P →* degreeNineTranslationImage block P N :=
@@ -383,7 +388,7 @@ relative ternary head belongs to the active action type.  This is the exact
 action-theoretic replacement for an abstract ``translation type'' label. -/
 theorem degreeNine_translationSection_commutator_full_of_relativeHead_zero
     (hr : Nat.card block.Fibre = 9)
-    (N : LiteralNormalAxis (preE7NonPairAction w U))
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U))
     (M : Subgroup (preE7NonPairAction w U ⧸ N.1)) [M.Normal]
     (hM : M ≤ degreeNineTranslationImage block P N)
     (hzero : Module.finrank (ZMod 3)
@@ -395,14 +400,14 @@ theorem degreeNine_translationSection_commutator_full_of_relativeHead_zero
     let x : degreeNineTranslationImage block P N := ⟨m.1, hM m.2⟩
     apply Subtype.ext
     change m.1 ^ 3 = 1
-    simpa only [x] using congrArg Subtype.val
+    simpa only [x] using! congrArg Subtype.val
       (degreeNineTranslationImage_pow_three block P hr N x)
   · exact hzero
 
 /-- Every quotient translation image is its own socle. -/
 theorem degreeNineTranslationImage_socle_eq_top
     (hr : Nat.card block.Fibre = 9)
-    (N : LiteralNormalAxis (preE7NonPairAction w U)) :
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U)) :
     finiteGroupSocle (degreeNineTranslationImage block P N) = ⊤ := by
   letI : IsMulCommutative (degreeNineTranslationImage block P N) :=
     IsMulCommutative.of_comm fun x y =>
@@ -415,7 +420,7 @@ theorem degreeNineTranslationImage_socle_eq_top
 exponent three.  This is the reusable form needed for the socle cut. -/
 theorem degreeNineTranslationSubgroup_socle_eq_top
     (hr : Nat.card block.Fibre = 9)
-    (N : LiteralNormalAxis (preE7NonPairAction w U))
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U))
     (H : Subgroup (preE7NonPairAction w U ⧸ N.1))
     (hH : H ≤ degreeNineTranslationImage block P N) :
     finiteGroupSocle H = ⊤ := by
@@ -425,7 +430,7 @@ theorem degreeNineTranslationSubgroup_socle_eq_top
     let x' : degreeNineTranslationImage block P N := ⟨x.1, hH x.2⟩
     let y' : degreeNineTranslationImage block P N := ⟨y.1, hH y.2⟩
     change x.1 * y.1 = y.1 * x.1
-    simpa only [x', y'] using congrArg Subtype.val
+    simpa only [x', y'] using! congrArg Subtype.val
       (degreeNineTranslationImage_commute block P N x' y').eq
   letI : IsMulCommutative H := IsMulCommutative.of_comm hcomm
   apply finiteGroupSocle_eq_top_of_prime_exponent H 3 (by norm_num)
@@ -433,14 +438,14 @@ theorem degreeNineTranslationSubgroup_socle_eq_top
   apply Subtype.ext
   let x' : degreeNineTranslationImage block P N := ⟨x.1, hH x.2⟩
   change x.1 ^ 3 = 1
-  simpa only [x'] using congrArg Subtype.val
+  simpa only [x'] using! congrArg Subtype.val
     (degreeNineTranslationImage_pow_three block P hr N x')
 
 /-- Passing the actual translation intersection to a normal quotient cannot
 increase its order. -/
 theorem degreeNine_translationImage_card_le
     (hr : Nat.card block.Fibre = 9)
-    (N : LiteralNormalAxis (preE7NonPairAction w U)) :
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U)) :
     Nat.card (degreeNineTranslationImage block P N) ≤
       9 ^ Nat.card block.Points :=
   (MarkedC4.natCard_map_le (E block P)
@@ -451,7 +456,7 @@ theorem degreeNine_translationImage_card_le
 translation image has the same literal `9^s` cardinal ceiling. -/
 theorem degreeNine_socle_inter_translationImage_card_le
     (hr : Nat.card block.Fibre = 9)
-    (N : LiteralNormalAxis (preE7NonPairAction w U)) :
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U)) :
     Nat.card ↥(finiteGroupSocle (preE7NonPairAction w U ⧸ N.1) ⊓
           degreeNineTranslationImage block P N) ≤
       9 ^ Nat.card block.Points :=
@@ -462,7 +467,7 @@ theorem degreeNine_socle_inter_translationImage_card_le
 abelian of exponent three, hence is its own finite-group socle. -/
 theorem degreeNine_socle_inter_translationImage_socle_eq_top
     (hr : Nat.card block.Fibre = 9)
-    (N : LiteralNormalAxis (preE7NonPairAction w U)) :
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U)) :
     finiteGroupSocle
       ↥(finiteGroupSocle (preE7NonPairAction w U ⧸ N.1) ⊓
         degreeNineTranslationImage block P N) = ⊤ :=
@@ -471,7 +476,7 @@ theorem degreeNine_socle_inter_translationImage_socle_eq_top
 /-- The image term in the socle filtration over the retained translation
 subgroup. -/
 abbrev degreeNineSocleTopImage
-    (N : LiteralNormalAxis (preE7NonPairAction w U)) :
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U)) :
     Subgroup
       ((preE7NonPairAction w U ⧸ N.1) ⧸
         degreeNineTranslationImage block P N) :=
@@ -479,7 +484,7 @@ abbrev degreeNineSocleTopImage
     (QuotientGroup.mk' (degreeNineTranslationImage block P N))
 
 instance degreeNineSocleTopImage_normal
-    (N : LiteralNormalAxis (preE7NonPairAction w U)) :
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U)) :
     (degreeNineSocleTopImage block P N).Normal :=
   Subgroup.Normal.map inferInstance
     (QuotientGroup.mk' (degreeNineTranslationImage block P N))
@@ -491,7 +496,7 @@ instance degreeNineSocleTopImage_normal
 /-- The sum of minimal normal factors lying in the literal translation
 image. -/
 abbrev degreeNineTranslationSoclePart
-    (N : LiteralNormalAxis (preE7NonPairAction w U)) :
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U)) :
     Subgroup (preE7NonPairAction w U ⧸ N.1) :=
   finiteGroupSoclePart (preE7NonPairAction w U ⧸ N.1)
     (degreeNineTranslationImage block P N)
@@ -499,7 +504,7 @@ abbrev degreeNineTranslationSoclePart
 /-- The complementary sum of minimal normal factors not lying in the
 literal translation image. -/
 abbrev degreeNineOuterSoclePart
-    (N : LiteralNormalAxis (preE7NonPairAction w U)) :
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U)) :
     Subgroup (preE7NonPairAction w U ⧸ N.1) :=
   minimalNormalSoclePart (preE7NonPairAction w U ⧸ N.1)
     (fun M => ¬ M ≤ degreeNineTranslationImage block P N)
@@ -507,13 +512,13 @@ abbrev degreeNineOuterSoclePart
 /-- The translation and outer ambient type sums exhaust the whole quotient
 socle. -/
 theorem degreeNineTranslation_outer_socle_sup
-    (N : LiteralNormalAxis (preE7NonPairAction w U)) :
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U)) :
     degreeNineTranslationSoclePart block P N ⊔
         degreeNineOuterSoclePart block P N =
       finiteGroupSocle (preE7NonPairAction w U ⧸ N.1) :=
   by
     simpa only [degreeNineTranslationSoclePart, finiteGroupSoclePart,
-      degreeNineOuterSoclePart] using
+      degreeNineOuterSoclePart] using!
       (minimalNormalSoclePart_sup_compl_eq_finiteGroupSocle
         (preE7NonPairAction w U ⧸ N.1)
         (fun M => M ≤ degreeNineTranslationImage block P N))
@@ -521,7 +526,7 @@ theorem degreeNineTranslation_outer_socle_sup
 /-- The translation type sum really stays inside the literal translation
 image. -/
 theorem degreeNineTranslationSoclePart_le_image
-    (N : LiteralNormalAxis (preE7NonPairAction w U)) :
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U)) :
     degreeNineTranslationSoclePart block P N ≤
       degreeNineTranslationImage block P N := by
   exact finiteGroupSoclePart_le _ _
@@ -531,7 +536,7 @@ most one normal generator per block.  Notice that minimality is in the
 literal quotient, not inside the elementary translation image. -/
 theorem degreeNineTranslationSoclePart_normalGen_le
     (hr : Nat.card block.Fibre = 9)
-    (N : LiteralNormalAxis (preE7NonPairAction w U))
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U))
     (hmin : ∀ M : Subgroup (preE7NonPairAction w U ⧸ N.1),
       IsMinimalNormalSubgroup M →
       M ≤ degreeNineTranslationImage block P N →
@@ -546,14 +551,14 @@ theorem degreeNineTranslationSoclePart_normalGen_le
 
 /-- The ternary minimal-normal type sum in a literal quotient. -/
 abbrev degreeNineTernarySoclePart
-    (N : LiteralNormalAxis (preE7NonPairAction w U)) :
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U)) :
     Subgroup (preE7NonPairAction w U ⧸ N.1) :=
   minimalNormalSoclePart (preE7NonPairAction w U ⧸ N.1)
     (fun M => IsPGroup 3 M)
 
 /-- The complementary nonternary minimal-normal type sum. -/
 abbrev degreeNineNonTernarySoclePart
-    (N : LiteralNormalAxis (preE7NonPairAction w U)) :
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U)) :
     Subgroup (preE7NonPairAction w U ⧸ N.1) :=
   minimalNormalSoclePart (preE7NonPairAction w U ⧸ N.1)
     (fun M => ¬ IsPGroup 3 M)
@@ -561,7 +566,7 @@ abbrev degreeNineNonTernarySoclePart
 /-- Ternary and nonternary ambient type sums exhaust the whole quotient
 socle. -/
 theorem degreeNineTernary_nonTernary_socle_sup
-    (N : LiteralNormalAxis (preE7NonPairAction w U)) :
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U)) :
     degreeNineTernarySoclePart N ⊔
         degreeNineNonTernarySoclePart N =
       finiteGroupSocle (preE7NonPairAction w U ⧸ N.1) :=
@@ -570,7 +575,7 @@ theorem degreeNineTernary_nonTernary_socle_sup
 
 /-- Ternary ambient factors contained in the translation image. -/
 abbrev degreeNineTernaryTranslationSoclePart
-    (N : LiteralNormalAxis (preE7NonPairAction w U)) :
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U)) :
     Subgroup (preE7NonPairAction w U ⧸ N.1) :=
   minimalNormalSoclePart (preE7NonPairAction w U ⧸ N.1)
     (fun M => IsPGroup 3 M ∧
@@ -578,7 +583,7 @@ abbrev degreeNineTernaryTranslationSoclePart
 
 /-- Ternary ambient factors outside the translation image. -/
 abbrev degreeNineTernaryOuterSoclePart
-    (N : LiteralNormalAxis (preE7NonPairAction w U)) :
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U)) :
     Subgroup (preE7NonPairAction w U ⧸ N.1) :=
   minimalNormalSoclePart (preE7NonPairAction w U ⧸ N.1)
     (fun M => IsPGroup 3 M ∧
@@ -587,7 +592,7 @@ abbrev degreeNineTernaryOuterSoclePart
 /-- The ternary part itself splits according to whether the ambient simple
 type lies in the translation image. -/
 theorem degreeNineTernary_translation_outer_sup
-    (N : LiteralNormalAxis (preE7NonPairAction w U)) :
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U)) :
     degreeNineTernaryTranslationSoclePart block P N ⊔
         degreeNineTernaryOuterSoclePart block P N =
       degreeNineTernarySoclePart N := by
@@ -620,7 +625,7 @@ theorem degreeNineTernary_translation_outer_sup
 /-- The only additive step in the zero-core proof is the split of the
 ternary type sum at the literal translation image. -/
 theorem degreeNineTernary_normalGen_le_add
-    (N : LiteralNormalAxis (preE7NonPairAction w U)) :
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U)) :
     MarkedC4.normalGen (degreeNineTernarySoclePart N) ≤
       MarkedC4.normalGen
           (degreeNineTernaryTranslationSoclePart block P N) +
@@ -631,7 +636,7 @@ theorem degreeNineTernary_normalGen_le_add
 /-- An `s`-slot translation-ternary row and an `s/3`-slot outer-ternary row
 give exactly the manuscript's additive ternary budget. -/
 theorem degreeNineTernary_normalGen_le_slots
-    (N : LiteralNormalAxis (preE7NonPairAction w U))
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U))
     (htranslation : MarkedC4.normalGen
       (degreeNineTernaryTranslationSoclePart block P N) ≤
         Nat.card block.Points)
@@ -740,7 +745,7 @@ theorem degreeNineLinearBlockKernel_le_baseCore
   have hmem : degreeNineLinearBlockKernelCoordinate block P i ⟨x, hx⟩ ∈
       (degreeNineLinearBlockKernelCoordinate block P i).range :=
     ⟨⟨x, hx⟩, rfl⟩
-  simpa only [QuotientGroup.ker_mk'] using hcoordinate i hmem
+  simpa only [QuotientGroup.ker_mk'] using! hcoordinate i hmem
 
 /-- In particular, vanishing of the displayed base core forces vanishing of
 the whole linear kernel as soon as the local normal ranges lie in `B₀`.
@@ -761,7 +766,7 @@ theorem degreeNineLinearBlockKernel_eq_bot_of_baseCore_eq_bot
 /-- Translation-nontrivial and outer ambient types share character slots
 whenever their literal socle sums have no common ambient normal quotient. -/
 theorem degreeNine_socle_normalGen_le_max_translation_outer
-    (N : LiteralNormalAxis (preE7NonPairAction w U))
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U))
     (hNoCommon : NoCommonNormalQuotient
       (degreeNineTranslationSoclePart block P N)
       (degreeNineOuterSoclePart block P N)) :
@@ -776,7 +781,7 @@ theorem degreeNine_socle_normalGen_le_max_translation_outer
 /-- In the nonzero-core branch, separate `s`-slot estimates on the two
 disjoint action-type sums give the required `s`-slot whole-socle tuple. -/
 theorem degreeNineNonzeroCore_socleGenerators_of_typeSharing
-    (N : LiteralNormalAxis (preE7NonPairAction w U))
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U))
     (hNoCommon : NoCommonNormalQuotient
       (degreeNineTranslationSoclePart block P N)
       (degreeNineOuterSoclePart block P N))
@@ -800,7 +805,7 @@ are the outer-type row and the precise no-common-quotient condition which
 allows the two tuples to be paired. -/
 theorem degreeNineNonzeroCore_socleGenerators_of_ambientSections
     (hr : Nat.card block.Fibre = 9)
-    (N : LiteralNormalAxis (preE7NonPairAction w U))
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U))
     (hmin : ∀ M : Subgroup (preE7NonPairAction w U ⧸ N.1),
       IsMinimalNormalSubgroup M →
       M ≤ degreeNineTranslationImage block P N →
@@ -822,22 +827,22 @@ replaced by an abstract group and the retained condition is available to
 each action-specific premise. -/
 theorem degreeNineNonzeroCore_allNormalAxes
     (hr : Nat.card block.Fibre = 9)
-    (hmin : ∀ (N : LiteralNormalAxis (preE7NonPairAction w U)),
+    (hmin : ∀ (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U)),
       ¬ E block P ≤ N.1 →
       ∀ M : Subgroup (preE7NonPairAction w U ⧸ N.1),
         IsMinimalNormalSubgroup M →
         M ≤ degreeNineTranslationImage block P N →
         9 ≤ Nat.card M)
-    (hNoCommon : ∀ (N : LiteralNormalAxis (preE7NonPairAction w U)),
+    (hNoCommon : ∀ (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U)),
       ¬ E block P ≤ N.1 →
       NoCommonNormalQuotient
         (degreeNineTranslationSoclePart block P N)
         (degreeNineOuterSoclePart block P N))
-    (houter : ∀ (N : LiteralNormalAxis (preE7NonPairAction w U)),
+    (houter : ∀ (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U)),
       ¬ E block P ≤ N.1 →
       MarkedC4.normalGen (degreeNineOuterSoclePart block P N) ≤
         Nat.card block.Points) :
-    ∀ N : LiteralNormalAxis (preE7NonPairAction w U),
+    ∀ N : DegreeNineSocleNormalAxis (preE7NonPairAction w U),
       ¬ E block P ≤ N.1 →
       SocleNormalGeneratorBound
         (preE7NonPairAction w U ⧸ N.1) (Nat.card block.Points) := by
@@ -848,7 +853,7 @@ theorem degreeNineNonzeroCore_allNormalAxes
 /-- Ternary and nonternary ambient types likewise share slots under their
 literal no-common-normal-quotient condition. -/
 theorem degreeNine_socle_normalGen_le_max_ternary_nonTernary
-    (N : LiteralNormalAxis (preE7NonPairAction w U))
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U))
     (hNoCommon : NoCommonNormalQuotient
       (degreeNineTernarySoclePart N)
       (degreeNineNonTernarySoclePart N)) :
@@ -863,7 +868,7 @@ theorem degreeNine_socle_normalGen_le_max_ternary_nonTernary
 /-- In the zero-core branch, only the ternary filtration pays the additive
 `s + floor(s/3)` cost.  The nonternary type sum shares those slots by max. -/
 theorem degreeNineZeroCore_socleGenerators_of_typeSharing
-    (N : LiteralNormalAxis (preE7NonPairAction w U))
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U))
     (hNoCommon : NoCommonNormalQuotient
       (degreeNineTernarySoclePart N)
       (degreeNineNonTernarySoclePart N))
@@ -887,7 +892,7 @@ are added: translation-carried ternary types use `s` slots and outer ternary
 types use `floor(s/3)` slots.  The nonternary part shares the resulting tuple
 by the no-common-normal-quotient theorem. -/
 theorem degreeNineZeroCore_socleGenerators_of_typedSections
-    (N : LiteralNormalAxis (preE7NonPairAction w U))
+    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U))
     (hNoCommon : NoCommonNormalQuotient
       (degreeNineTernarySoclePart N)
       (degreeNineNonTernarySoclePart N))
@@ -911,25 +916,25 @@ theorem degreeNineZeroCore_socleGenerators_of_typedSections
 three actual type rows separately and assembles the `s + floor(s/3)` tuple
 only after the literal quotient has been fixed. -/
 theorem degreeNineZeroCore_allNormalAxes
-    (hNoCommon : ∀ (N : LiteralNormalAxis (preE7NonPairAction w U)),
+    (hNoCommon : ∀ (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U)),
       ¬ E block P ≤ N.1 →
       NoCommonNormalQuotient
         (degreeNineTernarySoclePart N)
         (degreeNineNonTernarySoclePart N))
-    (htranslation : ∀ (N : LiteralNormalAxis (preE7NonPairAction w U)),
+    (htranslation : ∀ (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U)),
       ¬ E block P ≤ N.1 →
       MarkedC4.normalGen
         (degreeNineTernaryTranslationSoclePart block P N) ≤
           Nat.card block.Points)
-    (houter : ∀ (N : LiteralNormalAxis (preE7NonPairAction w U)),
+    (houter : ∀ (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U)),
       ¬ E block P ≤ N.1 →
       MarkedC4.normalGen (degreeNineTernaryOuterSoclePart block P N) ≤
         Nat.card block.Points / 3)
-    (hnonTernary : ∀ (N : LiteralNormalAxis (preE7NonPairAction w U)),
+    (hnonTernary : ∀ (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U)),
       ¬ E block P ≤ N.1 →
       MarkedC4.normalGen (degreeNineNonTernarySoclePart N) ≤
         Nat.card block.Points) :
-    ∀ N : LiteralNormalAxis (preE7NonPairAction w U),
+    ∀ N : DegreeNineSocleNormalAxis (preE7NonPairAction w U),
       ¬ E block P ≤ N.1 →
       SocleNormalGeneratorBound
         (preE7NonPairAction w U ⧸ N.1)
@@ -981,7 +986,7 @@ theorem degreeNine_comparator_margin
   have hw := width_eq block
   have hq := degreeNine_quotientDegree_eq_eight_mul block hr
   have hrF : Fintype.card block.Fibre = 9 := by
-    simpa only [Nat.card_eq_fintype_card] using hr
+    simpa only [Nat.card_eq_fintype_card] using! hr
   rcases hs with hs | hs | hs | hs | hs
   all_goals
     rw [Nat.card_eq_fintype_card] at hs
@@ -1001,7 +1006,7 @@ theorem degreeNine_nonzeroCore_theta_window
   have hw := width_eq block
   have hlog := three_logFive_lt_seven
   have hrF : Fintype.card block.Fibre = 9 := by
-    simpa only [Nat.card_eq_fintype_card] using hr
+    simpa only [Nat.card_eq_fintype_card] using! hr
   rcases hs with hs | hs | hs | hs | hs
   all_goals
     rw [Nat.card_eq_fintype_card] at hs
@@ -1021,7 +1026,7 @@ theorem degreeNine_zeroCore_theta_window
   have hw := width_eq block
   have hlog := three_logFive_lt_seven
   have hrF : Fintype.card block.Fibre = 9 := by
-    simpa only [Nat.card_eq_fintype_card] using hr
+    simpa only [Nat.card_eq_fintype_card] using! hr
   rcases hs with hs | hs
   all_goals
     rw [Nat.card_eq_fintype_card] at hs
@@ -1061,7 +1066,7 @@ quotients below the actual translation intersection.  The retained subgroup
 and comparator are fixed by the original block system. -/
 noncomputable def degreeNineSocleGeneratorInterval
     (slots : ℕ)
-    (hgenerators : ∀ N : LiteralNormalAxis (preE7NonPairAction w U),
+    (hgenerators : ∀ N : DegreeNineSocleNormalAxis (preE7NonPairAction w U),
       ¬ E block P ≤ N.1 →
         SocleNormalGeneratorBound
           (preE7NonPairAction w U ⧸ N.1) slots) :
@@ -1075,7 +1080,7 @@ noncomputable def degreeNineSocleGeneratorInterval
 
 /-- Degree-nine nonzero-core interval: one slot per block. -/
 noncomputable def degreeNineNonzeroCoreInterval
-    (hgenerators : ∀ N : LiteralNormalAxis (preE7NonPairAction w U),
+    (hgenerators : ∀ N : DegreeNineSocleNormalAxis (preE7NonPairAction w U),
       ¬ E block P ≤ N.1 →
         SocleNormalGeneratorBound (preE7NonPairAction w U ⧸ N.1)
           (Nat.card block.Points)) :
@@ -1085,7 +1090,7 @@ noncomputable def degreeNineNonzeroCoreInterval
 /-- Degree-nine zero-core interval: the translation section costs `s` slots
 and the top elementary ternary section costs `s / 3` more. -/
 noncomputable def degreeNineZeroCoreInterval
-    (hgenerators : ∀ N : LiteralNormalAxis (preE7NonPairAction w U),
+    (hgenerators : ∀ N : DegreeNineSocleNormalAxis (preE7NonPairAction w U),
       ¬ E block P ≤ N.1 →
         SocleNormalGeneratorBound (preE7NonPairAction w U ⧸ N.1)
           (Nat.card block.Points + Nat.card block.Points / 3)) :
@@ -1098,7 +1103,7 @@ normal-generator estimate has been proved. -/
 noncomputable def degreeNineCompleteCharacterInterval
     (hZmud : ZmudFaithfulCharacterTupleInput)
     (slots : ℕ)
-    (hgenerators : ∀ N : LiteralNormalAxis (preE7NonPairAction w U),
+    (hgenerators : ∀ N : DegreeNineSocleNormalAxis (preE7NonPairAction w U),
       ¬ E block P ≤ N.1 →
         SocleNormalGeneratorBound
           (preE7NonPairAction w U ⧸ N.1) slots) :
@@ -1116,7 +1121,7 @@ noncomputable def degreeNineNonzeroCoreCompleteCharacterNumerics
       Nat.card block.Points = 4 ∨ Nat.card block.Points = 6 ∨
       Nat.card block.Points = 12)
     (hZmud : ZmudFaithfulCharacterTupleInput)
-    (hgenerators : ∀ N : LiteralNormalAxis (preE7NonPairAction w U),
+    (hgenerators : ∀ N : DegreeNineSocleNormalAxis (preE7NonPairAction w U),
       ¬ E block P ≤ N.1 →
         SocleNormalGeneratorBound (preE7NonPairAction w U ⧸ N.1)
           (Nat.card block.Points))
@@ -1145,7 +1150,7 @@ noncomputable def degreeNineZeroCoreCompleteCharacterNumerics
     (hr : Nat.card block.Fibre = 9)
     (hs : Nat.card block.Points = 6 ∨ Nat.card block.Points = 12)
     (hZmud : ZmudFaithfulCharacterTupleInput)
-    (hgenerators : ∀ N : LiteralNormalAxis (preE7NonPairAction w U),
+    (hgenerators : ∀ N : DegreeNineSocleNormalAxis (preE7NonPairAction w U),
       ¬ E block P ≤ N.1 →
         SocleNormalGeneratorBound (preE7NonPairAction w U ⧸ N.1)
           (Nat.card block.Points + Nat.card block.Points / 3))
@@ -1185,7 +1190,7 @@ noncomputable def degreeNineCharacterIntervalSource
     (lit : PreE7CharacterLiterature)
     (family : PreE7NoPairNoC3EarlierOwnerFamily)
     (slots : ℕ)
-    (hgenerators : ∀ N : LiteralNormalAxis (preE7NonPairAction w U),
+    (hgenerators : ∀ N : DegreeNineSocleNormalAxis (preE7NonPairAction w U),
       ¬ E block P ≤ N.1 →
         SocleNormalGeneratorBound
           (preE7NonPairAction w U ⧸ N.1) slots)
@@ -1203,7 +1208,7 @@ noncomputable def degreeNineNonzeroCoreCharacterIntervalSource
     (hs : Nat.card block.Points = 2 ∨ Nat.card block.Points = 3 ∨
       Nat.card block.Points = 4 ∨ Nat.card block.Points = 6 ∨
       Nat.card block.Points = 12)
-    (hgenerators : ∀ N : LiteralNormalAxis (preE7NonPairAction w U),
+    (hgenerators : ∀ N : DegreeNineSocleNormalAxis (preE7NonPairAction w U),
       ¬ E block P ≤ N.1 →
         SocleNormalGeneratorBound (preE7NonPairAction w U ⧸ N.1)
           (Nat.card block.Points))
@@ -1223,7 +1228,7 @@ noncomputable def degreeNineZeroCoreCharacterIntervalSource
     (family : PreE7NoPairNoC3EarlierOwnerFamily)
     (hr : Nat.card block.Fibre = 9)
     (hs : Nat.card block.Points = 6 ∨ Nat.card block.Points = 12)
-    (hgenerators : ∀ N : LiteralNormalAxis (preE7NonPairAction w U),
+    (hgenerators : ∀ N : DegreeNineSocleNormalAxis (preE7NonPairAction w U),
       ¬ E block P ≤ N.1 →
         SocleNormalGeneratorBound (preE7NonPairAction w U ⧸ N.1)
           (Nat.card block.Points + Nat.card block.Points / 3))

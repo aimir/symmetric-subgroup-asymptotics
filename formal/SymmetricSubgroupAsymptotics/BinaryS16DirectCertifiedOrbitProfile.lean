@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierS16CertifiedAxisRouting
-import SymmetricSubgroupAsymptotics.BinaryCarrierS16TaggedPositiveRoutes
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierS16CertifiedAxisRouting
+public import SymmetricSubgroupAsymptotics.BinaryCarrierS16TaggedPositiveRoutes
+
+@[expose] public section
 
 /-!
 # Direct Type-valued certified orbit profile for the S16 residual sector
@@ -16,6 +20,7 @@ classical choice then gives the Type-valued profile used by the physical word.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 open scoped Classical Pointwise

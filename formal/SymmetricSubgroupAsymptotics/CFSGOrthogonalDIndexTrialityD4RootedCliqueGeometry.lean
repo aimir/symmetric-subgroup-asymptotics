@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4RootedGeometricCliques
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4RootedGeometricCliques
+
+@[expose] public section
 
 /-! Root-completed residue cliques are the literal global geometric
 sets: all two-planes in a three-space, or all incident two-planes
 between a point and a maximal singular space. Quadratic zero is kept
 in every characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.CFSGOrthogonalDUniformRootGrading
 natural grading and Jacobi, without a rank-dependent root-table oracle. -/
 set_option autoImplicit false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDUniformActionGrading
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDOriginalRootCandidates
 open CFSGOrthogonalDUniformRationalFamily CFSGOrthogonalDUniformRootGrading

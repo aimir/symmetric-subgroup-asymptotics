@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.ComponentOrderCubeWreathNumerics
-import SymmetricSubgroupAsymptotics.PrimitiveSocleBoundedComponentClassBound
+module
+
+public import SymmetricSubgroupAsymptotics.ComponentOrderCubeWreathNumerics
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleBoundedComponentClassBound
+
+@[expose] public section
 
 /-! Concrete model ORDER cubes, once numerically checked at a literal
 proper-index lower bound, pay every factor count at every index-form
@@ -7,6 +11,7 @@ degree. The original full socle, quotient image and k! are all retained.
 The power form uses the already proved large-degree theorem only when
 the actual simple component is itself large enough. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure
 variable {G X : Type} [Group G] [Finite G] [Finite X] [MulAction G X]

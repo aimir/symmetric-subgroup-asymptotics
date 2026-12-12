@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryPlaneWreathActualOddKernel
-import SymmetricSubgroupAsymptotics.PermutationalWreathQuotient
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPlaneWreathActualOddKernel
+public import SymmetricSubgroupAsymptotics.PermutationalWreathQuotient
+
+@[expose] public section
 
 /-! An actual invariant binary sign module has a faithful action on two
 points per original block. No whole sign module or pure block complement
 is inferred for a subgroup embedded through this action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinarySignWreathPointAction
@@ -29,7 +34,7 @@ theorem bitTranslation_injective : Function.Injective bitTranslation := by
   apply Multiplicative.toAdd.injective
   have h := congrArg (fun e : Equiv.Perm (ZMod 2) => e 0) he
   change a.toAdd + 0 = b.toAdd + 0 at h
-  simpa only [add_zero] using h
+  simpa only [add_zero] using! h
 
 variable {R I : Type} [Group R] [MulAction R I] [Fintype I] [DecidableEq I]
     (E : Subrepresentation

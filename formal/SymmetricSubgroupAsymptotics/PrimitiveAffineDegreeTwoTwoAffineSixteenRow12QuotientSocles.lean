@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.FiniteNormalChainGenerators
 the literal row12. Both subdirect alternatives are handled structurally. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

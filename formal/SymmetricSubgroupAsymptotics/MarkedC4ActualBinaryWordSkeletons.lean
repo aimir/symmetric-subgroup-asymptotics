@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4BinaryWordFamilyEncoding
 counting subgroups and characters. An image is consumed inside its joint
 graph fibre; it is not an additional external menu coordinate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualBinaryWordSkeletons

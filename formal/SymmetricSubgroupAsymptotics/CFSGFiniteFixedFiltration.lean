@@ -1,7 +1,11 @@
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.Algebra.Group.Equiv.Basic
-import Mathlib.Data.Int.Cast.Lemmas
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.Algebra.Group.Equiv.Basic
+public import Mathlib.Data.Int.Cast.Lemmas
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Fixed elements are covered by finitely many genuine fixed height
 representatives. No surjectivity of a fixed-point functor is assumed:
@@ -57,10 +61,10 @@ theorem fixed_mem_of_positive_step (F : MulAut G) (S : Subgroup G)
       ∃ a : G, a∈S ∧ ∃ v : G, v∈Tail (h+1) ∧ F v=v ∧ u=a*v)
     (u : G) (hu : F u=u) : u∈S := by
   apply fixed_mem_of_step F S (fun h : ℕ => Tail ((h : ℤ)+1)) B ?_ hlast ?_ u hu
-  · simpa only [Nat.cast_zero,zero_add] using hfirst
+  · simpa only [Nat.cast_zero,zero_add] using! hfirst
   · intro h _ v hv hFv
     obtain ⟨a,ha,w,hw,hFw,he⟩ := step ((h : ℤ)+1) (by omega) v hv hFv
     refine ⟨a,ha,w,?_,hFw,he⟩
-    simpa only [Nat.cast_add,Nat.cast_one] using hw
+    simpa only [Nat.cast_add,Nat.cast_one] using! hw
 
 end SymmetricSubgroupAsymptotics.CFSGFiniteFixedFiltration

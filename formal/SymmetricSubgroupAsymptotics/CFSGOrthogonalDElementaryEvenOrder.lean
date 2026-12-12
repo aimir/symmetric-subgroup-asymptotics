@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryCenter
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDMatrixWeylParity
-import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearEvenOrder
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryCenter
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDMatrixWeylParity
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearEvenOrder
+
+@[expose] public section
 
 /-! A literal chain word is noncentral and has fourth power one in
 the actual elementary type-D group, uniformly in the field. Its image

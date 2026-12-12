@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.OrbitProfileWeightedAssembly
-import Mathlib.Data.Finset.Image
+module
+
+public import SymmetricSubgroupAsymptotics.OrbitProfileWeightedAssembly
+public import Mathlib.Data.Finset.Image
+
+@[expose] public section
 
 /-!
 # Actual two-point orbit marks
@@ -12,6 +16,7 @@ an unordered two-element set of these actual orbits.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 attribute [local instance] Fintype.ofFinite
@@ -74,7 +79,7 @@ theorem isPairOrbit_image_iff (e : X ≃ Y) (H : Subgroup (Equiv.Perm X))
 /-- Literal image of the original orbit subset, with no chart choices. -/
 def pairOrbitEquiv (e : X ≃ Y) (H : Subgroup (Equiv.Perm X)) :
     PairOrbit H ≃ PairOrbit (relabelSubgroup e H) :=
-  (Equiv.Set.congr e).subtypeEquiv (fun s => (isPairOrbit_image_iff e H s).symm)
+  (Equiv.setCongr e).subtypeEquiv (fun s => (isPairOrbit_image_iff e H s).symm)
 
 @[simp] theorem pairOrbitEquiv_val (e : X ≃ Y) (H : Subgroup (Equiv.Perm X))
     (s : PairOrbit H) : (pairOrbitEquiv e H s).val = e '' s.val := rfl

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CocycleCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CocycleCardinality
+
+@[expose] public section
 
 /-!
 # Same-source restriction and inflation of actual cocycles

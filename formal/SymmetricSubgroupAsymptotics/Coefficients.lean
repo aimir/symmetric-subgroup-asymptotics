@@ -1,4 +1,10 @@
-import SymmetricSubgroupAsymptotics.Foundations
+module
+
+public import Mathlib.Tactic.IntervalCases
+public import SymmetricSubgroupAsymptotics.Foundations
+
+public import Mathlib.Algebra.BigOperators.Field
+@[expose] public section
 
 /-!
 # Exact identities for the critical coefficients

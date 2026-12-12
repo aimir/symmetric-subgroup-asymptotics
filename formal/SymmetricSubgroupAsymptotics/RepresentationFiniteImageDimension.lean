@@ -32,7 +32,7 @@ theorem finrank_le_mul_algebra_finrank
     (span_range_eq_top_iff_surjective_fintypeLinearCombination R v).mp hv
   have hdim := f.finrank_le_finrank_of_surjective hf
   simpa only [Module.finrank_pi_fintype, Finset.sum_const,
-    Finset.card_univ, Fintype.card_fin, Nat.nsmul_eq_mul] using hdim
+    Finset.card_univ, Fintype.card_fin, Nat.nsmul_eq_mul] using! hdim
 
 end ModuleGeneratedBy
 
@@ -50,9 +50,10 @@ theorem finrank_le_mul_card
   letI : Module k[G] rho.asModule := Representation.instModuleMonoidAlgebraAsModule rho
   have hmodule : ModuleGeneratedBy k[G] rho.asModule n := h
   have hdim := hmodule.finrank_le_mul_algebra_finrank (k := k)
-  rw [rho.asModuleEquiv.finrank_eq] at hdim
-  simpa only [MonoidAlgebra, Module.finrank_finsupp_self,
-    Nat.card_eq_fintype_card] using hdim
+  rw [rho.asModuleEquiv.finrank_eq,
+    (MonoidAlgebra.coeffLinearEquiv k : k[G] ≃ₗ[k] G →₀ k).finrank_eq,
+    Module.finrank_finsupp_self] at hdim
+  simpa only [Nat.card_eq_fintype_card] using! hdim
 
 /-- An actual quotient of the acting group gives the sharper dimension
 bound. The input tuple still generates under the original pulled-back action. -/
@@ -72,7 +73,7 @@ theorem finrank_le_two_of_comp_card_le_two
     (sigma : Representation k H V) (pi : G →* H)
     (h : RepresentationGeneratedBy (sigma.comp pi) 1)
     (hcard : Nat.card H ≤ 2) : Module.finrank k V ≤ 2 := by
-  exact (finrank_le_mul_card_of_comp sigma pi h).trans (by simpa using hcard)
+  exact (finrank_le_mul_card_of_comp sigma pi h).trans (by simpa using! hcard)
 
 end RepresentationGeneratedBy
 

@@ -5,6 +5,9 @@ import Mathlib.Tactic.FinCases
 /-! ONE fixed64/F3 first-square pilot. A/I packed caches are shared once.
 The original literal source binding is reused from the checked row-zero pilot. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix BigOperators

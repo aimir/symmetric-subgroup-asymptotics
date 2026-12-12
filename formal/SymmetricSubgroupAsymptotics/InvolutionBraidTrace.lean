@@ -1,13 +1,18 @@
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.Algebra.BigOperators.Group.List.Basic
-import Mathlib.Data.Bool.Basic
-import Mathlib.Tactic.Group
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Basic
+public import Mathlib.Algebra.BigOperators.Group.List.Basic
+public import Mathlib.Data.Bool.Basic
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! A small certificate verifier for ONLY involution cancellation,
 commutation and simply-laced length-three braids.  Its soundness needs
 no faithful root representation, finite Coxeter recognition or group
 order. Every stored step carries its literal prefix and suffix. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.InvolutionBraidTrace
 
@@ -71,14 +76,14 @@ theorem step_sound {ι G : Type*} [Group G]
   have hcore : value g (leftCore s) = value g (rightCore s) := by
     rcases s with ⟨kind, prefixWord, suffixWord, i, j⟩
     cases kind with
-    | cancel => simpa [leftCore, rightCore, value] using hsq i
+    | cancel => simpa [leftCore, rightCore, value] using! hsq i
     | commute =>
       have hij : adj i j = false := by
         cases h : adj i j <;> simp_all [legal]
-      simpa [leftCore, rightCore, value] using hc i j hij
+      simpa [leftCore, rightCore, value] using! hc i j hij
     | braid =>
       have hij : adj i j = true := hlegal
-      simpa [leftCore, rightCore, value, mul_assoc] using hb i j hij
+      simpa [leftCore, rightCore, value, mul_assoc] using! hb i j hij
   simp only [before, after, value_append]
   rw [hcore]
 

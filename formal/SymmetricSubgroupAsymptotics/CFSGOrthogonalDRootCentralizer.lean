@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGMatrixCyclicCentralizer
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDRootBasisAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMatrixCyclicCentralizer
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDRootBasisAction
+
+@[expose] public section
 
 /-! The commutant of the literal type-D simple root matrices is scalar.
 The two fork projections isolate one coordinate. Chain propagation then
@@ -34,7 +38,8 @@ theorem simple_root_centralizer (r : ℕ) (A : Mat R (r + 2))
   have hpos : A *ᵥ Pi.single (Sum.inl k) 1 = c • Pi.single (Sum.inl k) 1 := by
     have h := eigenvector_of_commutes A (negative R (r + 2) j) (hF j)
       (Pi.single (Sum.inl j) 1) c hpj
-    simpa only [j, k, negative_castSucc_positive_basis] using h
+    have hlast : (Fin.last r).succ = Fin.last (r + 1) := Fin.ext rfl
+    simpa only [j,k,negative_castSucc_positive_basis,hlast] using h
   have hneg : A *ᵥ Pi.single (Sum.inr k) 1 = c • Pi.single (Sum.inr k) 1 := by
     have h := eigenvector_of_commutes A (negative R (r + 2) k) (hF k)
       (Pi.single (Sum.inl j) 1) c hpj

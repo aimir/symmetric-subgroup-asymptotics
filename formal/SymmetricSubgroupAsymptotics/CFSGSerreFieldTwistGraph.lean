@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreFieldDiagram
-import SymmetricSubgroupAsymptotics.CFSGSerreTwistGraphProjection
-import Mathlib.FieldTheory.Perfect
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreFieldDiagram
+public import SymmetricSubgroupAsymptotics.CFSGSerreTwistGraphProjection
+public import Mathlib.FieldTheory.Perfect
+
+@[expose] public section
 
 /-! The literal diagram-and-field twist graph is the graph of an actual
 model automorphism when its parameter power is an actual field automorphism.

@@ -1,4 +1,8 @@
-import Mathlib.GroupTheory.PresentedGroup
+module
+
+public import Mathlib.GroupTheory.PresentedGroup
+
+@[expose] public section
 
 namespace CFSG.Models
 

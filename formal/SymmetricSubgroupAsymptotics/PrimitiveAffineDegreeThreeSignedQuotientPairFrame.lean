@@ -14,6 +14,7 @@ finite catalogue row enters here.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -153,7 +154,7 @@ theorem degreeThreeSignedQuotientRange_pretransitive
   simpa only [e, degreeThreeSignedQuotientPointEquiv, quotientAction,
     PermutationalWreathProduct.toFintypePerm,
     PermutationalWreathProduct.toPerm, Equiv.permCongr_apply,
-    Equiv.apply_symm_apply, Equiv.symm_apply_apply] using congrArg e hq
+    Equiv.apply_symm_apply, Equiv.symm_apply_apply] using! congrArg e hq
 
 /-- Canonical two-element coordinate for the local sign point. -/
 def degreeThreeBitEquiv

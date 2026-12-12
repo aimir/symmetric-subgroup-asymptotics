@@ -1,10 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwoPlaneShearArrays
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwoPlaneShearArrays
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Exact vector action of the literal four-entry two-plane shear.
 The coordinate pairs need not be injective for the displayed additive
 identity. No classical group or rank assumption enters. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix BigOperators

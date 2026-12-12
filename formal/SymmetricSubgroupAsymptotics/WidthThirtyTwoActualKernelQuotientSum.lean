@@ -13,6 +13,9 @@ must prove their actual top order, natural-module bound and quotient
 socle bounds. Both the all-quotients and nonbinary-only variants retain
 the same original denominator, including axes outside the pair kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.WidthThirtyTwoActualKernelQuotientSum
@@ -27,7 +30,7 @@ theorem ordinary_cost {R : Type} [Group R] [Finite R]
       (Nat.card (R ≃* R) : ℝ)*(2 : ℝ)^(theta*b) := by
   have hc : (Nat.card (GroupEpimorphism J R) : ℝ) ≤
       (Nat.card (R ≃* R) : ℝ)*(2 : ℝ)^(((k : ℝ)*(Real.logb 2 5/3))*b) := by
-    simpa only [ZmudFaithfulCharacterTupleInput.generalCertificate_slope] using
+    simpa only [ZmudFaithfulCharacterTupleInput.generalCertificate_slope] using!
       (hZmud.generalCertificate hsocle).envelope lit b J
   apply (mul_le_mul_of_nonneg_right hc (by positivity)).trans
   rw [mul_assoc,←Real.rpow_add (by norm_num : (0 : ℝ)<2)]

@@ -8,6 +8,9 @@ import Mathlib.Data.Nat.Factorization.Basic
 retain all correlations; the obstruction to two full projections is the
 absence of a normal order-two subgroup in S₃. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite
@@ -24,7 +27,7 @@ private theorem divisors_six (n : ℕ) (hn : n ∣ 6) :
   have hm := Nat.mem_divisors.mpr ⟨hn,by decide⟩
   have hs : Nat.divisors 6 = {1,2,3,6} := by decide
   rw [hs] at hm
-  simpa only [Finset.mem_insert,Finset.mem_singleton] using hm
+  simpa only [Finset.mem_insert,Finset.mem_singleton] using! hm
 
 theorem no_normal_two (N : Subgroup S3) [N.Normal] (hn : Nat.card N = 2) : False := by
   have hc : Nat.card (alternatingGroup (Fin 3)) = 3 := by
@@ -79,7 +82,7 @@ def equiv_of_full_first {K : Type} [Group K] [Finite K]
       (congrArg (fun z : S3 × R => z.2.1) h)
   have hdiv : 12 ∣ 6 * Nat.card R := by
     have h := Subgroup.card_dvd_of_injective m hm
-    simpa only [hcard,Nat.card_prod,card_s3] using h
+    simpa only [hcard,Nat.card_prod,card_s3] using! h
   have hR : Nat.card R = 2 := by
     rcases divisors_six _ hd with h | h | h | h
     · rw [h] at hdiv

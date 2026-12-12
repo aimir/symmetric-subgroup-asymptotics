@@ -8,6 +8,7 @@ faithfulness, good-prime condition or bracket-preservation callback. -/
 set_option autoImplicit false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSerreQuadraticLieRealization
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 open CFSG.Models.Chevalley CFSGSerreIntegralLieAlgebra
 open CFSGSerreQuadraticMatrix
 variable {n : ℕ} {A : Matrix (Fin n) (Fin n) ℤ}

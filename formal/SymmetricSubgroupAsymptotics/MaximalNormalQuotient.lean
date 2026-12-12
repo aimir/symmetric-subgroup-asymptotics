@@ -1,7 +1,11 @@
-import Mathlib.Data.SetLike.Fintype
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.GroupTheory.Subgroup.Simple
-import Mathlib.Order.Preorder.Finite
+module
+
+public import Mathlib.Data.SetLike.Fintype
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.GroupTheory.Subgroup.Simple
+public import Mathlib.Order.Preorder.Finite
+
+@[expose] public section
 
 /-! Maximal proper normal subgroups and their actual simple quotients.
 These quotient-correspondence arguments are independent of the induced

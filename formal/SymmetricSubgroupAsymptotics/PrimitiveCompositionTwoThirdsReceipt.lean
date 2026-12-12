@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveCompositionTwoThirdsRows28To36
 /-! Assembly of split finite two-action receipts. Every use below concerns
 the matched original action and the matched actual simple least-index action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -24,7 +25,7 @@ private theorem row_mem_under_thirty (i : Fin 336)
     primitiveCompositionBoundRow i∈primitiveCompositionBoundRows21To27.toList ∨
     primitiveCompositionBoundRow i∈primitiveCompositionBoundRows28To36.toList ∨
     primitiveCompositionBoundRow i∈primitiveCompositionBoundRows37To44.toList := by
-    simpa only [primitiveCompositionBoundRows,Array.toList_append,List.mem_append,or_assoc] using hm
+    simpa only [primitiveCompositionBoundRows,Array.toList_append,List.mem_append,or_assoc] using! hm
   rcases hc with h|h|h|h|h
   · exact Or.inl h
   · exact Or.inr (Or.inl h)

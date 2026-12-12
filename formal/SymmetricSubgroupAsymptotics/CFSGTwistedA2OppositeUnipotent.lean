@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentWeyl
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2OriginalSylow
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentWeyl
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2OriginalSylow
+
+@[expose] public section
 
 /-! Two actual conjugate original unipotent subgroups already contain
 the chosen original Weyl word and lie in the original derived subgroup.

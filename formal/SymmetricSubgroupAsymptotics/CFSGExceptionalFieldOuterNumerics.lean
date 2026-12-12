@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFieldFactorPermutationBudget
-import SymmetricSubgroupAsymptotics.CFSGSufficientSimpleIndexBounds
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFieldFactorPermutationBudget
+public import SymmetricSubgroupAsymptotics.CFSGSufficientSimpleIndexBounds
+
+@[expose] public section
 
 /-! Numerical consumers for the actual exceptional field factors.
 These lemmas keep the raw automorphism count as an explicit premise:
 they do not assert that a model's outer group has that count. The proved
 q^2 and half-q^3 index estimates suffice even for the small-degree clauses. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGExceptionalFieldOuterNumerics

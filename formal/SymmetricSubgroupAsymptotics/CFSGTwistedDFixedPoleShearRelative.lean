@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPoleSeedAction
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPoleTailAction
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankSingularSpanning
-import SymmetricSubgroupAsymptotics.ScalarSpanMultiplicativeHomRange
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPoleSeedAction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPoleTailAction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankSingularSpanning
+public import SymmetricSubgroupAsymptotics.ScalarSpanMultiplicativeHomRange
+
+@[expose] public section
 
 /-! Full pole shears belong to the actual relative-root group in every
 ambient natural rank at least three. Singular parameters are transported
 from the literal seed by actual tail words; genuine singular spanning
 then extends group-image membership to every parameter. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -26,7 +31,7 @@ theorem exists_fixed_map_of_singular (n : ℕ) (q : CFSG.PrimePower)
     ∃ g : relativeRootGroup n q, fixedLinearHom n q g v = w := by
   have hvQ := congrArg (fun a : fixedField q => (a : q.Extension 2)) hQv
   have hwQ := congrArg (fun a : fixedField q => (a : q.Extension 2)) hQw
-  dsimp only at hvQ hwQ
+  dsimp -failIfUnchanged only at hvQ hwQ
   rw [fixedQuadraticForm_apply] at hvQ hwQ
   obtain ⟨a, ha⟩ := exists_normalize_all n q v.val v.property hvQ
     (fun h => hv (Subtype.ext h))
@@ -71,7 +76,7 @@ theorem singular_poleShear_has_element (n : ℕ) (q : CFSG.PrimePower)
     (poleShear n q (seedVector n q) (fixedLinearHom (n + 1) q t v)) = _
   have hcov : fixedLinearHom (n + 1) q t (poleShear n q z v) =
       poleShear n q (seedVector n q) (fixedLinearHom (n + 1) q t v) := by
-    simpa only [hg] using tail_poleShear_intertwine n q g z v
+    simpa only [hg] using! tail_poleShear_intertwine n q g z v
   rw [← hcov, LinearEquiv.symm_apply_apply]
 
 theorem parameterHom_mem_relative_range (n : ℕ) (q : CFSG.PrimePower)

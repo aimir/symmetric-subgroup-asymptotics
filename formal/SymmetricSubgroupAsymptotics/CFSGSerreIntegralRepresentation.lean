@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSquareZeroDividedPowers
-import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRelations
-import Mathlib.Algebra.Module.Submodule.Lattice
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSquareZeroDividedPowers
+public import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRelations
+public import Mathlib.Algebra.Module.Submodule.Lattice
+
+@[expose] public section
 
 /-! A genuine rational Serre representation with square-zero root images
 sends the original integral lattice into any actual subring containing its
@@ -8,6 +12,7 @@ generator images. This is proved by the original lattice minimality and
 integral target divided-power identities, without source injectivity. -/
 set_option autoImplicit false
 namespace SymmetricSubgroupAsymptotics.CFSGSerreIntegralRepresentation
+attribute [local instance 100] LieRing.ofAssociativeRing
 open CFSG.Models.Chevalley CFSGSerreLocalNilpotence
 variable {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ)
     {B : Type*} [Ring B] [Algebra ℚ B] (f : RationalLie A →ₗ⁅ℚ⁆ B)

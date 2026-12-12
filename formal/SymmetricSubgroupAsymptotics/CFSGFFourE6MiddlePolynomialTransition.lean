@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleScalarPolynomialData
-import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleWeylCoordinateSteps
-import SymmetricSubgroupAsymptotics.CFSGSparseBivariateListEvaluation
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleScalarPolynomialData
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleWeylCoordinateSteps
+public import SymmetricSubgroupAsymptotics.CFSGSparseBivariateListEvaluation
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Finite parity-count transitions evaluate in the SAME actual signed
 norm26 action. No noncomputable polynomial multiplication is reduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix BigOperators
@@ -19,7 +24,7 @@ variable (K : Type) [Field K] [CharP K 2]
 
 private theorem zmod_val_cast (n : ℤ) : (((n : ZMod 2).val : ℕ) : K)=(n : K) := by
   have he := congrArg (ZMod.castHom (dvd_refl 2) K) (ZMod.natCast_zmod_val (n : ZMod 2))
-  simpa only [map_natCast,map_intCast] using he
+  simpa only [map_natCast,map_intCast] using! he
 
 omit [CharP K 2] in
 private theorem monomial_twice (c d : K) (p : Exponent) :

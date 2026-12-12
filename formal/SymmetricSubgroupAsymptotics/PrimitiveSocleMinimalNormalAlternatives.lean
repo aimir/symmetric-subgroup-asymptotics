@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleCentralizerRegular
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleCentralizerRegular
+
+@[expose] public section
 
 /-! The full primitive socle consists of one selected nonabelian minimal
 normal subgroup, or of it and its commuting regular centralizer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleONanScottHelpers
@@ -41,7 +46,7 @@ theorem full_socle_eq_of_centralizer_bot (E : Subgroup G)
   · apply Subgroup.normalClosure_le_normal
     rintro x ⟨M,hM,hx⟩
     by_cases hm : E=M
-    · simpa only [←hm] using hx
+    · simpa only [←hm] using! hx
     · have hle := minimalNormal_le_centralizer E M hE hM hm
       rw [hc] at hle
       exact False.elim (hM.2.1 (le_antisymm hle bot_le))
@@ -85,7 +90,7 @@ theorem centralizer_regular_alternative (E : Subgroup G)
     · apply Subgroup.normalClosure_le_normal
       rintro x ⟨M,hM,hx⟩
       by_cases hm : E=M
-      · exact Subgroup.mem_sup_left (by simpa only [←hm] using hx)
+      · exact Subgroup.mem_sup_left (by simpa only [←hm] using! hx)
       · exact Subgroup.mem_sup_right (minimalNormal_le_centralizer E M hE hM hm hx)
     · apply sup_le
       · intro e he

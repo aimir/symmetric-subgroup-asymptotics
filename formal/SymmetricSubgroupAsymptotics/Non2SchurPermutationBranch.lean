@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2SchurBranchAssignment
-import SymmetricSubgroupAsymptotics.Non2SchurPermutationSection
+module
+
+public import SymmetricSubgroupAsymptotics.Non2SchurBranchAssignment
+public import SymmetricSubgroupAsymptotics.Non2SchurPermutationSection
+
+@[expose] public section
 
 /-!
 # Schur branch assignment for an actual permutation section

@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGExceptionalOriginalOuterBound
-import SymmetricSubgroupAsymptotics.CFSGExceptionalRootDegree
-import SymmetricSubgroupAsymptotics.CFSGE6SmallIndexField
-import SymmetricSubgroupAsymptotics.CFSGFieldTwoScaling
-import SymmetricSubgroupAsymptotics.CFSGSufficientSimpleIndexBounds
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalOriginalOuterBound
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalRootDegree
+public import SymmetricSubgroupAsymptotics.CFSGE6SmallIndexField
+public import SymmetricSubgroupAsymptotics.CFSGFieldTwoScaling
+public import SymmetricSubgroupAsymptotics.CFSGSufficientSimpleIndexBounds
+
+@[expose] public section
 
 /-! Actual sufficient outer-order budgets for original E6/E7/E8.
 The E6 small-index branch uses its proved two-element-field reduction;
 all remaining constants come from the actual field and Cartan factors. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGExceptionalOuterBudget
@@ -76,7 +81,7 @@ theorem serreTypeE6_sufficient_outer_budget (K : Type) [Field K] [Finite K]
   have hlog : 1 ≤ Real.logb 2 (ell : ℝ) := by
     have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2) (by norm_num : (0 : ℝ) < 2)
       (by exact_mod_cast (htwo ▸ hK) : (2 : ℝ) ≤ ell)
-    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using hh
+    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using! hh
   linarith
 
 theorem serreTypeE7_sufficient_outer_budget (K : Type) [Field K] [Finite K]

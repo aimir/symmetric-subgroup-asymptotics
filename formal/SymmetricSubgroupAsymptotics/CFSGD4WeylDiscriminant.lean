@@ -1,14 +1,20 @@
-import SymmetricSubgroupAsymptotics.CFSGSignedCartanReflections
-import SymmetricSubgroupAsymptotics.CFSGCartanDiagramLinearAction
-import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixColumnTransport
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Fintype.Perm
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSignedCartanReflections
+public import SymmetricSubgroupAsymptotics.CFSGCartanDiagramLinearAction
+public import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixColumnTransport
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.Fintype.Perm
+
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+@[expose] public section
 
 /-! Two literal mod-two discriminant vectors distinguish all D4 diagram
 permutations. Every integral Weyl word fixes both vectors; thus a Weyl
 word acting by a diagram permutation acts trivially. The obstruction is
 independent of the coefficient field of the natural representation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -55,6 +61,6 @@ theorem diagram_eq_one_of_word_action (w : List (Fin 4)) (σ : Equiv.Perm (Fin 4
   have he := congrFun hh i
   change ((discriminantLift c (σ.symm i) : ℤ) : ZMod 2) =
     ((discriminantLift c i : ℤ) : ZMod 2) at he
-  simpa only [residue_eq_cast] using he
+  simpa only [residue_eq_cast] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGD4WeylDiscriminant

@@ -8,6 +8,7 @@ import Mathlib.Data.Fintype.Powerset
 One ordinary-word join identifies their top; join closure is finite-set
 union, and the selected normalizer fixes both actual atoms. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed18AtomRows
@@ -49,7 +50,7 @@ theorem conjugates_joined (s : Finset (Fin 2)) :
     MulAut.conj S8Seed18NormalizerRoots.normalizer • joined s = joined s := by
   have h := FiniteSeedAtomJoinRows.conjugated H atoms S8Seed18NormalizerRoots.normalizer
     (fun i => i) S8Seed18NormalizerRoots.normalizes_seed conjugates_atoms s
-  simpa only [joined, Finset.image_id'] using h
+  simpa only [joined, Finset.image_id'] using! h
 
 theorem model_is_joined (i : Fin 4) : ∃ s : Finset (Fin 2), rows i = joined s := by
   fin_cases i

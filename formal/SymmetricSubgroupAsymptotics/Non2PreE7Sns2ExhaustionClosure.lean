@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7Sns2NumericalClosure
-import SymmetricSubgroupAsymptotics.FusionAcceptedOrbitChartAt
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7Sns2NumericalClosure
+public import SymmetricSubgroupAsymptotics.FusionAcceptedOrbitChartAt
+
+@[expose] public section
 
 /-!
 # T1 from exhaustive numerical action certificates
@@ -16,6 +20,7 @@ without constructing artificial Yoneda cells for already owned actions.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -67,12 +72,12 @@ theorem preE7EarlierFamilyPredicate_of_fullDisplayedAction
   refine ⟨{
     width := w
     action := U
-    applies := by simpa using hfamily
+    applies := by simpa using! hfamily
     width_three := hw
     orbit := o
     chart := e
     action_eq := ?_ }⟩
-  simpa only [G, o] using he
+  simpa only [G, o] using! he
 
 /-- Under action-level exhaustion, no full local source can survive in the
 appended terminal branch. -/
@@ -95,7 +100,7 @@ theorem preE7NumericalSns2_terminalAccepted_isEmpty
       preE7NoPairNoC3EarlierNumericalSns2FamilyAction (w + b) k G := by
     have h := preE7EarlierFamilyPredicate_of_fullDisplayedAction
       preE7NoPairNoC3EarlierNumericalSns2FamilyAction U hk H hfull
-    simpa only [Equiv.symm_apply_apply, G] using h
+    simpa only [Equiv.symm_apply_apply, G] using! h
   have hfirst : FirstOwned
       (ownerOrResidualEligible
         (preE7NoPairNoC3EarlierFamilyPredicate

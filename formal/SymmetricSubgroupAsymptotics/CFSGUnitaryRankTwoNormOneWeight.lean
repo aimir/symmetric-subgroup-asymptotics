@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGInvolutiveScalarWeights
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNormOneUnits
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2TorusAction
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Push
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGInvolutiveScalarWeights
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNormOneUnits
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2TorusAction
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Push
+
+@[expose] public section
 
 /-! An actual norm-one unit with nontrivial first-layer weight exists
 for every admissible rank-two field. It kills a torus-equivariant
 central shear without invoking a unitary geometry classification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

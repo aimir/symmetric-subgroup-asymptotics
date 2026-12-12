@@ -1,10 +1,15 @@
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.GroupTheory.Index
+module
+
+public import Mathlib.GroupTheory.GroupAction.Quotient
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! A finite group covering the orbit of another action bounds its
 cardinality after the actual point stabilizer is charged. No action
 faithfulness or transitivity on the whole ambient type is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrbitCoverCardinality
 variable {G H X : Type*} [Group G] [Group H] [Finite G]

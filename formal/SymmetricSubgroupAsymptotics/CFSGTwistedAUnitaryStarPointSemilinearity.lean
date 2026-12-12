@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarSemilinearVectors
-import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoRankOneRays
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarSemilinearVectors
+public import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoRankOneRays
+
+@[expose] public section
 
 /-! The original automorphism action on every point of the canonical
 singular two-plane is induced by an actual extension-field semilinear
@@ -7,6 +11,7 @@ injection. The final identification uses the exact original root-line
 labels and a nonzero rank-one coefficient, preserving the same point
 carrier throughout. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -51,7 +56,7 @@ theorem exists_unitaryStar_point_semilinear (q : CFSG.PrimePower) (s : ℕ)
     (fun z => extension_two_pow_twice q z) c hc hc0 (L v) w hLv hw hmem
   have hmap := congrArg (fun S : Submodule (q.Extension 2) (Fin 2 → q.Extension 2) =>
     S.map (starVectorLinear q s)) hspan
-  dsimp only at hmap
+  dsimp -failIfUnchanged only at hmap
   rw [Submodule.map_span, Submodule.map_span, Set.image_singleton, Set.image_singleton] at hmap
   change (q.Extension 2) ∙ starVector q s (L v) = (q.Extension 2) ∙ starVector q s w at hmap
   rw [← hew]

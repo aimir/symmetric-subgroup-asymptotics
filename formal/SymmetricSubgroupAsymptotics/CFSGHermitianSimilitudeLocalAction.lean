@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianSimilitudePointAction
-import SymmetricSubgroupAsymptotics.CFSGHermitianSemilinearPiece
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianSimilitudePointAction
+public import SymmetricSubgroupAsymptotics.CFSGHermitianSemilinearPiece
+
+@[expose] public section
 
 /-! Constructed actual linear similitudes preserve original point
 orthogonality and transport the SAME local semilinear representatives.
 These are the explicit composition rules for ambient normalization. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization

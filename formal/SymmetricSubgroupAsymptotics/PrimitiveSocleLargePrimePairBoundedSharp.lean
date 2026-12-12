@@ -6,6 +6,7 @@ bounded sharp degrees<=21 through the actual Sylow normalizer quotient.
 The shared installer applies to checked J3/He/HS/McL divisors and pairs;
 no outer order or expected model order is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -36,7 +37,7 @@ private theorem fixed_budget_pays (n p : ℕ) (hlo : 11 ≤ n) (hhi : n ≤ 21) 
   · have hn : n=21 := by omega
     have hb : fixedBudget (n-p) ≤ 5 := by unfold fixedBudget; split_ifs <;> omega
     exact (by omega : 3+fixedBudget (n-p) ≤ 8).trans
-      (by simpa only [hn] using TinyPrimeTopSharpFloorNumerics.eight_le_sharpFloor_twenty_one)
+      (by simpa only [hn] using! TinyPrimeTopSharpFloorNumerics.eight_le_sharpFloor_twenty_one)
 
 /-- Generic original-D installer: prime divisibility and actual head2
 are proved inputs, not outer/order/degree catalogue assumptions. -/

@@ -13,6 +13,7 @@ the central-product construction, without importing its counting layer.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -63,13 +64,13 @@ theorem exists_complementLinearEmbedding_degreeNine
         _ = P.p ^ Module.finrank (ZMod P.p) C.V := by
           rw [Module.natCard_eq_pow_finrank (K := ZMod P.p) (V := C.V),
             Nat.card_zmod]
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using hcard.symm
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using! hcard.symm
   have hp_hd := primePowerPresentation_unique P.p_prime
     (by norm_num : Nat.Prime 3) C.d_pos (by norm_num) hdegree
   have hp : P.p = 3 := hp_hd.1
   have hd : C.d = 2 := hp_hd.2
   have hfin : Module.finrank (ZMod P.p) C.V = 2 := by
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using hd
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using! hd
   let basis : Module.Basis (Fin 2) (ZMod P.p) C.V :=
     Module.finBasisOfFinrankEq (ZMod P.p) C.V hfin
   let rho := (P.complementRepresentationCore hprimitive C x).ρ
@@ -83,7 +84,7 @@ theorem exists_complementLinearEmbedding_degreeNine
     have hab' : Representation.asGroupHom rho a =
         Representation.asGroupHom rho b := by
       exact (Matrix.GeneralLinearGroup.toLin' basis).symm.injective (by
-        simpa [phi0] using hab)
+        simpa [phi0] using! hab)
     exact congrArg Units.val hab'
   let e : ZMod P.p ≃+* ZMod 3 := ZMod.ringEquivCongr hp
   let phi : P.complement x →* LinearThreeCore.GL3 :=
@@ -95,7 +96,7 @@ theorem exists_complementLinearEmbedding_degreeNine
   ext i j
   apply e.injective
   have hij := congrArg (fun g : LinearThreeCore.GL3 => g i j) hab
-  simpa [phi] using hij
+  simpa [phi] using! hij
 
 /-- A chosen faithful matrix realization of the complement. -/
 noncomputable def complementLinearMap_degreeNine

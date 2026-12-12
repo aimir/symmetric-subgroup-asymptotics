@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineComplementGLDivisibility
-import SymmetricSubgroupAsymptotics.PrimeGeneralLinearDefiningValuation
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDimensionOrder
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineComplementGLDivisibility
+public import SymmetricSubgroupAsymptotics.PrimeGeneralLinearDefiningValuation
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineDimensionOrder
+
+@[expose] public section
 
 /-! Automatic defining-prime valuations of actual primitive affine
 groups. Faithful complement divisibility gives at most d(d-1)/2; the
 literal regular translation subgroup adds exactly d. No scalar target
 bound or complement catalogue is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineProfile
 
@@ -31,7 +36,7 @@ theorem ambient_defining_valuation_le
   letI : Finite C.V := Finite.of_injective
     (fun v : C.V => C.equiv.symm (Multiplicative.ofAdd v)) C.equiv.symm.injective
   have hx : Nat.card X = P.p ^ C.d := by
-    simpa only [ElementaryChart.d] using P.degree_eq_prime_pow_finrank C.equiv x
+    simpa only [ElementaryChart.d] using! P.degree_eq_prime_pow_finrank C.equiv x
   have hv : Nat.card P.V = P.p ^ C.d := (P.card_eq x).trans hx
   have hprod := (P.isComplement'_complement x).card_mul
   calc
@@ -46,7 +51,7 @@ theorem ambient_defining_valuation_le
       calc
         C.d + C.d * (C.d - 1) / 2 = C.d * (C.d - 1) / 2 + C.d := Nat.add_comm _ _
         _ = (C.d + 1) * C.d / 2 := by
-          simpa only [Finset.sum_range_id, Nat.add_sub_cancel] using hs.symm
+          simpa only [Finset.sum_range_id, Nat.add_sub_cancel] using! hs.symm
         _ = C.d * (C.d + 1) / 2 := by rw [Nat.mul_comm (C.d + 1) C.d]
 
 end SymmetricSubgroupAsymptotics.PrimitiveAffineProfile

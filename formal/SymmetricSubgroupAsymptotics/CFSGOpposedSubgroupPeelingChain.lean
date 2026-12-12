@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOpposedSubgroupPeeling
-import Mathlib.Algebra.Group.Subgroup.Finite
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOpposedSubgroupPeeling
+public import Mathlib.Algebra.Group.Subgroup.Finite
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+@[expose] public section
 
 /-! Recursive genuine opposed peels. Every residual retains all earlier
 intersection conditions. Prefix containment only supplies the terminal
 opposition argument; it is not asserted to be equality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOpposedSubgroupPeelingChain

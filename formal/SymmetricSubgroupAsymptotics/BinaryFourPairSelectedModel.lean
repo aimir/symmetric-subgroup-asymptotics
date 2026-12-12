@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.BinaryFourPairE8Model
-import Mathlib.Data.Fintype.CardEmbedding
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Logic.Equiv.Set
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryFourPairE8Model
+public import Mathlib.Data.Fintype.CardEmbedding
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Logic.Equiv.Set
+
+@[expose] public section
 
 /-!
 # Actual ordered selections of four original pair coordinates
@@ -14,6 +18,7 @@ so arbitrary original predicates remain true after reconstruction.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 attribute [local instance] Fintype.ofFinite

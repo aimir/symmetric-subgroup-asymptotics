@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.SchurRepresentation
-import SymmetricSubgroupAsymptotics.Non2SylowReduction
-import SymmetricSubgroupAsymptotics.PrimeActionQuotient
-import SymmetricSubgroupAsymptotics.PrimeFrattini
+module
+
+public import SymmetricSubgroupAsymptotics.SchurRepresentation
+public import SymmetricSubgroupAsymptotics.Non2SylowReduction
+public import SymmetricSubgroupAsymptotics.PrimeActionQuotient
+public import SymmetricSubgroupAsymptotics.PrimeFrattini
+
+@[expose] public section
 
 /-!
 # Fractional Schur bound for actual survival-restricted lifts
@@ -26,6 +30,7 @@ as additive underlying group. -/
 theorem primeModule_isPGroup (M : Rep (ZMod p) B) [Finite M] :
     IsPGroup p (Multiplicative M) := by
   apply IsPGroup.of_card (n := Module.finrank (ZMod p) M)
+  rw [Nat.card_congr (Multiplicative.toAdd (α := M))]
   simpa using Module.natCard_eq_pow_finrank (K := ZMod p) (V := M)
 
 /-- The remaining equivariant Hom fibre satisfies the fractional Schur

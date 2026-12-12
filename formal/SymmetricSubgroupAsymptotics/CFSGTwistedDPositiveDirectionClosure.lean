@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPositiveDirectionProducts
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDTerminalRootCommutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPositiveDirectionProducts
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDTerminalRootCommutation
+
+@[expose] public section
 
 /-! Commutation with the literal positive simple matrices propagates
 to all positive chain and alternating paired directions, through the
 proved coefficient-one sparse products. No unipotent presentation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDPositiveDirectionClosure
@@ -51,7 +56,7 @@ theorem chain_directions (r : ℕ) (A : Mat K r)
       have hleft := ih (k.val - i.val) hs i k hik rfl
       have hright := hadj k j hk
       have h := commutes_bracket A (chainMatrix K r i k) (chainMatrix K r k j) hleft hright
-      simpa only [chain_chain K r i k j (ne_of_lt hik) (ne_of_lt hkj) (ne_of_lt hij)] using h
+      simpa only [chain_chain K r i k j (ne_of_lt hik) (ne_of_lt hkj) (ne_of_lt hij)] using! h
   intro i j hij
   exact haux (j.val - i.val) i j hij rfl
 
@@ -66,7 +71,7 @@ theorem pair_directions (n : ℕ) (A : Mat K (n + 2))
   have hlast (i : Fin (n + 2)) (hi : i < last n) :
       A * pairedUpper K i (last n) = pairedUpper K i (last n) * A := by
     by_cases hip : i = pen n
-    · simpa only [hip] using hfork
+    · simpa only [hip] using! hfork
     have hpen : i < pen n := by
       change i.val < n
       have hh : i.val ≠ n := fun h => hip (Fin.ext h)
@@ -75,7 +80,7 @@ theorem pair_directions (n : ℕ) (A : Mat K (n + 2))
     have h := commutes_bracket A (chainMatrix K (n + 2) i (pen n))
       (pairedUpper K (pen n) (last n)) (hc i (pen n) hpen) hfork
     simpa only [chain_pair_first K (n + 2) i (pen n) (last n)
-      (ne_of_lt hpen) (pen_ne_last n) (ne_of_lt hi)] using h
+      (ne_of_lt hpen) (pen_ne_last n) (ne_of_lt hi)] using! h
   have hlt (i j : Fin (n + 2)) (hij : i < j) :
       A * pairedUpper K i j = pairedUpper K i j * A := by
     by_cases hj : j = last n
@@ -90,7 +95,7 @@ theorem pair_directions (n : ℕ) (A : Mat K (n + 2))
     have h := commutes_bracket A (chainMatrix K (n + 2) j (last n))
       (pairedUpper K i (last n)) (hc j (last n) hjl) (hlast i hil)
     simpa only [chain_pair_second K (n + 2) i j (last n)
-      (ne_of_lt hij) (ne_of_lt hjl) (ne_of_lt hil)] using h
+      (ne_of_lt hij) (ne_of_lt hjl) (ne_of_lt hil)] using! h
   intro i j hij
   rcases lt_or_gt_of_ne hij with h | h
   · exact hlt i j h

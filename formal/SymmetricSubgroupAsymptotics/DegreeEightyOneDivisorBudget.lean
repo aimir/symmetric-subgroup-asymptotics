@@ -6,6 +6,9 @@ import Mathlib.Tactic.NormNum
 /-! The exact GL(4,3) divisor budget after the primitive composition bound.
 The finite check is only 10*7*2*2 exponent tuples, not 24 million integers. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.DegreeEightyOneDivisorBudget
@@ -43,13 +46,13 @@ theorem order_le_cube (n : ℕ) (hdiv : n∣24261120)
     rw [ArithmeticFunction.cardFactors_eq_sum_factorization,
       Finsupp.sum_of_support_subset _ hs _ (by simp)]
     norm_num [add_assoc]
-  have hab : n.factorization 2<10 := by simpa [gl_factorization,Finsupp.single_apply] using Nat.lt_succ_of_le (hle 2)
-  have hbb : n.factorization 3<7 := by simpa [gl_factorization,Finsupp.single_apply] using Nat.lt_succ_of_le (hle 3)
-  have hcb : n.factorization 5<2 := by simpa [gl_factorization,Finsupp.single_apply] using Nat.lt_succ_of_le (hle 5)
-  have hdb : n.factorization 13<2 := by simpa [gl_factorization,Finsupp.single_apply] using Nat.lt_succ_of_le (hle 13)
+  have hab : n.factorization 2<10 := by simpa [gl_factorization,Finsupp.single_apply] using! Nat.lt_succ_of_le (hle 2)
+  have hbb : n.factorization 3<7 := by simpa [gl_factorization,Finsupp.single_apply] using! Nat.lt_succ_of_le (hle 3)
+  have hcb : n.factorization 5<2 := by simpa [gl_factorization,Finsupp.single_apply] using! Nat.lt_succ_of_le (hle 5)
+  have hdb : n.factorization 13<2 := by simpa [gl_factorization,Finsupp.single_apply] using! Nat.lt_succ_of_le (hle 13)
   calc
     n=2^(n.factorization 2)*3^(n.factorization 3)*5^(n.factorization 5)*13^(n.factorization 13) := hprod
     _ ≤ 81^3 := exponent_budget ⟨_,hab⟩ ⟨_,hbb⟩ ⟨_,hcb⟩ ⟨_,hdb⟩
-      (by simpa only [Fin.val_mk] using (hsum ▸ hbudget))
+      (by simpa only [Fin.val_mk] using! (hsum ▸ hbudget))
 
 end SymmetricSubgroupAsymptotics.DegreeEightyOneDivisorBudget

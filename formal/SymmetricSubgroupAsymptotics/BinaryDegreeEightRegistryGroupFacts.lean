@@ -6,6 +6,7 @@ import Mathlib.Tactic.FinCases
 checked action rows. No action-completeness assertion is used here. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryDegreeEightRegistryGroupFacts

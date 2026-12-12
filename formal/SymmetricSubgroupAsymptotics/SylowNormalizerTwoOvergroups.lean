@@ -52,9 +52,13 @@ theorem conjugates_generate [Finite G] {p : ℕ} [Fact p.Prime] (P : Sylow p G)
   have hNK : N ≤ K := le_sup_left
   have hmap : (P : Subgroup G).map (MulAut.conj g).toMonoidHom ≤ K :=
     (Subgroup.map_mono Subgroup.le_normalizer).trans le_sup_right
+  have hm : MulDistribMulAction.toMonoidEnd (MulAut G) G (MulAut.conj g) =
+      (MulAut.conj g).toMonoidHom := by
+    ext x
+    rfl
   have hPg : ((g • P : Sylow p G) : Subgroup G) ≤ K := by
     simpa only [Sylow.smul_def, Sylow.pointwise_smul_def,
-      Subgroup.pointwise_smul_def] using hmap
+      Subgroup.pointwise_smul_def, hm] using hmap
   have hgK : g ∈ K := conjugator_mem P K hNK g hPg
   have htop : K = ⊤ := by
     rcases hover K hNK with he | he | he | he

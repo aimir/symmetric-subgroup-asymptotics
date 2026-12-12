@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SemisimpleTemplate
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7SemisimpleTemplate
+
+@[expose] public section
 
 /-!
 # The SS family: an actual semisimple action
@@ -10,6 +14,7 @@ zero linear source exponent.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -96,17 +101,17 @@ noncomputable def direct :
             C.chart.outerFactor (Real.logb 2 (Nat.card J)) ≤
               C.chart.outerFactor (Real.logb 2 (Nat.factorial b)) := by
           unfold SemisimpleNormalChart.outerFactor
-          apply Finset.prod_le_prod
+          apply Finset.prod_le_prod₀
           · intro k _
             exact add_nonneg zero_le_one
               (C.chart.factorWeight_nonneg
                 (Real.logb_nonneg (by norm_num)
                   (by exact_mod_cast Nat.card_pos)) k)
           · intro k _
-            simpa only [add_comm] using add_le_add_left
+            simpa only [add_comm] using! add_le_add_left
               (C.chart.factorWeight_mono
                 (C.log_source_le_factorial b J) k) 1
-        simpa only [zero_mul, Real.rpow_zero, mul_one] using hprod }
+        simpa only [zero_mul, Real.rpow_zero, mul_one] using! hprod }
 
 end PreE7SsActionCertificate
 

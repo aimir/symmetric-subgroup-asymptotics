@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.InducedOrbitStabilizer
-import Mathlib.LinearAlgebra.Pi
+module
+
+public import SymmetricSubgroupAsymptotics.InducedOrbitStabilizer
+public import Mathlib.LinearAlgebra.Pi
+
+@[expose] public section
 
 /-! Mackey decomposition for the actual original finite induced module.
 The component at HxP is induced from P∩x⁻¹Hx with the original fibre
@@ -37,7 +41,7 @@ def inducedMackeyPieceEquiv (q : DoubleCoset.Quotient (H:Set G) (P:Set G)) :
       (Representation.ind (inducedOrbitStabilizer H P q.out).subtype
         (inducedOrbitFibre H P ρ q.out)) := by
   have e := inducedOrbitPieceInductionEquiv H P ρ q.out
-  have hq := DoubleCoset.out_eq' H P q
+  have hq := DoubleCoset.out_eq' q
   rw [hq] at e
   exact e
 

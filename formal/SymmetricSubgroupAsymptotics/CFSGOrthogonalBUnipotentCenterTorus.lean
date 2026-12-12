@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBBorelNormalizer
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationSLChain
-import SymmetricSubgroupAsymptotics.CFSGTypeARootTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBBorelNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationSLChain
+public import SymmetricSubgroupAsymptotics.CFSGTypeARootTorus
+
+@[expose] public section
 
 /-! An actual SL-chain torus on positive coordinates zero and two.
 It normalizes the SAME B-unipotent subgroup and leaves coordinate one
 unchanged, so its highest-long-root weight is the unrestricted unit g.
 No square-span or field-generator assumption is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotent

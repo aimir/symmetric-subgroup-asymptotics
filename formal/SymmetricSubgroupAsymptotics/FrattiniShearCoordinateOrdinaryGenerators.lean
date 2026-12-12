@@ -1,16 +1,21 @@
-import SymmetricSubgroupAsymptotics.FiniteGroupPrimeMultiplicityGenerators
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.LinearAlgebra.Basis.Basic
-import Mathlib.Algebra.Module.ZMod
-import Mathlib.Tactic.FinCases
+module
 
-import Mathlib.GroupTheory.Frattini
+public import SymmetricSubgroupAsymptotics.FiniteGroupPrimeMultiplicityGenerators
+public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.LinearAlgebra.Basis.Basic
+public import Mathlib.Algebra.Module.ZMod
+public import Mathlib.Tactic.FinCases
+
+public import Mathlib.GroupTheory.Frattini
+
+@[expose] public section
 
 /-! The SAME actual shear-coordinate argument with a genuinely Frattini
 kernel needs no extra kernel generators. This is a nongenerating-kernel
 statement, not a claim that arbitrary normal generators pay ordinary
 rank. The original coordinate map and conjugating element remain fixed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FrattiniShearCoordinateOrdinaryGenerators
 

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCoordinateShortRoots
-import SymmetricSubgroupAsymptotics.CFSGMatrixDiagonalBlockLift
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCoordinateShortRoots
+public import SymmetricSubgroupAsymptotics.CFSGMatrixDiagonalBlockLift
+
+@[expose] public section
 
 /-! A literal SL₂ Borel cell embedded in any rank at least two. Its
 natural middle block is injectively parameterized by Kˣ × K, and its
 symplectic block lift is an actual word in the original elementary C
 model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
 open CFSGMatrixDiagonalBlockLift CFSGMonomialUnitRootAction

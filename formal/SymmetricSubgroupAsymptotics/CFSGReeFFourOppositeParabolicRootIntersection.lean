@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourSimpleFunctionalSupport
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOppositeBorelFactors
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMinimalParabolics
-import SymmetricSubgroupAsymptotics.CFSGReeFFourSimpleInversionBlocks
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeFunctionalFlag
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourSimpleFunctionalSupport
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOppositeBorelFactors
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMinimalParabolics
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourSimpleInversionBlocks
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeFunctionalFlag
+
+@[expose] public section
 
 /-! The actual positive group intersects each literal opposite relative
 candidate in precisely its already-counted fixed inversion block. The
@@ -10,6 +14,7 @@ forward inclusion is the proved integral support-cone criterion; the
 reverse inclusion is genuine conjugation by its contained Weyl element.
 No additional root census, rank-one presentation or fixed-point lift is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -75,7 +80,7 @@ private theorem simple_word_mem_flag (K : Type) [_root_.Field K] (middle : Bool)
   have hpres := zero_degree_word_preserving A hs hp E6Base E6Index
     (simpleFunctional middle) K (pairedWord middle) hz
   have ht := preserving_le_triangular (weight A hs hp E6Base (simpleFunctional middle)) hpres
-  simpa only [word_eq_canonicalWord] using ht
+  simpa only [word_eq_canonicalWord] using! ht
 
 theorem negativeSimpleParabolic_le_flag (m : ℕ) (middle : Bool) :
     negativeSimpleParabolic m middle≤(simpleFlag (Field m) middle).comap (fixedRawHom m) := by

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorPairOrdinaryTail
-import SymmetricSubgroupAsymptotics.ThreeGeneratorLogOrdinaryTail
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorPairOrdinaryTail
+public import SymmetricSubgroupAsymptotics.ThreeGeneratorLogOrdinaryTail
+
+@[expose] public section
 
 /-! Three actual generators of the same simple factor pay the original
 one-factor coarse ordinary bound from degree32, with its literal outer
 quotient retained. This makes no universal simple-generation assertion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorTripleOrdinaryTail
 open PrimitiveSocleRawStructure

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPreimageCommutator
-import SymmetricSubgroupAsymptotics.CFSGTwistedDDerivedProjectiveImage
-import SymmetricSubgroupAsymptotics.CFSGCenterQuotientEquiv
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPreimageCommutator
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDDerivedProjectiveImage
+public import SymmetricSubgroupAsymptotics.CFSGCenterQuotientEquiv
+
+@[expose] public section
 
 /-! The actual original Derived action range equals the action range of
 the independently defined literal relative-root subgroup. The original
 model transport retains its source simplicity assumption only. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeDerivedImage

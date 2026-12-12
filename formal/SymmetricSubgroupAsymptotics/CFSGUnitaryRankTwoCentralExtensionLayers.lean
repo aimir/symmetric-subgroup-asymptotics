@@ -1,17 +1,22 @@
-import SymmetricSubgroupAsymptotics.CentralExtensionSemidirectStabilizer
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2TorusFirstLayer
+module
+
+public import SymmetricSubgroupAsymptotics.CentralExtensionSemidirectStabilizer
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2TorusFirstLayer
+
+@[expose] public section
 
 /-! The two characteristic layers of the literal rank-two unitary
 radical, with the actual quadratic-field torus action. The quotient
 coordinate is entry(1,2), whose weight is sigma(t^2/sigma(t)). -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
 open CFSGTwistedANaturalMatrices CFSGSerreOrdinaryTwists CFSGTwistedAUnitaryNaturalRadical
 
-private def centerAutHom {N : Type*} [Group N] :
+def centerAutHom {N : Type*} [Group N] :
     MulAut N →* MulAut (Subgroup.center N) where
   toFun f := Subgroup.centerCongr f
   map_one' := by apply MulEquiv.ext; intro z; apply Subtype.ext; rfl
@@ -64,7 +69,7 @@ theorem rankTwoCentralTorus_scalar (q : CFSG.PrimePower)
     ((rankTwoCentralTorus_intertwine q z c).symm.trans hφ)
   exact congrArg (fun a : Multiplicative (centralParameters q 0) => a.toAdd.val) hd
 
-private def additiveAutToMultiplicative {A : Type*} [AddGroup A]
+def additiveAutToMultiplicative {A : Type*} [AddGroup A]
     (f : AddAut A) : MulAut (Multiplicative A) where
   toFun x := Multiplicative.ofAdd (f x.toAdd)
   invFun x := Multiplicative.ofAdd (f.symm x.toAdd)
@@ -72,9 +77,9 @@ private def additiveAutToMultiplicative {A : Type*} [AddGroup A]
   right_inv x := f.apply_symm_apply x.toAdd
   map_mul' x y := map_add f x.toAdd y.toAdd
 
-private def additiveAutToMultiplicativeHom {A : Type*} [AddGroup A] :
-    AddAut A →* MulAut (Multiplicative A) where
-  toFun := additiveAutToMultiplicative
+def additiveAutToMultiplicativeHom {A : Type*} [AddGroup A] :
+    Multiplicative (AddAut A) →* MulAut (Multiplicative A) where
+  toFun f := additiveAutToMultiplicative f.toAdd
   map_one' := by apply MulEquiv.ext; intro x; rfl
   map_mul' f g := by apply MulEquiv.ext; intro x; rfl
 

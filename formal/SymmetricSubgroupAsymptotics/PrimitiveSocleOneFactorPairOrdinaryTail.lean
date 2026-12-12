@@ -1,15 +1,20 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorOrdinaryRecurrence
-import SymmetricSubgroupAsymptotics.PrimitiveSocleLeastIndexDegreeComparison
-import SymmetricSubgroupAsymptotics.CFSGSufficientSimpleIndexBounds
-import SymmetricSubgroupAsymptotics.ActualWreathUniformLocalOrderCost
-import SymmetricSubgroupAsymptotics.CFSGCoarsePrimitiveNumerics
-import SymmetricSubgroupAsymptotics.UnitLogOrdinaryGeneratorTail
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorOrdinaryRecurrence
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleLeastIndexDegreeComparison
+public import SymmetricSubgroupAsymptotics.CFSGSufficientSimpleIndexBounds
+public import SymmetricSubgroupAsymptotics.ActualWreathUniformLocalOrderCost
+public import SymmetricSubgroupAsymptotics.CFSGCoarsePrimitiveNumerics
+public import SymmetricSubgroupAsymptotics.UnitLogOrdinaryGeneratorTail
+
+@[expose] public section
 
 /-! A displayed generating pair of the SAME simple socle factor pays the
 one-factor ordinary tail. The original quotient is retained in the proved
 recurrence before applying the actual factor's outer-order budget. No
 permutation-generator theorem or global simple-generation input is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorPairOrdinaryTail
 open PrimitiveSocleRawStructure
@@ -42,10 +47,10 @@ theorem outerMultiplicity_le_log_degree
       rw [show (8 : ℝ) = (2 : ℝ)^3 by norm_num,Real.logb_pow,
         Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)]
       norm_num
-    simpa only [h8] using hh
+    simpa only [h8] using! hh
   have hOmega := (ActualWreathUniformLocalOrderCost.cardFactors_le_logb
     (Nat.card (Outer D.Simple)) (Nat.card_pos (α := Outer D.Simple)).ne').trans houtLog
-  simpa only [L,add_comm] using hOmega
+  simpa only [L,add_comm] using! hOmega
 
 theorem genRank_le_linear_log (hk : D.factorCount = 1)
     (S : Finset D.Simple) (hS : Subgroup.closure (S : Set D.Simple) = ⊤)

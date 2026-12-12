@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.OrbitProfileAssembly
+module
+
+public import SymmetricSubgroupAsymptotics.OrbitProfileAssembly
+
+@[expose] public section
 
 /-!
 # Literal products and full profile subgroups

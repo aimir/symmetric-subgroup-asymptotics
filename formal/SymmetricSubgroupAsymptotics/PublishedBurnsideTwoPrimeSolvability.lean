@@ -1,22 +1,28 @@
-import Mathlib.GroupTheory.Solvable
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.Tactic.FinCases
+module
+
+public import Mathlib.GroupTheory.Solvable
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Data.Fin.VecNotation
+
+@[expose] public section
 
 /-! Burnside's classical p^a q^b theorem is retained as a group-uniform
 published input, independently of any finite catalogue or capacity bound.
 The displayed eighteen orders are numerical witnesses only: applying the
 factory still requires an actual group's exact cardinality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
 structure PublishedBurnsideTwoPrimeSolvabilityInput where
   solvable : ∀ (G : Type) [Group G] [Finite G] (p q a b : ℕ),
-    Nat.Prime p → Nat.Prime q → Nat.card G=p^a*q^b → IsSolvable G
+    Nat.Prime p → Nat.Prime q → Nat.card G=p^a*q^b → Group.IsSolvable G
 
 structure FiniteSolvableOrderCertificate (G : Type) [Group G] [Finite G] (order : ℕ) where
   card_eq : Nat.card G=order
-  solvable : IsSolvable G
+  solvable : Group.IsSolvable G
 
 namespace SmallAffineTwoPrimeOrders
 

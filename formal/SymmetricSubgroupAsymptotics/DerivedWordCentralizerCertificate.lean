@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.DerivedWordFiniteCertificate
+module
+
+public import SymmetricSubgroupAsymptotics.DerivedWordFiniteCertificate
+
+@[expose] public section
 
 /-! A small row code bounds the centralizer inside the actual derived
 subgroup of the original generator closure. The code need cover only
 commuting rows. No normal subgroup list or ambient group table is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

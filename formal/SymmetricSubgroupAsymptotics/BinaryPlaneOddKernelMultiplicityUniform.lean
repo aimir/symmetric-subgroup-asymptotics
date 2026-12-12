@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryPlaneWreathActualOddKernelStructure
-import SymmetricSubgroupAsymptotics.BinaryCubicKernelMultiplicityGenerators
-import SymmetricSubgroupAsymptotics.TransitiveKernelClassMultiplicity
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPlaneWreathActualOddKernelStructure
+public import SymmetricSubgroupAsymptotics.BinaryCubicKernelMultiplicityGenerators
+public import SymmetricSubgroupAsymptotics.TransitiveKernelClassMultiplicity
+
+@[expose] public section
 
 /-! Actual correlated odd kernels with several transported kernel classes
 have uniform half-degree translation generation. The zero odd image and
 the single-class case remain explicit separate branches. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneOddKernelMultiplicityUniform
@@ -29,7 +34,7 @@ private theorem conjugate_mem_iff (h : C) (g : oddKernel C) (i : I) :
     have hc := congrArg (fun z =>
       ((h : W (R := R) (I := I)).left ((h : W (R := R) (I := I)).right • i))⁻¹ * z *
       (h : W (R := R) (I := I)).left ((h : W (R := R) (I := I)).right • i)) he
-    simpa [mul_assoc] using hc
+    simpa [mul_assoc] using! hc
   · intro he
     rw [he,mul_one,mul_inv_cancel]
 

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGInvariantQuotientAction
-import SymmetricSubgroupAsymptotics.CFSGSerreRootOperatorInvertible
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGInvariantQuotientAction
+public import SymmetricSubgroupAsymptotics.CFSGSerreRootOperatorInvertible
+
+@[expose] public section
 
 /-! Divided-power-stable kernels are preserved in both directions by every
 original root element. Inverse stability is proved from local unipotence;

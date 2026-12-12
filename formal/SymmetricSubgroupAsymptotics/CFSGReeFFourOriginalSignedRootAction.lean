@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalRootAction
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeRootIntersections
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalRootAction
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeRootIntersections
+
+@[expose] public section
 
 /-! Every original quotient automorphism admits an inner adjustment
 fixing BOTH signed q/q² root families label by label. Both signs are
 recovered from actual minimal-overgroup intersections and their distinct
 orders, without an automorphism lift or a rank-one presentation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalSignedRootAction
@@ -40,7 +45,7 @@ theorem original_negative_root_block_map_eq (m : ℕ) (hm : 0<m)
     Nat.card ((originalNegativeRootBlock m hm b).map f.toMonoidHom) at hc
   have hcards := hc.trans
     (congrArg (fun P : Subgroup (CFSG.Models.ReeF4 m)=>Nat.card P) (hroots b))
-  dsimp only at hcards
+  dsimp -failIfUnchanged only at hcards
   rw [originalNegativeRootBlock_card,originalNegativeRootBlock_card] at hcards
   have hp : Nat.card (originalRootBlock m hm b)=Nat.card (originalRootBlock m hm (sigma b)) := by
     rw [originalRootBlock_card,originalRootBlock_card]

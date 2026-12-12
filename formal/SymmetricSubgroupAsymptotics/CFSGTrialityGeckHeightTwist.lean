@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootSubgroupTwist
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightFiltration
-import Mathlib.Algebra.Group.Subgroup.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootSubgroupTwist
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightFiltration
+public import Mathlib.Algebra.Group.Subgroup.Finite
+
+@[expose] public section
 
 /-! Every ACTUAL positive height tail is stable under the literal D4
 diagram--field matrix twist. Root labels and integer height, rather than
 field-valued torus weights or an invariant total ordering, prove this. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

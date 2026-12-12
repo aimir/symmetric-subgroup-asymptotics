@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.ImprimitiveChiefCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.ImprimitiveChiefCoordinates
+
+@[expose] public section
 
 /-! Literal quotient coordinates on adjacent original chief intersections.
 All conjugated coordinates descend through the exact preceding intersection,

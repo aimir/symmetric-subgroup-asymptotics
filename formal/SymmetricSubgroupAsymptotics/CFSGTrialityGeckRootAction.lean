@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDiagramCovariance
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckImageFourthCoefficient
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDiagramCovariance
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckImageFourthCoefficient
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRoots
+
+@[expose] public section
 
 /-! The actual original D4 root action on the SAME integral Geck image.
 The fourth coefficient vanishes by the proved norm-two image form and
 source-Cartan transport; no source injectivity is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped TensorProduct

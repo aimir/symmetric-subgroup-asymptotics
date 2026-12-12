@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.GeneratedCarrierNormal8T27.QuotientProfiles
 quotient of the original64-element source8T27. No normal subgroup is
 rediscovered and no quotient is replaced by an abstract comparison group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped commutatorElement
 namespace SymmetricSubgroupAsymptotics.RDTNormalFQuotientsEight27
@@ -31,7 +34,7 @@ theorem state_top_bounds (i : Fin 13)
     apply commutatorElement_eq_one_iff_mul_comm.mp
     have hm := Subgroup.commutator_mem_commutator (Subgroup.mem_top x) (Subgroup.mem_top y)
     change ⁅x,y⁆∈commutator (Source ⧸ (states i).kernel) at hm
-    simpa only [hb,Subgroup.mem_bot] using hm
+    simpa only [hb,Subgroup.mem_bot] using! hm
   have hc : commutatorLog (⊤ : Subgroup (Source ⧸ (states i).kernel))=(derivedLog i : ℝ) := by
     change Real.logb 2 (Nat.card (commutator (Source ⧸ (states i).kernel)) : ℝ)=_
     rw [source_quotient_derived_card,Nat.cast_pow]

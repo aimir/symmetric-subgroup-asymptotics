@@ -1,7 +1,12 @@
-import SymmetricSubgroupAsymptotics.SolubleGridMiddleBound
+module
+
+public import SymmetricSubgroupAsymptotics.SolubleGridMiddleBound
+
+@[expose] public section
 
 /-! Exact normalized middle width of the original prime coset grid. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -32,9 +37,9 @@ theorem primeGridMiddleWidth_binomial (p t : ℕ) (hp : 0<p) :
     (fun a => FiniteChainGrid.rank (List.replicate t p) a.1+primeGridRank 2 0 a.2)
     he ((t*(p-1))/2)
   have hw : chainBinaryMiddle (List.replicate t p) 0=primeGridMiddleWidth p t := by
-    simpa only [chainBinaryMiddle,primeGridMiddleWidth,hK,Nat.add_zero] using hc.symm
+    simpa only [chainBinaryMiddle,primeGridMiddleWidth,hK,Nat.add_zero] using! hc.symm
   rw [hw,hK,List.prod_replicate] at h
-  simpa only [Nat.add_zero] using h
+  simpa only [Nat.add_zero] using! h
 
 theorem primeGrid_antichain_card_le_middle (p t : ℕ) (hp : 0<p)
     (s : Finset (PrimeCosetGrid p t))

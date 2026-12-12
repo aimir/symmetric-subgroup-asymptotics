@@ -4,6 +4,9 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 /-! Fixed coordinate supports in an actual finite direct product. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical BigOperators
 

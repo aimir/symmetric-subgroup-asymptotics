@@ -19,6 +19,7 @@ maxima for the ternary and binary factors.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -183,13 +184,13 @@ theorem degreeThreeFourBlockBinaryAcceptedTopTerm_le_terminalCellBound
   cases hchoice : degreeThreeFourBlockBinaryCertifiedAxisChoice
       block P hr hs hcomponent hbinary D with
   | direct A =>
-      simpa only [degreeThreeFourBlockBinaryTerminalCellBound, hchoice] using
+      simpa only [degreeThreeFourBlockBinaryTerminalCellBound, hchoice] using!
         degreeThreeFourBlockBinaryAcceptedTopTerm_direct_le block P
           hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
           hr hs hcomponent hbinary
           (degreeThreeFourBlockBinaryTerminalPredicate (U := U) b) D A J
   | positive R =>
-      simpa only [degreeThreeFourBlockBinaryTerminalCellBound, hchoice] using
+      simpa only [degreeThreeFourBlockBinaryTerminalCellBound, hchoice] using!
         degreeThreeFourBlockBinaryAcceptedTopTerm_positiveRoute_le block P
           hr hs hcomponent hbinary
           (degreeThreeFourBlockBinaryTerminalPredicate (U := U) b) J D R
@@ -364,11 +365,11 @@ noncomputable def residualChoice
         A.action A.action_injective (A.D b) (A.T b) A.eta A.theta
         A.delta A.cutoff (A.rawExceptional b) (A.D_nonneg b)
         (by
-          simpa only [source] using
+          simpa only [source] using!
             (A.terminalSummed block P hTraceyHalf hTraceyLog
               hTraceyRefined hTraceyPerm b))
     simpa only [source, A.alpha_eq, normalizedExceptional,
-      ordinarySubgroupRatio] using h
+      ordinarySubgroupRatio] using! h
 
 /-- Final construction-facing source for this one binary four-block cell. -/
 noncomputable def source

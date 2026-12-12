@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7F20MarkedC4Source
-import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailDecay
-import SymmetricSubgroupAsymptotics.Non2PreE7NumericalEarlierPackage
-import SymmetricSubgroupAsymptotics.Non2PreE7RankTailOwnerOrJointTopClosure
-import SymmetricSubgroupAsymptotics.FusionPhysicalSummedSource
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7F20MarkedC4Source
+public import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailDecay
+public import SymmetricSubgroupAsymptotics.Non2PreE7NumericalEarlierPackage
+public import SymmetricSubgroupAsymptotics.Non2PreE7RankTailOwnerOrJointTopClosure
+public import SymmetricSubgroupAsymptotics.FusionPhysicalSummedSource
+
+@[expose] public section
 
 /-!
 # F20: the marked-`C4` numerical owner
@@ -34,6 +38,7 @@ interface is changed.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -577,7 +582,7 @@ noncomputable def rankTailActionOwner (hM4 : GlobalMarkedC4MomentBound) :
     PreE7NumericalRankTailActionOwner w i :=
   ⟨preE7NoPairNoC3EarlierOwnerEquiv.symm .f20, by
     simpa only [preE7NoPairNoC3EarlierNumericalRankTailFamilyAction,
-      preE7NoPairNoC3EarlierOwnerEquiv.apply_symm_apply] using
+      preE7NoPairNoC3EarlierOwnerEquiv.apply_symm_apply] using!
       (Or.inl (S.numericalFamilyAction hM4) :
         preE7NoPairNoC3EarlierNumericalRankTailFamilyAction .f20 w i)⟩
 

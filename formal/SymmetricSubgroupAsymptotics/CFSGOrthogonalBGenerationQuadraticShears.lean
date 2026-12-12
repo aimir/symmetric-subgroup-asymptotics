@@ -1,12 +1,17 @@
-import Mathlib.Algebra.CharP.Two
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.CharP.Two
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Scalar identities for the transpose quadratic form of the actual
 characteristic-two B matrices. These are symbolic finite-sum identities,
 with no enumeration of vectors or generated groups. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationQuadraticShears
@@ -41,6 +46,6 @@ theorem short_shear_first [CharP K 2] (x y : I → K) (z : K) (a : I) (t : K) :
     (∑ j, (x j - if j = a then t ^ 2 * y a else 0) * y j) + (z - t * y a) ^ 2 =
       (∑ j, x j * y j) + z ^ 2 := by
   have hh := short_shear_second y x z a t
-  simpa only [mul_comm, sub_eq_add_neg, CharTwo.neg_eq] using hh
+  simpa only [mul_comm, sub_eq_add_neg, CharTwo.neg_eq] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationQuadraticShears

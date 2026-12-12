@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7LocalSemisimpleCompression
-import SymmetricSubgroupAsymptotics.PrimitiveSemisimpleCompressionProfileData
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7LocalSemisimpleCompression
+public import SymmetricSubgroupAsymptotics.PrimitiveSemisimpleCompressionProfileData
+
+@[expose] public section
 
 /-!
 # Numerical primitive-socle compression profile
@@ -14,6 +18,7 @@ bounded almost-simple range is left to a finite primitive certificate.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -41,7 +46,7 @@ theorem quotientDegree_small_of_large_simple
   · exact ⟨C.factorCount * C.outerOrder, by omega⟩
   · rw [ha, one_mul]
     have hindex : C.leastIndex ≤ r := by
-      simpa [ha] using C.primitive_index_lower
+      simpa [ha] using! C.primitive_index_lower
     exact (C.large_simple_base hell).trans hindex
 
 noncomputable def toLocalCompressionOfMultiple

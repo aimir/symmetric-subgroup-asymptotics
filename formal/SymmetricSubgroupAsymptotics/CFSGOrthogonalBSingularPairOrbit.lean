@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailSingularOrbit
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularRootPlanes
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailSingularOrbit
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularRootPlanes
+
+@[expose] public section
 
 /-! Actual original B root words put every independent, mutually
 orthogonal singular pair into the standard positive two-plane. No
 polar-space transitivity assumption or full-group recognition occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

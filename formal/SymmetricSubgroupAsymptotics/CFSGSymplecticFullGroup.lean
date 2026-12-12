@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticEliminationStep
-import SymmetricSubgroupAsymptotics.CFSGSymplecticRankOneGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticEliminationStep
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticRankOneGeneration
+
+@[expose] public section
 
 /-! The literal original elementary C matrices are the full natural
 symplectic group, over every field and in every rank. The proof uses

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSourceActionCovariance
-import SymmetricSubgroupAsymptotics.CFSGGeneratedActionRange
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSourceActionCovariance
+public import SymmetricSubgroupAsymptotics.CFSGGeneratedActionRange
+
+@[expose] public section
 
 /-! A genuine twist automorphism of the common actual action range, and
 the original fixed-subgroup action into its fixed elements. -/

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.ActualWreathChooseDivisorCapacity
-import SymmetricSubgroupAsymptotics.ActualWreathChiefLayerWeightBudget
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathChooseDivisorCapacity
+public import SymmetricSubgroupAsymptotics.ActualWreathChiefLayerWeightBudget
+
+@[expose] public section
 
 /-! Exact choose-on-divisor weights on the SAME actual finite chief
 trace. Elementary layers use their literal induced representations;
 nonabelian layers retain the proved internal-factor ordinary rank cost.
 No equality between the index and the chosen primary divisor is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ActualWreathChiefChooseDivisorWeights
 open ActualWreathChooseDivisorCapacity ActualWreathChiefWeightedPrimeBudget

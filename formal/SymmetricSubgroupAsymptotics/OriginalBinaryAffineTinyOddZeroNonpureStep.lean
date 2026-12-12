@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineTinyOddLowerStep
-import SymmetricSubgroupAsymptotics.TinyComplementOddZeroSmallCeiling
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineTinyOddLowerStep
+public import SymmetricSubgroupAsymptotics.TinyComplementOddZeroSmallCeiling
+
+@[expose] public section
 
 /-! Nonpure zero-matching lower-dimensional odd primaries on the
 original action. Exact GL coefficients force zero matching in dimension
 one, or for the actual primary five in dimensions two/three. The true
 complementary divisor supplies the half-unit rounding improvement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineTinyOddZeroNonpureStep
 open OriginalAffineBlockCharacteristicHead OriginalBinaryAffineExactChooseDivisorCost
@@ -78,12 +83,12 @@ theorem genRank_le_ceiling_of_nonpure_odd (hp : P.p = 2)
     have hz : matchingMultiplicity (translationDimension J block P) q = 0 := hmZero
     have hhr : (MarkedC4.genRank J : ℝ) ≤
         (totalMultiplicity d : ℝ)*(t : ℝ)/(q : ℝ)^a+MarkedC4.genRank block.Top := by
-      simpa only [twoDivisorCost,hz,Nat.cast_zero,Nat.cast_one,pow_one,one_div_one,zero_mul,zero_add,sub_zero] using hh
+      simpa only [twoDivisorCost,hz,Nat.cast_zero,Nat.cast_one,pow_one,one_div_one,zero_mul,zero_add,sub_zero] using! hh
     have hqpow : (q : ℝ)^a = (M : ℝ) := by simp only [M,Nat.cast_pow]
-    simpa only [hqpow,C,mul_comm] using hhr
+    simpa only [hqpow,C,mul_comm] using! hhr
   have htopR : (MarkedC4.genRank block.Top : ℝ) ≤ (traceyPermutationGeneratorCeiling t : ℝ) := by
     exact_mod_cast (show MarkedC4.genRank block.Top ≤ traceyPermutationGeneratorCeiling t by
-      simpa only [t,Fintype.card_eq_nat_card] using htop)
+      simpa only [t,Fintype.card_eq_nat_card] using! htop)
   change (MarkedC4.genRank block.Top : ℝ) ≤
     (⌈(t : ℝ)/Real.sqrt (Real.logb 2 (t : ℝ))⌉₊ : ℝ) at htopR
   have hreal := TinyComplementOddZeroSmallCeiling.aggregate_le M d t hM5' hnonpure' hd'
@@ -92,7 +97,7 @@ theorem genRank_le_ceiling_of_nonpure_odd (hp : P.p = 2)
   have hn : n = 2^d*t := by
     calc
       n = Nat.card block.Fibre*Nat.card block.Points := by
-        simpa only [Nat.card_fin] using block.degree_product.symm
+        simpa only [Nat.card_fin] using! block.degree_product.symm
       _ = 2^d*t := by
         rw [fibre_card_eq_prime_pow_dimension J block P,hp]
         simp only [d,t,Fintype.card_eq_nat_card]

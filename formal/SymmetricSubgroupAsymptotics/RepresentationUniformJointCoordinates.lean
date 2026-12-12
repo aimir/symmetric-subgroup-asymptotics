@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.ModuleGeneratorExactSequence
-import SymmetricSubgroupAsymptotics.RepresentationDualSubquotientGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.ModuleGeneratorExactSequence
+public import SymmetricSubgroupAsymptotics.RepresentationDualSubquotientGenerators
+
+@[expose] public section
 
 /-! Uniform module-generator bounds add across two actual jointly
 injective intertwining coordinates. Kernel/image lifting takes place in
@@ -67,6 +71,6 @@ theorem uniform_of_jointly_injective
   have hK : RepresentationGeneratedBy fM.ker.toRepresentation m :=
     representationGeneratedBy_of_injective_of_uniform htau j hj
   have hR : RepresentationGeneratedBy fM.range.toRepresentation n := hsigma fM.range
-  simpa only [Nat.add_comm] using generatedBy_of_kernel_range fM hK hR
+  simpa only [Nat.add_comm] using! generatedBy_of_kernel_range fM hK hR
 
 end SymmetricSubgroupAsymptotics.RepresentationUniformJointCoordinates

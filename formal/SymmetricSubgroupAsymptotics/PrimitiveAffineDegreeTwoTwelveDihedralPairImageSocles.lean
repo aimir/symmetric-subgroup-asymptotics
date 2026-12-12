@@ -10,6 +10,7 @@ bound is an explicit alternate profile, separate from its historical two.
 Both original natural-module capacities remain one. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

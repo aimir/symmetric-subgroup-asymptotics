@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalSimpleParameters
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalSignedRootAction
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSimpleChartWeyl
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalSimpleParameters
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalSignedRootAction
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSimpleChartWeyl
+
+@[expose] public section
 
 /-! Exact ranges of the four additive homomorphisms in the SAME original
 triality group. The negative charts are transported through the proved
@@ -42,7 +46,7 @@ private theorem range_map_neg {A G : Type*} [AddGroup A] [Group G]
     exact ⟨Multiplicative.ofAdd (-t.toAdd),(he t.toAdd).symm⟩
   · rintro ⟨t,rfl⟩
     refine ⟨x (Multiplicative.ofAdd (-t.toAdd)),⟨Multiplicative.ofAdd (-t.toAdd),rfl⟩,?_⟩
-    simpa only [neg_neg] using he (-t.toAdd)
+    simpa only [neg_neg] using! he (-t.toAdd)
 
 theorem shortRawHom_range (q : CFSG.PrimePower) (neg : Bool) :
     (shortOrbitHom (q.Extension 3) (definingFieldAutomorphism q 3) neg).range=

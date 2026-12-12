@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGParabolicQuadricCount
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGParabolicQuadricCount
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularCoordinates
+
+@[expose] public section
 
 /-! The exact singular-vector count is bound to the SAME original B Gram
 matrix. The factor four in its hyperbolic coordinates is retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularVectorCount
@@ -64,6 +69,6 @@ theorem singular_vectors_card [Finite K] (n : ℕ) (h2:(2:K)≠0) :
     rw [he]
     exact mul_ne_zero h2 h2
   exact (Nat.card_congr (singularEquiv K n h4)).trans (by
-    simpa only [Fintype.card_fin] using quadric_card (K:=K) (I:=Fin n))
+    simpa only [Fintype.card_fin] using! quadric_card (K:=K) (I:=Fin n))
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularVectorCount

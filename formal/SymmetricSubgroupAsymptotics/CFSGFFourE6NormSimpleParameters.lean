@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormSimpleCoefficientPilot
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientOuterCoefficients
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientNegativeCovariance
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormSimpleCoefficientPilot
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientOuterCoefficients
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientNegativeCovariance
+
+@[expose] public section
 
 /-! Injectivity of each literal signed simple parameter in the actual
 norm26 action. A coefficient-one linear entry recovers the parameter;
 negative signs are transported by actual integral opposition. No full-U
 or whole-group faithfulness is assumed here. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
@@ -85,7 +90,7 @@ theorem norm_positive_parameter_injective (K:Type) [Field K] [CharP K 2] (i:Fin 
 theorem norm_negative_parameter_injective (K:Type) [Field K] [CharP K 2] (i:Fin 4) :
     Function.Injective (fun t:K=>normAction K (foldedRoot K true i t)) := by
   intro t u he
-  dsimp only at he
+  dsimp (config := {failIfUnchanged := false}) only at he
   apply norm_positive_parameter_injective K i
   apply LinearEquiv.ext
   intro x

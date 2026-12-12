@@ -9,6 +9,7 @@ PINNED presentation and one nontrivial literal image give injectivity.
 This proves order divisibility by7920, without identifying the models or
 assuming surjectivity, full order, or simplicity of the original model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuElevenActualRepresentation

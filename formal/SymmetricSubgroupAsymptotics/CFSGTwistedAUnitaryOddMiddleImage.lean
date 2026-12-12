@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianOpposedMiddleProjectionGeneral
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOddProjectionNorm
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianOpposedMiddleProjectionGeneral
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOddProjectionNorm
+
+@[expose] public section
 
 /-! Uniform odd-dimensional reconstruction in the literal signed unitary coordinates. The finite field may have order two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

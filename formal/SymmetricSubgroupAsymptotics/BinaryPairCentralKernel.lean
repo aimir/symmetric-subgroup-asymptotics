@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.BinaryPairSharedBinding
-import SymmetricSubgroupAsymptotics.BinaryNormalCharacterCriterion
-import Mathlib.Algebra.CharP.Two
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairSharedBinding
+public import SymmetricSubgroupAsymptotics.BinaryNormalCharacterCriterion
+public import Mathlib.Algebra.CharP.Two
+
+@[expose] public section
 
 /-! A faithful quotient action on the retained correlated kernel forces
 every central original quotient class back into that kernel. Its complete
 central omega subgroup is then measured by the actual fixed preimage.
 No quotient-element or original-source row enumeration is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

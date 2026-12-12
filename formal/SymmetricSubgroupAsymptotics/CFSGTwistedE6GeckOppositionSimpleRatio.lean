@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeOpposition
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeWordEnvelope
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLatticeWord
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeOpposition
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeWordEnvelope
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLatticeWord
+
+@[expose] public section
 
 /-! Relative opposition commutes with each folded simple reflection on
 the literal E6 lattice. Its actual matrix commutator with a folded Weyl
@@ -8,6 +12,7 @@ representative therefore belongs to the full simultaneous normalizer.
 No assertion that this lattice-kernel factor is in the generated torus
 or that the opposition matrix has square one is made. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix
@@ -29,7 +34,7 @@ private def oppositionMatrix : Matrix (Fin 6) (Fin 6) ℤ :=
 private theorem opposition_lattice_matrix : latticeWord A oppositionWord=oppositionMatrix := by
   ext i j
   have h := congrFun (opposition_simple_lattice j) i
-  simpa only [Matrix.mulVec_single_one,Matrix.col_apply] using h
+  simpa only [Matrix.mulVec_single_one,Matrix.col_apply] using! h
 
 private theorem opposition_matrix_commutes (a : Fin 4) :
     oppositionMatrix*latticeWord A (orbitWord a)=
@@ -47,7 +52,7 @@ private theorem action_commute_of_matrix (w v : List (Fin 6))
   intro x
   have h := congrArg (fun M : Matrix (Fin 6) (Fin 6) ℤ=>M*ᵥx) hm
   change linearAction w (linearAction v x)=linearAction v (linearAction w x)
-  dsimp only at h
+  dsimp -failIfUnchanged only at h
   rw [←Matrix.mulVec_mulVec,←Matrix.mulVec_mulVec] at h
   rw [hl v x,hl w (linearAction v x),hl w x,hl v (linearAction w x)] at h
   exact h
@@ -70,7 +75,7 @@ private theorem commutator_mem_of_action_commute (K : Type) [Field K]
     rw [linearAction_append,linearAction_append,linearAction_inverseWord,hc,
       mul_assoc,mul_inv_cancel,mul_one]
   have hh := same_action_word_ratio_mem K ((w++v)++inverseWord w) v hlin
-  simpa only [wordUnit_append,wordUnit_inverseWord] using hh
+  simpa only [wordUnit_append,wordUnit_inverseWord] using! hh
 
 def oppositionSimpleRatio (K : Type) [Field K] (a : Fin 4) :
     (Matrix GeckIndex GeckIndex K)ˣ :=
@@ -83,6 +88,6 @@ theorem opposition_simple_commutator_mem_diagonalNormalizer (K : Type) [Field K]
     (opposition_orbit_action_commute a)
   change relativeOpposition K*canonicalWord rawData K (orbitWord a)*(relativeOpposition K)⁻¹*
     (canonicalWord rawData K (orbitWord a))⁻¹∈diagonalNormalizer K
-  simpa only [relativeOpposition,word_eq_canonicalWord] using h
+  simpa only [relativeOpposition,word_eq_canonicalWord] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOppositionSimpleRatio

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedHeightClassLifting
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveHeightNormalForm
-import SymmetricSubgroupAsymptotics.CFSGFiniteFixedFiltration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedHeightClassLifting
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveHeightNormalForm
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFixedFiltration
+
+@[expose] public section
 
 /-! The ENTIRE actual twist-fixed upper E6 group has ORIGINAL fixed-source
 action witnesses. Actual fixed height-class representatives are peeled
 through the finite integral-height filtration. No source faithfulness,
 fixed-point surjectivity premise, or derived-source coverage is asserted. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

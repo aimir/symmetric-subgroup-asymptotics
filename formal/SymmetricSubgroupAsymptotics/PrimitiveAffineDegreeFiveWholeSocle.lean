@@ -30,6 +30,7 @@ pre-`E7` action and no project theorem is assumed.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 open scoped commutatorElement
@@ -64,7 +65,7 @@ theorem degreeFiveLocalLinearRepresentation_injective
     Function.Injective (degreeFiveLocalLinearRepresentation block P).ρ := by
   let C := chart block P
   letI : Fact P.p.Prime := C.primeFact
-  simpa only [degreeFiveLocalLinearRepresentation] using
+  simpa only [degreeFiveLocalLinearRepresentation] using!
     ((P.complementRepresentation_injective
       (primitive block) C (origin block)).comp
         (degreeFiveLocalComplementEquiv block P).symm.injective)
@@ -83,7 +84,7 @@ theorem degreeFiveLocalLinearRepresentation_irreducible
         (primitive block) C (origin block)).ρ :=
     P.complementRepresentation_irreducible
       (primitive block) C (origin block)
-  simpa only [degreeFiveLocalLinearRepresentation] using
+  simpa only [degreeFiveLocalLinearRepresentation] using!
     (representation_irreducible_comp
       (P.complementRepresentation
         (primitive block) C (origin block)).ρ
@@ -108,7 +109,7 @@ theorem degreeFiveLocalLinearRepresentation_apply_localMap
   have hlocal : localMap block P c.1 = localMap block P d := by
     apply Subtype.ext
     simpa only [localMap, MonoidHom.comp_apply,
-      P.complementProjection_complement] using hcq
+      P.complementProjection_complement] using! hcq
   have hclass : QuotientGroup.mk' (localMap block P).ker c.1 =
       QuotientGroup.mk' (localMap block P).ker d := by
     apply QuotientGroup.eq_iff_div_mem.mpr
@@ -174,14 +175,14 @@ private theorem degreeFive_localTranslationChart_finrank_eq_one_early
     (fun v : C₀.V ↦ C₀.equiv.symm (Multiplicative.ofAdd v))
     C₀.equiv.symm.injective
   have hdegree₀ : Nat.card block.Fibre = P.p ^ C₀.d := by
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
       P.degree_eq_prime_pow_finrank C₀.equiv (origin block)
   have hdegree : 5 = P.p ^ C₀.d := hr.symm.trans hdegree₀
   have hd : C₀.d = 1 :=
     (prime_pow_positive_injective (d := C₀.d) (e := 1)
       P.p_prime (by norm_num : Nat.Prime 5) C₀.d_pos (by norm_num)
       (hdegree.symm.trans (by norm_num))).2
-  simpa only [C₀, chart, PrimitiveAffineProfile.ElementaryChart.d] using hd
+  simpa only [C₀, chart, PrimitiveAffineProfile.ElementaryChart.d] using! hd
 
 /-- On the literal affine translation line, a local-complement element
 fixing one nonzero vector is the identity.  This is the precise local fact
@@ -200,12 +201,12 @@ theorem degreeFiveLocalLinear_fixed_nonzero_eq_one
   apply DFunLike.ext
   intro y
   have hdim : Module.finrank (ZMod P.p) (chart block P).V = 1 := by
-    simpa only [localTranslationChart] using
+    simpa only [localTranslationChart] using!
       (degreeFive_localTranslationChart_finrank_eq_one_early block P hr)
   obtain ⟨a, ha⟩ := exists_smul_eq_of_finrank_eq_one hdim hv y
   let ρ := (degreeFiveLocalLinearRepresentation block P).ρ
   have hone : ρ 1 (a • v) = (a • v : (chart block P).V) := by
-    simpa only [one_apply] using
+    simpa only [one_apply] using!
       congrArg (fun f => f (a • v)) (map_one ρ)
   rw [← ha]
   change ρ c (a • v) = ρ 1 (a • v)
@@ -235,7 +236,7 @@ theorem degreeFive_coordinate_conjugation_of_top_fixed
       (localMap block P) (ambientEmbedding block e.1)).mp e.2).1
   have hgRight : (ambientEmbedding block g).right • i = i := by
     simpa only [ambientEmbedding, ActualBlockWreathEmbedding.embedding]
-      using hgi
+      using! hgi
   have hraw :
       PermutationalWreathProduct.Compression.kernelCoordinate
           (ambientEmbedding block) (localMap block P) i
@@ -337,7 +338,7 @@ theorem degreeFive_nonzeroSubrepresentation_coordinate_surjective_support
           PermutationalWreathProduct.Compression.kernelCoordinate
               (ambientEmbedding block) (localMap block P) i e = 1 := by
         apply (localKernelEquiv block P).symm.injective
-        simpa only [coordinate, MonoidHom.comp_apply, map_one] using hzero
+        simpa only [coordinate, MonoidHom.comp_apply, map_one] using! hzero
       exact congrArg Subtype.val hkernel
     have hlocalZero : (ambientEmbedding block e₀.1).left i₀ = 1 := by
       exact (conj_eq_one_iff.mp hraw)
@@ -356,7 +357,7 @@ theorem degreeFive_nonzeroSubrepresentation_coordinate_surjective_support
       (fun z : Multiplicative C.V ↦ z.toAdd.1 i₀) he₀
     have heval' : (0 : (chart block P).V) = v.1 i₀ := by
       simpa only [C, degreeFive_elementaryChart_equiv_coordinate,
-        hcoordinateZero, map_one, toAdd_one] using heval
+        hcoordinateZero, map_one, toAdd_one] using! heval
     exact heval'.symm
 
 /-! ## The actual degree-five translation section
@@ -385,14 +386,14 @@ theorem degreeFive_localTranslationChart_finrank_eq_one
     (fun v : C₀.V ↦ C₀.equiv.symm (Multiplicative.ofAdd v))
     C₀.equiv.symm.injective
   have hdegree₀ : Nat.card block.Fibre = P.p ^ C₀.d := by
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
       P.degree_eq_prime_pow_finrank C₀.equiv (origin block)
   have hdegree : 5 = P.p ^ C₀.d := hr.symm.trans hdegree₀
   have hd : C₀.d = 1 :=
     (prime_pow_positive_injective (d := C₀.d) (e := 1)
       P.p_prime (by norm_num : Nat.Prime 5) C₀.d_pos (by norm_num)
       (hdegree.symm.trans (by norm_num))).2
-  simpa only [C₀, chart, PrimitiveAffineProfile.ElementaryChart.d] using hd
+  simpa only [C₀, chart, PrimitiveAffineProfile.ElementaryChart.d] using! hd
 
 /-- Uniform form of the preceding actual-frame calculation.  Every
 invariant subspace of the correlated translation intersection is generated
@@ -413,7 +414,7 @@ theorem degreeFiveTranslationAmbient_uniform_one
   let C := localTranslationChart block P
   have hindex : 2 ≤ (S.topPointStabilizer i₀).index := by
     rw [S.topPointStabilizer_index i₀]
-    simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have hlocal := hTraceyHalf C.p S.A (S.topPointStabilizer i₀) hindex
     C.V (ActualWreathAffineCapacity.localRepresentation S
       (localMap block P) C i₀)
@@ -423,7 +424,7 @@ theorem degreeFiveTranslationAmbient_uniform_one
     (ActualWreathAffineCapacity.inducedIntertwiner_injective S
       (localMap block P) C i₀)
   have hdim : Module.finrank (ZMod C.p) C.V = 1 := by
-    simpa only [C] using
+    simpa only [C] using!
       degreeFive_localTranslationChart_finrank_eq_one block P hr
   have hslots : (S.topPointStabilizer i₀).index / 2 = 1 := by
     rw [S.topPointStabilizer_index i₀, Fintype.card_eq_nat_card]
@@ -432,7 +433,7 @@ theorem degreeFiveTranslationAmbient_uniform_one
       (S.topPointStabilizer i₀).index / 2 = 1 := by
     rw [hdim, one_mul, hslots]
   rw [htotal] at hambient
-  simpa only [S, C] using hambient
+  simpa only [S, C] using! hambient
 
 /-- Exact cardinality of the compressed local complement. -/
 theorem degreeFive_localQuotient_card_eq_complement
@@ -491,7 +492,7 @@ theorem degreeFive_complementQuotient_coprime_five
   have htop : Nat.card block.Top ∣ (Nat.card block.Points).factorial := by
     have h := Subgroup.card_dvd_of_injective block.Top.subtype
       (show Function.Injective block.Top.subtype from Subtype.val_injective)
-    simpa only [Nat.card_eq_fintype_card, Fintype.card_perm] using h
+    simpa only [Nat.card_eq_fintype_card, Fintype.card_perm] using! h
   have hWcard : Nat.card W =
       Nat.card (LocalQuotient block P) ^ Nat.card block.Points *
         Nat.card block.Top := by
@@ -526,9 +527,9 @@ theorem degreeFive_translationIntersection_ne_bot
     Finite.one_lt_card_iff_nontrivial.mp (by rw [hr]; norm_num)
   intro hE
   have hw : w = 5 * Nat.card block.Points := by
-    simpa only [hr] using width_eq block
+    simpa only [hr] using! width_eq block
   have hwdiv : w ∣ Nat.card (preE7NonPairAction w U) := by
-    simpa only [Nat.card_fin] using
+    simpa only [Nat.card_fin] using!
       (transitive_natCard_dvd_group_natCard
         (B := preE7NonPairAction w U) (X := Fin w) basePoint)
   have hfiveU : 5 ∣ Nat.card (preE7NonPairAction w U) := by
@@ -574,7 +575,7 @@ theorem degreeFive_translationIntersection_isPGroup
     change P.p = 5
     exact degreeFive_profilePrime_eq_five block P hr
   apply IsPGroup.of_card
-  simpa only [hp] using hcard
+  simpa only [hp] using! hcard
 
 /-- One literal normal axis for the degree-five retained interval. -/
 abbrev DegreeFiveLiteralNormalAxis :=
@@ -646,7 +647,7 @@ theorem degreeFiveTranslationPreimage_map_eq
     obtain ⟨e, heE, he⟩ := hH hy
     refine ⟨e, ⟨?_, heE⟩, he⟩
     change QuotientGroup.mk' N.1 e ∈ H
-    simpa only [he] using hy
+    simpa only [he] using! hy
 
 /-- Every normal subgroup carried by the retained translation section is
 normally generated by one element.  The proof stays on the literal block
@@ -686,7 +687,7 @@ theorem degreeFiveTranslationCarried_normalGen_le_one
       initialState, localTranslationChart, elementaryChart,
       ActualWreathAffineCapacity.E,
       PermutationalWreathProduct.Compression.kernelElementaryChart,
-      M, M₀] using hM
+      M, M₀] using! hM
   rw [← degreeFiveTranslationPreimage_map_eq block P N H hH]
   exact (MarkedC4.normalGen_map_le (QuotientGroup.mk' N.1)
     (QuotientGroup.mk'_surjective N.1) L).trans hLgen
@@ -765,7 +766,7 @@ theorem degreeFiveTranslationImage_ne_bot
   have hle : E block P ≤ (QuotientGroup.mk' N.1).ker :=
     (Subgroup.map_eq_bot_iff
       (H := E block P) (f := QuotientGroup.mk' N.1)).mp hbot
-  simpa only [QuotientGroup.ker_mk'] using hle
+  simpa only [QuotientGroup.ker_mk'] using! hle
 
 /-- Passing to a retained quotient cannot enlarge the correlated
 translation section. -/
@@ -870,7 +871,7 @@ theorem degreeFiveTranslationResidual_coprime_five
         degreeFiveTranslationImage block P N) ∣
       Nat.card (preE7NonPairAction w U ⧸ E block P) :=
     Subgroup.card_dvd_of_surjective
-      (degreeFiveTranslationResidualMap block P N)
+      (f := (degreeFiveTranslationResidualMap block P N))
       (degreeFiveTranslationResidualMap_surjective block P N)
   exact Nat.Coprime.of_dvd_right hdiv
     (degreeFive_complementQuotient_coprime_five block P hr hs)
@@ -911,7 +912,7 @@ theorem degreeFive_minimalNormal_isPGroup_five_iff_le_translationImage
       exact hcardOne
     have hker : M ≤ q.ker :=
       (Subgroup.map_eq_bot_iff (H := M) (f := q)).mp hmapBot
-    simpa only [q, QuotientGroup.ker_mk'] using hker
+    simpa only [q, QuotientGroup.ker_mk'] using! hker
   · intro hMV
     exact (degreeFiveTranslationImage_isPGroup block P hr N).to_le hMV
 
@@ -1187,7 +1188,7 @@ theorem degreeFive_translationIntersection_le_topMap_ker
     MonoidHom.mem_ker.mp he
   have hright := congrArg PermutationalWreathProduct.right hcompressed
   simpa only [PermutationalWreathProduct.mapBase_right,
-    PermutationalWreathProduct.one_right] using congrArg Subtype.val hright
+    PermutationalWreathProduct.one_right] using! congrArg Subtype.val hright
 
 /-- The literal base translation coordinate separates the degree-five
 translation intersection after all ambient conjugates are retained.  Both
@@ -1434,7 +1435,7 @@ theorem degreeFive_translationNormalSpace_exists_nonzero_isCompl
   intro hJ
   have hI : I = ⊤ := by
     have htop : I ⊔ J = ⊤ := hIJ.codisjoint.eq_top
-    simpa only [hJ, sup_bot_eq] using htop
+    simpa only [hJ, sup_bot_eq] using! htop
   apply hretained
   intro e he
   let k : q.ker := C.quotientKernelEquiv (C.equiv ⟨e, he⟩)
@@ -1467,7 +1468,7 @@ theorem degreeFive_translationNormalSpace_exists_nonzero_isCompl
   change (k.1 : preE7NonPairAction w U) ∈ N.1 at hkN
   simpa only [k, q,
     ElementaryMinimalNormalChart.quotientKernelEquiv_coe,
-    C.equiv.symm_apply_apply] using hkN
+    C.equiv.symm_apply_apply] using! hkN
 
 /-- A diagonal element of `R=U/E` which fixes a nonzero invariant
 subspace of the actual correlated translation module is trivial.  Maschke
@@ -1496,7 +1497,7 @@ theorem degreeFiveQuotientBlockKernel_eq_one_of_fixes_nonzeroSubrepresentation
     exact hdTop
   have hgTop : block.topMap g = 1 := by
     simpa only [ambientEmbedding, ActualBlockWreathEmbedding.embedding]
-      using congrArg Subtype.val hgRight
+      using! congrArg Subtype.val hgRight
   have hleft : ∀ i : block.Points,
       (quotientEmbedding block P d.1).left i = 1 := by
     intro i
@@ -1533,8 +1534,8 @@ theorem degreeFiveQuotientBlockKernel_eq_one_of_fixes_nonzeroSubrepresentation
   rw [map_one]
   apply PermutationalWreathProduct.ext
   · funext i
-    simpa only [PermutationalWreathProduct.one_left] using hleft i
-  · simpa only [PermutationalWreathProduct.one_right] using hdTop
+    simpa only [PermutationalWreathProduct.one_left] using! hleft i
+  · simpa only [PermutationalWreathProduct.one_right] using! hdTop
 
 /-- Full faithful-section theorem for every retained degree-five axis.
 Maschke realizes the nonzero section `E/(E ∩ N)` as an invariant
@@ -1592,12 +1593,12 @@ theorem degreeFiveFaithfulTranslationSection_of_retained
               block P N k).2 hkN
           let av : C.V := A.ρ (qE b) (C.equiv e).toAdd
           have hconjJ : av ∈ J :=
-            J.apply_mem_toSubmodule (qE b) (by simpa only [heAdd] using hvJ)
+            J.apply_mem_toSubmodule (qE b) (by simpa only [heAdd] using! hvJ)
           have hkJ : (C.equiv k).toAdd ∈ J := by
             have haction := C.quotientRepresentation_apply b e
             have hsub :
                 av - (C.equiv e).toAdd ∈ J :=
-              J.toSubmodule.sub_mem hconjJ (by simpa only [heAdd] using hvJ)
+              J.toSubmodule.sub_mem hconjJ (by simpa only [heAdd] using! hvJ)
             have hkcoord :
                 (C.equiv k).toAdd =
                   av - (C.equiv e).toAdd := by
@@ -1860,7 +1861,7 @@ theorem degreeFiveBlockTop_primeSectionalRank
     PrimeSectionalRankBound p block.Top
       (Nat.card block.Points / p) := by
   intro K
-  simpa only [Fintype.card_eq_nat_card] using
+  simpa only [Fintype.card_eq_nat_card] using!
     (permutation_primeCharacterRank_le p K block.Points)
 
 /-- The retained top is a quotient section of the literal block top, so
@@ -2085,7 +2086,7 @@ theorem degreeFive_top_card_eq_two
       _ = (Nat.card block.Points).factorial := Nat.card_perm
       _ = 2 := by rw [hs]; norm_num
   have hIndex : (MulAction.stabilizer block.Top block.base).index = 2 := by
-    simpa only [hs] using
+    simpa only [hs] using!
       MulAction.index_stabilizer_of_transitive block.Top block.base
   have hMul := (MulAction.stabilizer block.Top block.base).card_mul_index
   rw [hIndex] at hMul
@@ -2110,7 +2111,7 @@ theorem degreeFive_top_card_eq_three_or_six
       _ = (Nat.card block.Points).factorial := Nat.card_perm
       _ = 6 := by rw [hs]; norm_num
   have hIndex : (MulAction.stabilizer block.Top block.base).index = 3 := by
-    simpa only [hs] using
+    simpa only [hs] using!
       MulAction.index_stabilizer_of_transitive block.Top block.base
   have hMul := (MulAction.stabilizer block.Top block.base).card_mul_index
   rw [hIndex] at hMul
@@ -2266,7 +2267,7 @@ theorem degreeFiveRetainedTop_card_dvd_top
       Nat.card (block.Top ⧸ L) :=
     Nat.card_congr (degreeFiveRetainedTopEquiv block P N).toEquiv
   rw [hcard]
-  exact Subgroup.card_dvd_of_surjective (QuotientGroup.mk' L)
+  exact Subgroup.card_dvd_of_surjective (f := (QuotientGroup.mk' L))
     (QuotientGroup.mk'_surjective L)
 
 /-- A subgroup disjoint from the retained block kernel has second derived
@@ -2411,21 +2412,21 @@ theorem degreeFiveOuterMinimal_isPGroup_two_or_three
   have hpTop : C.p ∣ Nat.card block.Top := hpM.trans hMtop
   have finish (p : ℕ) (hp : C.p = p) : IsPGroup p M := by
     apply IsPGroup.of_card
-    simpa only [hp] using hcard
+    simpa only [hp] using! hcard
   rcases hs with hs | hs
   · have htop : Nat.card block.Top = 2 :=
       degreeFive_top_card_eq_two block hs
-    have hp2 : C.p ∣ 2 := by simpa only [htop] using hpTop
+    have hp2 : C.p ∣ 2 := by simpa only [htop] using! hpTop
     have hp : C.p = 2 :=
       ((Nat.dvd_prime Nat.prime_two).mp hp2).resolve_left C.p_prime.ne_one
     exact Or.inl (finish 2 hp)
   · rcases degreeFive_top_card_eq_three_or_six block hs with htop | htop
-    · have hp3 : C.p ∣ 3 := by simpa only [htop] using hpTop
+    · have hp3 : C.p ∣ 3 := by simpa only [htop] using! hpTop
       have hp : C.p = 3 :=
         ((Nat.dvd_prime Nat.prime_three).mp hp3).resolve_left C.p_prime.ne_one
       exact Or.inr (finish 3 hp)
     · have hp6 : C.p ∣ 2 * 3 := by
-        simpa only [show 2 * 3 = 6 by norm_num, htop] using hpTop
+        simpa only [show 2 * 3 = 6 by norm_num, htop] using! hpTop
       rcases C.p_prime.dvd_mul.mp hp6 with hp2 | hp3
       · have hp : C.p = 2 :=
           ((Nat.dvd_prime Nat.prime_two).mp hp2).resolve_left C.p_prime.ne_one
@@ -2468,7 +2469,7 @@ theorem degreeFiveOuterSoclePart_normalGen_le_one
       refine ⟨hfive, ?_⟩
       intro htwo
       apply hM.2.1
-      simpa only [inf_idem] using
+      simpa only [inf_idem] using!
         (isPGroup_inf_eq_bot_of_coprime 2 3 (by norm_num) M M htwo hthree)
   rw [hcomp] at hsplit
   apply hsplit.trans

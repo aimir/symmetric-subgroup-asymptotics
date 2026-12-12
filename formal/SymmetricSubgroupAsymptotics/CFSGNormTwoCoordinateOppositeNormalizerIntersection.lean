@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeParabolicIntersection
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalizerDiagonalFactor
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateOrbitCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeParabolicIntersection
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalizerDiagonalFactor
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateOrbitCardinality
+
+@[expose] public section
 
 /-! The full negative normalizer inside the actual elementary group can
 replace the literal negative Borel in simple-root recovery. Diagonal
@@ -57,7 +61,7 @@ theorem opposition_diagonal_preserving (K : Type) [Field K] (i : Fin r)
     change CFSGNormTwoGeckLatticeDegree.latticeWeight A hs hp b₀ j=
       -CFSGNormTwoGeckLatticeDegree.latticeWeight A hs hp b₀ k at he
     have hh := congrArg (excludedHeight i) he
-    simpa only [height_latticeWeight,map_neg] using hh
+    simpa only [height_latticeWeight,map_neg] using! hh
   have hOi : Supported w(i) (fun z=> -z)
       (↑((oppositionUnit A hs hp b₀ K)⁻¹) : Matrix _ _ K) := by
     rwa [opposition_inverse]

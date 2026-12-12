@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.PrimeRetainedCommutatorHead
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.Algebra.Group.Hom.Instances
-import Mathlib.Algebra.Module.ZMod
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeRetainedCommutatorHead
+public import Mathlib.GroupTheory.Abelianization.Defs
+public import Mathlib.Algebra.Group.Hom.Instances
+public import Mathlib.Algebra.Module.ZMod
+
+@[expose] public section
 
 /-! Every whole-ambient invariant character of the actual derived subgroup
 gives an alternating pairing on the actual abelianization. Its values are
@@ -10,6 +14,7 @@ An elementary abelianization can therefore be given matrix coordinates
 without replacing the retained-character obstruction.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryOriginalMenuEntries
-import SymmetricSubgroupAsymptotics.SchurRepresentation
-import SymmetricSubgroupAsymptotics.FusionWideDirectRow
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryOriginalMenuEntries
+public import SymmetricSubgroupAsymptotics.SchurRepresentation
+public import SymmetricSubgroupAsymptotics.FusionWideDirectRow
+
+@[expose] public section
 
 /-!
 # A direct row on actual accepted binary menu entries
@@ -16,6 +20,7 @@ to physical installation, not consequences of the mass estimate.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical

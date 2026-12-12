@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDimensionOrder
-import SymmetricSubgroupAsymptotics.PrimitiveAffineOrderTailSource
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineDimensionOrder
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineOrderTailSource
+
+@[expose] public section
 
 /-!
 # Dimension-sensitive affine order-tail owners
@@ -13,6 +17,7 @@ dimension.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -59,7 +64,7 @@ def axis
         preE7NonPairAction w U :=
       (QuotientGroup.quotientMulEquivOfEq hN).trans QuotientGroup.quotientBot
     rw [fusionGroupEpimorphism_card_congr (MulEquiv.refl J) e]
-    simpa [tailSlope] using
+    simpa [tailSlope] using!
       (PrimitiveAffineOrderTailSource.epi_le_twoPowerCeiling
         hgen J D.order_le)
   · refine .tail ((2 : ℝ) ^ D.m) (by positivity) ?_
@@ -230,7 +235,7 @@ noncomputable def ceilingDataOfDimension
       (fun v : C.V => C.equiv.symm (Multiplicative.ofAdd v))
       C.equiv.symm.injective
     exact (P.card_le_degree_pow_finrank_succ C.equiv x).trans (by
-      simpa [C, PrimitiveAffineProfile.ElementaryChart.d] using hpow)
+      simpa [C, PrimitiveAffineProfile.ElementaryChart.d] using! hpow)
   slope_window := hslope
   menu_exponent := hmenu
 

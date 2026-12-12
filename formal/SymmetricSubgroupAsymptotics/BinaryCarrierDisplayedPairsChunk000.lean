@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierDisplayedPairPilot
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDisplayedPairPilot
+
+@[expose] public section
 
 /-! Bounded scalar pair-table rows 0, 2, 3, 4, 5, 6. Each declaration
 checks one literal displayed row against its 41 original columns.
 No actual normal-subgroup coverage or physical weighting is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

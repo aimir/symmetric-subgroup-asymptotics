@@ -8,6 +8,7 @@ Primitive, original-block, and global failed-half witnesses are distinct.
 The twelve actual-top and eleven global small-action exclusions are kept.
 No new classification callback or bounded permutation estimate is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -72,15 +73,15 @@ theorem genRank_le_sharpFloor_or_actual_residual
     MarkedC4.genRank J ≤ sharpFloor n ∨ ActualResidual J := by
   letI : MulAction.IsPretransitive J (Fin n) := ht
   letI : Nontrivial (Fin n) := Finite.one_lt_card_iff_nontrivial.mp
-    (by simpa only [Nat.card_fin] using (show 1 < n by omega))
+    (by simpa only [Nat.card_fin] using! (show 1 < n by omega))
   by_cases hp : MulAction.IsPreprimitive J (Fin n)
   · rcases PrimitiveBoundedSharpTitsCompleteCFSGReduction.genRank_le_sharpFloor_or_actual_residual
       hCFSG n hlo hhi J hp with hpaid | haffine | ⟨D,s,⟨e⟩⟩
     · exact Or.inl hpaid
     · obtain ⟨P⟩ := haffine.2
       rcases PrimitiveAffineSixteenEightPointSharpReduction.genRank_le_sharpFloor_or_sporadic_counterexample
-          P hCFSG hp (by simpa only [Nat.card_fin] using haffine.1) with hpaid | hbad
-      · exact Or.inl (by simpa only [Nat.card_fin] using hpaid)
+          P hCFSG hp (by simpa only [Nat.card_fin] using! haffine.1) with hpaid | hbad
+      · exact Or.inl (by simpa only [Nat.card_fin] using! hpaid)
       · obtain ⟨w⟩ := hbad
         let wprime := OriginalAffineBoundedSharpPrimeProductSporadicReduction.refine_global
           (by decide : 8 ≤ 10) w
@@ -88,7 +89,7 @@ theorem genRank_le_sharpFloor_or_actual_residual
         exact Or.inr (Or.inl ⟨haffine.1,hp,⟨P⟩,⟨wcumulative⟩⟩)
     · have hs : n ≤ 10 → ¬GlobalExcluded s := by
         intro hn
-        exact small_action_not_global_excluded D s e (by simpa only [Nat.card_fin] using hn)
+        exact small_action_not_global_excluded D s e (by simpa only [Nat.card_fin] using! hn)
       exact Or.inr (Or.inr (Or.inl ⟨hp,D,s,⟨e⟩,hs⟩))
   · let x₀ : Fin n := ⟨0,by omega⟩
     obtain ⟨block⟩ := originalMinimalBlock_nonempty (A := J) x₀ hp
@@ -106,7 +107,7 @@ theorem genRank_le_sharpFloor_or_actual_residual
       · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl hglobal))))
     | inl D =>
       have hproduct : Nat.card block.Fibre * Nat.card block.Points = n := by
-        simpa only [Nat.card_fin] using block.degree_product
+        simpa only [Nat.card_fin] using! block.degree_product
       have hfibre : Nat.card block.Fibre ≤ 10 := by
         have htwo := block.degrees_ge_two.2
         nlinarith only [hproduct,htwo,hhi]

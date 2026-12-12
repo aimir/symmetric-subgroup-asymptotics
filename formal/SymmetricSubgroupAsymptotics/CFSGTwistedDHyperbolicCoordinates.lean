@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAnisotropicNormForm
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNegativeSpaceCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAnisotropicNormForm
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNegativeSpaceCoordinates
+
+@[expose] public section
 
 /-! Exact positive, negative and anisotropic projections of the SAME
 fixed quadratic space, with quadratic and polar formulas. These retain
 the actual extension coordinate and norm form in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicCoordinates

@@ -1,9 +1,14 @@
-import Mathlib.Order.Cover
-import Mathlib.Algebra.Order.Pi
-import Mathlib.Data.Int.SuccPred
-import Mathlib.LinearAlgebra.StdBasis
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.GroupTheory.Perm.Basic
+module
+
+public import Mathlib.Order.Cover
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.Order.Pi
+public import Mathlib.Data.Int.SuccPred
+public import Mathlib.LinearAlgebra.StdBasis
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.GroupTheory.Perm.Basic
+
+@[expose] public section
 
 /-! A lattice automorphism preserving the nonnegative coordinate cone
 in both directions permutes the original coordinate simple vectors.

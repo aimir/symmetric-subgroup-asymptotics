@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.Sylow
-import Mathlib.Algebra.Group.Subgroup.Pointwise
+module
+
+public import Mathlib.GroupTheory.Sylow
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+
+@[expose] public section
 
 /-! Two actual p-subgroups generating a finite group extend to two actual
 conjugate Sylow subgroups generating the SAME group. Neither original
@@ -19,7 +23,12 @@ theorem exists_conjugate_sylows (U V : Subgroup G) (hU : IsPGroup p U) (hV : IsP
   obtain ⟨g,hg⟩ := MulAction.exists_smul_eq G P Q
   have he : (P : Subgroup G).map (MulAut.conj g).toMonoidHom=(Q : Subgroup G) := by
     have hh := congrArg (fun R : Sylow p G=>(R : Subgroup G)) hg
-    simpa only [Sylow.smul_def,Sylow.pointwise_smul_def,Subgroup.pointwise_smul_def] using hh
+    have hmap : MulDistribMulAction.toMonoidEnd (MulAut G) G (MulAut.conj g) =
+        (MulAut.conj g).toMonoidHom := by
+      ext x
+      rfl
+    simpa only [Sylow.smul_def,Sylow.pointwise_smul_def,Subgroup.pointwise_smul_def,
+      hmap] using hh
   refine ⟨P,g,hUP,?_⟩
   let R := Subgroup.closure ((P : Set G) ∪ (P : Subgroup G).map (MulAut.conj g).toMonoidHom)
   have hUR : U≤R := by

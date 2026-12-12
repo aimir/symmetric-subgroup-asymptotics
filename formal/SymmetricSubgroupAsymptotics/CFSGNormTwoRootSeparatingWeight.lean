@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGFiniteIntegerPositiveSeparator
-import SymmetricSubgroupAsymptotics.CFSGNormTwoRootPairing
-import Mathlib.Data.Fintype.Option
-import Mathlib.Order.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFiniteIntegerPositiveSeparator
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoRootPairing
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Order.Basic
+
+@[expose] public section
 
 /-! An actual positive integer functional separates zero and all roots
 of any finite norm-two coordinate lattice. The induced total order has

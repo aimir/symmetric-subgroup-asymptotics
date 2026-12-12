@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticInitialRootCoverage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticInitialRootCoverage
+
+@[expose] public section
 
 /-! Two explicit actual elementary C generators over every finite field
 of order at least four, in every rank at least two. The proof recovers
 all original simple roots inside their literal generated subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
 

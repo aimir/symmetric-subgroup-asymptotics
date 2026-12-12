@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveCatalogueClassificationAssembly
 without a project-owned RDT reduction input. The literal primitive catalogue
 and affine-source construction remain explicit, unchanged obligations. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
 

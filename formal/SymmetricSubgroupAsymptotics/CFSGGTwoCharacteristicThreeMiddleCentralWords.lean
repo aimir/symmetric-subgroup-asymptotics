@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalHigherCollecting
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalSimpleWeylTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalHigherCollecting
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalSimpleWeylTransport
+
+@[expose] public section
 
 /-! Three literal central-word candidates for the five-coordinate
 ordinary middle complement in characteristic three. Their injectivity
 and signed torus/Weyl actions retain the SAME original Model. The full
 centre identification and small-orbit graph argument remain separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleCentralWords

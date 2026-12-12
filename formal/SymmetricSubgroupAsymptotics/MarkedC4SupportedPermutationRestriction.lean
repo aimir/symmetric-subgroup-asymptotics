@@ -4,6 +4,7 @@ import Mathlib.GroupTheory.Perm.ViaEmbedding
 /-! Literal supported permutation groups are canonically recovered from
 subgroups on their retained physical slots. No counting premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.SupportedPermutationRestriction

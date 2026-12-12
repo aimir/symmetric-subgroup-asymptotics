@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergModelIndex
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergModelIndex
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 /-! Actual original twisted-A least-index lower bounds in every rank at
 least three, from the literal Heisenberg action. Rank two is not silently
 included in this all-rank reindex adapter. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -43,6 +48,6 @@ theorem twistedA_rank_mul_log_order_le_log_leastProperIndex (r : ℕ) (hr : 3 �
   have hreal : (q.order : ℝ) ^ r ≤ (ell : ℝ) := by exact_mod_cast hnat
   have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
     (by positivity : (0 : ℝ) < (q.order : ℝ) ^ r) hreal
-  simpa only [Real.logb_pow] using hh
+  simpa only [Real.logb_pow] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

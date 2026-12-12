@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleRadicalCardinality
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateAllRootParameters
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleRadicalCardinality
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateAllRootParameters
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! The eight actual cube parameters cover the genuine quotient R/Z.
 The previously proved injection, actual radical order, and highest-root

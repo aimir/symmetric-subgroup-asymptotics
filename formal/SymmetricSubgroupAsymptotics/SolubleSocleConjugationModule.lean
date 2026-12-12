@@ -69,7 +69,7 @@ theorem mem_submoduleGroup (S : Submodule ℤ[G] (representation N).asModule) (n
   constructor
   · rintro ⟨m, hm, he⟩
     have hmn : m = n := Subtype.ext he
-    simpa only [hmn] using hm
+    simpa only [hmn] using! hm
   · intro hn
     exact ⟨n, hn, rfl⟩
 

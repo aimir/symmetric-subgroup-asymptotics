@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexGeneralLinearLift
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexShearQuadratic
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveSpace
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexGeneralLinearLift
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexShearQuadratic
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveSpace
+
+@[expose] public section
 
 /-! The SAME-Q positive parabolic factors into its literal paired GL
 lift and an actual original alternating-shear word. Preservation of the
 quadratic form, not only its polar matrix, proves diagonal zero in
 characteristic two. No normality or named group recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -34,7 +39,7 @@ theorem lowerLeft_zero_of_positive_fixed (r : ℕ) (g : (Mat K r)ˣ)
     rw [← hP]
     exact ⟨v, hv, rfl⟩
   have he := hh i
-  simpa only [v, Matrix.mulVec_single_one, Matrix.col_apply] using he
+  simpa only [v, Matrix.mulVec_single_one, Matrix.col_apply] using! he
 
 theorem upperBlock_diagonal_pairing (r : ℕ) (A B D : Matrix (Fin r) (Fin r) K)
     (hQ : ∀ x, splitQ K (Matrix.fromBlocks A B 0 D *ᵥ x) = splitQ K x) :
@@ -49,7 +54,7 @@ theorem upperBlock_diagonal_pairing (r : ℕ) (A B D : Matrix (Fin r) (Fin r) K)
     have h := hpolar (Sum.elim x 0) (Sum.elim 0 y)
     simpa only [Matrix.fromBlocks_mulVec, Sum.elim_comp_inl, Sum.elim_comp_inr,
       Matrix.zero_mulVec, Matrix.mulVec_zero, zero_add, add_zero, polar,
-      leftPart, rightPart, zero_dotProduct, dotProduct_zero, add_zero] using h
+      leftPart, rightPart, zero_dotProduct, dotProduct_zero, add_zero] using! h
   ext i j
   have h := hxy (Pi.single i 1) (Pi.single j 1)
   simp only [Matrix.mulVec_single_one, single_dotProduct,

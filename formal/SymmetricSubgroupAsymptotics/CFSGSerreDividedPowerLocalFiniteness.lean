@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreSimpleRootLocalNilpotence
-import SymmetricSubgroupAsymptotics.CFSGSerreDividedPowers
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreSimpleRootLocalNilpotence
+public import SymmetricSubgroupAsymptotics.CFSGSerreDividedPowers
+
+@[expose] public section
 
 /-! The actual divided-power sequence is eventually zero at each lattice
 vector and at each vector after tensor base change. The cutoff is allowed

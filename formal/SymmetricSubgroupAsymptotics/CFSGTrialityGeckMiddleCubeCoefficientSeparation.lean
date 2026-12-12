@@ -1,14 +1,20 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeLiePairing
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeLiePairing
+
+@[expose] public section
 
 /-! Complementary original root coefficients detect every cube coordinate.
 The proof uses only a single finite-sum selection and integral unit signs;
 there is no 64-entry pairing table or characteristic-dependent eigenvalue
 argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeCoefficientSeparation
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 open CFSGTrialityD4NormTwo CFSGTrialityD4MiddleCube CFSGTrialityD4PositiveRootOrbits
 open CFSGTrialityD4CubeComplement CFSGTrialityGeckDiagramCovariance

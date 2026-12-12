@@ -38,6 +38,7 @@ fixed list; it carries no order, solubility, chief bound or certificate.
 All representative properties are proved in separate modules.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
 namespace SmallAffineCanonicalRepresentatives

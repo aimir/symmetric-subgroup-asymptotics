@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankAxisTransport
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankZeroLastCoordinates
-import SymmetricSubgroupAsymptotics.CFSGSplitQuadraticPoleRootWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankAxisTransport
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankZeroLastCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGSplitQuadraticPoleRootWords
+
+@[expose] public section
 
 /-! Actual relative-root words normalize zero-terminal-pair companions,
 fixing the first positive axis, in every relative rank at least three. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -43,7 +48,7 @@ theorem exists_normalize_fix_first (n : ℕ) (q : CFSG.PrimePower)
     rw [hu]
     have h := scalarBlockHom_action n q g.val v x
       (fun j => (blockVector_val n q v hv j).symm) i
-    simpa only [hg] using h
+    simpa only [hg] using! h
   refine ⟨u, ?_, ?_⟩
   · rw [hu]
     exact CFSGTwistedDAllRankAxisTransport.scalarBlock_basis_action n q g.val

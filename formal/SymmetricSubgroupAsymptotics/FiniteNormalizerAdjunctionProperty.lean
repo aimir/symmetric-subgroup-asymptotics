@@ -5,6 +5,7 @@ invariant subgroup property, including the existence of a larger actual
 binary subgroup. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 

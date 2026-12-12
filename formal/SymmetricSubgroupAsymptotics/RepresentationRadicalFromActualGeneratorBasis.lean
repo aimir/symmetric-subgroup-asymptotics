@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.RepresentationRadicalFromOriginalRows
 radical. This avoids checking the same state displacement separately at
 every source element in a selected finite affine-row packet. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
@@ -28,9 +31,9 @@ theorem representation_radical_eq_of_actual_generators_basis
       apply S.le_of_basis_mem
       intro i
       change L (S.inclusion (Pi.single i 1)) ∈ R.space
-      simpa only [L,LinearMap.sub_apply,LinearMap.id_apply] using hbasis j i
+      simpa only [L,LinearMap.sub_apply,LinearMap.id_apply] using! hbasis j i
     have hm : L v ∈ R.space := hle hv
-    simpa only [L,LinearMap.sub_apply,LinearMap.id_apply] using hm
+    simpa only [L,LinearMap.sub_apply,LinearMap.id_apply] using! hm
   apply representation_radical_eq_of_trivial_quotient_head_cap rho W R.space
     (representation_displacement_mem_of_actual_generators rho W R.space u hgen hu) c hcap
   rw [hW,S.finrank,R.finrank]

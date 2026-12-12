@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSignedOriginalProjection
-import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedSimpleParameters
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedField
-import Mathlib.Algebra.Group.Subgroup.Finite
-import Mathlib.Tactic.Linarith
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSignedOriginalProjection
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedSimpleParameters
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedField
+public import Mathlib.Algebra.Group.Subgroup.Finite
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! Actual signed relative-simple parameter charts in the ORIGINAL
 twisted E6 group. Singleton lines have q elements and paired lines q^2,
@@ -10,6 +14,7 @@ with both assertions proved by injective ORIGINAL homomorphisms. Hence
 no original automorphism can exchange these displayed two kinds of line.
 No claim of intrinsic recognition of the whole line family is made. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalSimpleParameters
@@ -72,7 +77,7 @@ theorem singleton_image_ne_paired_range (q : CFSG.PrimePower)
     (singletonOriginalHom q neg₁ i).range.map f.toMonoidHom≠(pairedOriginalHom q neg₂ j).range := by
   intro he
   have hc := congrArg (fun S : Subgroup (CFSG.Models.TwistedE6 q)=>Nat.card S) he
-  dsimp only at hc
+  dsimp -failIfUnchanged only at hc
   rw [Subgroup.card_map_of_injective f.injective,
     singletonOriginalHom_range_card,pairedOriginalHom_range_card] at hc
   have hq : 2≤q.order := by

@@ -50,7 +50,7 @@ theorem twoGroup_transitive_normalGen_le_quarter_add_two
           (MulAction.stabilizer U D.base) ⊤ le_top
         have hcard : Nat.card D.Points = 2 ^ s.length := by
           simpa only [Subgroup.relIndex_top_right,
-            MulAction.index_stabilizer_of_transitive U D.base] using s.relIndex
+            MulAction.index_stabilizer_of_transitive U D.base] using! s.relIndex
         have hk : 3 ≤ s.length := by
           by_contra he
           have hp := Nat.pow_le_pow_right (by decide : 0 < 2)
@@ -83,13 +83,13 @@ theorem twoGroup_transitive_normalGen_le_quarter_add_two
 theorem twoGroup_degree_sixteen_normalGen_le_six
     (U : Subgroup (Equiv.Perm (Fin 16))) [MulAction.IsPretransitive U (Fin 16)]
     (hU : IsPGroup 2 U) (N : Subgroup U) [N.Normal] : MarkedC4.normalGen N ≤ 6 := by
-  simpa only [Nat.card_fin] using twoGroup_transitive_normalGen_le_quarter_add_two U hU N
+  simpa only [Nat.card_fin] using! twoGroup_transitive_normalGen_le_quarter_add_two U hU N
 
 /-- The degree32 excess-two ceiling is likewise unconditional for every
 actual normal subgroup, without enumerating degree32 groups. -/
 theorem twoGroup_degree_thirtytwo_normalGen_le_ten
     (U : Subgroup (Equiv.Perm (Fin 32))) [MulAction.IsPretransitive U (Fin 32)]
     (hU : IsPGroup 2 U) (N : Subgroup U) [N.Normal] : MarkedC4.normalGen N ≤ 10 := by
-  simpa only [Nat.card_fin] using twoGroup_transitive_normalGen_le_quarter_add_two U hU N
+  simpa only [Nat.card_fin] using! twoGroup_transitive_normalGen_le_quarter_add_two U hU N
 
 end SymmetricSubgroupAsymptotics

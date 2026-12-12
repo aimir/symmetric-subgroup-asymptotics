@@ -8,6 +8,9 @@ new finite matrix equality recovers the ORIGINAL second generator in the
 join of two explicitly binary dihedral subgroups. No model identification,
 whole-group order, ordinary-generation label or extra public premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGJankoTwoDihedralBinaryGoodSylow
 open CFSGReduction CFSGJankoTwoBinaryRecoveryWords
@@ -25,9 +28,9 @@ theorem goodSylowPrime (hCFSG : CFSG.CFSGClassification)
     apply rho_injective
     rw [map_pow,map_one,image_a]
     exact unitA_square
-  have hai : a⁻¹=a := inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using ha)
+  have hai : a⁻¹=a := inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using! ha)
   have hAi : unitA⁻¹=unitA := inv_eq_of_mul_eq_one_right
-    (by simpa only [pow_two] using unitA_square)
+    (by simpa only [pow_two] using! unitA_square)
   have hb : b^3=1 := by
     apply rho_injective
     rw [map_pow,map_one,image_b]
@@ -48,7 +51,7 @@ theorem goodSylowPrime (hCFSG : CFSG.CFSGClassification)
     apply rho_injective
     dsimp [r,t]
     simp only [map_pow,map_mul,map_inv,map_one,image_a,image_b]
-    simpa only [CFSG.Models.commWord,hAi,mul_assoc] using commutator_twelfth
+    simpa only [CFSG.Models.commWord,hAi,mul_assoc] using! commutator_twelfth
   let U : Subgroup G := Subgroup.zpowers a ⊔ Subgroup.zpowers z
   let V : Subgroup G := U.map (MulAut.conj b⁻¹).toMonoidHom
   have hU : IsPGroup 2 U := InvertingBinaryCyclicJoin.involution_rotation_binary a t ha ht hr

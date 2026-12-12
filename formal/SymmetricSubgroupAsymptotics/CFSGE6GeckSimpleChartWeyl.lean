@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedOrbitRootGroups
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSelfRootConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedOrbitRootGroups
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSelfRootConjugation
+
+@[expose] public section
 
 /-! The actual simple folded Weyl representative exchanges each full
 singleton/paired parameter chart with its opposite, with parameter -t.
 Both orthogonal factors are retained, so no bad-characteristic division
 or original-source faithfulness occurs. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

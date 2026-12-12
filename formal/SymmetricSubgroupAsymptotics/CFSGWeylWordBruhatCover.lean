@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Group.Subgroup.Pointwise
-import Mathlib.Tactic.Group
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! A word-indexed Bruhat-cover constructor. The input is the local
 left-simple multiplication rule, not a Coxeter presentation or uniqueness

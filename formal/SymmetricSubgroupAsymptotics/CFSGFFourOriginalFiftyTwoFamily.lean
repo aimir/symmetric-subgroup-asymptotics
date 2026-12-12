@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreDividedPowerPaths
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.Fintype.Prod
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreDividedPowerPaths
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Fintype.Prod
+
+@[expose] public section
 
 /-! A selected 52-vector family in the SAME original F4 integral lattice:
 24 positive divided-power paths, their 24 signed counterparts, and four

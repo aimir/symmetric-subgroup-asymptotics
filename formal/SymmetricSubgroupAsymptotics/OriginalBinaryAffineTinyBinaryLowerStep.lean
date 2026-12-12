@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineThreeComplementInterval
-import SymmetricSubgroupAsymptotics.BinaryGeneralLinearSmallExactMultiplicities
-import SymmetricSubgroupAsymptotics.TinyBinaryLowerCeilingCertificates
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineThreeComplementInterval
+public import SymmetricSubgroupAsymptotics.BinaryGeneralLinearSmallExactMultiplicities
+public import SymmetricSubgroupAsymptotics.TinyBinaryLowerCeilingCertificates
+
+@[expose] public section
 
 /-! The remaining one-dimensional and three-dimensional tiny binary family on the
 literal original action. Its exact same-order coefficients imply the
 ordinary kernel budgets used by the shared scalar certificate. No group
 catalogue or stronger top bound is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineTinyBinaryLowerStep
 open OriginalAffineBlockCharacteristicHead OriginalBinaryAffineExactChooseDivisorCost
@@ -90,7 +95,7 @@ theorem genRank_le_ceiling_of_three_mul_binary (hp : P.p = 2)
       field_simp [(by positivity : (2 : ℝ)^a ≠ 0)] <;> ring
   have htopR : (MarkedC4.genRank block.Top : ℝ) ≤ (traceyPermutationGeneratorCeiling t : ℝ) := by
     exact_mod_cast (show MarkedC4.genRank block.Top ≤ traceyPermutationGeneratorCeiling t by
-      simpa only [t,Fintype.card_eq_nat_card] using htop)
+      simpa only [t,Fintype.card_eq_nat_card] using! htop)
   have hcostNat : MarkedC4.genRank J ≤
       TinyBinaryLowerCeilingCertificates.headCut d a+traceyPermutationGeneratorCeiling (3*2^a) := by
     rw [hhead] at hcost
@@ -102,7 +107,7 @@ theorem genRank_le_ceiling_of_three_mul_binary (hp : P.p = 2)
   have hn : n = 3*2^(a+d) := by
     calc
       n = Nat.card block.Fibre*Nat.card block.Points := by
-        simpa only [Nat.card_fin] using block.degree_product.symm
+        simpa only [Nat.card_fin] using! block.degree_product.symm
       _ = 2^d*(3*2^a) := by
         rw [fibre_card_eq_prime_pow_dimension J block P,hp]
         simp only [d,Fintype.card_eq_nat_card] at hshape ⊢

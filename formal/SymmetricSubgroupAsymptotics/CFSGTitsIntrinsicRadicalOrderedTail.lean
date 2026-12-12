@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGOpposedPeelingFirstTrivialParameters
-import SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicFirstLayer
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveOrderedParameters
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryMiddleGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOpposedPeelingFirstTrivialParameters
+public import SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicFirstLayer
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveOrderedParameters
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryMiddleGenerators
+
+@[expose] public section
 
 /-! The SAME actual strict intersection has a seven-block ordered tail
 cover: its first middle inversion coordinate is exactly one. At the
@@ -9,6 +13,7 @@ binary parameter the first bounded exponent is therefore zero. The
 original derived membership is retained on the WHOLE product; no
 individual remaining block is asserted to lie in the derived group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -60,6 +65,9 @@ private instance fixedFinite (m : ℕ) : Finite (originalModelFixed m) :=
   Finite.of_injective (CFSGReeFFourFixedAmbientHom.fixedAmbientHom m)
     (CFSGReeFFourFixedAmbientHom.fixedAmbientHom_injective m)
 
+local instance fixedMonoid : Monoid (originalModelFixed 0) :=
+  (inferInstance : Group (originalModelFixed 0)).toDivInvMonoid.toMonoid
+
 theorem binary_middle_intersection_power_cover (u : originalModelFixed 0)
     (hu : u∈middlePositiveIntersection 0) :
     ∃a : ∀j : Fin 8,Fin (blockPeriod j),
@@ -82,7 +90,7 @@ theorem binary_middle_intersection_power_cover (u : originalModelFixed 0)
   choose a ha using hp
   have hpow : (fourCycle 0)^(a 0).val=1 := (ha 0).trans hfirst
   have hd : 4∣(a 0).val := by
-    simpa only [fourCycle_order_four] using orderOf_dvd_of_pow_eq_one hpow
+    simpa only [fourCycle_order_four] using! orderOf_dvd_of_pow_eq_one hpow
   have hz : (a 0).val=0 := Nat.eq_zero_of_dvd_of_lt hd (a 0).isLt
   refine ⟨a,he.trans ?_,hz⟩
   apply congrArg (orderedProduct (step 0 true) 8)

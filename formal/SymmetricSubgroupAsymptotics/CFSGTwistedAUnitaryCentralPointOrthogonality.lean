@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralPointAction
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRootLineCommutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralPointAction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRootLineCommutation
+
+@[expose] public section
 
 /-! Original projective automorphisms preserve actual signed-Hermitian
 orthogonality of their central-point labels, because it is exactly the
 intrinsic commutation relation of the corresponding Sylow centres. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

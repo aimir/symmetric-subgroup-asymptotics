@@ -6,6 +6,9 @@ along an embedding and passage through a quotient can only decrease the
 successive indices. Every actual minimal normal subgroup is detected at one
 literal chain step. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -89,7 +92,7 @@ theorem minimalNormal_card_le (D : BoundedNormalChain B G)
   have hle : E ≤ D.layer i := by rw [← hwhole]; exact inf_le_right
   have hzero : D.layer (i+1) ⊓ E = ⊥ := by
     rw [inf_comm]
-    simpa only [hi, Nat.succ_eq_add_one] using hj
+    simpa only [hi, Nat.succ_eq_add_one] using! hj
   have hcard : (D.layer (i+1)).relIndex E = Nat.card E := by
     rw [← Subgroup.inf_relIndex_right, hzero, Subgroup.relIndex_bot_left]
   calc

@@ -12,6 +12,7 @@ doubles its uniform cyclic bound. Row103's local opposite-pair swap and
 ternary shift directly give the same cyclic-orbit/PID bound on twelve points. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveOppositePairNaturalFamily

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalDiagonalFieldAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalDiagonalFieldAction
+
+@[expose] public section
 
 /-! The original projection preserves both scalar characters faithfully.
 Equality of projected torus words is tested on actual original root
 coordinates; injectivity is concluded, rather than assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalTorusScalarFaithful
@@ -17,7 +22,7 @@ theorem scalarPair_eq_of_original_torus_eq (m : ℕ) (hm : 0<m)
     (he : fixedToOriginal m hm (fixedTorus m a b)=fixedToOriginal m hm (fixedTorus m c d)) :
     scalarPair m (a,b)=scalarPair m (c,d) := by
   have houter (x : Field m) : outerAction m hm 1 x=x := by
-    exact congrArg (fun A : AddAut (Field m)=>A x) (map_one (outerRestriction m hm))
+    exact congrArg (fun A : Multiplicative (AddAut (Field m))=>A x) (map_one (outerRestriction m hm))
   have hmiddle (x : CFSGSuzukiUnipotent.unipotentSubgroup m) :
       CFSGSuzukiUnipotent.firstParameter m (middleAction m hm 1 x)=
         CFSGSuzukiUnipotent.firstParameter m x := by

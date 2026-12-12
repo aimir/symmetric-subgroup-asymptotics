@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGRankOneSylowAlignment
-import SymmetricSubgroupAsymptotics.CFSGSuzukiModelGoodSylow
-import SymmetricSubgroupAsymptotics.CFSGSuzukiModelCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGRankOneSylowAlignment
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiModelGoodSylow
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiModelCardinality
+
+@[expose] public section
 
 /-! Sylow and opposite-Sylow alignment inside the pinned original
 Suzuki matrix group. The normalizer equality is in that group, rather
 than in the ambient general linear group with its extra scalars. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Pointwise

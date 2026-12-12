@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGRootParameterAutomorphism
-import SymmetricSubgroupAsymptotics.CFSGCentralKernelPElements
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGRootParameterAutomorphism
+public import SymmetricSubgroupAsymptotics.CFSGCentralKernelPElements
+
+@[expose] public section
 
 /-! A normalized positive parameter-one element forces its opposite
 negative parameter-one element, provided a genuine rank-one intertwiner
 constraint is available. Central p-element separation transports the
 original quotient relation back to the actual source word. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGCentralRootNegativeOneRigidity
@@ -46,21 +51,21 @@ theorem negative_one_fixed
     simp only [w,w0,map_mul,hfX,hFb]
   have hrel0 : pi w0*pi (X (Multiplicative.ofAdd 1))*(pi w0)⁻¹=
       pi (Y (Multiplicative.ofAdd (-1))) := by
-    simpa only [w0,map_mul,map_inv] using congrArg pi hweyl
+    simpa only [w0,map_mul,map_inv] using! congrArg pi hweyl
   have hrel := congrArg f hrel0
   simp only [map_mul,map_inv] at hrel
   rw [←hw,hfX,hFb] at hrel
   have hproj : pi (w*X (Multiplicative.ofAdd 1)*w⁻¹)=pi (Y (Multiplicative.ofAdd b)) := by
-    simpa only [map_mul,map_inv] using hrel
+    simpa only [map_mul,map_inv] using! hrel
   have hx : ∃k:ℕ,(w*X (Multiplicative.ofAdd 1)*w⁻¹)^(p^k)=1 := by
     obtain ⟨k,hk⟩ := hpX (Multiplicative.ofAdd 1)
     refine ⟨k,?_⟩
-    simpa only [map_pow,map_one] using congrArg (MulAut.conj w) hk
+    simpa only [map_pow,map_one] using! congrArg (MulAut.conj w) hk
   have heq := eq_of_p_elements pi P hP hker _ _ hx (hpY (Multiplicative.ofAdd b)) hproj
   have hinter : w*X (Multiplicative.ofAdd 1)=Y (Multiplicative.ofAdd b)*w := by
     have hh := congrArg (fun z:J=>z*w) heq
-    simpa only [mul_assoc,inv_mul_cancel,mul_one] using hh
+    simpa only [mul_assoc,inv_mul_cancel,mul_one] using! hh
   have hb := hconstraint b hb0 hinter
-  simpa only [hb] using hFb
+  simpa only [hb] using! hFb
 
 end SymmetricSubgroupAsymptotics.CFSGCentralRootNegativeOneRigidity

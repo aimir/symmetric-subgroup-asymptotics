@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelRelabel
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelRelabel
+
+@[expose] public section
 
 /-!
 # Comparators through a common factor, central lifts and binary twists
@@ -17,6 +21,7 @@ Three reusable pieces for the small fixed-degree owners.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -170,6 +175,7 @@ theorem two_axes_le_completeQuotientCount {b : ℕ} (J : Subgroup (Equiv.Perm (F
       completeQuotientCount (R := R) J := by
   rw [fusionGroupEpimorphism_card_congr (MulEquiv.refl J) e₁,
     fusionGroupEpimorphism_card_congr (MulEquiv.refl J) e₂]
+  letI : Fintype (Subgroup R) := Fintype.ofFinite _
   unfold completeQuotientCount
   have hpair := Finset.sum_pair (f := fun N : {N : Subgroup R // N.Normal} =>
     Nat.card (GroupEpimorphism J (R ⧸ N.1))) hne

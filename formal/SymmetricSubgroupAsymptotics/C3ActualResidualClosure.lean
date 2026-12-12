@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.C3PhysicalOwnerBranchesWithoutCatalogue
 are removed on the complete physical subgroup, the high term is empty.
 The same direct and low original-complement rows therefore remain. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -92,6 +93,6 @@ theorem c3ActualFinalResidual_physical_frontier
       hChief hWeight hgen hindex published8 h18 b]
     simp
   rw [hz] at hh
-  simpa only [add_zero] using hh
+  simpa only [add_zero] using! hh
 
 end SymmetricSubgroupAsymptotics

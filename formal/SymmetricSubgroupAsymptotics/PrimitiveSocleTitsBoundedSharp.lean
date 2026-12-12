@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.OriginalNonaffineBoundedSharpCFSGReduction
 multiplicity, least index, and primitive degree form. No classification
 callback, ordinary permutation input, or finite catalogue is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleTitsBoundedSharp

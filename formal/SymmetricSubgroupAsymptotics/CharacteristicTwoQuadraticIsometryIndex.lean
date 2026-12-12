@@ -8,6 +8,7 @@ import Lean.Elab.Tactic.Omega
 This bounds the index of the actual quadratic-isometry subgroup of
 GL(V), allowing an arbitrary radical of the quadratic form. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization

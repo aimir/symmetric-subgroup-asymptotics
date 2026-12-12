@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.BinaryAffineExceptionalActualSource
 /-! The actual degree8 residual consumer keeps its original block tower in
 the nonsoluble case and its correlated same-type source in the soluble case. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer
@@ -26,7 +27,7 @@ def degreeEightActualResidualSource
     (hr : Nat.card block.Fibre = 8) : PreE7RankTailSourceOrYonedaTopData w U := by
   letI degreeEightActualResidualSource_nontrivial : Nontrivial block.Fibre :=
     Finite.one_lt_card_iff_nontrivial.mp block.degrees_ge_two.1
-  by_cases hsoluble : IsSolvable (P.complement (origin block))
+  by_cases hsoluble : Group.IsSolvable (P.complement (origin block))
   · exact binaryAffineExceptionalActualSource_of_capacityException block P
       hZmud lit hgen hClifford hTraceyPerm hexception (Or.inl hr) hsoluble
   · exact imprimitiveAffineComponentTransfer hTraceyHalf hTraceyLog

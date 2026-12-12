@@ -1,11 +1,15 @@
-import Mathlib.LinearAlgebra.StdBasis
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.GroupTheory.Subgroup.Center
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Abel
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.LinearAlgebra.StdBasis
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.GroupTheory.Subgroup.Center
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Abel
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Literal Heisenberg coordinates over a commutative ring. The central
 coordinate and vector quotient are actual homomorphisms. This model is

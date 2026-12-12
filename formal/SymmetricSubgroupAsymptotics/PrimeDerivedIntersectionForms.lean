@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PrimeDerivedEvaluationPairing
-import SymmetricSubgroupAsymptotics.FiniteQuotientDerivedIntersection
-import SymmetricSubgroupAsymptotics.LinearJointAnnihilator
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeDerivedEvaluationPairing
+public import SymmetricSubgroupAsymptotics.FiniteQuotientDerivedIntersection
+public import SymmetricSubgroupAsymptotics.LinearJointAnnihilator
+
+@[expose] public section
 
 /-! Original derived characters vanishing on an actual subgroup B constrain
 the original quotient-center directions. In particular, if N is normal in
@@ -9,12 +13,17 @@ entire evaluation image of N. These are characters of G′ vanishing on B,
 not characters of B asserted to extend to N. No splitting, intrinsic
 derived-subgroup invariance, or enumeration of normal subgroups is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 
 namespace SymmetricSubgroupAsymptotics
 
 variable (p : ℕ) [Fact p.Prime] {G : Type*} [Group G]
+
+local instance intersectionDerivedCharacterAddCommGroup :
+    AddCommGroup (primeRelativeCharacters p (commutator G)) :=
+  Submodule.addCommGroup _
 
 /-- Whole-G invariant characters of the original G′ which vanish on B.
 For B≤G′ this is precisely the annihilator of B; the definition also makes
@@ -82,7 +91,8 @@ annihilator constraint, with no choice of lifts or basis. -/
 theorem derivedCharactersVanishingOn_le_center_joint
     (B : Subgroup G) [B.Normal] :
     derivedCharactersVanishingOn p B ≤
-      linearJointAnnihilator (derivedEvaluationBilinearMap p hker)
+      linearJointAnnihilator (k := ZMod p) (L := primeRelativeCharacters p (commutator G))
+        (V := PrimeAbelianization p G) (U := Module.Dual (ZMod p) (PrimeAbelianization p G)) (derivedEvaluationBilinearMap p hker)
         (primeDerivedImage p (quotientCenterPreimage B)) := by
   intro χ hχ v hv
   obtain ⟨x, rfl⟩ :=
@@ -95,7 +105,8 @@ intersection gives a necessary joint-annihilator condition on the same N. -/
 theorem derivedCharactersVanishingOn_le_joint
     (B N : Subgroup G) [N.Normal] (hNB : N ⊓ commutator G ≤ B) :
     derivedCharactersVanishingOn p B ≤
-      linearJointAnnihilator (derivedEvaluationBilinearMap p hker)
+      linearJointAnnihilator (k := ZMod p) (L := primeRelativeCharacters p (commutator G))
+        (V := PrimeAbelianization p G) (U := Module.Dual (ZMod p) (PrimeAbelianization p G)) (derivedEvaluationBilinearMap p hker)
         (primeDerivedImage p N) := by
   intro χ hχ v hv
   obtain ⟨n, rfl⟩ := (mem_primeDerivedImage_iff p N v).mp hv
@@ -137,6 +148,7 @@ theorem primeDerivedImage_eq_bot_iff_le_commutator (N : Subgroup G) :
       exact hN n.2
     exact hn
 
+set_option backward.isDefEq.respectTransparency true in
 /-- Two dimensions of original characters vanishing on the intersection
 force the entire original normal subgroup into G′ when every independent
 pair of actual forms has zero common radical. -/
@@ -151,7 +163,8 @@ theorem derivedCharactersVanishingOn_image_eq_bot_of_two_le
   by_contra hW
   have hle := Submodule.finrank_mono
     (derivedCharactersVanishingOn_le_joint p hker B N hNB)
-  have hone := linearJointAnnihilator_finrank_le_one
+  have hone := linearJointAnnihilator_finrank_le_one (k := ZMod p) (L := primeRelativeCharacters p (commutator G))
+        (V := PrimeAbelianization p G) (U := Module.Dual (ZMod p) (PrimeAbelianization p G))
     (derivedEvaluationBilinearMap p hker) (primeDerivedImage p N) hpair hW
   exact (Nat.not_succ_le_self 1) (htwo.trans (hle.trans hone))
 
@@ -166,6 +179,7 @@ theorem derivedCharactersVanishingOn_normal_le_commutator_of_two_le
   (primeDerivedImage_eq_bot_iff_le_commutator p hker N).mp
     (derivedCharactersVanishingOn_image_eq_bot_of_two_le p hker hpair B N hNB htwo)
 
+set_option backward.isDefEq.respectTransparency true in
 /-- A nonzero vanishing-character parameter constrains the dimension of
 the whole original image by the uniform single-form radical bound. -/
 theorem derivedCharactersVanishingOn_image_finrank_le_of_one_le
@@ -176,7 +190,8 @@ theorem derivedCharactersVanishingOn_image_finrank_le_of_one_le
     (hone : 1 ≤ Module.finrank (ZMod p) (derivedCharactersVanishingOn p B)) :
     Module.finrank (ZMod p) (primeDerivedImage p N) ≤ a := by
   by_contra hW
-  have hzero := linearJointAnnihilator_finrank_eq_zero_of_radical_bounds
+  have hzero := linearJointAnnihilator_finrank_eq_zero_of_radical_bounds (k := ZMod p) (L := primeRelativeCharacters p (commutator G))
+        (V := PrimeAbelianization p G) (U := Module.Dual (ZMod p) (PrimeAbelianization p G))
     (derivedEvaluationBilinearMap p hker) (primeDerivedImage p N) a hsingle
     (lt_of_not_ge hW)
   have hle := Submodule.finrank_mono

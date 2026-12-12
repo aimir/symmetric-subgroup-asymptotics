@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexStarConjugacy
-import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDProjectiveRealization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexStarConjugacy
+public import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDProjectiveRealization
+
+@[expose] public section
 
 /-! The stronger actual type-D index lower bound q^(r-1). The root
 star is an original q^(r-1)-element abelian subgroup with all nonidentity
 members ambient-conjugate. No alternate action or classical-group
 identification is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexStarLower
@@ -44,6 +49,6 @@ theorem typeD_order_power_le_leastProperIndex (r : ℕ) (hr : 4 ≤ r) (q : CFSG
     e.symm.isSimpleGroup
   obtain ⟨H, hH, hi⟩ := (leastProperIndex_of_mulEquiv e ell hell).1
   have hh := CFSGOrthogonalDIndexStarLower.projective_field_power_le_proper_index q.Field s H hH
-  simpa only [q.card_field, show s + 4 - 1 = s + 3 by omega, hi] using hh
+  simpa only [q.card_field, show s + 4 - 1 = s + 3 by omega, hi] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGReduction

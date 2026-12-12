@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.SmallAffineSoluble8Row2Order
-import SymmetricSubgroupAsymptotics.PrimeSelfCentralizingSubnormal
-import Mathlib.GroupTheory.IndexNormal
-import Mathlib.Data.ZMod.QuotientGroup
-import Mathlib.Tactic.NormNum.Prime
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.SmallAffineSoluble8Row2Order
+public import SymmetricSubgroupAsymptotics.PrimeSelfCentralizingSubnormal
+public import Mathlib.GroupTheory.IndexNormal
+public import Mathlib.Data.ZMod.QuotientGroup
+public import Mathlib.Tactic.NormNum.Prime
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! The actual order-twenty-one complement has a literal normal,
 self-centralizing subgroup of order seven. Only its already checked
 twenty-one element word menu is inspected, not its subgroup lattice. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.SmallAffineTwentyOneSelfCentralizingSeven

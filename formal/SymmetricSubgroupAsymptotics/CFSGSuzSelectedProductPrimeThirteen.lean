@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGSuzSelectedProductPrimeThirteenRows
 per step keep every closed arithmetic command small. No resource
 options or whole-matrix/group-order assertions are introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -1519,7 +1520,7 @@ theorem return_thirteen : (wordEnd^13) (vectors 0)=vectors 0 := by
   exact h.trans (show vectors 13=vectors 0 from rfl)
 
 theorem nonreturn_one : wordEnd (vectors 0)≠vectors 0 := by
-  have h : wordEnd (vectors 0)=vectors 1 := by simpa only [pow_one] using pow_initial ⟨1,by decide⟩
+  have h : wordEnd (vectors 0)=vectors 1 := by simpa only [pow_one] using! pow_initial ⟨1,by decide⟩
   have hn : vectors 1 (1 : Fin 64)≠vectors 0 1 := by decide +kernel
   intro he
   exact hn (congrFun (h.symm.trans he) 1)

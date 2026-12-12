@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRadicalFrattiniOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2ProjectiveRadical
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoSylowAlignment
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2ModelGoodSylow
-import SymmetricSubgroupAsymptotics.GoodSylowSelectedRankOrdinaryGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRadicalFrattiniOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2ProjectiveRadical
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoSylowAlignment
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2ModelGoodSylow
+public import SymmetricSubgroupAsymptotics.GoodSylowSelectedRankOrdinaryGenerators
+
+@[expose] public section
 
 /-! The SAME original rank-two projective unitary Sylow is the literal
 Heisenberg radical. Its actual Frattini parameter quotient costs2f;
 selected GoodSylow generation gives an original model head2f+1, with no
 pair, permutation bound or replacement model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoFrattiniOrdinaryHead
 open CFSGTwistedAUnitaryCoordinates CFSGTwistedAUpperUnipotent
@@ -23,7 +28,7 @@ theorem model_genRank_le (q : CFSG.PrimePower) (hq : 3 ≤ q.order) :
       (MulEquiv.subgroupCongr (rankTwoProjectiveSylow_coe q hq).symm)
   have hP : MarkedC4.genRank P ≤ 2*q.exponent := by
     rw [←CoprimeNilpotentProductGenerators.genRank_mulEquiv eP]
-    simpa only [Nat.zero_add,Nat.one_mul] using
+    simpa only [Nat.zero_add,Nat.one_mul] using!
       CFSGUnitaryRadicalFrattiniOrdinaryGenerators.radical_genRank_le q 0
   have hh := GoodSylowSelectedRankOrdinaryGenerators.genRank_le_selected q.prime
     (CFSGReduction.twistedA2_goodSylowPrime q (by omega)) P

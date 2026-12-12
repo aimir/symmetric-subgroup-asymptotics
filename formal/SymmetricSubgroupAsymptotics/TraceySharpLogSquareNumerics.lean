@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.TinyPrimeTopSharpFloorNumerics
 The only numerical input is a real squared budget, so dyadic bounds
 on powers of the original degree can be shared by small consumers. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.TraceySharpLogSquareNumerics
 open TraceySharpHalfDegreeNumerics
 
@@ -26,7 +27,7 @@ theorem le_sharpFloor_of_log_square (n k : ℕ) (hn : 2 ≤ n)
       show 0 ≤ Real.sqrt 3*(n:ℝ) by positivity]
   apply Nat.le_floor
   apply (le_div_iff₀ (show 0 < 2*Real.sqrt (Real.logb 2 n) by positivity)).mpr
-  simpa only [mul_assoc,mul_left_comm,mul_comm] using hnum
+  simpa only [mul_assoc,mul_left_comm,mul_comm] using! hnum
 
 theorem logb_le_half_of_square_le_pow (n b : ℕ) (hn : 0 < n) (hb : n^2 ≤ 2^b) :
     Real.logb 2 (n:ℝ) ≤ (b:ℝ)/2 := by

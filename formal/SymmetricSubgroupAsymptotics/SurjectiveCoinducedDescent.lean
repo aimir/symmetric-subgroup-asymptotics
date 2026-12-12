@@ -44,7 +44,7 @@ def representationDescend (π : G →* Q) (hπ : Function.Surjective π)
   map_one' := by
     rw [← map_one τ]
     apply representation_apply_eq_of_map_eq π τ hτ
-    simpa using Function.rightInverse_surjInv hπ (1 : Q)
+    simpa using! Function.rightInverse_surjInv hπ (1 : Q)
   map_mul' q r := by
     rw [← map_mul τ]
     apply representation_apply_eq_of_map_eq π τ hτ
@@ -110,7 +110,7 @@ theorem coinduced_apply_eq_of_map_eq
   have hρd : ρ d = 1 := MonoidHom.mem_ker.mp (hρ hdβ)
   have hf := f.2 d y
   change f.1 ((x * y⁻¹) * y) = ρ d (f.1 y) at hf
-  simpa [hρd] using hf
+  simpa [hρd] using! hf
 
 /-- Descend one original coinduced function by evaluating it on chosen
 lifts of quotient elements. -/
@@ -240,7 +240,7 @@ def representationDescendHeadEquiv
       obtain ⟨g, rfl⟩ := hπ q
       apply LinearMap.ext
       intro u
-      simpa only [representationDescend_apply] using
+      simpa only [representationDescend_apply] using!
         Representation.IntertwiningMap.isIntertwining τ
           (Representation.trivial k G k) f g u }
   invFun f := {
@@ -251,7 +251,7 @@ def representationDescendHeadEquiv
       have hi := Representation.IntertwiningMap.isIntertwining
         (representationDescend π hπ τ hτ)
         (Representation.trivial k Q k) f (π g) u
-      simpa only [representationDescend_apply] using hi }
+      simpa only [representationDescend_apply] using! hi }
   left_inv _ := by apply Representation.IntertwiningMap.ext; rfl
   right_inv _ := by apply Representation.IntertwiningMap.ext; rfl
   map_add' _ _ := by apply Representation.IntertwiningMap.ext; rfl
@@ -302,7 +302,7 @@ def intertwinerEvaluationImage
     change (φ u).1 ((h : G) * 1) = ρ h ((φ u).1 1) at hf
     simp only [mul_one] at hf
     change (φ (τ (h : G) u)).1 1 = ρ h ((φ u).1 1)
-    simpa only [coinducedIdentityEval, LinearMap.comp_apply, mul_one] using
+    simpa only [coinducedIdentityEval, LinearMap.comp_apply, mul_one] using!
       hi1.trans hf
 
 /-- Every value of the original injected coinduced function lies in its
@@ -402,11 +402,11 @@ theorem evaluationImage_fibreKernel
   have hf := (φ u).2 h 1
   change (φ u).1 ((h : G) * 1) = ρ h ((φ u).1 1) at hf
   have hf' : (φ u).1 (h : G) = ρ h ((φ u).1 1) := by
-    simpa only [mul_one] using hf
+    simpa only [mul_one] using! hf
   have hi1' : (φ u).1 1 = (φ u).1 (h : G) := by
     change (φ (τ (h : G) u)).1 1 = (φ u).1 (1 * (h : G)) at hi1
     rw [hτh] at hi1
-    simpa using hi1
+    simpa using! hi1
   exact hf'.symm.trans hi1'.symm
 
 /-- Canonical descent of an injected coinduced layer.  The fibre is shrunk

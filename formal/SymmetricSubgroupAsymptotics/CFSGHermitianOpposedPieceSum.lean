@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianOpposedSum
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianOpposedSum
+
+@[expose] public section
 
 /-! Remove the actual nonzero cross multiplier between two local
 linear pieces by rescaling only the second piece. The rescaling changes
 no projective ray and yields an exact isometry on the original sum. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

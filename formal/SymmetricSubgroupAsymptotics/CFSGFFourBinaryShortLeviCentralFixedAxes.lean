@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryCentralCoordinateWords
-import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergCharTwoRootRange
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootSubgroupCommute
-import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveRootUnits
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryCentralCoordinateWords
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergCharTwoRootRange
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootSubgroupCommute
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveRootUnits
+
+@[expose] public section
 
 /-! Literal unaffected central axes for the two short positive Levi
 parameters. The other axes are handled by the checked active-pair and
 cancelling-pair identities; no full centre action is assumed here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -30,7 +35,7 @@ private abbrev param (K : Type) [CommRing K] (k : Roots A) (t : K) : U K :=
   selectedRootElement A hd hs hp ho K k t
 private abbrev py (K : Type) [CommRing K] (i : Fin 10) (t : K) : U K :=
   yNegative A hd hs hp ho configuration K i (Multiplicative.ofAdd t)
-private def node : Fin 2 → Fin 4 := ![0,1]
+def node : Fin 2 → Fin 4 := ![0,1]
 private def leftIndex : Fin 2 → Fin 6 := ![0,2]
 private def rightIndex : Fin 2 → Fin 6 := ![5,4]
 private def fixedAxis (second : Bool) (n : Fin 2) : Fin 3 :=

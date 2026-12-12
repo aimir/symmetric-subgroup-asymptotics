@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHalfDecomposition
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHalfDecomposition
+
+@[expose] public section
 
 /-! Exact coordinate weights for opposed-half normalization. Their
 sigma-paired product is the actual similitude multiplier, including the
 anisotropic middle coordinate when present. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
@@ -36,6 +41,6 @@ theorem unitaryHalfWeight_pair (sigma : K ≃+* K) (r : ℕ) (t u : K)
       simp only [unitaryHalfWeight,if_neg hi,if_pos hj,if_pos h1,ht,mul_one]
     · have h1 : ¬2*i.rev.val < r := by omega
       have h2 : ¬r < 2*i.rev.val := by omega
-      simpa only [unitaryHalfWeight,if_neg hi,if_neg hj,if_neg h1,if_neg h2] using hu
+      simpa only [unitaryHalfWeight,if_neg hi,if_neg hj,if_neg h1,if_neg h2] using! hu
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylUnits
-import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixColumnTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylUnits
+public import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixColumnTransport
+
+@[expose] public section
 
 /-! The actual Weyl three-string columns in every coefficient ring.
 They descend through the same integer word, not by reducing a rational

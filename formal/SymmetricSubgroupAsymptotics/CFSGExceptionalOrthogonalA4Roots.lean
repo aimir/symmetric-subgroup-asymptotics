@@ -1,11 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalA4RootPilot
-import Mathlib.Data.Matrix.Cartan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalA4RootPilot
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+@[expose] public section
 
 /-! The displayed nodes 1,3,4,5 form an actual A4 principal chain
 orthogonal to node zero in each pinned E Cartan matrix. Thus all three
 original lattices contain ten explicitly distinct positive roots
 orthogonal to the original zeroth simple root. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

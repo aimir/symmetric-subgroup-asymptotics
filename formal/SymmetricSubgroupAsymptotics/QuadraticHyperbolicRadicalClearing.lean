@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticHyperbolicShear
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticHyperbolicShear
+
+@[expose] public section
 
 /-! A full hyperbolic point radical clears the entire tail of a vector
 whose opposite coordinate is one, at every quadratic norm. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

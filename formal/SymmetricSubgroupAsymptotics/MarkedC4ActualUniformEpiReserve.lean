@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualUniformSourceRank
 All actual suffix source ranks are derived; P(r) does not occur in this
 factor and therefore is never multiplied along the excessive history. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualUniformEpiReserve

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.PrimeIndexCosetStep
-import SymmetricSubgroupAsymptotics.MaximalNormalQuotient
-import Mathlib.GroupTheory.Nilpotent
-import Mathlib.Order.OrderIsoNat
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeIndexCosetStep
+public import SymmetricSubgroupAsymptotics.MaximalNormalQuotient
+public import Mathlib.GroupTheory.Nilpotent
+public import Mathlib.Order.OrderIsoNat
+
+@[expose] public section
 
 /-! Actual saturated subgroup chains in a finite p-group. Every cover
 is normal inside its upper subgroup and has relative index p. The chain

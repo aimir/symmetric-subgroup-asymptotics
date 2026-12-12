@@ -1,15 +1,20 @@
-import SymmetricSubgroupAsymptotics.FieldFunctionalMultiplicationDuality
-import Mathlib.Algebra.Algebra.ZMod
-import Mathlib.Algebra.Module.ZMod
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.FieldTheory.Finiteness
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.FieldFunctionalMultiplicationDuality
+public import Mathlib.Algebra.Algebra.ZMod
+public import Mathlib.Algebra.Module.ZMod
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.FieldTheory.Finiteness
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Rectangular orthogonality for arbitrary base-field subspaces of a field.
 The two subspaces may differ and need not be linear over the extension field.
 A proper third subspace containing their products supplies an annihilating
 functional; multiplication identifies its orthogonality with dual annihilation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -60,7 +65,7 @@ theorem additive_card_mul_le (p : ℕ) [Fact p.Prime] [CharP K p] [Finite K]
     intro he
     apply hC
     apply (AddSubgroup.toZModSubmodule p).injective
-    simpa using he
+    simpa using! he
   let C' : Submodule (ZMod p) K := AddSubgroup.toZModSubmodule p C
   let V' : Submodule (ZMod p) K := AddSubgroup.toZModSubmodule p V
   let W' : Submodule (ZMod p) K := AddSubgroup.toZModSubmodule p W

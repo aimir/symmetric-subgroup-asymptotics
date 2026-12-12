@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightBound
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateExactHeightLayer
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightBound
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateExactHeightLayer
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-! The finite ORIGINAL positive lattice roots are partitioned by their
 actual integer heights. This is not a census of any named exceptional
@@ -24,7 +28,7 @@ def positiveHeightEquiv :
       have hnm : n=m := by
         apply Fin.ext
         have hh := congrArg (fun t : PositiveRoot A=>height t.val.val) he
-        dsimp only at hh
+        dsimp (config := { failIfUnchanged := false }) only at hh
         rw [k.property,l.property] at hh
         omega
       cases hnm

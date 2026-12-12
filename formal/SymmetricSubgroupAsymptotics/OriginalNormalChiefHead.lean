@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.ActualLocalChiefHead
-import SymmetricSubgroupAsymptotics.PermutationChiefWeight
+module
+
+public import SymmetricSubgroupAsymptotics.ActualLocalChiefHead
+public import SymmetricSubgroupAsymptotics.PermutationChiefWeight
+
+@[expose] public section
 
 /-! The relative ternary head of an original normal subgroup is bounded
 by the genuine weight of any chosen chief series of its original ambient
@@ -7,6 +11,7 @@ group. This is the index-one instance of the actual local-chief theorem:
 the evaluation is the original inclusion and the ambient map is identity.
 No primitive estimate or composition-length identification is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -34,7 +39,8 @@ theorem primeRelativeHead_le_actualChiefWeight
     apply Subtype.ext
     have h := hn 1
     change (1 : A) * (n : A) * (1 : A)⁻¹ = 1 at h
-    simpa only [one_mul, inv_one, mul_one] using h
+    simp only [one_mul, inv_one, mul_one] at h
+    exact h
   have h := actualLocalChiefHead_bound N (⊤ : Subgroup A) N.subtype
     (⊤ : Subgroup A).subtype hconj honto hsep c
   rw [Subgroup.index_top, ternaryIndexWidth_one, Nat.cast_one, mul_one] at h

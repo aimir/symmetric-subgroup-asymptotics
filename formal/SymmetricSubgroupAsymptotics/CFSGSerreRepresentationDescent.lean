@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreInvariantKernel
-import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreInvariantKernel
+public import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+
+@[expose] public section
 
 /-! An actual onto divided-power intertwiner gives a representation of the
 original root-generated model on its target. The source action is descended,

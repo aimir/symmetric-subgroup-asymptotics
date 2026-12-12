@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.RepresentationHeadExact
 the SAME binary subspaces. An injective original kernel chart followed
 by its unrelated original quotient map is kept as a two-map section. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryTwistedQuartetActualSectionHead
 open BinaryTwistedQuartetPolynomial (Bit)

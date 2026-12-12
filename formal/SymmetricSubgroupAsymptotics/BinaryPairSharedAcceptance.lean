@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryPairSharedBinding
-import SymmetricSubgroupAsymptotics.BinaryTopNormalRegistry
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairSharedBinding
+public import SymmetricSubgroupAsymptotics.BinaryTopNormalRegistry
+
+@[expose] public section
 
 /-! Independently complete shared axis and top registries install actual
 physical local certificates. The exceptional branch retains the literal
 original normal, which is uniquely recovered when its top image is trivial. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 variable {X H I J ι : Type} [Group H] {w : ℕ}

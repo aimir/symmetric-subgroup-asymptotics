@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyStabilizer
-import Mathlib.GroupTheory.Index
-import Mathlib.Data.Fintype.Perm
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyStabilizer
+public import Mathlib.GroupTheory.Index
+public import Mathlib.Data.Fintype.Perm
+
+@[expose] public section
 
 /-! Bound the index of the pointwise family stabilizer by the actual
 finite family of permitted permutations. Chosen permutations suffice;
 there is no assumed permutation-action homomorphism. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyIndex
 open CFSGSubgroupFamilyStabilizer
@@ -34,7 +39,7 @@ theorem family_index_le_permutations (B : Subgroup (MulAut G)) (S : I → Subgro
         exact y.out.val.symm_apply_apply z
       rw [hi, Subgroup.map_id]
     have heq : (x.out : B ⧸ T) = y.out := QuotientGroup.eq.mpr (by
-      simpa only [mul_inv_rev, inv_inv] using T.inv_mem hT)
+      simpa only [mul_inv_rev, inv_inv] using! T.inv_mem hT)
     exact x.out_eq'.symm.trans (heq.trans y.out_eq')
   rw [Subgroup.index_eq_card]
   exact Nat.card_le_card_of_injective enc hinj

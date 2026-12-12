@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.DihedralEightInjectedNormalGenerators
 /-! A faithful D8 action on four blocks, with a literal regular Klein
 subgroup. All finite checks concern eight group elements and four points. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.DihedralEightRegularKleinBlockModel
@@ -52,7 +55,7 @@ def regular : R →* Q where
 theorem regular_injective : Function.Injective regular := by
   intro r s h
   have he := congrArg (fun q : Q => q • (1 : R)) h
-  simpa only [regular_smul,mul_one] using he
+  simpa only [regular_smul,mul_one] using! he
 
 theorem action_injective : Function.Injective action := by
   intro q h he

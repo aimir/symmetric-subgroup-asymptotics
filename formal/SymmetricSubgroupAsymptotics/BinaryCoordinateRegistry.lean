@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCoordinateSpaces
-import Mathlib.Algebra.Field.ZMod
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCoordinateSpaces
+public import Mathlib.Algebra.Field.ZMod
+
+@[expose] public section
 
 /-! Small basis and orbit witnesses check complete invariant-axis
 registries. Every subgroup inclusion is proved from reversible coordinate

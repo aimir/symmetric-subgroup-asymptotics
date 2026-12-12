@@ -8,6 +8,9 @@ have sizes22,21,20,16,3, totaling82. Equalities below also include harmless
 default words at invalid slots. No permutation value is re-enumerated:
 word23_eval/word24_eval transport all actual seed values from degree22. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTailWordTransport
 open CFSGMathieuTailPermutationExtension

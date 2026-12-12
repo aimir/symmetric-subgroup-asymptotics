@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.ChiefNormalStep
-import SymmetricSubgroupAsymptotics.PrimeRelativeFiltration
+module
+
+public import SymmetricSubgroupAsymptotics.ChiefNormalStep
+public import SymmetricSubgroupAsymptotics.PrimeRelativeFiltration
+
+@[expose] public section
 
 /-! Actual local elementary evaluations and actual vanishing quotient
 layers install the ternary chief-series recurrence. The evidence below

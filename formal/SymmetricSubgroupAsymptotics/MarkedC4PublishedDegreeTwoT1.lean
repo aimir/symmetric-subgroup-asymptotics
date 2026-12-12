@@ -10,6 +10,9 @@ assumed. The actual degree-two residual source remains an explicit project
 obligation. Bounded catalogue correspondences expose ordinary published
 classification data, not source or relative-character conclusions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
 open PrimitiveAffineImprimitiveBlockTransfer

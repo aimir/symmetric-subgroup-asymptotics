@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootCentralizer
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBElementaryGroup
-import SymmetricSubgroupAsymptotics.CFSGQuadraticRootCentralizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootCentralizer
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBElementaryGroup
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticRootCentralizer
+
+@[expose] public section
 
 /-! The actual type-B elementary matrix centre is scalar in odd
 characteristic. Recovery of the genuine linear root retains the

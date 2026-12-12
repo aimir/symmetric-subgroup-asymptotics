@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.BinaryEightPointBlocks
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryEightPointBlocks
+
+@[expose] public section
 
 /-! Arbitrary prime-power block sizes on an original faithful transitive
 p-group action. This specializes to the16,32,64 binary blocks and the9-point
 ternary blocks used by the class-count recurrence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -25,17 +30,17 @@ theorem primePowerPointBlock_nonempty [Fact p.Prime] [Finite A] [Finite Ω]
     (MulAction.stabilizer A ω₀) ⊤ le_top
   have hwhole : Nat.card Ω = p ^ s.length := by
     simpa only [Subgroup.relIndex_top_right,
-      MulAction.index_stabilizer_of_transitive A ω₀] using s.relIndex
+      MulAction.index_stabilizer_of_transitive A ω₀] using! s.relIndex
   have he : e ≤ s.length := by
     by_contra h
     have hpow := Nat.pow_le_pow_right (Fact.out : p.Prime).pos
       (show s.length ≤ e by omega)
-    have hsmall : Nat.card Ω ≤ p ^ e := by simpa only [← hwhole] using hpow
+    have hsmall : Nat.card Ω ≤ p ^ e := by simpa only [← hwhole] using! hpow
     omega
   exact ⟨{
     subgroup := s.subgroup e
     contains := s.le_at e he
-    relative_index := by simpa using s.relIndex_at e he }⟩
+    relative_index := by simpa using! s.relIndex_at e he }⟩
 
 namespace PrimePowerPointBlock
 

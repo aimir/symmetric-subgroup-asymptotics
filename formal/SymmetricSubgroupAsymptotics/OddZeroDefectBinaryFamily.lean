@@ -1,10 +1,14 @@
-import SymmetricSubgroupAsymptotics.NoncriticalBinaryOddSingleton
-import SymmetricSubgroupAsymptotics.OddMarkerPairIntrinsicIncidence
-import SymmetricSubgroupAsymptotics.OddMarkerBinaryErrorTransfer
-import SymmetricSubgroupAsymptotics.OddCriticalOrbitCriterion
-import SymmetricSubgroupAsymptotics.SingletonExtensionOrbits
-import SymmetricSubgroupAsymptotics.PGroupTransitiveDegree
-import SymmetricSubgroupAsymptotics.OddCriticalLiteral
+module
+
+public import SymmetricSubgroupAsymptotics.NoncriticalBinaryOddSingleton
+public import SymmetricSubgroupAsymptotics.OddMarkerPairIntrinsicIncidence
+public import SymmetricSubgroupAsymptotics.OddMarkerBinaryErrorTransfer
+public import SymmetricSubgroupAsymptotics.OddCriticalOrbitCriterion
+public import SymmetricSubgroupAsymptotics.SingletonExtensionOrbits
+public import SymmetricSubgroupAsymptotics.PGroupTransitiveDegree
+public import SymmetricSubgroupAsymptotics.OddCriticalLiteral
+
+@[expose] public section
 
 /-!
 # The complete physical binary zero-defect family in odd degree
@@ -16,6 +20,7 @@ counts therefore add without a presentation multiplicity.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

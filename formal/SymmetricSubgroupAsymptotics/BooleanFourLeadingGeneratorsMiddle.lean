@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.BinaryElementaryPairMonomialWidth
 quadratic layer. This retains their lower polynomial terms; it does not
 replace a kernel vector by its leading monomial. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics

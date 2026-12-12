@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNegativeSimpleRootLine
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCanonicalSimpleRootLine
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootTorusConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNegativeSimpleRootLine
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCanonicalSimpleRootLine
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootTorusConjugation
+
+@[expose] public section
 
 /-! Literal torus elements and lattice-identity Weyl words normalize
 every actual root subgroup, hence both simple-root generated groups.
@@ -55,9 +59,9 @@ theorem rootGroups_normalized_of_root_lines (K : Type) [Field K]
   congr 1
   funext j
   cases neg
-  · simpa only [rootSubgroup_simple_eq_canonical A hd hs hp ho K j] using hg (s₀ j)
+  · simpa only [rootSubgroup_simple_eq_canonical A hd hs hp ho K j] using! hg (s₀ j)
   · simpa only [rootSubgroup_negative_simple_eq_canonical A hd hs hp ho K j]
-      using hg (negativeIndex A hs hp (s₀ j))
+      using! hg (negativeIndex A hs hp (s₀ j))
 
 theorem identity_word_root_line (K : Type) [Field K] (w : List (Fin r))
     (hw : wordLinear A hs hp b₀ s₀ w = 1) (k : Roots A) :

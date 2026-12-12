@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.TernaryFourScalarFullProjection
-import SymmetricSubgroupAsymptotics.TernaryScalarComplementSocles
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryFourScalarFullProjection
+public import SymmetricSubgroupAsymptotics.TernaryScalarComplementSocles
+
+@[expose] public section
 
 /-! The actual diagonal quotient for an independent global sign.
 Summing the four ternary coordinates gives an affine ternary line. Its
@@ -91,7 +95,7 @@ theorem toDiagonal_surjective : Function.Surjective (toDiagonal b) := by
   apply Prod.ext
   · rfl
   · change dihedralCoordinate (∑ i : Fin 4, (Pi.single 0 a : FullVector) i) z = x.2
-    simpa only [Fintype.sum_pi_single'] using haz
+    simpa only [Fintype.sum_pi_single'] using! haz
 
 theorem mem_toDiagonal_ker (g : Model b) :
     g ∈ (toDiagonal b).ker ↔ g.right = 1 ∧ ∑ i, g.left.toAdd i = 0 := by

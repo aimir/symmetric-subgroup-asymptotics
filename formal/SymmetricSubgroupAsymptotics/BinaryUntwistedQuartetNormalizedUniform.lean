@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.AlternatingFourBinaryActualPolynomialUniform
 
 /-! The identity-local-factor companion to the cubic-twisted endpoint. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped MonoidAlgebra
 namespace SymmetricSubgroupAsymptotics.BinaryUntwistedQuartetNormalizedUniform
@@ -64,7 +67,7 @@ theorem uniform {H : Type} [Group H] (rho : Representation Bit H Space)
     dsimp only [w,E,A,T]
     simp only [map_add,map_mul,map_one,map_pow,Representation.asAlgebraHom_single_one]
     rw [hA,hT]
-    simpa only [map_add,map_mul,map_one,map_pow] using literal_operator.symm
+    simpa only [map_add,map_mul,map_one,map_pow] using! literal_operator.symm
   have hu := BinaryUntwistedQuartetPolynomial.witness.uniform sigma w hw
   let inter : Representation.IntertwiningMap rho sigma := {
     toLinearMap := flat.toLinearMap

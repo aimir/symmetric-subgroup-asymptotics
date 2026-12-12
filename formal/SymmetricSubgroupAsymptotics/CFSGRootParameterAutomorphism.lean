@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGRootParameterFieldRecognition
-import SymmetricSubgroupAsymptotics.CFSGAdditiveAutomorphismTransport
-import Mathlib.Algebra.Group.Subgroup.Map
-import Mathlib.Algebra.Group.Subgroup.Ker
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGRootParameterFieldRecognition
+public import SymmetricSubgroupAsymptotics.CFSGAdditiveAutomorphismTransport
+public import Mathlib.Algebra.Group.Subgroup.Map
+public import Mathlib.Algebra.Group.Subgroup.Ker
+
+@[expose] public section
 
 /-! Actual parameter maps induced by a group automorphism stabilizing
 three literal root images. A coefficient-one commutator identity forces
@@ -19,7 +23,7 @@ def parameterAut (u : Multiplicative K →* G) (hu : Function.Injective u)
     (f : MulAut G) (hf : u.range.map f.toMonoidHom = u.range) : K ≃+ K :=
   let e := MonoidHom.ofInjective hu
   let r := (f.subgroupMap u.range).trans (MulEquiv.subgroupCongr hf)
-  multiplicativeAddAutEquiv K ((e.trans r).trans e.symm)
+  (multiplicativeAddAutEquiv K ((e.trans r).trans e.symm)).toAdd
 
 theorem parameterAut_apply (u : Multiplicative K →* G) (hu : Function.Injective u)
     (f : MulAut G) (hf : u.range.map f.toMonoidHom = u.range) (a : K) :

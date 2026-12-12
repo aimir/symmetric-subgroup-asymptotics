@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.Tactic.Group
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Basic
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-!
 # Ordered right transversals along actual subnormal cyclic steps

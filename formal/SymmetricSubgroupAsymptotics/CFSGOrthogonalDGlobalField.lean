@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarSemilinearPiece
-import SymmetricSubgroupAsymptotics.CFSGPolarCommonPlane
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDMaximalOverlapConstancy
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDFieldNormalization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarSemilinearPiece
+public import SymmetricSubgroupAsymptotics.CFSGPolarCommonPlane
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDMaximalOverlapConstancy
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDFieldNormalization
+
+@[expose] public section
 
 /-! ONE global field component for literal split-Q singular point/plane
 bijections of rank at least four. The two actual maximal-space components
@@ -9,6 +13,7 @@ are joined by original codimension-one overlaps. Characteristic two keeps
 quadratic zero throughout; no orthogonal recognition or field-coherence
 input is assumed. Removing the field part gives actual linear pieces. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDGlobalField
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDIndexPositiveSpace

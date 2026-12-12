@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticFirstTorusShortExtraction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticFirstTorusShortExtraction
+
+@[expose] public section
 
 /-! Recovery of every actual first short-root parameter from the same
 two initial elements over finite fields of order at least four. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
 
@@ -42,7 +47,7 @@ theorem all_initialShort_parameters_of_firstTorus (K : Type) [Field K] [Finite K
   have hpow : ∀ k : ℕ, m * ((g⁻¹ : Kˣ) : K) ^ k ∈ B := by
     intro k
     induction k with
-    | zero => simpa only [pow_zero, mul_one] using hM
+    | zero => simpa only [pow_zero, mul_one] using! hM
     | succ k ih =>
       have he : m * ((g⁻¹ : Kˣ) : K) ^ (k + 1) =
           ((g⁻¹ : Kˣ) : K) * (m * ((g⁻¹ : Kˣ) : K) ^ k) := by rw [pow_succ]; ring
@@ -73,13 +78,13 @@ theorem initial_pair_short_and_weyl (K : Type) [Field K] [Finite K]
     intro h
     apply hgn
     have hi := congrArg (fun x : K => x⁻¹) h
-    simpa only [inv_inv, inv_one] using hi
+    simpa only [inv_inv, inv_one] using! hi
   have hm : (1 - (g : K)) * (1 - (g : K)⁻¹) ≠ 0 :=
     mul_ne_zero (sub_ne_zero.mpr (Ne.symm hgn)) (sub_ne_zero.mpr (Ne.symm hgin))
   have hA := all_initialShort_parameters_of_firstTorus K r hr H g hg hT _ hm
     (initial_short_extraction_mem K r hr g H hT hY)
   refine ⟨hA, ?_⟩
   have hw := H.mul_mem (H.inv_mem (hA 1)) hY
-  simpa only [cleanMixedWeyl, inv_mul_cancel_left] using hw
+  simpa only [cleanMixedWeyl, inv_mul_cancel_left] using! hw
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices

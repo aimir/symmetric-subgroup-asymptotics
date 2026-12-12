@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.TernaryHeisenbergThreeGeneratorHom
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryHeisenbergThreeGeneratorHom
+
+@[expose] public section
 
 /-! Three-generator extensionality for the ACTUAL explicit Heisenberg27
 coordinate group. Integer representatives of ZMod3 supply generation;

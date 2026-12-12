@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PrimeEvaluationKernelGenerators
-import SymmetricSubgroupAsymptotics.BinaryGeneratorWords
-import Mathlib.Algebra.Group.End
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeEvaluationKernelGenerators
+public import SymmetricSubgroupAsymptotics.BinaryGeneratorWords
+public import Mathlib.Algebra.Group.End
+
+@[expose] public section
 
 /-! Small original-generator expressions certified to lie in the actual
 derived subgroup. Literal ambient equations transfer to the subgroup

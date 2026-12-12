@@ -4,6 +4,9 @@ import Mathlib.GroupTheory.GroupAction.MultipleTransitivity
 /-! Transitivity and one genuine odd-order local element suffice for
 primitivity on a four-point physical fibre. No new classification input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

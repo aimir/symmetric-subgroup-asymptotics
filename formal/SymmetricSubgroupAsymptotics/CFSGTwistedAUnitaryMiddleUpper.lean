@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleSupport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleSupport
+
+@[expose] public section
 
 /-! The literal middle embedding preserves the actual upper subgroup.
 This provides the honest inductive construction of regular unipotents,

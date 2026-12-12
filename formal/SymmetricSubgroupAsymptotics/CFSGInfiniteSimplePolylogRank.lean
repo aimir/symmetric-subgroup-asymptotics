@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.CFSGInfiniteSylowSimplePolylogRank
 /-! Actual simple ranks for every infinite CFSG family. The only residual
 tags are the literal finite Tits/sporadic menu; no numerical callback occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGInfiniteSimplePolylogRank
 open PrimitiveSocleRawStructure CFSGReduction PrimitiveSimplePolylogRankTools

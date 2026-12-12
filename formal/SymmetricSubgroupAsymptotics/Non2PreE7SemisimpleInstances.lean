@@ -1,10 +1,14 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SemisimpleTemplate
-import SymmetricSubgroupAsymptotics.Non2PreE7Sns2RankTailInstance
-import SymmetricSubgroupAsymptotics.Non2PreE7Sns2ExceptionalCatalogue
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallOrderSemisimple
-import SymmetricSubgroupAsymptotics.Non2PreE7ActualSemisimple
-import SymmetricSubgroupAsymptotics.Non2PreE7SemisimpleSmallQuotient
-import SymmetricSubgroupAsymptotics.Non2PreE7NonsolublePrimitiveAffine
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7SemisimpleTemplate
+public import SymmetricSubgroupAsymptotics.Non2PreE7Sns2RankTailInstance
+public import SymmetricSubgroupAsymptotics.Non2PreE7Sns2ExceptionalCatalogue
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallOrderSemisimple
+public import SymmetricSubgroupAsymptotics.Non2PreE7ActualSemisimple
+public import SymmetricSubgroupAsymptotics.Non2PreE7SemisimpleSmallQuotient
+public import SymmetricSubgroupAsymptotics.Non2PreE7NonsolublePrimitiveAffine
+
+@[expose] public section
 
 /-!
 # The five semisimple-family certificate shapes
@@ -21,6 +25,7 @@ contractive.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.PrimitiveSocleStrictOuterOrdinaryRecurrence
 /-! The ACTUAL local socle quotient has uniformly polylogarithmic order.
 No numerical simple-model callback or order formula is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPrimitiveSocleQuotientFactorLogBudget
 open PrimitiveSocleRawStructure CFSGReduction
@@ -24,7 +27,7 @@ theorem exists_uniform_budget (hCFSG : CFSG.CFSGClassification) :
       (pow_pos (by norm_num : (0 : ℝ)<2) D.factorCount)
       (show (2 : ℝ)^D.factorCount≤Nat.card X by
         exact_mod_cast FiniteModelPrimitiveOrdinaryBudget.two_pow_factorCount_le_degree D)
-    simpa only [Real.logb_pow,Real.logb_self_eq_one (by norm_num : (1 : ℝ)<2),mul_one] using hh
+    simpa only [Real.logb_pow,Real.logb_self_eq_one (by norm_num : (1 : ℝ)<2),mul_one] using! hh
   have hL : 0≤L := hk0.trans hkl
   have hcard := Nat.le_of_dvd
     (mul_pos (pow_pos (Nat.card_pos (α := Outer D.Simple)) D.factorCount)

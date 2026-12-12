@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.FiniteIsotypicCoordinates
 /-! Canonical isotypic components have fully invariant complements, and
 every finite selected collection shares the same generator slots. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics

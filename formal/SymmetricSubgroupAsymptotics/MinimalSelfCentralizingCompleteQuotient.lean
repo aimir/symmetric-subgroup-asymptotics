@@ -16,6 +16,8 @@ epimorphism count onto `G`; no independent maximum is taken.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] Fintype.ofFinite
 noncomputable section
 open scoped BigOperators Classical
 
@@ -77,7 +79,7 @@ theorem completeQuotientWeight_le_quotient_add_epimorphism
         QuotientGroup.quotientBot)
     exact_mod_cast hcard
   have hbelow_card : Nat.card (NormalAxisBelow E) ≤ 1 := by
-    simpa using Nat.card_le_card_of_injective (fun _ ↦ ())
+    simpa using! Nat.card_le_card_of_injective (fun _ ↦ ())
       (fun (N M : NormalAxisBelow E) _ ↦ by
         haveI : N.1.1.Normal := N.1.2
         have hN := normalAxis_eq_bot_of_not_le_minimal_selfCentralizing

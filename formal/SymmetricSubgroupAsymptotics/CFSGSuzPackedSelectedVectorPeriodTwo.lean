@@ -1,13 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzPackedRows00To07
-import SymmetricSubgroupAsymptotics.CFSGSuzPackedRows08To15
-import SymmetricSubgroupAsymptotics.CFSGSuzPackedRows16To23
-import SymmetricSubgroupAsymptotics.CFSGSuzPackedRows24To31
-import SymmetricSubgroupAsymptotics.CFSGSuzPackedRows32To39
-import SymmetricSubgroupAsymptotics.CFSGSuzPackedRows40To47
-import SymmetricSubgroupAsymptotics.CFSGSuzPackedRows48To55
-import SymmetricSubgroupAsymptotics.CFSGSuzPackedRows56To63
-import SymmetricSubgroupAsymptotics.MatrixModelSelectedPointPeriodTwo
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzPackedRows00To07
+public import SymmetricSubgroupAsymptotics.CFSGSuzPackedRows08To15
+public import SymmetricSubgroupAsymptotics.CFSGSuzPackedRows16To23
+public import SymmetricSubgroupAsymptotics.CFSGSuzPackedRows24To31
+public import SymmetricSubgroupAsymptotics.CFSGSuzPackedRows32To39
+public import SymmetricSubgroupAsymptotics.CFSGSuzPackedRows40To47
+public import SymmetricSubgroupAsymptotics.CFSGSuzPackedRows48To55
+public import SymmetricSubgroupAsymptotics.CFSGSuzPackedRows56To63
+public import SymmetricSubgroupAsymptotics.MatrixModelSelectedPointPeriodTwo
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! Full two-step return on ONE basis vector; no full matrix square.
 Generated from one hash-guarded first Suz matrix and its first column only.
@@ -15,6 +19,7 @@ Literal data require the closed kernel bindings and scalar checks below.
 No resource limit is raised. The checked row-zero pilot supplies the shared
 column and row-zero theorem; its source bytes are guarded by the producer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -33,7 +38,7 @@ def firstEnd : Module.End (ZMod 3) V :=
 theorem coordinate_eq_initial (i : Fin 64)
     (h : (a *ᵥ (fun j => a j 0)) i = if i = 0 then 1 else 0) :
     (a *ᵥ (fun j => a j 0)) i = initial i := by
-  simpa only [initial,Pi.single_apply] using h
+  simpa only [initial,Pi.single_apply] using! h
 
 theorem return_coordinate (i : Fin 64) :
     (a *ᵥ (fun j => a j 0)) i = initial i := by
@@ -117,7 +122,9 @@ theorem vector_nonreturn_one : firstEnd initial ≠ initial := by
   change a *ᵥ Pi.single (0 : Fin 64) 1 = initial at h
   rw [Matrix.mulVec_single_one] at h
   have hc : a (0 : Fin 64) 0 = initial 0 := congrFun h 0
-  have hne : a (0 : Fin 64) 0 ≠ initial 0 := by decide +kernel
+  have hne : a (0 : Fin 64) 0 ≠ initial 0 := by
+    simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
+    decide +kernel
   exact hne hc
 
 theorem exists_two_dvd_orderOf (hn : ¬IsMulCommutative Model) :

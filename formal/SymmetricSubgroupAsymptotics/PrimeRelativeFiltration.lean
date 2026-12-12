@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.PrimeLayerVanishing
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeLayerVanishing
+
+@[expose] public section
 
 /-! Aggregate the relative heads along a literal ambient-normal
 filtration. Every section keeps its actual ambient quotient action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics

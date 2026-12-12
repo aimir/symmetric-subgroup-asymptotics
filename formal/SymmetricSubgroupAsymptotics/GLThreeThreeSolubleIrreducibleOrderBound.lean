@@ -31,10 +31,10 @@ theorem card_le_of_normal_thirteen
     (Subgroup.inclusion_injective hle)
   have hn := he.le.trans (hc.trans
     (GLThreeThreeSingerNormalizer.order_thirteen_normalizer_card_le Q hQ))
-  simpa only [Subgroup.normalizer_eq_top,Subgroup.card_top] using hn
+  simpa only [Subgroup.normalizer_eq_top,Subgroup.card_top] using! hn
 
 theorem card_le
-    {G V : Type} [Group G] [Finite G] [IsSolvable G]
+    {G V : Type} [Group G] [Finite G] [Group.IsSolvable G]
     [AddCommGroup V] [Module (ZMod 3) V] [Finite V]
     (rho : Representation (ZMod 3) G V) (hf : Function.Injective rho)
     (hrho : Representation.IsIrreducible rho)
@@ -74,7 +74,7 @@ theorem card_le
 
 theorem card_le_of_prime_eq_three
     {p : ℕ} [Fact p.Prime] (hp : p=3)
-    {G V : Type} [Group G] [Finite G] [IsSolvable G]
+    {G V : Type} [Group G] [Finite G] [Group.IsSolvable G]
     [AddCommGroup V] [Module (ZMod p) V] [Finite V]
     (rho : Representation (ZMod p) G V) (hf : Function.Injective rho)
     (hrho : Representation.IsIrreducible rho)

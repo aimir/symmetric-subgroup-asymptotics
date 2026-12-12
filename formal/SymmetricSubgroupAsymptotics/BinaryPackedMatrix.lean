@@ -1,8 +1,12 @@
-import Mathlib.Data.Nat.Bitwise
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.List.OfFn
+module
+
+public import Mathlib.Data.Nat.Bitwise
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.List.OfFn
+
+@[expose] public section
 
 /-! Compact binary row multiplication with an exact matrix semantics.
 Only the selected finite row width is decoded; no injectivity or bound
@@ -10,6 +14,7 @@ on unused high bits is needed. The arithmetic checker uses literal Nat
 xor, while the theorem below identifies it with genuine ZMod2 matrix
 multiplication. The sole closed pilot is two by two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.BinaryPackedMatrix

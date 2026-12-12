@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingRectangles
-import Mathlib.Data.Finset.Basic
-import Mathlib.Data.Finite.Defs
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.EquivFin
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingRectangles
+public import Mathlib.Data.Finset.Basic
+public import Mathlib.Data.Finite.Defs
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fintype.EquivFin
+
+@[expose] public section
 
 /-! Coordinate-update connectivity makes the direction permutation
 of an actual Hamming automorphism independent of the vertex. This
 proves coherence inside the entire product residue; coherence between
 different original D4 residues remains a separate geometric step. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingEdges
 variable {I : Type*} [DecidableEq I] {D : I → Type*} [∀ i, Nontrivial (D i)]

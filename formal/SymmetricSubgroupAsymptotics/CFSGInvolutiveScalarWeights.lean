@@ -1,10 +1,15 @@
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! The scalar weight z^2/sigma(z) for an involutive field
 automorphism. Its kernel lies in the actual cube roots of unity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -33,7 +38,7 @@ theorem kernel_cube (sigma : K ≃+* K) (h : Function.Involutive sigma)
   apply Units.ext
   change (z : K) ^ 3 = 1
   apply mul_right_cancel₀ (Units.ne_zero z)
-  simpa only [← pow_succ, one_mul] using hh
+  simpa only [← pow_succ, one_mul] using! hh
 
 theorem kernel_card_le_gcd [Finite K] (sigma : K ≃+* K) (h : Function.Involutive sigma) :
     Nat.card (weightHom sigma).ker ≤ (Nat.card K - 1).gcd 3 := by
@@ -44,7 +49,7 @@ theorem kernel_card_le_gcd [Finite K] (sigma : K ≃+* K) (h : Function.Involuti
     have hv : z.val = w.val := congrArg (fun a : (powMonoidHom 3 : Kˣ →* Kˣ).ker => a.val) he
     exact Subtype.ext hv
   have hc := Nat.card_le_card_of_injective f hf
-  simpa only [IsCyclic.card_powMonoidHom_ker, Nat.card_units] using hc
+  simpa only [IsCyclic.card_powMonoidHom_ker, Nat.card_units] using! hc
 
 theorem range_card_mul_gcd_lower [Finite K] (sigma : K ≃+* K)
     (h : Function.Involutive sigma) :

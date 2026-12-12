@@ -12,6 +12,7 @@ on twelve coordinates. The generic conclusion follows from the checked
 polynomial/PID submodule theorem, not just ambient generation. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped MonoidAlgebra BigOperators
 

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.FusionCentralLifts
+module
+
+public import SymmetricSubgroupAsymptotics.FusionCentralLifts
+
+@[expose] public section
 
 /-!
 # The actual central-cut Schur envelope and joint graph moment

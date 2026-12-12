@@ -9,6 +9,9 @@ import SymmetricSubgroupAsymptotics.BinaryHeisenberg3FixedAxis14
 /-! All original invariant axes inside the actual Heisenberg K3 kernel.
 The existing complete fifteen-state registry supplies coverage. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryHeisenberg3AllJointAxes
 open BinaryHeisenbergEightNaturalHeads BinaryHeisenbergCoordinateTemplate

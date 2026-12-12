@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleRadicalQuotient
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortComplementUnique
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOuterParameterChart
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveCardinality
-import SymmetricSubgroupAsymptotics.CFSGDisjointSubgroupProductCard
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleRadicalQuotient
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortComplementUnique
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOuterParameterChart
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveCardinality
+public import SymmetricSubgroupAsymptotics.CFSGDisjointSubgroupProductCard
+
+@[expose] public section
 
 /-! The literal middle radical is the already proved short complement.
 Its exact cardinality follows from the genuine complementary outer
@@ -46,7 +50,7 @@ private theorem factor_card {G : Type*} [Group G] (H P Q : Subgroup G)
     rintro ⟨x, hx⟩
     obtain ⟨p, hPelt, q, hQelt, he⟩ := hfactor x hx
     exact ⟨(⟨p, hPelt⟩, ⟨q, hQelt⟩), Subtype.ext he.symm⟩
-  simpa only [Nat.card_prod] using Nat.card_congr (Equiv.ofBijective f ⟨hinj, hsurj⟩)
+  simpa only [Nat.card_prod] using! Nat.card_congr (Equiv.ofBijective f ⟨hinj, hsurj⟩)
 
 theorem outerGroup_card (K : Type) [Field K] : Nat.card (outerGroup K) = Nat.card K ^ 3 := by
   calc
@@ -67,13 +71,13 @@ theorem middleRadical_card (K : Type) [Field K] [Finite K] :
     have h := CFSGNormTwoCoordinatePositiveCardinality.positive_card A hd hs hp ho K
     change Nat.card (Positive K) = Nat.card K ^
       Nat.card CFSGTrialityD4PositiveRootIndex.Positive at h
-    simpa only [CFSGTrialityD4PositiveRootIndex.positive_card] using h
+    simpa only [CFSGTrialityD4PositiveRootIndex.positive_card] using! h
   rw [hpositive] at hfactor
   rw [middleRadical_eq_shortComplement]
   apply Nat.eq_of_mul_eq_mul_left (pow_pos (Nat.card_pos (α := K)) 3)
   calc
     Nat.card K ^ 3 * Nat.card (shortComplement K) = Nat.card K ^ 12 := by
-      simpa only [mul_comm] using hfactor
+      simpa only [mul_comm] using! hfactor
     _ = Nat.card K ^ 3 * Nat.card K ^ 9 := by rw [← pow_add]
 
 end SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleRadicalCardinality

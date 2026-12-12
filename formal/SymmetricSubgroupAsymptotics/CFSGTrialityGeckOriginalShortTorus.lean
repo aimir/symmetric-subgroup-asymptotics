@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalSignedSemilinear
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMixedTorusConjugation
-import SymmetricSubgroupAsymptotics.CFSGTrialityNormTorusScalars
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalSignedSemilinear
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMixedTorusConjugation
+public import SymmetricSubgroupAsymptotics.CFSGTrialityNormTorusScalars
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Literal short torus words in the SAME original model, their action
 on the middle parameter, and covariance under a proved signed short
@@ -12,6 +16,9 @@ set_option Elab.async false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalShortTorus
+attribute [local instance]
+  CFSGTrialityGeckOriginalSignedSemilinear.originalInv
+  CFSGTrialityGeckOriginalSignedSemilinear.originalDivisionMonoid
 open CFSGTrialityD4NormTwo CFSGTrialityGeckDiagramCovariance
 open CFSGTrialityGeckOriginalSignedSemilinear CFSGTrialityGeckSignedSimpleParameters
 open CFSGTrialityGeckOriginalSimpleParameters CFSGTrialityGeckGeneratedOriginalProjection
@@ -81,7 +88,7 @@ theorem shortTorusElement_middle (q : CFSG.PrimePower)
       ((c:q.Extension 3)*definingFieldAutomorphism q 3 (c:q.Extension 3)*
         definingFieldAutomorphism q 3 (definingFieldAutomorphism q 3 (c:q.Extension 3)))⁻¹*t.val
     ring
-  simpa only [map_mul,map_inv,shortTorusElement,originalMiddleHom,MonoidHom.comp_apply] using
+  simpa only [map_mul,map_inv,shortTorusElement,originalMiddleHom,MonoidHom.comp_apply] using!
     congrArg (generatedToOriginal q) hraw
 
 end SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalShortTorus

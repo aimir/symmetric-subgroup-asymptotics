@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.OriginalNonaffineLargeFibreOrdinaryStep
-import SymmetricSubgroupAsymptotics.PrimitiveSocleSmallDegreeOuterMultiplicity
-import SymmetricSubgroupAsymptotics.NonaffineStrictCosetMinimumRateTail
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalNonaffineLargeFibreOrdinaryStep
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleSmallDegreeOuterMultiplicity
+public import SymmetricSubgroupAsymptotics.NonaffineStrictCosetMinimumRateTail
+
+@[expose] public section
 
 /-! Original nonaffine imprimitive ordinary induction at local degree>=128.
 No root- or pair-generation hypothesis is needed: the SAME actual least
@@ -10,6 +14,7 @@ the original correlated local quotient and actual rounded top ceiling.
 CFSG supplies all alternating/Lie packets internally; exact Tits/sporadic
 factor witnesses remain explicit. This is not a global Tracey proof. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalNonaffineMinimumRateOrdinaryStep
 open PrimitiveSocleRawStructure TraceyStrictlySmallerTransitiveActions
@@ -76,7 +81,7 @@ theorem genRank_le_ceiling_of_actual_packet (i : block.Points)
       change (B : ℝ) ≤ 3+L at hlinear
       exact hone.trans (one_factor_cost_le r t ell hr ht hell2 hellr
         (by omega : r ≤ ell^2) B hB0 hlinear)
-  have hproduct : r*t = n := by simpa only [Nat.card_fin] using block.degree_product
+  have hproduct : r*t = n := by simpa only [Nat.card_fin] using! block.degree_product
   have hproductR : (r : ℝ)*(t : ℝ) = (n : ℝ) := by exact_mod_cast hproduct
   simp only [hproductR] at hreal
   have hh := hreal.trans (Nat.le_ceil ((n : ℝ)/Real.sqrt (Real.logb 2 (n : ℝ))))

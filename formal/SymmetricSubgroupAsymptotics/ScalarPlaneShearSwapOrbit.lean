@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.ScalarPlaneShearOrbit
-import Mathlib.Tactic.FieldSimp
+module
+
+public import SymmetricSubgroupAsymptotics.ScalarPlaneShearOrbit
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-! One literal shear family and an actual primitive axis swap suffice
 for a nonzero plane orbit. Conjugation constructs the opposite shear;
 no named linear-group recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ScalarPlaneShearSwapOrbit

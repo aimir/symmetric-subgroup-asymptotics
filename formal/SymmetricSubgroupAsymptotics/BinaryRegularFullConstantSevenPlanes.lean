@@ -5,6 +5,9 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 contain its constant line belong to seven planes. Only the sixteen
 coordinate vectors of that four-space are used in the finite cover. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxHeartbeats 2000000
 noncomputable section

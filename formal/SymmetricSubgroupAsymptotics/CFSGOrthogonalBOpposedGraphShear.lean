@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBOpposedProjection
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBArbitraryShearMembership
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBOpposedProjection
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBArbitraryShearMembership
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! A literal middle-zero singular graph with identity negative
 projection is carried to the negative space by an actual original
 alternating shear, fixing the whole positive space pointwise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators Matrix
@@ -78,7 +83,7 @@ theorem exists_shear_align (h2 : (2 : K) ≠ 0) (s : ℕ)
       L.range.map (Matrix.mulVecLin (g.val : Mat K (s + 1))) = negativeSubspace K (s + 1) := by
   let A := graphMatrix K (s + 1) L
   obtain ⟨hAt, hAd⟩ := graphMatrix_alternating K h2 (s + 1) L hn hm hs
-  have ht : (-A).transpose = -(-A) := by simpa only [Matrix.transpose_neg] using congrArg Neg.neg hAt
+  have ht : (-A).transpose = -(-A) := by simpa only [Matrix.transpose_neg] using! congrArg Neg.neg hAt
   have hd : ∀ i, (-A) i i = 0 := fun i => by simp [A, hAd i]
   let g : elementaryRootGroup K (s + 1) :=
     ⟨extensionHom K (s + 1) (upper (-A)),

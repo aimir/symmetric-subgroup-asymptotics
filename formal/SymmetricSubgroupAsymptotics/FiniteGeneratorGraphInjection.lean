@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.ProductBlockFrameKernelCoordinates
 The generation premise concerns the original kernel, not a replacement
 component group. No ordinary conjugacy of the two actions is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace FiniteGeneratorGraphCertificate

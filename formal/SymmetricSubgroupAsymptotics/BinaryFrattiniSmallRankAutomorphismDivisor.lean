@@ -7,6 +7,7 @@ its actual automorphism order divides a power of two times168. The
 prime-Frattini action kernel is a two-group and the same action image
 embeds in the genuine binary GL of the original quotient dimension. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -47,7 +48,7 @@ theorem automorphism_card_dvd {N : Type*} [Group N] [Finite N]
     exact DFunLike.congr_fun ha (primeAbelianizationMap 2 N (Additive.ofMul n))
   obtain ⟨a,ha⟩ := IsPGroup.iff_card.mp hk
   have hd : d ≤ 3 := by
-    simpa only [d,W,Subspace.dual_finrank_eq] using hr
+    simpa only [d,W,Subspace.dual_finrank_eq] using! hr
   have himage : Nat.card f.range ∣ 168 :=
     f.range.card_subgroup_dvd_card.trans (binary_GL_card_dvd d hd)
   have hprod : Nat.card f.ker * Nat.card f.range = Nat.card (MulAut N) := by

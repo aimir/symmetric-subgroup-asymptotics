@@ -12,6 +12,7 @@ source directly from the retained pair chart; it is not a catalogue input.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -63,7 +64,7 @@ theorem degreeThreeFourBlock_diagonalPairKernel_card_le_two
     (fun k : C.frame.top.ker ↦ C.frame.bits k 0)
     (degreeThreeFourBlock_diagonalKernelEval_injective
       block P hr hs hcomponent hdiag)
-  simpa only [Nat.card_zmod] using h
+  simpa only [Nat.card_zmod] using! h
 
 /-- The literal signed permutation action has order at most forty-eight in
 the diagonal branch.  The proof multiplies the actual kernel and actual top

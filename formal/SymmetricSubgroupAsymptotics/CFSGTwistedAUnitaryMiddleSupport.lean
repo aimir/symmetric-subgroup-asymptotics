@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalRadicalSupport
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalMiddle
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalRadicalSupport
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalMiddle
+
+@[expose] public section
 
 /-! The actual fixed middle embedding retains displacement support at
 the two embedded natural coordinates. No unipotent-derived claim is

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.SimpleLeastIndexCompositionChart
-import SymmetricSubgroupAsymptotics.TraceyStrictlySmallerTransitiveActions
+module
+
+public import SymmetricSubgroupAsymptotics.SimpleLeastIndexCompositionChart
+public import SymmetricSubgroupAsymptotics.TraceyStrictlySmallerTransitiveActions
+
+@[expose] public section
 
 /-! The ACTUAL least-index coset action of the same finite simple group
 supplies its ordinary rank from strictly-smaller TRANSITIVE induction.
 The same faithful embedding gives factorial order divisibility. Neither
 a global Tracey theorem nor a simple two-generator bound is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.SimpleLeastIndexStrictOrdinaryGenerators

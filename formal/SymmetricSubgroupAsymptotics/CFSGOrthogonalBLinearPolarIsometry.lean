@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBLinearGeometryNormalization
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBZeroMiddleDilation
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBDilationRatioSquare
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSquareDilationRealization
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBMiddleFlipSpecial
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBLinearGeometryNormalization
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBZeroMiddleDilation
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBDilationRatioSquare
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSquareDilationRealization
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBMiddleFlipSpecial
+
+@[expose] public section
 
 /-! Whole-space realization for the SAME original B polar point map.
 Actual field-normalized linear pieces, opposed-space normalization,
@@ -10,6 +14,7 @@ uniform mixed-scalar coherence, the proved square obstruction, and the
 actual zero-middle kernel together yield a literal determinant-one
 isometry. No whole-polar recognition premise remains in this theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBLinearPolarIsometry
 open CFSGOrthogonalBSerreMatrices CFSGOrthogonalBPositiveSubspace

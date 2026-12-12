@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGNormalizerCenterAtomFamilies
-import Mathlib.Algebra.Group.Subgroup.Pointwise
-import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormalizerCenterAtomFamilies
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+public import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! The actual stabilizer of an inner-conjugacy family. Its index is
 exactly the number of automorphism images of that same family. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.CFSGNormalizerCenterAtoms

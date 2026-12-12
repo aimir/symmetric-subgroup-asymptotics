@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalUnitLoweringPaths
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalSeparatingCartan
-import SymmetricSubgroupAsymptotics.CFSGRationalLieWeightCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalUnitLoweringPaths
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalSeparatingCartan
+public import SymmetricSubgroupAsymptotics.CFSGRationalLieWeightCoordinates
+
+@[expose] public section
 
 /-! Actual rational separating-Cartan weights on the original52 source
 vectors and their lowering words. The resulting coordinate crosszero

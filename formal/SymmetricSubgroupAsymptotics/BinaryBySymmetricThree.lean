@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.NonPrimeAbelianSoclePart
-import SymmetricSubgroupAsymptotics.PrimePrimarySocleTypeSharing
-import SymmetricSubgroupAsymptotics.PrimeSectionalCharacterRank
-import SymmetricSubgroupAsymptotics.Non2PreE7NaturalS4Group
-import Mathlib.GroupTheory.Nilpotent
+module
+
+public import SymmetricSubgroupAsymptotics.NonPrimeAbelianSoclePart
+public import SymmetricSubgroupAsymptotics.PrimePrimarySocleTypeSharing
+public import SymmetricSubgroupAsymptotics.PrimeSectionalCharacterRank
+public import SymmetricSubgroupAsymptotics.Non2PreE7NaturalS4Group
+public import Mathlib.GroupTheory.Nilpotent
+
+@[expose] public section
 
 /-!
 # Actual binary extensions of the three-point symmetric group
@@ -15,6 +19,7 @@ generator. These statements retain the displayed homomorphism and kernel.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 
@@ -25,10 +30,10 @@ the original group solvable. Surjectivity is unnecessary for this fact. -/
 theorem isSolvable_of_binary_kernel_symmetricThree
     {Q : Type} [Group Q] [Finite Q]
     (beta : Q →* Equiv.Perm (Fin 3)) (hker : IsPGroup 2 beta.ker) :
-    IsSolvable Q := by
+    Group.IsSolvable Q := by
   letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   letI : Group.IsNilpotent beta.ker := hker.isNilpotent
-  letI : IsSolvable (Equiv.Perm (Fin 3)) :=
+  letI : Group.IsSolvable (Equiv.Perm (Fin 3)) :=
     ⟨⟨2, NaturalS4.derivedSeries_S3_two⟩⟩
   exact solvable_of_ker_le_range beta.ker.subtype beta
     (by rw [Subgroup.range_subtype])
@@ -36,7 +41,7 @@ theorem isSolvable_of_binary_kernel_symmetricThree
 /-- In a solvable ambient group, a minimal normal subgroup is abelian:
 the nonabelian alternative would be both perfect and nontrivial solvable. -/
 theorem minimalNormal_isMulCommutative_of_isSolvable
-    {Q : Type} [Group Q] [Finite Q] [IsSolvable Q]
+    {Q : Type} [Group Q] [Finite Q] [Group.IsSolvable Q]
     (M : Subgroup Q) (hM : IsMinimalNormalSubgroup M) : IsMulCommutative M := by
   letI : M.Normal := hM.1
   letI : Nontrivial M := M.nontrivial_iff_ne_bot.mpr hM.2.1
@@ -46,7 +51,7 @@ theorem minimalNormal_isMulCommutative_of_isSolvable
       by_cases hbot : K = ⊥
       · exact Or.inl hbot
       · exact Or.inr (hM.2.2 K hK hbot hKM)) hnoncomm
-  exact (ne_of_lt (IsSolvable.commutator_lt_top_of_nontrivial M))
+  exact (ne_of_lt (Group.IsSolvable.commutator_lt_top_of_nontrivial M))
     Group.IsPerfect.commutator_eq_top
 
 /-- An intrinsic condition on actual normal quotients, stable under any
@@ -76,7 +81,7 @@ theorem hom_eq_one_of_binary_kernel_symmetricThree
     (hker : IsPGroup 2 beta.ker) (hD : Nat.card D = 3)
     (f : Q →* D) : f = 1 := by
   letI : Finite D := Nat.finite_of_card_ne_zero (by omega)
-  have hDthree : IsPGroup 3 D := IsPGroup.of_card (n := 1) (by simpa using hD)
+  have hDthree : IsPGroup 3 D := IsPGroup.of_card (n := 1) (by simpa using! hD)
   have hkill : beta.ker ≤ f.ker := by
     intro x hx
     obtain ⟨n, hn⟩ := hker ⟨x, hx⟩
@@ -86,7 +91,7 @@ theorem hom_eq_one_of_binary_kernel_symmetricThree
     apply (hDthree.powEquiv
       ((by decide : Nat.Coprime 3 2).pow_right n)).injective
     change f x ^ (2 ^ n) = 1 ^ (2 ^ n)
-    simpa only [one_pow] using hxpow
+    simpa only [one_pow] using! hxpow
   let g : Equiv.Perm (Fin 3) →* D :=
     beta.liftOfSurjective hbeta ⟨f, hkill⟩
   have hg (x : Q) : g (beta x) = f x :=
@@ -144,9 +149,9 @@ theorem nonbinary_minimal_isMulCommutative_of_binary_kernel_symmetricThree
     have hm : (x : Q) ∈ M ⊓ beta.ker := ⟨x.property, hx⟩
     rw [hinf, Subgroup.mem_bot] at hm
     exact Subgroup.mem_bot.mpr (Subtype.ext hm)
-  letI : IsSolvable (Equiv.Perm (Fin 3)) :=
+  letI : Group.IsSolvable (Equiv.Perm (Fin 3)) :=
     ⟨⟨2, NaturalS4.derivedSeries_S3_two⟩⟩
-  letI : IsSolvable M := solvable_of_solvable_injective hf
+  letI : Group.IsSolvable M := solvable_of_solvable_injective hf
   letI : Nontrivial M := M.nontrivial_iff_ne_bot.mpr hM.2.1
   by_contra hnoncomm
   letI : Group.IsPerfect M := nonabelian_minimal_normal_perfect M
@@ -154,13 +159,13 @@ theorem nonbinary_minimal_isMulCommutative_of_binary_kernel_symmetricThree
       by_cases hbot : K = ⊥
       · exact Or.inl hbot
       · exact Or.inr (hM.2.2 K hK hbot hKM)) hnoncomm
-  exact (ne_of_lt (IsSolvable.commutator_lt_top_of_nontrivial M))
+  exact (ne_of_lt (Group.IsSolvable.commutator_lt_top_of_nontrivial M))
     Group.IsPerfect.commutator_eq_top
 
 /-- At most one odd factor in a solvable ambient group's order bounds
 the entire nonbinary socle sum. This passes directly to original quotients. -/
 theorem nonbinarySocle_normalGen_le_one_of_isSolvable_ternaryOddPart
-    {Q : Type} [Group Q] [Finite Q] [IsSolvable Q] {a : ℕ}
+    {Q : Type} [Group Q] [Finite Q] [Group.IsSolvable Q] {a : ℕ}
     (hcard : Nat.card Q ∣ 2 ^ a * 3) :
     MarkedC4.normalGen
       (minimalNormalSoclePart Q (fun M ↦ ¬ IsPGroup 2 M)) ≤ 1 := by
@@ -181,12 +186,12 @@ theorem nonbinarySocle_normalGen_le_one_of_isSolvable_ternaryOddPart
       ((Subgroup.card_subgroup_dvd_card H).trans hcard)
   have hp : IsPGroup 3 H := by
     rcases (Nat.dvd_prime Nat.prime_three).mp hdiv with hone | hthree
-    · exact IsPGroup.of_card (n := 0) (by simpa using hone)
-    · exact IsPGroup.of_card (n := 1) (by simpa using hthree)
+    · exact IsPGroup.of_card (n := 0) (by simpa using! hone)
+    · exact IsPGroup.of_card (n := 1) (by simpa using! hthree)
   have hrank : Module.finrank (ZMod 3) (PrimeCharacters 3 H) ≤ 1 := by
     apply (Nat.pow_le_pow_iff_right (by decide : 1 < 3)).mp
     exact (primeCharacters_pow_finrank_le_card 3 H).trans
-      (by simpa only [pow_one] using Nat.le_of_dvd (by decide : 0 < 3) hdiv)
+      (by simpa only [pow_one] using! Nat.le_of_dvd (by decide : 0 < 3) hdiv)
   exact (MarkedC4.normalGen_normalSubgroup_le_primeCharacterRank 3 H hp).trans hrank
 
 /-- Specialization to a displayed binary-kernel `S₃` map. -/
@@ -196,7 +201,7 @@ theorem nonbinarySocle_normalGen_le_one_of_binary_kernel_symmetricThree
     (hcard : Nat.card Q ∣ 2 ^ a * 3) :
     MarkedC4.normalGen
       (minimalNormalSoclePart Q (fun M ↦ ¬ IsPGroup 2 M)) ≤ 1 := by
-  letI : IsSolvable Q := isSolvable_of_binary_kernel_symmetricThree beta hker
+  letI : Group.IsSolvable Q := isSolvable_of_binary_kernel_symmetricThree beta hker
   exact nonbinarySocle_normalGen_le_one_of_isSolvable_ternaryOddPart hcard
 
 end SymmetricSubgroupAsymptotics

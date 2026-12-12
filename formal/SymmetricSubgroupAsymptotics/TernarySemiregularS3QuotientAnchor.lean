@@ -18,6 +18,7 @@ theorem input is the existing published whole-socle Zmud statement.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -31,7 +32,7 @@ theorem ternaryOddPart_exists_card_eq_of_not_isPGroup_two
   have hthree := ternaryOddPart_three_dvd_card_of_not_isPGroup_two hdiv hQ
   obtain ⟨m, hm⟩ := hthree
   have hmul : 3 * m ∣ 3 * 2 ^ a := by
-    simpa only [hm, Nat.mul_comm] using hdiv
+    simpa only [hm, Nat.mul_comm] using! hdiv
   have hmdiv : m ∣ 2 ^ a :=
     Nat.dvd_of_mul_dvd_mul_left (by decide : 0 < 3) hmul
   obtain ⟨b, hba, hb⟩ := (Nat.dvd_prime_pow Nat.prime_two).mp hmdiv
@@ -52,7 +53,7 @@ theorem ternarySemiregular_s3_nonbinary_quotient_socleGeneratorBound
   have hcentral := ternaryOddPart_nonbinary_quotient_central_finrank_le_four
     hX hcard hfree pi hpi hQ
   have hdiv : Nat.card Q ∣ 2 ^ a * 3 := by
-    simpa only [hcard] using Subgroup.card_dvd_of_surjective pi hpi
+    simpa only [hcard] using! Subgroup.card_dvd_of_surjective (f := pi) hpi
   exact socleNormalGeneratorBound_four_of_original_binary_kernel_symmetricThree
     pi hpi hX beta hbeta hker hcentral hdiv
 
@@ -73,7 +74,7 @@ noncomputable def ternarySemiregular_s3_nonbinary_quotient_anchor
   have hcentral := ternaryOddPart_nonbinary_quotient_central_finrank_le_four
     hX hcard hfree pi hpi hQ
   have hdiv : Nat.card Q ∣ 2 ^ a * 3 := by
-    simpa only [hcard] using Subgroup.card_dvd_of_surjective pi hpi
+    simpa only [hcard] using! Subgroup.card_dvd_of_surjective (f := pi) hpi
   let orderData := ternaryOddPart_exists_card_eq_of_not_isPGroup_two hdiv hQ
   exact ordinaryRelativeAnchor_of_original_binary_kernel_symmetricThree
     hZmud pi hpi hX beta hbeta hker hcentral orderData.choose_spec.2

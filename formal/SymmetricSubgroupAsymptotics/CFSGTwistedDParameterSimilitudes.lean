@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDLinearParameters
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeNormScaling
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDLinearParameters
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeNormScaling
+
+@[expose] public section
 
 /-! Linear parameter changes on the actual nonsplit quadratic space.
 The anisotropic extension coordinate is retained. In particular every
 nonzero fixed-field dilation of the negative half extends by a literal
 norm lift to a similitude, including in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDParameterSimilitudes

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGCommutatorParameterRange
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCommutatorParameterRange
+
+@[expose] public section
 
 /-! A coefficient-unit mixed commutator determines the opposite-root
 parameter. This elementary group lemma will be applied to actual Weyl

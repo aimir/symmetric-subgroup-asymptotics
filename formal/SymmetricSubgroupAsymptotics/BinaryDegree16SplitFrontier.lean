@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.BinaryPairEightPhysicalReduction
-import SymmetricSubgroupAsymptotics.BinaryPairFrameTransport
-import SymmetricSubgroupAsymptotics.BinaryOrderPrunedCoverage
-import SymmetricSubgroupAsymptotics.BinaryOrderSevenCharacterFusion
-import SymmetricSubgroupAsymptotics.BinarySevenCharacterInstalled
-import SymmetricSubgroupAsymptotics.OriginalCentralCutFusion
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairEightPhysicalReduction
+public import SymmetricSubgroupAsymptotics.BinaryPairFrameTransport
+public import SymmetricSubgroupAsymptotics.BinaryOrderPrunedCoverage
+public import SymmetricSubgroupAsymptotics.BinaryOrderSevenCharacterFusion
+public import SymmetricSubgroupAsymptotics.BinarySevenCharacterInstalled
+public import SymmetricSubgroupAsymptotics.OriginalCentralCutFusion
+
+@[expose] public section
 
 /-!
 # The exact degree-sixteen split frontier
@@ -19,6 +23,7 @@ degree sixteen.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -138,7 +143,7 @@ theorem axis_frontier (U : Subgroup (Equiv.Perm (Fin 16)))
         (a := 7) horder.2 (by decide)
     exact Or.inl (Or.inr ⟨.inl C⟩)
   · let C : BinarySevenCharacterCriterion (U⧸N) 16 := by
-      simpa only [Nat.card_fin] using hcharacter.some
+      simpa only [Nat.card_fin] using! hcharacter.some
     exact Or.inl (Or.inr ⟨.inr C⟩)
   · obtain ⟨htop,_,htarget,_,_,hsource⟩ :=
       F.eight_rank_two_original_orders N hU hI hres
@@ -152,7 +157,7 @@ theorem axis_frontier (U : Subgroup (Equiv.Perm (Fin 16)))
     by_cases hp : ∃ h,
         F.rankTwoTranslationParity N hU hI hres hlarge h≠0
     · let C : BinarySevenCharacterCriterion (U⧸N) 16 := by
-        simpa only [Nat.card_fin] using
+        simpa only [Nat.card_fin] using!
           F.rankTwoNonzeroParitySevenCriterion N hU hI hres hlarge hp
       exact Or.inl (Or.inr ⟨.inr C⟩)
     · have hzero : ∀ h,

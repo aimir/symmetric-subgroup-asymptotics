@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.C3HighNestedCarrier
-import SymmetricSubgroupAsymptotics.C3PhysicalOwnerBranches
-import SymmetricSubgroupAsymptotics.Non2TransitiveActionClasses
-import SymmetricSubgroupAsymptotics.PrimeLayerVanishing
+module
+
+public import SymmetricSubgroupAsymptotics.C3HighNestedCarrier
+public import SymmetricSubgroupAsymptotics.C3PhysicalOwnerBranches
+public import SymmetricSubgroupAsymptotics.Non2TransitiveActionClasses
+public import SymmetricSubgroupAsymptotics.PrimeLayerVanishing
+
+@[expose] public section
 
 /-!
 # Sending the high-C3 physical owner into the non-2 fusion menu
@@ -15,6 +19,7 @@ outer regular-C3 block and every correlation with the untouched points.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

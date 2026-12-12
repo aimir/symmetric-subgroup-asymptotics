@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGClassificationTransport
-import SymmetricSubgroupAsymptotics.CFSGSporadicGeneration
-import SymmetricSubgroupAsymptotics.CFSGAlternatingGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGClassificationTransport
+public import SymmetricSubgroupAsymptotics.CFSGSporadicGeneration
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingGeneration
+
+@[expose] public section
 
 /-!
 # The exact remaining concrete cases for simple two-generation
@@ -12,6 +16,7 @@ preserves the exact public finite-simple two-generation conclusion. It does not
 assert that its remaining model cases have already been proved.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

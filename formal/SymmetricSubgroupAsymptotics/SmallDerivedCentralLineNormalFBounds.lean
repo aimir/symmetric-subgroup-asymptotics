@@ -5,6 +5,9 @@ denominators in a nonabelian quotient. Thus three small centre calculations
 can cover an entire original normal lattice. No enumeration of that lattice
 or assertion about the original central-derived intersection is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SmallDerivedCentralLineNormalFBounds
 open MarkedC4.ActualNormalFMarkedPeel MarkedC4.RDTNormalFInterface
@@ -76,14 +79,14 @@ theorem five_quarters_packet
       Real.logb 2 (n : ℝ) ≤ k := by
     apply (Real.logb_le_iff_le_rpow (by norm_num : (1 : ℝ) < 2)
       (by exact_mod_cast hn)).mpr
-    simpa only [Real.rpow_natCast, Nat.cast_pow, Nat.cast_ofNat] using
+    simpa only [Real.rpow_natCast, Nat.cast_pow, Nat.cast_ofNat] using!
       (show (n : ℝ) ≤ (2 ^ k : ℕ) by exact_mod_cast hk)
   have hdlog : commutatorLog (⊤ : Subgroup (G ⧸ N)) ≤ 2 := by
     change Real.logb 2 (Nat.card (commutator (G ⧸ N)) : ℝ) ≤ 2
-    simpa only [Nat.cast_ofNat] using hlog _ 2 Nat.card_pos (by simpa using hd)
+    simpa only [Nat.cast_ofNat] using! hlog _ 2 Nat.card_pos (by simpa using! hd)
   have hzlog : centralLog (⊤ : Subgroup (G ⧸ N)) ≤ 4 := by
     simpa only [centralLog, targetCentralizer, Subgroup.coe_top,
-      Subgroup.centralizer_univ] using hlog _ 4 Nat.card_pos (by simpa using hz)
+      Subgroup.centralizer_univ, Nat.cast_ofNat] using! hlog _ 4 Nat.card_pos (by simpa using! hz)
   exact ⟨⊤, inferInstance, by linarith, hzlog⟩
 
 end SymmetricSubgroupAsymptotics.SmallDerivedCentralLineNormalFBounds

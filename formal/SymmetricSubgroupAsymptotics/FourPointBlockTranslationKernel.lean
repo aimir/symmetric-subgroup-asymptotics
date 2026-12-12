@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.FourPointBlockAffineCoordinates
-import SymmetricSubgroupAsymptotics.OriginalKernelModuleCoordinateEmbedding
-import SymmetricSubgroupAsymptotics.OriginalKernelElementaryChart
+module
+
+public import SymmetricSubgroupAsymptotics.FourPointBlockAffineCoordinates
+public import SymmetricSubgroupAsymptotics.OriginalKernelModuleCoordinateEmbedding
+public import SymmetricSubgroupAsymptotics.OriginalKernelElementaryChart
+
+@[expose] public section
 
 /-! The actual four-point block translation kernel is an elementary
 binary group with its literal linear-image action. This constructs its
 module and injective coordinates; no splitting or kernel-module premise
 is supplied by the caller. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.FourPointBlockTranslationKernel

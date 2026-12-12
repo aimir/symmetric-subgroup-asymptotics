@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPairedDescentPrefixes
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedWordClassification
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLatticeWord
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPairedDescentPrefixes
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedWordClassification
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLatticeWord
+
+@[expose] public section
 
 /-! The two paired descent words are involutions on the literal E6
 lattice, and reversing their relative letters preserves that action.
 Consequently the reversed-letter action condition survives a descent
 step, without requiring an intermediate group cell to be fixed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix

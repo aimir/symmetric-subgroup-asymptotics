@@ -7,6 +7,7 @@ uniformly in rank and in characteristic. -/
 set_option autoImplicit false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUniformBlockLie
+attribute [local instance 100] LieRing.ofAssociativeRing
 open CFSGSymplecticSerreMatrices CFSGSymplecticUniformBlockCoordinates
 variable (R : Type*) [CommRing R] (r : ℕ)
 

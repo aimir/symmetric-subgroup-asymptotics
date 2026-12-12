@@ -9,6 +9,7 @@ determinants form the subgroup of nth powers of the finite field's units.
 No conjugacy normal form or classification assumption is used.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SpecialLinearConjugacyFibre
@@ -111,7 +112,7 @@ theorem class_fibre_card_le_gcd [Finite K] (A:Matrix.SpecialLinearGroup I K) :
       ConjClasses.map E.symm.toMonoidHom (ConjClasses.map E.toMonoidHom d.val) at hh
     rw [←hg,←hh'] at hh ⊢
     change ConjClasses.mk (E.symm (E g))=ConjClasses.mk (E.symm (E h)) at hh
-    simpa only [E.symm_apply_apply] using hh
+    simpa only [E.symm_apply_apply] using! hh
   exact (Nat.card_le_card_of_injective embed hinj).trans
     ((NormalSubgroupConjugacyFibre.fibre_card_le_join_centralizer_index
       (specialLinearKernel K I) (E A)).trans (join_centralizer_index_le_gcd K I (E A)))

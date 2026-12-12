@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGMathieuElevenFourTransversalSeedImages
 Global completeness is proved separately by the eleven natural prefixes.
 Data are not proof until the primary kernel checks pass. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuElevenAcceptedCodes

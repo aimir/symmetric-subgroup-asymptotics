@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryExceptional8ProfileCarriers
-import SymmetricSubgroupAsymptotics.BinaryExceptional16ProfileCarrier
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryExceptional8ProfileCarriers
+public import SymmetricSubgroupAsymptotics.BinaryExceptional16ProfileCarrier
+
+@[expose] public section
 
 /-!
 # Bundled slots for the remaining binary carrier menu
@@ -11,6 +15,7 @@ in place while retaining its actual quotient map and normal axis.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -40,7 +45,7 @@ theorem identityBeta_surjective : Function.Surjective (identityBeta g α) := by
   intro q
   obtain ⟨u,hu⟩ := hα q
   refine ⟨⟨fun _ => u,Subgroup.mem_top _⟩,?_⟩
-  simpa [identityBeta] using hu
+  simpa [identityBeta] using! hu
 
 /-- Leave one literal original action in place.  Its arbitrary actual
 quotient map is retained on both sides, so the source axis need not be

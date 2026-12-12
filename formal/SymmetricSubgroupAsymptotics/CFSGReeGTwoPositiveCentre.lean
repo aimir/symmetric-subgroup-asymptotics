@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCoordinates
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedTorusAction
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveDerived
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveDerived
+
+@[expose] public section
 
 /-! Exact centre of the actual positive Ree group. Its final free
 coordinate is a faithful additive field axis, on which the literal
 fixed torus acts through all nonzero field scalars. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCentre
@@ -22,12 +27,12 @@ theorem chart_mem_center_iff (m : ℕ) (x : Fin 3 → Field m) :
     have hc := congrFun ((chart_commute_iff m x ![0,1,0]).mp
       ((Subgroup.mem_center_iff.mp hx) (fixedPositiveChart m ![0,1,0])).symm) 2
     have h0 : x 0=0 := by
-      have he : x 2=x 2-x 0 := by simpa [productCoordinates] using hc
+      have he : x 2=x 2-x 0 := by simpa [productCoordinates] using! hc
       exact sub_eq_self.mp he.symm
     have ha := congrFun ((chart_commute_iff m x ![1,0,0]).mp
       ((Subgroup.mem_center_iff.mp hx) (fixedPositiveChart m ![1,0,0])).symm) 2
     refine ⟨h0,?_⟩
-    have he : x 2-x 1=x 2 := by simpa [productCoordinates,h0] using ha
+    have he : x 2-x 1=x 2 := by simpa [productCoordinates,h0] using! ha
     exact sub_eq_self.mp he
   · rintro ⟨h0,h1⟩
     apply Subgroup.mem_center_iff.mpr
@@ -37,7 +42,7 @@ theorem chart_mem_center_iff (m : ℕ) (x : Fin 3 → Field m) :
     funext i
     fin_cases i <;> simp [productCoordinates,h0,h1,add_comm]
 
-private theorem central_add (m : ℕ) (a b : Field m) :
+theorem central_add (m : ℕ) (a b : Field m) :
     fixedPositiveChart m ![0,0,a]*fixedPositiveChart m ![0,0,b]=
       fixedPositiveChart m ![0,0,a+b] := by
   rw [chart_mul]
@@ -100,7 +105,7 @@ theorem fixedPositiveTorusAut_injective (m : ℕ) :
   intro a b he
   have hc := congrArg (fun f : MulAut (fixedPositiveGroup m) =>
     f (centralHom m (Multiplicative.ofAdd 1))) he
-  dsimp only at hc
+  dsimp -failIfUnchanged only at hc
   rw [torusAction_centralHom,torusAction_centralHom,one_mul,one_mul] at hc
   have hv := centralHom_injective m hc
   exact Units.ext (congrArg Multiplicative.toAdd hv)

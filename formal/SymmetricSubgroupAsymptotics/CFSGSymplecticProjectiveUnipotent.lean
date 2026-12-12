@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentSylow
-import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryProjectiveCenter
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentSylow
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryProjectiveCenter
+
+@[expose] public section
 
 /-! The central quotient is injective on the SAME literal unipotent
 group: a scalar unitriangular matrix is the identity. Consequently
 the original and projective defining-characteristic Sylows are
 actually isomorphic, in every characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent
 open CFSGSymplecticSerreMatrices
@@ -32,7 +37,7 @@ theorem unipotentProjectiveHom_injective (K : Type) [Field K] (r : ℕ) :
   apply Subtype.ext
   apply Subtype.ext
   apply Units.ext
-  simpa only [hc1, one_smul] using hc
+  simpa only [hc1, one_smul] using! hc
 
 def projectiveUnipotent (K : Type) [Field K] (r : ℕ) :
     Subgroup (elementaryProjective K (r + 1)) :=

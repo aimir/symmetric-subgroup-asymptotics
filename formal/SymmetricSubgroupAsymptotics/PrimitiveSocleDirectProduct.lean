@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleMinimalNormalAlternatives
-import Mathlib.GroupTheory.NoncommCoprod
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleMinimalNormalAlternatives
+public import Mathlib.GroupTheory.NoncommCoprod
+public import Mathlib.Logic.Equiv.Fin.Basic
+
+@[expose] public section
 
 /-! Literal direct-product and homogeneous-coordinate assembly for the
 one- and two-minimal-normal alternatives of a primitive action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleONanScottHelpers
@@ -27,12 +32,12 @@ def commutingDisjointSupEquiv {G : Type} [Group G]
     apply Prod.ext
     · exact Subtype.ext heone
     · apply Subtype.ext
-      simpa only [heone,one_mul] using he
+      simpa only [heone,one_mul] using! he
   have hr : f.range=E⊔C := by
     rw [MonoidHom.noncommCoprod_range,Subgroup.range_subtype,Subgroup.range_subtype]
   exact (MonoidHom.ofInjective hi).trans (MulEquiv.subgroupCongr hr)
 
-private def doubleFunctionEquiv (T : Type) [Group T] (k : ℕ) :
+def doubleFunctionEquiv (T : Type) [Group T] (k : ℕ) :
     ((Fin k → T)×(Fin k → T)) ≃* (Fin (k+k) → T) := by
   let e : ((Fin k ⊕ Fin k) → T) ≃* ((Fin k → T)×(Fin k → T)) := {
     toFun := fun f => (fun i => f (.inl i),fun i => f (.inr i))

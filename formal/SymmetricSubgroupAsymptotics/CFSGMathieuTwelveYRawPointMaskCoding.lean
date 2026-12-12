@@ -6,6 +6,7 @@ Only the twelve coordinate labels and the 24 four-point permutations are
 checked finitely. The 1944-code point binding is symbolic. Witt mask bits
 are a necessary condition only; collisions or false positives are harmless. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators Classical

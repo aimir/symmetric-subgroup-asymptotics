@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeUnipotentCenterShape
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankBlockMembership
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAllRankRootLines
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexUnipotentCenter
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeUnipotentCenterShape
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankBlockMembership
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAllRankRootLines
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexUnipotentCenter
+
+@[expose] public section
 
 /-! The actual highest-root words over the fixed field belong to the
 literal relative group via its retained split block. Together with the
 necessary centre shape this gives the exact relative Sylow centre. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

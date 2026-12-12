@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightKrylovAction
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightSelectedAction
-import SymmetricSubgroupAsymptotics.CFSGFFourNormCertificateSparsePowers
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightPrimePeriod
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightKrylovAction
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightSelectedAction
+public import SymmetricSubgroupAsymptotics.CFSGFFourNormCertificateSparsePowers
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightPrimePeriod
+
+@[expose] public section
 
 /-! An unconditional109 proper-index bound for the literal original
 ReeF4(8). The selected actual fixed word has a certified moving vector
 of period109. Its central quotient kernel lies in the SAME proved Borel,
 whose order is prime to109. No word-period hypothesis remains. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 -- The selected word has70 compositional roots; keep elaborator recursion local.
 set_option maxRecDepth 4096

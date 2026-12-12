@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleLongCentrality
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleRootCovariance
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleLongCentrality
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleRootCovariance
+
+@[expose] public section
 
 /-! Centrality of both higher middle factors in the literal Ree field.
 The short factor is transported by the checked original exceptional
 automorphism; no root-characteristic cancellation is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical commutatorElement
@@ -23,7 +28,7 @@ theorem middleShort_commute_one (m : ℕ) (r t : Field m) :
   rw [middleLong_twist,reeAutomorphism_root] at h
   change Commute (middleShort (Field m) (beta m (alpha m r)))
     (modelRoot A (Field m) false 1 (beta m (alpha m t))) at h
-  simpa only [beta_alpha] using h
+  simpa only [beta_alpha] using! h
 
 theorem middleShort_commute_two (m : ℕ) (r t : Field m) :
     Commute (middleShort (Field m) r) (modelRoot A (Field m) false 2 t) := by
@@ -32,7 +37,7 @@ theorem middleShort_commute_two (m : ℕ) (r t : Field m) :
   rw [middleLong_twist,reeAutomorphism_root] at h
   change Commute (middleShort (Field m) (beta m (alpha m r)))
     (modelRoot A (Field m) false 2 (alpha m (beta m t))) at h
-  simpa only [beta_alpha,alpha_beta] using h
+  simpa only [beta_alpha,alpha_beta] using! h
 
 private theorem long_same_line (K : Type) [Field K] [Finite K] [CharP K 2] (r s : K) :
     Commute (middleLong K r) (middleLong K s) := by
@@ -52,6 +57,6 @@ theorem middleLong_commute_middleShort (m : ℕ) (r s : Field m) :
   rw [CFSGFFourOriginalMiddleWords.middle_commutator] at hc
   simp only [one_pow,one_mul] at hc
   have hp := (long_same_line (Field m) r s).inv_right.mul_right hc
-  simpa only [inv_mul_cancel_left] using hp
+  simpa only [inv_mul_cancel_left] using! hp
 
 end SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleCentrality

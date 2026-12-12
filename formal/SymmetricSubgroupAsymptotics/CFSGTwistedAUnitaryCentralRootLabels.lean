@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralRootImage
-import SymmetricSubgroupAsymptotics.CFSGUnitaryExtremeConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralRootImage
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryExtremeConjugation
+
+@[expose] public section
 
 /-! Exact natural labels for conjugates of the ACTUAL upper centre.
 Two such subgroups coincide exactly when their first-column lines do.

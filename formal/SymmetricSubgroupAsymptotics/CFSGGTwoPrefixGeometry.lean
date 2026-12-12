@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFlagPrefixSpan
-import SymmetricSubgroupAsymptotics.CFSGGTwoSingularPrefix
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveSpace
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFlagPrefixSpan
+public import SymmetricSubgroupAsymptotics.CFSGGTwoSingularPrefix
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveSpace
+
+@[expose] public section
 
 /-! Literal span and singularity data for the first three natural G2
 prefixes, inside the same split eight-dimensional quadratic space. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoPrefixGeometry
 open CFSGGTwoSerreMatrices CFSGGTwoSingularPrefix CFSGMatrixFlagNormalizer
@@ -20,7 +25,7 @@ theorem prefix_zero : positivePrefix K 0 = ⊥ :=
 
 theorem prefix_span (k : ℕ) (hk : k < 3) :
     positivePrefix K (k + 1) = positivePrefix K k ⊔ Submodule.span K {basisVector K k} := by
-  simpa only [positivePrefix, basisVector, dif_pos (show k < 8 by omega)] using
+  simpa only [positivePrefix, basisVector, dif_pos (show k < 8 by omega)] using!
     (CFSGFlagPrefixSpan.succ_eq_sup_single (K := K) (flagEquiv 4) k (by omega))
 
 theorem prefix_le_positive (k : ℕ) (hk : k ≤ 4) :
@@ -34,7 +39,7 @@ theorem prefix_singular (k : ℕ) (hk : k ≤ 3) (v : Index → K)
 
 theorem basis_mem (k : ℕ) (hk : k < 3) :
     basisVector K k ∈ positivePrefix K (k + 1) := by
-  simpa only [basisVector, dif_pos (show k < 8 by omega), positivePrefix] using
+  simpa only [basisVector, dif_pos (show k < 8 by omega), positivePrefix] using!
     (CFSGFlagPrefixSpan.single_mem_succ (K := K) (flagEquiv 4) k (by omega))
 
 theorem basis_singular (k : ℕ) (hk : k < 3) :

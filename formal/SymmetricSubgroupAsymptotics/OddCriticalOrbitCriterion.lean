@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.OrdinaryRemainderAssembly
-import SymmetricSubgroupAsymptotics.OrbitProfileOrbitCriterion
-import SymmetricSubgroupAsymptotics.RepeatedMarkerOrbitProfiles
-import SymmetricSubgroupAsymptotics.OddCriticalLiteral
-import SymmetricSubgroupAsymptotics.CriticalOrbitCriterion
+module
+
+public import SymmetricSubgroupAsymptotics.OrdinaryRemainderAssembly
+public import SymmetricSubgroupAsymptotics.OrbitProfileOrbitCriterion
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerOrbitProfiles
+public import SymmetricSubgroupAsymptotics.OddCriticalLiteral
+public import SymmetricSubgroupAsymptotics.CriticalOrbitCriterion
+
+@[expose] public section
 
 /-!
 # A necessary original-orbit criterion for odd criticality
@@ -15,6 +19,7 @@ orbit from the odd critical family.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

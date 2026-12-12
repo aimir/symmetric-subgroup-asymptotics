@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
+
+@[expose] public section
 
 /-! Ordinary generators from the prime factors of the ACTUAL group order.
 Every strict enlargement in the finite greedy construction consumes at least
 one prime factor. No solvability, simple-generation, or classification input
 is used; the relative statement retains literal original generators. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.FiniteGroupPrimeMultiplicityGenerators
@@ -60,11 +65,11 @@ theorem exists_relative_generating_finset {G : Type*} [Group G] [Finite G]
       have hcard : Nat.card (Subgroup.closure ((S : Set G) ∪ R)) = Nat.card M :=
         le_antisymm hle (by omega)
       have heq := Subgroup.eq_of_le_of_card_ge (hcl S hSM) hcard.ge
-      exact ⟨S,hSM,heq,by simpa only [hcard] using hS⟩
+      exact ⟨S,hSM,heq,by simpa only [hcard] using! hS⟩
   | succ m ih =>
       intro S hSM hS hm
       by_cases htop : Subgroup.closure ((S : Set G) ∪ R) = M
-      · exact ⟨S,hSM,htop,by simpa only [htop] using hS⟩
+      · exact ⟨S,hSM,htop,by simpa only [htop] using! hS⟩
       · obtain ⟨g,hgM,hg⟩ : ∃ g ∈ M, g ∉ Subgroup.closure ((S : Set G) ∪ R) := by
           by_contra hall
           push Not at hall
@@ -104,7 +109,7 @@ theorem exists_generating_finset (G : Type*) [Group G] [Finite G] :
   refine ⟨S,?_,?_⟩
   · rw [←hS,Subgroup.closure_union,Subgroup.closure_eq,sup_bot_eq]
   · simpa only [Subgroup.card_bot,Subgroup.card_top,
-      ArithmeticFunction.cardFactors_one,add_zero] using hcard
+      ArithmeticFunction.cardFactors_one,add_zero] using! hcard
 
 theorem genRank_le_cardFactors (G : Type*) [Group G] [Finite G] :
     MarkedC4.genRank G ≤ ArithmeticFunction.cardFactors (Nat.card G) := by

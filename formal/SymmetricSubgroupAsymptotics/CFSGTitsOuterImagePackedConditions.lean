@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTitsOuterImageOrderedConstraints
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPackedTailDecodedConditions
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPackedFixedWordSemantics
-import SymmetricSubgroupAsymptotics.CFSGTitsSimpleNormFaithfulness
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTitsOuterImageOrderedConstraints
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPackedTailDecodedConditions
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPackedFixedWordSemantics
+public import SymmetricSubgroupAsymptotics.CFSGTitsSimpleNormFaithfulness
+
+@[expose] public section
 
 /-! Necessary compact conditions for the SAME actual source u and
 ordered word. Nonidentity uses the genuine norm action's proved
 faithfulness under the existing simple-Tits hypothesis; equalities use
 one-way original-word transport. No automorphism is extended. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTitsOuterImagePackedConditions
@@ -24,17 +29,29 @@ open CFSGReeFFourPackedReflectionConstants CFSGTitsSimpleNormFaithfulness
 open CFSGReeFFourOppositionFixedPositiveNegative CFSGReeFFourOuterCentralizingReflection
 open BinaryPackedMatrix
 open CFSGReeFFourSignedOuterOddProduct
-private abbrev D := commutator (originalModelFixed 0)
-private abbrev opposite : MulAut D := MulAut.conjNormal (oppositionFixed 0)
+abbrev D := commutator (originalModelFixed 0)
+local instance fixedMulOneClass : MulOneClass (originalModelFixed 0) :=
+  (inferInstance : Group (originalModelFixed 0)).toDivInvMonoid.toMonoid.toMulOneClass
+local instance fixedMulOne : MulOne (originalModelFixed 0) := fixedMulOneClass.toMulOne
+
+local instance derivedMulOneClass : MulOneClass (D) :=
+  (inferInstance : Group (D)).toDivInvMonoid.toMonoid.toMulOneClass
+local instance derivedMulOne : MulOne (D) := derivedMulOneClass.toMulOne
+
+abbrev opposite : MulAut D := MulAut.conjNormal (oppositionFixed 0)
 private def forget : D →* CFSG.Models.Chevalley.Model CartanMatrix.F₄ (Field 0) :=
   (originalModelFixed 0).subtype.comp D.subtype
+
+private theorem subtype_commute {G : Type*} [Group G] (H : Subgroup G)
+    (a b : H) (h : Commute a b) : Commute (a : G) (b : G) :=
+  congrArg (fun z : H => (z : G)) h.eq
 
 private theorem map_power_one {G H : Type*} [Group G] [Monoid H]
     (f : G →* H) (u : G) (n : ℕ) (h : u^n=1) : (f u)^n=1 :=
   (map_pow f u n).symm.trans ((congrArg f h).trans (map_one f))
 
 private theorem cube_mul {M : Type*} [Monoid M] (a : M) (h : a^3=1) : a*a*a=1 := by
-  simpa only [pow_succ,pow_zero,mul_one,one_mul] using h
+  simpa only [pow_succ,pow_zero,mul_one,one_mul] using! h
 
 def sourceLetters (c : Fin 1024) : List Letter :=
   orderedLetters (exponentFunction (tailBits c)) 8
@@ -90,7 +107,7 @@ theorem packed_conditions_of_source [IsSimpleGroup CFSG.Models.Tits]
   apply packedAdmissible_of_decoded c
   · rw [source_matrix]
     exact matrix_ne_one u (sourceLetters c) hw hn
-  · rw [source_matrix,←pow_two]
+  · rw [source_matrix,←pow_two (wordMatrix (ZMod 2) (sourceLetters c))]
     apply matrix_pow_one
     rw [hw]
     exact congrArg (fun d : D=>d.val.val) hs
@@ -98,7 +115,7 @@ theorem packed_conditions_of_source [IsSimpleGroup CFSG.Models.Tits]
     have hv : Commute (wordValue (Field 0) reflectionLetters)
         (wordValue (Field 0) (sourceLetters c)) := by
       rw [reflectionLetters_value,hw]
-      exact hc.map (originalModelFixed 0).subtype
+      exact subtype_commute (originalModelFixed 0) (reflectionWord 0) u.val hc
     exact (wordMatrix_commute_of_wordValue_commute (Field 0) _ _ hv).eq.symm
   · rw [opposed_matrix]
     exact matrix_ne_one (opposite u*u) (opposedLetters c) (opposed_value u c hw) hpn

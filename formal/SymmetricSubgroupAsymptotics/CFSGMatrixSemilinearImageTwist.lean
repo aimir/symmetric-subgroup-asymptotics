@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticDiagramFieldTwist
-import Mathlib.LinearAlgebra.GeneralLinearGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticDiagramFieldTwist
+public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
+
+@[expose] public section
 
 /-! A literal diagram--field matrix twist restricts to an actual tensor
 image when its source has a proved surjective intertwiner. This shared

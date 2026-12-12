@@ -1,7 +1,12 @@
-import SymmetricSubgroupAsymptotics.RepeatedC3TailProfile
-import SymmetricSubgroupAsymptotics.OutsideOrbitTernaryChart
-import SymmetricSubgroupAsymptotics.TernaryNoSmallOrbitRank
-import SymmetricSubgroupAsymptotics.TernaryHighOwnerCapacity
+module
+
+public import Mathlib.Algebra.Group.Action.Sigma
+public import SymmetricSubgroupAsymptotics.RepeatedC3TailProfile
+public import SymmetricSubgroupAsymptotics.OutsideOrbitTernaryChart
+public import SymmetricSubgroupAsymptotics.TernaryNoSmallOrbitRank
+public import SymmetricSubgroupAsymptotics.TernaryHighOwnerCapacity
+
+@[expose] public section
 
 /-!
 # Extracting every literal regular C3 orbit
@@ -13,6 +18,7 @@ second subgroup and never replaces the tail by an abstract group.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -131,12 +137,12 @@ def orbitEquiv
       exact y.1.2.2⟩
   let inv : (ambientOrbit G q).1.orbit → q.orbit := fun z =>
     ⟨⟨q.out.1, ⟨z.1, by
-        simpa only [ambientOrbit] using z.2⟩⟩, by
+        simpa only [ambientOrbit] using! z.2⟩⟩, by
       rw [q.orbit_eq_orbit_out Quotient.out_eq']
       have hz : z.1 ∈ MulAction.orbit G q.out.2.1 := by
         let x : q.out.1.1.orbit := q.out.2
         let z' : q.out.1.1.orbit :=
-          ⟨z.1, by simpa only [ambientOrbit] using z.2⟩
+          ⟨z.1, by simpa only [ambientOrbit] using! z.2⟩
         obtain ⟨h,hh⟩ := MulAction.exists_smul_eq G x z'
         exact ⟨h, congrArg Subtype.val hh⟩
       obtain ⟨h,hh⟩ := hz

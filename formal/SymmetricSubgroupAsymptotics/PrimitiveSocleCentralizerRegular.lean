@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleAffineAlternative
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.Order.Preorder.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleAffineAlternative
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+public import Mathlib.Order.Preorder.Finite
+
+@[expose] public section
 
 /-! Centralizers of actual transitive subgroups are semiregular. This gives
 the two-regular-minimal-normal branch of the full primitive socle theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleONanScottHelpers

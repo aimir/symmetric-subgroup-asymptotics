@@ -9,6 +9,7 @@ import SymmetricSubgroupAsymptotics.S8LargerBinarySeedCanonicalCoverage
 bindings use their actual point permutations and bidirectional words;
 all other cases retain an actual larger binary subgroup of the source. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed18CanonicalCoverage

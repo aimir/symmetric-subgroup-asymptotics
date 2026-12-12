@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualExcessOneQuotientRank
 ordinary excessive target packet. Only exact ordinary RDT5.3/5.7 inputs
 are invoked; no marked count or target-invariant capacity is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualCaseIITargetStructure

@@ -6,6 +6,7 @@ import Mathlib.FieldTheory.Finiteness
 two-element field: a nonidentity automorphism has at most16 fixed
 vectors and at most31*32^3 commuting automorphisms. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteBinaryFiveSpaceBounds
 
@@ -18,7 +19,7 @@ theorem finrank_eq_five (hK : Nat.card K = 2) (hV : Nat.card V = 32) :
   have hc := Module.natCard_eq_pow_finrank (K := K) (V := V)
   rw [hK, hV] at hc
   apply Nat.pow_right_injective (by decide : 2 ≤ (2 : ℕ))
-  simpa only [show (2 : ℕ)^5 = 32 by decide] using hc.symm
+  simpa only [show (2 : ℕ)^5 = 32 by decide] using! hc.symm
 
 theorem fixed_card_le_sixteen (hK : Nat.card K = 2) (hV : Nat.card V = 32)
     (e : V ≃ₗ[K] V) (he : e ≠ 1) :
@@ -56,13 +57,13 @@ theorem centralizer_card_le (hK : Nat.card K = 2) (hV : Nat.card V = 32)
       obtain ⟨v, hv⟩ := exists_ne (0 : V)
       have hz' : e v=0 := by
         have hh := DFunLike.congr_fun hc v
-        simpa only [hz, zero_smul, LinearMap.zero_apply] using hh
+        simpa only [hz, zero_smul, LinearMap.zero_apply] using! hh
       exact hv (e.injective (hz'.trans (map_zero e).symm))
     obtain ⟨a, ha, huniq⟩ := (Nat.card_eq_two_iff' (0 : K)).mp hK
     have hc1 : c=1 := (huniq c hc0).trans (huniq 1 one_ne_zero).symm
     apply he
     apply LinearEquiv.toLinearMap_injective
-    simpa only [hc1, one_smul] using hc
+    simpa only [hc1, one_smul] using! hc
   have hb := LinearCentralizerSparseEvaluation.card_le_of_nonscalar e hnon
   rw [hV, finrank_eq_five hK hV] at hb
   exact hb

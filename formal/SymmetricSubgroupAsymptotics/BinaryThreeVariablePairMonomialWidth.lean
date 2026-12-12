@@ -7,6 +7,9 @@ monomials are the degree-at-most-two monomials in variables 1,2,3, together
 with variable zero itself. This is weaker than allowing every quadratic
 monomial in all four variables. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 namespace SymmetricSubgroupAsymptotics.BinaryThreeVariablePairMonomialWidth
 
 open BinaryElementaryPairMonomialWidth

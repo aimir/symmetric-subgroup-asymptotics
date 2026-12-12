@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.MarkerPairFactorial
-import Mathlib.Data.Real.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.MarkerPairFactorial
+public import Mathlib.Data.Real.Basic
+
+@[expose] public section
 
 /-! The exact merged-pair occurrence ratio is bounded by the falling
 factorial used by the complete normalized marker kernel. The old pair
 count remains in the denominator until this monotonicity step. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace SymmetricSubgroupAsymptotics.MarkerMergedFactorial
 

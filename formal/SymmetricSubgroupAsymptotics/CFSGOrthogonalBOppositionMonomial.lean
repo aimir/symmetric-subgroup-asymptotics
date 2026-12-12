@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationMonomialShortAction
 middle weight is retained, including the sign needed by the quadratic
 short-root coefficient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

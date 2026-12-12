@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticSimilitudeGeometry
-import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarPointFunctionals
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticSimilitudeGeometry
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarPointFunctionals
+
+@[expose] public section
 
 /-! Postcomposition by the inverse of a genuine ambient similitude
 preserves the literal polar zero relation. If it extends a local
 representative, it fixes every actual point of that representative's
 domain. These facts do not require the similitude to be an inner action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGQuadraticSimilitudeNormalization

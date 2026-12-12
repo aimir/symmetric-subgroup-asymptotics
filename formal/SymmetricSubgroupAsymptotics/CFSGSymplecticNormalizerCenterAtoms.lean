@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGNormalizerCenterAtoms
-import SymmetricSubgroupAsymptotics.CFSGSymplecticMinimalCenterAxes
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBorelNormalizer
-import SymmetricSubgroupAsymptotics.CFSGSymplecticLongCenterRootLine
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormalizerCenterAtoms
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticMinimalCenterAxes
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBorelNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticLongCenterRootLine
+
+@[expose] public section
 
 /-! Concrete intrinsic centre atoms for the actual characteristic-two
 C Sylow. The normalizer in the predicate is the full actual group
 normalizer; no chosen torus or Borel is assumed to be characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent
 open CFSGSymplecticSerreMatrices

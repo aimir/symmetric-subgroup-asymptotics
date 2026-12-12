@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimeRelativeHeadChain
-import Mathlib.Order.OrderIsoNat
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeRelativeHeadChain
+public import Mathlib.Order.OrderIsoNat
+
+@[expose] public section
 
 /-! Actual finite normal chief series. The series consists of literal
 normal subgroups of the original group, with existence proved from the
 finite normal-subgroup poset. Every adjacent original section is minimal
 normal in its original quotient ambient group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.FiniteIsotypicGeneratorSharing
 bound for all rows of small multiplicity. The threshold is integral and
 will later be chosen of square-root size. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics

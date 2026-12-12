@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.PrimeFrattiniCardinality
 order-four element has prime-Frattini rank at most three. Full rank four
 would make the actual Frattini subgroup trivial and kill every square. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SmallBinaryFrattiniRankOrderFour
@@ -14,7 +15,7 @@ theorem rank_le_three {N : Type*} [Group N] [Finite N]
     Module.finrank (ZMod 2) (PrimeCharacters 2 N) ≤ 3 := by
   letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   have hpow : 2 ^ Module.finrank (ZMod 2) (PrimeCharacters 2 N) ≤ 2 ^ 4 :=
-    (primeCharacters_pow_finrank_le_card 2 N).trans (by simpa using hcard)
+    (primeCharacters_pow_finrank_le_card 2 N).trans (by simpa using! hcard)
   have hr : Module.finrank (ZMod 2) (PrimeCharacters 2 N) ≤ 4 :=
     (Nat.pow_le_pow_iff_right (by decide : 1 < (2 : ℕ))).mp hpow
   by_contra hnot
@@ -25,7 +26,7 @@ theorem rank_le_three {N : Type*} [Group N] [Finite N]
     omega
   have hPhi : Nat.card (frattini N) = 1 := by
     have hh := PrimeFrattiniCardinality.frattini_card 2 N hN 4 hNcard
-    simpa only [he,Nat.sub_self,pow_zero] using hh
+    simpa only [he,Nat.sub_self,pow_zero] using! hh
   letI : Subsingleton (frattini N) := (Nat.card_eq_one_iff_unique.mp hPhi).1
   have hsquare : x ^ 2 ∈ frattini N := by
     rw [← primeAbelianizationGroupMap_ker 2 N hN]

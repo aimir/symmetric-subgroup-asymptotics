@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiSubgroupPrimeFieldLayers
-import SymmetricSubgroupAsymptotics.ScalarDualAnnihilatorOrbitIndex
-import SymmetricSubgroupAsymptotics.CentralExtensionSemidirectStabilizer
-import SymmetricSubgroupAsymptotics.ScalarAffineLineGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiSubgroupPrimeFieldLayers
+public import SymmetricSubgroupAsymptotics.ScalarDualAnnihilatorOrbitIndex
+public import SymmetricSubgroupAsymptotics.CentralExtensionSemidirectStabilizer
+public import SymmetricSubgroupAsymptotics.ScalarAffineLineGroup
+
+@[expose] public section
 
 /-! Central annihilator coupling for the SAME actual subgroup M of
 Suzuki U semidirect T. Inner U conjugation is removed only on its actual
 central subgroup. No assertion that naked projected T preserves J is
 made, and no extra prime multiplier is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

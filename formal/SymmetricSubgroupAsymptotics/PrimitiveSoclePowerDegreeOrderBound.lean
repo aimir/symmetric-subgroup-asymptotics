@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawONanScott
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelNumerics
-import SymmetricSubgroupAsymptotics.LogSquareOrderSubgroupClassBound
-import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawONanScott
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelNumerics
+public import SymmetricSubgroupAsymptotics.LogSquareOrderSubgroupClassBound
+public import Mathlib.Data.Nat.Factorial.Basic
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! The actual second O'Nan--Scott degree form has a logarithmic-square
 order bound. The original full socle and original quotient embedding are
@@ -12,6 +16,7 @@ CFSG, a simple-index bound, or a primitive order-classification premise.
 Only the actual proper-index degree form remains in the final disjunction.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure
 
@@ -20,7 +25,7 @@ private theorem twice_le_two_pow (a : ℕ) : 2*a ≤ 2^a := by
   | zero => norm_num
   | succ b =>
     have h := Nat.mul_le_mul_left 2 (Nat.succ_le_of_lt b.lt_two_pow_self)
-    simpa only [pow_succ, Nat.mul_comm] using h
+    simpa only [pow_succ, Nat.mul_comm] using! h
 
 variable {G X : Type} [Group G] [Finite G] [Finite X] [MulAction G X]
 

@@ -16,6 +16,7 @@ the SAME global failed-half action, without an inferred elementary-Sylow
 property, Co2 exclusion or degree8 assumption. All earlier APIs remain
 compatible. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalAffineBoundedSharpCoTwoTopRefinement
 open TraceySharpHalfDegreeNumerics
@@ -109,7 +110,7 @@ def refine_actual_top_cumulative {G X : Type} [Group G] [Finite G] [Finite X]
     · let e : v.obstruction.socle.Simple ≃* CFSG.Models.MatrixGroups.Co3.Model :=
         v.obstruction.equiv.trans (modelEquivCoThree v.obstruction.sporadic hco3)
       exact PrimitiveSocleCoThreeDegreeEightExclusion.not_co_three v.obstruction.socle
-        (by simpa only [Nat.card_fin] using (le_refl 8)) e⟩
+        (by simpa only [Nat.card_fin] using! (le_refl 8)) e⟩
 
 include P in
 theorem genRank_le_sharpFloor_or_cumulative_actual_top_or_refined_global
@@ -164,11 +165,11 @@ def refine_global_cumulative {b : ℕ} (hb : b ≤ 10) (w : RefinedGlobalCounter
     · let e : v.socle.Simple ≃* CFSG.Models.MatrixGroups.Co3.Model :=
         v.equiv.trans (modelEquivCoThree v.sporadic hco3)
       exact PrimitiveSocleCoThreeSmallActionExclusion.not_co_three v.socle
-        (by simpa only [Nat.card_fin] using v.degree_le.trans hb) e
+        (by simpa only [Nat.card_fin] using! v.degree_le.trans hb) e
     · let e : v.socle.Simple ≃* CFSG.Models.Mathieu22 :=
         v.equiv.trans (modelEquivMathieuTwentyTwo v.sporadic hm22)
       exact PrimitiveSocleMathieuTwentyTwoSmallActionExclusion.not_mathieu_twenty_two v.socle
-        (by simpa only [Nat.card_fin] using v.degree_le.trans hb) e⟩
+        (by simpa only [Nat.card_fin] using! v.degree_le.trans hb) e⟩
 
 include P in
 theorem genRank_le_sharpFloor_or_cumulative_sporadic_obstructions

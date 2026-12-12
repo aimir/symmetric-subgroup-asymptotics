@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleOuterMultiplicityDegreeBounds
-import SymmetricSubgroupAsymptotics.SmallSharpOuterPairNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleOuterMultiplicityDegreeBounds
+public import SymmetricSubgroupAsymptotics.SmallSharpOuterPairNumerics
+
+@[expose] public section
 
 /-! The actual outer-wreath multiplicity in local degrees 25 through 1023.
 Only the same simple index/order packet and the actual socle degree form
 are used. The four possible factor counts are numerical consequences of
 that degree form, not a list of primitive groups. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleSmallDegreeOuterMultiplicity
 open PrimitiveSocleRawStructure
@@ -16,7 +21,7 @@ private theorem log_power_lower (c r : ℕ) (hr : 0 < r) (hpow : 2^c ≤ r^2) :
     (by positivity : (0 : ℝ) < (2 : ℝ)^c)
     (show (2 : ℝ)^c ≤ (r : ℝ)^2 by exact_mod_cast hpow)
   simpa only [Real.logb_pow, Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),
-    mul_one] using hh
+    mul_one] using! hh
 
 private theorem outer_small (ell N : ℕ) (hN : 0 < N)
     (houter : SufficientOuterOrderBudget ell N) (hell : 0 < ell)
@@ -116,7 +121,7 @@ theorem multiplicity_le_twice_log_of_small_degree
         ArithmeticFunction.cardFactors D.factorCount.factorial ≤ 11 := by
       rw [hk3,hfac]
       omega
-    have hr125 : 125 ≤ Nat.card X := by simpa only [hk3] using hfive
+    have hr125 : 125 ≤ Nat.card X := by simpa only [hk3] using! hfive
     have hp : 2^11 ≤ (Nat.card X)^2 := by nlinarith only [hr125]
     exact (show ((D.factorCount*ArithmeticFunction.cardFactors (Nat.card (Outer D.Simple))+
       ArithmeticFunction.cardFactors D.factorCount.factorial : ℕ) : ℝ) ≤ 11 by exact_mod_cast hc).trans
@@ -134,7 +139,7 @@ theorem multiplicity_le_twice_log_of_small_degree
         ArithmeticFunction.cardFactors D.factorCount.factorial ≤ 16 := by
       rw [hk4,hfac]
       omega
-    have hr625 : 625 ≤ Nat.card X := by simpa only [hk4] using hfive
+    have hr625 : 625 ≤ Nat.card X := by simpa only [hk4] using! hfive
     have hp : 2^16 ≤ (Nat.card X)^2 := by nlinarith only [hr625]
     exact (show ((D.factorCount*ArithmeticFunction.cardFactors (Nat.card (Outer D.Simple))+
       ArithmeticFunction.cardFactors D.factorCount.factorial : ℕ) : ℝ) ≤ 16 by exact_mod_cast hc).trans

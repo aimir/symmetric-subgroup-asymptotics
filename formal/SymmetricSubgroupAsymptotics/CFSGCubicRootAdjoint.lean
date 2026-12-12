@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGSquareZeroAdjoint
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSquareZeroAdjoint
+
+@[expose] public section
 
 /-! An actual cube-zero matrix and a vanishing sandwich give the
 length-three adjoint identity needed at a short B root. -/
 set_option autoImplicit false
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGCubicRootAdjoint
 variable {B : Type*} [Ring B]
 

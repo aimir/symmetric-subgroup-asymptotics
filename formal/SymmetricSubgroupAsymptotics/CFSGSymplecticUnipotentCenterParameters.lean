@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentCenterShear
-import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentShortRoots
-import SymmetricSubgroupAsymptotics.CFSGSymmetricUpperCentralizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentCenterShear
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentShortRoots
+public import SymmetricSubgroupAsymptotics.CFSGSymmetricUpperCentralizer
+
+@[expose] public section
 
 /-! Every actual central element of C-unipotent U has at most two
 original field parameters. The second is annihilated by two. This is a
 literal matrix theorem, with no abstract root-recognition premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent
 open CFSGSymplecticSerreMatrices

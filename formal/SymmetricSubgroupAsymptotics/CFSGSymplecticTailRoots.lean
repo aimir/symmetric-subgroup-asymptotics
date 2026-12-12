@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticStabilizerTailUnits
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticStabilizerTailUnits
+
+@[expose] public section
 
 /-! Original C simple roots on the remaining coordinates are exactly
 restrictions of the original successor-index simple roots. Those larger
@@ -46,8 +50,9 @@ theorem tailMatrix_rootMatrix (r : ℕ) (neg : Bool) (i : Fin r) :
     tailMatrix r (rootMatrix K (r + 1) neg i.succ) = rootMatrix K r neg i := by
   cases neg
   · exact tailMatrix_positive r i
-  · simpa only [rootMatrix, negative, tailMatrix_transpose] using
-      congrArg Matrix.transpose (tailMatrix_positive (K := K) r i)
+  · change tailMatrix r (positive K (r + 1) i.succ).transpose =
+      (positive K r i).transpose
+    rw [tailMatrix_transpose, tailMatrix_positive]
 
 theorem tailMatrix_rootTransvection (r : ℕ) (neg : Bool) (i : Fin r) (t : K) :
     tailMatrix r (rootTransvection K (r + 1) neg i.succ t : Mat K (r + 1)) =

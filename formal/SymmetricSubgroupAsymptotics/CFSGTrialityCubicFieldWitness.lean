@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityTripleFixedRoots
-import Mathlib.FieldTheory.Finite.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityTripleFixedRoots
+public import Mathlib.FieldTheory.Finite.Basic
+
+@[expose] public section
 
 /-! A uniform actual cubic-field torus parameter for triality. Even
 q=2 gives at least seven units, so the square action is nontrivial. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityCubicFieldWitness

@@ -41,6 +41,6 @@ theorem card_family_le (a : ℕ) (ha : Nat.card C≤2^a) {d : ℕ}
     fun q => ⟨⟨1,q⟩,rfl⟩
   have hh := (Nat.card_le_card_of_injective encode encode_injective).trans
     (FiniteExtensionFullTopBinaryKernelCount.card_fullImage_le rightHom hs (Nat.card I*a) hb f hf)
-  simpa only [hk,←pow_mul] using hh
+  simpa only [hk,←pow_mul] using! hh
 
 end SymmetricSubgroupAsymptotics.ActualFullWreathSmallBaseCount

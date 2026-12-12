@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitarySubspaceAction
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRankOneGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitarySubspaceAction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRankOneGeneration
+
+@[expose] public section
 
 /-! The two genuine small bases for recursive isotropic-space
 normalization. Rank zero is anisotropic. In rank one the isotropic
@@ -7,6 +11,7 @@ coordinate ratio belongs to the literal Frobenius-fixed field, so an
 actual fixed root followed by the actual signed reversal clears it.
 Neither a named SU2 identification nor a transitivity premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -25,7 +30,7 @@ theorem rank_zero_isotropic_eq_zero (q : CFSG.PrimePower)
   change hermitianPair (definingFieldAutomorphism q 2) _ x x = 0 at hx
   rw [hJ] at hx
   have hc : definingFieldAutomorphism q 2 (x 0) * x 0 = 0 := by
-    simpa [hermitianPair, Matrix.one_mulVec, dotProduct, Fin.sum_univ_one] using hx
+    simpa [hermitianPair, Matrix.one_mulVec, dotProduct, Fin.sum_univ_one] using! hx
   have hz : x 0 = 0 := by
     rcases mul_eq_zero.mp hc with h | h
     · exact (map_eq_zero (definingFieldAutomorphism q 2)).mp h

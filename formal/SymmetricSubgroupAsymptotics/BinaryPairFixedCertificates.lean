@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.SchurPGroupCapacity
-import SymmetricSubgroupAsymptotics.RepresentationGeneratorInvariants
+module
+
+public import SymmetricSubgroupAsymptotics.SchurPGroupCapacity
+public import SymmetricSubgroupAsymptotics.RepresentationGeneratorInvariants
+
+@[expose] public section
 
 /-!
 # Finite fixed-space certificates for original binary sections

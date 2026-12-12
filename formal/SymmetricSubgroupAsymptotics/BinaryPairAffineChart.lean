@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryPairLargeSectionCharacter
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairLargeSectionCharacter
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+
+@[expose] public section
 
 /-! The complete original pair action as an affine graph.
 
@@ -10,6 +14,7 @@ identity reconstructs every original element, without a split-extension
 premise or a replacement of the correlated kernel by all flips.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame

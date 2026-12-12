@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.NaturalA4ScalarFourHead
 /-! The repeated scalar head as the literal fiber product A4 ×_C3 A4.
 Its two Klein coordinates share the same actual C3 top. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -69,7 +70,7 @@ def headed : ScalarFourHeadedQuotient G where
     intro p hp
     rw [Subgroup.mem_bot]
     apply coord_joint
-    exact Prod.ext (by simpa using hp 0) (by simpa using hp 1)
+    exact Prod.ext (by simpa using! hp 0) (by simpa using! hp 1)
   coord_twisted := by
     intro q p k
     fin_cases k
@@ -90,7 +91,7 @@ def headed : ScalarFourHeadedQuotient G where
       rw [he]
       have ht : t q.1.1 = t q.1.2 := q.2
       simpa only [top, MonoidHom.comp_apply, MonoidHom.coe_fst,
-        Subgroup.coe_subtype, ht] using
+        Subgroup.coe_subtype, ht] using!
         NaturalA4ScalarFourHead.headed.coord_twisted q.1.2 (rightKernel p) 0
   coord_zero_surjective := by
     intro v

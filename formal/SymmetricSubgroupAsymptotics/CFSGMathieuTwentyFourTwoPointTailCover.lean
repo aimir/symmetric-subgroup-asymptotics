@@ -7,6 +7,9 @@ import Mathlib.Tactic.Group
 stabilizer, transported to the literal 8/11 swap frame. No Cardinality
 import, complete group enumeration, or source representation surjectivity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -52,9 +55,9 @@ theorem decode_fixes_pair (c : Code) :
     (decode c).val (23 : Fin 24)=23 ∧ (decode c).val (22 : Fin 24)=22 := by
   have hfix (g : H0) : (lift0 g).val (23 : Fin 24)=23 ∧ (lift0 g).val (22 : Fin 24)=22 := by
     constructor
-    · simpa only [lift0,MonoidHom.comp_apply,Subgroup.smul_def,Equiv.Perm.smul_def] using
+    · simpa only [lift0,MonoidHom.comp_apply,Subgroup.smul_def,Equiv.Perm.smul_def] using!
         (MulAction.mem_stabilizer_iff.mp g.val.property)
-    · simpa only [lift0,MonoidHom.comp_apply,Subgroup.smul_def,Equiv.Perm.smul_def] using
+    · simpa only [lift0,MonoidHom.comp_apply,Subgroup.smul_def,Equiv.Perm.smul_def] using!
         (MulAction.mem_stabilizer_iff.mp g.property)
   have h0 := hfix (seed0 c.1)
   have h1 : (lift1 (seed1 c.2.1)).val 23=23 ∧ (lift1 (seed1 c.2.1)).val 22=22 :=
@@ -81,25 +84,25 @@ private theorem residual_factor {A X : Type*} [Group A] [MulAction A X]
 
 theorem final_stabilizer_eq_one (g : H5) : g=1 := by
   have h23 : (lift5 g).val 23=23 := by
-    simpa [lift5,lift4,lift3,lift2,lift1,lift0,Subgroup.smul_def,Equiv.Perm.smul_def] using
+    simpa [lift5,lift4,lift3,lift2,lift1,lift0,Subgroup.smul_def,Equiv.Perm.smul_def] using!
       (MulAction.mem_stabilizer_iff.mp g.val.val.val.val.val.val.property)
   have h22 : (lift5 g).val 22=22 := by
-    simpa [lift5,lift4,lift3,lift2,lift1,lift0,Subgroup.smul_def,Equiv.Perm.smul_def] using
+    simpa [lift5,lift4,lift3,lift2,lift1,lift0,Subgroup.smul_def,Equiv.Perm.smul_def] using!
       (MulAction.mem_stabilizer_iff.mp g.val.val.val.val.val.property)
   have h0 : (lift5 g).val 0=0 := by
-    simpa [lift5,lift4,lift3,lift2,lift1,lift0,Subgroup.smul_def,Equiv.Perm.smul_def] using
+    simpa [lift5,lift4,lift3,lift2,lift1,lift0,Subgroup.smul_def,Equiv.Perm.smul_def] using!
       (MulAction.mem_stabilizer_iff.mp g.val.val.val.val.property)
   have h1 : (lift5 g).val 1=1 := by
-    simpa [lift5,lift4,lift3,lift2,lift1,lift0,Subgroup.smul_def,Equiv.Perm.smul_def] using
+    simpa [lift5,lift4,lift3,lift2,lift1,lift0,Subgroup.smul_def,Equiv.Perm.smul_def] using!
       (MulAction.mem_stabilizer_iff.mp g.val.val.val.property)
   have h2 : (lift5 g).val 2=2 := by
-    simpa [lift5,lift4,lift3,lift2,lift1,lift0,Subgroup.smul_def,Equiv.Perm.smul_def] using
+    simpa [lift5,lift4,lift3,lift2,lift1,lift0,Subgroup.smul_def,Equiv.Perm.smul_def] using!
       (MulAction.mem_stabilizer_iff.mp g.val.val.property)
   have h5 : (lift5 g).val 5=5 := by
-    simpa [lift5,lift4,lift3,lift2,lift1,lift0,Subgroup.smul_def,Equiv.Perm.smul_def] using
+    simpa [lift5,lift4,lift3,lift2,lift1,lift0,Subgroup.smul_def,Equiv.Perm.smul_def] using!
       (MulAction.mem_stabilizer_iff.mp g.val.property)
   have h3 : (lift5 g).val 3=3 := by
-    simpa [lift5,lift4,lift3,lift2,lift1,lift0,Subgroup.smul_def,Equiv.Perm.smul_def] using
+    simpa [lift5,lift4,lift3,lift2,lift1,lift0,Subgroup.smul_def,Equiv.Perm.smul_def] using!
       (MulAction.mem_stabilizer_iff.mp g.property)
   have hp : (lift5 g).val=1 :=
     FinalStabilizer.fixed_base_preserves_octads_eq_one (lift5 g).val
@@ -231,7 +234,7 @@ private def frameSecond : MulAction.stabilizer M24 (23 : Fin 24) :=
   lastStabilizerElement frameSecondIndex frameSecondIndex_ne
 
 private theorem frameSecond_at_twentyThree : frameSecond.val.val 23=(23 : Fin 24) := by
-  simpa only [Subgroup.smul_def,Equiv.Perm.smul_def] using
+  simpa only [Subgroup.smul_def,Equiv.Perm.smul_def] using!
     (MulAction.mem_stabilizer_iff.mp frameSecond.property)
 
 private theorem frameSecond_at_twentyTwo : frameSecond.val.val 22=frameSecondIndex := by

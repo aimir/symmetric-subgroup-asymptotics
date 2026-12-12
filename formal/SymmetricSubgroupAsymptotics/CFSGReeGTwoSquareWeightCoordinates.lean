@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCube
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCube
+
+@[expose] public section
 
 /-! Reparameterizing the actual squared torus by the cube polynomial
 makes its first free weight a literal square. The other two weights
 are the nonlinear scalars used in the additive rigidity certificates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoSquareWeightCoordinates
@@ -25,17 +30,20 @@ theorem cubeUnit_square (m : ℕ) (r : (Field m)ˣ) :
 
 theorem first_weight (m : ℕ) (r : (Field m)ˣ) :
     (rootScale (Field m) (cubeUnit m r,unitsAlpha m (cubeUnit m r)) 0:Field m)=r := by
-  simp only [rootScale,Units.val_mul,Units.val_pow_eq_pow_val,Units.val_inv_eq_inv_val]
+  change ((cubeUnit m r ^ 2 * (unitsAlpha m (cubeUnit m r))⁻¹ : (Field m)ˣ) : Field m) = r
+  simp only [Units.val_mul,Units.val_pow_eq_pow_val,Units.val_inv_eq_inv_val]
   rw [unitsAlpha_val,cubeUnit_val]
-  simpa only [firstWeight,div_eq_mul_inv] using firstWeight_cubeScalar m (r:Field m)
+  simpa only [firstWeight,div_eq_mul_inv] using! firstWeight_cubeScalar m (r:Field m)
 
 theorem middle_weight (m : ℕ) (r : (Field m)ˣ) :
     (rootScale (Field m) (cubeUnit m r,unitsAlpha m (cubeUnit m r)) 2:Field m)=
       (r:Field m)*alpha m r := by
-  simp only [rootScale,Units.val_mul,Units.val_inv_eq_inv_val]
+  change (((cubeUnit m r)⁻¹ * unitsAlpha m (cubeUnit m r) : (Field m)ˣ) : Field m) =
+    (r : Field m) * alpha m r
+  simp only [Units.val_mul,Units.val_inv_eq_inv_val]
   rw [unitsAlpha_val,cubeUnit_val]
   have hα : alpha m (r:Field m)≠0 := by
-    simpa only [unitsAlpha_val] using (unitsAlpha m r).ne_zero
+    simpa only [unitsAlpha_val] using! (unitsAlpha m r).ne_zero
   simp only [cubeScalar,map_mul,map_pow,alpha_twice]
   field_simp [r.ne_zero,hα] <;> ring
 

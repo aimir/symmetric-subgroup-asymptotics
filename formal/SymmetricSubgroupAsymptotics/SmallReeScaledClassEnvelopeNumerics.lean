@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.ReeGTwoRectangularClassNumerics
 The field exponent starts at three; one induction pays every larger
 exponent, without a finite field or action menu. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.SmallReeScaledClassEnvelopeNumerics
 

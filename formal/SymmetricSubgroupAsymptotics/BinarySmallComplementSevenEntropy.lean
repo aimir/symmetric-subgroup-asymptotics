@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PrimeToSmallComplementEntropy
-import Mathlib.Tactic.IntervalCases
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeToSmallComplementEntropy
+public import Mathlib.Tactic.IntervalCases
+
+@[expose] public section
 
 /-! One arithmetic interval for every complementary power from seven
 through fifteen. The finite calculation concerns only lcm(1,...,v), not
@@ -7,6 +11,7 @@ actions, groups, dominant exponents, or scalar-fit certificates. Removing
 the actual binary primary part gives the same bounds on the literal top
 degree's complementary logarithm. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinarySmallComplementSevenEntropy
 

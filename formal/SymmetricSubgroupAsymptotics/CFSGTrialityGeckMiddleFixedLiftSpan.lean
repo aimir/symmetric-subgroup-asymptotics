@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedCommutators
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleTensorCovariance
-import SymmetricSubgroupAsymptotics.CFSGTrialityMiddleFixedTensorSpan
-import SymmetricSubgroupAsymptotics.CFSGAdditiveImageScalarSpan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedCommutators
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleTensorCovariance
+public import SymmetricSubgroupAsymptotics.CFSGTrialityMiddleFixedTensorSpan
+public import SymmetricSubgroupAsymptotics.CFSGAdditiveImageScalarSpan
+
+@[expose] public section
 
 /-! Constructive fixed-word lifts of all eight fixed tensor coordinates
 and constructive derived-word lifts of all seven raised coordinates.

@@ -1,12 +1,17 @@
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.Data.ZMod.Basic
+module
+
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.LinearAlgebra.Span.Basic
+public import Mathlib.Data.ZMod.Basic
+
+@[expose] public section
 
 /-! Small analytic witnesses separating fixed vectors and fixed dual
 vectors from irreducibility in dimension three over F2. The finite checks
 quantify only over the eight vectors, not over any group or subgroup. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 open scoped Matrix
 
 namespace SymmetricSubgroupAsymptotics.BinaryThreeInvariantSubspaces

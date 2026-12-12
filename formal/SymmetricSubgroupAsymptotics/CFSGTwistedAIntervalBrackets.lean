@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAIntervalJacobi
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAIntervalJacobi
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Right-nested interval brackets and their far/right-end actions.
 These Lie identities do not assume a faithful matrix realization. -/

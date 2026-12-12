@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedCoordinateParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedCoordinateParameters
+
+@[expose] public section
 
 /-! The displayed fixed sections realize the Frobenius-triple coordinates
 in the actual height quotient.  The representatives below are literal
 positive-group elements, with their matrix values identified explicitly. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

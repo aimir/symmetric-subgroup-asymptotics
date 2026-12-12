@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalDiagonalNormalizer
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalParabolicLabels
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterParabolicWordMenu
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalDiagonalNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalParabolicLabels
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterParabolicWordMenu
+
+@[expose] public section
 
 /-! The actual outer reflection coset is intrinsic in the original
 Ree quotient. The parabolic flag reduces the finite word menu to two
 actions; diagonal invariance excludes the identity coset. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalOuterWeylCoset

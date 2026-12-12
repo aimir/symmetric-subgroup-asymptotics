@@ -2,6 +2,7 @@ import SymmetricSubgroupAsymptotics.DegreeSixHighStructuralOwnerWithoutCatalogue
 
 /-! The actual degree6 owner keeps its order-three complement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics

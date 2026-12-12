@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckFixedWordOpposition
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedRootLineCell
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateDisjoint
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckFixedWordOpposition
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedRootLineCell
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateDisjoint
+
+@[expose] public section
 
 /-! The actual identity-twist positive group acts transitively on its
 disjoint conjugates inside the fixed matrix group. The proof uses

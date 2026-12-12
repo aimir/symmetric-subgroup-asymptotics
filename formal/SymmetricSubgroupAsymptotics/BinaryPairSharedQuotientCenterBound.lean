@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairQuotientCenterProjection
 top isomorphism. The denominator is the original coordinate normal and
 all affine lift offsets are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 

@@ -7,6 +7,7 @@ and nonreturn at one supply a prime divisor of that literal model's
 cardinality. No model identification, known order, simplicity, or full
 permutation-power identity is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyTwoSelectedWordOrder
 open CFSG.Models.Mathieu22Construction

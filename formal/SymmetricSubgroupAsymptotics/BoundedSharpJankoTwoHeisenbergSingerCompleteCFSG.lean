@@ -6,6 +6,7 @@ original simple factor. Both residual branches retain the predecessor's
 actual witnesses, all exclusion guards, and the original degree bounds.
 The resulting bounded-sharp theorem has only the CFSG input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BoundedSharpJankoTwoHeisenbergSingerCompleteCFSG
@@ -26,7 +27,7 @@ theorem not_primitive_residual (hhi : n ≤ 21) : ¬PrimitiveSporadicResidual J 
     (tag_of_guards s hY hnew hlarge hm hc hj hh ht hl ho hco hco2)
   subst s
   exact PrimitiveSocleJankoTwoHeisenbergSingerExclusion.not_jankoTwo_of_degree_le_twentyOne
-    D (by simpa only [Nat.card_fin] using hhi) e
+    D (by simpa only [Nat.card_fin] using! hhi) e
 
 theorem not_original_nonaffine_residual : ¬OriginalNonaffineSporadicResidual J := by
   intro h

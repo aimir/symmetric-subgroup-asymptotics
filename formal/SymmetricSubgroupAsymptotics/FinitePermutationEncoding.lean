@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FiniteCayleyReflection
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteCayleyReflection
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 /-!
 # Compact faithful permutation codes

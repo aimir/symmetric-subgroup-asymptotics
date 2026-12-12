@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryInflationKernel
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryInflationKernel
+
+@[expose] public section
 
 /-! Actual transgression from invariant characters of the original kernel.
 A set-theoretic section constructs cocycle/primitive pairs; it is not a group
@@ -7,6 +11,7 @@ all original characters vanish on the exact kernel. The resulting equality
 concerns mathlib's actual H² inflation kernel, including arbitrary finite
 source groups, with no replacement by a numerical proxy. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open CategoryTheory
 
@@ -185,10 +190,14 @@ theorem kernel_finrank_eq_relativeHead_of_ker_eq [Finite G]
     Module.finrank (ZMod 2) (binaryH2Pullback β).ker =
       Module.finrank (ZMod 2) (primeRelativeCharacters 2 β.ker) := by
   letI : Finite Q := Finite.of_surjective β hβ
-  have hclass := (BinaryInflationKernel.classMap β).finrank_range_add_finrank_ker
+  have hclass := LinearMap.finrank_range_add_finrank_ker (K := ZMod 2)
+    (V := BinaryInflationKernel.primitives β) (V₂ := (binaryH2Pullback β).ker)
+    (BinaryInflationKernel.classMap β)
   rw [LinearMap.range_eq_top.mpr (BinaryInflationKernel.classMap_surjective β),
     finrank_top] at hclass
-  have hrestriction := (BinaryInflationKernel.restriction β).finrank_range_add_finrank_ker
+  have hrestriction := LinearMap.finrank_range_add_finrank_ker (K := ZMod 2)
+    (V := BinaryInflationKernel.primitives β) (V₂ := primeRelativeCharacters 2 β.ker)
+    (BinaryInflationKernel.restriction β)
   rw [LinearMap.range_eq_top.mpr (restriction_surjective β hβ),finrank_top] at hrestriction
   rw [hker] at hclass
   omega

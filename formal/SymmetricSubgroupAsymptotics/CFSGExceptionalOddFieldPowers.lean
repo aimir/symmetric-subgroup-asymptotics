@@ -1,9 +1,14 @@
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Algebra.CharP.Reduced
+module
+
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Algebra.CharP.Reduced
+
+@[expose] public section
 
 /-! Odd-degree exceptional field powers. These are literal iterated
 Frobenius maps on a field of cardinality p^(2m+1), with proved inverse
 maps. No exceptional group endomorphism or generated graph is asserted. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
@@ -30,7 +35,7 @@ theorem frobenius_cycle (x : K) : iterateFrobenius K p (2*m+1) x=x := by
   letI : Fintype K := Fintype.ofFinite K
   change x^(p^(2*m+1))=x
   have hc : Fintype.card K=p^(2*m+1) := by
-    simpa only [Nat.card_eq_fintype_card] using hcard
+    simpa only [Nat.card_eq_fintype_card] using! hcard
   rw [←hc]
   exact FiniteField.pow_card x
 

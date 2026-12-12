@@ -10,6 +10,9 @@ AI usage: Developed with assistance from Claude Code (Fable 5, 1M context,
 high reasoning).
 -/
 import SymmetricSubgroupAsymptotics.External.CFSG.Certificates.Mathieu24.GeneratedSubgroup
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 
 /-!
 # Words in the M24 generators

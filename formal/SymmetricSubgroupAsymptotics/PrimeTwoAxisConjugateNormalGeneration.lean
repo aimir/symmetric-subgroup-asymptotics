@@ -7,6 +7,7 @@ subgroup. One actual axis element and its actual ambient conjugate then
 normally generate it. There is no supplied module action, abstract normal
 rank bound, independent coordinate subgroup, or ordinary-extension claim. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimeTwoAxisConjugateNormalGeneration
@@ -47,16 +48,16 @@ theorem normalGen_le_one_of_actual_conjugate_axes
         apply hjoint
         apply Prod.ext
         · change f (x^a*y^b) = f zN
-          simpa only [map_mul,map_pow,hyf,one_pow,mul_one] using ha
+          simpa only [map_mul,map_pow,hyf,one_pow,mul_one] using! ha
         · change g (x^a*y^b) = g zN
-          simpa only [map_mul,map_pow,hgx,one_pow,one_mul] using hb
+          simpa only [map_mul,map_pow,hgx,one_pow,one_mul] using! hb
       have hzM : (x : G)^a*(y : G)^b ∈ M :=
         M.mul_mem (M.pow_mem hxM a) (M.pow_mem hyM b)
       have he : (x : G)^a*(y : G)^b = z := congrArg Subtype.val hxy
       exact he ▸ hzM
   have hh := MarkedC4.normalGen_le (N := N) (s := {(x : G)})
-    (by simpa only [Finset.coe_singleton,Set.singleton_subset_iff] using x.property)
-    (by simpa only [Finset.coe_singleton,M] using hcl)
-  simpa only [Finset.card_singleton] using hh
+    (by simpa only [Finset.coe_singleton,Set.singleton_subset_iff] using! x.property)
+    (by simpa only [Finset.coe_singleton,M] using! hcl)
+  simpa only [Finset.card_singleton] using! hh
 
 end SymmetricSubgroupAsymptotics.PrimeTwoAxisConjugateNormalGeneration

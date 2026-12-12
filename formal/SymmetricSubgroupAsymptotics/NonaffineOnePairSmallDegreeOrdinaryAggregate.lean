@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.ImprimitiveMinimumRateScaling
-import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+module
+
+public import SymmetricSubgroupAsymptotics.ImprimitiveMinimumRateScaling
+public import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+
+@[expose] public section
 
 /-! One actual pair head, outer multiplicity at most three and the
 rounded actual top ceiling fit all local degrees from 10 through 24.
 This is one scalar band, not a list of actions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.NonaffineOnePairSmallDegreeOrdinaryAggregate
 open ActualWreathChiefUnitMinimumRate
@@ -24,8 +29,8 @@ theorem one_pair_cost_le (r t : ℕ) (hr : 10 ≤ r) (hsmall : r < 25) (ht : 2 �
   have hw : 0 < w := Real.sqrt_pos.mpr (add_pos_of_nonneg_of_pos hL he)
   have hLu : L ≤ 5 := by
     have hh := IntegerLogSquareRootCeilingCertificate.log_upper r 1 5
-      (by omega) (by decide) (by simpa only [pow_one] using (show r ≤ 2^5 by omega))
-    simpa only [Nat.cast_one,div_one] using hh
+      (by omega) (by decide) (by simpa only [pow_one] using! (show r ≤ 2^5 by omega))
+    simpa only [Nat.cast_one,div_one] using! hh
   have hroot1 : Real.sqrt (L+1) ≤ 5/2 :=
     Real.sqrt_le_iff.mpr ⟨by norm_num,by linarith only [hLu]⟩
   have hroot4 : Real.sqrt (L+4) ≤ 3 :=

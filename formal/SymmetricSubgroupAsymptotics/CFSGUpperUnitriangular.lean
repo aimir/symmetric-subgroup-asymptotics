@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryMatrices
-import Mathlib.LinearAlgebra.Matrix.Block
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryMatrices
+public import Mathlib.LinearAlgebra.Matrix.Block
+
+@[expose] public section
 
 /-! Literal upper-triangular and upper-unitriangular subgroups of SL_n.
 All conditions are on the entries of the original determinant-one matrix,

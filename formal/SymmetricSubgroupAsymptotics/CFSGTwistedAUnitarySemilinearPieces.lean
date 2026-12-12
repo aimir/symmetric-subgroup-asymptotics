@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianSemilinearPiece
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryIsotropicSpaceAction
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStandardCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianSemilinearPiece
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryIsotropicSpaceAction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStandardCoordinates
+
+@[expose] public section
 
 /-! Actual original unitary automorphisms have constructed semilinear
 representatives on every singular subspace of dimension at least three.
 The full maximal-separation premise is discharged here from the natural
 unitary action; no polar recognition hypothesis remains in this step. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

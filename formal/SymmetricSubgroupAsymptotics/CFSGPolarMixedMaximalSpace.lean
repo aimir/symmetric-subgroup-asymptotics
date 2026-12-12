@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGPolarPointFunctionals
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPolarPointFunctionals
+
+@[expose] public section
 
 /-! Replacing one hyperplane of a singular space by an actual singular
 vector constructs a singular space of the SAME dimension. Its dimension
 and perpendicular kernel are proved, rather than supplied by a polar
 space recognition premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPolarSubspacePoints
 open CFSGSingularPlaneTriangle

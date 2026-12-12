@@ -12,6 +12,7 @@ has uniform normal-generator bound two, with arbitrary correlations
 between its coordinate ranges retained. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

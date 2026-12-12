@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryMatrices
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.GroupTheory.Perm.Sign
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryMatrices
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+public import Mathlib.GroupTheory.Perm.Sign
+
+@[expose] public section
 
 /-! Literal monomial matrices and determinant-one lifts of point
 permutations. Their diagonal conjugation keeps the actual point chart. -/

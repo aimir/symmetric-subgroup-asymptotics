@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGHeisenbergSymplecticQuotient
-import SymmetricSubgroupAsymptotics.CFSGHeisenbergCentralIsotropy
-import Mathlib.Algebra.Algebra.ZMod
-import Mathlib.FieldTheory.Finiteness
-import Mathlib.Tactic.Linarith
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHeisenbergSymplecticQuotient
+public import SymmetricSubgroupAsymptotics.CFSGHeisenbergCentralIsotropy
+public import Mathlib.Algebra.Algebra.ZMod
+public import Mathlib.FieldTheory.Finiteness
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! A centre-proper subgroup of the actual Heisenberg group over a
 finite field has at most q^m vector parameters. Its central intersection

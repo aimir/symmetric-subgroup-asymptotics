@@ -7,6 +7,7 @@ A proper S3 kernel image costs one generator. A full kernel image gives
 an actual proved direct-product equivalence, and its S3 factor shares a
 slot. No product decomposition is assumed in the statement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ThreePointFibreOrdinaryGenerators
 

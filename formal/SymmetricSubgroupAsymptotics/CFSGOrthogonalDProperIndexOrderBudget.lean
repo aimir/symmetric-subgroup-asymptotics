@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDOriginalOrderUpper
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexStarLower
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDFourOuterCardinality
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDOuterCardinality
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDOriginalOrderUpper
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexStarLower
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDFourOuterCardinality
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDOuterCardinality
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsParameters
+
+@[expose] public section
 
 /-! An order-plus-outer budget for EVERY proper subgroup of the
 ORIGINAL type-D simple model. The inputs are the proved literal matrix
 quotient, the actual q^(r-1) root star and the proved outer bounds. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDProperIndexOrderBudget
@@ -46,7 +51,7 @@ theorem typeD_field_power_le_proper_index (r : ℕ) (hr : 4≤r) (q : CFSG.Prime
     q.Field s (H.map e.toMonoidHom) hmap
   have hidx : (H.map e.toMonoidHom).index=H.index := H.index_map_equiv e
   rw [hidx] at hi
-  simpa only [q.card_field,show s+4-1=s+3 by omega] using hi
+  simpa only [q.card_field,show s+4-1=s+3 by omega] using! hi
 
 theorem typeD_outer_card_le_twentyFour_exponent (r : ℕ) (hr : 4≤r) (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.D r q)] :
@@ -57,7 +62,7 @@ theorem typeD_outer_card_le_twentyFour_exponent (r : ℕ) (hr : 4≤r) (q : CFSG
       exact typeD_four_outer_card_le q
     · exact (typeD_high_outer_card_le r (by omega) q).trans
         (Nat.mul_le_mul_right _ (by decide : 8≤24))
-  simpa only [CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q] using hb
+  simpa only [CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q] using! hb
 
 theorem typeD_outer_card_le_proper_index_square (r : ℕ) (hr : 4≤r) (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.D r q)]

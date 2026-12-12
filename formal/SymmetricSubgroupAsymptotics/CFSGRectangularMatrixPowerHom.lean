@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixPowerHom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixPowerHom
+
+@[expose] public section
 
 /-! Rectangular integer exponent maps compose by matrix multiplication.
 This keeps finite integral embedding certificates separate from concrete
 field or matrix-group simplification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGRectangularMatrixPowerHom

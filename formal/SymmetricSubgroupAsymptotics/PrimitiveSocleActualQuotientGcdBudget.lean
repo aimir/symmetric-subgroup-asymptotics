@@ -7,6 +7,7 @@ gcd pays its ordinary rank. In particular the full outer group is never
 substituted for a smaller quotient that the same action cannot realize.
 No model-order table, catalogue or permutation-generator input is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleActualQuotientGcdBudget
 open PrimitiveSocleRawStructure FiniteGroupPrimeMultiplicityGenerators
@@ -17,17 +18,17 @@ variable {G X : Type} [Group G] [Finite G] [Finite X] [MulAction G X] [FaithfulS
 theorem quotient_card_dvd_degree_factorial_div_normal (N : Subgroup G) [N.Normal] :
     Nat.card (G ⧸ N) ∣ (Nat.card X).factorial / Nat.card N := by
   have hG : Nat.card G ∣ (Nat.card X).factorial := by
-    simpa only [Nat.card_perm] using Subgroup.card_dvd_of_injective
+    simpa only [Nat.card_perm] using! Subgroup.card_dvd_of_injective
       (MulAction.toPermHom G X) MulAction.toPerm_injective
   have hprod : Nat.card N * Nat.card (G ⧸ N) = Nat.card G := by
-    simpa only [N.index_eq_card] using N.card_mul_index
+    simpa only [N.index_eq_card] using! N.card_mul_index
   have hN : Nat.card N ∣ (Nat.card X).factorial :=
     (show Nat.card N ∣ Nat.card G from ⟨Nat.card (G ⧸ N),hprod.symm⟩).trans hG
   have hmul : Nat.card N * Nat.card (G ⧸ N) ∣ (Nat.card X).factorial := by
     rw [hprod]
     exact hG
   apply (Nat.dvd_div_iff_mul_dvd hN).mpr
-  simpa only [Nat.mul_comm] using hmul
+  simpa only [Nat.mul_comm] using! hmul
 end Normal
 
 variable {G X : Type} [Group G] [Finite G] [Finite X] [MulAction G X] [FaithfulSMul G X]
@@ -37,7 +38,7 @@ theorem quotient_card_dvd_degree_factorial_div_simple (hk : D.factorCount = 1) :
     Nat.card (G ⧸ finiteGroupSocle G) ∣ (Nat.card X).factorial / Nat.card D.Simple := by
   have hN : Nat.card (finiteGroupSocle G) = Nat.card D.Simple :=
     Nat.card_congr (D.oneFactorEquiv hk).toEquiv
-  simpa only [hN] using
+  simpa only [hN] using!
     (quotient_card_dvd_degree_factorial_div_normal (X := X) (finiteGroupSocle G))
 
 theorem quotient_card_dvd_joint_order (hk : D.factorCount = 1) :

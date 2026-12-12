@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicBlockCoordinates
-import SymmetricSubgroupAsymptotics.CFSGMatrixIdentityExtension
-import Mathlib.LinearAlgebra.Matrix.Reindex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicBlockCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGMatrixIdentityExtension
+public import Mathlib.LinearAlgebra.Matrix.Reindex
+
+@[expose] public section
 
 /-! Actual matrix-unit extension fixing the final hyperbolic pair.
 This file proves the literal block action and injectivity only; root
 membership in the original Derived preimage is a separate obligation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -39,8 +44,8 @@ theorem blockMatrixHom_injective (n : ℕ) : Function.Injective (blockMatrixHom 
   intro A B h
   ext i j
   have he := congrArg (fun M : Mat K (n + 1) => M (blockIndex n i) (blockIndex n j)) h
-  dsimp only at he
-  simpa only [blockMatrixHom_block_block] using he
+  dsimp -failIfUnchanged only at he
+  simpa only [blockMatrixHom_block_block] using! he
 
 theorem blockUnitHom_injective (n : ℕ) : Function.Injective (blockUnitHom K n) := by
   intro A B h

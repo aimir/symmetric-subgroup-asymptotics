@@ -1,12 +1,17 @@
-import Mathlib.Algebra.Group.TypeTags.Basic
-import Mathlib.Algebra.GroupWithZero.Units.Lemmas
-import Mathlib.Algebra.Field.Defs
-import Mathlib.Algebra.Ring.Aut
+module
+
+public import Mathlib.Algebra.Group.TypeTags.Basic
+public import Mathlib.Algebra.GroupWithZero.Units.Lemmas
+public import Mathlib.Algebra.Field.Defs
+public import Mathlib.Algebra.Ring.Aut
+
+@[expose] public section
 
 /-! A Cartan exponent minus one couples two field actions exactly.
 The relation is expressed by literal rank-one root words and uses no
 power-surjectivity or assumption on the characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGRankOneTorusFieldCoupling
@@ -48,6 +53,6 @@ theorem field_eq_of_inverse_torus_action
   by_cases ht : t=0
   · simp only [ht,map_zero]
   · have he := hunit ((Units.mk0 t ht)⁻¹)
-    simpa only [Units.val_inv_eq_inv_val,Units.val_mk0,inv_inv] using he
+    simpa only [Units.val_inv_eq_inv_val,Units.val_mk0,inv_inv] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGRankOneTorusFieldCoupling

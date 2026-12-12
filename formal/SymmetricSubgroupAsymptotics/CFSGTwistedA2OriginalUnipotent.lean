@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentGroup
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentFixed
-import SymmetricSubgroupAsymptotics.CFSGTwistedAFixedLiftPullback
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentGroup
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentFixed
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAFixedLiftPullback
+
+@[expose] public section
 
 /-! An actual q^3 p-subgroup in the ORIGINAL rank-two fixed source.
 Its injection is proved using the actual natural-action kernel and the

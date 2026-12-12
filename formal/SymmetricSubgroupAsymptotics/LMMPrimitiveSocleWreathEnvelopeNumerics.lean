@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.LMMPolylogRectangularLiftCost
 The actual quotient rank q is retained. Every quotient image, support,
 twist and lift in the literal envelope is charged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.LMMPrimitiveSocleWreathEnvelopeNumerics
@@ -44,7 +47,7 @@ theorem wholeCount_large_local (A B C : ℝ) (hA : 0 ≤ A) (hB : 0 ≤ B) (hC :
   have hN₂r : N₂ ≤ r := (le_max_right _ _).trans ((le_max_right _ _).trans hlarge)
   have hrt : r ≤ r*t := Nat.le_mul_of_pos_right r (by omega)
   have hm : ((t*k : ℕ) : ℝ) ≤ (t : ℝ)*L := by
-    simpa only [Nat.cast_mul] using mul_le_mul_of_nonneg_left hk (Nat.cast_nonneg t)
+    simpa only [Nat.cast_mul] using! mul_le_mul_of_nonneg_left hk (Nat.cast_nonneg t)
   have hd : ((t*a : ℕ) : ℝ) ≤ B*((t*k : ℕ) : ℝ)*L := by
     have hh := mul_le_mul_of_nonneg_left ha (Nat.cast_nonneg t)
     push_cast
@@ -76,14 +79,14 @@ theorem wholeCount_large_local (A B C : ℝ) (hA : 0 ≤ A) (hB : 0 ≤ B) (hC :
     have hbpowR : (0 : ℝ) < ((b^((t*k)*q) : ℕ) : ℝ) := by exact_mod_cast hbpow
     apply (Real.logb_le_iff_le_rpow (by norm_num : (1 : ℝ)<2) hbpowR).mp
     rw [Nat.cast_pow,Real.logb_pow]
-    simpa only [Nat.cast_mul] using hsimplelog.trans (hN₁ r t hr ht (hN₁r.trans hrt))
+    simpa only [Nat.cast_mul] using! hsimplelog.trans (hN₁ r t hr ht (hN₁r.trans hrt))
   have hquot : ((s^(t*q) : ℕ) : ℝ) ≤ (2 : ℝ)^((ε/3)*((r*t : ℕ) : ℝ)^2) := by
     have hs0 : 0 < s := by omega
     have hspow : 0 < (s^(t*q) : ℕ) := by positivity
     have hspowR : (0 : ℝ) < ((s^(t*q) : ℕ) : ℝ) := by exact_mod_cast hspow
     apply (Real.logb_le_iff_le_rpow (by norm_num : (1 : ℝ)<2) hspowR).mp
     rw [Nat.cast_pow,Real.logb_pow]
-    simpa only [Nat.cast_mul] using hquotlog.trans (hN₂ r t hr ht (hN₂r.trans hrt))
+    simpa only [Nat.cast_mul] using! hquotlog.trans (hN₂ r t hr ht (hN₂r.trans hrt))
   have hfactor : wholeCount t k a q s b u =
       restrictedCount (t*k) u (t*a) b*s^(t*q)*b^((t*k)*q) := by
     dsimp only [wholeCount,restrictedCount]
@@ -96,7 +99,7 @@ theorem wholeCount_large_local (A B C : ℝ) (hA : 0 ≤ A) (hB : 0 ≤ B) (hC :
     have hh := mul_le_mul (mul_le_mul hrestricted hquot (by positivity) (by positivity))
       hsimple (by positivity) (by positivity)
     rw [hfactor]
-    simpa only [Nat.cast_mul] using hh
+    simpa only [Nat.cast_mul] using! hh
   have heq : (2 : ℝ)^((ε/3)*((r*t : ℕ) : ℝ)^2)*
         (2 : ℝ)^((ε/3)*((r*t : ℕ) : ℝ)^2)*(2 : ℝ)^((ε/3)*((r*t : ℕ) : ℝ)^2) =
       (2 : ℝ)^(ε*((r*t : ℕ) : ℝ)^2) := by

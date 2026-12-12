@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.NormalSubgroupOrbitIndex
-import SymmetricSubgroupAsymptotics.PrimeCharacterSubgroupCapacity
+module
+
+public import SymmetricSubgroupAsymptotics.NormalSubgroupOrbitIndex
+public import SymmetricSubgroupAsymptotics.PrimeCharacterSubgroupCapacity
+
+@[expose] public section
 
 /-! Exact orbit counts for the common kernel of an injected family of
 original prime characters. The exponent counts exactly the retained

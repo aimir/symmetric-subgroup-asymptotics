@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryRankAdditiveNormalFTopCriterion
 proved centre bound on the SAME quotient. This avoids adding separate
 worst-case exponents for the kernel and the retained top centre. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
@@ -45,8 +48,8 @@ theorem binary_rank_additive_normalF_top_unit_criterion_of_quotient_center
   have hp := normalF_unit_packet_of_actual_product_bound (⊤ : Subgroup Q) b c (by
     simpa only [MarkedC4.RDTNormalFInterface.targetCommutator,
       MarkedC4.RDTNormalFInterface.targetCentralizer,Subgroup.coe_top,
-      Subgroup.centralizer_univ] using hproduct) (by
+      Subgroup.centralizer_univ] using! hproduct) (by
     simpa only [MarkedC4.RDTNormalFInterface.targetCentralizer,Subgroup.coe_top,
-      Subgroup.centralizer_univ] using hcenter)
+      Subgroup.centralizer_univ] using! hcenter)
   exact ⟨⊤,inferInstance,hp.1,hp.2⟩
 end SymmetricSubgroupAsymptotics

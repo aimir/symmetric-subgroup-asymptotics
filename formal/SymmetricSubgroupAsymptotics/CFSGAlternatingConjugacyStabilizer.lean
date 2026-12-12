@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGAlternatingThreeCycleRecognition
-import SymmetricSubgroupAsymptotics.CFSGAlternatingOuterAutomorphisms
-import SymmetricSubgroupAsymptotics.CFSGAutomorphismConjugacyClassAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingThreeCycleRecognition
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingOuterAutomorphisms
+public import SymmetricSubgroupAsymptotics.CFSGAutomorphismConjugacyClassAction
+
+@[expose] public section
 
 /-! The actual permutation-conjugation image is exactly the stabilizer
 of the single-three-cycle conjugacy class, including degree six. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -20,7 +25,7 @@ theorem preserves_of_one (n : ℕ) (hn : 5≤n)
     ∀ h : A n,h.val.IsThreeCycle→(f h).val.IsThreeCycle := by
   intro h hh
   have hc : IsConj g h := alternatingGroup.isThreeCycle_isConj
-    (by simpa only [Nat.card_fin] using hn) hg hh
+    (by simpa only [Nat.card_fin] using! hn) hg hh
   have hm := f.toMonoidHom.map_isConj hc
   have hs := (alternatingGroup (Fin n)).subtype.map_isConj hm
   have he := Equiv.Perm.isConj_iff_cycleType_eq.mp hs

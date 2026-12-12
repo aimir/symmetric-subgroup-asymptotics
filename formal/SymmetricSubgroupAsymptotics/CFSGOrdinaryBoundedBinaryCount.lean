@@ -12,6 +12,9 @@ binary family is obtained by setting the mark rank to zero in the proved
 actual-word theorem. All its former literature hypotheses are installed
 by proved theorems. In particular neither hodd nor T1 occurs as a premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -54,7 +57,7 @@ theorem bounded_binary_card_le (C b : ℕ) (hb : 1≤b) :
     simpa only [BoundedNilpotentTargetConvolution.binaryMoment,pow_zero,
       Finset.sum_const,Finset.card_univ,nsmul_eq_mul,mul_one,
       Nat.card_eq_fintype_card,Nat.cast_zero,mul_zero,zero_pow (by decide : 2≠0),
-      zero_div,add_zero,markedF] using hcount
+      zero_div,add_zero,markedF] using! hcount
   exact hc.trans (Real.rpow_le_rpow_of_exponent_le (by norm_num) (add_le_add le_rfl herr))
 
 /-- The sharp bounded binary estimate has one absolute coefficient at

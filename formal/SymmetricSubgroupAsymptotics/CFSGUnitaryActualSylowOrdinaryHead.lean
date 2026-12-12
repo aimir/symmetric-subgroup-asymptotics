@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleUnitaryOneFactorOrdinaryTail
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleUnitaryOneFactorOrdinaryTail
+
+@[expose] public section
 
 /-! The actual upper/opposite generation and the selected actual original
 Sylow give an ordinary head bound independently of any permutation-degree
 tail. The derived group and central quotient remain literal. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGUnitaryActualSylowOrdinaryHead

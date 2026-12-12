@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6PairNormalizerScalars
-import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedGeneratedGroup
-import SymmetricSubgroupAsymptotics.CFSGFFourE6CharacteristicTwoNormImage
-import Mathlib.GroupTheory.Subgroup.Centralizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6PairNormalizerScalars
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedGeneratedGroup
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6CharacteristicTwoNormImage
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+
+@[expose] public section
 
 /-! A central element of the actual folded group fixes all six ambient
 positive simple parameters. Pair normalization and faithful folded
 parameter charts supply the argument; no original F4 simplicity is used.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -53,11 +58,11 @@ private theorem orbit_scalar_one (g:F) (hg:g∈Subgroup.center F) (a:Fin 4) (c:K
       rawOrbitHom K (RingEquiv.refl K) false a (Multiplicative.ofAdd 1) := by
     rw [rawOrbit_id,←folded_root_eq_orbitParameter]
     have he:=congrArg (fun z:F=>(z*g⁻¹).val) hcomm
-    simpa only [Subgroup.coe_mul,Subgroup.coe_inv,mul_assoc,mul_inv_cancel,mul_one] using he
+    simpa only [Subgroup.coe_mul,Subgroup.coe_inv,mul_assoc,mul_inv_cancel,mul_one] using! he
   have hp:=rawOrbit_injective K false a (hconj.symm.trans (hc 1))
   have hval:=congrArg Multiplicative.toAdd hp
   apply Units.ext
-  simpa only [mul_one,Units.val_one] using hval.symm
+  simpa only [mul_one,Units.val_one] using! hval.symm
 
 private theorem center_fixes_paired (g:F) (hg:g∈Subgroup.center F) (j:Fin 2) :
     (∀t:K,g.val*canonicalRoot rawData K false (pairedNode j) t*g.val⁻¹=
@@ -71,7 +76,7 @@ private theorem center_fixes_paired (g:F) (hg:g∈Subgroup.center F) (j:Fin 2) :
   have hp (t:K):g.val*canonicalRoot rawData K false (pairedPartner j) t*g.val⁻¹=
       canonicalRoot rawData K false (pairedPartner j) ((c:K)*t) := by
     have h:=congrArg (unitTwist K (RingEquiv.refl K)) (hc t)
-    simpa only [map_mul,map_inv,hfix,unitTwist_root,RingEquiv.refl_apply] using h
+    simpa only [map_mul,map_inv,hfix,unitTwist_root,RingEquiv.refl_apply] using! h
   have hpair (t:K):g.val*rawPairedHom K (RingEquiv.refl K) false j (Multiplicative.ofAdd t)*g.val⁻¹=
       rawPairedHom K (RingEquiv.refl K) false j (Multiplicative.ofAdd ((c:K)*t)) := by
     change g.val*(canonicalRoot rawData K false (pairedNode j) t*
@@ -85,8 +90,8 @@ private theorem center_fixes_paired (g:F) (hg:g∈Subgroup.center F) (j:Fin 2) :
     · exact orbit_scalar_one K g hg 0 c hpair
     · exact orbit_scalar_one K g hg 1 c hpair
   subst c
-  exact ⟨fun t=>by simpa only [Units.val_one,one_mul] using hc t,
-    fun t=>by simpa only [Units.val_one,one_mul] using hp t⟩
+  exact ⟨fun t=>by simpa only [Units.val_one,one_mul] using! hc t,
+    fun t=>by simpa only [Units.val_one,one_mul] using! hp t⟩
 
 private theorem center_fixes_singleton (g:F) (hg:g∈Subgroup.center F) (j:Fin 2) :
     ∀t:K,g.val*canonicalRoot rawData K false (node j) t*g.val⁻¹=
@@ -99,7 +104,7 @@ private theorem center_fixes_singleton (g:F) (hg:g∈Subgroup.center F) (j:Fin 2
     · exact orbit_scalar_one K g hg 2 c hc
   subst c
   intro t
-  simpa only [Units.val_one,one_mul] using hc t
+  simpa only [Units.val_one,one_mul] using! hc t
 
 theorem center_fixes_ambient_positive (g:F) (hg:g∈Subgroup.center F) (i:Fin 6) (t:K) :
     g.val*canonicalRoot rawData K false i t*g.val⁻¹=canonicalRoot rawData K false i t := by
@@ -117,6 +122,6 @@ theorem center_commutes_ambient_positive (g:F) (hg:g∈Subgroup.center F) (i:Fin
     Commute g.val (canonicalRoot rawData K false i t) := by
   have h:=congrArg (fun u:(Matrix GeckIndex GeckIndex K)ˣ=>u*g.val)
     (center_fixes_ambient_positive K g hg i t)
-  simpa only [mul_assoc,inv_mul_cancel,mul_one] using h
+  simpa only [mul_assoc,inv_mul_cancel,mul_one] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGFFourE6FoldedCenterScalars

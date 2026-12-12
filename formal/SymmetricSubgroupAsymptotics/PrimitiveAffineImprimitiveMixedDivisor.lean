@@ -11,6 +11,7 @@ factors use the binary divisor.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -108,16 +109,16 @@ noncomputable def of_twoTraceyPrimary
       n hn hcomponent
   · let T := tower hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P
     apply ActualWreathCompressionTower.capacityRateBound_min _ _ T
-    · simpa only [Fintype.card_eq_nat_card] using
+    · simpa only [Fintype.card_eq_nat_card] using!
         (ActualWreathCompressionTower.capacityRateBound_traceyPrimary
           q₁ e₁ hq₁ he₁
-          (by simpa only [Fintype.card_eq_nat_card] using hdiv₁)
-          (by simpa only [Fintype.card_eq_nat_card] using hmax₁) T)
-    · simpa only [Fintype.card_eq_nat_card] using
+          (by simpa only [Fintype.card_eq_nat_card] using! hdiv₁)
+          (by simpa only [Fintype.card_eq_nat_card] using! hmax₁) T)
+    · simpa only [Fintype.card_eq_nat_card] using!
         (ActualWreathCompressionTower.capacityRateBound_traceyPrimary
           q₂ e₂ hq₂ he₂
-          (by simpa only [Fintype.card_eq_nat_card] using hdiv₂)
-          (by simpa only [Fintype.card_eq_nat_card] using hmax₂) T)
+          (by simpa only [Fintype.card_eq_nat_card] using! hdiv₂)
+          (by simpa only [Fintype.card_eq_nat_card] using! hmax₂) T)
   · exact hmargin
 
 end ComponentSource

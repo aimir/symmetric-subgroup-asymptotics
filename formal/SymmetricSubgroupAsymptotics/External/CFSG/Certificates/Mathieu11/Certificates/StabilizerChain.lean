@@ -57,7 +57,7 @@ theorem first_orbit_word_witness (x : Fin 11) :
 /-- Every point of `Fin 11` is reached from `0` by an element of `M11`. -/
 theorem first_orbit_M11_witness (x : Fin 11) :
     ∃ g : M11, g.1 (0 : Fin 11) = x :=
-  ⟨Word.toM11 (aPowerWord x.val), by simpa using aPowerWord_maps_zero x⟩
+  ⟨Word.toM11 (aPowerWord x.val), by simpa using! aPowerWord_maps_zero x⟩
 
 /-- The orbit of `0` under the generated group is all of `Fin 11`. -/
 theorem orbit_zero_eq_univ : MulAction.orbit M11 (0 : Fin 11) = Set.univ := by
@@ -67,7 +67,7 @@ theorem orbit_zero_eq_univ : MulAction.orbit M11 (0 : Fin 11) = Set.univ := by
     exact Set.mem_univ x
   · intro _
     obtain ⟨g, hg⟩ := first_orbit_M11_witness x
-    exact ⟨g, by simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using hg⟩
+    exact ⟨g, by simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! hg⟩
 
 /-- The first orbit in the stabilizer-chain plan has size 11. -/
 theorem orbit_zero_ncard : (MulAction.orbit M11 (0 : Fin 11)).ncard = 11 := by
@@ -145,14 +145,14 @@ theorem stabilizer_zero_orbit_one_eq_nonzero :
   · rintro ⟨g, hg⟩ hx0
     have hfix : g.1.1 (0 : Fin 11) = 0 := by
       have hg0 := (MulAction.mem_stabilizer_iff.mp g.2)
-      simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using hg0
+      simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! hg0
     have hmap : g.1.1 (1 : Fin 11) = 0 := by
-      simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx0] using hg
+      simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx0] using! hg
     have h10 : (1 : Fin 11) = 0 := g.1.1.injective (by rw [hmap, hfix])
     exact (by decide : (1 : Fin 11) ≠ 0) h10
   · intro hx
     obtain ⟨g, hg⟩ := second_orbit_stabilizer_witness x hx
-    exact ⟨g, by simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using hg⟩
+    exact ⟨g, by simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! hg⟩
 
 /-- The second orbit in the stabilizer-chain plan has size 10. -/
 theorem stabilizer_zero_orbit_one_ncard :
@@ -263,22 +263,22 @@ theorem stabilizer_zero_one_orbit_two_eq_remaining :
     · intro hx0
       have hfix0 : g.1.1.1 (0 : Fin 11) = 0 := by
         have hg0 := (MulAction.mem_stabilizer_iff.mp g.1.2)
-        simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using hg0
+        simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! hg0
       have hmap : g.1.1.1 (2 : Fin 11) = 0 := by
-        simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx0] using hg
+        simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx0] using! hg
       have h20 : (2 : Fin 11) = 0 := g.1.1.1.injective (by rw [hmap, hfix0])
       exact (by decide : (2 : Fin 11) ≠ 0) h20
     · intro hx1
       have hfix1 : g.1.1.1 (1 : Fin 11) = 1 := by
         have hg1 := (MulAction.mem_stabilizer_iff.mp g.2)
-        simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using hg1
+        simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! hg1
       have hmap : g.1.1.1 (2 : Fin 11) = 1 := by
-        simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx1] using hg
+        simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx1] using! hg
       have h21 : (2 : Fin 11) = 1 := g.1.1.1.injective (by rw [hmap, hfix1])
       exact (by decide : (2 : Fin 11) ≠ 1) h21
   · rintro ⟨hx0, hx1⟩
     obtain ⟨g, hg⟩ := third_orbit_stabilizer_witness x hx0 hx1
-    exact ⟨g, by simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using hg⟩
+    exact ⟨g, by simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! hg⟩
 
 /-- The third orbit in the stabilizer-chain plan has size 9. -/
 theorem stabilizer_zero_one_orbit_two_ncard :
@@ -427,31 +427,31 @@ theorem stabilizer_zero_one_two_orbit_three_eq_remaining :
     · intro hx0
       have hfix0 : g.1.1.1.1 (0 : Fin 11) = 0 := by
         have hg0 := (MulAction.mem_stabilizer_iff.mp g.1.1.2)
-        simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using hg0
+        simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! hg0
       have hmap : g.1.1.1.1 (3 : Fin 11) = 0 := by
-        simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx0] using hg
+        simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx0] using! hg
       have h30 : (3 : Fin 11) = 0 := g.1.1.1.1.injective (by rw [hmap, hfix0])
       exact (by decide : (3 : Fin 11) ≠ 0) h30
     · constructor
       · intro hx1
         have hfix1 : g.1.1.1.1 (1 : Fin 11) = 1 := by
           have hg1 := (MulAction.mem_stabilizer_iff.mp g.1.2)
-          simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using hg1
+          simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! hg1
         have hmap : g.1.1.1.1 (3 : Fin 11) = 1 := by
-          simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx1] using hg
+          simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx1] using! hg
         have h31 : (3 : Fin 11) = 1 := g.1.1.1.1.injective (by rw [hmap, hfix1])
         exact (by decide : (3 : Fin 11) ≠ 1) h31
       · intro hx2
         have hfix2 : g.1.1.1.1 (2 : Fin 11) = 2 := by
           have hg2 := (MulAction.mem_stabilizer_iff.mp g.2)
-          simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using hg2
+          simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! hg2
         have hmap : g.1.1.1.1 (3 : Fin 11) = 2 := by
-          simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx2] using hg
+          simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx2] using! hg
         have h32 : (3 : Fin 11) = 2 := g.1.1.1.1.injective (by rw [hmap, hfix2])
         exact (by decide : (3 : Fin 11) ≠ 2) h32
   · rintro ⟨hx0, hx1, hx2⟩
     obtain ⟨g, hg⟩ := fourth_orbit_stabilizer_witness x hx0 hx1 hx2
-    exact ⟨g, by simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using hg⟩
+    exact ⟨g, by simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! hg⟩
 
 /-- The fourth orbit in the stabilizer-chain plan has size 8. -/
 theorem stabilizer_zero_one_two_orbit_three_ncard :

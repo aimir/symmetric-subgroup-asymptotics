@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.PrimeCharacterGenerators
-import SymmetricSubgroupAsymptotics.PrimeCharacterSubgroupCapacity
-import Mathlib.GroupTheory.PGroup
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeCharacterGenerators
+public import SymmetricSubgroupAsymptotics.PrimeCharacterSubgroupCapacity
+public import Mathlib.GroupTheory.PGroup
+
+@[expose] public section
 
 /-! Actual order consequences of an evaluation-kernel identity. The
 elementary quotient is the image of the original evaluation map, and
 the subgroup order is that of the actual derived subgroup. No ambient
 group table, p-group premise or numerical profile is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

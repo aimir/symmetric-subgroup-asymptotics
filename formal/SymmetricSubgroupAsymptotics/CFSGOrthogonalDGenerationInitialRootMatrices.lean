@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationInitialElements
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationInitialElements
+
+@[expose] public section
 
 /-! Sparse matrices of the literal initial D roots. The transported fork
 is proved to be the two-entry root e1+e_last (and its transpose), including

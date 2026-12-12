@@ -127,7 +127,7 @@ theorem symmetric_full {n : ℕ} (b : Fin n → SymmetricBlocks)
     Subgroup.closure (Set.range b) = ⊤ := by
   have hgen : Subgroup.closure
       ({finRotate 3,Equiv.swap (0 : Fin 3) 1} : Set SymmetricBlocks) = ⊤ := by
-    simpa only [show finRotate 3 (0 : Fin 3) = 1 from rfl] using
+    simpa only [show finRotate 3 (0 : Fin 3) = 1 from rfl] using!
       Equiv.Perm.closure_cycle_adjacent_swap
         (isCycle_finRotate_of_le (by decide : 2 ≤ 3))
         (support_finRotate_of_le (by decide : 2 ≤ 3)) (0 : Fin 3)

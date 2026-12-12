@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.LinearOrbitWitnessCardBound
 replace a full stabilizer count. The full intrinsic radical supplies
 both invariance and state-killing on the SAME original representation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -31,7 +34,7 @@ theorem submodule_le_of_intrinsic_radical_orbit_witnesses
     rintro z ⟨w, _, rfl⟩
     exact w.property
   have hstable (g : G) (z : V) (hz : z ∈ R) : rho g z ∈ R := by
-    simpa only [sub_add_cancel] using R.add_mem (hkill g z (hRS hz)) hz
+    simpa only [sub_add_cancel] using! R.add_mem (hkill g z (hRS hz)) hz
   intro v hv
   by_contra hvS
   have hc : projection v ≠ 0 := by

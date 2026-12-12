@@ -6,6 +6,7 @@ Sylow orbit has stabilizer inside a proper conjugate-Sylow intersection.
 Thus any common divisor of those proper relative indices divides every
 nonfixed orbit. All stabilizers and the local Sylow witness are actual. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SylowIntersectionOrbitDivisibility
@@ -32,7 +33,7 @@ theorem dvd_stabilizer_index_of_not_fixed
     rw [hax]
   let Q : Subgroup P := stabilizer P y
   let R : Subgroup G := Q.map (P : Subgroup G).subtype
-  have hRp : IsPGroup p R := (P.2.to_subgroup Q).map (P : Subgroup G).subtype
+  have hRp : IsPGroup p R := (P.isPGroup.to_subgroup Q).map (P : Subgroup G).subtype
   have hRK : R≤K := by
     rintro _ ⟨a,ha,rfl⟩
     exact ha
@@ -40,9 +41,9 @@ theorem dvd_stabilizer_index_of_not_fixed
     p (g • P) K hPy R hRp hRK
   let c := h.val*g
   have hC : ((c • P : Sylow p G) : Subgroup G)≤K := by
-    simpa only [c,mul_smul] using Sylow.smul_le hPy h
+    simpa only [c,mul_smul] using! Sylow.smul_le hPy h
   have hRC : R≤((c • P : Sylow p G) : Subgroup G) := by
-    simpa only [c,mul_smul] using hh
+    simpa only [c,mul_smul] using! hh
   let I : Subgroup G := (P : Subgroup G) ⊓ ((c • P : Sylow p G) : Subgroup G)
   have hRP : R≤(P : Subgroup G) := by
     rintro _ ⟨a,ha,rfl⟩
@@ -69,7 +70,7 @@ theorem dvd_orbit_card_of_not_fixed [Finite X]
       q ∣ ((P : Subgroup G) ⊓ ((g • P : Sylow p G) : Subgroup G)).relIndex (P : Subgroup G))
     (x : X) (hx : x∈fixedPoints P X) (y : X) (hy : y∉fixedPoints P X) :
     q ∣ Nat.card (orbit P y) := by
-  simpa only [MulAction.index_stabilizer] using
+  simpa only [MulAction.index_stabilizer] using!
     dvd_stabilizer_index_of_not_fixed p P q hintersection x hx y hy
 
 end SymmetricSubgroupAsymptotics.SylowIntersectionOrbitDivisibility

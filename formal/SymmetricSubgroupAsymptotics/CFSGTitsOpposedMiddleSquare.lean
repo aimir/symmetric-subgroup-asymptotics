@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTitsOpposedMiddleFlag
-import SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicMiddleSquare
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTitsOpposedMiddleFlag
+public import SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicMiddleSquare
+
+@[expose] public section
 
 /-! The negative intrinsic flag has a unique involution, the actual
 opposition image of the already recovered middle square. Uniqueness
 uses the original cyclic embedding transported through the actual flag
 equivalences. No target automorphism is lifted to an ambient group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTitsOpposedMiddleSquare
@@ -16,7 +21,7 @@ open CFSGReeFFourMiddleDerivedFiveWord CFSGReeFFourMiddleSquareCommutator
 open CFSGReeFFourMiddleFixedSubgroup CFSGReeFFourOriginalPositiveSylow
 open CFSGReeFFourAmbientCentralQuotientAction CFSGReeFFourOppositionFixedPositiveNegative
 open CFSGReeFFourFixedAmbientHom
-private abbrev D := commutator (originalModelFixed 0)
+abbrev D := commutator (originalModelFixed 0)
 private instance fixedFinite : Finite (originalModelFixed 0) :=
   Finite.of_injective (fixedAmbientHom 0) (fixedAmbientHom_injective 0)
 private def squareSource : D := ⟨(fourCycle 0)^2,square_mem_derived 0⟩
@@ -29,12 +34,24 @@ private theorem squareSource_mem_flag : squareSource∈reflectionIntersection :=
   exact Eq.mpr (congrArg (fun U : Subgroup D => squareSource∈U)
     reflectionIntersection_eq_restricted_middle) hm
 
-private theorem square_mem_intrinsicFlag : middleSquareRoot∈intrinsicFlag := by
+theorem square_mem_intrinsicFlag : middleSquareRoot∈intrinsicFlag := by
   rw [←image_reflectionIntersection,middleSquareRoot_value]
   exact ⟨squareSource,squareSource_mem_flag,rfl⟩
 
-private def positivePoint : intrinsicFlag := ⟨middleSquareRoot,square_mem_intrinsicFlag⟩
-private def negativePoint : negativeIntrinsicFlag := opposedFlagEquiv positivePoint
+def positivePoint : intrinsicFlag := ⟨middleSquareRoot,square_mem_intrinsicFlag⟩
+def negativePoint : negativeIntrinsicFlag := opposedFlagEquiv positivePoint
+
+local instance fixedMulOneClass : MulOneClass (originalModelFixed 0) :=
+  (inferInstance : Group (originalModelFixed 0)).toDivInvMonoid.toMonoid.toMulOneClass
+local instance fixedMulOne : MulOne (originalModelFixed 0) := fixedMulOneClass.toMulOne
+
+local instance derivedMulOneClass : MulOneClass (D) :=
+  (inferInstance : Group (D)).toDivInvMonoid.toMonoid.toMulOneClass
+local instance derivedMulOne : MulOne (D) := derivedMulOneClass.toMulOne
+
+local instance reflectionMulOneClass : MulOneClass (reflectionIntersection) :=
+  (inferInstance : Group (reflectionIntersection)).toDivInvMonoid.toMonoid.toMulOneClass
+local instance reflectionMulOne : MulOne (reflectionIntersection) := reflectionMulOneClass.toMulOne
 
 private def originalEmbedding : reflectionIntersection →* originalModelFixed 0 :=
   D.subtype.comp reflectionIntersection.subtype

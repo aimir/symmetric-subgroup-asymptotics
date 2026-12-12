@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailRootEmbedding
-import Mathlib.LinearAlgebra.Matrix.ToLin
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailRootEmbedding
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+@[expose] public section
 
 /-! The actual tail root embedding acts by the original smaller matrix
 on all tail coordinates and fixes the SAME first hyperbolic coordinates.
 The middle coordinate remains in the tail. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators Matrix

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormMatrixAction
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientOppositionMatching
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormMatrixAction
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientOppositionMatching
+
+@[expose] public section
 
 /-! Signed coordinate transport for the SAME faithful norm26 action.
 Actual integral opposition gives the negative matrix by the already
 checked involution of its orbit-sum basis labels. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix
@@ -49,7 +54,6 @@ theorem normMatrixAction_negative_entry (i : Fin 4) (t : K) (j k : PairIndex) :
   have h := norm_positive_intertwines K i t (normBasis K (negativePair k))
   rw [normOpposition_normBasis,negativePair_involutive] at h
   have hc := congrArg (fun x : characteristicNormImage K=>normCoordinateEquiv K x j) h
-  dsimp only at hc
   rw [normOpposition_coordinates] at hc
   exact hc.symm
 

@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.TwoTripleProperUpperModelCovers
 images of two points in each triple. The finite receipt ranges over the fixed
 six-point permutation domain, rather than over any subgroup or normal lattice. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TwoTriplePhysicalPermutationCover
 open SemidirectProduct

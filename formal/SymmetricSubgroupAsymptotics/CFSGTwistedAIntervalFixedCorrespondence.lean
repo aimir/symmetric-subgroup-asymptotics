@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAIntervalNaturalFaithfulness
-import SymmetricSubgroupAsymptotics.CFSGTwistedAFixedNaturalImage
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalUnitTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAIntervalNaturalFaithfulness
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAFixedNaturalImage
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalUnitTwist
+
+@[expose] public section
 
 /-! Exact natural/source fixed correspondence in every rank. The
 proved original integral tensor basis permits the converse fixed-image
@@ -70,7 +74,12 @@ theorem elementaryToModel_mem_fixed_of_unit_fixed (q : CFSG.PrimePower)
         (elementaryToModel_action K r u)
     change (imageRepresentation (realizationData r) K g
       ((baseChange (realizationData r) K).rangeRestrict x)).val = _ at he
-    simpa only [imageRepresentation_intertwines] using he
+    simp only [imageRepresentation_intertwines, naturalElementaryAction,
+      elementaryImageAction_apply] at he
+    change baseChange (realizationData r) K (g.val x) =
+      (u.val : Mat K r) * baseChange (realizationData r) K x *
+        (↑(u.val⁻¹) : Mat K r) at he
+    exact he
   apply (model_mem_fixed_iff_natural_equation r q g).mpr
   intro x
   rw [hinter]

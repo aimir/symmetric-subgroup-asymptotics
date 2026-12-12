@@ -1,5 +1,10 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7Sns2NumericalRows
-import SymmetricSubgroupAsymptotics.PrimitiveAffineImprimitiveMenuGrowth
+module
+
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import SymmetricSubgroupAsymptotics.Non2PreE7Sns2NumericalRows
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineImprimitiveMenuGrowth
+
+@[expose] public section
 
 /-!
 # Polynomial rows in the bounded numerical owner menu
@@ -12,6 +17,7 @@ constant is assumed or normalized to one.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -23,17 +29,17 @@ permitted. -/
 abbrev PreE7BoundedNumericalOwnedIndex :=
   Σ fw : Fin 1025, PreE7NumericalOwnedIndex fw.1
 
-private def HasPolynomialRow
+def HasPolynomialRow
     (z : PreE7BoundedNumericalOwnedIndex) : Prop :=
   ∃ K : ℝ, ∃ p : ℕ, 0 ≤ K ∧ ∀ b,
     (preE7NumericalOwnedPackage z.2).package.certificate.D b ≤
       K * (1 + (b : ℝ)) ^ p
 
-private noncomputable def boundedPolynomialConstant
+noncomputable def boundedPolynomialConstant
     (z : PreE7BoundedNumericalOwnedIndex) : ℝ :=
   if h : HasPolynomialRow z then Classical.choose h else 1
 
-private noncomputable def boundedPolynomialDegree
+noncomputable def boundedPolynomialDegree
     (z : PreE7BoundedNumericalOwnedIndex) : ℕ :=
   if h : HasPolynomialRow z then
     Classical.choose (Classical.choose_spec h)
@@ -91,7 +97,7 @@ theorem shiftedNatPow_le_widthLogSquared
     nlinarith [sq_nonneg (Real.log X - 1)]
   have hexp : (p : ℝ) * Real.logb 2 X ≤
       (p : ℝ) * w * Real.log X ^ 2 := by
-    simpa only [mul_assoc] using
+    simpa only [mul_assoc] using!
       (mul_le_mul_of_nonneg_left (hlogb.trans hwidth) (Nat.cast_nonneg p))
   have hbase : (1 : ℝ) + (n - w : ℕ) ≤ X := by
     dsimp [X]
@@ -109,7 +115,7 @@ theorem shiftedNatPow_le_widthLogSquared
     _ ≤ _ := Real.rpow_le_rpow_of_exponent_le (by norm_num) hexp
 
 /-- Uniform constants obtained from the finite bounded-width menu. -/
-private noncomputable def boundedPolynomialConstantUpper : ℝ :=
+noncomputable def boundedPolynomialConstantUpper : ℝ :=
   Classical.choose (Finite.exists_le boundedPolynomialConstant)
 
 private theorem boundedPolynomialConstant_le_upper
@@ -117,7 +123,7 @@ private theorem boundedPolynomialConstant_le_upper
     boundedPolynomialConstant z ≤ boundedPolynomialConstantUpper :=
   Classical.choose_spec (Finite.exists_le boundedPolynomialConstant) z
 
-private noncomputable def boundedPolynomialDegreeUpper : ℕ :=
+noncomputable def boundedPolynomialDegreeUpper : ℕ :=
   Classical.choose (Finite.exists_le boundedPolynomialDegree)
 
 private theorem boundedPolynomialDegree_le_upper
@@ -153,7 +159,7 @@ theorem affineSourceLog_le_widthLogSquared
     hargpos hargR
   have hmono : Real.logb 2 (((n - w + 1 : ℕ) : ℝ)) ≤
       Real.logb 2 ((n : ℝ) + 2) := by
-    simpa only [Nat.cast_add, Nat.cast_ofNat] using hmono0
+    simpa only [Nat.cast_add, Nat.cast_ofNat] using! hmono0
   have hlog2pos : 0 < Real.log 2 := Real.log_pos (by norm_num)
   have hloglower : Real.log 2 ≤ Real.log ((n : ℝ) + 2) := by
     exact Real.log_le_log (by norm_num) (by exact_mod_cast
@@ -225,7 +231,7 @@ theorem preE7NumericalOwned_main_envelope :
               (ε * (w : ℝ) ^ 2 + 0 * w +
                 C * w * Real.log ((n : ℝ) + 2) ^ 2) :=
           Real.rpow_le_rpow_of_exponent_le (by norm_num) hexp
-        simpa only [Nat.cast_add, Nat.cast_ofNat] using hpow.trans (by
+        simpa only [Nat.cast_add, Nat.cast_ofNat] using! hpow.trans (by
           nth_rewrite 1 [← one_mul ((2 : ℝ) ^ _)]
           exact mul_le_mul_of_nonneg_right hconst (by positivity))
   · rcases hrest with hpoly | haffine
@@ -260,7 +266,7 @@ theorem preE7NumericalOwned_main_envelope :
       calc
         _ ≤ boundedPolynomialConstant z *
             (1 + ((n - w : ℕ) : ℝ)) ^ boundedPolynomialDegree z := by
-          simpa [z] using hrowz
+          simpa [z] using! hrowz
         _ ≤ K * (1 + ((n - w : ℕ) : ℝ)) ^ boundedPolynomialDegree z :=
           mul_le_mul_of_nonneg_right hconst (by positivity)
         _ ≤ K * (1 + ((n - w : ℕ) : ℝ)) ^
@@ -290,7 +296,7 @@ theorem preE7NumericalOwned_main_envelope :
         _ ≤ (2 : ℝ) ^
             (PrimitiveAffineImprimitiveBlockTransfer.affineComponentWidthCost w +
               8 * (w : ℝ) * Real.logb 2 ((n - w + 1 : ℕ) : ℝ)) := by
-          simpa only [Nat.cast_add, Nat.cast_one] using hold
+          simpa only [Nat.cast_add, Nat.cast_one] using! hold
         _ = (2 : ℝ) ^
             PrimitiveAffineImprimitiveBlockTransfer.affineComponentWidthCost w *
             (2 : ℝ) ^ (8 * (w : ℝ) * Real.logb 2 ((n - w + 1 : ℕ) : ℝ)) := by

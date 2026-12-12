@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalSaturation16T1332
-import SymmetricSubgroupAsymptotics.BinaryCarrierExactOrders16
-import SymmetricSubgroupAsymptotics.PrimeDerivedStarCrossing
-import SymmetricSubgroupAsymptotics.NormalSubgroupSaturationHeadBounds
-import SymmetricSubgroupAsymptotics.PrimeNormalHeadOrder
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalSaturation16T1332
+public import SymmetricSubgroupAsymptotics.BinaryCarrierExactOrders16
+public import SymmetricSubgroupAsymptotics.PrimeDerivedStarCrossing
+public import SymmetricSubgroupAsymptotics.NormalSubgroupSaturationHeadBounds
+public import SymmetricSubgroupAsymptotics.PrimeNormalHeadOrder
+
+@[expose] public section
 
 /-! Crossing normals of the literal 16T1332 action, using the complete
 four-parameter star family and its actual nonempty saturation words.
@@ -11,6 +15,7 @@ commutator need not equal the derived intersection; original powers can
 only improve the head bound. No normal-menu or carrier-weight coverage
 is asserted here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 
@@ -73,7 +78,10 @@ theorem image_add_vanishing_le_four (N : Subgroup Original) [N.Normal]
       BinaryCarrierStarTransport16T1332.evaluationEquiv
       BinaryCarrierStarTransport16T1332.actual_form_eq_star
       (N ⊓ commutator Original) N le_rfl
-      (Submodule.one_le_finrank_iff.mp (vanishing_one_le N hnotDN))
+      ((Submodule.one_le_finrank_iff (R := ZMod 2)
+        (M := primeRelativeCharacters 2 (commutator Original))
+        (S := derivedCharactersVanishingOn 2 (N ⊓ commutator Original))).mp
+        (vanishing_one_le N hnotDN))
 
 theorem head_add_vanishing_le_four (N : Subgroup Original) [N.Normal]
     (hnotND : ¬N ≤ commutator Original) (hnotDN : ¬commutator Original ≤ N) :
@@ -99,9 +107,10 @@ theorem intersection_head_add_vanishing_eq_four (N : Subgroup Original) [N.Norma
     (hnotND : ¬N ≤ commutator Original) (hnotDN : ¬commutator Original ≤ N) :
     Module.finrank (ZMod 2) (derivedCharactersVanishingOn 2 (N ⊓ commutator Original)) +
       Module.finrank (ZMod 2) (primeRelativeCharacters 2 (N ⊓ commutator Original)) = 4 := by
-  simpa only [BinaryCarrierDerivedRadical16T1332.relative_character_rank] using
-    primeRelativeVanishing_finrank_add_head_of_radical_eq 2 (commutator Original)
-      (N ⊓ commutator Original) inf_le_right (intersection_radical_eq N hnotND hnotDN)
+  have h := primeRelativeVanishing_finrank_add_head_of_radical_eq 2 (commutator Original)
+    (N ⊓ commutator Original) inf_le_right (intersection_radical_eq N hnotND hnotDN)
+  simp only [BinaryCarrierDerivedRadical16T1332.relative_character_rank] at h
+  exact h
 
 theorem intersection_head_eq (N : Subgroup Original) [N.Normal]
     (hnotND : ¬N ≤ commutator Original) (hnotDN : ¬commutator Original ≤ N) :

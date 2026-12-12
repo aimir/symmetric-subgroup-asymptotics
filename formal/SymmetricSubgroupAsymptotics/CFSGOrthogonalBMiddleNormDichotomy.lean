@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBNonzeroMiddleCommonNeighbour
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularVectorCount
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBNonzeroMiddleCommonNeighbour
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularVectorCount
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! The SAME original Gram norm leaves exactly two middle-normalized
 vectors once their paired projections share one scalar. No projective
 recognition or field-size estimate is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBMiddleNormDichotomy
@@ -58,9 +63,9 @@ theorem eq_or_antipode_of_paired_scalar (n : ℕ) (v y : Index n → K)
     funext i
     rcases i with (i | i) | ⟨⟩
     · change y (pos n i) = (2 : K) * 0 - v (pos n i)
-      simpa only [mul_zero, zero_sub] using congrFun hp i
+      simpa only [mul_zero, zero_sub] using! congrFun hp i
     · change y (neg n i) = (2 : K) * 0 - v (neg n i)
-      simpa only [mul_zero, zero_sub] using congrFun hn i
+      simpa only [mul_zero, zero_sub] using! congrFun hn i
     · change y (middle n) = (2 : K) * 1 - v (middle n)
       rw [hym, hvm]
       ring

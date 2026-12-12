@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNegativeSimpleRootLine
 /-! Literal canonical words act on original root parameters and root
 lines through the SAME projection. No original automorphism is lifted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalWordRootAction
@@ -53,9 +54,9 @@ theorem originalWord_root_parameter_sign
     change wordUnit A hs hp b₀ s₀ K w*selectedRootElement A hd hs hp ho K k a*
       (wordUnit A hs hp b₀ s₀ K w)⁻¹=selectedRootElement A hd hs hp ho K
         (wordRoot A hs hp b₀ s₀ w k) ((epsilon:K)*a)
-    simpa only [word_eq_canonicalWord] using h K a
+    simpa only [word_eq_canonicalWord] using! h K a
   simpa only [originalWord,rootParameterHom,MonoidHom.comp_apply,map_mul,map_inv]
-    using congrArg (originalProjection A hd hs hp ho K i) he
+    using! congrArg (originalProjection A hd hs hp ho K i) he
 
 theorem originalWord_root_line_map
     [IsSimpleGroup (Projective (cartan b₀ s₀) K)] (i:Fin r)
@@ -69,7 +70,7 @@ theorem originalWord_root_line_map
       elementaryRootSubgroup A hd hs hp ho K (wordRoot A hs hp b₀ s₀ w k) := by
     apply restrict_conjugate H _ _ (rootSubgroup_le_elementary A hd hs hp ho K k)
       (rootSubgroup_le_elementary A hd hs hp ho K _) (elementaryWord A hd hs hp ho K w)
-    simpa only [elementaryWord,word_eq_canonicalWord] using he
+    simpa only [elementaryWord,word_eq_canonicalWord] using! he
   change ((elementaryRootSubgroup A hd hs hp ho K k).map
     (originalProjection A hd hs hp ho K i)).map
       (MulAut.conj (originalProjection A hd hs hp ho K i

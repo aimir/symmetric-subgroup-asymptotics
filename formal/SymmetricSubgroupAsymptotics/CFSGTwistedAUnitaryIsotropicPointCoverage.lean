@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryIsotropicVectorClearing
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryLineNormalization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryIsotropicVectorClearing
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryLineNormalization
+
+@[expose] public section
 
 /-! Every nonzero signed-isotropic vector line is an ACTUAL conjugate
 central point. The proof uses actual opposite pivot, radical clearing
 and the literal three-root Weyl word; no transitive-orbit hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -49,7 +54,7 @@ theorem exists_conjugateCentralPoint_of_isotropic (q : CFSG.PrimePower) (s : ℕ
     (↑(h.val.val⁻¹) : Mat (q.Extension 2) (s + 3)) *ᵥ y) he
   have hv : x = a • unitaryCentralVector q s h⁻¹ := by
     simpa only [Matrix.mulVec_mulVec, Units.inv_mul, Matrix.one_mulVec,
-      Matrix.mulVec_smul] using hh
+      Matrix.mulVec_smul] using! hh
   refine ⟨h⁻¹, ?_⟩
   rw [conjugateCentralPoint_eq_span, hv]
   exact (Submodule.span_singleton_smul_eq (isUnit_iff_ne_zero.mpr ha) _).symm

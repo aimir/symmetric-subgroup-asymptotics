@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.ChiefBlockKernel
-import Mathlib.GroupTheory.GroupAction.Hom
+module
+
+public import SymmetricSubgroupAsymptotics.ChiefBlockKernel
+public import Mathlib.GroupTheory.GroupAction.Hom
+
+@[expose] public section
 
 /-! Actual local coordinates from an original equivariant block map.
 The component is the literal stabilizer image on the original fibre.

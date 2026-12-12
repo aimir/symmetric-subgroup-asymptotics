@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.LocalSemisimpleRoundingCompression
 /-! Pull back the actual semisimple kernel and every quotient axis along an
 actual group equivalence; the original physical width remains unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.LocalSemisimpleRoundingCompressionData
 

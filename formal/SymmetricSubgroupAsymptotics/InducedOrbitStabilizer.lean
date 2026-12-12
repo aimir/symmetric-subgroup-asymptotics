@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.InducedOrbitDecomposition
+module
+
+public import SymmetricSubgroupAsymptotics.InducedOrbitDecomposition
+
+@[expose] public section
 
 /-! The literal stabilizer and twisted fibre of an original induced
 orbit. The support piece is identified with coinduction from that actual
@@ -48,7 +52,7 @@ theorem inducedOrbitRestrict_injective : Function.Injective (inducedOrbitRestric
   apply Subtype.ext
   funext g
   by_cases hg : DoubleCoset.mk H P g=DoubleCoset.mk H P x
-  · obtain ⟨h,hh,p,hp,hg'⟩ := (DoubleCoset.eq H P x g).mp hg.symm
+  · obtain ⟨h,hh,p,hp,hg'⟩ := DoubleCoset.eq.mp hg.symm
     have hval := congrArg (fun u : Representation.coindV
       (inducedOrbitStabilizer H P x).subtype (inducedOrbitFibre H P ρ x) => u.1 ⟨p,hp⟩) he
     change f.1.1 (x*p)=f'.1.1 (x*p) at hval
@@ -96,7 +100,7 @@ theorem inducedOrbit_extension_consistent
 theorem inducedOrbit_exists_decomposition (g : G)
     (hg : DoubleCoset.mk H P g=DoubleCoset.mk H P x) :
     ∃ z : H×P,g=(z.1:G)*x*(z.2:G) := by
-  obtain ⟨h,hh,p,hp,he⟩ := (DoubleCoset.eq H P x g).mp hg.symm
+  obtain ⟨h,hh,p,hp,he⟩ := DoubleCoset.eq.mp hg.symm
   exact ⟨(⟨h,hh⟩,⟨p,hp⟩),he⟩
 
 def inducedOrbitDecompositionChoice (g : G)

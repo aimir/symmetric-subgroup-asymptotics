@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PrimeDerivedIntersectionForms
-import SymmetricSubgroupAsymptotics.PrimeNormalIntervalCharacters
-import SymmetricSubgroupAsymptotics.StarAlternatingParameterCapacity
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeDerivedIntersectionForms
+public import SymmetricSubgroupAsymptotics.PrimeNormalIntervalCharacters
+public import SymmetricSubgroupAsymptotics.StarAlternatingParameterCapacity
+
+@[expose] public section
 
 /-! Proper original derived intersections supply their own nonzero
 vanishing characters in finite p-groups. Combining those actual characters
@@ -8,11 +12,16 @@ with the original form family bounds every quotient direction at once.
 No normal menu, numerical character-separation premise, or extendibility
 of characters from the intersection is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
 
 variable (p : ℕ) [Fact p.Prime] {G : Type*} [Group G] [Finite G]
+
+local instance properIntersectionDerivedCharacterAddCommGroup :
+    AddCommGroup (primeRelativeCharacters p (commutator G)) :=
+  Submodule.addCommGroup _
 
 theorem derivedCharactersVanishingOn_ne_bot_of_lt (hG : IsPGroup p G)
     (B : Subgroup G) [B.Normal] (hBD : B < commutator G) :
@@ -26,7 +35,9 @@ theorem derivedCharactersVanishingOn_ne_bot_of_lt (hG : IsPGroup p G)
 theorem derivedCharactersVanishingOn_one_le_of_lt (hG : IsPGroup p G)
     (B : Subgroup G) [B.Normal] (hBD : B < commutator G) :
     1 ≤ Module.finrank (ZMod p) (derivedCharactersVanishingOn p B) :=
-  Submodule.one_le_finrank_iff.mpr
+  (Submodule.one_le_finrank_iff (R := ZMod p)
+    (M := primeRelativeCharacters p (commutator G))
+    (S := derivedCharactersVanishingOn p B)).mpr
     (derivedCharactersVanishingOn_ne_bot_of_lt p hG B hBD)
 
 omit [Finite G] in
@@ -63,11 +74,14 @@ theorem primeDerivedImage_finrank_add_vanishing_le_of_star
     (B N : Subgroup G) [N.Normal] (hNB : N ⊓ commutator G ≤ B)
     (hB : derivedCharactersVanishingOn p B ≠ ⊥) :
     Module.finrank (ZMod p) (primeDerivedImage p N) +
-      Module.finrank (ZMod p) (derivedCharactersVanishingOn p B) ≤ Module.finrank (ZMod p) U :=
-  linearFamily_finrank_add_parameter_le_of_star
+      Module.finrank (ZMod p) (derivedCharactersVanishingOn p B) ≤ Module.finrank (ZMod p) U := by
+  have h := linearFamily_finrank_add_parameter_le_of_star
+    (k := ZMod p) (L₀ := primeRelativeCharacters p (commutator G))
+    (V := PrimeAbelianization p G) (U := U)
     (derivedEvaluationBilinearMap p hker) eL eV hF
     (derivedCharactersVanishingOn p B) (primeDerivedImage p N) hB
-    (derivedCharactersVanishingOn_le_joint p hker B N hNB)
+    (fun _ hχ v hv => derivedCharactersVanishingOn_le_joint p hker B N hNB hχ v hv)
+  with_reducible exact h
 
 theorem primeDerivedImage_finrank_add_one_le_of_proper_intersection_star
     (hker : (primeAbelianizationGroupMap p G).ker = commutator G)

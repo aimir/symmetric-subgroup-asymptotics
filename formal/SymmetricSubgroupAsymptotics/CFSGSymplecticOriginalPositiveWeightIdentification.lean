@@ -8,6 +8,7 @@ no realization injectivity or source spanning is used. -/
 set_option autoImplicit false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticOriginalPositiveWeightIdentification
+attribute [local instance 100] LieRing.ofAssociativeRing
 open CFSG.Models.Chevalley CFSGSerreDiagram CFSGSerreSignedRootWeights
 open CFSGSymplecticSerreMatrices CFSGSymplecticOriginalRootCandidates
 open CFSGSymplecticUniformRootCoordinates CFSGSymplecticUniformPositiveProfile

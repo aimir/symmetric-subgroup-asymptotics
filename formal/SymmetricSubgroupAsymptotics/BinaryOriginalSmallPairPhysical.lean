@@ -1,10 +1,14 @@
-import SymmetricSubgroupAsymptotics.BinaryPairSmallSectionCut
-import SymmetricSubgroupAsymptotics.BinaryPairLargeSectionCharacter
-import SymmetricSubgroupAsymptotics.OriginalCentralCutFusion
-import SymmetricSubgroupAsymptotics.BinaryPermutationClassBound
-import SymmetricSubgroupAsymptotics.BinaryOrderSevenCharacterFusion
-import SymmetricSubgroupAsymptotics.FusionOrbitRepresentativeCharts
-import SymmetricSubgroupAsymptotics.BinaryOrderCharacterDirectFusion
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairSmallSectionCut
+public import SymmetricSubgroupAsymptotics.BinaryPairLargeSectionCharacter
+public import SymmetricSubgroupAsymptotics.OriginalCentralCutFusion
+public import SymmetricSubgroupAsymptotics.BinaryPermutationClassBound
+public import SymmetricSubgroupAsymptotics.BinaryOrderSevenCharacterFusion
+public import SymmetricSubgroupAsymptotics.FusionOrbitRepresentativeCharts
+public import SymmetricSubgroupAsymptotics.BinaryOrderCharacterDirectFusion
+
+@[expose] public section
 
 /-! Actual original binary orbit sectors of degrees32 through512.
 Each original action class has one pairing fixed before the exterior is
@@ -14,6 +18,7 @@ quotients and normalizer weights remain original. The exterior is arbitrary.
 No class-count, capacity, coarse-growth or physical-cover premise remains.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -145,7 +150,7 @@ def smallEntry (i : Action) (N : {N : Subgroup (action i) // N.Normal})
       (halfDegree i) (halfDegree i) J
       (fun f => P (fusionFullGoursatEncode N J f).1)
 
-private theorem class_input : BinarySevenPermutationClassInput := by
+theorem class_input : BinarySevenPermutationClassInput := by
   intro b P hP
   simpa only [Nat.card_fin] using
     BinaryPermutationClassBound.literal_class_card_pow_seven_le (Fin b) P hP

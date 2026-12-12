@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryGeneralLinearSmallExactMultiplicities
-import Mathlib.Tactic.IntervalCases
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryGeneralLinearSmallExactMultiplicities
+public import Mathlib.Tactic.IntervalCases
+
+@[expose] public section
 
 /-! Two joint strict budgets extracted from the already checked literal
 GL orders in dimensions four through six. The statements concern the
 same total and matching valuations, not independent local groups or
 supplied generator certificates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.BinaryGeneralLinearOddSmallStrictMultiplicities
 open OriginalBinaryAffineDominantDivisorCost (totalMultiplicity)
 open BinaryGeneralLinearMatchingPrimeMultiplicity

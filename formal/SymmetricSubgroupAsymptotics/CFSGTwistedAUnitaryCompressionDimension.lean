@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitarySubspaceCompression
-import Mathlib.LinearAlgebra.Dimension.Constructions
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitarySubspaceCompression
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+
+@[expose] public section
 
 /-! Literal middle compression removes exactly the first axis from
 an isotropic space containing it. In particular a two-plane compresses
 to a one-dimensional singular residue, with no residue classification
 or group-order premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -43,7 +48,7 @@ theorem unitaryCompressedSpace_finrank_add_one (q : CFSG.PrimePower) (s : ℕ)
   have hzT : ∀ x ∈ T, x (.inr (.inr ())) = 0 := by
     rintro x ⟨y, hy, rfl⟩
     change y (Fin.last (s + 2)) = 0
-    simpa only [unitaryNaturalPair_first] using hS _ he y hy
+    simpa only [unitaryNaturalPair_first] using! hS _ he y hy
   let e := ((unitarySplitLinearEquiv q s).submoduleMap S).trans (compressionEquiv T heT hzT)
   have hd := e.finrank_eq
   rw [Module.finrank_prod, Module.finrank_self] at hd

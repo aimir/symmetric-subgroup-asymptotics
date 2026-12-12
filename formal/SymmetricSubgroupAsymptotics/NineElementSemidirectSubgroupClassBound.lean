@@ -12,6 +12,7 @@ uses the actual projected group's at most10 classes. A full intersection
 gives the literal semidirect product and the proved fixed-space bound.
 No subgroup class monotonicity or supplied splitting is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.NineElementSemidirectSubgroupClassBound
@@ -22,14 +23,14 @@ variable {N H : Type*} [CommGroup N] [Group H]
 theorem proper_subgroup_card_le_three [Finite N] (hN : Nat.card N = 9)
     (K : Subgroup N) (hK : K ≠ ⊤) : Nat.card K ≤ 3 := by
   have hd : Nat.card K ∣ (3 : ℕ)^2 := by
-    simpa only [hN, show (3 : ℕ)^2=9 by decide] using K.card_subgroup_dvd_card
+    simpa only [hN, show (3 : ℕ)^2=9 by decide] using! K.card_subgroup_dvd_card
   obtain ⟨i, hi, he⟩ := (Nat.dvd_prime_pow Nat.prime_three).mp hd
   have hi1 : i ≤ 1 := by
     by_contra hn
     have hi2 : i=2 := by omega
     apply hK
     apply K.eq_top_of_card_eq
-    simpa only [he, hi2, show (3 : ℕ)^2=9 by decide] using hN.symm
+    simpa only [he, hi2, show (3 : ℕ)^2=9 by decide] using! hN.symm
   calc
     Nat.card K = 3^i := he
     _ ≤ 3^1 := Nat.pow_le_pow_right (by decide) hi1

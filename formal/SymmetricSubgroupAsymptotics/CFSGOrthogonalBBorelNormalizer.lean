@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGMatrixFlagUnipotentNormal
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotentNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMatrixFlagUnipotentNormal
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotentNormalizer
+
+@[expose] public section
 
 /-! The actual odd-B Borel is exactly the actual unipotent normalizer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotent
 open CFSGOrthogonalBSerreMatrices

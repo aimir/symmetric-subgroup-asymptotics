@@ -1,13 +1,18 @@
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.LinearAlgebra.Span.Basic
+public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-! The exact two-coordinate wedge criterion for distinct projective
 rays. The scalar witness is constructed by a nonzero coordinate pivot,
 without an arbitrary determinant or basis-recognition premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -23,7 +28,7 @@ theorem exists_smul_of_wedge_zero (v w : Fin 2 → K) (hw : w ≠ 0)
       ext i
       fin_cases i <;> assumption
     have hv0 : v 0 = 0 := by
-      have hh : v 0 * w 1 = 0 := by simpa only [hw0, mul_zero, sub_zero] using hdet
+      have hh : v 0 * w 1 = 0 := by simpa only [hw0, mul_zero, sub_zero] using! hdet
       exact (mul_eq_zero.mp hh).resolve_right hw1
     refine ⟨v 1 / w 1, ?_⟩
     ext i
@@ -49,7 +54,7 @@ theorem wedge_ne_zero_of_distinct_rays (v w : Fin 2 → K) (hv : v ≠ 0) (hw : 
   have hc0 : c ≠ 0 := by
     intro hz
     apply hv
-    simpa only [hz, zero_smul] using hc
+    simpa only [hz, zero_smul] using! hc
   apply hne
   rw [hc]
   exact Submodule.span_singleton_smul_eq (isUnit_iff_ne_zero.mpr hc0) w

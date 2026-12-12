@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRootAxisPairing
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRootAxisPairing
+
+@[expose] public section
 
 /-! The full signed reciprocal equation for the literal natural
 Hermitian pairing, with no division by two. -/

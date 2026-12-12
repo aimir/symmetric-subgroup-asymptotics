@@ -12,6 +12,7 @@ two-group classification.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -85,8 +86,8 @@ theorem degreeThreeSignedQuotientPairFrame_bits_eq_localBit
       (i, F.bits k i) =
         (i, degreeThreeLocalBit block P hr
           ((quotientEmbedding block P q).left i)) := by
-    simpa only [zero_add] using hkernel.symm.trans hcalc
-  simpa only [q] using congrArg Prod.snd hpairs
+    simpa only [zero_add] using! hkernel.symm.trans hcalc
+  simpa only [q] using! congrArg Prod.snd hpairs
 
 /-- For an arbitrary signed-quotient element, the affine bit at a target
 block is the literal local-complement bit in that target block.  The kernel
@@ -134,10 +135,10 @@ theorem degreeThreeSignedQuotientPairFrame_affineTranslation_eq_localBit
         (p.2, bitEquiv.symm p.1)) = _
     rw [htransport, PermutationalWreathProduct.smul_def]
     rw [show (quotientEmbedding block P q).right • j = i by
-      simpa only [j] using smul_inv_smul
+      simpa only [j] using! smul_inv_smul
         (quotientEmbedding block P q).right i]
     apply Prod.ext rfl
-    simpa only [zero_add] using
+    simpa only [zero_add] using!
       degreeThreeLocalBit_action block P hr
         ((quotientEmbedding block P q).left i) 0
   have haffine := F.affine_action_frame g j 0
@@ -147,7 +148,7 @@ theorem degreeThreeSignedQuotientPairFrame_affineTranslation_eq_localBit
           ((quotientEmbedding block P q).left i)) := by
     apply F.frame.injective
     rw [← hcalc]
-    simpa only [zero_add, htop, F.frame.apply_symm_apply] using haffine.symm
+    simpa only [zero_add, htop, F.frame.apply_symm_apply] using! haffine.symm
   exact congrArg Prod.snd hpairs
 
 end PrimitiveAffineImprimitiveBlockTransfer

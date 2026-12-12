@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.ChiefCompositionTernaryCount
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
+module
+
+public import SymmetricSubgroupAsymptotics.ChiefCompositionTernaryCount
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+
+@[expose] public section
 
 /-! A finite certificate interface for actual composition chains. Each
 step is a proper normal inclusion with a simple quotient; displayed
@@ -8,6 +12,7 @@ The proved index Jordan–Hölder theorem converts these witnesses into
 bounds for every chosen chief series. Numeric records alone do not
 inhabit either certificate structure. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -85,8 +90,13 @@ theorem edge_order_equiv (W : FiniteCompositionWitness G)
     t.head.trans W.head.symm
   have hl : (subnormalCompositionAsIndexSeries t).last = W.asIndexSeries.last :=
     t.last.trans W.last.symm
-  exact CompositionSeries.jordan_holder (subnormalCompositionAsIndexSeries t)
+  obtain ⟨e, he⟩ := CompositionSeries.jordan_holder (subnormalCompositionAsIndexSeries t)
     W.asIndexSeries hh hl
+  refine ⟨e, ?_⟩
+  intro i
+  exact subgroupIndexJordanHolder_iso (G := G)
+    (x := ((t.chain i.castSucc).val, (t.chain i.succ).val))
+    (y := (W.subgroup (e i).castSucc, W.subgroup (e i).succ)) (he i)
 
 theorem orderCount_eq (W : FiniteCompositionWitness G)
     (p : ℕ) (t : SubnormalCompositionSeries G) :

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedWordSimpleSigns
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOvergroupWeylExtraction
-import SymmetricSubgroupAsymptotics.CFSGFixedSubgroupConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedWordSimpleSigns
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOvergroupWeylExtraction
+public import SymmetricSubgroupAsymptotics.CFSGFixedSubgroupConjugation
+
+@[expose] public section
 
 /-! Identity-field-twist disjoint positive groups force an opposite
 relative Weyl cell. Both tests are actual fixed parameter-one words;

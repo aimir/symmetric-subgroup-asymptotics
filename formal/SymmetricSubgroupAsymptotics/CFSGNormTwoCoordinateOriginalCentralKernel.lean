@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateImageCentralKernel
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalProjection
-import SymmetricSubgroupAsymptotics.CFSGPerfectCentralKernel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateImageCentralKernel
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalProjection
+public import SymmetricSubgroupAsymptotics.CFSGPerfectCentralKernel
+
+@[expose] public section
 
 /-! The actual original projective projection has exactly the centre as
 kernel, proved from perfectness and integral generator identities. This

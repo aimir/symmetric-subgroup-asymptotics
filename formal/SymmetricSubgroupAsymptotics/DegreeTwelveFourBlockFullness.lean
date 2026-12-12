@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.DegreeTwelveFourBlockSigns
+module
+
+public import SymmetricSubgroupAsymptotics.DegreeTwelveFourBlockSigns
+
+@[expose] public section
 
 /-!
 # Full local Klein images in the original four-by-three branch
@@ -10,6 +14,7 @@ is no assertion that the core is the independent product of those images.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -200,7 +205,8 @@ theorem coreCoordinates_surjective (i : I)
   let w : core π ρ hρ := ⟨(k : G) ^ 3,
     π.ker.pow_mem k.2 3, by
       have h := congrArg Subtype.val hk6
-      simpa only [← pow_mul] using h⟩
+      rw [← pow_mul]
+      exact h⟩
   refine ⟨w, ?_⟩
   apply Subtype.ext
   change ρ (k ^ 3) i = (v : A4)

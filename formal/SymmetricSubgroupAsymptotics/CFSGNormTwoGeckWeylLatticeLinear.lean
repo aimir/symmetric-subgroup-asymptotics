@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordAlgebra
-import Mathlib.Algebra.Module.Equiv.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordAlgebra
+public import Mathlib.Algebra.Module.Equiv.Basic
+
+@[expose] public section
 
 /-! The original integral linear automorphism of each literal Weyl word,
 with its inverse and preservation of the actual integer Cartan pairing. -/

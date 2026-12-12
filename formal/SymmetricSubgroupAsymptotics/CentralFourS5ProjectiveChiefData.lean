@@ -8,6 +8,9 @@ branches. Only Burnside's ordinary two-prime solvability theorem remains
 an input; neither a chief capacity nor a projective subgroup census is
 assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CentralFourS5ProjectiveChiefData
@@ -26,9 +29,9 @@ private def rangeKernelEquiv (f : G →* FiveSymmetric) : f.rangeRestrict.ker �
 def solubleDatum (f : G →* FiveSymmetric)
     (hcentral : ∀ z ∈ f.ker,∀ x : G,z*x=x*z)
     (chi : f.ker →* Multiplicative (ZMod 4)) (hchi : Function.Injective chi)
-    (hG : IsSolvable G) : CentralFourQuotientDatum G := by
-  letI : IsSolvable G := hG
-  have hI : IsSolvable f.range :=
+    (hG : Group.IsSolvable G) : CentralFourQuotientDatum G := by
+  letI : Group.IsSolvable G := hG
+  have hI : Group.IsSolvable f.range :=
     solvable_of_surjective (f := f.rangeRestrict) f.rangeRestrict_surjective
   exact {
     P := f.range
@@ -58,15 +61,15 @@ private theorem alternating_order_charge :
 
 def nonsolubleCertificate (B : PublishedBurnsideTwoPrimeSolvabilityInput)
     (f : G →* FiveSymmetric) (hcentral : ∀ z ∈ f.ker,∀ x : G,z*x=x*z)
-    (hcard : Nat.card G ∣ 480) (hG : ¬ IsSolvable G) :
+    (hcard : Nat.card G ∣ 480) (hG : ¬ Group.IsSolvable G) :
     SmallAffineChiefOrderSavingCertificate G 3 := by
   classical
   apply Classical.choice
   have hex : Nonempty (SmallAffineChiefOrderSavingCertificate G 3) := by
-    have hI : ¬ IsSolvable f.range := by
+    have hI : ¬ Group.IsSolvable f.range := by
       intro h
-      letI : IsSolvable f.range := h
-      letI : IsSolvable f.ker := isSolvable_of_comm (fun x y =>
+      letI : Group.IsSolvable f.range := h
+      letI : Group.IsSolvable f.ker := Group.isSolvable_of_comm (fun x y =>
         Subtype.ext (hcentral x x.property y))
       apply hG
       exact solvable_of_ker_le_range f.ker.subtype f.rangeRestrict (by
@@ -96,7 +99,7 @@ def nonsolubleCertificate (B : PublishedBurnsideTwoPrimeSolvabilityInput)
 
 theorem nonsolubleTrace (B : PublishedBurnsideTwoPrimeSolvabilityInput)
     (f : G →* FiveSymmetric) (hcentral : ∀ z ∈ f.ker,∀ x : G,z*x=x*z)
-    (hcard : Nat.card G ∣ 480) (hG : ¬ IsSolvable G)
+    (hcard : Nat.card G ∣ 480) (hG : ¬ Group.IsSolvable G)
     (T : FixedTargetCompositionTrace G) : T.envelope.abelianLength ≤ 3 := by
   rw [T.abelianLength_eq]
   exact (nonsolubleCertificate B f hcentral hcard hG).chief_bound T.chief

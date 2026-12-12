@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalRankTwoTorus
-import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveWordActions
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalRankTwoTorus
+public import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveWordActions
+
+@[expose] public section
 
 /-! The actual rank-two torus conjugates every literal positive root by
 its root character, in every field. Sparse vector actions establish the
 identity before transport to the original Model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.GeneralThreeTwoTwentyOneSinger
-import SymmetricSubgroupAsymptotics.IrreducibleAbelianSemidirectNormalGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.GeneralThreeTwoTwentyOneSinger
+public import SymmetricSubgroupAsymptotics.IrreducibleAbelianSemidirectNormalGenerators
+
+@[expose] public section
 
 /-! A literal Singer matrix in an actual coordinate action forces
 irreducibility on the original group, by pulling its actual invariant
 subgroups through the specified group chart. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 
@@ -67,6 +72,6 @@ theorem irreducible_of_actual_singer
     intro v _
     have hmem : (b v).toAdd ∈ Q := by rw [hfull]; exact AddSubgroup.mem_top _
     change b.symm (b v) ∈ S at hmem
-    simpa only [b.symm_apply_apply] using hmem
+    simpa only [b.symm_apply_apply] using! hmem
 
 end SymmetricSubgroupAsymptotics.BinaryTripleSingerIrreducible

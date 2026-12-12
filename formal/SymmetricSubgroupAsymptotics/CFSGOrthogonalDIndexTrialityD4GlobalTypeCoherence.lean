@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4VertexTypeFormula
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4EveryEdgeTypes
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4TypeCoherence
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4VertexTypeFormula
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4EveryEdgeTypes
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4TypeCoherence
+
+@[expose] public section
 
 /-! Genuine global triality type coherence on the SAME original D4
 plane graph. Actual shared edge-cliques and proved connectedness make
 the internally constructed local permutations agree everywhere. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

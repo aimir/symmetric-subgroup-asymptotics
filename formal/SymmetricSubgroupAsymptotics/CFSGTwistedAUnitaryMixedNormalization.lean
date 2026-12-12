@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryLowRankPointFixedRatio
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHalfSimilitude
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryLowRankPointFixedRatio
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHalfSimilitude
+
+@[expose] public section
 
 /-! Constructed inverse half-similitude normalization removes the
 original common mixed-ray ratio. Orthogonality and the SAME identity
 local pieces are transported explicitly at point-permutation level. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

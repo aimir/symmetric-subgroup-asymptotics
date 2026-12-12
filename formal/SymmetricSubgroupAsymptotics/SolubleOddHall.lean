@@ -12,6 +12,9 @@ binary case Schur--Zassenhaus splits the binary kernel in that pullback.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -52,7 +55,8 @@ private theorem exists_oddHall_of_binary_kernel
     obtain ⟨g, hg⟩ := QuotientGroup.mk'_surjective N q.1
     refine ⟨⟨g, ?_⟩, ?_⟩
     · change pi g ∈ Pq
-      simpa only [pi, hg] using q.2
+      rw [show pi g = q.1 from hg]
+      exact q.2
     · apply Subtype.ext
       exact hg
   let K : Subgroup T := piT.ker
@@ -107,9 +111,9 @@ private theorem exists_oddHall_of_binary_kernel
 odd part of its order. The subgroup is the `2`-complement appearing in the
 soluble induced-module theorem. -/
 theorem exists_isTwoComplement_of_isSolvable
-    {G : Type} [Group G] [Finite G] [IsSolvable G] :
+    {G : Type} [Group G] [Finite G] [Group.IsSolvable G] :
     ∃ P : Subgroup G, IsTwoComplement P := by
-  suffices hall : ∀ n : ℕ, ∀ (H : Type) [Group H] [Finite H] [IsSolvable H],
+  suffices hall : ∀ n : ℕ, ∀ (H : Type) [Group H] [Finite H] [Group.IsSolvable H],
       Nat.card H = n → ∃ P : Subgroup H, IsTwoComplement P by
     exact hall (Nat.card G) G rfl
   intro n
@@ -124,7 +128,7 @@ theorem exists_isTwoComplement_of_isSolvable
     have htop : (⊤ : Subgroup H) ≠ ⊥ := by
       intro heq
       apply h1
-      simpa only [Subgroup.card_top, Subgroup.card_bot] using
+      simpa only [Subgroup.card_top, Subgroup.card_bot] using!
         congrArg (fun K : Subgroup H => Nat.card K) heq
     let good : Subgroup H → Prop := fun N => N.Normal ∧ N ≠ ⊥
     obtain ⟨N, _hNtop, hmin⟩ :=

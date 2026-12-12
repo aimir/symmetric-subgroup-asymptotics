@@ -6,6 +6,7 @@ import Mathlib.Tactic.FinCases
 bound and determinant saving. This is arithmetic only: none of the
 displayed ceilings is asserted here for an actual group or action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.UnitaryTenHeadScaledFrameNumerics
 

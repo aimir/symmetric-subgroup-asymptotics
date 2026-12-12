@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoResidualAssembly
 /-! Endpoint adapters for the physical all-eight-pair source. These consume
 no degree-sixteen action table or 527-entry locator. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PairedEightActualRepresentativeSource
 open Non2UnipotentPrefixFiniteMenu

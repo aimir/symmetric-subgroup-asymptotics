@@ -7,6 +7,7 @@ order two. Its complete original quotient weight is bounded by the
 complete weight of its actual order-four central quotient, plus the
 onto-map term to the original group. No proper quotient axis is dropped. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.NonabelianEightCompleteQuotientReduction
@@ -16,7 +17,7 @@ variable {G : Type} [Group G] [Finite G]
 
 theorem center_card (hG : Nat.card G = 8) (hnc : ¬IsMulCommutative G) :
     Nat.card (Subgroup.center G) = 2 := by
-  have hP : IsPGroup 2 G := IsPGroup.of_card (n := 3) (by simpa using hG)
+  have hP : IsPGroup 2 G := IsPGroup.of_card (n := 3) (by simpa using! hG)
   letI : Nontrivial G := Finite.one_lt_card_iff_nontrivial.mp (by omega)
   letI : Nontrivial (Subgroup.center G) := hP.center_nontrivial
   have hlo : 1 < Nat.card (Subgroup.center G) := Finite.one_lt_card
@@ -26,7 +27,7 @@ theorem center_card (hG : Nat.card G = 8) (hnc : ¬IsMulCommutative G) :
 theorem center_le_nonzero_normal (hG : Nat.card G = 8)
     (hnc : ¬IsMulCommutative G) (N : Subgroup G) [N.Normal]
     (hN : N ≠ ⊥) : Subgroup.center G ≤ N := by
-  have hP : IsPGroup 2 G := IsPGroup.of_card (n := 3) (by simpa using hG)
+  have hP : IsPGroup 2 G := IsPGroup.of_card (n := 3) (by simpa using! hG)
   letI : IsSimpleGroup (Subgroup.center G) :=
     isSimpleGroup_of_prime_card (p := 2) (center_card hG hnc)
   obtain ⟨z,hzN,hzC,hzo⟩ := pGroup_normal_contains_central_prime hP N hN

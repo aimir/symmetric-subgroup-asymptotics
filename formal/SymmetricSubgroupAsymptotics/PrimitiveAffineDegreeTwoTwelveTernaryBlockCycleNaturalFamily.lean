@@ -13,6 +13,7 @@ transfer by a local ternary rotation. Each displayed point chart and every
 basis step is checked directly on the original retained generator tuple. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

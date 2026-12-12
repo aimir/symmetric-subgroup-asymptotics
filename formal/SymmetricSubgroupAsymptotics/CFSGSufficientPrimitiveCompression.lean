@@ -7,6 +7,7 @@ Large components start at64. Components of degrees27..63 use the already
 proved rounding-gap source, with exactly the same original full socle and
 quotient action. No public T1 interface is changed here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure

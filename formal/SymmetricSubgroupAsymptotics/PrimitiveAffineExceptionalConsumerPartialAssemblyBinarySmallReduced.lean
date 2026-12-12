@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineExceptionalKnownDegreeSources
 and finite certificate declarations are imported unchanged. Only the
 changed consumer declarations and their private helper closure are copied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 
 noncomputable section
 

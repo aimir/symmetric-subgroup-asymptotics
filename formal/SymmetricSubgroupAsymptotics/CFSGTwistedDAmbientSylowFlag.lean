@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPartialFlagGeometry
-import SymmetricSubgroupAsymptotics.CFSGPSubgroupConjugateSylow
-import SymmetricSubgroupAsymptotics.CFSGQuadraticFlagConjugator
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSylow
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPrefixFixedSpace
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPartialFlagGeometry
+public import SymmetricSubgroupAsymptotics.CFSGPSubgroupConjugateSylow
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticFlagConjugator
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSylow
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPrefixFixedSpace
+
+@[expose] public section
 
 /-! An actual ambient Sylow conjugator and the literal test matrices force
 every defining-characteristic p-subgroup containing them to act trivially
 on the SAME positive prefix quotients. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

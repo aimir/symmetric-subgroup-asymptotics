@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityFixedField
-import SymmetricSubgroupAsymptotics.CFSGOrderedCubeOperatorExpansion
-import SymmetricSubgroupAsymptotics.CFSGScalarRestrictionSpanRank
-import SymmetricSubgroupAsymptotics.CFSGCubicTensorAugmentationDimension
-import Mathlib.FieldTheory.Finiteness
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityFixedField
+public import SymmetricSubgroupAsymptotics.CFSGOrderedCubeOperatorExpansion
+public import SymmetricSubgroupAsymptotics.CFSGScalarRestrictionSpanRank
+public import SymmetricSubgroupAsymptotics.CFSGCubicTensorAugmentationDimension
+public import Mathlib.FieldTheory.Finiteness
+
+@[expose] public section
 
 /-! Actual base-field spans of the cubic norm curve and its seven raised
 coordinates. The base field is the literal Frobenius-fixed subfield in
@@ -42,7 +46,7 @@ theorem mem_fixedScalarSpace (q : CFSG.PrimePower) (x : K q) :
 
 theorem fixedScalarSpace_finrank_le_one (q : CFSG.PrimePower) :
     Module.finrank (F q) (fixedScalarSpace q) ≤ 1 := by
-  simpa only [Module.finrank_self] using
+  simpa only [Module.finrank_self] using!
     LinearMap.finrank_range_le (Algebra.linearMap (F q) (K q))
 
 theorem extension_finrank (q : CFSG.PrimePower) : Module.finrank (F q) (K q) = 3 := by
@@ -71,7 +75,12 @@ private theorem cyclicCurve_conditions (q : CFSG.PrimePower) (t : K q) :
   have h3 := sigma_thrice q t
   dsimp only [cubeParameters, sigmaLinear]
   refine ⟨map_one _, ?_, rfl, rfl, ?_, ?_⟩
-  · rw [map_mul, map_mul, h3]
+  · change definingFieldAutomorphism q 3
+      (definingFieldAutomorphism q 3 (definingFieldAutomorphism q 3 t) *
+        definingFieldAutomorphism q 3 t * t) =
+      definingFieldAutomorphism q 3 (definingFieldAutomorphism q 3 t) *
+        definingFieldAutomorphism q 3 t * t
+    rw [map_mul, map_mul, h3]
     ring
   · exact (map_mul _ _ _).symm
   · change definingFieldAutomorphism q 3 (definingFieldAutomorphism q 3 t) * t =
@@ -103,10 +112,10 @@ theorem augmentationCurve_mem_raisedEnvelope (q : CFSG.PrimePower) (t : K q) :
   apply mem_augmentationEnvelope
   · rw [he]
     exact (mem_fixedScalarSpace q _).mpr h7
-  · simpa only [he] using h2
-  · simpa only [he] using h4
-  · simpa only [he] using h6
-  · simpa only [he] using h5
+  · simpa only [he] using! h2
+  · simpa only [he] using! h4
+  · simpa only [he] using! h6
+  · simpa only [he] using! h5
 
 theorem normCurve_base_span (q : CFSG.PrimePower) :
     Submodule.span (F q) (Set.range (normCurve (K := K q) q.order)) = fullEnvelope q := by
@@ -117,7 +126,7 @@ theorem normCurve_base_span (q : CFSG.PrimePower) :
       (CFSGTrialityTripleFixedRoots.extension_three_card q)) (fullEnvelope q)
     (normCurve_mem_fullEnvelope q)
   simpa only [Module.finrank_pi, Module.finrank_self, Finset.sum_const, Fintype.card_fin,
-    smul_eq_mul, mul_one] using tensorEnvelope_finrank_le_eight
+    smul_eq_mul, mul_one] using! tensorEnvelope_finrank_le_eight
       (fixedScalarSpace q) (sigmaLinear q) (fixedScalarSpace_finrank_le_one q)
       (extension_finrank q).le
 
@@ -130,7 +139,7 @@ theorem augmentationCurve_base_span (q : CFSG.PrimePower) :
       (CFSGTrialityTripleFixedRoots.extension_three_card q)) (raisedEnvelope q)
     (augmentationCurve_mem_raisedEnvelope q)
   simpa only [Module.finrank_pi, Module.finrank_self, Finset.sum_const, Fintype.card_fin,
-    smul_eq_mul, mul_one] using augmentationEnvelope_finrank_le_seven
+    smul_eq_mul, mul_one] using! augmentationEnvelope_finrank_le_seven
       (fixedScalarSpace q) (sigmaLinear q) (fixedScalarSpace_finrank_le_one q)
       (extension_finrank q).le
 

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOppositePairData
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSelfRootConjugation
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalWeyl
-import SymmetricSubgroupAsymptotics.CFSGRankOneNoncommutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOppositePairData
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSelfRootConjugation
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalWeyl
+public import SymmetricSubgroupAsymptotics.CFSGRankOneNoncommutation
+
+@[expose] public section
 
 /-! Both signed canonical simple parameters in the same original
 projective group. Off-diagonal opposite signs commute. Equal-index
 parameter-one elements do not commute, including characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSignedSimple
@@ -63,7 +68,7 @@ theorem positive_one_ne_one [Finite K] [Nontrivial (Fin r)]
   let x : PositiveGroup A hd hs hp ho K :=
     ⟨canonicalRoot D K false j 1, Subgroup.subset_closure ⟨(j, 1), rfl⟩⟩
   have hx : x = 1 := originalProjection_positive_injective A hd hs hp ho K p i
-    (a₁ := x) (a₂ := 1) (by simpa only [map_one] using he)
+    (a₁ := x) (a₂ := 1) (by simpa only [map_one] using! he)
   exact canonicalRoot_one_ne_one A hs hp b₀ s₀ coordinateHeight
     (simple_height A hd hs hp ho) K j (congrArg Subtype.val hx)
 
@@ -106,6 +111,6 @@ theorem same_index_not_commute [Finite K] [Nontrivial (Fin r)]
       (u.val * (v⁻¹).val * u.val)⁻¹ = (v⁻¹).val
     rw [hu, hv]
     exact self_root_word A hs hp b₀ s₀ K j 1
-  simpa only [map_mul, map_inv] using congrArg f href
+  simpa only [map_mul, map_inv] using! congrArg f href
 
 end SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSignedSimple

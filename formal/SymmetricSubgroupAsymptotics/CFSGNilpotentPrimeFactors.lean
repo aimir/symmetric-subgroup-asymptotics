@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.MarkedC4NilpotentSylowFactors
 and its coprime complement. This is the prime-independent analogue of the
 existing binary/odd structural split; no product chart is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -39,7 +42,7 @@ theorem prime_isPGroup [Fact p.Prime] : IsPGroup p (PrimePart p G) := by
   letI : Fintype (Sylow (q.1 : ℕ) G) := Fintype.ofFinite _
   apply pi_isPGroup (fun S : Sylow (q.1 : ℕ) G => S)
   intro S
-  simpa only [q.2] using S.isPGroup'
+  simpa only [q.2] using! S.isPGroup'
 
 theorem rest_card_coprime [Fact p.Prime] : Nat.Coprime (Nat.card (RestPart p G)) p := by
   letI : Fintype {q : Primes G // (q : ℕ)≠p} := Fintype.ofFinite _

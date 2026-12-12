@@ -1,10 +1,14 @@
-import SymmetricSubgroupAsymptotics.Non2RetainedAnnihilatorCut
-import SymmetricSubgroupAsymptotics.Non2CentralCutFusion
-import SymmetricSubgroupAsymptotics.Non2CoupledSchurNumerics
-import SymmetricSubgroupAsymptotics.Non2SchurTraceyBranch
-import SymmetricSubgroupAsymptotics.TraceyBinaryFiveSixteenths
-import SymmetricSubgroupAsymptotics.Non2UnipotentSection
-import SymmetricSubgroupAsymptotics.Non2ResidualOrbitCapacity
+module
+
+public import SymmetricSubgroupAsymptotics.Non2RetainedAnnihilatorCut
+public import SymmetricSubgroupAsymptotics.Non2CentralCutFusion
+public import SymmetricSubgroupAsymptotics.Non2CoupledSchurNumerics
+public import SymmetricSubgroupAsymptotics.Non2SchurTraceyBranch
+public import SymmetricSubgroupAsymptotics.TraceyBinaryFiveSixteenths
+public import SymmetricSubgroupAsymptotics.Non2UnipotentSection
+public import SymmetricSubgroupAsymptotics.Non2ResidualOrbitCapacity
+
+@[expose] public section
 
 /-!
 # The retained nonbinary section-capacity theorem

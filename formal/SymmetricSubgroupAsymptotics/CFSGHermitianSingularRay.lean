@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianLocalFieldCoherence
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianLocalFieldCoherence
+
+@[expose] public section
 
 /-! Literal nonzero norm-zero vectors define the actual singular point
 line. Their label agrees with every containing isotropic subspace's
 projective coordinates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization

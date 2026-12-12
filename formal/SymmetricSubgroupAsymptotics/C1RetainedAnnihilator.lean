@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.C1SplitCharacters
+module
+
+public import SymmetricSubgroupAsymptotics.C1SplitCharacters
+
+@[expose] public section
 
 /-! # Capacity with the actual retained annihilator
 Exact counts are proved for any retained character subspace containing the
@@ -6,6 +10,7 @@ nonsplit annihilator, and for annihilators of actual selected order-three
 witnesses. No capacity loss follows merely from the action having odd order.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics

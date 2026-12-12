@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! Outer-automorphism counting after actual inner alignment. A subgroup
 of aligned automorphisms surjects onto Out; its retained inner torus
 must be charged in the same incidence count before taking a bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGOuterCardinalityAlignment

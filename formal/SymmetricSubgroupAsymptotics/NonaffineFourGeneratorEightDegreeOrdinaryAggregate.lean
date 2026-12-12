@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.ImprimitiveMinimumRateScaling
-import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
-import SymmetricSubgroupAsymptotics.NonaffineSmallUnitaryHeadOrdinaryAggregate
+module
+
+public import SymmetricSubgroupAsymptotics.ImprimitiveMinimumRateScaling
+public import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+public import SymmetricSubgroupAsymptotics.NonaffineSmallUnitaryHeadOrdinaryAggregate
+
+@[expose] public section
 
 /-! A genuine four-generator ordinary head with quotient coefficient1
 fits every actual local degree8..31 and every top. The degree8 margin is
 an exact uniform root estimate, not a finite action certificate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.NonaffineFourGeneratorEightDegreeOrdinaryAggregate
 open ActualWreathChiefUnitMinimumRate

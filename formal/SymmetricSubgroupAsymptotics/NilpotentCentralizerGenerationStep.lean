@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.SocleNormalGeneratorNumber
 abelian layer is split into a cheaply normally generated part and a part
 centralized by the recursive source. No complement is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics

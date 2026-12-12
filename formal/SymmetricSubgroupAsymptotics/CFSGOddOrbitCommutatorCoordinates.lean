@@ -1,15 +1,20 @@
-import Mathlib.Algebra.BigOperators.Group.List.Basic
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.Algebra.Group.Subgroup.Finite
-import Mathlib.Algebra.Group.TypeTags.Basic
-import Mathlib.Algebra.Ring.Parity
-import Mathlib.Tactic.Abel
+module
+
+public import Mathlib.Algebra.BigOperators.Group.List.Basic
+public import Mathlib.Algebra.Group.Subgroup.Basic
+public import Mathlib.Algebra.Group.Subgroup.Finite
+public import Mathlib.Algebra.Group.TypeTags.Basic
+public import Mathlib.Algebra.Ring.Parity
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! Odd orbit averaging extracts a prescribed elementary-two coordinate
 from genuine commutator factors. The ambient subgroup and the chosen
 orbit images are arbitrary; actual normalization and zero orbit-sum
 conditions must be discharged by each application. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOddOrbitCommutatorCoordinates
@@ -26,7 +31,7 @@ private theorem sum_sub_const {T V : Type*} [AddCommGroup V]
 private theorem odd_nsmul_of_two_zero {V : Type*} [AddCommGroup V]
     (v : V) (hzero : v+v=0) (n : ℕ) (hn : Odd n) : n • v=v := by
   obtain ⟨k,rfl⟩ := hn
-  have htwo : (2 : ℕ) • v=0 := by simpa only [two_nsmul] using hzero
+  have htwo : (2 : ℕ) • v=0 := by simpa only [two_nsmul] using! hzero
   rw [add_nsmul,one_nsmul,mul_nsmul,htwo,nsmul_zero,zero_add]
 
 private theorem coordinate_product {T U V : Type*} [Group U] [AddCommGroup V]

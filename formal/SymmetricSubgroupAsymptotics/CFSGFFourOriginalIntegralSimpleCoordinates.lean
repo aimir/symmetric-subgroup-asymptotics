@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalOppositionCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalOppositionCoordinates
+
+@[expose] public section
 
 /-! Actual integral simple coordinate maps, with the negative ones
 transported by the SAME integral Geck Omega. Rational casting identifies

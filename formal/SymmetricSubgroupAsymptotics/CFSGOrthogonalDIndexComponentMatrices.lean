@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexLowerShearParity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexLowerShearParity
+
+@[expose] public section
 
 /-! The genuine even-component subgroup is pulled back to the literal
 matrix unit group. Its membership is actual Q preservation plus the

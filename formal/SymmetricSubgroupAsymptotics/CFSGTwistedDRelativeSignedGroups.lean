@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeElementaryGroup
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDPositiveSimpleUnipotent
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSwapTriangular
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeElementaryGroup
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDPositiveSimpleUnipotent
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSwapTriangular
+
+@[expose] public section
 
 /-! The literal positive and negative relative-root closures are actual
 p-groups. The negative closure embeds in the SAME upper-unitriangular
 matrix group after the explicit all-pairs conjugation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeSignedGroups

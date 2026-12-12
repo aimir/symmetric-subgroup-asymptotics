@@ -8,6 +8,7 @@ import SymmetricSubgroupAsymptotics.C3TernaryPGroupAlignedPositiveLocalWithoutCa
 proved local/actual head bounds. Its whole original physical owner sector
 is exponentially contractive without a composition correspondence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped Classical BigOperators

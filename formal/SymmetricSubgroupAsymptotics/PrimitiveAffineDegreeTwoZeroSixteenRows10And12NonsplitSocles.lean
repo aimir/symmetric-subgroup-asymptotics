@@ -6,6 +6,7 @@ transported through the checked literal generator maps. The normal
 subgroup in every conclusion is the original quotient kernel. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Group.Subgroup.Pointwise
-import Mathlib.Algebra.Group.Subgroup.Finite
-import Mathlib.Data.Finite.Set
-import Mathlib.Order.Atoms.Finite
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+public import Mathlib.Algebra.Group.Subgroup.Finite
+public import Mathlib.Data.Finite.Set
+public import Mathlib.Order.Atoms.Finite
+
+@[expose] public section
 
 /-!
 # Conjugacy coverage from finite subgroup adjunctions
@@ -14,6 +18,7 @@ supplied as a certificate field.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Pointwise
 
@@ -59,7 +64,7 @@ theorem complete [Finite G]
   let S : Set (Subgroup G) := {V | Covered rows V ∧ V ≤ U}
   have hb : (⊥ : Subgroup G) ∈ S := by
     obtain ⟨i, hi⟩ := hbot
-    exact ⟨⟨i, 1, by simpa only [Subgroup.smul_bot] using hi.symm⟩, bot_le⟩
+    exact ⟨⟨i, 1, by simpa only [Subgroup.smul_bot] using! hi.symm⟩, bot_le⟩
   obtain ⟨V, _, hmax⟩ := (Set.toFinite S).exists_le_maximal hb
   have hV : Covered rows V := hmax.1.1
   have hVU : V ≤ U := hmax.1.2

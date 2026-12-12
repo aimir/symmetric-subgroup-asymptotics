@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualNeighborCount
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualNeighborCount
+
+@[expose] public section
 
 /-! Actual Q-preserving original linear equivalences transport the
 SAME common-neighbour set bijectively. Only literal submodule images
 are used; no full orthogonal-group recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexIsometryNeighborCount
@@ -25,7 +30,7 @@ theorem inverse_preserves_quadratic (r : ℕ)
     (e : (Index r → K) ≃ₗ[K] (Index r → K))
     (he : ∀ x, splitQuadraticForm K r (e x) = splitQuadraticForm K r x)
     (x : Index r → K) : splitQuadraticForm K r (e.symm x) = splitQuadraticForm K r x := by
-  simpa only [e.apply_symm_apply] using (he (e.symm x)).symm
+  simpa only [e.apply_symm_apply] using! (he (e.symm x)).symm
 
 theorem quadraticAdjacent_map (r : ℕ)
     (e : (Index r → K) ≃ₗ[K] (Index r → K))

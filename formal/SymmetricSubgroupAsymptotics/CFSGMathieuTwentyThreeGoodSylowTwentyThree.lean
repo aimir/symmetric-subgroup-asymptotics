@@ -8,6 +8,9 @@ injective23-action makes the product of its presentation generators one
 generic simple-group argument supplies two generating23-subgroups and a
 soluble cyclic Sylow normalizer. No recovery or surjectivity is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -22,7 +25,7 @@ theorem pinnedX_square : pinnedX ^ 2 = 1 := by
   have h := PresentedGroup.one_of_mem
     (rels := {w | w ∈ relators}) (x := (FreeGroup.of (0 : Fin 2)) ^ 2)
     (by change _ ∈ relators; exact List.mem_cons_self)
-  simpa only [pinnedX, map_pow, PresentedGroup.of] using h
+  simpa only [pinnedX, map_pow, PresentedGroup.of] using! h
 
 theorem presentation_pair_closure : Subgroup.closure ({pinnedX, pinnedY} : Set Model) = ⊤ := by
   apply top_unique

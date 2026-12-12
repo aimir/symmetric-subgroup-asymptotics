@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckWordHeightCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionParameterAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckWordHeightCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionParameterAction
+
+@[expose] public section
 
 /-! The actual cyclic/Frobenius action on the WORD root parameters.
 All index, height and root-parameter compatibilities are discharged from
 the literal fixed-section identities, before comparison with the quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

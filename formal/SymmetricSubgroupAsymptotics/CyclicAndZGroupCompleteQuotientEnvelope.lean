@@ -7,6 +7,7 @@ The coefficient includes every original normal subgroup and every quotient
 automorphism. Thus a socle-one assertion is applied separately to the actual
 quotients, rather than incorrectly to the complete weight as a whole. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 attribute [-instance] SymmetricSubgroupAsymptotics.originalNormalFintype
@@ -64,7 +65,7 @@ theorem zGroup_complete_weight_le [IsZGroup G]
     have he := (hZmud.generalCertificate
       (socleNormalGeneratorBound_one_of_isZGroup (G := G ⧸ N.1))).envelope lit b J
     simpa only [ZmudFaithfulCharacterTupleInput.generalCertificate_slope,
-      Nat.cast_one,one_mul] using he
+      Nat.cast_one,one_mul] using! he
   unfold completeQuotientWeight completeQuotientCount
   rw [Nat.cast_sum]
   calc

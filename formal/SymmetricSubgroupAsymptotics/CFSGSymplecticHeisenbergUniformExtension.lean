@@ -5,6 +5,7 @@ import Mathlib.GroupTheory.SemidirectProduct
 coordinate Heisenberg group and a literal semidirect-product map into
 the SAME elementary group and its SAME projective central quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

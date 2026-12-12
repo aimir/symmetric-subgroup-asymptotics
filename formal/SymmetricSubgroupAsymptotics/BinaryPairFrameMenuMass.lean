@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.BinaryPairFrameTransport
-import SymmetricSubgroupAsymptotics.TransitiveBinaryNormalCount
-import SymmetricSubgroupAsymptotics.BinaryPairSectionInvariantBound
-import SymmetricSubgroupAsymptotics.BinaryPairSectionCocycleBound
-import Mathlib.Data.SetLike.Fintype
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairFrameTransport
+public import SymmetricSubgroupAsymptotics.TransitiveBinaryNormalCount
+public import SymmetricSubgroupAsymptotics.BinaryPairSectionInvariantBound
+public import SymmetricSubgroupAsymptotics.BinaryPairSectionCocycleBound
+public import Mathlib.Data.SetLike.Fintype
+
+@[expose] public section
 
 /-!
 # Complete original normal-and-cut mass for one actual pair frame
@@ -15,6 +19,7 @@ No selected-menu count or mass estimate is a hypothesis.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 attribute [local instance] Fintype.ofFinite

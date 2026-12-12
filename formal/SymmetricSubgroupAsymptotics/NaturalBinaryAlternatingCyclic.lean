@@ -12,6 +12,7 @@ dimension at most one.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 
@@ -26,7 +27,7 @@ private theorem binary_zero_or_one (x : ZMod 2) : x = 0 ∨ x = 1 := by
   rcases hx01 with hx0 | hx1
   · left
     apply ZMod.val_injective 2
-    simpa only [ZMod.val_zero] using hx0
+    simpa only [ZMod.val_zero] using! hx0
   · right
     apply ZMod.val_injective 2
     rw [ZMod.val_one_eq_one_mod]
@@ -79,7 +80,7 @@ theorem exists_orbitSpan_eq
     have hm := mem_of_sum_eq_zero S hpairs b
       (w + (∑ j, w j) • v) hsum
     have hadd := S.add_mem hm (S.smul_mem (∑ j, w j) hvS)
-    simpa only [add_assoc, ZModModule.add_self, add_zero] using hadd
+    simpa only [add_assoc, ZModModule.add_self, add_zero] using! hadd
   · have hsumW : ∀ v : X → ZMod 2, v ∈ W → ∑ i, v i = 0 := by
       intro v hv
       by_contra h
@@ -127,7 +128,7 @@ theorem uniform_one
   obtain ⟨v, _, hv⟩ := exists_orbitSpan_eq T hT hcard heven W
   apply representationGeneratedBy_of_iSup_binaryOrbitSpan
     (permutationFunctionRepresentation (ZMod 2) T X) W 1 (fun _ ↦ v)
-  simpa only [iSup_const] using hv
+  simpa only [iSup_const] using! hv
 
 end NaturalBinaryAlternating
 end SymmetricSubgroupAsymptotics

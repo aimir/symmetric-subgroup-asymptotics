@@ -13,6 +13,7 @@ The latter's socle-one property is a structural lemma, supplied separately
 by the actual block geometry. No original denominator is restricted to
 lie inside the pair kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.SixPairActualNonbinaryTopQuotientSum
@@ -25,7 +26,7 @@ omit [MulAction.IsPretransitive U (Fin 12)] in
 theorem top_order_le : Nat.card F.top.range ≤ 720 := by
   have h := Nat.card_le_card_of_injective
     (Subtype.val : F.top.range → Equiv.Perm (Fin 6)) Subtype.val_injective
-  simpa only [Nat.card_perm,Nat.card_fin] using h
+  simpa only [Nat.card_perm,Nat.card_fin] using! h
 
 omit [MulAction.IsPretransitive U (Fin 12)] in
 include F in

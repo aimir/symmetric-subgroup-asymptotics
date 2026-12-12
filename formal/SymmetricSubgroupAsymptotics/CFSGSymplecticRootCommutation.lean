@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveNaturalRootLines
-import SymmetricSubgroupAsymptotics.CFSGLinearFunctionalKernels
-import Mathlib.Algebra.Group.Commute.Hom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveNaturalRootLines
+public import SymmetricSubgroupAsymptotics.CFSGLinearFunctionalKernels
+public import Mathlib.Algebra.Group.Commute.Hom
+
+@[expose] public section
 
 /-! Commuting natural-root tests recover the original projective
 vector line, both before and after the actual central quotient.
 The central quotient does not create extra commuting root pairs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticTransvectionGeometry
@@ -30,7 +35,7 @@ theorem actualNaturalRootElement_commute_iff (r : ℕ) (hr : 0 < r)
       (((actualNaturalRootElement r hr w b).val : Mat K (r + 1)) *
       ((actualNaturalRootElement r hr v a).val : Mat K (r + 1))) *ᵥ x at he
     simpa only [← Matrix.mulVec_mulVec, actualNaturalRootElement_apply,
-      LinearEquiv.mul_apply] using he
+      LinearEquiv.mul_apply] using! he
   · intro h
     change actualNaturalRootElement r hr v a * actualNaturalRootElement r hr w b =
       actualNaturalRootElement r hr w b * actualNaturalRootElement r hr v a
@@ -41,7 +46,7 @@ theorem actualNaturalRootElement_commute_iff (r : ℕ) (hr : 0 < r)
       (((actualNaturalRootElement r hr w b).val : Mat K (r + 1)) *
       ((actualNaturalRootElement r hr v a).val : Mat K (r + 1))) *ᵥ x
     simpa only [← Matrix.mulVec_mulVec, actualNaturalRootElement_apply,
-      LinearEquiv.mul_apply] using congrArg
+      LinearEquiv.mul_apply] using! congrArg
         (fun T : (Index (r + 1) → K) ≃ₗ[K] (Index (r + 1) → K) => T x) h.eq
 
 theorem projectiveNaturalRootElement_commute_iff (r : ℕ) (hr : 0 < r)
@@ -93,14 +98,14 @@ theorem same_pairing_zero_tests_iff (r : ℕ) (v w : Index r → K) (hv : v ≠ 
         f (Pi.single (Sum.inr i) 1)) he
       change pairing r v (Pi.single (Sum.inr i) 1) =
         c * pairing r w (Pi.single (Sum.inr i) 1) at hx
-      simpa only [pairing_neg_basis, Pi.smul_apply, smul_eq_mul] using hx
+      simpa only [pairing_neg_basis, Pi.smul_apply, smul_eq_mul] using! hx
     | inr i =>
       have hx := congrArg (fun f : Module.Dual K (Index r → K) =>
         f (Pi.single (Sum.inl i) 1)) he
       change pairing r v (Pi.single (Sum.inl i) 1) =
         c * pairing r w (Pi.single (Sum.inl i) 1) at hx
       have hh : -v (Sum.inr i) = -(c * w (Sum.inr i)) := by
-        simpa only [pairing_pos_basis, mul_neg] using hx
+        simpa only [pairing_pos_basis, mul_neg] using! hx
       exact neg_injective hh
   · rintro ⟨c, hc, rfl⟩ x
     rw [pairing_smul_left]

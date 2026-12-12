@@ -8,6 +8,7 @@ use strict cardinality; the top subgroup uses its exact radical quotient.
 No enumeration, p-group premise or monotonicity of generator rank is used.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryGroup
+
+@[expose] public section
 
 /-! Actual transpose stability of the original D elementary subgroup.
 Transpose reverses products, so stability is proved as a subgroup
 preimage with reversed multiplication, rather than asserted from a
 classical-group name. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

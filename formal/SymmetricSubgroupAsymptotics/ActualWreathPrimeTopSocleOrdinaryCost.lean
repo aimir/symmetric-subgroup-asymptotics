@@ -7,6 +7,7 @@ correlated source and original top are retained. One or two genuine local
 simple ordinary ranks pay the actual full socle; no two-generation or
 permutation-generator theorem is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ActualWreathPrimeTopSocleOrdinaryCost
 open PrimitiveSocleRawStructure ActualWreathPrimitiveSocleOrdinaryCompression

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckIntegralRealization
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortOrbitCommutator
-import SymmetricSubgroupAsymptotics.CFSGIntegralCubicRootOperators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckIntegralRealization
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortOrbitCommutator
+public import SymmetricSubgroupAsymptotics.CFSGIntegralCubicRootOperators
+
+@[expose] public section
 
 /-! Literal signed G2 simple-root units in the SAME folded D4 group.
 Their coefficients are the actual base changes of the ORIGINAL G2
 cubic realization data, uniformly over every commutative ring. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -72,7 +77,7 @@ theorem rootUnit_val (K : Type) [CommRing K] (neg : Bool) (i : Fin 2) (t : K) :
         (CFSGSerreCubicMatrix.fieldSecond realizationData K neg 0)
         (CFSGSerreCubicMatrix.fieldThird realizationData K neg 0) t
     rw [fieldRoot_eq,fieldSecond_eq,fieldThird_eq]
-    simpa only [CFSGIntegralCubicRootOperators.exponential,if_pos rfl] using
+    simpa only [CFSGIntegralCubicRootOperators.exponential,if_pos rfl] using!
       canonicalRootTriple_val A hs hp Base Index K neg outerNode outer_orthogonal t
   · change (canonicalRoot rawData K neg 1 t : Matrix _ _ K)=
       CFSGIntegralCubicRootOperators.exponential K

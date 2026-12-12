@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGAffineChiefAbelianOrderBudget
 The slightly sharper rational gamma bound makes the raw full affine order
 at degree27 sufficient, avoiding another small structural classification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics

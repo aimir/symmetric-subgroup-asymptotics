@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7Sns2ExceptionalCatalogue
-import SymmetricSubgroupAsymptotics.Non2PreE7NonPairMenuMassAggregation
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7Sns2ExceptionalCatalogue
+public import SymmetricSubgroupAsymptotics.Non2PreE7NonPairMenuMassAggregation
+
+@[expose] public section
 
 /-!
 # The literal all-width SNS2 menu
@@ -11,6 +15,7 @@ and original normalizer.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleTorusScaling
-import SymmetricSubgroupAsymptotics.CFSGE6GeckPairedParameterizedWeyl
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleTorusScaling
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckPairedParameterizedWeyl
+
+@[expose] public section
 
 /-! The actual paired rank-one torus scales the middle singleton-root
 word by the product of its two literal field parameters. This is proved
 on the same matrices, before restricting that product to a fixed field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

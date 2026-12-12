@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckActionRangeTwist
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPositiveTwist
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveQuotientInjectivity
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckImageWeylWitness
-import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckActionRangeTwist
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPositiveTwist
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveQuotientInjectivity
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckImageWeylWitness
+public import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+
+@[expose] public section
 
 /-! The SAME original-image action is injective on the actual E6 upper
 root group. Consequently an original fixed-source action representing an

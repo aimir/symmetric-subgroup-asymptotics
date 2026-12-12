@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryIntrinsicRootStars
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitarySubspaceAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryIntrinsicRootStars
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitarySubspaceAction
+
+@[expose] public section
 
 /-! Inner automorphisms of the ORIGINAL projective group act on its
 reconstructed singular points by the SAME literal natural matrices.
 The proof uses exact original central-root labels and the representative
 product g*h. No polar-recognition or semilinear hypothesis enters. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -85,7 +90,7 @@ theorem unitaryCentralPointAction_inner (q : CFSG.PrimePower) (s : ℕ)
   have heP : P = unitaryCentralPointOfRepresentative q s h := Subtype.ext hh.symm
   have he := congrArg (fun T : unitaryCentralPoints q s => T.val)
     (unitaryCentralPointAction_inner_representative q s g h)
-  dsimp only at he
+  dsimp -failIfUnchanged only at he
   rw [heP, he]
   exact conjugateCentralPoint_product_map q s g h
 

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPositiveSpaceCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeTailEmbedding
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPositiveSpaceCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeTailEmbedding
+
+@[expose] public section
 
 /-! Literal relative-root words normalize every actual maximal singular
 space. The first-axis normalization and the same fixed-tail dimension
 drop are used at each step; the base is the checked anisotropic-plane
 argument in natural rank two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

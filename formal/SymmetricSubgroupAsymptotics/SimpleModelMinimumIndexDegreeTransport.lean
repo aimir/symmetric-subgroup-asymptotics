@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleLeastIndexDegreeComparison
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleLeastIndexDegreeComparison
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+
+@[expose] public section
 
 /-! A proper-index bound for the SAME literal model transfers to the
 least index of the actual simple factor and hence its primitive degree.
 No classification or ordinary-generation hypothesis is added. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SimpleModelMinimumIndexDegreeTransport
 open PrimitiveSocleRawStructure

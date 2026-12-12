@@ -73,7 +73,7 @@ private theorem value_eq_of_map_eq
   have hd1 : localMap pi H d = 1 := Subtype.ext hd
   have hf := f.2 d y
   change f.1 ((x * y⁻¹) * y) = rho (localMap pi H d) (f.1 y) at hf
-  simpa only [inv_mul_cancel_right, hd1, map_one, Module.End.one_apply] using hf
+  simpa only [inv_mul_cancel_right, hd1, map_one, Module.End.one_apply] using! hf
 
 theorem pullback_surjective (hpi : Function.Surjective pi) :
     Function.Surjective (pullback pi H rho) := by
@@ -95,7 +95,7 @@ theorem pullback_surjective (hpi : Function.Surjective pi) :
     rw [value_eq_of_map_eq pi H rho f harg]
     have hf := f.2 l (s q)
     change f.1 ((l : G) * s q) = rho (localMap pi H l) (f.1 (s q)) at hf
-    simpa only [hl] using hf⟩
+    simpa only [hl] using! hf⟩
   refine ⟨v, ?_⟩
   apply Subtype.ext
   funext g

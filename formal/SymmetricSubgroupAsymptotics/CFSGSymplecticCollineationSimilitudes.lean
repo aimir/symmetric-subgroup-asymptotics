@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveSimilitudes
-import SymmetricSubgroupAsymptotics.CFSGSymplecticPointPairing
-import SymmetricSubgroupAsymptotics.CFSGProjectiveSemilinearDecomposition
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveSimilitudes
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticPointPairing
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveSemilinearDecomposition
+
+@[expose] public section
 
 /-! Orthogonality-preserving finite-field collineations admit actual
 similitude/field decompositions. The linear multiplier is derived from
 zero-pairing preservation on the original vectors. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped LinearAlgebra.Projectivization
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticCollineationSimilitudes
@@ -23,7 +28,7 @@ def orthogonalGroup (n : ℕ) : Subgroup
   inv_mem' := by
     intro e he p q
     have h := he (e.val.symm p) (e.val.symm q)
-    simpa only [Equiv.apply_symm_apply] using h.symm
+    simpa only [Equiv.apply_symm_apply] using! h.symm
 
 theorem linear_pairing_zero_iff (n : ℕ)
     (a : (Index n → K) ≃ₗ[K] (Index n → K))
@@ -35,7 +40,7 @@ theorem linear_pairing_zero_iff (n : ℕ)
   by_cases hw : w = 0
   · subst w; simp only [map_zero, pairing_zero_right]
   have h := ha (Projectivization.mk K v hv) (Projectivization.mk K w hw)
-  simpa only [linearPointEquiv_mk, CFSGSymplecticPointPairing.orthogonal_mk] using h
+  simpa only [linearPointEquiv_mk, CFSGSymplecticPointPairing.orthogonal_mk] using! h
 
 variable [Finite K]
 

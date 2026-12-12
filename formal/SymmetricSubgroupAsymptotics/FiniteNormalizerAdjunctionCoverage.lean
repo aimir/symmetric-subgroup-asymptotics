@@ -6,6 +6,7 @@ and proves every normalizer and residue equation; no normalizer class list
 or ambient normalizer identification is an input. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 
@@ -55,7 +56,7 @@ theorem edge_conjugated (i : Fin q) (hi : i ≠ D.roots (D.label i)) :
   have hright := adjoin_eq_of_same_right_coset H
     ((MulAut.conj (D.conjugator i hi)) (representatives (D.parent i hi)))
     ((MulAut.conj (D.conjugator i hi)) (representatives (D.parent i hi)) * D.factor i hi)
-    (by simpa only [inv_mul_cancel_left] using D.factor_mem i hi)
+    (by simpa only [inv_mul_cancel_left] using! D.factor_mem i hi)
   exact hright.trans (FiniteLeftCosetCover.adjoin_eq_of_same_left_coset (H := H)
     ((MulAut.conj (D.conjugator i hi)) (representatives (D.parent i hi)) * D.factor i hi)
     (representatives i) (D.residue_mem i hi))

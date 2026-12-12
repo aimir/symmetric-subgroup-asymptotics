@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryPlaneFaithfulTopMonolith
 order at most two. The genuine regular Klein range supplies the divisor
 four in the actual quotient kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneFaithfulBinaryQuotientOrder
 open BinaryPlaneAlternatingKernelPartition (Frame)
@@ -35,7 +38,7 @@ theorem card_le_two (C : Subgroup Frame)
     BinaryPlaneFaithfulTopMonolith.range_le_nontrivial_normal C hinj heven
       l ht f.ker inferInstance hker
   have hd : 4∣Nat.card f.ker := by
-    simpa only [hlcard] using Subgroup.card_dvd_of_le hl
+    simpa only [hlcard] using! Subgroup.card_dvd_of_le hl
   have hpow : 2^n≤24 := by
     have hp : 0<Nat.card f.ker := Nat.card_pos
     rw [hB] at hm

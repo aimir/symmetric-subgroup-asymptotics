@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryTranspose
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalFixedSpace
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnitRootTwist
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryTranspose
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalFixedSpace
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnitRootTwist
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! Actual defining-fixed natural matrices have no common nonzero vector.
 For rank>=2 the checked upper radical and one actual inverse-transposed
@@ -42,7 +46,6 @@ theorem naturalFixed_no_fixed_vectors_shift (q : CFSG.PrimePower) (s : ℕ)
     simp only [neg_zero, zero_dotProduct, add_zero, Matrix.transpose_reindex]
   have he := congrArg (fun y : Fin (s + 3) → q.Extension 2 =>
     y (splitEquiv s (.inr (.inr ())))) (hx b)
-  dsimp only at he
   rw [hmat, reindex_mulVec_apply] at he
   have he' : -t * x 0 + x (Fin.last (s + 2)) = x (Fin.last (s + 2)) := by
     simpa [Matrix.mulVec, dotProduct, Fintype.sum_sum_type, Matrix.transpose_apply,

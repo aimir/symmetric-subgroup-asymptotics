@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryS16FixedTableMatching
-import SymmetricSubgroupAsymptotics.BinaryS16UnrecordedOrbitRecovery
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16FixedTableMatching
+public import SymmetricSubgroupAsymptotics.BinaryS16UnrecordedOrbitRecovery
+
+@[expose] public section
 
 /-!
 # Recovering the complete source-orbit partition on an S16 key fibre
@@ -17,6 +21,7 @@ their actual subsets of the common ambient `Fin (2*N)` point set.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 open scoped Classical
@@ -51,7 +56,7 @@ theorem matching_sourceOrbit_of_keys_eq
       BinaryS16DirectPhysicalTarget.blocks C K := by
     simpa only [BinaryS16DirectPhysicalEncoding.blocks,
       BinaryS16DirectPhysicalEncoding.rawBlocks,
-      BinaryS16DirectPhysicalTarget.blocks] using hblocks
+      BinaryS16DirectPhysicalTarget.blocks] using! hblocks
   by_cases hrecorded : (recordAt
       (subgroup C H) (residualSector C H) o).isSome
   · obtain ⟨p,hp,_hp_unique⟩ := matching_recordedOrbit_of_blocks_eq C hblocksTarget

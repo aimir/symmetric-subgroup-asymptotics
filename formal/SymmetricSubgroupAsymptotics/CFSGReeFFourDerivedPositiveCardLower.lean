@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourAbelianImageCardinality
-import SymmetricSubgroupAsymptotics.CFSGReeFFourAllParameterDerivedPositive
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveCardinality
-import SymmetricSubgroupAsymptotics.ExactHomSubgroupCardinality
-import Mathlib.GroupTheory.Abelianization.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourAbelianImageCardinality
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourAllParameterDerivedPositive
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveCardinality
+public import SymmetricSubgroupAsymptotics.ExactHomSubgroupCardinality
+public import Mathlib.GroupTheory.Abelianization.Finite
+
+@[expose] public section
 
 /-! A lower bound on the literal SAME positive/derived intersection.
 The exact kernel/image factorization of the abelianization map charges its
@@ -10,6 +14,7 @@ image by the proved q³ bound and its source by the actual q¹² cardinality.
 At zero the retained intersection and its faithful image in Tits have at
 least 512 elements. No derived-index-two assertion is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourDerivedPositiveCardLower
@@ -52,9 +57,8 @@ theorem derivedPositive_card_lower (m : ℕ) :
   exact Nat.le_of_mul_le_mul_right hprod (pow_pos (pow_pos (by decide) _) _)
 
 theorem tits_positive_card_lower : 512 ≤ Nat.card (derivedPositive 0) := by
-  have h := derivedPositive_card_lower 0
-  norm_num at h
-  exact h
+  have hn : (2 ^ (2 * 0 + 1)) ^ 9 = (512 : ℕ) := by norm_num
+  exact hn ▸ derivedPositive_card_lower 0
 
 theorem tits_positive_image_card_lower : 512 ≤ Nat.card titsPositiveHom.range := by
   have he : Nat.card (derivedPositive 0) = Nat.card titsPositiveHom.range :=

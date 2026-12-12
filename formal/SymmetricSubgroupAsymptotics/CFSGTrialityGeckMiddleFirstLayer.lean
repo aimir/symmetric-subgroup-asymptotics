@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleRadicalQuotient
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateFunctionalRootTail
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixGroupFirstLayer
-import SymmetricSubgroupAsymptotics.CFSGGradedQuadraticFirstCoefficient
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleRadicalQuotient
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateFunctionalRootTail
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixGroupFirstLayer
+public import SymmetricSubgroupAsymptotics.CFSGGradedQuadraticFirstCoefficient
+
+@[expose] public section
 
 /-! Literal middle-degree first coefficients of the actual radical.
 They form an additive homomorphism, kill the highest root subgroup,
@@ -79,7 +83,7 @@ theorem highest_firstLayer (K : Type) [Field K] (a : K) :
   change degreePart (I := GeckIndex) middleWeight 1 ((u.val : Mat K) - 1) = 0
   rw [hexp, map_sub, map_add, map_add, map_smul, map_smul,
     degreePart_zero_of_other _ 1 0 1 (by
-      simpa only [add_zero] using (supported_one (R := K) middleWeight)) (by norm_num),
+      simpa only [add_zero] using! (supported_one (R := K) middleWeight)) (by norm_num),
     degreePart_zero_of_other _ 1 2 _ hE (by norm_num),
     degreePart_zero_of_other _ 1 (2+2) _ hD (by norm_num)]
   simp only [smul_zero, add_zero, sub_zero]

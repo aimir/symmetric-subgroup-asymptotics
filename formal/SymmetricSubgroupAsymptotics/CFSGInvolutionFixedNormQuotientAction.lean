@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGInvolutionNormImageAction
-import Mathlib.Algebra.Module.Submodule.EqLocus
-import Mathlib.LinearAlgebra.Quotient.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGInvolutionNormImageAction
+public import Mathlib.Algebra.Module.Submodule.EqLocus
+public import Mathlib.LinearAlgebra.Quotient.Basic
+
+@[expose] public section
 
 /-! An action commuting with P descends to the literal fixed-space
 quotient by the embedded norm image. No faithfulness is asserted.
@@ -18,13 +22,13 @@ def fixedSubmodule (P:M→ₗ[R]M) : Submodule R M :=
 def normSubmodule (P:M→ₗ[R]M) : Submodule R (fixedSubmodule P) :=
   (normImage P).comap (fixedSubmodule P).subtype
 
-private theorem inverse_commutes (P:M→ₗ[R]M) (f:M≃ₗ[R]M)
+theorem inverse_commutes (P:M→ₗ[R]M) (f:M≃ₗ[R]M)
     (hc:∀x,f (P x)=P (f x)) : ∀x,f.symm (P x)=P (f.symm x) := by
   intro x
   apply f.injective
   rw [LinearEquiv.apply_symm_apply,hc,LinearEquiv.apply_symm_apply]
 
-private theorem map_mem_fixed (P:M→ₗ[R]M) (f:M≃ₗ[R]M)
+theorem map_mem_fixed (P:M→ₗ[R]M) (f:M≃ₗ[R]M)
     (hc:∀x,f (P x)=P (f x)) (x:fixedSubmodule P) : f x.val∈fixedSubmodule P := by
   change P (f x.val)=f x.val
   rw [←hc]

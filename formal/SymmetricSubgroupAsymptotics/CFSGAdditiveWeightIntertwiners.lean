@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGCharacteristicThreeWeightRigidity
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCharacteristicThreeWeightRigidity
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! A nonzero additive weight intertwiner can be normalized at any
 nonzero image. The characteristic-three identities then rule out the
 two nonlinear weights whenever the pinned endomorphism moves a point. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGAdditiveWeightIntertwiners
 
@@ -54,7 +59,7 @@ theorem exists_moved_of_cube {K : Type*} [Field K] [Finite K]
   by_contra hn
   have hfix (x : K) : α x=x := Classical.byContradiction (fun hx=>hn ⟨x,hx⟩)
   have hthree (x : K) : x=0 ∨ x=1 ∨ x=-1 := by
-    have hx : x^3=x := by simpa only [hfix] using (hα x).symm
+    have hx : x^3=x := by simpa only [hfix] using! (hα x).symm
     have hz : x*(x-1)*(x+1)=0 := by
       calc
         _ = x^3-x := by ring

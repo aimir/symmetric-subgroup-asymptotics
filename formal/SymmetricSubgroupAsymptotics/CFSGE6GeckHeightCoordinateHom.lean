@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckHeightTorusCoordinates
-import SymmetricSubgroupAsymptotics.CFSGEquivCoordinateTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckHeightTorusCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGEquivCoordinateTransport
+
+@[expose] public section
 
 /-! A genuine coordinate homomorphism on each positive E6 height tail,
 with its proved next-tail kernel containment and pointwise torus action.
 Coordinates are packaged as one additive vector for finite averaging. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

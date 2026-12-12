@@ -7,6 +7,7 @@ from the sufficient internal simple-index boundary. The large composition
 length tail and the actual affine alternatives are exactly the existing
 proved consumers; every original chief series is retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 open PrimitiveSocleRawStructure
@@ -60,13 +61,13 @@ theorem primitiveTernaryChiefWeightBound_of_sufficient
   by_cases hr9 : r=9
   · let c := actualChiefSeries G
     have h := primitiveDegreeNine_chiefWeight_oneThird_of_sufficient hindex
-      (by simpa only [r] using hr9) c
+      (by simpa only [r] using! hr9) c
     refine ⟨c,(Nat.le_div_iff_mul_le (by decide : 0<3)).mpr ?_⟩
     omega
   by_cases hr4 : 4 ≤ r
   · let c := actualChiefSeries G
     have hw : 10 * actualChiefSeriesTernaryWeight c ≤ 3 * r :=
-      hWeight G X (by simpa only [r] using hr4) (by simpa only [r] using hr9) c
+      hWeight G X (by simpa only [r] using! hr4) (by simpa only [r] using! hr9) c
     refine ⟨c, (Nat.le_div_iff_mul_le (by omega : 0 < 3)).mpr ?_⟩
     omega
   · let e : X ≃ Fin r := Finite.equivFin X
@@ -77,7 +78,7 @@ theorem primitiveTernaryChiefWeightBound_of_sufficient
     have hcP : actualChiefSeriesTernaryWeight cP ≤ r / 3 := by
       by_cases hr2 : r ≤ 2
       · have hz := permutationChiefWeight_eq_zero_of_card_le_two P cP (by
-          simpa only [Nat.card_fin] using hr2)
+          simpa only [Nat.card_fin] using! hr2)
         omega
       · have ho := permutationChiefWeight_le_one_of_card_le_five P cP (by
           simp only [Nat.card_fin]

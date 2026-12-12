@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGPSLTwoBorelCardinality
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPSLTwoBorelCardinality
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+
+@[expose] public section
 
 /-! The least-proper-index/order half for the literal PSL2 quotient,
 uniformly for q>=4. The fields of orders four and five are included by
 the same exact order comparison, with no abstract A5 identification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPSLTwoGeometry
 open CFSGPSLTwoRootCoordinates PrimitiveSocleRawStructure

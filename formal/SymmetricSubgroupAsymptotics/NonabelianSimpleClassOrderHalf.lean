@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.NonabelianSimpleProperIndex
 order. The same group's proper-index bound and class equation supply
 the saving; no parity or classification input is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.NonabelianSimpleClassOrderHalf
@@ -21,7 +22,7 @@ theorem twice_class_card_le_order {G : Type*} [Group G] [Finite G]
       (fun h => hn (isMulCommutative_iff.mpr h))
   have hc := CFSGConjugacyMinimumIndexBound.class_card_mul_index_le 5 hz hi
   have ho : 5 ≤ Nat.card G := by
-    simpa only [Subgroup.index_bot] using hi ⊥ bot_ne_top
+    simpa only [Subgroup.index_bot] using! hi ⊥ bot_ne_top
   omega
 
 end SymmetricSubgroupAsymptotics.NonabelianSimpleClassOrderHalf

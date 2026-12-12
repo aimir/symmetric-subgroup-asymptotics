@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionRootLabels
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePairCollecting
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionRootLabels
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePairCollecting
+
+@[expose] public section
 
 /-! The three fixed long D4 roots form a literal A2 subsystem.  The
 displayed word parameters have a primitive integer-unit commutator
 constant, valid over every coefficient ring, including characteristics
 two and three. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -17,7 +22,7 @@ open CFSGNormTwoCoordinatePositivePairCollecting CFSGNormTwoCoordinateWordRootEl
 open CFSGNormTwoCoordinateSimpleRootParametrization CFSGNormTwoCoordinateSelectedRootElement
 open CFSGSerreQuadraticMatrix CFSGSerreQuadraticWeylWord
 
-private abbrev selected (K : Type) [CommRing K]
+abbrev selected (K : Type) [CommRing K]
     (k : CFSGNormTwoRootPairing.Roots (CartanMatrix.D 4)) (t : K) :
     (Matrix GeckIndex GeckIndex K)ˣ :=
   selectedRootElement (CartanMatrix.D 4) (CartanMatrix.D_diag 4) (CartanMatrix.D_transpose 4)

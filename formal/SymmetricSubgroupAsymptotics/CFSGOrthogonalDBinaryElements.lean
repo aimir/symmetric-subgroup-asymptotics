@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryGroup
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDRootBasisAction
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCoxeterPrefixAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryGroup
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDRootBasisAction
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCoxeterPrefixAction
+
+@[expose] public section
 
 /-! Literal D root elements and the actual D Coxeter word. The common
 chain prefix is reused as the same natural matrix word from type C;

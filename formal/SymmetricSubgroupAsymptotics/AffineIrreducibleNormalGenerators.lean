@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.AffineSimpleComplementNormalChain
-import SymmetricSubgroupAsymptotics.NormalChainSocleGenerators
-import SymmetricSubgroupAsymptotics.NormalGeneratorQuotientSocles
+module
+
+public import SymmetricSubgroupAsymptotics.AffineSimpleComplementNormalChain
+public import SymmetricSubgroupAsymptotics.NormalChainSocleGenerators
+public import SymmetricSubgroupAsymptotics.NormalGeneratorQuotientSocles
+
+@[expose] public section
 
 /-!
 # Normal generators inherited from an irreducible affine complement
@@ -17,6 +21,7 @@ variant needs only comparability of normal subgroups of the complement.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitarySmallIsotropicVectors
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStandardSingularSpace
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryIsotropicPointCoverage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitarySmallIsotropicVectors
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStandardSingularSpace
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryIsotropicPointCoverage
+
+@[expose] public section
 
 /-! Actual all-rank normalization of totally isotropic subspaces.
 The word is built recursively: normalize one vector by the checked
@@ -8,6 +12,7 @@ literal root words, compress the subspace, and lift the smaller word
 through the checked middle embedding. All finite fields are retained.
 No ambient group recognition or Witt extension theorem is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -26,7 +31,7 @@ theorem unitaryMiddle_normalizes_compressed (q : CFSG.PrimePower) (s : ℕ)
       unitaryStandardSingularSpace q (s + 2) := by
   intro x hx
   have hz : x (Fin.last (s + 2)) = 0 := by
-    simpa only [unitaryNaturalPair_first] using hS _ he x hx
+    simpa only [unitaryNaturalPair_first] using! hS _ he x hx
   have hv := unitary_middleProjection_mem q s S he hS x hx
   have hm := unitaryStandardSingularSpace_middle q s _ (hg _ hv)
   have hh := (unitaryStandardSingularSpace q (s + 2)).smul_mem (x 0)
@@ -45,7 +50,7 @@ private theorem head_mem_image_of_axis (q : CFSG.PrimePower) (r : ℕ)
   have hmem : a • Pi.single (0 : Fin (r + 1)) 1 ∈ unitarySubspaceImage q r g S :=
     ⟨v, hv, hg⟩
   have h := (unitarySubspaceImage q r g S).smul_mem a⁻¹ hmem
-  simpa only [smul_smul, inv_mul_cancel₀ ha, one_smul] using h
+  simpa only [smul_smul, inv_mul_cancel₀ ha, one_smul] using! h
 
 theorem exists_unitary_subspace_normalization (q : CFSG.PrimePower) (r : ℕ)
     (S : Submodule (q.Extension 2) (Fin (r + 1) → q.Extension 2))
@@ -77,7 +82,7 @@ theorem exists_unitary_subspace_normalization (q : CFSG.PrimePower) (r : ℕ)
             intro x hx
             have hmem : unitaryNaturalLinearEquiv q 1 g x ∈ T := ⟨x, hx, rfl⟩
             apply (unitaryStandardSingularSpace_rank_one q _).mpr
-            simpa only [unitaryNaturalPair_first] using hT _ he _ hmem
+            simpa only [unitaryNaturalPair_first] using! hT _ he _ hmem
         | succ s =>
             obtain ⟨g, a, ha, haxis⟩ := exists_isotropic_vector_axis q s v hv (hS v hvS v hvS)
             let T := unitarySubspaceImage q (s + 2) g S

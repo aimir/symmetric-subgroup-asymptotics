@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4HistoryMenuError
 histories are counted, with no numerical or structural reduction input.
 Only the named ordinary unmarked literature remains as hypotheses. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualOriginalWordHistoryEndpoint
@@ -45,6 +46,6 @@ theorem physical_length_le {t : ℕ} (n : Fin t → ℕ) (B : ℕ)
     (hpositive : ∀ i,0<n i) (hB : (∑ i : Fin t,n i)≤B) : t≤B := by
   have hh : (∑ i : Fin t,1)≤∑ i : Fin t,n i :=
     Finset.sum_le_sum (fun i _ => hpositive i)
-  simpa using hh.trans hB
+  simpa using! hh.trans hB
 
 end SymmetricSubgroupAsymptotics.MarkedC4.ActualOriginalWordHistoryEndpoint

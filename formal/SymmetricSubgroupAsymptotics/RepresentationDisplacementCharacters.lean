@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.RepresentationJointDisplacement
-import SymmetricSubgroupAsymptotics.PrimeCharacterKernelDetection
+module
+
+public import SymmetricSubgroupAsymptotics.RepresentationJointDisplacement
+public import SymmetricSubgroupAsymptotics.PrimeCharacterKernelDetection
+
+@[expose] public section
 
 /-! Transpose the complete original fixed-valued displacement space into
 linear maps from the dual fixed space to original scalar characters.
@@ -7,6 +11,7 @@ The transpose is injective, and all character-image slices are exactly
 the actual common-kernel slices. This is the interface for a pure linear
 evaluation separator, without assuming a tensor decomposition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

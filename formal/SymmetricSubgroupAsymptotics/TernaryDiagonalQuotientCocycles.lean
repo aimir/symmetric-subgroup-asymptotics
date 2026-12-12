@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.TernarySignResolution
-import SymmetricSubgroupAsymptotics.DiagonalIsotypeProjection
-import Mathlib.LinearAlgebra.Dimension.RankNullity
+module
+
+public import SymmetricSubgroupAsymptotics.TernarySignResolution
+public import SymmetricSubgroupAsymptotics.DiagonalIsotypeProjection
+public import Mathlib.LinearAlgebra.Dimension.RankNullity
+
+@[expose] public section
 
 /-!
 # Exact cocycles on an original diagonal sign quotient
@@ -13,6 +17,7 @@ nontrivial. The source B may be an infinite binary group.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -100,14 +105,12 @@ theorem projection_action (a : Label χ) (b : B) (v : quotientRep χ K hK) :
       signScalar (labelSign χ a b) • projection χ K hK a v := by
   obtain ⟨w,rfl⟩ := K.mkQ_surjective v
   rw [action_mk, projection_mk, projection_diagonal, map_smul, projection_mk]
-  rfl
 
 theorem action_projection (a : Label χ) (b : B) (v : quotientRep χ K hK) :
     (quotientRep χ K hK).ρ b (projection χ K hK a v) =
       signScalar (labelSign χ a b) • projection χ K hK a v := by
   obtain ⟨w,rfl⟩ := K.mkQ_surjective v
   rw [projection_mk, action_mk, diagonal_projection, map_smul]
-  rfl
 
 /-- Every distinct sign occurs once, including when its physical
 coordinate multiplicity is divisible by three. -/

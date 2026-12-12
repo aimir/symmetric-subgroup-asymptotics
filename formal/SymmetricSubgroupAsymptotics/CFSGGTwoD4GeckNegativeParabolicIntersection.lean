@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOrbitRootGroups
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedParabolics
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOrbitRootGroups
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedParabolics
+
+@[expose] public section
 
 /-! The actual identity-twist negative root part meets each positive
 minimal parabolic in exactly its negative simple orbit chart. Fixed

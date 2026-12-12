@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalCartan
-import SymmetricSubgroupAsymptotics.CFSGSquareZeroAdjoint
-import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRepresentation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalCartan
+public import SymmetricSubgroupAsymptotics.CFSGSquareZeroAdjoint
+public import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRepresentation
+
+@[expose] public section
 
 /-! The two Serre-power families for arbitrary rank A, proved by symbolic
 matrix units. These install an actual representation of the original
@@ -11,6 +15,7 @@ set_option Elab.async false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedANaturalMatrices
+attribute [local instance 100] LieRing.ofAssociativeRing
 variable (R : Type*) [CommRing R] (r : ℕ)
 
 theorem A_offdiag_cases (i j : Fin r) (hij : i ≠ j) :

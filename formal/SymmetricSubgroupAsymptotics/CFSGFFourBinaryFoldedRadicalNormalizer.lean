@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryLeviWeylNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryLeviWeylNormalizer
+
+@[expose] public section
 
 /-! The literal binary radical and its checked normalizers inside the
 actual folded F4 matrix group. The fixed-positive inclusion supplies the
 source membership; all covariance remains the existing matrix covariance.
 No independent recognition or new simple-group assumption is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourBinaryFoldedRadicalNormalizer
@@ -14,7 +19,7 @@ open CFSGFFourSerreMatrices CFSGSerreQuadraticMatrix CFSGSerreQuadraticWeylWord
 local instance fFourFoldedRadicalRootsDecidableEq :
     DecidableEq (CFSGNormTwoRootPairing.Roots CartanMatrix.E₆) := Classical.decEq _
 variable (K : Type) [Field K] [Finite K] [CharP K 2]
-private abbrev Folded := canonicalElementaryGroup realizationData K
+abbrev Folded := canonicalElementaryGroup realizationData K
 
 def foldedHom : Radical K →* Folded K :=
   (fixedPositiveToFolded K).comp (fixedPositiveHom K)

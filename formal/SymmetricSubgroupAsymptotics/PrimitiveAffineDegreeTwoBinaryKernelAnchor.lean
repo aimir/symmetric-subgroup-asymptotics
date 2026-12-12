@@ -19,6 +19,7 @@ bound, rather than a hand-built relative label on every later source.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -176,7 +177,7 @@ noncomputable def ofSurjectiveBinaryKernel
         · rintro ⟨⟨_, _⟩, hord⟩
           apply hrho
           intro i
-          simpa only [inflated, MonoidHom.comp_apply] using hord i
+          simpa only [inflated, MonoidHom.comp_apply] using! hord i
       kernel_twoGroup := hker
       relative_dimension := hrank }
 
@@ -220,9 +221,9 @@ private theorem kernel_comap_eq_of_prefixLabel_eq
       have hi := representation_comp_ker_eq_of_character_eq
         (A.ordinary i) f g (congrArg Subtype.val (congrFun ho i))
       have hx : x ∈ ((A.ordinary i).action.comp f.1).ker := by
-        simpa only [MonoidHom.mem_ker, MonoidHom.comp_apply] using hord i
+        simpa only [MonoidHom.mem_ker, MonoidHom.comp_apply] using! hord i
       rw [hi] at hx
-      simpa only [MonoidHom.mem_ker, MonoidHom.comp_apply] using hx
+      simpa only [MonoidHom.mem_ker, MonoidHom.comp_apply] using! hx
   · rintro ⟨⟨hbin, hlin⟩, hord⟩
     refine ⟨⟨?_, ?_⟩, ?_⟩
     · intro i
@@ -235,9 +236,9 @@ private theorem kernel_comap_eq_of_prefixLabel_eq
       have hi := representation_comp_ker_eq_of_character_eq
         (A.ordinary i) f g (congrArg Subtype.val (congrFun ho i))
       have hx : x ∈ ((A.ordinary i).action.comp g.1).ker := by
-        simpa only [MonoidHom.mem_ker, MonoidHom.comp_apply] using hord i
+        simpa only [MonoidHom.mem_ker, MonoidHom.comp_apply] using! hord i
       rw [← hi] at hx
-      simpa only [MonoidHom.mem_ker, MonoidHom.comp_apply] using hx
+      simpa only [MonoidHom.mem_ker, MonoidHom.comp_apply] using! hx
 
 private def AnchorLabel {J : Type} [Group J] [Finite J]
     [Invertible (Nat.card J : ℂ)] : Type :=
@@ -333,7 +334,7 @@ private theorem product_card_le_two_rpow {n : ℕ}
   push_cast
   calc
     ∏ i, (c i : ℝ) ≤ ∏ _i : Fin n, (2 : ℝ) ^ (s * b) :=
-      Finset.prod_le_prod (fun i _ ↦ Nat.cast_nonneg _) (fun i _ ↦ hc i)
+      Finset.prod_le_prod₀ (fun i _ ↦ Nat.cast_nonneg _) (fun i _ ↦ hc i)
     _ = ((2 : ℝ) ^ (s * b)) ^ n := by simp
     _ = (2 : ℝ) ^ (((n : ℝ) * s) * b) := by
       rw [← Real.rpow_mul_natCast (by norm_num)]
@@ -374,11 +375,11 @@ noncomputable def toQuotientEnvelope
       intro f g h
       calc
         f.1.ker = labelKernel (label f) := by
-          simpa only [labelKernel, label] using
+          simpa only [labelKernel, label] using!
             (A.anchorRestriction_kernel_comap f).symm
         _ = labelKernel (label g) := congrArg labelKernel h
         _ = g.1.ker := by
-          simpa only [labelKernel, label] using
+          simpa only [labelKernel, label] using!
             A.anchorRestriction_kernel_comap g
     have hraw := groupEpimorphism_card_le_kernel_labels label hkernel
     have hrelative : ∀ a : A.AnchorLabel (J := J),

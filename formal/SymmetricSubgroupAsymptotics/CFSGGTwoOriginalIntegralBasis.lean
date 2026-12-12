@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalRationalBasis
-import SymmetricSubgroupAsymptotics.CFSGGTwoIntegralRealization
-import Mathlib.Algebra.Module.NatInt
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalRationalBasis
+public import SymmetricSubgroupAsymptotics.CFSGGTwoIntegralRealization
+public import Mathlib.Algebra.Module.NatInt
+
+@[expose] public section
 
 /-! An exact basis of the ORIGINAL least divided-power-stable G2 lattice.
 Every lattice element has integral matrix entries under the established

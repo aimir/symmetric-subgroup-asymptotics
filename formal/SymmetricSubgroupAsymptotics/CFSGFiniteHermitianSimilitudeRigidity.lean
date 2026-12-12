@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGSesquilinearSimilitudeRigidity
-import SymmetricSubgroupAsymptotics.CFSGHermitianPairTransport
-import Mathlib.LinearAlgebra.Dual.Basis
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSesquilinearSimilitudeRigidity
+public import SymmetricSubgroupAsymptotics.CFSGHermitianPairTransport
+public import Mathlib.LinearAlgebra.Dual.Basis
+
+@[expose] public section
 
 /-! The common-multiplier theorem on the literal finite-field matrix
 pairing sigma(v) dot H*w. Any invertible matrix H is allowed; in particular
 the original signed reversal is retained without skew normalization.
 Neither an abstract duality nor field-involution coherence is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFiniteHermitianSimilitudeRigidity
@@ -25,7 +30,7 @@ def hermitianDual (sigma : K ≃+* K) (H : (Matrix I I K)ˣ) :
     map_smul' := by
       intro a w
       change hermitianPair sigma H v (a • w) = a * hermitianPair sigma H v w
-      simpa only [one_smul, map_one, one_mul] using hermitianPair_smul sigma H 1 a v w }
+      simpa only [one_smul, map_one, one_mul] using! hermitianPair_smul sigma H 1 a v w }
   map_zero' := by
     apply LinearMap.ext
     intro w
@@ -67,7 +72,7 @@ theorem hermitianDuality_smul [Finite K] (sigma : K ≃+* K)
   apply LinearMap.ext
   intro w
   change hermitianPair sigma H (a • v) w = sigma a * hermitianPair sigma H v w
-  simpa only [one_smul, mul_one] using hermitianPair_smul sigma H a 1 v w
+  simpa only [one_smul, mul_one] using! hermitianPair_smul sigma H a 1 v w
 
 theorem exists_multiplier_and_field_commute [Finite K] (sigma tau : K ≃+* K)
     (H : (Matrix I I K)ˣ) (e : (I → K) ≃ₛₗ[tau.toRingHom] (I → K))

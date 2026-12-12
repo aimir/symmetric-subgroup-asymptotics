@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PrimeAbelianization
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeAbelianization
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+@[expose] public section
 
 /-! Relative prime heads, with the actual extension obstruction retained.
 For an arbitrary onto map of finite groups, restriction of characters lands
@@ -117,7 +121,9 @@ theorem primeCharacterRank_extension_eq [Finite G] [Finite H]
     Module.finrank (ZMod p) (PrimeCharacters p G) =
       Module.finrank (ZMod p) (PrimeCharacters p H) +
         Module.finrank (ZMod p) (primeExtendibleRelativeCharacters p π) := by
-  have h := (primeCharacterRestriction p π.ker).finrank_range_add_finrank_ker
+  have h := LinearMap.finrank_range_add_finrank_ker (K := ZMod p)
+    (V := PrimeCharacters p G) (V₂ := primeRelativeCharacters p π.ker)
+    (primeCharacterRestriction p π.ker)
   rw [primeCharacterRestriction_ker p π hπ,
     LinearMap.finrank_range_of_inj (primeCharacterInflation_injective p π hπ)] at h
   exact h.symm.trans (Nat.add_comm _ _)

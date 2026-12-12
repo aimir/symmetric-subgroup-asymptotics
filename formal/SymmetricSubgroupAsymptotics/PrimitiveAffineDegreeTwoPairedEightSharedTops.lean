@@ -40,6 +40,7 @@ row work is the profile/relative-character theorem on these interfaces.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

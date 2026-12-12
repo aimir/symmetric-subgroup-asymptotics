@@ -8,6 +8,9 @@ import SymmetricSubgroupAsymptotics.RelativeIntegralIndexFour
 a rank-five eight-pair group with literal regular elementary top. The
 exceptional natural axis uses an actual mixed bit, not its mod-two rank. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 
@@ -58,7 +61,7 @@ theorem regular_pair_top_proper_normal_integral_order_le_sixteen
     have hsup : E ⊔ F.top.ker = ⊤ := by
       have h := congrArg (Subgroup.comap f) hfull
       simpa only [Subgroup.comap_map_eq, Subgroup.comap_top, f,
-        MonoidHom.ker_rangeRestrict] using h
+        MonoidHom.ker_rangeRestrict] using! h
     have he := relative_integral_order_mul_index_of_abelian_supplement E F.top.ker hsup
     rw [hAb] at he
     change (⁅E, (⊤ : Subgroup U)⁆).relIndex E ≤ 16
@@ -74,7 +77,7 @@ theorem regular_pair_top_proper_normal_integral_order_le_sixteen
   have hlift := normalIntegralCoinvariantOrder_le_elementary_kernel 2 hU f
     F.top.rangeRestrict_surjective (by
       intro k
-      exact F.physical_kernel_pow_two ⟨k.val, by simpa only [f, MonoidHom.ker_rangeRestrict] using k.property⟩) E
+      exact F.physical_kernel_pow_two ⟨k.val, by simpa only [f, MonoidHom.ker_rangeRestrict] using! k.property⟩) E
   dsimp only [f] at hlift
   rw [MonoidHom.ker_rangeRestrict] at hlift
   change normalIntegralCoinvariantOrder E ≤
@@ -107,7 +110,7 @@ theorem regular_pair_top_proper_normal_integral_order_le_sixteen
       have hc := F.axis_card_eq_kernel_intersection A
       rw [inf_eq_right.mpr hA] at hc
       rw [← hc]
-      simpa only [Nat.card_zmod, hdA] using
+      simpa only [Nat.card_zmod, hdA] using!
         (Module.natCard_eq_pow_finrank (K := ZMod 2) (V := F.ambientAxis A))
     have hEc : Nat.card E = 512 := by
       have hc := subgroup_card_eq_map_mul_kernel_intersection f E
@@ -119,7 +122,7 @@ theorem regular_pair_top_proper_normal_integral_order_le_sixteen
     have hKdim := F.kernel_finrank_le_seven_of_rank_five hU (by omega) htoprank
     have hp := Nat.pow_le_pow_right (by decide : 0 < (2 : ℕ)) hKdim
     have hk : Nat.card F.kernelSpace = 2 ^ Module.finrank (ZMod 2) F.kernelSpace := by
-      simpa only [Nat.card_zmod] using
+      simpa only [Nat.card_zmod] using!
         (Module.natCard_eq_pow_finrank (K := ZMod 2) (V := F.kernelSpace))
     have hc := F.kernelSpace_card_mul_top
     rw [htop, hk] at hc

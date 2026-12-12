@@ -4,6 +4,7 @@ import Mathlib.Tactic.NormNum
 /-! Explicit elementary matrices certify that the standard simple groups
 used in the small affine rows are nonabelian. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.StandardThreeDimensionalLinearGroups
@@ -27,7 +28,7 @@ theorem noncommutative_SL : ¬ IsMulCommutative (SpecialThree p) := by
     (mul_comm (elementary12 p) (elementary23 p))
   have h10 : (1 : ZMod p) = 0 := by
     simpa [elementary12, elementary23, Matrix.SpecialLinearGroup.coe_mul,
-      Matrix.mul_apply, Fin.sum_univ_succ] using he
+      Matrix.mul_apply, Fin.sum_univ_succ] using! he
   exact one_ne_zero h10
 
 local instance standardNoncommPrimeTwo : Fact (Nat.Prime 2) := ⟨by decide⟩

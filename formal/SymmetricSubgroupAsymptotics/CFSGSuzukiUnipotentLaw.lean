@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentArray
-import SymmetricSubgroupAsymptotics.CFSGSuzukiFieldParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentArray
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiFieldParameters
+
+@[expose] public section
 
 /-! Exact multiplication and powers of the original pinned Suzuki matrices
 and their canonical invertible lifts. -/

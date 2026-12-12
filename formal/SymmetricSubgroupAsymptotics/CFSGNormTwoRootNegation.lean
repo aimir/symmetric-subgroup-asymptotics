@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckColumns
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckColumns
+
+@[expose] public section
 
 /-! Actual lattice root negation and its compatibility with reflections. -/
 set_option autoImplicit false

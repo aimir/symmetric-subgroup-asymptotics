@@ -8,6 +8,8 @@ The constant depends on the fixed local section bound, and the ordinary
 supplement has square-root growth in the original abelian-section budget. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical IsMulCommutative MonoidAlgebra
 namespace SymmetricSubgroupAsymptotics.MarkedC4.OrdinaryNilpotentGeneration
@@ -17,7 +19,7 @@ open SolubleSocleConjugationModule AbelianSectionSize
 ordinary supplement of size at most `L*(B!+1)*sqrt M`. This does not assert
 the sharper published constant for unrestricted chief sections. -/
 theorem bounded_nilpotent_core_generation
-    (L : ℕ) {G : Type} [Group G] [Finite G] [IsSolvable G]
+    (L : ℕ) {G : Type} [Group G] [Finite G] [Group.IsSolvable G]
     (B M : ℕ) (hL : Height L G)
     (hB : BoundedChiefSections B G) (hM : SectionOmegaBound M G) :
     ∃ (K : Subgroup G) (S : Finset G), Group.IsNilpotent K ∧

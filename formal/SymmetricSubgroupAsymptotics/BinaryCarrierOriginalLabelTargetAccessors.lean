@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierOriginalLabelWordTarget
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierOriginalLabelWordTarget
+
+@[expose] public section
 
 /-!
 # Exact fullness accessors for supplied-chart physical targets
@@ -11,6 +15,7 @@ counted target.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -50,7 +55,7 @@ theorem physicalTargetOn_full {X : Type*}
   have hM : OrbitProfileFullOn mixtureAction (Equiv.refl _) M.1 :=
     (orbitProfileFullOn_iff mixtureAction (Equiv.refl _) M.1).2 M.2
   change OrbitProfileFullOn mixtureAction e (relabelSubgroup e M.1)
-  simpa using hM.relabel e
+  simpa using! hM.relabel e
 
 /-- The simultaneous supplied-chart transport inherits the same exact
 fullness statement. -/

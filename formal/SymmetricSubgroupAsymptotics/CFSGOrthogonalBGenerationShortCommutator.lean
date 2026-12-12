@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationShortArrays
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationShortArrays
+
+@[expose] public section
 
 /-! The genuine B short/short root commutator, retaining its coefficient
 two. Inverting that coefficient will be used only in odd characteristic;
 the symbolic identity itself holds over every field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationShortCommutator
@@ -26,12 +31,12 @@ private theorem short_commutator_matrix (b c : Fin r ⊕ Fin r)
     intro he
     apply hbp
     have hh := congrArg (paired r) he
-    simpa only [paired_paired] using hh
+    simpa only [paired_paired] using! hh
   have hpp : paired r b ≠ paired r c := by
     intro he
     apply hbc
     have hh := congrArg (paired r) he
-    simpa only [paired_paired] using hh
+    simpa only [paired_paired] using! hh
   simp [shortArray, shortSecond, longArray, middle,
     mul_add, add_mul, mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm,
     hbc, hbc.symm, hbp, hbp.symm, hpc, hpc.symm, hpp, hpp.symm,

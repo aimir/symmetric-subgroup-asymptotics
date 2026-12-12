@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.RepresentationElementHead
+module
+
+public import SymmetricSubgroupAsymptotics.RepresentationElementHead
+
+@[expose] public section
 
 /-!
 # Heads of actual equivariant quotients
@@ -9,6 +13,7 @@ subrepresentation, the checked element-fixed-space bound therefore also
 controls the quotient head. No section or semisimplicity is required.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

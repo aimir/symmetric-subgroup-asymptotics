@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.FiniteHomFamilyOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.PrimeFieldBasisOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRootSubgroup
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteHomFamilyOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.PrimeFieldBasisOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRootSubgroup
+
+@[expose] public section
 
 /-! Ordinary generators of the SAME canonical elementary matrix group.
 Each signed simple-root parameter is an actual additive homomorphism;
@@ -9,6 +13,7 @@ requires no simplicity, source faithfulness, or identification of the
 original Serre model. An original-model consumer must use an actual
 surjective homomorphism separately. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators

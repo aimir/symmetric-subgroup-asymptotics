@@ -10,6 +10,7 @@ centralizers and class sizes follow from the literal12-point action and
 proved original order95040, without an ATLAS table or completeness claim.
 No inherited pinned simplicity is required for these original-model facts. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwelveElevenConjugacyClasses

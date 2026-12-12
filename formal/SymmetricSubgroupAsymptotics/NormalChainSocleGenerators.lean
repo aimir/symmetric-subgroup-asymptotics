@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FiniteTwoNormalSocleGenerators
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteTwoNormalSocleGenerators
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+@[expose] public section
 
 /-!
 # One socle generator for a chain of normal subgroups
@@ -12,6 +16,7 @@ The theorem also handles a trivial socle and needs no finiteness hypothesis.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -70,10 +75,10 @@ theorem normalSubgroups_total_of_surjective
   intro N M hN hM
   rcases hchain (N.comap f) (M.comap f) (hN.comap f) (hM.comap f) with h | h
   · left
-    simpa only [Subgroup.map_comap_eq_self_of_surjective hf] using
+    simpa only [Subgroup.map_comap_eq_self_of_surjective hf] using!
       (Subgroup.map_mono (f := f) h)
   · right
-    simpa only [Subgroup.map_comap_eq_self_of_surjective hf] using
+    simpa only [Subgroup.map_comap_eq_self_of_surjective hf] using!
       (Subgroup.map_mono (f := f) h)
 
 /-- One normal-chain check gives the one-generator socle bound on every

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldWeylColumns
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldWeylColumns
+
+@[expose] public section
 
 /-! Every Cartan column of the actual integral Geck Weyl word, over an
 arbitrary coefficient ring. -/

@@ -93,7 +93,7 @@ theorem degreeFourOriginalBinaryTopCanonicalInjection_conjugate
     Representation.quotient,Submodule.mapQ_apply,
     MonoidHom.comp_apply,MulEquiv.coe_toMonoidHom,map_mul,map_inv,
     OriginalRetainedTopQuotientEquiv.retainedTopEquiv_mk,
-    degreeFourCanonicalOriginalMap,degreeFourCanonicalNormalImage] using h
+    degreeFourCanonicalOriginalMap,degreeFourCanonicalNormalImage] using! h
 
 end Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer
 end SymmetricSubgroupAsymptotics

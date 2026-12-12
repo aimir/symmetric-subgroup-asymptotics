@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.InvariantKernelQuotientRepresentatives
 eight quotient-defect columns and eight factorization columns prove the
 needed difference-kernel inclusion. No group/cocycle/lift census occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxHeartbeats 2000000
 noncomputable section

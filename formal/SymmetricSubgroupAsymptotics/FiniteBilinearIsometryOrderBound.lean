@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.FiniteBilinearPrefixOrbits
-import Mathlib.Tactic.Linarith
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteBilinearPrefixOrbits
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! A finite faithful action preserving an actual right-nondegenerate
 bilinear form has at most q^(n(n+1)/2) elements. This counts basis
 stabilizer orbits and uses no classical group order formula. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteBilinearIsometryOrderBound
@@ -22,7 +27,7 @@ theorem triangular_eq (n : ℕ) : triangular n = n*(n+1)/2 := by
     | succ n ih =>
       simp only [triangular]
       nlinarith
-  exact Nat.eq_div_of_mul_eq_right (by decide : (2:ℕ)≠0) (by simpa only [Nat.mul_comm] using h)
+  exact Nat.eq_div_of_mul_eq_right (by decide : (2:ℕ)≠0) (by simpa only [Nat.mul_comm] using! h)
 
 theorem card_le_of_separating_pairing {F V G : Type*} [Field F] [Finite F]
     [AddCommGroup V] [Module F V] [Group G] [Finite G]

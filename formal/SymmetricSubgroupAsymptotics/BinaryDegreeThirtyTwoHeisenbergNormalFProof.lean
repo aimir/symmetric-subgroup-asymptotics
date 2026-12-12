@@ -10,6 +10,9 @@ source has the exact five-quarter packet. Only one original constant-line
 capacity is finite; larger derived denominators use the universal actual
 rank-six-top quotient-centre bound. No outer split or offset choice occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -31,7 +34,7 @@ theorem heisenberg_rank_ten_all_normalF_packet
     (N : Subgroup U) [N.Normal] (hnonab : ¬∀ a b : U ⧸ N,a*b=b*a) :
     ∃ V : Subgroup (U ⧸ N),V.Normal ∧
       commutatorLog V+(5/4 : ℝ)*centralLog V≤16 ∧ centralLog V≤8 := by
-  have hdegree : Nat.card X=32 := by simpa only [Nat.card_fin] using F.card_points
+  have hdegree : Nat.card X=32 := by simpa only [Nat.card_fin] using! F.card_points
   have hAb : Nat.card (Abelianization U)=1024 := by
     have hu := twoGroup_transitive_abelianization_card_le_quarter_add_two U hU
     rw [hdegree] at hu

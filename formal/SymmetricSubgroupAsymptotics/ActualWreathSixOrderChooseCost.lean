@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.ActualWreathChiefChooseDivisorWeights
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathChiefChooseDivisorWeights
+
+@[expose] public section
 
 /-! A local component whose ACTUAL order divides six costs one binary
 exact-choose rate and one binary-prime-to rate on the same chief trace.
 This is an order-divisibility consumer, not a supplied generator bound or
 a split description of the actual source. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ActualWreathSixOrderChooseCost
 open ActualWreathChiefWeightedPrimeBudget ActualWreathChooseDivisorCapacity

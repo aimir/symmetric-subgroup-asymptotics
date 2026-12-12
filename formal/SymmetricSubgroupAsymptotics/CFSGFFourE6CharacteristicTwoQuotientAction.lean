@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGInvolutionFixedNormQuotientAction
-import SymmetricSubgroupAsymptotics.CFSGFFourE6CharacteristicTwoFixedQuotient
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGInvolutionFixedNormQuotientAction
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6CharacteristicTwoFixedQuotient
+
+@[expose] public section
 
 /-! The same literal folded F4 matrices act on the fixed-space quotient.
 The signed simple-root formula retains both integral root coefficients.
 No exceptional covariance or original-source faithfulness is asserted. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

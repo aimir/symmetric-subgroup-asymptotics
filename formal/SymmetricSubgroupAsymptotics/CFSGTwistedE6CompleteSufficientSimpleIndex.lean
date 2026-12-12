@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6CompleteOuterBudget
-import SymmetricSubgroupAsymptotics.CFSGFFourTwistedE6IndexSquaresSufficientSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6CompleteOuterBudget
+public import SymmetricSubgroupAsymptotics.CFSGFFourTwistedE6IndexSquaresSufficientSimpleIndex
+
+@[expose] public section
 
 /-! Original twisted E6 now leaves the simple-index residual completely.
 Its actual index square and outer budget are proved, including all fields.
 The F4/triality outer leaves and every other residual tag remain explicit. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

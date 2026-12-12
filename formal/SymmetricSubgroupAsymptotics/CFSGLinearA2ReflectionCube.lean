@@ -1,9 +1,14 @@
-import Mathlib.Algebra.Module.LinearMap.End
-import Mathlib.Tactic.Module
+module
+
+public import Mathlib.Algebra.Module.LinearMap.End
+public import Mathlib.Tactic.Module
+
+@[expose] public section
 
 /-! The A2 reflection cube on two distinguished Cartan columns and any
 additional column. All coefficients remain in the given coefficient ring. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGLinearA2ReflectionCube
 variable {K M : Type*} [CommRing K] [AddCommGroup M] [Module K M]

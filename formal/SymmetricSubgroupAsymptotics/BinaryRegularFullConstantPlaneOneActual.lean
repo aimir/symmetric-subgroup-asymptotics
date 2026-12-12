@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairAxisNaturalModule
 subgroup and original pair kernel. Actual top-centre elements map
 injectively to the two checked candidates; arbitrary outer offsets stay. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

@@ -9,23 +9,20 @@ Read the [statement and normalization](SPEC.md),
 [external mathematical inputs](provenance/LITERATURE.md) and
 [assumptions and evidence boundary](ASSUMPTIONS.md).
 
-The [Lean proof](formal/README.md) establishes T1 and its T2/T3 consequences
-relative to seven explicitly named published mathematical inputs. The coarse
-all-subgroup count is derived from soluble generation through proved bounded
-nilpotent counts. The primitive relative-head and simple automorphism bounds
-are proved internally, so neither primitive normal generation nor simple
-two-generation is an input. The final
-target axiom audit uses only `propext`, `Classical.choice`, and `Quot.sound`;
-the public import closure passed recursive source/object verification on
-22 October 2026. Project-specific capacity, source, marked-moment, affine
-consumer, and asymptotic statements are proved internally.
+The [Lean proof](formal/README.md) proves Erdős problem 1162, in the statement of
+formal-conjectures, without hypotheses: the number of subgroups of the symmetric
+group of degree `n` is asymptotic to `Erdos1162.erdos_1162.answer`. It is written
+in Lean 4.35.0. Our part of the proof assumes the classification of finite simple
+groups, stated as `TauCeti.ClassificationStatement`, and depends on the axioms
+`propext`, `Classical.choice` and `Quot.sound` only. AxiomMath's formal proof of
+the classification, a pinned dependency, proves that statement.
 
 ## Contents
 
 | Path | Content |
 |---|---|
 | paper/ | Manuscript sources, appendices, bibliography and figures. |
-| formal/ | Pinned Lean project, [formal theorems and explicit mathematical inputs](formal/README.md). |
+| formal/ | Lean 4.35.0 project with the [formal proof](formal/README.md). |
 | certificates/ | Literal finite witnesses and data contracts. |
 | computations/ | GAP/Python witness producers, independent checks and exact arithmetic. |
 | scripts/ | Local build and reproduction commands. |

@@ -7,6 +7,7 @@ import Mathlib.Tactic.Group
 transposition then extracts that 3-cycle by a commutator. This retains
 one shared generator slot even when the factors have common quotients. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.SymmetricThreeDirectFactorGenerators
@@ -16,7 +17,7 @@ private def a : S3 := Equiv.swap 1 2
 private def b : S3 := finRotate 3
 
 private theorem generated : Subgroup.closure ({b,a}:Set S3)=⊤ := by
-  simpa only [a,b,show finRotate 3 (1:Fin 3)=2 from rfl] using
+  simpa only [a,b,show finRotate 3 (1:Fin 3)=2 from rfl] using!
     Equiv.Perm.closure_cycle_adjacent_swap
       (isCycle_finRotate_of_le (by decide : 2≤3))
       (support_finRotate_of_le (by decide : 2≤3)) (1:Fin 3)
@@ -75,7 +76,7 @@ private theorem share_nonempty {Q : Type} [Group Q]
     apply top_unique
     rintro ⟨c,q⟩ _
     have hh := K.mul_mem (hS3 c) (hQ q)
-    simpa only [Prod.mk_mul_mk,mul_one,one_mul] using hh
+    simpa only [Prod.mk_mul_mk,mul_one,one_mul] using! hh
   refine ⟨T,htop,?_⟩
   have hc : T.card≤(s.erase q₀).card+2 :=
     (Finset.card_insert_le _ _).trans
@@ -98,8 +99,8 @@ theorem exists_generating_finset (Q : Type) [Group Q] [Finite Q] :
       rw [←hgen,he,Finset.coe_empty]
       exact Subgroup.closure_mono (Set.empty_subset _)
     obtain ⟨T,hT,hcard⟩ := share_nonempty ({1}:Finset Q)
-      (by simpa only [Finset.coe_singleton] using hsingle) 1 (Finset.mem_singleton_self _)
-    have htwo : T.card≤2 := by simpa only [Finset.card_singleton] using hcard
+      (by simpa only [Finset.coe_singleton] using! hsingle) 1 (Finset.mem_singleton_self _)
+    have htwo : T.card≤2 := by simpa only [Finset.card_singleton] using! hcard
     exact ⟨T,hT,htwo.trans (le_max_left _ _)⟩
   · obtain ⟨q,hq⟩ := Finset.nonempty_iff_ne_empty.mpr he
     obtain ⟨T,hT,hcard⟩ := share_nonempty s hgen q hq

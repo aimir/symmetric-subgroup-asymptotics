@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryPairCoordinateSubgroups
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairCoordinateSubgroups
+
+@[expose] public section
 
 /-! Shared coordinate central cuts install on the actual original group.
 The actual fixed preimage gives the original Schur-capacity certificate;

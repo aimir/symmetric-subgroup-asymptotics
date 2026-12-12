@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDDerivedPairedRoots
-import SymmetricSubgroupAsymptotics.CFSGTwistedDCenterFixed
-import SymmetricSubgroupAsymptotics.CFSGCentralCocycleDerived
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDDerivedPairedRoots
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDCenterFixed
+public import SymmetricSubgroupAsymptotics.CFSGCentralCocycleDerived
+
+@[expose] public section
 
 /-! The WHOLE natural preimage of the original Derived action image is
 literally fixed. The central cocycle kills commutators and is trivial on
 the actual central kernel; no arbitrary projective fixed lift is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDDerivedFixed

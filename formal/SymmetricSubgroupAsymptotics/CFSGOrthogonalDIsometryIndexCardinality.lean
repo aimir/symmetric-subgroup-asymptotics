@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndex
+
+@[expose] public section
 
 /-! Exact cardinal consequences for the SAME original finite matrix
 subgroups. No order formula or named classical-group identification is
 used; subgroup cardinality times the checked literal index suffices. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexCardinality

@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.InducedDoubleCosetIndices
-import SymmetricSubgroupAsymptotics.RepresentationGeneratorRestrictionMaschke
-import SymmetricSubgroupAsymptotics.FiniteModulePaddedGenerators
-import Mathlib.RepresentationTheory.Coinvariants
-import Mathlib.Algebra.Field.ZMod
+module
+
+public import SymmetricSubgroupAsymptotics.InducedDoubleCosetIndices
+public import SymmetricSubgroupAsymptotics.RepresentationGeneratorRestrictionMaschke
+public import SymmetricSubgroupAsymptotics.FiniteModulePaddedGenerators
+public import Mathlib.RepresentationTheory.Coinvariants
+public import Mathlib.Algebra.Field.ZMod
+
+@[expose] public section
 
 /-! Literal double-coset generators for the original induced representation.
 When the restricted acting subgroup has invertible order, Maschke makes
@@ -22,11 +26,11 @@ theorem induced_mk_left_twist (H : Subgroup G) (rho : Representation k H V)
     Representation.IndV.mk H.subtype rho ((h : G)*g) v =
       Representation.IndV.mk H.subtype rho g (rho h⁻¹ v) := by
   change Representation.Coinvariants.mk _
-      (Finsupp.single ((h : G)*g) 1 ⊗ₜ[k] v) =
-    Representation.Coinvariants.mk _ (Finsupp.single g 1 ⊗ₜ[k] rho h⁻¹ v)
-  simpa using (Representation.Coinvariants.mk_inv_tmul
+      (MonoidAlgebra.single ((h : G)*g) (1 : k) ⊗ₜ[k] v) =
+    Representation.Coinvariants.mk _ (MonoidAlgebra.single g (1 : k) ⊗ₜ[k] rho h⁻¹ v)
+  simpa using! (Representation.Coinvariants.mk_inv_tmul
     ((Representation.leftRegular k G).comp H.subtype) rho
-    (Finsupp.single g 1) v h⁻¹)
+    (MonoidAlgebra.single g (1 : k)) v h⁻¹)
 
 theorem induced_restriction_generated_doubleCosets
     (H P : Subgroup G) (rho : Representation k H V)
@@ -55,8 +59,8 @@ theorem induced_restriction_generated_doubleCosets
     trivial
   have hall (g : G) (v : V) : Representation.IndV.mk H.subtype rho g v∈W.toSubmodule := by
     let q : Q := DoubleCoset.mk H P g
-    obtain ⟨h,hh,t,ht,hg⟩ := (DoubleCoset.eq H P q.out g).mp
-      (DoubleCoset.out_eq' H P q)
+    obtain ⟨h,hh,t,ht,hg⟩ := DoubleCoset.eq.mp
+      (DoubleCoset.out_eq' q)
     rw [hg,mul_assoc,induced_mk_left_twist H rho ⟨h,hh⟩]
     have hm := W.apply_mem_toSubmodule (⟨t,ht⟩ : P)⁻¹ (hlocal q (rho (⟨h,hh⟩ : H)⁻¹ v))
     change Representation.ind H.subtype rho t⁻¹
@@ -102,7 +106,7 @@ theorem inducedSylow_doubleCoset_count [Finite G]
   have he : e≤H.index.factorization q := by
     have hh := (Nat.factorization_le_iff_dvd
       (pow_ne_zero e (Fact.out : q.Prime).ne_zero) H.index_ne_zero_of_finite).mpr hdiv q
-    simpa only [Nat.factorization_pow_self (Fact.out : q.Prime)] using hh
+    simpa only [Nat.factorization_pow_self (Fact.out : q.Prime)] using! hh
   calc
     _ = ∑ _a : DoubleCoset.Quotient (H : Set G) ((P : Subgroup G) : Set G),q^e := by simp
     _ ≤ ∑ a,q^j a := Finset.sum_le_sum (fun a _ =>
@@ -130,7 +134,7 @@ theorem induced_coprime_sylow_uniform_with_price
   letI : NeZero (Nat.card P : ZMod p) := ⟨hn⟩
   refine ⟨_,induced_coprime_subgroup_uniform H (P : Subgroup G) rho,?_⟩
   have hc := inducedSylow_doubleCoset_count q H P e hdiv
-  simpa only [mul_assoc,mul_left_comm,mul_comm] using
+  simpa only [mul_assoc,mul_left_comm,mul_comm] using!
     Nat.mul_le_mul_left (Module.finrank (ZMod p) V) hc
 
 end SymmetricSubgroupAsymptotics

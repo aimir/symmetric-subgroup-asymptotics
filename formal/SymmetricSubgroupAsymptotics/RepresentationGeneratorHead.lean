@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.PrimeEquivariantCharacters
-import SymmetricSubgroupAsymptotics.SchurRepresentation
-import Mathlib.Algebra.Module.ZMod
-import Mathlib.LinearAlgebra.Span.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeEquivariantCharacters
+public import SymmetricSubgroupAsymptotics.SchurRepresentation
+public import Mathlib.Algebra.Module.ZMod
+public import Mathlib.LinearAlgebra.Span.Basic
+
+@[expose] public section
 
 /-! A module-generator bound controls the actual invariant character
 head of that same module. This is the algebraic interface needed before

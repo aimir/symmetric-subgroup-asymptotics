@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! A normalized q^4 chart of the literal split six-space cone, embedded
 in every original residual D space of rank at least three. The fixed
 positive coordinate is one, so scalar-proportional chart vectors are
 equal. No quadric census or projective counting formula is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -48,7 +53,7 @@ def normalizedChart (s : ℕ) (p : Fin 4 → K) : Index (s + 3) → K :=
 theorem normalizedChart_ne_zero (s : ℕ) (p : Fin 4 → K) : normalizedChart K s p ≠ 0 := by
   intro he
   have hh := congrFun he (Sum.inl 0)
-  exact one_ne_zero (by simpa only [normalizedChart_positive_zero, Pi.zero_apply] using hh)
+  exact one_ne_zero (by simpa only [normalizedChart_positive_zero, Pi.zero_apply] using! hh)
 
 theorem normalizedChart_singular (s : ℕ) (p : Fin 4 → K) :
     splitQuadraticForm K (s + 3) (normalizedChart K s p) = 0 := by
@@ -81,9 +86,9 @@ theorem normalizedChart_eq_of_proportional (s : ℕ) (p q : Fin 4 → K) (a : K)
     (he : normalizedChart K s p = a • normalizedChart K s q) : p = q := by
   have hh := congrFun he (Sum.inl 0)
   have ha : a = 1 := by
-    simpa only [normalizedChart_positive_zero, Pi.smul_apply, smul_eq_mul, mul_one] using hh.symm
+    simpa only [normalizedChart_positive_zero, Pi.smul_apply, smul_eq_mul, mul_one] using! hh.symm
   apply normalizedChart_injective K s
-  simpa only [ha, one_smul] using he
+  simpa only [ha, one_smul] using! he
 
 omit [Field K] in
 theorem parameter_card : Nat.card (Fin 4 → K) = Nat.card K ^ 4 := by
@@ -94,6 +99,6 @@ theorem fourth_power_gt_disjoint_bound (q : ℕ) (hq : 2 ≤ q) :
   have hm : 2 * q ≤ q * q := Nat.mul_le_mul_right q hq
   have hs : q + 1 < q ^ 2 := by nlinarith
   have h := Nat.pow_lt_pow_left hs (by decide : 2 ≠ 0)
-  simpa only [← pow_mul] using h
+  simpa only [← pow_mul] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualChart

@@ -5,6 +5,7 @@ import Mathlib.Data.Fin.VecNotation
 definitions retain the actual seed and double-coset root. This file makes
 no completeness or join-closure claim. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.S8Sylow128LiteralModels
 open S8Sylow128LeftCosets

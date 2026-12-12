@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGPSLTwoRootCoordinates
-import SymmetricSubgroupAsymptotics.CFSGAdditiveAutomorphismTransport
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldSquareScalarNormalizerCard
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPSLTwoRootCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGAdditiveAutomorphismTransport
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldSquareScalarNormalizerCard
+
+@[expose] public section
 
 /-! The actual projective root group has precisely the additive-field
 automorphisms. Its original torus is the square-scalar subgroup under
 this exact transport, so its intrinsic automorphism normalizer has at
 most (q-1) times the actual field-automorphism order elements. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -14,7 +19,7 @@ namespace SymmetricSubgroupAsymptotics.CFSGPSLTwoRootCoordinates
 open CFSGFiniteFieldScalarNormalizer CFSGAdditiveAutomorphismTransport
 variable {F : Type*} [Field F]
 
-def rootAutEquiv : MulAut (projectiveRoot (F:=F)) ≃* AddAut F :=
+def rootAutEquiv : MulAut (projectiveRoot (F:=F)) ≃* Multiplicative (AddAut F) :=
   (MulAut.congr (projectiveRootEquiv (F:=F)).symm).trans (multiplicativeAddAutEquiv F)
 
 def rootTorusActionHom : Fˣ→*MulAut (projectiveRoot (F:=F)) :=
@@ -24,6 +29,7 @@ theorem rootTorusActionHom_coordinate (c : Fˣ) (a : F) :
     rootTorusActionHom c (projectiveRootEquiv (Multiplicative.ofAdd a))=
       projectiveRootEquiv (Multiplicative.ofAdd ((c : F)^2*a)) := by
   simp [rootTorusActionHom,rootAutEquiv,multiplicativeAddAutEquiv,MulAut.congr]
+  exact squareScalarHom_apply F c a
 
 /-- This coordinate action is exactly conjugation by the original
 projective determinant-one torus, not just an isomorphic scalar action. -/
@@ -49,7 +55,7 @@ theorem rootAut_map_torus :
 
 theorem rootAut_mem_squareScalarNormalizer (f : MulAut (projectiveRoot (F:=F)))
     (hf : f∈Subgroup.normalizer ((rootTorusActionHom (F:=F)).range : Set (MulAut (projectiveRoot (F:=F))))) :
-    rootAutEquiv f∈Subgroup.normalizer (squareScalarSubgroup F : Set (AddAut F)) := by
+    rootAutEquiv f∈Subgroup.normalizer (squareScalarSubgroup F : Set (Multiplicative (AddAut F))) := by
   have he := Subgroup.le_normalizer_map (H:=(rootTorusActionHom (F:=F)).range)
     (rootAutEquiv (F:=F)).toMonoidHom
     (show rootAutEquiv f∈
@@ -64,7 +70,7 @@ theorem card_rootTorusNormalizer_le :
     Nat.card (Subgroup.normalizer ((rootTorusActionHom (F:=F)).range : Set (MulAut (projectiveRoot (F:=F)))))≤
       Nat.card Fˣ*Nat.card (F ≃+* F) := by
   let j : (Subgroup.normalizer ((rootTorusActionHom (F:=F)).range : Set (MulAut (projectiveRoot (F:=F)))))→
-      Subgroup.normalizer (squareScalarSubgroup F : Set (AddAut F)) :=
+      Subgroup.normalizer (squareScalarSubgroup F : Set (Multiplicative (AddAut F))) :=
     fun f => ⟨rootAutEquiv f.val,rootAut_mem_squareScalarNormalizer f.val f.property⟩
   have hj : Function.Injective j := by
     intro f g he

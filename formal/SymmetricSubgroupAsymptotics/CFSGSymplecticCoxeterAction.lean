@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCoxeterPrefixAction
-import Mathlib.Algebra.CharP.Two
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCoxeterPrefixAction
+public import Mathlib.Algebra.CharP.Two
+
+@[expose] public section
 
 /-! The complete actual signed Coxeter cycle. In characteristic two
 the signs disappear, giving the literal cycle through all positive then
@@ -38,7 +42,7 @@ theorem terminal_natural_positive (K : Type) [Field K] (r : ℕ) :
   have h := simpleWeyl_terminal_positive K r
   change ((simpleWeyl K (r + 1) (Fin.last r)).val : Mat K (r + 1)) *ᵥ
     coordinateBasis K r false (Fin.last r) = coordinateBasis K r true (Fin.last r) at h
-  simpa only [← naturalCoordinateBasis_val] using h
+  simpa only [← naturalCoordinateBasis_val, show (Fin.last r).val = r from rfl] using h
 
 theorem terminal_natural_negative (K : Type) [Field K] (r : ℕ) :
     ((simpleWeyl K (r + 1) (Fin.last r)).val : Mat K (r + 1)) *ᵥ
@@ -46,7 +50,7 @@ theorem terminal_natural_negative (K : Type) [Field K] (r : ℕ) :
   have h := simpleWeyl_terminal_negative K r
   change ((simpleWeyl K (r + 1) (Fin.last r)).val : Mat K (r + 1)) *ᵥ
     coordinateBasis K r true (Fin.last r) = -coordinateBasis K r false (Fin.last r) at h
-  simpa only [← naturalCoordinateBasis_val] using h
+  simpa only [← naturalCoordinateBasis_val, show (Fin.last r).val = r from rfl] using h
 
 theorem coxeterWeyl_basis_shift (K : Type) [Field K] (r : ℕ) (side : Bool)
     (j : ℕ) (hj : j < r) :

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.SubnormalCoordinateClassBound
-import SymmetricSubgroupAsymptotics.FiniteCoordinateOrdinaryGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.SubnormalCoordinateClassBound
+public import SymmetricSubgroupAsymptotics.FiniteCoordinateOrdinaryGenerators
+
+@[expose] public section
 
 /-! Ordinary generator budgets need only subnormal coordinate
 subgroups. Every successive kernel is retained as a normal subgroup of
 the same original source, so its image in each actual coordinate is
 subnormal. Only ordinary kernel/quotient rank subadditivity is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.SubnormalCoordinateOrdinaryGenerators
@@ -30,7 +35,7 @@ theorem normal_subgroup_genRank_le_coordinate_bounds
       intro x _
       change x = 1
       exact Subsingleton.elim _ _
-    simpa only [Finset.card_empty,Fin.sum_univ_zero] using MarkedC4.genRank_le hgen
+    simpa only [Finset.card_empty,Fin.sum_univ_zero] using! MarkedC4.genRank_le hgen
   | succ n ih =>
     letI : L.Normal := hL
     let K : Subgroup H := L ⊓ (f 0).ker
@@ -107,7 +112,7 @@ theorem genRank_le_finite_subnormal_coordinate_bounds
   have h := genRank_le_subnormal_coordinate_bounds (Fintype.card ι)
     (fun j => V (e j)) (fun j => c (e j)) (fun j => f (e j))
     (fun j => himage (e j)) (fun j => hc (e j)) hi
-  simpa only [e.sum_comp] using h
+  simpa only [e.sum_comp] using! h
 
 theorem exists_generating_finset
     {ι : Type} [Fintype ι] (V : ι → Type) [∀ i, Group (V i)] [∀ i, Finite (V i)]

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSelfRootConjugation
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPositivePGroup
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRootAdditive
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSelfRootConjugation
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPositivePGroup
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRootAdditive
+
+@[expose] public section
 
 /-! Opposition swaps the two actual root groups and sends each actual
 simple Weyl word to its inverse. Opposition is used only as an ambient
@@ -75,10 +79,10 @@ theorem opposition_weyl (K : Type) [Field K] (i : Fin r) :
   let w := canonicalWeyl (realizationData A hs hp b s) K i
   let o := oppositionUnit A hs hp b K
   have hu : o*u*o⁻¹=v⁻¹ := by
-    simpa only [u,v,o,canonicalRoot_inverse,neg_neg] using
+    simpa only [u,v,o,canonicalRoot_inverse,neg_neg,Bool.not_false] using
       canonicalRoot_conjugate A hs hp b s K false i 1
   have hv : o*v*o⁻¹=u⁻¹ := by
-    simpa only [u,v,o,canonicalRoot_inverse] using
+    simpa only [u,v,o,canonicalRoot_inverse,Bool.not_true] using
       canonicalRoot_conjugate A hs hp b s K true i (-1)
   have hw : w=u*v*u := rfl
   have hr : w=v*u*v := weyl_reverse_word A hs hp b s K i

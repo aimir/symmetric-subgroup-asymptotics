@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalPresentation
 ambient map. Powers and mixed commutators are both mapped using the whole
 source ambient; the target normal is the literal image. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement

@@ -7,6 +7,7 @@ C4 wreath C3 cover of the actual C2 wreath C3 image. The z,r branch is
 itself cyclic. These arguments retain the original correlated pair kernel. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

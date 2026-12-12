@@ -6,6 +6,7 @@ The degree-sixteen class coupling is now paid internally; the only
 remaining alternative is the precise existing small sporadic failed
 primitive action. That global witness is not asserted to be a subquotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalFourPointCompleteBoundedSharpStep
 open TraceySharpHalfDegreeNumerics EightPointHalfDegreeFiniteModelReduction

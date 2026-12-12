@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.External.CFSG.Classification
-import SymmetricSubgroupAsymptotics.SemisimpleNormalChart
+module
+
+public import SymmetricSubgroupAsymptotics.External.CFSG.Classification
+public import SymmetricSubgroupAsymptotics.SemisimpleNormalChart
+
+@[expose] public section
 
 /-!
 # Transport from the pinned concrete CFSG models

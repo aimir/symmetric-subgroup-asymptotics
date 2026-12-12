@@ -6,6 +6,7 @@ that subgroup. This is the incidence input needed to divide the number of
 ambient arrays by the multiplicity of lift choices, rather than paying a
 separate worst-case count for each source column. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualEfficientLiftRecovery
@@ -82,7 +83,7 @@ theorem normalClosure_eq_top (a : LiftArray F H hsurj) :
             ((«prefix» F H (i.val+1)).inv_mem (hVU hy)) hxU
         · rw [map_mul,map_inv,hyx,inv_mul_cancel]
       have hmem : y*(y⁻¹*x)∈C := C.mul_mem (hVC hy) (ih (by omega) hk)
-      simpa only [mul_inv_cancel_left] using hmem
+      simpa only [mul_inv_cancel_left] using! hmem
   apply top_unique
   rw [← prefix_full F H]
   exact hc t le_rfl

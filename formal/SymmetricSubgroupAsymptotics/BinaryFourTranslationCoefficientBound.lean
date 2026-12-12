@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineImprimitiveCoefficient
 affine width cost at localdegree16. Its capacity uses the logarithmic
 ceiling even when the strict margin uses a different refined field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer
 

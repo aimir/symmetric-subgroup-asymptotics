@@ -6,6 +6,8 @@ The greedy order and normal-tableau menu are already constructed. The
 unmarked real-log row removes the binary-only Hall/clog specialization. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -90,7 +92,7 @@ theorem subdirect_card_le (C d B : ℝ) (K : ℕ)
     apply hleR.trans
     have hh := occupied_family_card_le F weight
       (ActualOccupiedMenuCover.representative F weight q) C d B hC hd hw horder hbounded hnormal
-    simpa only [ActualOccupiedMenuCover.representative_key] using hh
+    simpa only [ActualOccupiedMenuCover.representative_key] using! hh
   have hO := ActualOccupiedMenuCover.occupied_menu_card_le F weight K hK
   have hOR : (Nat.card O : ℝ) ≤ (t.factorial*(t+1)^((2^K)*t) : ℕ) := by exact_mod_cast hO
   calc

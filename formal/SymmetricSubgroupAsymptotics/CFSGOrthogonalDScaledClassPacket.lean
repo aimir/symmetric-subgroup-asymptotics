@@ -8,6 +8,7 @@ before the small-fibre estimate is applied. The original point-radical
 index is retained. Split binary rank four uses its proved class bound
 and index 28; minus binary rank four remains outside the statement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDScaledClassPacket
@@ -60,10 +61,10 @@ private theorem split_binary_four (q : CFSG.PrimePower) (hq : q.order=2)
       (CFSGOrthogonalDBinaryIsometryClassBound.projective_class_card_le q.Field
         (q.card_field.trans hq))
   have ho : Nat.card (Outer (CFSG.Models.D 4 q)) ≤ 6 := by
-    simpa only [CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q,hp.2,mul_one] using
+    simpa only [CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q,hp.2,mul_one] using!
       typeD_four_binary_outer_card_le q hp.1
   have hi : 28 ≤ K.index := by
-    simpa only [hq] using typeD_point_radical_le_proper_index 4 (by decide) q K hK
+    simpa only [hq] using! typeD_point_radical_le_proper_index 4 (by decide) q K hK
   exact ((Nat.mul_le_mul_left 25 (Nat.pow_le_pow_left (Nat.mul_le_mul hc ho) 3)).trans
     (by decide +kernel : 25*((1536:ℕ)*6)^3 ≤ 3^28)).trans
       (Nat.pow_le_pow_right (by decide) hi)

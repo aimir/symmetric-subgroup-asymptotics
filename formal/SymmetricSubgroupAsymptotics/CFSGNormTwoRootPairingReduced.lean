@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoRootPairing
-import Mathlib.LinearAlgebra.RootSystem.Reduced
-import Mathlib.Tactic.Linarith
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoRootPairing
+public import Mathlib.LinearAlgebra.RootSystem.Reduced
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! The actual norm-two lattice root pairing is reduced: a scalar relating
 two roots has square one, hence is a sign. -/

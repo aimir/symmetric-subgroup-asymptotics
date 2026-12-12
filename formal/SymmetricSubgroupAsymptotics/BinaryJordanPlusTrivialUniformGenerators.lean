@@ -9,6 +9,7 @@ Proper submodules use scalar dimension; the whole module has two explicit
 reflection-orbit generators. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped MonoidAlgebra
 

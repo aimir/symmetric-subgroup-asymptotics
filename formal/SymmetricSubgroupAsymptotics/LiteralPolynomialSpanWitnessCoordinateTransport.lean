@@ -5,6 +5,7 @@ bijection. The target operator is checked on coordinate vectors, while
 the recurrence and inverse coefficients are shared by all realizations. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical MonoidAlgebra BigOperators
 

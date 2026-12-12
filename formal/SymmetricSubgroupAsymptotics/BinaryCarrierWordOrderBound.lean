@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierWordBound
-import SymmetricSubgroupAsymptotics.BinaryCarrierWordOrder
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWordBound
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWordOrder
+
+@[expose] public section
 
 /-! Install the complete word bound from a single actual factor-order cap.
 The polynomial constant is proved uniformly for all original normal axes;
 the history still contains their exact quotient slopes and original weights.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierWord

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CoprimeCyclicQuotientSocles
+module
+
+public import SymmetricSubgroupAsymptotics.CoprimeCyclicQuotientSocles
+
+@[expose] public section
 
 /-!
 # Arbitrary positive socle bounds in coprime cyclic extensions
@@ -10,6 +14,7 @@ The original kernel image is retained in every surjective quotient.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -70,7 +75,7 @@ theorem quotientSocle_of_kernel (p : ℕ) [Fact p.Prime]
       ((QuotientGroup.mk'_surjective F).comp hpi) (Subgroup.le_comap_map pi E)
   letI : IsCyclic (Q ⧸ F) := isCyclic_of_surjective f hf
   have hcopF : Nat.Coprime p (Nat.card (Q ⧸ F)) :=
-    hcop.of_dvd_right (Subgroup.card_dvd_of_surjective f hf)
+    hcop.of_dvd_right (Subgroup.card_dvd_of_surjective (f := f) hf)
   apply socleBound_of_kernel p F (hE.map pi) hcopF t ht
   intro H hH hHF
   letI := hH

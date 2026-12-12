@@ -40,7 +40,7 @@ noncomputable def permutationFunctionRepresentationSelfDual :
         Pi.basisFun_apply, Pi.single_apply]
       by_cases h : g • y = x
       · have hy : y = g⁻¹ • x := by
-          simpa only [inv_smul_smul] using congrArg (fun z ↦ g⁻¹ • z) h
+          simpa only [inv_smul_smul] using! congrArg (fun z ↦ g⁻¹ • z) h
         simp [hy]
       · have hy : y ≠ g⁻¹ • x := by
           intro hy

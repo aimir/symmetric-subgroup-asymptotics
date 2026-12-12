@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOpposedSubgroupPeelingChain
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOpposedSubgroupPeelingChain
+
+@[expose] public section
 
 /-! Reverse actual opposed peels to prove subgroup generation. At each
 step the available bijection writes an element of R as w⁻¹*r*w*b,
 where r lies in the next residual and b in the genuine inversion block.
 No order-formula or root-generator recognition premise is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOpposedSubgroupReversePeeling

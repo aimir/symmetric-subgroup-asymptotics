@@ -10,6 +10,7 @@ quotient map without replacing its factors by abstract groups.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -33,9 +34,9 @@ theorem normalChainComapMap_surjective :
   intro q
   obtain ⟨b, hb⟩ := normalChainMap_surjective A B q
   obtain ⟨g, hg⟩ := hf b
-  let x : B.comap f := ⟨g, by simpa [hg] using b.property⟩
+  let x : B.comap f := ⟨g, by simpa [hg] using! b.property⟩
   refine ⟨x, ?_⟩
-  simpa [normalChainComapMap, x, hg] using hb
+  simpa [normalChainComapMap, x, hg] using! hb
 
 include hAB in
 theorem normalChainComapMap_kernel_image :

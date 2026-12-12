@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.LogSquareOrderClassNumerics
-import Mathlib.Data.Nat.Factorial.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.LogSquareOrderClassNumerics
+public import Mathlib.Data.Nat.Factorial.Basic
+
+@[expose] public section
 
 /-! A uniform cube budget for a bounded-dimensional simple component
 in a primitive index form. The component order times outer order may be
 as large as the 66th power of its index; the actual factorial on the
 number of factors is retained. No finite group census enters. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.BoundedComponentSocleClassNumerics
 
 theorem factorial_le_pow_pred (k : ℕ) (hk : 1 ≤ k) : k.factorial ≤ k^(k-1) := by

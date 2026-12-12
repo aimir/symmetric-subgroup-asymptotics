@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Ring.Defs
-import Mathlib.Tactic.Group
+module
+
+public import Mathlib.Algebra.Ring.Defs
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Centrality forced by an actual additive collecting formula.
 The comparison of t+1 with t is a group calculation; no third root

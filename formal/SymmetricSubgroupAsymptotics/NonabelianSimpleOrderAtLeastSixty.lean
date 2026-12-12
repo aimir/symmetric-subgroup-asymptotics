@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.FiniteGroupOrderBelowThirtySolvable
-import SymmetricSubgroupAsymptotics.SimplePrimeSylowSuccessorIndexSquare
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteGroupOrderBelowThirtySolvable
+public import SymmetricSubgroupAsymptotics.SimplePrimeSylowSuccessorIndexSquare
+
+@[expose] public section
 
 /-! Burnside handles orders below sixty except30/42. Transfer's genuine
 cyclic-Sylow normalizer lower bound excludes those two simple-group cases. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.NonabelianSimpleOrderAtLeastSixty
 
@@ -58,7 +63,7 @@ theorem sixty_le_card (G : Type) [Group G] [Finite G] [IsSimpleGroup G]
   have he : Nat.card G=p i ^ a i * q i ^ b i := by
     have hi : i.val+30=Nat.card G := by dsimp only [i]; omega
     exact hi.symm.trans hs.2.2
-  letI : IsSolvable G := burnsideTwoPrimeSolvability.solvable G
+  letI : Group.IsSolvable G := burnsideTwoPrimeSolvability.solvable G
     (p i) (q i) (a i) (b i) hs.1 hs.2.1 he
   exact hn (isMulCommutative_iff.mpr (IsSimpleGroup.comm_iff_isSolvable.mpr inferInstance))
 

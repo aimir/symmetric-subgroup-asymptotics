@@ -4,6 +4,7 @@ import Mathlib.GroupTheory.Perm.ViaEmbedding
 /-! Sentinel-preserving permutation actions on the finite original-label
 alphabet. Equivariance is proved from the constructed compressed action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActiveCoordinateLabels

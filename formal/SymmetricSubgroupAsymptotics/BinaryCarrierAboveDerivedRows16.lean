@@ -1,11 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierAboveDerivedRows
-import SymmetricSubgroupAsymptotics.BinaryCarrierMasterRankBounds16
-import SymmetricSubgroupAsymptotics.BinaryCarrierExactOrders16
-import SymmetricSubgroupAsymptotics.BinaryCarrierHeadAboveDerived16T1082
-import SymmetricSubgroupAsymptotics.BinaryCarrierHeadAboveDerived16T1083
-import SymmetricSubgroupAsymptotics.BinaryCarrierHeadAboveDerived16T1084
-import SymmetricSubgroupAsymptotics.BinaryCarrierHeadAboveDerived16T1332
-import SymmetricSubgroupAsymptotics.BinaryCarrierHeadAboveDerived16T1547
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierAboveDerivedRows
+public import SymmetricSubgroupAsymptotics.BinaryCarrierMasterRankBounds16
+public import SymmetricSubgroupAsymptotics.BinaryCarrierExactOrders16
+public import SymmetricSubgroupAsymptotics.BinaryCarrierHeadAboveDerived16T1082
+public import SymmetricSubgroupAsymptotics.BinaryCarrierHeadAboveDerived16T1083
+public import SymmetricSubgroupAsymptotics.BinaryCarrierHeadAboveDerived16T1084
+public import SymmetricSubgroupAsymptotics.BinaryCarrierHeadAboveDerived16T1332
+public import SymmetricSubgroupAsymptotics.BinaryCarrierHeadAboveDerived16T1547
+
+@[expose] public section
 
 /-! Uniform above-derived row bounds for all five literal masters.
 The complete derived-normal maximum equals the actual derived head:
@@ -13,6 +17,7 @@ the checked centralizer bound supplies one inequality, and the original
 derived subgroup itself supplies the other. Existing actual form bounds
 control the head of N. No normal catalogue or physical weight is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -33,8 +38,8 @@ def factor : BinaryCarrierWord.Factor where
 def data : Data factor 4 6 3 where
   kernel := BinaryCarrierDerived16T1082.evaluationKernel_eq_commutator
   derivedCard := by
-    simpa only [show (2 : ℕ)^4 = 16 from by decide] using
-      BinaryCarrierDerivedOrder16T1082.card_commutator
+    simp only [show (2 : ℕ)^4 = 16 from by decide]
+    exact BinaryCarrierDerivedOrder16T1082.card_commutator
   evaluationRank := BinaryCarrierExactOrder16T1082.evaluation_finrank
   derivedRank := by
     apply le_antisymm BinaryCarrierRank16T1082.derivedNormalRank_le
@@ -69,8 +74,8 @@ def factor : BinaryCarrierWord.Factor where
 def data : Data factor 4 6 3 where
   kernel := BinaryCarrierDerived16T1083.evaluationKernel_eq_commutator
   derivedCard := by
-    simpa only [show (2 : ℕ)^4 = 16 from by decide] using
-      BinaryCarrierDerivedOrder16T1083.card_commutator
+    simp only [show (2 : ℕ)^4 = 16 from by decide]
+    exact BinaryCarrierDerivedOrder16T1083.card_commutator
   evaluationRank := BinaryCarrierExactOrder16T1083.evaluation_finrank
   derivedRank := by
     apply le_antisymm BinaryCarrierRank16T1083.derivedNormalRank_le
@@ -105,8 +110,8 @@ def factor : BinaryCarrierWord.Factor where
 def data : Data factor 4 6 3 where
   kernel := BinaryCarrierDerived16T1084.evaluationKernel_eq_commutator
   derivedCard := by
-    simpa only [show (2 : ℕ)^4 = 16 from by decide] using
-      BinaryCarrierDerivedOrder16T1084.card_commutator
+    simp only [show (2 : ℕ)^4 = 16 from by decide]
+    exact BinaryCarrierDerivedOrder16T1084.card_commutator
   evaluationRank := BinaryCarrierExactOrder16T1084.evaluation_finrank
   derivedRank := by
     apply le_antisymm BinaryCarrierRank16T1084.derivedNormalRank_le
@@ -141,8 +146,8 @@ def factor : BinaryCarrierWord.Factor where
 def data : Data factor 6 5 4 where
   kernel := BinaryCarrierDerived16T1332.evaluationKernel_eq_commutator
   derivedCard := by
-    simpa only [show (2 : ℕ)^6 = 64 from by decide] using
-      BinaryCarrierDerivedOrder16T1332.card_commutator
+    simp only [show (2 : ℕ)^6 = 64 from by decide]
+    exact BinaryCarrierDerivedOrder16T1332.card_commutator
   evaluationRank := BinaryCarrierExactOrder16T1332.evaluation_finrank
   derivedRank := by
     apply le_antisymm BinaryCarrierRank16T1332.derivedNormalRank_le
@@ -177,8 +182,8 @@ def factor : BinaryCarrierWord.Factor where
 def data : Data factor 6 6 3 where
   kernel := BinaryCarrierDerived16T1547.evaluationKernel_eq_commutator
   derivedCard := by
-    simpa only [show (2 : ℕ)^6 = 64 from by decide] using
-      BinaryCarrierDerivedOrder16T1547.card_commutator
+    simp only [show (2 : ℕ)^6 = 64 from by decide]
+    exact BinaryCarrierDerivedOrder16T1547.card_commutator
   evaluationRank := BinaryCarrierExactOrder16T1547.evaluation_finrank
   derivedRank := by
     apply le_antisymm BinaryCarrierRank16T1547.derivedNormalRank_le

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.PrimeRelativeCharacterDetection
-import SymmetricSubgroupAsymptotics.PrimeDerivedIntersectionForms
-import SymmetricSubgroupAsymptotics.PrimeDerivedIntersectionImage
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeRelativeCharacterDetection
+public import SymmetricSubgroupAsymptotics.PrimeDerivedIntersectionForms
+public import SymmetricSubgroupAsymptotics.PrimeDerivedIntersectionImage
+
+@[expose] public section
 
 /-! Complete vanishing-character detection of the original quotient
 center. The entire actual parameter subspace is retained; it need not be
 one-dimensional. Containment of the actual relative radical in B is an
 explicit hypothesis of the reverse detection and exact cardinal formula. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 
@@ -77,7 +82,8 @@ theorem mem_quotientCenterPreimage_iff_derivedVanishingCommonRadical
         (primeAbelianizationMap p G (Additive.ofMul y))
       rw [derivedEvaluationBilinear_eval] at heval
       exact heval
-    simpa only [sup_eq_left.mpr hRB] using hj
+    simp only [sup_eq_left.mpr hRB] at hj
+    exact hj
 
 include hker in
 /-- The original derived group really is contained in this original

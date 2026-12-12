@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGPSLTwoSylowAlignment
-import SymmetricSubgroupAsymptotics.CFSGPSLTwoFixedRootKernel
-import SymmetricSubgroupAsymptotics.CFSGPSLTwoRootAutomorphisms
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPSLTwoSylowAlignment
+public import SymmetricSubgroupAsymptotics.CFSGPSLTwoFixedRootKernel
+public import SymmetricSubgroupAsymptotics.CFSGPSLTwoRootAutomorphisms
+
+@[expose] public section
 
 /-! Faithful restriction of the actual PSL2 opposite-pair stabilizer to
 its actual upper root group. All torus conjugations remain literal in
 the original projective quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

@@ -6,6 +6,7 @@ action, not asserted to be a subquotient of this group. Full degree-three
 S3 is not covered by the half-degree endpoint. No new finite-model bound
 or current-degree induction premise occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.EightPointFaithfulActionHalfDegreeReduction
 open EightPointHalfDegreeFiniteModelReduction
@@ -32,7 +33,7 @@ theorem two_mul_genRank_le_card_or_sporadic_counterexample
   rcases EightPointHalfDegreeFiniteModelReduction.half_degree_or_sporadic_counterexample
     hCFSG (Nat.card X) hsmall rho.range (fun h => (hthree h).elim) with hpaid | hbad
   · exact Or.inl (by
-      simpa only [← CoprimeNilpotentProductGenerators.genRank_mulEquiv f] using hpaid)
+      simpa only [← CoprimeNilpotentProductGenerators.genRank_mulEquiv f] using! hpaid)
   · exact Or.inr (counterexample_mono hsmall hbad)
 
 theorem exists_generating_finset_or_sporadic_counterexample

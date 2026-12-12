@@ -9,6 +9,7 @@ summands are proved: the original projected group has at most nine
 classes and its actual nonzero functional stabilizer has at most five.
 No subgroup census, self-duality or desired capacity is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -40,7 +41,7 @@ theorem class_card_le_fourteen
     exact congrArg Additive.toMul hn
   have hA : Nat.card (Additive N) = 8 := hN
   have hd : Module.finrank K (Additive N) = 3 :=
-    FiniteBinarySmallCentralizerBounds.finrank_eq_of_card_pow hK 3 (by simpa using hA)
+    FiniteBinarySmallCentralizerBounds.finrank_eq_of_card_pow hK 3 (by simpa using! hA)
   have htop : Nat.card (ConjClasses G) ≤ 9 :=
     CentralizerClassBound.class_card_le_of_injective ρ hρ 8
       (FiniteBinarySmallCentralizerBounds.centralizer_card_le_eight hK hA)

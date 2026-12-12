@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticMaximalSingularGallery
-import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarSemilinearPiece
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticMaximalSingularGallery
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarSemilinearPiece
+
+@[expose] public section
 
 /-! Genuine semilinear representatives on all maximal singular spaces
 restrict to every actual singular subspace. The extension to a maximal
 space is proved by the quadratic gallery infrastructure, not provided
 as a new projective-recognition premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGQuadraticMaximalPieceRestriction

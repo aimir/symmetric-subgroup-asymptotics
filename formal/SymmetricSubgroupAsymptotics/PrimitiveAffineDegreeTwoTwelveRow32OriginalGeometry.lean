@@ -15,6 +15,7 @@ This file does not assert the remaining nonfixed socle bound.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveRow32OriginalGeometry
@@ -48,7 +49,7 @@ theorem literalTopCertificate :
     obtain ⟨g, rfl⟩ := modelEquiv.surjective t
     have hg : g ^ 3 = 1 := by
       apply modelEquiv.injective
-      simpa only [map_pow, map_one] using ht
+      simpa only [map_pow, map_one] using! ht
     have hgne : g ≠ 1 := by
       intro h
       exact htne ((congrArg modelEquiv h).trans modelEquiv.map_one)
@@ -85,7 +86,7 @@ theorem cubicMap_kernel_isPGroup : IsPGroup 2 (cubicMap R).ker :=
   binaryKernel_isPGroup.comap_of_ker_isPGroup (topMap R) (topMap_kernel_isPGroup R)
 
 include R in
-theorem original_solvable : IsSolvable (preE7PairAction 12 p) := by
+theorem original_solvable : Group.IsSolvable (preE7PairAction 12 p) := by
   letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   letI : Group.IsNilpotent (cubicMap R).ker := (cubicMap_kernel_isPGroup R).isNilpotent
   exact solvable_of_ker_le_range (cubicMap R).ker.subtype (cubicMap R)

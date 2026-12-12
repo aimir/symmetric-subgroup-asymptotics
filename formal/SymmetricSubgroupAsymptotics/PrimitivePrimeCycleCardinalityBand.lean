@@ -10,6 +10,7 @@ ordered-tuple orbit. We use the proved multiple-primitivity criterion,
 not the unfinished prime-cycle alternating-containment theorem. The
 original permutation subgroup and its actual cardinality are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitivePrimeCycleCardinalityBand
@@ -27,13 +28,13 @@ theorem descFactorial_le_card_of_multiple_pretransitive
   letI : IsMultiplyPretransitive G X k := htrans
   obtain ⟨t⟩ := Function.Embedding.nonempty_of_card_le
     (show Fintype.card (Fin k) ≤ Fintype.card X by
-      simpa only [Fintype.card_fin,Nat.card_eq_fintype_card] using hk)
+      simpa only [Fintype.card_fin,Nat.card_eq_fintype_card] using! hk)
   have hsurj : Function.Surjective (fun g : G => g • t) := by
     intro y
     exact exists_smul_eq G t y
   have hcard := Nat.card_le_card_of_surjective (fun g : G => g • t) hsurj
   simpa only [Nat.card_eq_fintype_card,Fintype.card_embedding_eq,
-    Fintype.card_fin] using hcard
+    Fintype.card_fin] using! hcard
 
 /-- Below twice the prime, the SAME actual element is a single cycle;
 its prime support makes the complement fixer primitive. -/
@@ -45,8 +46,8 @@ theorem descFactorial_le_card_of_prime_order
     (Nat.card X).descFactorial (Nat.card X-p+1) ≤ Nat.card P := by
   classical
   have hcycle : g.IsCycle := Equiv.Perm.isCycle_of_prime_order'
-    (by simpa only [horder] using hp)
-    (by simpa only [Nat.card_eq_fintype_card,horder] using hsmall)
+    (by simpa only [horder] using! hp)
+    (by simpa only [Nat.card_eq_fintype_card,horder] using! hsmall)
   have hsupport : g.support.card = p := hcycle.orderOf.symm.trans horder
   have hfixcard :
       Nat.card (SubMulAction.ofFixingSubgroup P (g.supportᶜ : Set X)) = p := by
@@ -59,9 +60,9 @@ theorem descFactorial_le_card_of_prime_order
     Equiv.Perm.isPretransitive_of_isCycle_mem hcycle hg
   have hfixprim : IsPreprimitive (fixingSubgroup P (g.supportᶜ : Set X))
       (SubMulAction.ofFixingSubgroup P (g.supportᶜ : Set X)) :=
-    IsPreprimitive.of_prime_card (by simpa only [hfixcard] using hp)
+    IsPreprimitive.of_prime_card (by simpa only [hfixcard] using! hp)
   have hsum : g.support.card + (g.supportᶜ : Set X).ncard = Nat.card X := by
-    simpa only [Set.ncard_coe_finset] using
+    simpa only [Set.ncard_coe_finset] using!
       Set.ncard_add_ncard_compl (g.support : Set X)
   have hcomp : (g.supportᶜ : Set X).ncard = (Nat.card X-p-1)+1 := by
     rw [hsupport] at hsum

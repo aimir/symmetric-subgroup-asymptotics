@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Group.Subgroup.Finite
-import Mathlib.Algebra.Group.Subgroup.Map
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Finite
+public import Mathlib.Algebra.Group.Subgroup.Map
+
+@[expose] public section
 
 /-!
 # Compact words for selected finite witnesses
@@ -11,6 +15,7 @@ checked equations into subgroup-containment certificates.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

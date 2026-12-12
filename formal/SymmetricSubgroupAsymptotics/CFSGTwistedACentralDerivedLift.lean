@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.GroupTheory.Subgroup.Center
+module
+
+public import Mathlib.GroupTheory.Abelianization.Defs
+public import Mathlib.GroupTheory.Subgroup.Center
+
+@[expose] public section
 
 /-! Central ambiguity disappears on the SAME commutator subgroup.
 This generic group lemma will apply to natural similitude lifts: it

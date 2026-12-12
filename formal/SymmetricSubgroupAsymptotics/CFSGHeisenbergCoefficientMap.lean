@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGHeisenbergCoordinateGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHeisenbergCoordinateGroup
+
+@[expose] public section
 
 /-! Entrywise coefficient maps preserve the actual ordered Heisenberg
 cocycle. In particular the prime-field subgroup injects into the same
 coordinate group over any field of the given characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHeisenbergCoefficientMap

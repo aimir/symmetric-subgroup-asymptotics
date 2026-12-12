@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierFullMenuEnergy
-import SymmetricSubgroupAsymptotics.BinaryCarrierWordEffectiveEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierFullMenuEnergy
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWordEffectiveEnvelope
+
+@[expose] public section
 
 /-! Install the full mixed-scale numerical menu on original normal-axis
 histories. Labels are selected separately at each literal position. Their
 physical scales have an exact common sum; normal multiplicities and all
 axis weights remain those of the original word. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

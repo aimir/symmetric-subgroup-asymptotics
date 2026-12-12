@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedPositiveProjection
-import SymmetricSubgroupAsymptotics.CFSGFFourE6RelativeWords
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeOpposition
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedPositiveProjection
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6RelativeWords
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeOpposition
+
+@[expose] public section
 
 /-! Both literal identity-coefficient E6 diagram-fixed upper groups
 belong to the SAME folded F4 matrix group. The negative inclusion is
 transported by the actual relative opposition word in that group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -17,7 +22,7 @@ open CFSGNormTwoGeckIntegralWord CFSGSerreQuadraticMatrix
 
 theorem relativeOpposition_mem_folded (K : Type) [Field K] :
     relativeOpposition K∈canonicalElementaryGroup realizationData K := by
-  simpa only [relativeOpposition,word_eq_canonicalWord,oppositionWord] using
+  simpa only [relativeOpposition,word_eq_canonicalWord,oppositionWord] using!
     relativeWord_mem_folded K oppositionRelativeWord
 
 theorem fixedNegative_mem_folded (K : Type) [Field K] [Finite K]

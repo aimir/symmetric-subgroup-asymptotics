@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedActionImage
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDerivedProjectiveImage
-import SymmetricSubgroupAsymptotics.CFSGQuadraticConjugationImageParity
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNoncentralMatrix
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylUnits
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedActionImage
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDerivedProjectiveImage
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticConjugationImageParity
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNoncentralMatrix
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylUnits
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalTransport
+
+@[expose] public section
 
 /-! Uniform parity for the ORIGINAL triality model in every field.
 Both signed central-node root actions have actual ORIGINAL derived
@@ -14,6 +18,7 @@ projective equivalence transports parity using inherited simplicity only.
 No root census, numerical evaluation, standard-model identification,
 finite/order input, or characteristic restriction occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialitySelectedWeylEvenOrder
@@ -105,7 +110,7 @@ theorem weyl_root_noncommuting (q : CFSG.PrimePower) :
       fieldRoot data (q.Extension 3) false 1 *
       (↑((canonicalWeyl data (q.Extension 3) 1)⁻¹) : Matrix GeckIndex GeckIndex (q.Extension 3)) := by
   simpa only [data,canonicalRoot_transportSource,canonicalWeyl_transportSource,
-    fieldRoot_transportSource] using
+    fieldRoot_transportSource] using!
       CFSGNormTwoGeckNoncentralMatrix.root_does_not_fix_weyl_root
         (CartanMatrix.D 4) (CartanMatrix.D_transpose 4) D4_positive_definite
         Base Index (q.Extension 3) 1

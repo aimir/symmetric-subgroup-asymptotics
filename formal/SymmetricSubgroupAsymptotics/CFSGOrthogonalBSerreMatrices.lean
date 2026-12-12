@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Lie.Matrix
-import Mathlib.Data.Matrix.Basis
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.Lie.Matrix
+public import Mathlib.Data.Matrix.Basis
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Literal natural matrices for the pinned B_r-transpose convention.
 The terminal short-root matrices have cube zero, with a nonzero integral

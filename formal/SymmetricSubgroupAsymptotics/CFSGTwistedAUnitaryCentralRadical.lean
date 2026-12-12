@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralParameters
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalKernel
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralParameters
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalKernel
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+@[expose] public section
 
 /-! The ACTUAL central parameter line is exactly the kernel of the
 actual radical vector-parameter homomorphism. Its injection, centrality
@@ -98,12 +102,16 @@ theorem exists_centralRadical_of_parameter_one (q : CFSG.PrimePower) (s : ℕ)
     have hi := upperArray_isometry_left_entry (definingFieldAutomorphism q 2).toRingHom
       (parity q s) (middleForm q s) w 0 b hs i
     apply (definingFieldAutomorphism q 2).injective
-    simpa only [Matrix.mulVec_zero, Pi.zero_apply, add_zero, map_zero] using hi
+    simp only [Matrix.mulVec_zero, Pi.zero_apply, add_zero] at hi
+    change (definingFieldAutomorphism q 2) (w i) = 0 at hi
+    simpa only [Pi.zero_apply, map_zero] using hi
   subst w
   have hb : b ∈ centralParameters q s := by
     have hi := upperArray_isometry_central_entry (definingFieldAutomorphism q 2).toRingHom
       (parity q s) (middleForm q s) 0 0 b hs
-    simpa only [Matrix.mulVec_zero, dotProduct_zero, add_zero] using hi
+    simp only [Matrix.mulVec_zero, dotProduct_zero, add_zero] at hi
+    change (definingFieldAutomorphism q 2) b + parity q s * b = 0 at hi
+    exact hi
   refine ⟨Multiplicative.ofAdd ⟨b, hb⟩, ?_⟩
   apply Subtype.ext
   apply blockFixedMatrixHom_injective q s

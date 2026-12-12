@@ -12,6 +12,9 @@ import SymmetricSubgroupAsymptotics.RelativeIntegralIndexFour
 has integral relative quotient of order at most sixteen. Both surviving
 boundary tests concern the original kernel and original normal radical. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 
@@ -59,7 +62,7 @@ theorem heisenberg_pair_top_proper_normal_integral_order_le_sixteen
     have hsup : E ⊔ F.top.ker = ⊤ := by
       have h := congrArg (Subgroup.comap f) hfull
       simpa only [Subgroup.comap_map_eq, Subgroup.comap_top, f,
-        MonoidHom.ker_rangeRestrict] using h
+        MonoidHom.ker_rangeRestrict] using! h
     have he := relative_integral_order_mul_index_of_abelian_supplement E F.top.ker hsup
     change (⁅E, (⊤ : Subgroup U)⁆).relIndex E ≤ 16
     nlinarith
@@ -79,7 +82,7 @@ theorem heisenberg_pair_top_proper_normal_integral_order_le_sixteen
   have hlift := normalIntegralCoinvariantOrder_le_elementary_kernel 2 hU f
     F.top.rangeRestrict_surjective (by
       intro k
-      exact F.physical_kernel_pow_two ⟨k.val, by simpa only [f, MonoidHom.ker_rangeRestrict] using k.property⟩) E
+      exact F.physical_kernel_pow_two ⟨k.val, by simpa only [f, MonoidHom.ker_rangeRestrict] using! k.property⟩) E
   dsimp only [f] at hlift
   rw [MonoidHom.ker_rangeRestrict] at hlift
   change normalIntegralCoinvariantOrder E ≤
@@ -111,7 +114,7 @@ theorem heisenberg_pair_top_proper_normal_integral_order_le_sixteen
     omega
   have hdim := F.intersection_finrank_add_two_le_kernel_of_index_ge_eight E htop hT16 hindex
   have hKdim : Module.finrank (ZMod 2) F.kernelSpace ≤ 8 := by
-    simpa using Submodule.finrank_le F.kernelSpace
+    simpa using! Submodule.finrank_le F.kernelSpace
   have hcut : L ≤ ⁅E, (⊤ : Subgroup U)⁆ ⊓ F.top.ker :=
     F.intersection_relativeRadical_le_actual_commutator E
   have hprice : Nat.card A ≤ 4 * Nat.card L := by

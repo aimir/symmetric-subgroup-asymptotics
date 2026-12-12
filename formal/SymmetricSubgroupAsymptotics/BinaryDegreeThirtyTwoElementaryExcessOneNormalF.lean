@@ -9,6 +9,9 @@ the rank-nine elementary-top case. The original derived group has order
 at most128 and the same quotient has center at most256, so its whole
 group is a valid unit-coefficient normal F. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 open MarkedC4.ActualNormalFMarkedPeel MarkedC4.RDTNormalFInterface
@@ -25,7 +28,7 @@ theorem elementary_rank_nine_all_normalF_packet
   letI : MulAction.IsPretransitive F.top.range (Fin 16) := F.top_pretransitive
   have hdim := F.rank_nine_elementary_kernel_finrank_le_twelve hU hrank.ge hpow
   have hTopCard : Nat.card F.top.range=16 := by
-    simpa only [Nat.card_fin] using ElementaryBinaryTransitiveNormalRank.card_eq_degree
+    simpa only [Nat.card_fin] using! ElementaryBinaryTransitiveNormalRank.card_eq_degree
       (BinarySquareActionStructure.squaresActTrivially_iff_pow_two.mpr hpow) (0 : Fin 16)
   have hKCard : Nat.card F.kernelSpace≤4096 := by
     rw [Module.natCard_eq_pow_finrank (K := ZMod 2),Nat.card_zmod]
@@ -34,7 +37,7 @@ theorem elementary_rank_nine_all_normalF_packet
     have h := F.kernelSpace_card_mul_top
     rw [hTopCard] at h
     nlinarith
-  have hdegree : Nat.card X=32 := by simpa only [Nat.card_fin] using F.card_points
+  have hdegree : Nat.card X=32 := by simpa only [Nat.card_fin] using! F.card_points
   have hexp := binary_degree_thirty_two_rank_nine_abelianization_exponent U hU hdegree hrank
   have hAb : Nat.card (Abelianization U)=512 := by
     rw [pGroup_abelianization_card_eq_pow_genRank 2 hU hexp,hrank]
@@ -49,9 +52,9 @@ theorem elementary_rank_nine_all_normalF_packet
     hU hrank hpow hdim N hnonab
   have hp := normalF_unit_packet_of_actual_product_bound (⊤ : Subgroup (U ⧸ N)) 16 8 (by
     simpa only [targetCommutator,commutator_def,targetCentralizer,
-      Subgroup.coe_top,Subgroup.centralizer_univ] using
+      Subgroup.coe_top,Subgroup.centralizer_univ] using!
       (Nat.mul_le_mul hd hz).trans (by norm_num : 128*256≤2^16)) (by
-    simpa only [targetCentralizer,Subgroup.coe_top,Subgroup.centralizer_univ] using hz)
+    simpa only [targetCentralizer,Subgroup.coe_top,Subgroup.centralizer_univ] using! hz)
   exact ⟨⊤,inferInstance,hp⟩
 
 end SymmetricSubgroupAsymptotics.BinaryPairFrame

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorusRootAction
-import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorusLeading
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckHeightQuotientTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorusRootAction
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorusLeading
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckHeightQuotientTwist
+
+@[expose] public section
 
 /-! The literal product torus induces actual automorphisms on the
 ambient E6 positive group and each height quotient. Denominator
 invariance is proved from the selected-root conjugation formula. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

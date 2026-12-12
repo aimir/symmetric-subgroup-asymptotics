@@ -13,6 +13,7 @@ every nonzero original normal contains it and has quotient order at most
 ten. This is a consumer estimate, not a degree-twelve group locator or an
 assertion that all its normals are normally cyclic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure
@@ -27,7 +28,7 @@ theorem NonaffineData.degreeTwelve_quotient_card_le_ten
   have hk := D.factorCount_one_of_degree_lt_twentyFive hindex (by simp)
   obtain ⟨ell,_,hf,he,hlog⟩ := D.oneFactor_quotient_log_bound hk hindex
   have hpow := quotientOrder_twoPow_le_cube_of_log (by omega) hlog
-  have he' : ell ≤ 12 := by simpa only [Nat.card_fin] using he
+  have he' : ell ≤ 12 := by simpa only [Nat.card_fin] using! he
   have hcube : 2 ^ Nat.card (G ⧸ finiteGroupSocle G) ≤ 1728 :=
     hpow.trans (Nat.pow_le_pow_left he' 3)
   by_contra h
@@ -57,7 +58,7 @@ theorem NonaffineData.degreeTwelve_nonzero_normal_quotient_card_le_ten
   have hSM := D.oneFactor_socle_le hk M inferInstance hM
   let f : (G ⧸ finiteGroupSocle G) →* (G ⧸ M) :=
     QuotientGroup.lift (finiteGroupSocle G) (QuotientGroup.mk' M) (by
-      simpa only [QuotientGroup.ker_mk'] using hSM)
+      simpa only [QuotientGroup.ker_mk'] using! hSM)
   have hf : Function.Surjective f := by
     intro q
     obtain ⟨g,rfl⟩ := QuotientGroup.mk'_surjective M q

@@ -4,6 +4,9 @@ import Mathlib.Algebra.Group.Subgroup.Lattice
 /-! A finite kernel chart need not be central in the original group.
 Actual generator conjugation permutations prove normality of its exact range. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.GeneratedKernelNormalizer
 variable {G K J : Type} [Group G] [Group K]

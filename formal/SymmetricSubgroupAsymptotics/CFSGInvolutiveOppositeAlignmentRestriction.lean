@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGInvolutiveTwoGroupFixedIntersection
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateOrbitCardinality
-import SymmetricSubgroupAsymptotics.CFSGConjugateComap
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGInvolutiveTwoGroupFixedIntersection
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateOrbitCardinality
+public import SymmetricSubgroupAsymptotics.CFSGConjugateComap
+
+@[expose] public section
 
 /-! Opposite alignment descends to a literal involution-fixed subgroup
 of a finite group when positives are 2-groups and the positive action on
 opposites is free. Existence of the ambient alignment is an explicit
 input; the conjugator's fixedness is proved by uniqueness. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGInvolutiveOppositeAlignmentRestriction

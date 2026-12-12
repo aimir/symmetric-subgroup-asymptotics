@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckSerreRepresentation
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDiagramCovariance
-import SymmetricSubgroupAsymptotics.CFSGTrialityFixedWeylWords
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckTripleRootPolynomial
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticWeylConjugationTransport
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalTripleCubicRelations
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckSerreRepresentation
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDiagramCovariance
+public import SymmetricSubgroupAsymptotics.CFSGTrialityFixedWeylWords
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckTripleRootPolynomial
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticWeylConjugationTransport
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalTripleCubicRelations
+
+@[expose] public section
 
 /-! Integral cubic coefficients for the ORIGINAL G2 folded generators
 in the SAME D4 Geck matrices. The third coefficient is literal and is
 never divided after reduction. The singleton uses third coefficient zero. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -109,9 +114,9 @@ theorem integer_cubic (neg : Bool) (i : Fin 2) :
       (outer_root_second_zero neg) (outer_second_root_zero neg)
   · exact ⟨fieldRoot_square rawData ℤ neg 1,
       by simpa only [integerRoot,integerSecond,integerThird,show (1:Fin 2)≠0 by decide,
-        if_false,zero_add] using fieldRoot_mul_second rawData ℤ neg 1,
+        if_false,zero_add] using! fieldRoot_mul_second rawData ℤ neg 1,
       by simpa only [integerRoot,integerSecond,integerThird,show (1:Fin 2)≠0 by decide,
-        if_false,zero_add] using fieldSecond_mul_root rawData ℤ neg 1,
+        if_false,zero_add] using! fieldSecond_mul_root rawData ℤ neg 1,
       by simp [integerThird,Fin.ext_iff],
       by simp [integerThird,Fin.ext_iff]⟩
 

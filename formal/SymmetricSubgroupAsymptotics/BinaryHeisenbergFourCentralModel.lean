@@ -10,6 +10,9 @@ commutator carrier. Its coordinates use only the eight kernel vectors and
 the already checked thirty-two original top rows. No multiplication table
 or list of normal subgroups of the extension is constructed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 2000000
@@ -40,7 +43,7 @@ theorem generators_full : Subgroup.closure (Set.range generators) = ⊤ := by
   have hk (v : W) : SemidirectProduct.inl (Multiplicative.ofAdd v) ∈ C := by
     have h : generators (Sum.inl (kernelChart.symm v)) ∈ C := Subgroup.subset_closure
       (Set.mem_range_self (Sum.inl (kernelChart.symm v) : GeneratorIndex))
-    simpa only [generators, kernelChart.apply_symm_apply] using h
+    simpa only [generators, kernelChart.apply_symm_apply] using! h
   have ht : (⊤ : Subgroup H) ≤
       C.comap (SemidirectProduct.inr : H →* Model) := by
     rw [← BinaryHeisenbergEightNaturalHeads.generators_full]

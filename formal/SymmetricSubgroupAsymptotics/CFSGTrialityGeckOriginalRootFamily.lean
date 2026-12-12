@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDerivedCenterImage
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalIndexSquare
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSylowCenterFamily
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDerivedCenterImage
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalIndexSquare
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSylowCenterFamily
+
+@[expose] public section
 
 /-! The previously counted highest-root family is intrinsic in the SAME
 ORIGINAL simple triality model. The two-disjoint-Sylow argument makes
 the central projection injective on this whole Sylow, so its full centre
 survives exactly. Arbitrary original automorphisms need not lift. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalRootFamily

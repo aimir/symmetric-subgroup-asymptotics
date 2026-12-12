@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.PGroup
-import Mathlib.Data.Set.Finite.Range
+module
+
+public import Mathlib.GroupTheory.PGroup
+public import Mathlib.Data.Set.Finite.Range
+
+@[expose] public section
 
 /-!
 # Reversible deletion of repeated original coordinate characters
@@ -12,6 +16,7 @@ normalizer/counting premise is used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.RepeatedCharacterCollapse

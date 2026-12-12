@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeadOrbit
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryReversalWeyl
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalColumnClearing
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalReversal
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeadOrbit
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryReversalWeyl
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalColumnClearing
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalReversal
+
+@[expose] public section
 
 /-! A genuine opposite-upper word makes the last coordinate of every
 nonzero vector nonzero. It is the literal J*u*J^-1 with u in SAME U;

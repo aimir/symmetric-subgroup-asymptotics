@@ -9,6 +9,7 @@ six structural owners and adds only actual nonaffine primitive degree10/12.
 The new cases carry actual-kernel semisimple compression; the original
 normal pair and the untouched complement can therefore be retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics

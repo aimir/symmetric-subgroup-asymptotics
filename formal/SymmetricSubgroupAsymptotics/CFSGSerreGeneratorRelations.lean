@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreLocalNilpotence
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreLocalNilpotence
+
+@[expose] public section
 
 /-! The displayed Serre relations hold for the literal generators of the
 literal rational quotient. No identification with a classical Lie algebra

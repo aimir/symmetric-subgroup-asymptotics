@@ -1,7 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticAdjointWeylString
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRationalRootValues
-import SymmetricSubgroupAsymptotics.CFSGUnitConjugationPolynomial
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCollectingTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticAdjointWeylString
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRationalRootValues
+public import SymmetricSubgroupAsymptotics.CFSGUnitConjugationPolynomial
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCollectingTransport
+public import Mathlib.Algebra.Lie.OfAssociative
+
+@[expose] public section
 
 /-! Orthogonal simple-root collecting on the actual quadratic units.
 The rational calculation is transported as an integer polynomial word,
@@ -9,6 +14,7 @@ so the final identity does not require division in the coefficient ring. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 namespace SymmetricSubgroupAsymptotics.CFSGSerreQuadraticOrthogonalCollecting
 open CFSGSerreQuadraticMatrix CFSGSerreQuadraticAdjointWeylString
 open CFSGSerreQuadraticCollectingTransport

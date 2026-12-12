@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailLinearExtension
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticCorrection
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailLinearExtension
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticCorrection
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
+
+@[expose] public section
 
 /-! A literal twice-tail is corrected against an original companion
 vector. It retains an exact original-coordinate left inverse, preserves
 the SAME quadratic form, and is orthogonal to both positive head axes.
 No Witt decomposition or full orthogonal-group theorem is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualCorrection
@@ -62,7 +67,7 @@ theorem residualMap_injective (n : ℕ) (w : Index (n + 2) → K) :
     Function.Injective (residualMap K n w) := by
   intro z z' he
   have hh := congrArg (twiceTailRestriction K n) he
-  simpa only [residualMap_leftInverse] using hh
+  simpa only [residualMap_leftInverse] using! hh
 
 theorem residualMap_quadratic (n : ℕ) (w : Index (n + 2) → K) (z : Index n → K) :
     splitQuadraticForm K (n + 2) (residualMap K n w z) = splitQuadraticForm K n z := by

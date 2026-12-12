@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.NonabelianSimpleQuotientChiefSaving
 actual chief series. Its full order is saved, without uniqueness of a
 minimal normal subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics
@@ -28,7 +29,7 @@ theorem actualChiefSeriesAbelianLength_add_injective_interval_order_le
   obtain ⟨c,hc⟩ := Subgroup.card_dvd_of_injective f hf
   have hc0 : c ≠ 0 := by
     intro h
-    have hz : Nat.card Q=0 := by simpa [h] using hc
+    have hz : Nat.card Q=0 := by simpa [h] using! hc
     exact (Nat.card_pos (α := Q)).ne' hz
   have hcard : ArithmeticFunction.cardFactors (Nat.card S) ≤
       ArithmeticFunction.cardFactors (Nat.card Q) := by
@@ -44,8 +45,9 @@ theorem actualChiefSeriesAbelianLength_add_simple_normal_order_le
       ArithmeticFunction.cardFactors (Nat.card G) := by
   let cut (i : Fin (s.length+1)) : Subgroup E := (s.subgroup i).comap E.subtype
   have hn (i : Fin (s.length+1)) : (cut i).Normal := (s.normal i).comap E.subtype
-  have hi (i : Fin (s.length+1)) : cut i=⊥ ∨ cut i=⊤ :=
-    IsSimpleGroup.eq_bot_or_eq_top_of_normal _ (hn i)
+  have hi (i : Fin (s.length+1)) : cut i=⊥ ∨ cut i=⊤ := by
+    letI : (cut i).Normal := hn i
+    exact IsSimpleGroup.eq_bot_or_eq_top_of_normal (cut i)
   have h0 : cut 0=⊥ := by
     ext x
     simp [cut,s.head]
@@ -68,7 +70,7 @@ theorem actualChiefSeriesAbelianLength_add_simple_normal_order_le
     rcases hi j.castSucc with h | h
     · exact h
     · exact False.elim (hj (h.trans (top_le_iff.mp
-        (by simpa only [h] using hm (Fin.castSucc_le_succ j))).symm))
+        (by simpa only [h] using! hm (Fin.castSucc_le_succ j))).symm))
   have ht : cut j.succ=⊤ := by
     rcases hi j.succ with h | h
     · exact False.elim (hj (hb.trans h.symm))

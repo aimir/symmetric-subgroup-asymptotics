@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.GeneralThreeTwoSubgroupFixedFlags
-import SymmetricSubgroupAsymptotics.BinaryThreeFixedFlagsConjugacy
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeEightNoFixedFlags
+module
+
+public import SymmetricSubgroupAsymptotics.GeneralThreeTwoSubgroupFixedFlags
+public import SymmetricSubgroupAsymptotics.BinaryThreeFixedFlagsConjugacy
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeEightNoFixedFlags
+
+@[expose] public section
 
 /-! Exact three-row recognition of the actual primitive affine degree-eight
 complement image. Coverage comes from checked local adjunctions; each of the
 other twelve rows is rejected by a checked invariant vector or dual vector. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise Matrix
 

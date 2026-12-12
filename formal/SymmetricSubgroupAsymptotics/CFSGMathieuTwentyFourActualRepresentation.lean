@@ -9,6 +9,9 @@ This gives source-cardinality divisibility by24!, without using the heavy
 actual-order certificates, any recovery word, or a model-identification
 assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyFourActualRepresentation
@@ -50,7 +53,7 @@ theorem permutationRepresentation_of_one :
 
 theorem card_dvd_factorial [IsSimpleGroup CFSG.Models.Presentations.M24.Model] :
     Nat.card CFSG.Models.Presentations.M24.Model ∣ Nat.factorial 24 := by
-  simpa only [Nat.card_perm, Nat.card_fin] using
+  simpa only [Nat.card_perm, Nat.card_fin] using!
     Subgroup.card_dvd_of_injective permutationRepresentation permutationRepresentation_injective
 
 end SymmetricSubgroupAsymptotics.CFSGMathieuTwentyFourActualRepresentation

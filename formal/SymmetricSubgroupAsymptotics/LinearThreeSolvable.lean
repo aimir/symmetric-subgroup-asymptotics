@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7LinearThreeGroup
-import Mathlib.GroupTheory.Solvable
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7LinearThreeGroup
+public import Mathlib.GroupTheory.Solvable
+
+@[expose] public section
 
 /-!
 # Solvability of `GL₂(3)`
@@ -12,13 +16,14 @@ catalogue assumption.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
 
 /-- The natural symmetric group on four letters is soluble: its second
 derived subgroup is the Klein four group. -/
-theorem naturalS4_isSolvable : IsSolvable (Equiv.Perm (Fin 4)) := by
+theorem naturalS4_isSolvable : Group.IsSolvable (Equiv.Perm (Fin 4)) := by
   refine ⟨⟨3, ?_⟩⟩
   rw [show 3 = 2 + 1 by norm_num, derivedSeries_succ,
     NaturalS4.derivedSeries_two]
@@ -32,12 +37,12 @@ namespace LinearThree
 
 /-- `GL₂(3)` is soluble, via its projective quotient `S₄` and central
 kernel `{+I,-I}`. -/
-theorem gl3_isSolvable : IsSolvable GL3 := by
-  letI : IsSolvable (Equiv.Perm (Fin 4)) := naturalS4_isSolvable
-  letI : IsSolvable projective.ker := isSolvable_of_comm (fun a b => by
+theorem gl3_isSolvable : Group.IsSolvable GL3 := by
+  letI : Group.IsSolvable (Equiv.Perm (Fin 4)) := naturalS4_isSolvable
+  letI : Group.IsSolvable projective.ker := Group.isSolvable_of_comm (fun a b => by
     apply Subtype.ext
     exact central_of_ker a a.2 b)
-  apply solvable_of_ker_le_range projective.ker.subtype projective
+  apply Group.isSolvable_of_ker_le_range projective.ker.subtype projective
   intro g hg
   exact ⟨⟨g, hg⟩, rfl⟩
 

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticOuterCardinality
-import SymmetricSubgroupAsymptotics.CFSGSymplecticLeastIndexSquare
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsBounds
-import SymmetricSubgroupAsymptotics.CFSGTypeASimpleIndexReduction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticOuterCardinality
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticLeastIndexSquare
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsBounds
+public import SymmetricSubgroupAsymptotics.CFSGTypeASimpleIndexReduction
+
+@[expose] public section
 
 /-! The entire original C family now satisfies both required simple
 index inequalities. The actual Out bound is proved above; no outer
 recognition or quantitative classical-group theorem is a premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
 open PrimitiveSocleRawStructure

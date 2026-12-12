@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7ComparatorAbelianTowerInstances
-import SymmetricSubgroupAsymptotics.GrowingMenuMassLogSquared
-import SymmetricSubgroupAsymptotics.Non2PreE7NonPairMenuMassAggregation
-import SymmetricSubgroupAsymptotics.Non2PreE7NumericalEarlierPackage
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7ComparatorAbelianTowerInstances
+public import SymmetricSubgroupAsymptotics.GrowingMenuMassLogSquared
+public import SymmetricSubgroupAsymptotics.Non2PreE7NonPairMenuMassAggregation
+public import SymmetricSubgroupAsymptotics.Non2PreE7NumericalEarlierPackage
+
+@[expose] public section
 
 /-!
 # Complete numerical menu for the comparator/abelian-tower template
@@ -13,6 +17,7 @@ all hot/cold parameter inequalities uniformly.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -82,7 +87,7 @@ theorem preE7ComparatorAbelianTowerTailCoefficient_nonneg {w : ℕ}
   fusionAxisEnvelopeTotal_nonneg _ _
     ((preE7ComparatorAbelianTowerMenuCertificate j).tail_nonneg b)
 
-private theorem source_main_total_bound
+theorem source_main_total_bound
     (family : PreE7NoPairNoC3EarlierOwnerFamily)
     (hfamily : IsPreE7ComparatorAbelianTowerFamily family)
     {w : ℕ} {i : PreE7NonPairActionClass w}
@@ -107,7 +112,7 @@ private theorem source_main_total_bound
       preE7_s3centCertificate, preE7_cbCertificate]
   all_goals exact S.coefficient_total_bound b
 
-private theorem source_tail_total_bound
+theorem source_tail_total_bound
     (family : PreE7NoPairNoC3EarlierOwnerFamily)
     (hfamily : IsPreE7ComparatorAbelianTowerFamily family)
     {w : ℕ} {i : PreE7NonPairActionClass w}
@@ -192,7 +197,7 @@ theorem preE7ComparatorAbelianTowerMainEnvelope :
     have := (Finset.mem_Ico.mp hw).2
     omega
   simpa only [zero_mul, zero_add, one_mul, hwb, Nat.cast_add,
-    Nat.cast_ofNat] using
+    Nat.cast_ofNat] using!
     (preE7ComparatorAbelianTowerMainCoefficient_bound j (n - w))
 
 theorem preE7ComparatorAbelianTowerTailEnvelope :
@@ -205,7 +210,7 @@ theorem preE7ComparatorAbelianTowerTailEnvelope :
     have := (Finset.mem_Ico.mp hw).2
     omega
   simpa only [zero_mul, zero_add, one_mul, hwb, Nat.cast_add,
-    Nat.cast_ofNat] using
+    Nat.cast_ofNat] using!
     (preE7ComparatorAbelianTowerTailCoefficient_bound j (n - w))
 
 theorem preE7ComparatorAbelianTowerMainMenuMass

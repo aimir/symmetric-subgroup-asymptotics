@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortLowestCommutant
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortCentralizerCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortLowestCommutant
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortCentralizerCardinality
+
+@[expose] public section
 
 /-! A genuinely central fixed-positive element has vanishing simple
 brackets at its lowest height. The three outer directions are separated
@@ -10,6 +14,7 @@ set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedCentralLowest
+attribute [local instance] CFSGTrialityGeckHeightQuotientTwist.quotientGroup
 open CFSGTrialityD4NormTwo CFSGTrialityGeckDiagramCovariance
 open CFSGTrialityGeckShortLowestCommutant CFSGTrialityGeckShortCentralizerCardinality
 open CFSGTrialityGeckFixedPositiveGeneration CFSGTrialityGeckSectionQuotientCoordinates
@@ -43,7 +48,7 @@ theorem central_commutes_short (q : CFSG.PrimePower)
     (shortFixedElement (q.Extension 3) (definingFieldAutomorphism q 3)
       (CFSGTrialityTripleFixedRoots.extension_three_pow_thrice q) 0 t)).eq
   rw [shortFixedElement_val] at hh
-  simpa only [shortSection,shortTransport,Matrix.cons_val_zero,inv_one,one_mul,mul_one] using hh
+  simpa only [shortSection,shortTransport,Matrix.cons_val_zero,inv_one,one_mul,mul_one] using! hh
 
 theorem central_commutes_middle (q : CFSG.PrimePower)
     (u : fixedPositive (q.Extension 3) (definingFieldAutomorphism q 3))

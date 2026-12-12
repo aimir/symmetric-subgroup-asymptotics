@@ -10,6 +10,8 @@ boundary. Its128-element source of rank at least six then has joint
 source capacity four. The extension is arbitrary. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 local instance regular46SourceJointPrimeTwo : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
@@ -36,7 +38,7 @@ theorem original_center_le_two_of_regular_four_space
   calc
     Nat.card (Subgroup.center U)=Nat.card M.toRepresentation.invariants := hc.symm
     _ = 2^Module.finrank (ZMod 2) M.toRepresentation.invariants := by
-      simpa only [Nat.card_zmod] using
+      simpa only [Nat.card_zmod] using!
         (Module.natCard_eq_pow_finrank (K := ZMod 2) (V := M.toRepresentation.invariants))
     _ ≤ 2^1 := Nat.pow_le_pow_right (by decide : 0<(2:ℕ)) hd
     _ = 2 := by decide

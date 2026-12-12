@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylSquareSign
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylSquareSign
+
+@[expose] public section
 
 /-! Adjacent simple-root operators anticommute with the square of the
 actual Weyl operator. This is proved on the same norm-two root columns;
@@ -27,7 +31,7 @@ theorem weyl_square_e_anticommute (i j : b.support)
     simp only [he,Module.End.mul_apply,LinearMap.neg_apply]
     have hej : eOperator A hs hp b j (RootPairing.GeckConstruction.u k)=
         (((|b.cartanMatrix j k|:ℤ):ℚ)) • RootPairing.GeckConstruction.v b j := by
-      simpa only [Int.cast_smul_eq_zsmul] using E_u A hs hp b j k
+      simpa only [Int.cast_smul_eq_zsmul] using! E_u A hs hp b j k
     rw [hej,map_smul,weyl_square_root,weyl_square_cartan,hej,hij]
     norm_num [squareSign] <;> module
   | inr k=>

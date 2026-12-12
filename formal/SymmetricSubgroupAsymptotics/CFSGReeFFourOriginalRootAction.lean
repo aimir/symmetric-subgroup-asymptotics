@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalRootIntersections
-import SymmetricSubgroupAsymptotics.CFSGMinimalOvergroupAutomorphismAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalRootIntersections
+public import SymmetricSubgroupAsymptotics.CFSGMinimalOvergroupAutomorphismAction
+
+@[expose] public section
 
 /-! The q and q² root blocks are intrinsic in the SAME original Ree
 quotient. Pair-preserving automorphisms permute the opposite minimal
 family, and the distinct intersection cardinalities force both labels
 to be fixed. No original automorphism lifts to the fixed Model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalRootAction
@@ -49,7 +54,7 @@ theorem originalRootBlock_card_injective (m : ℕ) (hm : 0<m) :
   cases b <;> cases c <;> try rfl
   all_goals
     exfalso
-    dsimp only at he
+    dsimp -failIfUnchanged only at he
     rw [originalRootBlock_card,originalRootBlock_card] at he
     simp only [Bool.false_eq_true,ite_false,ite_true,pow_one,pow_two] at he
     have hq : 2≤2^(2*m+1) :=

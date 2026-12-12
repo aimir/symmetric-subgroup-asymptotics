@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalProjection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalProjection
+
+@[expose] public section
 
 /-! The literal semilinear fixed upper matrices are in bijection with
 the named Sylow of the SAME original Derived image. Their actual map to
 the original projective model is injective and has the strict square
 order margin needed for symbolic-unipotent root-family counting. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

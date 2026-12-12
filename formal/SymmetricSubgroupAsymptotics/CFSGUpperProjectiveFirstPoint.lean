@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearPointAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearPointAction
+
+@[expose] public section
 
 /-! Every literal invertible upper-triangular matrix fixes the first
 projective coordinate point. No scalar-centre or group-recognition
 assumption is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped LinearAlgebra.Projectivization Matrix
 

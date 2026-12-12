@@ -25,6 +25,7 @@ labels indexed independently of the original normal remain in this bridge.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -146,7 +147,7 @@ private theorem catalogueTop_mem_state_iff
     have hk' : n⁻¹ * u ∈ R.frame.top.ker ⊔ N.1 :=
       Subgroup.mem_sup_left hk
     have hmul := (R.frame.top.ker ⊔ N.1).mul_mem hn' hk'
-    simpa using hmul
+    simpa using! hmul
   · intro hu
     letI : N.1.Normal := N.2
     obtain ⟨k, hk, n, hn, hkn⟩ :=
@@ -218,7 +219,7 @@ theorem quotientMap_kernel_rank_le_zeroCutModule
       _ = Nat.card (R.frame.zeroCutModule N.1) :=
         Nat.card_congr Multiplicative.toAdd
       _ = 2 ^ Module.finrank (ZMod 2) (R.frame.zeroCutModule N.1) := by
-        simpa only [Nat.card_zmod] using
+        simpa only [Nat.card_zmod] using!
           Module.natCard_eq_pow_finrank
             (K := ZMod 2) (V := R.frame.zeroCutModule N.1)
   rw [binaryCentralOmega_card_eq_pow_finrank, hkernelCard] at hcard

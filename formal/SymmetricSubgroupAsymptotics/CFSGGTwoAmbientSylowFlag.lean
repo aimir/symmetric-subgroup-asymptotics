@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4Inclusion
-import SymmetricSubgroupAsymptotics.CFSGGTwoPrefixGeometry
-import SymmetricSubgroupAsymptotics.CFSGPSubgroupConjugateSylow
-import SymmetricSubgroupAsymptotics.CFSGQuadraticFlagConjugator
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSylow
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPrefixFixedSpace
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4Inclusion
+public import SymmetricSubgroupAsymptotics.CFSGGTwoPrefixGeometry
+public import SymmetricSubgroupAsymptotics.CFSGPSubgroupConjugateSylow
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticFlagConjugator
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSylow
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPrefixFixedSpace
+
+@[expose] public section
 
 /-! Actual ambient Sylow containment, followed by singular flag recovery,
 places EVERY p-subgroup containing the two G2 test roots on the SAME
 standard flag. No choice of a standard Sylow is assumed to contain it. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

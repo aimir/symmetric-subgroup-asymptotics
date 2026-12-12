@@ -6,6 +6,7 @@ and on the dual have the same linear part. The affine translation is the
 actual change of the chosen reference form. No invariant reference form
 or split action is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

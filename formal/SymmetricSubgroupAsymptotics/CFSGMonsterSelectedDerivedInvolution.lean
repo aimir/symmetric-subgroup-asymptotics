@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.Monster
-import SymmetricSubgroupAsymptotics.CFSGInvolutionOrder
-import SymmetricSubgroupAsymptotics.ConnectedInvolutionDerivedGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.Monster
+public import SymmetricSubgroupAsymptotics.CFSGInvolutionOrder
+public import SymmetricSubgroupAsymptotics.ConnectedInvolutionDerivedGeneration
+
+@[expose] public section
 
 /-! A genuine involution in the ACTUAL derived centralizer defining Monster.
 On arm0, c,d,e,f (depths1,2,3,4) centralize nodeA. The adjacent cubes
@@ -11,6 +15,7 @@ The bimonster would be cyclic, contradicting noncommutativity of the
 actual derived centralizer. No model identification, finite order,
 simplicity, centralizer generation or inverse-coordinate input is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -23,7 +28,7 @@ def arm (d : Fin 5) : Node := some (0,d)
 theorem generator_square (i : Node) : generator i ^ 2 = 1 := by
   have h := PresentedGroup.one_of_mem (rels := relations)
     (x := FreeGroup.of i ^ 2) (Or.inl ⟨i,rfl⟩)
-  simpa only [map_pow,PresentedGroup.of,generator] using h
+  simpa only [map_pow,PresentedGroup.of,generator] using! h
 
 private theorem adjacent_irrefl (i : Node) : ¬Adjacent i i := by
   cases i with
@@ -42,31 +47,31 @@ theorem adjacent_cube (i j : Node) (hij : Adjacent i j) :
   have h := PresentedGroup.one_of_mem (rels := relations)
     (x := (FreeGroup.of i * FreeGroup.of j)^3)
     (Or.inr (Or.inl ⟨i,j,hne,hij,rfl⟩))
-  simpa only [map_pow,map_mul,PresentedGroup.of,generator] using h
+  simpa only [map_pow,map_mul,PresentedGroup.of,generator] using! h
 
 theorem nonadjacent_square (i j : Node) (hne : i ≠ j) (hij : ¬Adjacent i j) :
     (generator i * generator j)^2 = 1 := by
   have h := PresentedGroup.one_of_mem (rels := relations)
     (x := (FreeGroup.of i * FreeGroup.of j)^2)
     (Or.inr (Or.inr (Or.inl ⟨i,j,hne,hij,rfl⟩)))
-  simpa only [map_pow,map_mul,PresentedGroup.of,generator] using h
+  simpa only [map_pow,map_mul,PresentedGroup.of,generator] using! h
 
-private theorem nonadjacent_commute (i j : Node) (hne : i ≠ j)
+theorem nonadjacent_commute (i j : Node) (hne : i ≠ j)
     (hij : ¬Adjacent i j) : Commute (generator i) (generator j) := by
   have hi : (generator i)⁻¹ = generator i :=
-    inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using generator_square i)
+    inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using! generator_square i)
   have hj : (generator j)⁻¹ = generator j :=
-    inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using generator_square j)
+    inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using! generator_square j)
   have hp : (generator i * generator j)⁻¹ = generator i * generator j :=
-    inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using nonadjacent_square i j hne hij)
+    inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using! nonadjacent_square i j hne hij)
   have he : generator j * generator i = generator i * generator j := by
-    simpa only [mul_inv_rev,hi,hj] using hp
+    simpa only [mul_inv_rev,hi,hj] using! hp
   exact he.symm
 
 private theorem eq_of_product_square_cube {G : Type*} [Group G] (x y : G)
     (hy : y^2=1) (h2 : (x*y)^2=1) (h3 : (x*y)^3=1) : x=y := by
   have hp : x*y=1 := by
-    have h : (x*y)^2*(x*y)=1 := by simpa only [pow_succ] using h3
+    have h : (x*y)^2*(x*y)=1 := by simpa only [pow_succ] using! h3
     rwa [h2,one_mul] at h
   calc
     x = x*1 := (mul_one x).symm

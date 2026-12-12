@@ -1,18 +1,23 @@
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.GroupTheory.Subgroup.Center
-import Mathlib.GroupTheory.GroupAction.ConjAct
+module
+
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.GroupTheory.Subgroup.Center
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+
+@[expose] public section
 
 /-! A GIVEN source automorphism descends along a proved surjection with
 kernel equal to the source centre. This does not lift arbitrary target
 automorphisms. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGCentralKernelAutomorphismDescent
 variable {G Q : Type*} [Group G] [Group Q]
     (f : G→*Q) (hsurj : Function.Surjective f) (hker : f.ker=Subgroup.center G)
 
 include hker in
-private theorem kernel_map (e : MulAut G) : f.ker.map e.toMonoidHom=f.ker := by
+theorem kernel_map (e : MulAut G) : f.ker.map e.toMonoidHom=f.ker := by
   rw [hker]
   exact Subgroup.characteristic_iff_map_eq.mp (inferInstance : (Subgroup.center G).Characteristic) e
 

@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedCoordinateCardinality
-import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedPositive
-import SymmetricSubgroupAsymptotics.CFSGE6FixedPositiveRootMenu
-import SymmetricSubgroupAsymptotics.FiniteWeightedTailCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedCoordinateCardinality
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedPositive
+public import SymmetricSubgroupAsymptotics.CFSGE6FixedPositiveRootMenu
+public import SymmetricSubgroupAsymptotics.FiniteWeightedTailCardinality
+
+@[expose] public section
 
 /-! The actual diagram-fixed E6 upper subgroup has at most |K|^24
 elements. Squared fixed-coordinate bounds telescope through the genuine
 height filtration. The only census inputs are the checked 36 positive
 roots and at most 12 diagram-fixed positive roots. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -20,7 +25,7 @@ open CFSGNormTwoRootPairing CFSGNormTwoCoordinatePositiveRootGenerators
 open CFSGNormTwoCoordinateRootHeightBound CFSGNormTwoCoordinateRootHeightCommutator
 open CFSGTwistedE6WeylChamber CFSGIntegerHeightSign
 
-private abbrev DiagramFixedPositive :=
+abbrev DiagramFixedPositive :=
   {k:PositiveRoot CartanMatrix.E₆ // diagramRoot k.val=k.val}
 
 private def fixedHeightEquiv (h:ℤ) :
@@ -39,7 +44,6 @@ private theorem fixedPositiveRoots_card_le : Nat.card DiagramFixedPositive≤12 
       ∀i,k.val.val (CFSG.Models.e6Twist i)=k.val.val i} := fun k=>⟨k.val,by
     intro i
     have he := congrArg (fun r:Roots CartanMatrix.E₆=>r.val i) k.property
-    dsimp only at he
     rw [diagramRoot_coordinate] at he
     exact he⟩
   have hi : Function.Injective f := by
@@ -55,8 +59,9 @@ theorem fixedPositive_card_sq_le (K:Type) [Field K] [Finite K] (sigma:K≃+*K) :
       Nat.card K^(Nat.card (PositiveRoot CartanMatrix.E₆)+Nat.card DiagramFixedPositive) := by
   let a : ℤ→ℕ := fun h=>Nat.card (fixedTail K sigma h)
   have hend : a ((rootHeightBound CartanMatrix.E₆:ℤ)+1)=1 := by
-    simp [a,fixedTail,terminal_tail_eq_bot]
-    exact inf_eq_left.mpr bot_le
+    dsimp only [a, fixedTail]
+    rw [terminal_tail_eq_bot, bot_inf_eq]
+    exact Nat.card_unique
   have hstep (h:ℤ) (hh:0<h) :
       a h^2≤Nat.card K^(Nat.card {x:PositiveRoot CartanMatrix.E₆ // height x.val.val=h}+
         Nat.card {x:DiagramFixedPositive // height x.val.val.val=h})*a (h+1)^2 := by
@@ -77,7 +82,7 @@ theorem fixedPositive_card_sq_le (K:Type) [Field K] [Finite K] (sigma:K≃+*K) :
     have he : ((⊤:Subgroup (Positive K))⊓CFSGE6GeckFixedTailCardinality.fixedPositive K sigma)=
         CFSGE6GeckFixedTailCardinality.fixedPositive K sigma := inf_eq_right.mpr le_top
     exact congrArg (fun S:Subgroup (Positive K)=>Nat.card S) he
-  simpa only [hfirst] using hb
+  simpa only [hfirst] using! hb
 
 theorem fixedPositive_card_le (K:Type) [Field K] [Finite K] (sigma:K≃+*K) :
     Nat.card (CFSGE6GeckFixedTailCardinality.fixedPositive K sigma)≤Nat.card K^24 := by

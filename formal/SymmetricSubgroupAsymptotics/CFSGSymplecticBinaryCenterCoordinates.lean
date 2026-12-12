@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentCenterConverse
-import Mathlib.Algebra.CharP.Two
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentCenterConverse
+public import Mathlib.Algebra.CharP.Two
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-! The actual characteristic-two unipotent centre has its literal
 two additive field coordinates. The isomorphism is proved from the
 same matrix entries; no dimension or root-family premise is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent
 open CFSGSymplecticSerreMatrices
@@ -77,9 +82,9 @@ theorem centerParameterHom_injective (r : ℕ) (hr : 0 < r) :
       (Sum.inl 0) (Sum.inr k) at h01
   rw [centerParameterElement_matrix, centerParameterElement_matrix] at h00 h01
   have ha : x.toAdd.1 = y.toAdd.1 := by
-    simpa [Matrix.fromBlocks, Matrix.single_apply, k] using h00
+    simpa [Matrix.fromBlocks, Matrix.single_apply, k] using! h00
   have hb : x.toAdd.2 = y.toAdd.2 := by
-    simpa [Matrix.fromBlocks, Matrix.single_apply, k] using h01
+    simpa [Matrix.fromBlocks, Matrix.single_apply, k] using! h01
   exact Multiplicative.toAdd.injective (Prod.ext ha hb)
 
 theorem centerParameterHom_surjective (r : ℕ) (hr : 0 < r) :

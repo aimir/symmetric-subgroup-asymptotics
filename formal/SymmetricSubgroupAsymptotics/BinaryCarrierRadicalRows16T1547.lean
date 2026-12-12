@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalProfiles16T1547
-import SymmetricSubgroupAsymptotics.BinaryCarrierWordHistory
-import SymmetricSubgroupAsymptotics.PrimeEvaluationKernelOrder
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalProfiles16T1547
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWordHistory
+public import SymmetricSubgroupAsymptotics.PrimeEvaluationKernelOrder
+
+@[expose] public section
 
 /-! The four proved small-radical profiles are the actual carrier rows
 of every original normal axis contained in R_D. This bridge preserves the
 literal original factor and every normal axis, including different axes
 having the same row. It asserts no weight or all-normal coverage bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierRadicalRows16T1547
@@ -44,12 +49,12 @@ theorem actualRow_four_cases (N : NormalAxis Original) (hN : N.1 ≤ R) :
     BinaryCarrierWord.actualRow (A := factor) N = ⟨2,3,2,1,3,3⟩ := by
   rw [actualRow_eq_profile]
   rcases BinaryCarrierRadicalProfiles16T1547.normal_profile N.1 hN with h | h | h | h
-  · exact Or.inl (by simpa only [rowOfProfile, Nat.cast_one] using congrArg rowOfProfile h)
+  · exact Or.inl (by simpa only [rowOfProfile, Nat.cast_one, Nat.cast_ofNat] using congrArg rowOfProfile h)
   · exact Or.inr (Or.inl (by
-      simpa only [rowOfProfile, Nat.cast_one] using congrArg rowOfProfile h))
+      simpa only [rowOfProfile, Nat.cast_one, Nat.cast_ofNat] using congrArg rowOfProfile h))
   · exact Or.inr (Or.inr (Or.inl (by
-      simpa only [rowOfProfile, Nat.cast_one] using congrArg rowOfProfile h)))
+      simpa only [rowOfProfile, Nat.cast_one, Nat.cast_ofNat] using congrArg rowOfProfile h)))
   · exact Or.inr (Or.inr (Or.inr (by
-      simpa only [rowOfProfile, Nat.cast_one] using congrArg rowOfProfile h)))
+      simpa only [rowOfProfile, Nat.cast_one, Nat.cast_ofNat] using congrArg rowOfProfile h)))
 
 end SymmetricSubgroupAsymptotics.BinaryCarrierRadicalRows16T1547

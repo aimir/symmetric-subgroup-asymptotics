@@ -5,6 +5,7 @@ import Mathlib.Logic.Equiv.Fin.Basic
 Only the intermediate subgroup's generator edges require new finite checks;
 a proved larger ambient cover can be reused without a full new action table. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 variable {G I : Type*} [Group G]
@@ -19,20 +20,20 @@ theorem covers_mem (g : G) (hg : g ∈ Subgroup.closure (Set.range generators)) 
     ∃ i : Fin q, g * (C.representatives i)⁻¹ ∈ H := by
   let S : Set G := {x | ∃ i : Fin q, x * (C.representatives i)⁻¹ ∈ H}
   have hOne : (1 : G) ∈ S :=
-    ⟨C.identity, by simpa only [one_mul] using H.inv_mem C.identity_mem⟩
+    ⟨C.identity, by simpa only [one_mul] using! H.inv_mem C.identity_mem⟩
   let R : Subgroup G := {
     carrier := {a | (∀ x ∈ S, x * a ∈ S) ∧ (∀ x ∈ S, x * a⁻¹ ∈ S)}
-    one_mem' := by constructor <;> intro x hx <;> simpa using hx
+    one_mem' := by constructor <;> intro x hx <;> simpa using! hx
     mul_mem' := by
       intro a b ha hb
       constructor
       · intro x hx
-        simpa only [mul_assoc] using hb.1 (x * a) (ha.1 x hx)
+        simpa only [mul_assoc] using! hb.1 (x * a) (ha.1 x hx)
       · intro x hx
-        simpa only [mul_inv_rev, mul_assoc] using ha.2 (x * b⁻¹) (hb.2 x hx)
+        simpa only [mul_inv_rev, mul_assoc] using! ha.2 (x * b⁻¹) (hb.2 x hx)
     inv_mem' := by
       intro a ha
-      exact ⟨ha.2, by simpa only [inv_inv] using ha.1⟩ }
+      exact ⟨ha.2, by simpa only [inv_inv] using! ha.1⟩ }
   have hle : Subgroup.closure (Set.range generators) ≤ R := by
     apply (Subgroup.closure_le _).mpr
     rintro _ ⟨j, rfl⟩
@@ -46,7 +47,7 @@ theorem covers_mem (g : G) (hg : g ∈ Subgroup.closure (Set.range generators)) 
       have he := H.mul_mem hi (C.inverse_step_mem i j)
       convert he using 1; group
   have hgR : g ∈ R := hle hg
-  simpa only [one_mul] using hgR.1 1 hOne
+  simpa only [one_mul] using! hgR.1 1 hOne
 
 end FiniteLeftCosetCover
 
@@ -63,7 +64,7 @@ theorem leftCoset_covers_compose
   obtain ⟨k, hk⟩ := hambient g
   obtain ⟨j, hj⟩ := hlocal (g * (ambientRepresentatives k)⁻¹) hk
   refine ⟨(j, k), ?_⟩
-  simpa only [mul_inv_rev, mul_assoc] using hj
+  simpa only [mul_inv_rev, mul_assoc] using! hj
 
 /-- A finite local generator-edge certificate composes with any retained
 actual ambient cover. -/

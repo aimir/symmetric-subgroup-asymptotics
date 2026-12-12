@@ -86,7 +86,7 @@ theorem degreeThreeNativeSignedRepresentation_dual_uniform_three_sign
   subst_vars
   simpa [degreeThreeNativeSignedRepresentation,
     degreeThreeNativeSignRepresentation, degreeThreeNativeSignScalar,
-    degreeThreeScalarFieldEquiv] using hgeneric
+    degreeThreeScalarFieldEquiv] using! hgeneric
 
 /-- The actual quotient translation contragredient inherits the bound
 through the dual of the scalar-coordinate inclusion. -/
@@ -124,7 +124,7 @@ theorem degreeThreeTranslationQuotient_dual_uniform_three_sign
       simp [Representation.dual, map_inv]
     apply hpull.of_surjective (RepresentationHeadExact.dualMap f)
     exact LinearMap.dualMap_surjective_of_injective hf
-  simpa [degreeThreeElementaryQuotientRepresentation, elementaryChart] using hhelper
+  simpa [degreeThreeElementaryQuotientRepresentation, elementaryChart] using! hhelper
 
 /-- Pull the quotient bound back to the affine group representation used
 by the actual-wreath capacity construction. -/
@@ -151,7 +151,7 @@ theorem degreeThreeActualAmbient_dual_uniform_three_sign
     ActualWreathAffineCapacity.ambientRepresentation,
     initialState, localTranslationChart, elementaryChart,
     ActualWreathAffineCapacity.E,
-    PermutationalWreathProduct.Compression.kernelElementaryChart] using hpull
+    PermutationalWreathProduct.Compression.kernelElementaryChart] using! hpull
 
 /-- Capacity-three joint record for the last low-sign post-four cell. -/
 noncomputable def degreeThreeThreeSignJointCapacity
@@ -178,7 +178,7 @@ noncomputable def degreeThreeThreeSignJointCapacity
     block P hTraceyHalf hTraceyPerm hr hcomponent heighteen hthree
   simpa only [S, C, H, initialState, localTranslationChart,
     elementaryChart, ActualWreathAffineCapacity.E,
-    PermutationalWreathProduct.Compression.kernelElementaryChart] using
+    PermutationalWreathProduct.Compression.kernelElementaryChart] using!
       ActualWreathAffineCapacity.jointCapacitySharpenTo_of_ambientDual_uniform
         S (localMap block P) C 3 H huniform
 

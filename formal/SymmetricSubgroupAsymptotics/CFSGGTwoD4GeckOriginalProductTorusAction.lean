@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckProductTorusParameters
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalSimpleParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckProductTorusParameters
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalSimpleParameters
+
+@[expose] public section
 
 /-! The actual original G2 product torus preserves both literal root
 parts and every labelled signed simple chart. Its exact scalar action
 is the unimodular folded Cartan map, with inverse scalars on negatives. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

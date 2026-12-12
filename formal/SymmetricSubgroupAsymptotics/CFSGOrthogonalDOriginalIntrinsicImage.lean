@@ -7,6 +7,7 @@ intrinsic parity lattice. Generator membership and every literal divided
 root operator are proved; no image-containment premise is retained. -/
 set_option autoImplicit false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDOriginalIntrinsicImage
 open CFSG.Models.Chevalley CFSGOrthogonalDSerreMatrices
 open CFSGOrthogonalDCartanParityLattice CFSGOrthogonalDIntrinsicIntegralLattice

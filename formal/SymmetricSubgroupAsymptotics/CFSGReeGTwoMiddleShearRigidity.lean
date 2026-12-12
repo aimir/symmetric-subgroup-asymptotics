@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoCentreFixingLayers
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoSquareWeightCoordinates
-import SymmetricSubgroupAsymptotics.CFSGAdditiveWeightIntertwiners
-import SymmetricSubgroupAsymptotics.CFSGSurjectiveGroupHomFactor
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoCentreFixingLayers
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoSquareWeightCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGAdditiveWeightIntertwiners
+public import SymmetricSubgroupAsymptotics.CFSGSurjectiveGroupHomFactor
+
+@[expose] public section
 
 /-! The actual middle-coordinate error of a centre-fixing U3
  automorphism is an additive first-coordinate shear. Actual squared
  torus covariance kills this shear by the checked nonlinear weight
  obstruction. No shear is assumed to exist or be additive. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoMiddleShearRigidity

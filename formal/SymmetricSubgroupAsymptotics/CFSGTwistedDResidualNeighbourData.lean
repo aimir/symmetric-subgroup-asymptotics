@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDResidualCorrection
-import SymmetricSubgroupAsymptotics.CFSGTwistedDSingularPointCharts
-import SymmetricSubgroupAsymptotics.CFSGTwistedDSingularDimensionBound
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticNeighborPlane
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDResidualCorrection
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDSingularPointCharts
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDSingularDimensionBound
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticNeighborPlane
+
+@[expose] public section
 
 /-! Corrected normalized fixed-field singular vectors produce common
 adjacent planes for the first positive plane and an actual nonorthogonal
 companion plane. The exact twice-tail retains the normalized parameters. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDResidualNeighbourData
@@ -45,7 +50,7 @@ theorem residualVector_not_mem_left (s : ℕ) (q : CFSG.PrimePower)
   have hh := congrArg (doubleRestriction s q) he
   have hzero : chart s q p = 0 := by
     simpa only [map_add, map_smul, doubleRestriction_first, doubleRestriction_second,
-      smul_zero, zero_add, residualMap_leftInverse] using hh.symm
+      smul_zero, zero_add, residualMap_leftInverse] using! hh.symm
   exact chart_nonzero s q p hzero
 
 theorem residualVector_not_mem_right (s : ℕ) (q : CFSG.PrimePower)
@@ -60,7 +65,7 @@ theorem residualVector_not_mem_right (s : ℕ) (q : CFSG.PrimePower)
     exact hw ((QuadraticMap.polar_comm
       (fixedQuadraticForm (s + 2) q : _ → fixedField q) _ _).trans hc)
   have hh := congrArg (fun z => B (secondVector s q) z) he
-  dsimp only at hh
+  dsimp -failIfUnchanged only at hh
   have hbp : B (secondVector s q) (residualMap s q w (chart s q p)) = 0 :=
     residualMap_perp_second s q w _
   have h10 : B (secondVector s q) (firstVector s q) = 0 :=
@@ -68,7 +73,7 @@ theorem residualVector_not_mem_right (s : ℕ) (q : CFSG.PrimePower)
       (axes_polar_zero s q).1
   have hbc : b * B (secondVector s q) w = 0 := by
     simpa only [map_add, map_smul, h10, smul_zero,
-      zero_add, smul_eq_mul, mul_zero, hbp] using hh
+      zero_add, smul_eq_mul, mul_zero, hbp] using! hh
   have hb : b = 0 := (mul_eq_zero.mp hbc).resolve_right hc
   apply residualVector_not_mem_left s q w p
   rw [← he, hb, zero_smul, add_zero]

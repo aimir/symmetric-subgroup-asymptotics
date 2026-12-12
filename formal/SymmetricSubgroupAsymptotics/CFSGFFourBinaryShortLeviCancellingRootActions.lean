@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryShortLeviRootActions
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryShortLeviRootActions
+
+@[expose] public section
 
 /-! The remaining paired axes have duplicate raised-root contributions.
 This pilot retains the actual selected source and result roots for all
 four cases; cancellation of the two parameter factors is a later step. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -20,12 +25,12 @@ local notation "hd" => CartanMatrix.E₆_diag
 local notation "hs" => CartanMatrix.E₆_transpose
 local notation "hp" => E6_positive_definite
 local notation "ho" => CartanMatrix.E₆_off_diag_nonpos
-private abbrev U (K : Type) [CommRing K] := (Matrix Index Index K)ˣ
-private abbrev param (K : Type) [CommRing K] (k : Roots A) (t : K) : U K :=
+abbrev U (K : Type) [CommRing K] := (Matrix Index Index K)ˣ
+abbrev param (K : Type) [CommRing K] (k : Roots A) (t : K) : U K :=
   selectedRootElement A hd hs hp ho K k t
 private abbrev simple (K : Type) [CommRing K] (i : Fin 6) (a : K) : U K :=
   canonicalRoot e6Data K false i a
-private def extraIndex (n b : Fin 2) : Fin 10 := ![![6,8],![2,4]] n b
+def extraIndex (n b : Fin 2) : Fin 10 := ![![6,8],![2,4]] n b
 
 def sourceRoot (second : Bool) (n b : Fin 2) : PositiveRoot A :=
   if second then configuration.yRoot (extraIndex n b) else configuration.xRoot (extraIndex n b)
@@ -40,7 +45,7 @@ private def raisingIndex (second : Bool) (n b : Fin 2) : Fin 6 :=
   if b=(if second then 1 else 0) then leftIndex n else rightIndex n
 private def otherIndex (second : Bool) (n b : Fin 2) : Fin 6 :=
   if b=(if second then 1 else 0) then rightIndex n else leftIndex n
-private def foldedIndex : Fin 2 → Fin 4 := ![0,1]
+def foldedIndex : Fin 2 → Fin 4 := ![0,1]
 
 private theorem raising_pairing (second : Bool) (n b : Fin 2) :
     integerPairing A (sourceRoot second n b).val.val
@@ -113,7 +118,7 @@ theorem short_positive_conjugate_cancelling_root (K : Type) [Field K] [CharP K 2
     fin_cases n <;> rw [folded_positive_root] <;> rfl
   rw [hfold]
   by_cases hb : b=(if second then 1 else 0)
-  · simpa only [raisingIndex,otherIndex,if_pos hb] using h.1
-  · simpa only [raisingIndex,otherIndex,if_neg hb] using h.2
+  · simpa only [raisingIndex,otherIndex,if_pos hb] using! h.1
+  · simpa only [raisingIndex,otherIndex,if_neg hb] using! h.2
 
 end SymmetricSubgroupAsymptotics.CFSGFFourBinaryShortLeviCancellingRootActions

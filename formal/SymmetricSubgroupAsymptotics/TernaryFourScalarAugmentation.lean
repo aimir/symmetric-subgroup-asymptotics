@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.TernaryFourAugmentationAffineImage
-import SymmetricSubgroupAsymptotics.AffineIrreducibleQuotientSocles
-import SymmetricSubgroupAsymptotics.CyclicSocleQuotientTools
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryFourAugmentationAffineImage
+public import SymmetricSubgroupAsymptotics.AffineIrreducibleQuotientSocles
+public import SymmetricSubgroupAsymptotics.CyclicSocleQuotientTools
+
+@[expose] public section
 
 /-! Scalar augmentation actions retain both the actual block homomorphism
 and the actual scalar character. Joint faithfulness of these two maps is
@@ -171,7 +175,7 @@ theorem translation_mem_of_irreducible
     rintro r ⟨g,rfl⟩ w hw
     have he : blockPerm b s g * t (Multiplicative.ofAdd w) * (blockPerm b s g)⁻¹ =
         t (Multiplicative.ofAdd (linearHom b s g w)) := by
-      simpa only [map_mul,map_inv,action_inl,action_inr,SemidirectProduct.right_inr] using
+      simpa only [map_mul,map_inv,action_inl,action_inr,SemidirectProduct.right_inr] using!
         congrArg (action b s) (LinearSemidirectCoprimeSocleBounds.conjugate_translation
           (linearHom b s) (inr g) (Multiplicative.ofAdd w))
     change t (Multiplicative.ofAdd (linearHom b s g w)) ∈ H

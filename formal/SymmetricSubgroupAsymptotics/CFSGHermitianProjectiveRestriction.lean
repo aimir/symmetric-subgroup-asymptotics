@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianIsotropicJoinIncidence
-import SymmetricSubgroupAsymptotics.CFSGPolarSubspaceSemilinearRestriction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianIsotropicJoinIncidence
+public import SymmetricSubgroupAsymptotics.CFSGPolarSubspaceSemilinearRestriction
+
+@[expose] public section
 
 /-! Exact projective restrictions of the literal Hermitian point map.
 The already proved projective-frame theorem applies on spaces of
 dimension at least three, after line incidence has been proved. This
 does not assert a semilinear extension to the whole unitary space. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization

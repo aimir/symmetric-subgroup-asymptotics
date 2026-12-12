@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryPlaneAlternatingNormalRegularHom
 in the actual regular-V4 gauge. No claim is made about normalizers which
 invert the cubic kernel being scalar-linear. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneAlternatingNormalizerGauge
@@ -34,15 +37,15 @@ theorem transport_normalizer (g : C) (r s : R)
   have hi : (g : Frame).right (label r)=label s := by
     have he := congrArg (fun p : Equiv.Perm (Fin 4) => p (label 1)) htop
     simpa only [Subgroup.coe_mul,PermutationalWreathProduct.mul_right,
-      ht,Equiv.Perm.mul_apply,regular_apply,mul_one,hb] using he
+      ht,Equiv.Perm.mul_apply,regular_apply,mul_one,hb] using! he
   have hin : (g : Frame).right⁻¹ (label s)=label r := by
     rw [← hi]
     exact (g : Frame).right.symm_apply_apply (label r)
   have hs : (regular s)⁻¹ (label s)=label 1 := by
     have he : regular s (label 1)=label s := by
-      simpa only [mul_one] using regular_apply s 1
+      simpa only [mul_one] using! regular_apply s 1
     have hh := congrArg (regular s).symm he
-    simpa only [Equiv.symm_apply_apply] using hh.symm
+    simpa only [Equiv.symm_apply_apply] using! hh.symm
   have he := congrArg (fun z : C => (z : Frame).left (label s)) hh
   simp only [Subgroup.coe_mul,PermutationalWreathProduct.mul_left,Pi.mul_apply,ht] at he
   change (g : Frame).left (label s)*(l r : Frame).left ((g : Frame).right⁻¹ (label s))=
@@ -62,7 +65,7 @@ theorem gauge_normalizer (g : C) (r s : R)
   have he := congrArg (fun z : C => (z : Frame).right (label 1)) hh
   have hi : (g : Frame).right (label r)=label s := by
     simpa only [Subgroup.coe_mul,PermutationalWreathProduct.mul_right,
-      ht,Equiv.Perm.mul_apply,regular_apply,mul_one,hb] using he
+      ht,Equiv.Perm.mul_apply,regular_apply,mul_one,hb] using! he
   have hin : (g : Frame).right⁻¹ (label s)=label r := by
     rw [← hi]
     exact (g : Frame).right.symm_apply_apply (label r)

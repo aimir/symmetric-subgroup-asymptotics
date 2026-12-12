@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOpposedPeelingOrderedParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOpposedPeelingOrderedParameters
+
+@[expose] public section
 
 /-! A genuine first-remainder element has first inversion parameter one
 in the literal ordered peel cover. Only the already proved peel-product
 injectivity is used; later factors are not asserted to belong to any
 additional normal subgroup containing the original element. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOpposedPeelingFirstTrivialParameters
@@ -57,8 +62,8 @@ theorem exists_residual_parameters_first_one
     refine ⟨p.1.val,p.1.property,Fin.snoc b p.2.val,?_,?_,?_⟩
     · intro j
       refine Fin.lastCases ?_ (fun i => ?_) j
-      · simpa only [Fin.snoc_last,Fin.val_last] using p.2.property
-      · simpa only [Fin.snoc_castSucc,Fin.val_castSucc] using hb i
+      · simpa only [Fin.snoc_last,Fin.val_last] using! p.2.property
+      · simpa only [Fin.snoc_castSucc,Fin.val_castSucc] using! hb i
     · rw [he,←hrow]
       simp only [wordPrefix,orderedProduct,Fin.snoc_last,Fin.snoc_castSucc]
       group
@@ -66,7 +71,7 @@ theorem exists_residual_parameters_first_one
       cases n with
       | zero =>
         have hrx : r=x := by
-          simpa only [wordPrefix,orderedProduct,inv_one,one_mul,mul_one] using he.symm
+          simpa only [wordPrefix,orderedProduct,inv_one,one_mul,mul_one] using! he.symm
         have hpx : (peelProduct U V U (w 0) (hBR 0 hn) p).val=x :=
           (congrArg (fun z : U => z.val) hp).trans hrx
         exact first_peel_second_one U V (w 0) (hBR 0 hn) hdis x hx hc p hpx
@@ -91,6 +96,6 @@ theorem exists_parameters_first_one_of_opposition
     rw [residual_eq_bot_of_opposition U V w n hdis hopp] at hr
     exact hr
   refine ⟨b,hb,?_,hfirst⟩
-  simpa only [hr1,mul_one,inv_mul_cancel,one_mul] using he
+  simpa only [hr1,mul_one,inv_mul_cancel,one_mul] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGOpposedPeelingFirstTrivialParameters

@@ -2,6 +2,9 @@ import SymmetricSubgroupAsymptotics.CFSGMathieuTwentyFourIndexedPointFibreCapaci
 /-! ONE selected first address;21 independent960 Bool checks. Byte-packed
 selectors and variable whitelists are data, not assumed capacities. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators

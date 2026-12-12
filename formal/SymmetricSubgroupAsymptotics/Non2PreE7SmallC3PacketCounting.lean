@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallC3PacketStructure
-import SymmetricSubgroupAsymptotics.Non2PreE7NoPairNoC3PhysicalFrontier
-import SymmetricSubgroupAsymptotics.RepeatedC3PureProfile
-import SymmetricSubgroupAsymptotics.OutsideOrbitTernaryChart
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallC3PacketStructure
+public import SymmetricSubgroupAsymptotics.Non2PreE7NoPairNoC3PhysicalFrontier
+public import SymmetricSubgroupAsymptotics.RepeatedC3PureProfile
+public import SymmetricSubgroupAsymptotics.OutsideOrbitTernaryChart
+
+@[expose] public section
 
 /-!
 # Counting the complete degree-three pre-E7 packet
@@ -12,6 +16,7 @@ permutation subgroup, so their injectivity is immediate from subgroup value.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -77,18 +82,18 @@ private theorem packet_has_regularOrbit {n : ℕ}
       (MulEquiv.subgroupCongr he)
   exact ⟨o, hcard, hp0.of_equiv g⟩
 
-private theorem packet_regularCount_pos {n : ℕ}
+theorem packet_regularCount_pos {n : ℕ}
     (G : PreE7SmallC3PacketSubgroupSet n) :
     0 < regularCount G.1.1 := by
   obtain ⟨o, ho⟩ := packet_has_regularOrbit G
   exact regularCount_pos G.1.1 o ho
 
-private theorem packet_degree_eq {n : ℕ}
+theorem packet_degree_eq {n : ℕ}
     (G : PreE7SmallC3PacketSubgroupSet n) :
     3 * regularCount G.1.1 + tailDegree G.1.1 = n := by
-  simpa only [Fintype.card_fin] using degree_eq G.1.1
+  simpa only [Fintype.card_fin] using! degree_eq G.1.1
 
-private def positiveProfileIndex {n : ℕ}
+def positiveProfileIndex {n : ℕ}
     (G : PreE7SmallC3PacketPositive n) :
     RepeatedC3PositiveProfileIndex n where
   c := ⟨regularCount G.1.1.1, by
@@ -101,7 +106,7 @@ private def positiveProfileIndex {n : ℕ}
   m_pos := G.2
   degree_eq := packet_degree_eq G.1
 
-private def pureProfileIndex {n : ℕ}
+def pureProfileIndex {n : ℕ}
     (G : PreE7SmallC3PacketPure n) :
     RepeatedC3PureProfileIndex n where
   c := ⟨regularCount G.1.1.1, by

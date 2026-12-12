@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourSerreCartanRelations
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNormalizedEntries
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourSerreCartanRelations
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNormalizedEntries
+
+@[expose] public section
 
 /-! A literal coefficient-one entry makes every folded F4 positive root
 nonzero. This supplies genuine sl2 triples for the finite-dimensional
 Serre-power argument, with no root-faithfulness hypothesis. -/
 set_option autoImplicit false
 set_option Elab.async false
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourSerreMatrices
 open CFSGNormTwoRootPairing CFSGExceptionalNormTwoBases CFSGExceptionalCartanPositiveDefinite
@@ -35,7 +40,6 @@ theorem positive_ne_zero (i : Fin 4) : positive i≠0 := by
   have hh := congrArg (fun M : Mat=>M (.inl (E6Index (representative i)))
     (.inr (negativeIndex CartanMatrix.E₆ CartanMatrix.E₆_transpose E6_positive_definite
       (E6Index (representative i))))) h
-  dsimp only at hh
   rw [positive_selected_entry,Matrix.zero_apply] at hh
   exact one_ne_zero hh
 
@@ -49,7 +53,7 @@ theorem cartan_ne_zero (i : Fin 4) : cartan i≠0 := by
 
 def sl2Triple (i : Fin 4) : IsSl2Triple (cartan i) (positive i) (negative i) where
   h_ne_zero := cartan_ne_zero i
-  lie_e_f := by simpa only [if_pos rfl] using EF i i
+  lie_e_f := by simpa using EF i i
   lie_h_e_nsmul := by simpa only [CartanMatrix.F₄_diag,two_smul] using HE i i
   lie_h_f_nsmul := by simpa only [CartanMatrix.F₄_diag,two_smul] using HF i i
 

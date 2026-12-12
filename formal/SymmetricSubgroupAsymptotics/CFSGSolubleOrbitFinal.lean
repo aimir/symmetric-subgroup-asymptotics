@@ -6,6 +6,8 @@ import SymmetricSubgroupAsymptotics.TraceyRefinedInducedModuleProof
 bound, without a primitive composition or normal-generation hypothesis. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical BigOperators
 attribute [local instance] Fintype.ofFinite
@@ -29,7 +31,7 @@ variable {G X : Type} [Group G] [MulAction G X]
 faithful finite soluble point action. -/
 theorem original_orbit_generator_bound
     (hTracey : TraceyRefinedInducedModuleInput)
-    [Finite G] [Finite X] [FaithfulSMul G X] [IsSolvable G]
+    [Finite G] [Finite X] [FaithfulSMul G X] [Group.IsSolvable G]
     [Fintype (OrbitIndex G X)] :
     (genRank G : ℝ) ≤
       1280 * ∑ o : OrbitIndex G X, orbitWeight (Nat.card o.orbit) := by
@@ -91,7 +93,7 @@ theorem publishedProposition62_of_refined_induced
       rw [← hc] at hbound
       exact hcutoff _ hbound
   have hcard : (∑ o : O, Nat.card o.orbit) = Fintype.card X := by
-    simpa only [Nat.card_eq_fintype_card, Fintype.card_sigma] using
+    simpa only [Nat.card_eq_fintype_card, Fintype.card_sigma] using!
       (Nat.card_congr (MulAction.selfEquivSigmaOrbits' H X)).symm
   have hcardR : (∑ o : O, (Nat.card o.orbit : ℝ)) = Fintype.card X := by
     exact_mod_cast hcard

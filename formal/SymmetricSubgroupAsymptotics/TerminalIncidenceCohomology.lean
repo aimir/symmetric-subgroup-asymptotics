@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.TerminalCohomology
-import SymmetricSubgroupAsymptotics.QuadraticIncidence
+module
+
+public import SymmetricSubgroupAsymptotics.TerminalCohomology
+public import SymmetricSubgroupAsymptotics.QuadraticIncidence
+
+@[expose] public section
 
 /-!
 # The actual inflation kernel and terminal quadratic tests
@@ -13,6 +17,7 @@ Künneth decomposition or injectivity of inflation.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 
@@ -44,7 +49,7 @@ def terminalCocycleDiagonal :
       s*(c (Multiplicative.ofAdd a,Multiplicative.ofAdd a)-c (1,1))
     ring
 
-private theorem terminalCocycleDiagonal_ker :
+theorem terminalCocycleDiagonal_ker :
     (groupCohomology.H2π (Rep.trivial (ZMod 2) (Multiplicative A) (ZMod 2))).hom.ker ≤
       (terminalCocycleDiagonal (A := A)).ker := by
   intro c hc
@@ -65,7 +70,7 @@ private theorem terminalCocycleDiagonal_ker :
   linear_combination ha - hz
 
 omit [Module (ZMod 2) A] in
-private theorem terminalH2Projection_surjective :
+theorem terminalH2Projection_surjective :
     Function.Surjective (groupCohomology.H2π
       (Rep.trivial (ZMod 2) (Multiplicative A) (ZMod 2))).hom :=
   (ModuleCat.epi_iff_surjective _).mp inferInstance
@@ -167,7 +172,7 @@ theorem terminal_bilinear_splitting_tests {T : Type} [Group T]
         rw [terminal_binary_add_self]
         rfl
       · simp
-    simpa only [map_one, toAdd_one, hs, hb0, sub_zero,
+    simpa only [map_one, toAdd_one, toAdd_ofAdd, hs, hb0, sub_zero,
       CharTwo.add_self_eq_zero] using hu
   · intro u a
     obtain ⟨t,ht⟩ := hβ (Multiplicative.ofAdd a)
@@ -186,7 +191,7 @@ theorem terminal_bilinear_splitting_tests {T : Type} [Group T]
     have he' := he (1,xy.1) (1,xy.2)
     change b (1,xy.2) - b (1,xy.1*xy.2) + b (1,xy.1) =
       c (0,(β xy.1).toAdd) (0,(β xy.2).toAdd)
-    simpa only [Prod.mk_mul_mk,one_mul] using he'.symm
+    simpa only [Prod.mk_mul_mk,one_mul,toAdd_one] using he'.symm
 
 /-- Splitting forces the entire quadratic outcome into the image of the
 actual retained inflation kernel, including the mixed and vertical tests. -/

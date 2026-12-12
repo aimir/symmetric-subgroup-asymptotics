@@ -8,6 +8,7 @@ packages. Coordinate signs may vary between blocks. Pure complement
 membership must be proved by actual lifted words (possibly after a point
 gauge); it is never inferred from the block permutation image alone. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TwelvePointRemainingStructuralTernarySplitJointData
 open SemidirectProduct

@@ -8,6 +8,7 @@ import Lean.Elab.Tactic.Omega
 sum. These identities provide the geometric encoding used by prefix
 stabilizers, independently of any group order or shell estimate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators

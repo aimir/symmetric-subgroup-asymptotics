@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.RDTNormalFSixteenExcessOneProof
 two internal critical clauses, to be installed by their proved concrete
 original-action consumers; they are not proposed literature inputs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 open MarkedC4 MarkedC4.RDTExcessStructure MarkedC4.ActualNormalFMarkedPeel
@@ -20,12 +23,12 @@ theorem binaryNormalFTargetAtThirtyTwo_of_critical_clauses
   · obtain ⟨F,hF,hc,hz⟩ := theorem57_degree_thirty_two_excess_one_of_critical_clauses
       h36 h45 G hG htrans hexcess N hnonab (hrank rfl)
     refine ⟨F,1,hF,Or.inr (Or.inl ⟨rfl,rfl⟩),?_,?_⟩
-    · simpa only [one_mul,Nat.cast_ofNat,hhalf] using hc
-    · simpa only [Nat.cast_ofNat,hquarter] using hz
+    · simpa only [one_mul,Nat.cast_ofNat,hhalf] using! hc
+    · simpa only [Nat.cast_ofNat,hquarter] using! hz
   · obtain ⟨F,hF,hc,hz⟩ := theorem57_degree_thirty_two_excess_two G hG htrans hexcess N hnonab
     refine ⟨F,5/4,hF,Or.inr (Or.inr ⟨rfl,rfl⟩),?_,?_⟩
-    · simpa only [Nat.cast_ofNat,hhalf] using hc
-    · simpa only [Nat.cast_ofNat,hquarter] using hz
+    · simpa only [Nat.cast_ofNat,hhalf] using! hc
+    · simpa only [Nat.cast_ofNat,hquarter] using! hz
 
 theorem publishedTheorem57Binary_of_critical_clauses
     (h36 : BinaryThirtyTwoCriticalHeadTopNormalF 3 6)

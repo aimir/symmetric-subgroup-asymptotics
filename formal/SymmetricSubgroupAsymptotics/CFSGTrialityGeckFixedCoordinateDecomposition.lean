@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionQuotientCoordinates
-import Mathlib.Algebra.BigOperators.Pi
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionQuotientCoordinates
+public import Mathlib.Algebra.BigOperators.Pi
+
+@[expose] public section
 
 /-! Every fixed coordinate vector is a product of the actual section
 coordinate vectors.  Active orbits are selected by their proved heights;
 no stability of an arbitrarily ordered root list is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators

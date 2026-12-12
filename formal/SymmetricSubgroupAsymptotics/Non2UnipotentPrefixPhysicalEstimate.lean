@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2UnipotentPrefixPhysicalOwner
-import SymmetricSubgroupAsymptotics.Non2OriginalFusionPayloadSelection
+module
+
+public import SymmetricSubgroupAsymptotics.Non2UnipotentPrefixPhysicalOwner
+public import SymmetricSubgroupAsymptotics.Non2OriginalFusionPayloadSelection
+
+@[expose] public section
 
 /-!
 # Original-weight estimate for the physical E7 unipotent-prefix owner
@@ -15,6 +19,7 @@ payload.  It is strictly forward and has exponentially small total mass.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -92,15 +97,16 @@ theorem e7UPCertifiedPhysical_cover
     refine ⟨⟨Equiv.refl _, ⟨K, hmodel⟩⟩, ?_⟩
     exact relabelSubgroup_refl K
   have hcanonical := fusionRelabelledFamily_of_chart
-    (FusionOrbitModel (sourceAction i)
+    (· ∈ FusionOrbitModel (sourceAction i)
       (FusionAcceptedOrbitPredicate (sourceAction i) (fun _ => True)))
     (finSumFinEquiv.trans e)
     (fusionMenuPointEquiv (pairCount i) n
       ((PairCountLabel.sourceDegree_le_512 i.1).trans hn)) K hfamily
   refine ⟨i, ?_⟩
   rw [hH]
-  simpa only [E7UPOwnedPhysical, e7UPReconstruction, L, K,
-    relabelSubgroup_trans] using hcanonical
+  simp only [E7UPOwnedPhysical, e7UPReconstruction, L, K,
+    relabelSubgroup_trans] at hcanonical ⊢
+  exact hcanonical
 
 /-- Exact direct row for the complete physical E7 owner union. -/
 def e7UPPhysicalDirectRow

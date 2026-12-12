@@ -7,6 +7,7 @@ whose order is divisible by the prime p but not by p+1, has no actual
 proper index strictly between p and2p. The SAME original coset action
 is made primitive by maximality and kept faithful by simplicity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SimplePrimeProperIndexBandExclusion
@@ -47,8 +48,8 @@ theorem index_eq_prime_or_two_mul_le
         (orderOf_injective P.subtype Subtype.val_injective a).trans ha
       have hd := PrimitivePrimeCycleCardinalityDivisibility.prime_add_one_dvd_card_of_prime_order
         P hP p hp a.val a.property ha'
-        (by simpa only [←K.index_eq_card] using hlarge)
-        (by simpa only [←K.index_eq_card] using hsmall)
+        (by simpa only [←K.index_eq_card] using! hlarge)
+        (by simpa only [←K.index_eq_card] using! hsmall)
       rw [hcard] at hd
       exact (hnext hd).elim
   · exact Or.inr (Nat.le_of_not_gt hsmall)

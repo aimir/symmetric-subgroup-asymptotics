@@ -5,6 +5,9 @@ import Mathlib.GroupTheory.SpecificGroups.Cyclic
 full relative coinvariant order is then exactly the abelianization order
 divided by the actual subgroup index. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

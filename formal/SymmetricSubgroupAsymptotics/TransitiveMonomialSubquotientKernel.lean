@@ -30,7 +30,7 @@ theorem eq_one_of_fixed_top_one (sigma : Representation k H W) [Nontrivial W]
     intro h
     apply hw
     apply hf
-    simpa only [map_zero] using h
+    simpa only [map_zero] using! h
   have hcoord : ∃ i : I, f w i≠0 := by
     by_contra hn
     push_neg at hn
@@ -53,7 +53,7 @@ theorem eq_one_of_fixed_top_one (sigma : Representation k H W) [Nontrivial W]
       (Representation.IntertwiningMap.isIntertwining sigma rho f g (sigma h w)) t
     rw [hg (sigma h w)] at he
     have he' : d g t*f (sigma h w) t=1*f (sigma h w) t := by
-      simpa only [happly,htop,inv_one,one_smul,one_mul] using he.symm
+      simpa only [happly,htop,inv_one,one_smul,one_mul] using! he.symm
     exact mul_right_cancel₀ hnonzero he'
   apply hfaithful
   rw [map_one]

@@ -29,6 +29,7 @@ All other nontrivial roots contain an actual conjugate of original8T35.
 The two low rows are nested, so their four joins need no finite table.
 No classification statement or numerical group order is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed28OvergroupCoverage
@@ -73,7 +74,7 @@ theorem edge_property (j : Fin 4) (W : Subgroup Ambient) (hW : LowOrLarger W) :
       change (MulAut.conj d • LargerSeed).map (MulAut.conj c).toMonoidHom ≤
         W.map (MulAut.conj c).toMonoidHom
       exact Subgroup.map_mono hd
-    simpa only [map_mul, mul_smul] using hmap
+    simpa only [map_mul, mul_smul] using! hmap
 
 theorem root_property (k : Fin 23) : LowOrLarger
     (H ⊔ Subgroup.closure {representatives (S8Seed28NormalizerRoots.roots k)}) := by
@@ -142,7 +143,7 @@ theorem complete (U : Subgroup Ambient) (hHU : H ≤ U) :
         U.map (MulAut.conj c⁻¹).toMonoidHom
       exact Subgroup.map_mono hc
     have hlarge : LargerSeed ≤ MulAut.conj c⁻¹ • U := by
-      simpa only [map_inv, inv_smul_smul] using hmap
+      simpa only [map_inv, inv_smul_smul] using! hmap
     obtain ⟨i, d, hd⟩ := S8Sylow128OvergroupCoverage.complete _ hlarge
     refine ⟨i, d * c⁻¹, ?_⟩
     rw [map_mul, mul_smul, hd]
@@ -160,7 +161,7 @@ theorem complete_of_conjugate (U Q : Subgroup Ambient) (hQU : Q ≤ U)
   · left
     have hsame : MulAut.conj c • U = MulAut.conj c • Q := heq.trans hc.symm
     have h := congrArg (fun W : Subgroup Ambient => MulAut.conj c⁻¹ • W) hsame
-    simpa only [map_inv, inv_smul_smul] using h
+    simpa only [map_inv, inv_smul_smul] using! h
   · exact Or.inr (Or.inl ⟨c, heq⟩)
   · right; right
     refine ⟨i, d * c, ?_⟩

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalRankTwoTorus
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveRootWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalRankTwoTorus
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveRootWords
+
+@[expose] public section
 
 /-! The faithful original rank-two torus, with its literal root words
 retained. The native equivalence used here is unconditional. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoOriginalRankTwoTorus
@@ -55,7 +60,7 @@ theorem torusHom_apply (t : Kˣ × Kˣ) : torusHom K t = torusPair K t := by
 theorem torusHom_injective : Function.Injective (torusHom K) := by
   intro t u he
   apply torusPair_injective K
-  simpa only [torusHom_apply] using he
+  simpa only [torusHom_apply] using! he
 
 theorem nodes_commute (a b : Kˣ) : Commute (torusNode K 0 a) (torusNode K 1 b) := by
   change torusNode K 0 a * torusNode K 1 b = torusNode K 1 b * torusNode K 0 a

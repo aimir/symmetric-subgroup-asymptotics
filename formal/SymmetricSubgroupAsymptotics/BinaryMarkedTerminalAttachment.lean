@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.TerminalAttachmentBound
-import SymmetricSubgroupAsymptotics.BinaryMarkedGoursatPeel
+module
+
+public import SymmetricSubgroupAsymptotics.TerminalAttachmentBound
+public import SymmetricSubgroupAsymptotics.BinaryMarkedGoursatPeel
+
+@[expose] public section
 
 /-! Attach one original terminal family to each complete actual carrier.
 The existing attachment theorem supplies the inequality. Exact finite-sum
 algebra exposes the two correlated marks on that same carrier, before any
 word estimate is applied. No binary or vanishing-inflation premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

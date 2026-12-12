@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFinitePairedWeylMenu
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedDiagonalCardinality
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalPositiveDiagramImage
-import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedPositiveCardinality
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedAmbientHom
-import SymmetricSubgroupAsymptotics.FiniteFourFactorCoverCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFinitePairedWeylMenu
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedDiagonalCardinality
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalPositiveDiagramImage
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedPositiveCardinality
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedAmbientHom
+public import SymmetricSubgroupAsymptotics.FiniteFourFactorCoverCardinality
+
+@[expose] public section
 
 /-! A finite cover of the same exceptional-fixed original F4 group.
 The sixteen lattice actions leave an actual fixed diagonal residual;
@@ -11,6 +15,7 @@ the literal positive subgroup embeds in the proved ambient diagram-fixed
 positive group. This gives a coarse polynomial order bound, including
 at field order two, without simplicity or perfectness assumptions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourFixedOrderUpper
@@ -57,7 +62,7 @@ theorem fixedPositive_card_le (m : ℕ) :
   have hc := (Nat.card_le_card_of_injective f hf).trans
     (CFSGFFourE6FixedPositiveCardinality.fixedPositive_card_le
       (Field m) (RingEquiv.refl (Field m)))
-  simpa only [field_card] using hc
+  simpa only [field_card] using! hc
 
 theorem fixed_order_le (m : ℕ) :
     Nat.card (originalModelFixed m) ≤ (2^(2*m+1))^54 := by

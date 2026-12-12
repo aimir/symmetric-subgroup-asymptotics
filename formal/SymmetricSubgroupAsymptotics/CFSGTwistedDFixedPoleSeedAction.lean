@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankPoleSeed
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPoleShear
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeTailEmbedding
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPrefixPerpendicular
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankPoleSeed
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPoleShear
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeTailEmbedding
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPrefixPerpendicular
+
+@[expose] public section
 
 /-! The actual all-rank long-root seed is exactly the full pole shear
 at its singular tail parameter, on the literal defining-fixed carrier.
 The natural-rank-three base and characteristic two remain included. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

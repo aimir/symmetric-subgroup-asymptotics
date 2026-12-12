@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSourceTransport
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalWeyl
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSourceTransport
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalWeyl
+
+@[expose] public section
 
 /-! Changing only the proved Cartan source leaves every literal integer
 root, second coefficient and canonical root/Weyl matrix unchanged. -/

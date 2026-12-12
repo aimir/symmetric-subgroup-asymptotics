@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSoclePowerDegreeOrderBound
-import SymmetricSubgroupAsymptotics.BoundedComponentSocleClassNumerics
-import SymmetricSubgroupAsymptotics.NonabelianSimpleProperIndex
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSoclePowerDegreeOrderBound
+public import SymmetricSubgroupAsymptotics.BoundedComponentSocleClassNumerics
+public import SymmetricSubgroupAsymptotics.NonabelianSimpleProperIndex
+
+@[expose] public section
 
 /-! Bounded-dimensional simple components pay the full large primitive
 class cube, retaining the original socle, quotient embedding and number
 of factors. The per-component index/order input is explicit here and is
 discharged by each concrete-family consumer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure
 variable {G X : Type} [Group G] [Finite G] [Finite X] [MulAction G X]

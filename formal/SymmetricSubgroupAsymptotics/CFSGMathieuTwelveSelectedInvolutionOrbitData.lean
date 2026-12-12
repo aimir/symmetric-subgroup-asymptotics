@@ -10,6 +10,7 @@ actual x/y word origins. Literal packed images, distinctness and signed
 conjugation transitions must pass the kernel before the exact class size
 is established. No claim of15 classes or full group/action enumeration. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators

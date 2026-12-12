@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCenterCardinality
-import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryProjectiveCenter
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCenterCardinality
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryProjectiveCenter
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+@[expose] public section
 
 /-! In characteristic two the original elementary-to-projective map
 is an actual isomorphism, because its already proved scalar centre is
 trivial. This does not assert a lifting theorem in odd characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
 

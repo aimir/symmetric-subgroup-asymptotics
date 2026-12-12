@@ -1,15 +1,20 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleWeylColumnCertificate
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleWeylColumnCertificate
+
+@[expose] public section
 
 /-! Selected column 24 sparse arithmetic. Candidate states do not
 establish a theorem until every finite transition below is kernel checked.
 The actual original-model action is installed by the shared theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleWeylColumn24
 open CFSGFFourE6MiddleWeylColumnPilot CFSGFFourE6MiddleWeylColumnCertificate
 
-private def leftStates : Fin 13→Finset (Fin 26) := ![
+def leftStates : Fin 13→Finset (Fin 26) := ![
     {24},
     {24},
     {24},
@@ -24,7 +29,7 @@ private def leftStates : Fin 13→Finset (Fin 26) := ![
     {21,22},
     {21}]
 
-private def rightStates : Fin 57→Finset (Fin 26) := ![
+def rightStates : Fin 57→Finset (Fin 26) := ![
     {24},
     {24},
     {24},
@@ -83,7 +88,7 @@ private def rightStates : Fin 57→Finset (Fin 26) := ![
     {21,22},
     {21}]
 
-private theorem left_transition : ∀n : Fin 12,∀j : Fin 26,
+theorem left_transition : ∀n : Fin 12,∀j : Fin 26,
     (∑r ∈ leftStates n.castSucc,oneEntry (leftActions n).1 (leftActions n).2 j r)=
       supportValue (leftStates n.succ) j := by decide +kernel
 
@@ -122,7 +127,7 @@ private theorem right_block_6 : ∀n : Fin 8,∀j : Fin 26,
       oneEntry (rightActions (rightBlock 6 n)).1 (rightActions (rightBlock 6 n)).2 j r)=
       supportValue (rightStates (rightBlock 6 n).succ) j := by decide +kernel
 
-private theorem right_blocks (b : Fin 7) (n : Fin 8) : ∀j : Fin 26,
+theorem right_blocks (b : Fin 7) (n : Fin 8) : ∀j : Fin 26,
     (∑r ∈ rightStates (rightBlock b n).castSucc,
       oneEntry (rightActions (rightBlock b n)).1 (rightActions (rightBlock b n)).2 j r)=
       supportValue (rightStates (rightBlock b n).succ) j := by

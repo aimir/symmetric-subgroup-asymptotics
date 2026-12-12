@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationSignedPermutation
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationTerminalWeyl
-import Mathlib.Logic.Equiv.Fin.Rotate
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationSignedPermutation
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationTerminalWeyl
+public import Mathlib.Logic.Equiv.Fin.Rotate
+
+@[expose] public section
 
 /-! A genuine B Coxeter lift: an actual SL-chain signed rotation,
 followed by the original terminal B Weyl word. Both the actual coordinate
 permutation and all scalar column weights are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -49,7 +54,7 @@ private theorem monomial_basis {I : Type*} [Fintype I] [DecidableEq I]
   · have hs : σ j ≠ x := by
       intro he
       apply hj
-      simpa only [Equiv.symm_apply_apply] using congrArg σ.symm he
+      simpa only [Equiv.symm_apply_apply] using! congrArg σ.symm he
     simp [hj, hs]
 
 theorem terminal_basis (r : ℕ) (x : Index (r + 1)) :
@@ -117,7 +122,7 @@ theorem coxeter_monomial (r : ℕ) :
   · have hh : (coxeterCycle r).symm j ≠ i := by
       intro he
       apply h
-      simpa only [Equiv.apply_symm_apply] using congrArg (coxeterCycle r) he
+      simpa only [Equiv.apply_symm_apply] using! congrArg (coxeterCycle r) he
     simp [h, hh]
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCoxeter

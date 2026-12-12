@@ -14,6 +14,7 @@ the ambient width twelve and installs the resulting correlated source.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -28,7 +29,7 @@ private theorem ceil_div_sqrt_logb_le
     have h := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
       (by norm_num : (0 : ℝ) < 2)
       (by exact_mod_cast hs : (2 : ℝ) ≤ s)
-    simpa [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using h
+    simpa [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using! h
   have hsqrt : (1 : ℝ) ≤ Real.sqrt (Real.logb 2 s) :=
     Real.one_le_sqrt.mpr hlog
   have hsqrt0 : 0 < Real.sqrt (Real.logb 2 s) :=
@@ -52,7 +53,7 @@ private theorem degreeThreeFourBlock_inducedCeiling_le_sixteen :
 
 private theorem degreeThreeFourBlock_permutationCeiling_le_twelve :
     traceyPermutationGeneratorCeiling 12 ≤ 12 := by
-  simpa [traceyPermutationGeneratorCeiling] using
+  simpa [traceyPermutationGeneratorCeiling] using!
     (ceil_div_sqrt_logb_le 12 12 (by norm_num))
 
 private theorem degreeThreeFourBlock_traceyExponent_le :
@@ -87,9 +88,9 @@ theorem degreeThreeFourBlock_translationCoefficient_le_two_rpow
     hTraceyRefined hTraceyPerm
   have hpd := degreeThree_translation_prime_dim block P hr
   have hw : w = 12 := by
-    simpa only [hr, hs] using width_eq block
+    simpa only [hr, hs] using! width_eq block
   have hp : P.p = 3 := by
-    simpa only [localTranslationChart] using hpd.1
+    simpa only [localTranslationChart] using! hpd.1
   have hraw := translationLayerJointCapacity_coefficient_le block P
     hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
   have hcoeff : H.coefficient ≤ (3 : ℝ) ^
@@ -97,14 +98,14 @@ theorem degreeThreeFourBlock_translationCoefficient_le_two_rpow
         (traceyInducedGeneratorCeiling 1 4)
         (traceyPermutationGeneratorCeiling 12) 12 3 := by
     simpa only [H, hpd.1, hpd.2, hp, hs, hw,
-      Fintype.card_eq_nat_card] using hraw
+      Fintype.card_eq_nat_card] using! hraw
   let A : ℕ := traceyAffineCoefficientExponent 1 4
     (traceyInducedGeneratorCeiling 1 4)
     (traceyPermutationGeneratorCeiling 12) 12 3
   have hA : A ≤ 180 := by
-    simpa only [A] using degreeThreeFourBlock_traceyExponent_le
+    simpa only [A] using! degreeThreeFourBlock_traceyExponent_le
   calc
-    H.coefficient ≤ (3 : ℝ) ^ A := by simpa only [A] using hcoeff
+    H.coefficient ≤ (3 : ℝ) ^ A := by simpa only [A] using! hcoeff
     _ ≤ (4 : ℝ) ^ A := pow_le_pow_left₀ (by norm_num) (by norm_num) A
     _ ≤ (4 : ℝ) ^ (180 : ℕ) :=
       pow_le_pow_right₀ (by norm_num) hA
@@ -127,7 +128,7 @@ private theorem fourBlock_pairCoefficient_total_growth (b : ℕ) :
   have hpoly : (1 : ℝ) + b ≤
       (2 : ℝ) ^ (12 * Real.log (((b + 12 + 2 : ℕ) : ℝ)) ^ 2) := by
     simpa only [hbsub, pow_one, Nat.cast_add, Nat.cast_ofNat, Nat.cast_one,
-      one_mul] using hshift
+      one_mul] using! hshift
   let L : ℝ := Real.log (((b + 12 + 2 : ℕ) : ℝ))
   have hexpTwo : Real.exp (2 : ℝ) < 9 := by
     rw [show (2 : ℝ) = 1 + 1 by norm_num, Real.exp_add]
@@ -143,7 +144,7 @@ private theorem fourBlock_pairCoefficient_total_growth (b : ℕ) :
   calc
     (2 : ℝ) ^ (704 : ℝ) * (1 + b) ≤
         (2 : ℝ) ^ (704 : ℝ) * (2 : ℝ) ^ (12 * L ^ 2) :=
-      mul_le_mul_of_nonneg_left (by simpa only [L] using hpoly) (by positivity)
+      mul_le_mul_of_nonneg_left (by simpa only [L] using! hpoly) (by positivity)
     _ = (2 : ℝ) ^ ((704 : ℝ) + 12 * L ^ 2) := by
       rw [← Real.rpow_add (by norm_num : (0 : ℝ) < 2)]
     _ ≤ (2 : ℝ) ^ (16 * 12 * L ^ 2) :=
@@ -160,7 +161,7 @@ private theorem logb_two_three_le_eight_fifths :
   simp only [Real.logb_pow,
     Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2), mul_one] at h
   exact (le_div_iff₀ (by norm_num : (0 : ℝ) < 5)).2 (by
-    simpa only [mul_comm] using le_of_lt h)
+    simpa only [mul_comm] using! le_of_lt h)
 
 /-- The common additive numerical record for every nonbinary four-pair
 row after the actual ternary layer is prepended. -/
@@ -200,7 +201,7 @@ noncomputable def degreeThreeFourBlockNonbinaryAdditiveNumerics
   let alpha : ℝ := tau + cutoff
   have hpd := degreeThree_translation_prime_dim block P hr
   have hep : (elementaryChart block P).p = 3 := by
-    simpa only [elementaryChart, localTranslationChart] using hpd.1
+    simpa only [elementaryChart, localTranslationChart] using! hpd.1
   have hcap := degreeThree_translation_capacity_fourBlocks block P
     hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm hr hs
   have hrate0 : 0 ≤ Real.logb 2 3 / 3 := by
@@ -214,7 +215,7 @@ noncomputable def degreeThreeFourBlockNonbinaryAdditiveNumerics
   have htau : tau ≤ (8 : ℝ) / 15 := by
     have hcost : Real.logb 2 3 / 3 * H.capacity ≤
         Real.logb 2 3 / 3 := by
-      simpa only [mul_one] using mul_le_mul_of_nonneg_left hcap hrate0
+      simpa only [mul_one] using! mul_le_mul_of_nonneg_left hcap hrate0
     have hepR : ((elementaryChart block P).p : ℝ) = 3 := by
       exact_mod_cast hep
     dsimp [tau]
@@ -223,7 +224,7 @@ noncomputable def degreeThreeFourBlockNonbinaryAdditiveNumerics
       have h := logb_two_three_le_eight_fifths
       linarith)
   have hw12 : w = 12 := by
-    simpa only [hr, hs] using width_eq block
+    simpa only [hr, hs] using! width_eq block
   have hwR : (w : ℝ) = 12 := by exact_mod_cast hw12
   have heven : evenWidth w = 12 := by
     rw [hw12]
@@ -266,7 +267,7 @@ noncomputable def degreeThreeFourBlockNonbinaryAdditiveNumerics
       D_nonneg := fun b => by positivity
       T_nonneg := fun b => by positivity
       T_le_D := fun _ => le_rfl
-      eta_le := by simpa only [eta, N.eta_eq_zero] using (show (0 : ℝ) ≤ 0 by norm_num)
+      eta_le := by simpa only [eta, N.eta_eq_zero] using! (show (0 : ℝ) ≤ 0 by norm_num)
       theta_le := N.theta_le
       mainCoefficient_le := ?_
       coldCoefficient_le := ?_
@@ -298,10 +299,10 @@ noncomputable def degreeThreeFourBlockNonbinaryAdditiveNumerics
         rw [← Real.rpow_add (by norm_num : (0 : ℝ) < 2)]
         norm_num
   · simpa only [delta, cutoff, alpha, eta, theta, tau, H, G, hpad,
-      add_zero] using hparams
+      add_zero] using! hparams
   · intro b
     have h := fourBlock_pairCoefficient_total_growth b
-    simpa only [hw12, Nat.add_comm b 12] using h
+    simpa only [hw12, Nat.add_comm b 12] using! h
 
 /-- Final source for the nonbinary four-block exact-local-S3 cell. -/
 noncomputable def degreeThreeFourBlockNonbinarySource

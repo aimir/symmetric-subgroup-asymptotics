@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspaceEquivalence
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspaceEquivalence
+
+@[expose] public section
 
 /-! Actual Q-singular point/plane incidence preserves projective joins
 inside every original Q-singular subspace, including characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspacePoints
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]

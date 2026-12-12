@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineImprimitiveSmallCatalogueCapa
 its exact orders directly; no degree16 locator or bundled small package is
 requested. The original action, correlated kernel and normal axes remain. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 
@@ -44,7 +45,7 @@ theorem binaryAffineExceptional_locate_soluble_complement
     (hdegreeEight : Nat.card block.Fibre=8)
     (shape : BinaryAffineExceptionalShape
       (Nat.card block.Fibre) (Nat.card block.Points))
-    (hsoluble : IsSolvable (P.complement (origin block))) :
+    (hsoluble : Group.IsSolvable (P.complement (origin block))) :
     ∃ r : SmallAffineCatalogueRow,
       r.degree = Nat.card block.Fibre ∧ r.nonsoluble = false ∧
       Nat.card (P.complement (origin block)) = r.complementOrder := by
@@ -55,7 +56,7 @@ theorem binaryAffineExceptional_local_order_obstruction
     (hdegreeEight : Nat.card block.Fibre=8)
     (shape : BinaryAffineExceptionalShape
       (Nat.card block.Fibre) (Nat.card block.Points))
-    (hsoluble : IsSolvable (P.complement (origin block))) :
+    (hsoluble : Group.IsSolvable (P.complement (origin block))) :
     (Nat.card block.Fibre = 8 ∧
         7 ∣ Nat.card (P.complement (origin block))) ∨
       (Nat.card block.Fibre = 16 ∧
@@ -76,7 +77,7 @@ theorem binaryAffineLinearBlockKernelCoordinate_range_ne_bot
     (hdegreeEight : Nat.card block.Fibre=8)
     (shape : BinaryAffineExceptionalShape
       (Nat.card block.Fibre) (Nat.card block.Points))
-    (hsoluble : IsSolvable (P.complement (origin block)))
+    (hsoluble : Group.IsSolvable (P.complement (origin block)))
     (i : block.Points) :
     (binaryAffineLinearBlockKernelCoordinate block P i).range ≠ ⊥ := by
   intro hzero
@@ -86,7 +87,7 @@ theorem binaryAffineLinearBlockKernelCoordinate_range_ne_bot
   have hlocal_stabilizer : Nat.card (LocalQuotient block P) ∣
       Nat.card (binaryAffineQuotientTopStabilizer block P i) :=
     Subgroup.card_dvd_of_surjective
-      (binaryAffineStabilizerComponent block P i)
+      (f := (binaryAffineStabilizerComponent block P i))
       (binaryAffineStabilizerComponent_surjective block P i)
   have hstabilizer_top :
       Nat.card (binaryAffineQuotientTopStabilizer block P i) ∣
@@ -127,7 +128,7 @@ theorem binaryAffineExceptional_complement_order_divisor
     (hdegreeEight : Nat.card block.Fibre=8)
     (shape : BinaryAffineExceptionalShape
       (Nat.card block.Fibre) (Nat.card block.Points))
-    (hsoluble : IsSolvable (P.complement (origin block))) :
+    (hsoluble : Group.IsSolvable (P.complement (origin block))) :
     (Nat.card block.Fibre = 8 ∧
         Nat.card (P.complement (origin block)) ∣ 21) ∨
       (Nat.card block.Fibre = 16 ∧
@@ -143,7 +144,7 @@ theorem degreeEight_seven_dvd_coordinate_range_card
     (shape : BinaryAffineExceptionalShape
       (Nat.card block.Fibre) (Nat.card block.Points))
     (hr : Nat.card block.Fibre = 8)
-    (hsoluble : IsSolvable (P.complement (origin block)))
+    (hsoluble : Group.IsSolvable (P.complement (origin block)))
     (i : block.Points) :
     7 ∣ Nat.card
       (binaryAffineLinearBlockKernelCoordinate block P i).range := by
@@ -167,7 +168,7 @@ theorem degreeEight_seven_dvd_coordinate_range_card
     (((show Nat.Prime 7 by norm_num).coprime_iff_not_dvd).2 h7).symm
   have hDdiv3 : Nat.card D ∣ 3 := by
     exact hcop.dvd_mul_right.mp (by simpa only [show 21 = 3 * 7 by norm_num]
-      using hDdiv)
+      using! hDdiv)
   have hDone : Nat.card D ≠ 1 := by
     intro hone
     letI : Subsingleton D := (Nat.card_eq_one_iff_unique.mp hone).1
@@ -178,7 +179,7 @@ theorem degreeEight_seven_dvd_coordinate_range_card
   have hDcard : Nat.card D = 3 :=
     ((Nat.dvd_prime Nat.prime_three).mp hDdiv3).resolve_left hDone
   have hDp : IsPGroup 3 D :=
-    IsPGroup.of_card (n := 1) (by simpa only [pow_one] using hDcard)
+    IsPGroup.of_card (n := 1) (by simpa only [pow_one] using! hDcard)
   let C := chart block P
   letI : Fact P.p.Prime := C.primeFact
   letI : Finite C.V := Finite.of_injective
@@ -220,13 +221,13 @@ theorem degreeEight_seven_dvd_linearBlockKernel_card
     (shape : BinaryAffineExceptionalShape
       (Nat.card block.Fibre) (Nat.card block.Points))
     (hr : Nat.card block.Fibre = 8)
-    (hsoluble : IsSolvable (P.complement (origin block)))
+    (hsoluble : Group.IsSolvable (P.complement (origin block)))
     (i : block.Points) :
     7 ∣ Nat.card (binaryAffineLinearBlockKernel block P) := by
   exact (_root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.DegreeEightActual.degreeEight_seven_dvd_coordinate_range_card
     block P hdegreeEight shape hr hsoluble i).trans
       (Subgroup.card_dvd_of_surjective
-        (binaryAffineLinearBlockKernelCoordinate block P i).rangeRestrict
+        (f := (binaryAffineLinearBlockKernelCoordinate block P i).rangeRestrict)
         (binaryAffineLinearBlockKernelCoordinate block P i).rangeRestrict_surjective)
 
 private theorem eight_le_card_of_seven_dvd_faithful_representation
@@ -271,13 +272,13 @@ private theorem eight_le_card_of_seven_dvd_faithful_representation
     simp only [ZMod.card]
     have hcases : d = 0 ∨ d = 1 ∨ d = 2 := by omega
     rcases hcases with hzero | hone | htwo
-    · have hdim : Module.finrank (ZMod 2) W = 0 := by simpa [d] using hzero
+    · have hdim : Module.finrank (ZMod 2) W = 0 := by simpa [d] using! hzero
       rw [hdim]
       norm_num
-    · have hdim : Module.finrank (ZMod 2) W = 1 := by simpa [d] using hone
+    · have hdim : Module.finrank (ZMod 2) W = 1 := by simpa [d] using! hone
       rw [hdim]
       norm_num
-    · have hdim : Module.finrank (ZMod 2) W = 2 := by simpa [d] using htwo
+    · have hdim : Module.finrank (ZMod 2) W = 2 := by simpa [d] using! htwo
       rw [hdim]
       norm_num
   omega
@@ -289,7 +290,7 @@ theorem degreeEight_translationMinimal_card_le_of_clifford
     (shape : BinaryAffineExceptionalShape
       (Nat.card block.Fibre) (Nat.card block.Points))
     (hr : Nat.card block.Fibre = 8)
-    (hsoluble : IsSolvable (P.complement (origin block)))
+    (hsoluble : Group.IsSolvable (P.complement (origin block)))
     (i₀ : block.Points)
     (N : BinaryAffineLiteralNormalAxis (preE7NonPairAction w U))
     (hretained : ¬ E block P ≤ N.1)
@@ -349,9 +350,9 @@ theorem degreeEight_translationMinimal_card_le_of_clifford
     simpa only [M', N', S,
       CliffordHomogeneousRestriction.retainedElementaryImage,
       CliffordHomogeneousRestriction.elementaryKernel,
-      ActualWreathAffineCapacity.K, initialState] using hME
+      ActualWreathAffineCapacity.K, initialState] using! hME
   have hMne : M' ≠ ⊥ := by
-    simpa only [M'] using hM.2.1
+    simpa only [M'] using! hM.2.1
   have hW : W ≠ ⊥ :=
     CliffordHomogeneousRestriction.retainedNormalConstituent_ne_bot
       S (localMap block P) C N' M' hME' hMne
@@ -370,26 +371,26 @@ theorem degreeEight_translationMinimal_card_le_of_clifford
         intro i
         simpa only [S, CliffordHomogeneousRestriction.linearCoordinate,
           CliffordHomogeneousRestriction.linearBlockKernel, initialState,
-          quotientEmbedding] using
+          quotientEmbedding] using!
             (_root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.DegreeEightActual.binaryAffineLinearBlockKernelCoordinate_range_ne_bot
               block P hdegreeEight shape hsoluble i))
       N' (by
         simpa only [N', S, C,
           CliffordHomogeneousRestriction.elementaryKernel,
-          ActualWreathAffineCapacity.K, initialState] using hretained)
+          ActualWreathAffineCapacity.K, initialState] using! hretained)
       W hW
   have h7K : 7 ∣ Nat.card
       (CliffordHomogeneousRestriction.linearBlockKernel S (localMap block P)) := by
     simpa only [S, CliffordHomogeneousRestriction.linearBlockKernel,
-      initialState, quotientEmbedding] using
+      initialState, quotientEmbedding] using!
         (_root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.DegreeEightActual.degreeEight_seven_dvd_linearBlockKernel_card
           block P hdegreeEight shape hr hsoluble i₀)
   have hcardWM : Nat.card W ≤ Nat.card M := by
-    simpa only [M'] using
+    simpa only [M'] using!
       (CliffordHomogeneousRestriction.natCard_retainedNormalConstituent_le
         S (localMap block P) C N' M' hME')
   have hp : C.p = 2 := by
-    simpa only [C, localTranslationChart] using
+    simpa only [C, localTranslationChart] using!
       (degreeEight_translationDimension block P hr).1
   let σ :=
     W.toRepresentation.comp
@@ -398,10 +399,10 @@ theorem degreeEight_translationMinimal_card_le_of_clifford
   have hσ : Function.Injective σ := by
     simpa only [σ,
       CliffordHomogeneousRestriction.constituentLinearKernelRepresentation]
-      using hfaithful
+      using! hfaithful
   have hVcard : 8 ≤ Nat.card W.toSubmodule :=
     eight_le_card_of_seven_dvd_faithful_representation hp σ hσ h7K
-  exact hVcard.trans (by simpa only using hcardWM)
+  exact hVcard.trans (by simpa only using! hcardWM)
 
 end DegreeEightActual
 end PrimitiveAffineImprimitiveBlockTransfer

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankNegativeSupport
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankForkClear
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankNegativeSupport
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankForkClear
+
+@[expose] public section
 
 /-! Literal relative-root words clear the terminal conjugate pair in
 every actual relative rank at least three. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -42,7 +47,7 @@ theorem exists_clear_last_pair (n : ℕ) (q : CFSG.PrimePower)
     simp only [Units.val_mul, ← Matrix.mulVec_mulVec]
     rfl
   refine ⟨u, ?_, ?_⟩
-  · simpa only [he] using hcp
-  · simpa only [he] using hcn
+  · simpa only [he] using! hcp
+  · simpa only [he] using! hcn
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankZeroLastReduction

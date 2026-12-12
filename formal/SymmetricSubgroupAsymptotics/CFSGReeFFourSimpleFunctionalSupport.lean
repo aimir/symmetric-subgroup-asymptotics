@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateFunctionalInversion
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterParabolicFlag
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPairedDescentPrefixes
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateFunctionalInversion
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterParabolicFlag
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPairedDescentPrefixes
+
+@[expose] public section
 
 /-! The two actual relative supports satisfy the structural functional-
 inversion criterion. Only their three simple columns are evaluated;
 all positive roots follow from the integer support cone, without a census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix

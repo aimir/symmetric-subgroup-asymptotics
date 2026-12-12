@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.AdditiveNonzeroOrbitIndex
 The last coordinate is an actual affine trace fibre of cardinal q;
 the middle function need only have the actual signed-reality property. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -93,7 +94,7 @@ theorem card_traceSlice_lower (q : CFSG.PrimePower) (s : ℕ) (W : Type*) [Finit
         (a w + z'.val) / definingFieldAutomorphism q 2 x.val :=
       congrArg (fun v : traceSlice q s Q c => v.val.2) he
     have ht := congrArg (fun b : q.Extension 2 => b * definingFieldAutomorphism q 2 x.val) hy
-    dsimp only at ht
+    dsimp -failIfUnchanged only at ht
     rw [div_mul_cancel₀ _ ((map_ne_zero _).mpr x.property),
       div_mul_cancel₀ _ ((map_ne_zero _).mpr x.property)] at ht
     have hzz : z = z' := Subtype.ext (add_left_cancel ht)

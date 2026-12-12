@@ -8,6 +8,7 @@ index at least q² in characteristic two for q at least eight. The
 constructed actual Siegel extension acts on the actual coset carrier;
 its literal off-diagonal parameter moves a coset by simplicity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -52,7 +53,7 @@ theorem projective_field_square_le_proper_index (hq : 8 ≤ Nat.card K)
   letI : MulAction (Siegel K) (elementaryProjective K 2 ⧸ H) :=
     MulAction.compHom _ (projectiveExtensionHom K)
   have hb := degree_le_of_offDiagonal_motion K hq x 1 hx
-  simpa only [Subgroup.index_eq_card] using hb
+  simpa only [Subgroup.index_eq_card] using! hb
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryRankTwoIndex
 
@@ -77,9 +78,9 @@ theorem typeC_rankTwo_binary_field_square_le_proper_index (q : CFSG.PrimePower)
     obtain ⟨y, hy, he⟩ := hx
     exact (e.injective he) ▸ hy
   have hb := CFSGSymplecticBinaryRankTwoIndex.projective_field_square_le_proper_index
-    q.Field (by simpa only [q.card_field] using hq) (H.map e.toMonoidHom) hmap
+    q.Field (by simpa only [q.card_field] using! hq) (H.map e.toMonoidHom) hmap
   have hi : (H.map e.toMonoidHom).index = H.index := H.index_map_equiv e
-  simpa only [q.card_field, hi] using hb
+  simpa only [q.card_field, hi] using! hb
 
 theorem typeC_rankTwo_binary_order_square_le_leastProperIndex (q : CFSG.PrimePower)
     (hchar : q.prime = 2) (hq : 8 ≤ q.order)

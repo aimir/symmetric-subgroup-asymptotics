@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoDerivedIndex
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoIndexPointUpper
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoIndexSquareNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoDerivedIndex
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoIndexPointUpper
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoIndexSquareNumerics
+
+@[expose] public section
 
 /-! The strict index square for the pinned original Ree model. The
 order lower bound retains the full fixed group's possible derived
 index four; the point stabilizer is pulled back to the actual derived
 group before transport to the original model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalIndexSquare

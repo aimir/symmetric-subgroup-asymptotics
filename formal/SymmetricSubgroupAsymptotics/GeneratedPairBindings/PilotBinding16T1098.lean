@@ -1,7 +1,12 @@
-import SymmetricSubgroupAsymptotics.GeneratedPairBindings.PilotBinding16T1098Schreier
-import SymmetricSubgroupAsymptotics.GeneratedPairBindings.PilotBinding16T1098Basis
+module
+
+public import SymmetricSubgroupAsymptotics.GeneratedPairBindings.PilotBinding16T1098Schreier
+public import SymmetricSubgroupAsymptotics.GeneratedPairBindings.PilotBinding16T1098Basis
+
+@[expose] public section
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 set_option linter.unusedVariables false

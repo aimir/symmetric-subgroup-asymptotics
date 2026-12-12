@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.JointCapacityHistory
+module
+
+public import SymmetricSubgroupAsymptotics.JointCapacityHistory
+
+@[expose] public section
 
 /-! A finite scalar upper bound for the exact coupled-capacity support.
 It combines the rectangle bound with a dual bound for the joint order
 constraint. Nonnegative slopes are explicit; arbitrary marked costs are
 not replaced by this nonnegative-slope specialization. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

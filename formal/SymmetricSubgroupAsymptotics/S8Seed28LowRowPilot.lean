@@ -8,6 +8,7 @@ are the same literal subgroup, it is fixed by the actual selected
 normalizer, and its canonical binding uses an actual point conjugator.
 Every assertion follows from ordinary-word equations. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed28LowRowPilot
@@ -45,7 +46,7 @@ def otherEquality : FiniteGeneratorEqualityCertificate otherGenerators lowGenera
 
 theorem other_eq_low : H ⊔ Subgroup.closure
     {representatives (S8Seed28NormalizerRoots.roots 21)} = lowRow := by
-  simpa only [otherGenerators, Matrix.range_cons, Subgroup.closure_union, sup_comm] using
+  simpa only [otherGenerators, Matrix.range_cons, Subgroup.closure_union, sup_comm] using!
     otherEquality.closure_eq
 
 def normalizerCertificate : FiniteGeneratorEquivWordCertificate (MulAut.conj S8Seed28NormalizerRoots.normalizer)

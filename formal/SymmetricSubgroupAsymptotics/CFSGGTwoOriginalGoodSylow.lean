@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoGoodSylow
-import SymmetricSubgroupAsymptotics.CFSGGTwoModelEvenOrder
-import SymmetricSubgroupAsymptotics.CFSGGoodSylowPrimeSurjective
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoGoodSylow
+public import SymmetricSubgroupAsymptotics.CFSGGTwoModelEvenOrder
+public import SymmetricSubgroupAsymptotics.CFSGGoodSylowPrimeSurjective
+
+@[expose] public section
 
 /-! The actual natural G2 GoodSylow witness descends through the SAME
 nontrivial action-image central quotient to the original simple Serre
 projective model. No faithfulness of the natural representation is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoOriginalGoodSylow

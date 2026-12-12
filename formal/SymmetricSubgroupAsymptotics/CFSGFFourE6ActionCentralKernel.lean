@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedGeneratedGroup
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OppositeActionImages
-import SymmetricSubgroupAsymptotics.CFSGE6GeckOpposedImageKernel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedGeneratedGroup
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OppositeActionImages
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckOpposedImageKernel
+
+@[expose] public section
 
 /-! The SAME original F4 restricted action has central kernel. The
 literal folded matrix group is identified with the actual fixed-root
@@ -58,7 +62,7 @@ theorem foldedToImage_kernel_le_center (K : Type) [Field K] [Finite K] :
   apply Subgroup.mem_center_iff.mpr
   intro h
   have he := congrArg e (Subgroup.mem_center_iff.mp (hcentral hj) (e.symm h))
-  simpa only [map_mul, e.apply_symm_apply] using he
+  simpa only [map_mul, e.apply_symm_apply] using! he
 
 theorem fullNaturalImageAction_kernel_le_center (K : Type) [Field K] [Finite K] :
     (fullNaturalImageAction K).ker ≤

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalParameterizedCollecting
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticParameterizedCollectingTransport
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPositivePGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalParameterizedCollecting
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticParameterizedCollectingTransport
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPositivePGroup
+
+@[expose] public section
 
 /-! Actual adjacent collecting at arbitrary parameters in every
 coefficient ring. No rational denominators are cancelled after reduction. -/

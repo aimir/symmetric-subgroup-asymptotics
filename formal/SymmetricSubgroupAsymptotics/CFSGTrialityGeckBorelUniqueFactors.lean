@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckBorelTwist
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckBruhatBlockUniqueness
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckBorelTwist
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckBruhatBlockUniqueness
+
+@[expose] public section
 
 /-! The actual Geck Borel has unique positive-times-torus factors.
 Their uniqueness, together with the literal twist stability, gives
 fixed factors for fixed Borel elements without fixed-point exactness. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

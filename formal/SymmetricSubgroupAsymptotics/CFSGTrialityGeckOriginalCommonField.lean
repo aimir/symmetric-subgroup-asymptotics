@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalShortTorus
-import SymmetricSubgroupAsymptotics.CFSGTrialityNormFieldRestriction
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPositiveScalarNormalization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalShortTorus
+public import SymmetricSubgroupAsymptotics.CFSGTrialityNormFieldRestriction
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPositiveScalarNormalization
+
+@[expose] public section
 
 /-! The actual short-torus/middle-root relation forces the two signed
 parameter field maps to be one literal cubic-field automorphism and its
@@ -11,6 +15,8 @@ set_option Elab.async false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalCommonField
+attribute [local instance]
+  CFSGTrialityGeckOriginalSignedSemilinear.originalDivisionMonoid
 open CFSGTrialityGeckOriginalShortTorus CFSGTrialityGeckOriginalSignedSemilinear
 open CFSGTrialityGeckOriginalSimpleParameters CFSGTrialityGeckPositiveScalarNormalization
 open CFSGTrialityGeckOriginalRootFamily CFSGTrialityGeckOriginalOppositeAlignment

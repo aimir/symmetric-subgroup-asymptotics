@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveSemisimpleTwoThirdsCompression
 /-! Above degree29 the unchanged logarithmic simple-index estimate
 already supplies the sufficient two-thirds quotient margin. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDLinearPolarSimilitude
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGlobalField
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularSubspaceAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDLinearPolarSimilitude
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGlobalField
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularSubspaceAction
+
+@[expose] public section
 
 /-! Whole semilinear polar realization on the SAME original D quadratic
 space. Every original projective-group automorphism in rank at least five
@@ -8,6 +12,7 @@ has a coordinate field component and a genuine quadratic similitude.
 All incidence, global field coherence and linear gluing are discharged
 internally. The quantitative Out bound is a separate consumer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDSemilinearPolarSimilitude
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDIndexBundledQuadratic

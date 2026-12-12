@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SemisimpleTemplate
-import SymmetricSubgroupAsymptotics.TrivialQuotientComparator
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7SemisimpleTemplate
+public import SymmetricSubgroupAsymptotics.TrivialQuotientComparator
+
+@[expose] public section
 
 /-!
 # The SO family from the ordinary generator bound
@@ -12,6 +16,7 @@ exception.  Target normal quotients are kept literal.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

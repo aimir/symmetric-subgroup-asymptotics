@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.OddMarker
-import SymmetricSubgroupAsymptotics.CriticalProductTransport
-import SymmetricSubgroupAsymptotics.OddProfileActions
+module
+
+public import SymmetricSubgroupAsymptotics.OddMarker
+public import SymmetricSubgroupAsymptotics.CriticalProductTransport
+public import SymmetricSubgroupAsymptotics.OddProfileActions
+
+@[expose] public section
 
 /-! Exact singleton and S3 critical-profile model fibres. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -204,7 +209,7 @@ theorem oddS3ProductModels_card (p : CriticalProfile) :
     Nat.card (OddS3ProductModels p) = Nat.card (CriticalModelSubgroups p.addC2) :=
   Nat.card_congr (oddS3ProductModelsEquivCritical p)
 
-private def oddFullSubgroupEquiv {G D : Type*} [Group G] [Group D]
+def OddCriticalProfiles.oddFullSubgroupEquiv {G D : Type*} [Group G] [Group D]
     (e : G ≃* D) (P : Subgroup G → Prop) (Q : Subgroup D → Prop)
     (h : ∀ H, P H ↔ Q (H.map e.toMonoidHom)) :
     {H : Subgroup G // P H} ≃ {J : Subgroup D // Q J} where
@@ -270,7 +275,7 @@ theorem oddSingletonProduct_full_iff (p : CriticalProfile)
 def oddSingletonModelEquiv (p : CriticalProfile) :
     OddCriticalModelSubgroups false p ≃ CriticalModelSubgroups p :=
   (orbitProfileProductFullEquiv (oddCriticalMultiplicity false p) oddCriticalActionSubgroup).symm.trans
-    ((oddFullSubgroupEquiv (oddSingletonProductEquiv p)
+    ((OddCriticalProfiles.oddFullSubgroupEquiv (oddSingletonProductEquiv p)
       (OrbitProfileProductFull (oddCriticalMultiplicity false p) oddCriticalActionSubgroup)
       (OrbitProfileProductFull p.multiplicity criticalActionSubgroup)
       (oddSingletonProduct_full_iff p)).trans (criticalModelSubgroupsEquivProduct p).symm)
@@ -349,7 +354,7 @@ one greater binary rank, retaining every original exterior fullness condition. -
 def oddS3ModelEquiv (p : CriticalProfile) :
     OddCriticalModelSubgroups true p ≃ CriticalModelSubgroups p.addC2 :=
   (orbitProfileProductFullEquiv (oddCriticalMultiplicity true p) oddCriticalActionSubgroup).symm.trans
-    ((oddFullSubgroupEquiv (oddS3OriginalProductEquiv p)
+    ((OddCriticalProfiles.oddFullSubgroupEquiv (oddS3OriginalProductEquiv p)
       (OrbitProfileProductFull (oddCriticalMultiplicity true p) oddCriticalActionSubgroup)
       (MarkerProductFull p) (oddS3OriginalProduct_full_iff p)).trans
       (oddS3ProductModelsEquivCritical p))

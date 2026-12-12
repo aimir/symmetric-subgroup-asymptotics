@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4GeneratorHeads
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualNeighborCount
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4GeneratorHeads
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualNeighborCount
+
+@[expose] public section
 
 /-! Each actual original simple D4 root moves the original root
 plane by zero or one edge of the SAME quadratic singular-plane graph.
 The proof uses a fixed nonzero original head and the original positive
 space, including characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -30,9 +35,9 @@ theorem generator_rootPlane_le_positive (neg : Bool) (i : Fin 4) (a : K) :
   apply Submodule.span_le.mpr
   rintro x (rfl | rfl)
   · change (rootTransvection K 4 neg i a : Mat K 4) *ᵥ head0 K ∈ positiveSpace K 4
-    simpa only [head0, Matrix.mulVec_single_one] using (root_head_columns_positive K neg i a).1
+    simpa only [head0, Matrix.mulVec_single_one] using! (root_head_columns_positive K neg i a).1
   · change (rootTransvection K 4 neg i a : Mat K 4) *ᵥ head1 K ∈ positiveSpace K 4
-    simpa only [head1, Matrix.mulVec_single_one] using (root_head_columns_positive K neg i a).2
+    simpa only [head1, Matrix.mulVec_single_one] using! (root_head_columns_positive K neg i a).2
 
 theorem generator_intersection_nonzero (neg : Bool) (i : Fin 4) (a : K) :
     ∃ v : Index 4 → K,

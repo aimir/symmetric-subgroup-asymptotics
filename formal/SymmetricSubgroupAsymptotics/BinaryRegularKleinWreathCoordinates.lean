@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CyclicOrbitBinarySignNormalGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.CyclicOrbitBinarySignNormalGenerators
+
+@[expose] public section
 
 /-! Literal coordinates of the FULL binary sign wreath over regular V4.
 The full translation module is essential: augmentation-only subgroups need
 not satisfy the same normal-generator bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryRegularKleinWreath
 open LinearSemidirectCoprimeSocleBounds
@@ -57,7 +62,7 @@ private def regularLabel : Fin 4 ≃ R where
   right_inv := by decide +kernel
 
 private theorem parity_eq_sum (v : M) : parity v=∑ i : R, v i := by
-  simpa [regularLabel,parity,Fin.sum_univ_succ,add_assoc] using
+  simpa [regularLabel,parity,Fin.sum_univ_succ,add_assoc] using!
     (Equiv.sum_comp regularLabel v)
 
 private theorem parity_add (v w : M) : parity (v+w)=parity v+parity w := by
@@ -205,10 +210,10 @@ theorem even_decomposition (v : M) (hv : parity v=0) :
   rcases edge_values with ⟨hA0,hAa,hAb,hAc,hB0,hBa,hBb,hBc,hC0,hCa,hCb,hCc⟩
   funext i
   rcases regular_exhaustion i with rfl | rfl | rfl | rfl
-  · simpa only [Pi.add_apply,Pi.smul_apply,hA0,hB0,hC0,smul_zero,add_zero] using hh.1
-  · simpa only [Pi.add_apply,Pi.smul_apply,hAa,hBa,hCa,smul_zero,add_zero] using hh.2.1
-  · simpa only [Pi.add_apply,Pi.smul_apply,hAb,hBb,hCb,smul_zero,zero_add,add_zero] using hh.2.2.1
-  · simpa only [Pi.add_apply,Pi.smul_apply,hAc,hBc,hCc,smul_zero,zero_add] using hh.2.2.2
+  · simpa only [Pi.add_apply,Pi.smul_apply,hA0,hB0,hC0,smul_zero,add_zero] using! hh.1
+  · simpa only [Pi.add_apply,Pi.smul_apply,hAa,hBa,hCa,smul_zero,add_zero] using! hh.2.1
+  · simpa only [Pi.add_apply,Pi.smul_apply,hAb,hBb,hCb,smul_zero,zero_add,add_zero] using! hh.2.2.1
+  · simpa only [Pi.add_apply,Pi.smul_apply,hAc,hBc,hCc,smul_zero,zero_add] using! hh.2.2.2
 
 /-- Every actual normal subgroup with full block image contains the
 augmentation kernel. This is where the FULL translation module is used. -/

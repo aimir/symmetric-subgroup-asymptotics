@@ -7,6 +7,7 @@ excludes order four, the literal presentation is then solvable, and actual
 simple noncommutativity contradicts solvability. No model order or
 capacity premise occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleCoTwoElementarySylowExclusion
 open PrimitiveSocleRawStructure
@@ -20,7 +21,7 @@ theorem not_co_two (P : Sylow 2 G) (hel : ∀ g : P, g^2 = 1)
     rintro ⟨g,hg⟩
     exact PrimitiveSocleElementarySylowOrderFourExclusion.simple_no_order_four D P hel
       ⟨e.symm g,(e.symm.orderOf_eq g).trans hg⟩
-  letI : IsSolvable CFSG.Models.Presentations.Co2.Model :=
+  letI : Group.IsSolvable CFSG.Models.Presentations.Co2.Model :=
     CFSGCoTwoElementarySylowSolvability.isSolvable_of_no_order_four hno
   letI : IsSimpleGroup CFSG.Models.Presentations.Co2.Model := e.symm.isSimpleGroup
   have hcomm : ∀ a b : CFSG.Models.Presentations.Co2.Model, a*b = b*a :=

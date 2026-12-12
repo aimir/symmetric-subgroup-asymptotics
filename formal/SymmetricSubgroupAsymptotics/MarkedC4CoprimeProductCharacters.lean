@@ -5,6 +5,7 @@ import Mathlib.GroupTheory.OrderOfElement
 Hom comparison in a physical product code; odd configurations must still
 remain in its finite index or be counted separately. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.MarkedC4.CoprimeProductCharacters
 
@@ -15,7 +16,7 @@ theorem hom_eq_one {O : Type} [Group O]
   apply orderOf_eq_one_iff.mp
   apply Nat.eq_one_of_dvd_coprimes hodd
   · exact (orderOf_map_dvd f o).trans (orderOf_dvd_natCard o)
-  · simpa using orderOf_dvd_natCard (f o)
+  · simpa using! orderOf_dvd_natCard (f o)
 
 /-- Restriction is injective because the other ACTUAL direct factor has
 order coprime to four; no character-extension claim is needed. -/

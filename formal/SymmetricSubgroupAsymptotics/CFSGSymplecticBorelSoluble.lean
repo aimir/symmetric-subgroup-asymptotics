@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent
-import SymmetricSubgroupAsymptotics.CFSGUpperTriangularSoluble
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent
+public import SymmetricSubgroupAsymptotics.CFSGUpperTriangularSoluble
+
+@[expose] public section
 
 /-! The actual C Borel is soluble, by its faithful SAME coordinate
 upper-triangular representation. No order formula or model-recognition
 hypothesis enters this theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent
 open CFSGSymplecticSerreMatrices
@@ -22,12 +27,12 @@ theorem borelFlagRepresentation_injective (K : Type) [Field K] (n : ℕ) :
   apply Units.ext
   exact (Matrix.reindexAlgEquiv K K (flagEquiv n)).injective h
 
-theorem borel_soluble (K : Type) [Field K] (n : ℕ) : IsSolvable (borel K n) := by
+theorem borel_soluble (K : Type) [Field K] (n : ℕ) : Group.IsSolvable (borel K n) := by
   apply CFSGUpperUnitriangular.soluble_of_faithful_upper_matrix K (n + n) (borel K n)
     (borelFlagRepresentation K n) (borelFlagRepresentation_injective K n)
   intro g i j hij
   change (g.val.val : Mat K n) ((flagEquiv n).symm i) ((flagEquiv n).symm j) = 0
   apply g.property
-  simpa only [Equiv.apply_symm_apply] using hij
+  simpa only [Equiv.apply_symm_apply] using! hij
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent

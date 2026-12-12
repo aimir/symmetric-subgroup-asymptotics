@@ -4,6 +4,7 @@ import Mathlib.GroupTheory.SpecificGroups.Cyclic
 /-! Restricting automorphisms to a cyclic subgroup reduces counting to
 the ONE fixed-generator fibre. No accepted-image capacity is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Pointwise
@@ -110,7 +111,7 @@ theorem preserving_card_le_ten_mul_fixed :
     rw [IsCyclic.card_mulAut,CFSGMathieuTwentyTwoActualOrder.sylow_eleven_card]
     decide +kernel
   rw [ha] at hh
-  simpa only [Nat.mul_comm] using hh
+  simpa only [Nat.mul_comm] using! hh
 
 theorem outer_mul_eleven_le_twice_fixed [IsSimpleGroup CFSG.Models.Mathieu22] :
     Nat.card (Outer CFSG.Models.Mathieu22) * 11 ≤

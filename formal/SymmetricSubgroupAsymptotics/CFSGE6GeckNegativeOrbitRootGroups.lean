@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedOrbitRootGroups
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNegativeFunctionalIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedOrbitRootGroups
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNegativeFunctionalIntersection
+
+@[expose] public section
 
 /-! Actual negative orbit-zero root groups and their complete fixed
 singleton/paired charts. The reverse integral flag recovers the full
 negative orbit group in every characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -52,7 +57,7 @@ theorem negative_inf_orbitFlag (K : Type) [Field K] (a : Fin 4) :
       (orbitHeight a) (fun k=>orbitHeight_nonneg a k.val.val k.property)
   rw [zeroFunctionalGroup_eq_orbitPositiveGroup] at h
   simpa only [orbitFlag,orbitNegativeGroup,rawOpposition,
-    CFSGNormTwoGeckQuadraticMembership.height_latticeWeight] using h
+    CFSGNormTwoGeckQuadraticMembership.height_latticeWeight] using! h
 
 def fixedOrbitNegative (K : Type) [Field K] (sigma : K≃+*K) (a : Fin 4) :
     Subgroup (signedFixed K sigma true) :=

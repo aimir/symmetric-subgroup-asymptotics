@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleCubicFixedLifts
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleCubicFixedLifts
+
+@[expose] public section
 
 /-! The literal two-endpoint projection of the same fixed middle radical.
 Its full kernel has order q^3. No centrality, additive decomposition or
 quotient-stabilizer separation is inferred from this cardinal statement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

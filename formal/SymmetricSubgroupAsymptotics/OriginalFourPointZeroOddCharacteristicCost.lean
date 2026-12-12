@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.FourPointBlockPrimitiveZeroOddImage
-import SymmetricSubgroupAsymptotics.WreathCompressionKernelCongruence
-import SymmetricSubgroupAsymptotics.OriginalAffineBlockCharacteristicHead
-import SymmetricSubgroupAsymptotics.ActualWreathChooseDivisorCapacity
+module
+
+public import SymmetricSubgroupAsymptotics.FourPointBlockPrimitiveZeroOddImage
+public import SymmetricSubgroupAsymptotics.WreathCompressionKernelCongruence
+public import SymmetricSubgroupAsymptotics.OriginalAffineBlockCharacteristicHead
+public import SymmetricSubgroupAsymptotics.ActualWreathChooseDivisorCapacity
+
+@[expose] public section
 
 /-! Zero odd image leaves only the literal translation-head capacity and
 the actual top rank. The original compression quotient is identified with
@@ -9,6 +13,7 @@ the native linear image by equality of the SAME local kernels. No coarse
 Tracey, smaller-action generator input, or independent GL2 factor charge
 is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalFourPointZeroOddCharacteristicCost
 open OriginalAffineBlockCharacteristicHead PermutationalWreathProduct
@@ -82,7 +87,7 @@ theorem genRank_le_primary_choose (hfour : Nat.card block.Fibre = 4) (hp : P.p =
         MarkedC4.genRank block.Top := by
   have hdiv : (translationChart J block P).p ^ a ∣ Fintype.card block.Points := by
     change P.p ^ a ∣ Fintype.card block.Points
-    simpa only [hp] using hd
+    simpa only [hp] using! hd
   have hc := ActualWreathChooseDivisorCapacity.layerCapacity_primary_choose
     (OriginalBlockOrdinaryCompressionState.initialState J block)
     (QuotientGroup.mk' P.V) (translationChart J block P) i a hdiv

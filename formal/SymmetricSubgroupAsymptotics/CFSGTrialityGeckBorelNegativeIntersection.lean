@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckBorelUniqueFactors
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOppositeIntersection
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeight
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckBorelUniqueFactors
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOppositeIntersection
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeight
+
+@[expose] public section
 
 /-! The actual Geck Borel meets the literal negative unipotent group
 trivially. The diagonal entries first force the torus factor to be one;
 the remaining assertion is the proved positive/negative intersection. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -33,11 +38,11 @@ theorem borel_negative_disjoint (K : Type) [Field K] :
       D4_positive_definite (CartanMatrix.D_off_diag_nonpos 4)) K hv
   have hd1 (i : GeckIndex) : (d i : K) = 1 := by
     have hxi : (x : Matrix GeckIndex GeckIndex K) i i = 1 := by
-      simpa only [Matrix.one_apply_eq] using hn i i le_rfl
+      simpa only [Matrix.one_apply_eq] using! hn i i le_rfl
     rw [he, Units.val_mul, hd, Matrix.mul_diagonal] at hxi
     have hui : (u : Matrix GeckIndex GeckIndex K) i i = 1 := by
-      simpa only [Matrix.one_apply_eq] using positive_separating_strict K hu i i le_rfl
-    simpa only [hui, one_mul] using hxi
+      simpa only [Matrix.one_apply_eq] using! positive_separating_strict K hu i i le_rfl
+    simpa only [hui, one_mul] using! hxi
   have ht1 : t = 1 := by
     apply Units.ext
     change (t : Matrix GeckIndex GeckIndex K) = (1 : Matrix GeckIndex GeckIndex K)

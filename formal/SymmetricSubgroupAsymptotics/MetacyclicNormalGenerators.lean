@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.AffineIrreducibleNormalGenerators
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
+module
+
+public import SymmetricSubgroupAsymptotics.AffineIrreducibleNormalGenerators
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+
+@[expose] public section
 
 /-!
 # Two normal generators from an actual cyclic kernel and cyclic image
@@ -13,6 +17,7 @@ original group. No normal-subgroup enumeration is involved.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -24,8 +29,8 @@ theorem genRank_le_one_of_isCyclic
     {G : Type*} [Group G] [IsCyclic G] : genRank G ≤ 1 := by
   obtain ⟨g, hg⟩ := isCyclic_iff_exists_zpowers_eq_top.mp (inferInstance : IsCyclic G)
   have hclosure : Subgroup.closure (({g} : Finset G) : Set G) = ⊤ := by
-    simpa only [Finset.coe_singleton, ← Subgroup.zpowers_eq_closure] using hg
-  simpa only [Finset.card_singleton] using genRank_le hclosure
+    simpa only [Finset.coe_singleton, ← Subgroup.zpowers_eq_closure] using! hg
+  simpa only [Finset.card_singleton] using! genRank_le hclosure
 
 /-- The map need not be onto: each actual subgroup's quotient embeds into
 the displayed cyclic target. -/

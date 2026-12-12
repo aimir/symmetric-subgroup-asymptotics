@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.NaturalAlternatingChief
-import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.NaturalAlternatingChief
+public import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! Uniform two-generation for the alternating family, independent of
 CFSG. A full rotation and one adjacent swap generate the symmetric group.
@@ -10,6 +14,7 @@ commutator generate the alternating subgroup by the existing symbolic
 normal-subgroup bridge. No permutation table or finite-degree cutoff is
 used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -27,7 +32,7 @@ private theorem odd_pair_closure (k : ℕ) :
   · have hc := Equiv.Perm.closure_cycle_adjacent_swap
       (isCycle_finRotate_of_le (by omega : 2≤2*k+5))
       (support_finRotate_of_le (by omega : 2≤2*k+5)) (naturalAlternatingSecond (2*k))
-    simpa only [g,s,naturalAlternating_rotation_second] using hc
+    simpa only [g,s,naturalAlternating_rotation_second] using! hc
   · apply Equiv.Perm.mem_alternatingGroup.mpr
     change Equiv.Perm.sign (finRotate (2*k+5))=1
     rw [sign_finRotate,show 2*k+5-1=2*(k+2) by omega,pow_mul]
@@ -49,7 +54,7 @@ private theorem even_pair_closure (k : ℕ) :
     have hc := Equiv.Perm.closure_cycle_adjacent_swap
       (isCycle_finRotate_of_le (by omega : 2≤2*k+1+5))
       (support_finRotate_of_le (by omega : 2≤2*k+1+5)) (naturalAlternatingSecond (2*k+1))
-    simpa only [g,mul_assoc,hsquare,mul_one,σ,s,naturalAlternating_rotation_second] using hc
+    simpa only [g,mul_assoc,hsquare,mul_one,σ,s,naturalAlternating_rotation_second] using! hc
   · apply Equiv.Perm.mem_alternatingGroup.mpr
     have hne : naturalAlternatingSecond (2*k+1)≠naturalAlternatingLast (2*k+1) := by
       intro he
@@ -75,7 +80,7 @@ private theorem even_pair_closure (k : ℕ) :
         omega
       simp [s,Equiv.swap_apply_def,hab,hac]
     have hval : g (naturalAlternatingFirst (2*k+1))=naturalAlternatingSecond (2*k+1) := by
-      simpa only [g,Equiv.Perm.mul_apply,hsa,σ] using naturalAlternating_rotation_first (2*k+1)
+      simpa only [g,Equiv.Perm.mul_apply,hsa,σ] using! naturalAlternating_rotation_first (2*k+1)
     rw [he,Equiv.Perm.one_apply] at hval
     have hh := congrArg Fin.val hval
     dsimp [naturalAlternatingFirst,naturalAlternatingSecond] at hh
@@ -107,7 +112,7 @@ theorem exists_generating_pair (n : ℕ) (hn : 5≤n) :
   refine ⟨x,y,?_⟩
   apply Subgroup.map_injective (alternatingGroup (Fin n)).subtype_injective
   rw [MonoidHom.map_closure,←MonoidHom.range_eq_map,Subgroup.range_subtype]
-  simpa only [Set.image_insert_eq,Set.image_singleton] using hab
+  simpa only [Set.image_insert_eq,Set.image_singleton] using! hab
 
 /-- A fixed-length generating tuple, useful for family-uniform consumers. -/
 theorem exists_generating_tuple (n : ℕ) (hn : 5≤n) :

@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGSignedSemilinearFaithfulness
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalSimpleStabilizer
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalCommonField
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalParameterFaithful
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSignedSemilinearFaithfulness
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalSimpleStabilizer
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalCommonField
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalParameterFaithful
+
+@[expose] public section
 
 /-! Actual positive-parameter faithfulness and common-field data for the
 original G2 signed-label kernel. The full signed field description and
 signed-generation faithfulness are proved original-model dependencies,
 not additional hypotheses of these counting interfaces. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckStabilizerParameters
@@ -55,6 +60,6 @@ theorem semilinear_parameters (f : simpleStabilizer K p) :
   refine ⟨tau,c,?_⟩
   intro i t
   have he := hsem false (axisBool i) (Multiplicative.ofAdd t)
-  simpa only [positiveParameter,Bool.false_eq_true,if_false,axisIndex_axisBool] using he
+  simpa only [positiveParameter,Bool.false_eq_true,if_false,axisIndex_axisBool] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckStabilizerParameters

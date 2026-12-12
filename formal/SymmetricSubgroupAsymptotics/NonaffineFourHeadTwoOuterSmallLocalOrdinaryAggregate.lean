@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.NonaffineBoundedHeadSmallLocalOrdinaryAggreg
 every inherited top in local degrees14..31. This scalar statement has
 no group, model, or fitted aggregate premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.NonaffineFourHeadTwoOuterSmallLocalOrdinaryAggregate
 open ActualWreathChiefUnitMinimumRate
@@ -23,8 +24,8 @@ theorem cost_le (r t : ℕ) (hr : 14 ≤ r) (hsmall : r < 32) (ht : 2 ≤ t)
     (by exact_mod_cast (show 1 ≤ r by omega))
   have hLU : L ≤ 5 := by
     have hh := IntegerLogSquareRootCeilingCertificate.log_upper r 1 5 (by omega) (by decide)
-      (by simpa only [pow_one] using (show r ≤ 2^5 by omega))
-    simpa only [Nat.cast_one,div_one] using hh
+      (by simpa only [pow_one] using! (show r ≤ 2^5 by omega))
+    simpa only [Nat.cast_one,div_one] using! hh
   have he : 0 < e := Real.logb_pos (by norm_num) (by linarith only [htR])
   have hw : 0 < w := Real.sqrt_pos.mpr (add_pos_of_nonneg_of_pos hL he)
   have hroot1 : u1 ≤ (5/2 : ℝ) := Real.sqrt_le_iff.mpr

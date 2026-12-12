@@ -1,12 +1,17 @@
-import Mathlib.Algebra.Ring.Equiv
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Mathlib.Algebra.Ring.Equiv
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! Additive rigidity of a quadratic-extension norm plane. A norm
 isometry fixing one is either identity or the coefficient involution.
 There is no premise of linearity over the fixed field, no cardinality
 enumeration, and no division by two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGQuadraticNormAdditiveRigidity
@@ -73,7 +78,7 @@ theorem similitude_eq_mul_or_mul_sigma (sigma : K ≃+* K)
     (hN : ∀ x, norm sigma (h x) = c * norm sigma x) :
     (∀ x, h x = h 1 * x) ∨ (∀ x, h x = h 1 * sigma x) := by
   let u := h 1
-  have huN : norm sigma u = c := by simpa only [norm, map_one, mul_one] using hN 1
+  have huN : norm sigma u = c := by simpa only [norm, map_one, mul_one] using! hN 1
   have hu : u ≠ 0 := by
     intro hz
     apply hc
@@ -96,12 +101,12 @@ theorem similitude_eq_mul_or_mul_sigma (sigma : K ≃+* K)
     intro x
     have he := congrArg (fun z : K => u * z) (hh x)
     change u * (u⁻¹ * h x) = u * x at he
-    simpa only [← mul_assoc, mul_inv_cancel₀ hu, one_mul] using he
+    simpa only [← mul_assoc, mul_inv_cancel₀ hu, one_mul] using! he
   · right
     intro x
     have he := congrArg (fun z : K => u * z) (hh x)
     change u * (u⁻¹ * h x) = u * sigma x at he
-    simpa only [← mul_assoc, mul_inv_cancel₀ hu, one_mul] using he
+    simpa only [← mul_assoc, mul_inv_cancel₀ hu, one_mul] using! he
 
 theorem norm_map (sigma tau : K ≃+* K) (hcomm : Function.Commute sigma tau) (x : K) :
     norm sigma (tau x) = tau (norm sigma x) := by
@@ -114,7 +119,7 @@ theorem semilinearSimilitude_eq_mul_or_mul_sigma (sigma tau : K ≃+* K)
   have hcomm' : Function.Commute sigma tau.symm := by
     intro x
     apply tau.injective
-    simpa only [tau.apply_symm_apply] using (hcomm (tau.symm x)).symm
+    simpa only [tau.apply_symm_apply] using! (hcomm (tau.symm x)).symm
   let h' : K →+ K := tau.symm.toAddMonoidHom.comp h
   have hc' : tau.symm c ≠ 0 := by
     intro he
@@ -128,11 +133,11 @@ theorem semilinearSimilitude_eq_mul_or_mul_sigma (sigma tau : K ≃+* K)
     intro x
     have he := congrArg tau (hh x)
     change tau (tau.symm (h x)) = tau (tau.symm (h 1) * x) at he
-    simpa only [map_mul, tau.apply_symm_apply] using he
+    simpa only [map_mul, tau.apply_symm_apply] using! he
   · right
     intro x
     have he := congrArg tau (hh x)
     change tau (tau.symm (h x)) = tau (tau.symm (h 1) * sigma x) at he
-    simpa only [map_mul, tau.apply_symm_apply] using he
+    simpa only [map_mul, tau.apply_symm_apply] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGQuadraticNormAdditiveRigidity

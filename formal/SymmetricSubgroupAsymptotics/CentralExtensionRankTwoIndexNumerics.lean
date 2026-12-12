@@ -7,6 +7,7 @@ The inputs are the exact subgroup cardinal identity, central properness,
 isotropy, and the two actual layer orbits, rather than an index bound
 for an independently chosen projected stabilizer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 
 namespace SymmetricSubgroupAsymptotics.CentralExtensionRankTwoIndexNumerics

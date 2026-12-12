@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNonrootDegreeZero
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNonrootDegreeZero
+
+@[expose] public section
 
 /-! Arbitrary-sign norm-four and norm-six degrees vanish in the SAME
 generated rational Geck Lie algebra. A negative vector is handled by
@@ -21,7 +25,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
 
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
-private abbrev CoordMat := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) ℚ
+abbrev CoordMat := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) ℚ
 local notation "Mat" => CoordMat A hd hs hp ho
 local notation "ell" => latticeWeight A hs hp b₀
 

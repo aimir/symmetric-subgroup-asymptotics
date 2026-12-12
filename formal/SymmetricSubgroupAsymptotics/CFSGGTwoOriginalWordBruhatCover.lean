@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalSimpleGauss
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalWeylRootDichotomy
-import SymmetricSubgroupAsymptotics.CFSGSimpleBruhatMultiplication
-import SymmetricSubgroupAsymptotics.CFSGWeylWordBruhatSquareCover
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalSimpleGauss
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalWeylRootDichotomy
+public import SymmetricSubgroupAsymptotics.CFSGSimpleBruhatMultiplication
+public import SymmetricSubgroupAsymptotics.CFSGWeylWordBruhatSquareCover
+
+@[expose] public section
 
 /-! Actual word-indexed Bruhat coverage of the WHOLE original G2 Model
 in finite characteristic three. Every local complement, Gauss and root
 alternative is proved for the literal root words. Finite Weyl-word
 reduction and cell uniqueness are separate later obligations. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoOriginalWordBruhatCover
@@ -32,7 +37,7 @@ theorem word_inverse_conj_torus (w : List (Fin 2)) (t : Model A K) (ht : t∈tor
     (wordValue (simpleWeyl K) w)⁻¹*t*wordValue (simpleWeyl K) w∈torus K := by
   have hn := (Subgroup.normalizer (torus K:Set (Model A K))).inv_mem (word_torus_normalizer K w)
   have he := (Subgroup.mem_normalizer_iff.mp hn t).mp ht
-  simpa only [inv_inv] using he
+  simpa only [inv_inv] using! he
 
 theorem local_word_step (i : Fin 2) (w : List (Fin 2)) (b : Model A K)
     (hb : b∈borel K) :
@@ -55,8 +60,8 @@ private theorem simple_negative (i : Fin 2) (t : K) :
     simpleWeyl K i*positiveModel K (simpleIndex i) (-t)*(simpleWeyl K i)⁻¹=
       modelRoot A K true i t := by
   fin_cases i
-  · simpa only [neg_neg] using short_original K (-t)
-  · simpa only [neg_neg] using long_original K (-t)
+  · simpa only [neg_neg] using! short_original K (-t)
+  · simpa only [neg_neg] using! long_original K (-t)
 
 theorem borel_weyl_generate :
     Subgroup.closure ((borel K:Set (Model A K))∪Set.range (simpleWeyl K))=⊤ := by

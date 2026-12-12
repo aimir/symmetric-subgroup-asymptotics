@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.Co1
 This binds the positive word directly; it neither identifies it with a signed
 word nor assumes whole A²/B³ identities or a word order. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

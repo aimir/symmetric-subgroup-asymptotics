@@ -10,6 +10,7 @@ supplied data only. Whole-point kernel proofs bind two small table images
 to the original Apache-2.0 generators before checking the relators.
 No resource setting is raised and no generation or surjectivity is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwelvePresentationWords
@@ -118,16 +119,16 @@ theorem all_relators : ∀ r ∈ CFSG.Models.Presentations.M12.relators,
   simp only [CFSG.Models.Presentations.M12.relators, List.mem_cons, List.not_mem_nil,
     or_false] at hr
   rcases hr with rfl | rfl | rfl | rfl | rfl | rfl
-  · simpa only [map_pow, FreeGroup.lift_apply_of, generators_zero] using relator_zero
-  · simpa only [map_pow, FreeGroup.lift_apply_of, generators_one] using relator_one
+  · simpa only [map_pow, FreeGroup.lift_apply_of, generators_zero] using! relator_zero
+  · simpa only [map_pow, FreeGroup.lift_apply_of, generators_one] using! relator_one
   · simpa only [map_pow, map_mul, FreeGroup.lift_apply_of, generators_zero, generators_one]
-      using relator_two
+      using! relator_two
   · simpa only [CFSG.Models.commWord, map_pow, map_mul, map_inv, FreeGroup.lift_apply_of,
-      generators_zero, generators_one] using relator_three
+      generators_zero, generators_one] using! relator_three
   · simpa only [map_pow, map_mul, map_inv, FreeGroup.lift_apply_of,
-      generators_zero, generators_one] using relator_four
+      generators_zero, generators_one] using! relator_four
   · simpa only [CFSG.Models.commWord, map_pow, map_mul, map_inv, FreeGroup.lift_apply_of,
-      generators_zero, generators_one] using relator_five
+      generators_zero, generators_one] using! relator_five
 
 theorem y_ne_one : y ≠ 1 := by
   have hmove : y.val (0 : Fin 12) ≠ 0 := by

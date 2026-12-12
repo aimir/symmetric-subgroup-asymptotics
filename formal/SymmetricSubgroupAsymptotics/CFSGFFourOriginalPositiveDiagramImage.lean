@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalBruhatCells
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalBruhatCells
+
+@[expose] public section
 
 /-! The exact positive image of the same original characteristic-two F4
 Model is the diagram-fixed ambient E6 positive group. Lifts are built
 using the proved original/generated equivalence and actual fixed-positive
 membership; no ordinary F4 simplicity or fixed-point exactness is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -21,7 +26,7 @@ theorem rawHom_diagram_fixed (g : Model CartanMatrix.F₄ K) :
   have h := fixedRootGenerated_le_fixed K (RingEquiv.refl K) (modelEquivGenerated K g).property
   change unitTwist K (RingEquiv.refl K) (modelEquivGenerated K g).val=
     (modelEquivGenerated K g).val at h
-  simpa only [modelEquivGenerated_val] using h
+  simpa only [modelEquivGenerated_val] using! h
 
 theorem exists_modelPositive_of_diagram_fixed (u : (Matrix GeckIndex GeckIndex K)ˣ)
     (hu : u∈Positive K) (hfix : unitTwist K (RingEquiv.refl K) u=u) :

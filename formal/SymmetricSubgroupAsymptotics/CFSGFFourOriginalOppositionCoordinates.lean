@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalSimpleCoordinateWeights
-import SymmetricSubgroupAsymptotics.CFSGGeckIntegralOpposition
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalSimpleCoordinateWeights
+public import SymmetricSubgroupAsymptotics.CFSGGeckIntegralOpposition
+
+@[expose] public section
 
 /-! Negative simple unit coordinates from the SAME integral Geck
 opposition. This transports the known positive unit functional and its
@@ -8,6 +12,7 @@ is used. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGFFourOriginalOppositionCoordinates
 open CFSG.Models.Chevalley CFSGFFourSerreMatrices
@@ -37,7 +42,7 @@ theorem opposition_negative (i:Fin 4) : opposition (negative i)=positive i := by
   · exact hh 1
 
 theorem opposition_cartan (i:Fin 4) : opposition (cartan i)= -cartan i := by
-  have he:⁅positive i,negative i⁆=cartan i:=by simpa only [if_pos rfl] using EF i i
+  have he:⁅positive i,negative i⁆=cartan i:=by simpa using EF i i
   rw [←he,opposition_lie,opposition_positive_eq,opposition_negative,
     ←lie_skew (negative i) (positive i),he]
 
@@ -48,7 +53,7 @@ theorem negative_unit (i:Fin 4) : negativeCoordinate i (negative i)=1 := by
   change simpleCoordinate i (opposition (negative i))=1
   rw [opposition_negative]
   change positive i (row i) (col i)=1
-  simpa only [if_pos rfl] using positive_coordinate i i
+  simpa using positive_coordinate i i
 
 theorem negative_cartan_coordinate (i b:Fin 4) (M:Mat) :
     negativeCoordinate i ⁅cartan b,M⁆= -(A b i:ℚ)*negativeCoordinate i M := by
@@ -87,7 +92,7 @@ theorem signed_unit (neg:Bool) (i:Fin 4) :
   · change simpleCoordinate i (rationalRepresentation (generator A (.E i)))=1
     rw [rationalRepresentation_E]
     change positive i (row i) (col i)=1
-    simpa only [if_pos rfl] using positive_coordinate i i
+    simpa using positive_coordinate i i
   · change negativeCoordinate i (rationalRepresentation (generator A (.F i)))=1
     rw [rationalRepresentation_F,negative_unit]
 

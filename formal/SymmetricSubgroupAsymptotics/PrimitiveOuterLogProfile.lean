@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.SemisimpleNormalChart
-import Mathlib.Analysis.SpecialFunctions.Log.Base
+module
+
+public import SymmetricSubgroupAsymptotics.SemisimpleNormalChart
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+
+@[expose] public section
 
 /-! # The natural primitive semisimple outer-log profile -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

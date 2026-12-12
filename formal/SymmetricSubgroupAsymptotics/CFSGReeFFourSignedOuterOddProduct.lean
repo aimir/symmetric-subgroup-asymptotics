@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryDerivedGeneration
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOuterSaving
-import SymmetricSubgroupAsymptotics.CFSGReeFFourAmbientCentralQuotientAction
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterParabolicCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryDerivedGeneration
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOuterSaving
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourAmbientCentralQuotientAction
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterParabolicCardinality
+
+@[expose] public section
 
 /-! The actual outer signed involution pair has product order THREE,
 including at the binary parameter, after the FULL derived-centre quotient.
@@ -9,6 +13,7 @@ Nontriviality is proved by central-kernel p-element separation and the
 actual Weyl-not-in-Borel fact. No signed-block recognition, BN-pair,
 known order or automorphism rigidity is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourSignedOuterOddProduct
@@ -70,7 +75,7 @@ theorem originalProduct_pow_three (m : ℕ) :
     (originalOuterWeyl m*originalOuterRoot m)^3=1 := by
   have h : (derivedOuterWeyl m*derivedOuterRoot m)^3=1 :=
     Subtype.ext (outerWeyl_product_cube m)
-  simpa only [map_mul] using map_period (derivedReeHom m)
+  simpa only [map_mul] using! map_period (derivedReeHom m)
     (derivedOuterWeyl m*derivedOuterRoot m) 3 h
 
 theorem originalProduct_ne_one (m : ℕ) :
@@ -84,8 +89,8 @@ theorem originalProduct_ne_one (m : ℕ) :
     CFSGCentralKernelPElements.eq_of_p_elements (derivedReeHom m) (positiveSylow m)
       (positive_injective m) (le_of_eq (derivedReeHom_ker m))
       (derivedOuterWeyl m) (derivedOuterRoot m)
-      ⟨1, by simpa only [pow_one] using source_weyl_square m⟩
-      ⟨1, by simpa only [pow_one] using source_root_square m⟩ he
+      ⟨1, by simpa only [pow_one] using! source_weyl_square m⟩
+      ⟨1, by simpa only [pow_one] using! source_root_square m⟩ he
   have hwx : outerFixedWeyl m=outerInvolution m := congrArg Subtype.val hs
   apply outerFixedWeyl_not_mem_borel m
   rw [hwx]
@@ -101,7 +106,7 @@ def negativeOriginalOuterRoot (m : ℕ) : CFSG.Models.ReeF4 m :=
 
 private theorem signed_product {G : Type*} [Group G] (w x : G) (hw : w^2=1) :
     (w*x*w⁻¹)*x=(w*x)^2 := by
-  have hi : w⁻¹=w := inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using hw)
+  have hi : w⁻¹=w := inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using! hw)
   simp only [hi,pow_two,mul_assoc]
 
 theorem negative_mul_positive_order (m : ℕ) :

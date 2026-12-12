@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleArrays
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleArrays
+
+@[expose] public section
 
 /-! Exact general upper block arrays before removing their middle block.
 The form restriction and factorization are literal identities, enabling
@@ -46,7 +50,6 @@ theorem upperMiddleArray_isometry_middle (f : K →+* K) (eps : K)
   ext i j
   have he := congrArg (fun M : Matrix (Index J) (Index J) K =>
     M (.inr (.inl i)) (.inr (.inl j))) h
-  dsimp only at he
   simpa [Matrix.mul_apply, Matrix.map_apply, Matrix.transpose_apply,
     Fintype.sum_sum_type, blockForm, upperMiddleArray] using he
 

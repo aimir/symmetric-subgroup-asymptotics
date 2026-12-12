@@ -7,6 +7,7 @@ nonzero-vector stabilizer. The full fixed-polar refinement space, its
 affine action and the dual transitivity are constructed, not supplied as
 a class-count or quadratic-type premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -44,7 +45,7 @@ theorem stabilizer_class_card_le (hK : Nat.card K = 2)
       intro h
       apply hf
       have he := congrArg e h
-      simpa only [e.apply_symm_apply, map_zero] using he
+      simpa only [e.apply_symm_apply, map_zero] using! he
     obtain ⟨g, hg⟩ := htrans (e.symm f) hw
     refine ⟨g, ?_⟩
     have he := BilinearContragredientDuality.toDual_equivariant

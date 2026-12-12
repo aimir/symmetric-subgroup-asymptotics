@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixTransportStrict
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWordLatticeSupport
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingHom
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveWordNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixTransportStrict
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWordLatticeSupport
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingHom
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveWordNormalizer
+
+@[expose] public section
 
 /-! A conjugate of the literal positive group by a Weyl word can contain
 an element with all simple leading coordinates nonzero only when the
@@ -26,7 +30,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀ i, A i i = 2)
     [Fintype (Roots A)] [DecidableEq (Roots A)] [(rootPairing A hs hp).IsIrreducible]
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
-private abbrev Mat (K : Type) := Matrix ((b₀).support ⊕ Roots A) ((b₀).support ⊕ Roots A) K
+abbrev Mat (K : Type) := Matrix ((b₀).support ⊕ Roots A) ((b₀).support ⊕ Roots A) K
 
 theorem positive_mem_transported_strict (K : Type) [Field K] (w : List (Fin r))
     (u : (Mat A hd hs hp ho K)ˣ) (hu : u ∈ rootGroup A hs hp b₀ s₀ K false) :
@@ -64,7 +68,7 @@ theorem inverse_simple_height_pos_of_leading_ne_zero (K : Type) [Field K]
   change (↑(wordUnit A hs hp b₀ s₀ K w * u * (wordUnit A hs hp b₀ s₀ K w)⁻¹) :
       Mat A hd hs hp ho K) (Sum.inl (s₀ i))
         (Sum.inr (negativeIndex A hs hp (s₀ i))) = 0
-  simpa only [Matrix.one_apply, Sum.inl_ne_inr, if_false] using hentry
+  simpa only [Matrix.one_apply, Sum.inl_ne_inr, if_false] using! hentry
 
 theorem regular_leading_word_mem_normalizer (K : Type) [Field K] [Finite K]
     (w : List (Fin r)) (u : (Mat A hd hs hp ho K)ˣ)
@@ -94,6 +98,6 @@ theorem regular_leading_word_mem_normalizer (K : Type) [Field K] [Finite K]
   have hi : (wordUnit A hs hp b₀ s₀ K w)⁻¹ ∈ N := by
     rw [← wordUnit_inverseWord]
     exact positive_word_mem_normalizer A hd hs hp ho K (inverseWord w) hpos
-  simpa only [inv_inv] using N.inv_mem hi
+  simpa only [inv_inv] using! N.inv_mem hi
 
 end SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRegularLeadingWord

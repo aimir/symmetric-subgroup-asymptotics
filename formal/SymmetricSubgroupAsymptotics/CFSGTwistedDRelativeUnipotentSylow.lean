@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDTestNormalizer
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeSignedGroups
-import SymmetricSubgroupAsymptotics.CFSGMatrixFlagPowerDiagonal
-import SymmetricSubgroupAsymptotics.CFSGSylowNormalizerMaximality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDTestNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeSignedGroups
+public import SymmetricSubgroupAsymptotics.CFSGMatrixFlagPowerDiagonal
+public import SymmetricSubgroupAsymptotics.CFSGSylowNormalizerMaximality
+
+@[expose] public section
 
 /-! The literal relative-root intersection with the standard ambient
 unipotent group is an actual defining-characteristic Sylow subgroup.
 The checked singular-prefix tests force its normalizer triangular;
 Frobenius then kills all diagonal entries of a p-overgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeUnipotentSylow

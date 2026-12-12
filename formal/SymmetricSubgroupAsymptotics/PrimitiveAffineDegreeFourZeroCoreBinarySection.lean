@@ -167,7 +167,7 @@ theorem degreeFourBinaryTranslationSectionMulHom_surjective
     Function.Surjective
       (degreeFourBinaryTranslationSectionMulHom block P N) := by
   simpa only [degreeFourBinaryTranslationSectionMulHom,
-    MonoidHom.coe_comp, Function.comp_apply] using
+    MonoidHom.coe_comp, Function.comp_apply] using!
     (degreeFourBinaryTargetIntersectionEquiv block P N).surjective.comp
       ((degreeFourBinaryTranslationIntersectionHom_surjective block P N).comp
         (degreeFourBinarySourceIntersectionEquiv block P N).symm.surjective)
@@ -181,7 +181,7 @@ private theorem additive_surjective_of_multiplicative_surjective
   obtain ⟨v, hv⟩ := hf (Multiplicative.ofAdd w)
   refine ⟨v.toAdd, ?_⟩
   apply Multiplicative.ofAdd.injective
-  simpa only [ofAdd_toAdd] using hv
+  simpa only [ofAdd_toAdd] using! hv
 
 /-- The original quotient map sees every vector in the selected socle
 intersection. -/
@@ -252,7 +252,7 @@ theorem degreeFourBinaryTargetIntersectionEquiv_action
           (degreeFourBinaryTargetIntersectionEquiv block P N y).toAdd) := by
   simpa only [degreeFourBinaryTargetIntersectionEquiv,
     degreeFourBinarySocleTopMap, MonoidHom.coe_comp,
-    Function.comp_apply] using
+    Function.comp_apply] using!
     elementaryIntersectionMulEquiv_equivariant
       (DegreeFourBinarySocle block P N)
       (DegreeFourBinarySocleChart block P N)
@@ -286,7 +286,7 @@ theorem degreeFourBinaryTranslationSectionMulHom_equivariant
       ((DegreeFourBinarySourceSectionInflated block P N).toRepresentation
         g v.toAdd)) = MulAut.conjNormal g x := by
     have h := congrArg sourceEquiv.symm hsource
-    simpa only [sourceEquiv.symm_apply_apply] using h
+    simpa only [sourceEquiv.symm_apply_apply] using! h
   have htarget : targetEquiv
       (MulAut.conjNormal (QuotientGroup.mk' N.1 g)
         (degreeFourBinaryTranslationIntersectionHom block P N x)) =

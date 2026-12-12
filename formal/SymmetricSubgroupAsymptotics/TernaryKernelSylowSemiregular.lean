@@ -118,7 +118,7 @@ theorem binaryPrefixOrbitInput_of_semiregular_twentyFour
   intro a x hax
   by_contra ha
   have ha3 : (a : G) ^ 3 = 1 := by
-    have h : a ^ 3 = 1 := by simpa only [hP] using (pow_card_eq_one' (x := a))
+    have h : a ^ 3 = 1 := by simpa only [hP] using! (pow_card_eq_one' (x := a))
     exact congrArg Subtype.val h
   exact hfree (a : G) ha3 (fun h ↦ ha (Subtype.ext h)) x hax
 
@@ -138,7 +138,7 @@ theorem semiregular_of_binary_kernel_top
     have ha : a ^ 3 = 1 := Subtype.ext hg
     have haone : a = 1 := by
       apply (hker.powEquiv (by decide : Nat.Coprime 2 3)).injective
-      simpa only [IsPGroup.powEquiv_apply, one_pow] using ha
+      simpa only [IsPGroup.powEquiv_apply, one_pow] using! ha
     exact hgne (congrArg Subtype.val haone)
   apply hfree (tau g) (by rw [← map_pow, hg, map_one]) ht (pointMap x)
   rw [← hequiv, hgx]
@@ -159,7 +159,7 @@ theorem binaryPrefixOrbitInput_of_binary_kernel_top
     Nonempty (DegreeTwoPairRelativeKernelOrbitInput Q
       (degreeTwoPairRelativeProfile 1 0 0 4)) := by
   have hthreeG : 3 ∣ Nat.card G :=
-    hthree.trans (Subgroup.card_dvd_of_surjective tau htau)
+    hthree.trans (Subgroup.card_dvd_of_surjective (f := tau) htau)
   obtain ⟨k, hk⟩ := hker.exists_card_eq
   have hnineG : ¬ 9 ∣ Nat.card G := by
     intro h

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegerPairingReflectionDescent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegerPairingReflectionDescent
+
+@[expose] public section
 
 /-! Explicit finite simple-reflection words carry nonnegative norm-four
 or norm-six integer vectors to mixed signs. Strong height descent supplies

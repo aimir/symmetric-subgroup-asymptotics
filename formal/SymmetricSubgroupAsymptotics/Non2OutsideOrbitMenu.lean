@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2OutsideOrbitPhysical
+module
+
+public import SymmetricSubgroupAsymptotics.Non2OutsideOrbitPhysical
+
+@[expose] public section
 
 /-!
 # Finite physical menu for the complete outside-orbit frontier
@@ -10,6 +14,7 @@ family attached to its label retains the whole subgroup and complement.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

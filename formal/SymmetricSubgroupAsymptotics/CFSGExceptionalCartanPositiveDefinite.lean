@@ -1,9 +1,13 @@
-import Mathlib.Data.Matrix.Cartan
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! Actual positive definiteness for the pinned E₆/E₇/E₈ Cartan tables.
 A single explicit rational Gram factor handles all three; no finite-type
@@ -29,7 +33,7 @@ namespace SymmetricSubgroupAsymptotics.CFSGExceptionalCartanPositiveDefinite
   rw [Matrix.conjTranspose_eq_transpose_of_trivial]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    norm_num [rootColumns,rootRows,CartanMatrix.E₈,Matrix.mul_apply,Fin.sum_univ_succ]
+    norm_num [rootColumns,rootRows,CartanMatrix.E₈,CartanMatrix.E,Matrix.mul_apply,Fin.sum_univ_succ]
 
  theorem rootColumns_kernel_zero (x : Fin 8→ℚ) (hx : rootColumns*ᵥx=0) : x=0 := by
   have h0 := congrFun hx (0:Fin 8)
@@ -86,8 +90,8 @@ namespace SymmetricSubgroupAsymptotics.CFSGExceptionalCartanPositiveDefinite
     rw [he]
     exact hpos
 
- private def firstSeven (i : Fin 7) : Fin 8 := ⟨i.val,by omega⟩
- private def firstSix (i : Fin 6) : Fin 8 := ⟨i.val,by omega⟩
+ def firstSeven (i : Fin 7) : Fin 8 := ⟨i.val,by omega⟩
+ def firstSix (i : Fin 6) : Fin 8 := ⟨i.val,by omega⟩
 
  private theorem firstSeven_injective : Function.Injective firstSeven := by
   intro i j h
@@ -100,13 +104,13 @@ namespace SymmetricSubgroupAsymptotics.CFSGExceptionalCartanPositiveDefinite
     ((Int.castRingHom ℚ).mapMatrix CartanMatrix.E₈).submatrix firstSeven firstSeven := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    norm_num [firstSeven,CartanMatrix.E₇,CartanMatrix.E₈]
+    norm_num [firstSeven,CartanMatrix.E₇,CartanMatrix.E₈,CartanMatrix.E]
 
  theorem E6_is_principal : (Int.castRingHom ℚ).mapMatrix CartanMatrix.E₆=
     ((Int.castRingHom ℚ).mapMatrix CartanMatrix.E₈).submatrix firstSix firstSix := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    norm_num [firstSix,CartanMatrix.E₆,CartanMatrix.E₈]
+    norm_num [firstSix,CartanMatrix.E₆,CartanMatrix.E₈,CartanMatrix.E]
 
  theorem E7_positive_definite : ((Int.castRingHom ℚ).mapMatrix CartanMatrix.E₇).PosDef := by
   rw [E7_is_principal]

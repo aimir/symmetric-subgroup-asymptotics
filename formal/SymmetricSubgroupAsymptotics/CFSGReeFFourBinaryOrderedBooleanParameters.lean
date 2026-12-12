@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedRootWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedRootWords
+
+@[expose] public section
 
 /-! The already proved eight-block cover has exactly twelve Boolean
 parameters. Only scalar two-value and four-value encodings are checked here; this
 is actual original-group coverage and uses no matrix faithfulness. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedBooleanParameters
@@ -12,8 +17,8 @@ open CFSGReeFFourFixedModelEquivalence CFSGReeFFourFieldParameters
 open CFSGReeFFourFixedPositiveFamilies CFSGReeFFourInversionPeelingWords
 open CFSGOpposedPeelingOrderedParameters CFSGFFourNormPrimeFieldWords
 
-private def lowBit (n : ℕ) : Bool := decide (n%2=1)
-private def highBit (n : ℕ) : Bool := decide (2≤n)
+def lowBit (n : ℕ) : Bool := decide (n%2=1)
+def highBit (n : ℕ) : Bool := decide (2≤n)
 
 private theorem four_encoding (a : Fin 4) :
     (lowBit a.val).toNat+2*(highBit a.val).toNat=a.val := by

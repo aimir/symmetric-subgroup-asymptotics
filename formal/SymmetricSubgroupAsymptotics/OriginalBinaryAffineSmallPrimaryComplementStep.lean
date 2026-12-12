@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineSmallZeroMatchingStep
-import SymmetricSubgroupAsymptotics.SmallPrimaryLargeComplementAllCeiling
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineSmallZeroMatchingStep
+public import SymmetricSubgroupAsymptotics.SmallPrimaryLargeComplementAllCeiling
+
+@[expose] public section
 
 /-! An actual all-dimension small-primary complementary interval. Every
 coefficient is the literal SAME GL order, every divisor belongs to the
@@ -7,6 +11,7 @@ original block top, and the only inductive input is its genuine coarse
 ceiling. The residual export keeps actual complementary powers<=4
 explicit; no full Tracey theorem or action catalogue is claimed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineSmallPrimaryComplementStep
 open OriginalAffineBlockCharacteristicHead OriginalBinaryAffineExactChooseDivisorCost
@@ -65,7 +70,7 @@ theorem genRank_le_ceiling_of_large_complement (hp : P.p = 2)
   let C : ℝ := totalMultiplicity d
   let m : ℝ := matchingMultiplicity d q
   have ht : 2 ≤ t := by
-    simpa only [t,Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [t,Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have ht0 : t ≠ 0 := by omega
   have hqprime := Nat.prime_of_mem_primeFactors hq
   have hrprime := Nat.prime_of_mem_primeFactors hr
@@ -114,7 +119,7 @@ theorem genRank_le_ceiling_of_large_complement (hp : P.p = 2)
   have htopR : (MarkedC4.genRank block.Top : ℝ) ≤
       (traceyPermutationGeneratorCeiling t : ℝ) := by
     exact_mod_cast (show MarkedC4.genRank block.Top ≤ traceyPermutationGeneratorCeiling t by
-      simpa only [t,Fintype.card_eq_nat_card] using htop)
+      simpa only [t,Fintype.card_eq_nat_card] using! htop)
   change (MarkedC4.genRank block.Top : ℝ) ≤
     (⌈(t : ℝ)/Real.sqrt (Real.logb 2 (t : ℝ))⌉₊ : ℝ) at htopR
   have hreal := SmallPrimaryLargeComplementAllCeiling.aggregate_le q a v d t hqprime hd1
@@ -123,7 +128,7 @@ theorem genRank_le_ceiling_of_large_complement (hp : P.p = 2)
   have hn : n = 2^d*t := by
     calc
       n = Nat.card block.Fibre*Nat.card block.Points := by
-        simpa only [Nat.card_fin] using block.degree_product.symm
+        simpa only [Nat.card_fin] using! block.degree_product.symm
       _ = 2^d*t := by
         rw [fibre_card_eq_prime_pow_dimension J block P,hp]
         simp only [d,t,Fintype.card_eq_nat_card]
@@ -169,7 +174,7 @@ theorem genRank_le_ceiling_or_small_complement (hp : P.p = 2) (i : block.Points)
       rcases hchoice with hv1 | ⟨r,hr,hrq,hvshape⟩
       · omega
       · exact Or.inl (genRank_le_ceiling_of_large_complement J block P hp i q r hq hr hrq
-          hmax hsmall (by simpa only [← hvshape] using hv5)
-          (by simpa only [← hvshape] using hpower) htop)
+          hmax hsmall (by simpa only [← hvshape] using! hv5)
+          (by simpa only [← hvshape] using! hpower) htop)
 
 end SymmetricSubgroupAsymptotics.OriginalBinaryAffineSmallPrimaryComplementStep

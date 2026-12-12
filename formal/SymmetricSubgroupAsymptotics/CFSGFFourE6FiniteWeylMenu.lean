@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6RootFrameCardinality
-import SymmetricSubgroupAsymptotics.CFSGFFourE6RelativeWeylFrameFaithful
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeWordEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6RootFrameCardinality
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6RelativeWeylFrameFaithful
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeWordEnvelope
+
+@[expose] public section
 
 /-! Actual folded E6 Weyl actions inject into orthogonal four-root frames.
 Successive frame fibres give at most 1152 actions. A representative word
 is chosen for each actual action, and equal-action matrix ratios remain
 in the enlarged simultaneous normalizer. No torus recognition is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

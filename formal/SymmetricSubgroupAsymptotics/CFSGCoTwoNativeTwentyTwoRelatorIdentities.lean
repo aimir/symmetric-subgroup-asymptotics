@@ -12,6 +12,7 @@ import Mathlib.Tactic.FinCases
 
 /-! Actual GL22 pair, exact ten old relators; all data inherited from checked edges. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix BigOperators
@@ -25,8 +26,8 @@ private abbrev B := CFSGCoTwoNativeTwentyTwoBaseCaches.matrixB
 def unitA : Image where
   val := A
   inv := A
-  val_inv := by simpa only [pow_two] using CFSGCoTwoNativeTwentyTwoPowerPilot.wholeA_square
-  inv_val := by simpa only [pow_two] using CFSGCoTwoNativeTwentyTwoPowerPilot.wholeA_square
+  val_inv := by simpa only [pow_two] using! CFSGCoTwoNativeTwentyTwoPowerPilot.wholeA_square
+  inv_val := by simpa only [pow_two] using! CFSGCoTwoNativeTwentyTwoPowerPilot.wholeA_square
 
 def unitB : Image where
   val := B
@@ -416,7 +417,7 @@ private theorem value_Wp05 : (u_Wp05 : M)=CFSGCoTwoNativeTwentyTwoProducts07.mat
 
 theorem unitA_square : unitA^2=1 := by
   have h : unitA^2=u_A2 := by
-    simpa only [pow_two] using (show unitA*unitA=u_A2 from rfl)
+    simpa only [pow_two] using! (show unitA*unitA=u_A2 from rfl)
   exact h.trans one_A2
 
 theorem unitB_fifth : unitB^5=1 := by
@@ -425,7 +426,7 @@ theorem unitB_fifth : unitB^5=1 := by
   exact CFSGCoTwoNativeTwentyTwoPowerPilot.wholeB_fifth
 
 private theorem b1_word : unitB^1=u_B := by
-  simpa only [pow_one] using (show unitB=u_B from rfl)
+  simpa only [pow_one] using! (show unitB=u_B from rfl)
 
 private theorem b2_word : unitB^2=u_B2 := by
   calc
@@ -452,11 +453,11 @@ private theorem b5_word : unitB^5=u_B5 := by
     _=u_B5 := rfl
 
 private theorem r3_word : CFSGCoTwoPositiveRelatorWords.r3 unitA unitB=u_R03p01 := by
-  simpa only [CFSGCoTwoPositiveRelatorWords.r3,b2_word,b3_word,b4_word] using
+  simpa only [CFSGCoTwoPositiveRelatorWords.r3,b2_word,b3_word,b4_word] using!
     (show unitA*u_B2=u_R03p01 from rfl)
 
 private theorem r3e1_word : (CFSGCoTwoPositiveRelatorWords.r3 unitA unitB)^1=u_R03p01 := by
-  simpa only [pow_one] using r3_word
+  simpa only [pow_one] using! r3_word
 
 private theorem r3e2_word : (CFSGCoTwoPositiveRelatorWords.r3 unitA unitB)^2=u_R03e02 := by
   calc
@@ -483,11 +484,11 @@ private theorem r3e9_word : (CFSGCoTwoPositiveRelatorWords.r3 unitA unitB)^9=u_R
     _=u_R03e09 := rfl
 
 private theorem r4_word : CFSGCoTwoPositiveRelatorWords.r4 unitA unitB=u_R04p03 := by
-  simpa only [CFSGCoTwoPositiveRelatorWords.r4,b2_word,b3_word,b4_word] using
+  simpa only [CFSGCoTwoPositiveRelatorWords.r4,b2_word,b3_word,b4_word] using!
     (show unitA*u_B4*unitA*unitB=u_R04p03 from rfl)
 
 private theorem r4e1_word : (CFSGCoTwoPositiveRelatorWords.r4 unitA unitB)^1=u_R04p03 := by
-  simpa only [pow_one] using r4_word
+  simpa only [pow_one] using! r4_word
 
 private theorem r4e2_word : (CFSGCoTwoPositiveRelatorWords.r4 unitA unitB)^2=u_R04e02 := by
   calc
@@ -502,11 +503,11 @@ private theorem r4e4_word : (CFSGCoTwoPositiveRelatorWords.r4 unitA unitB)^4=u_R
     _=u_R04e04 := rfl
 
 private theorem r5_word : CFSGCoTwoPositiveRelatorWords.r5 unitA unitB=u_R05p03 := by
-  simpa only [CFSGCoTwoPositiveRelatorWords.r5,b2_word,b3_word,b4_word] using
+  simpa only [CFSGCoTwoPositiveRelatorWords.r5,b2_word,b3_word,b4_word] using!
     (show unitA*u_B3*unitA*u_B2=u_R05p03 from rfl)
 
 private theorem r5e1_word : (CFSGCoTwoPositiveRelatorWords.r5 unitA unitB)^1=u_R05p03 := by
-  simpa only [pow_one] using r5_word
+  simpa only [pow_one] using! r5_word
 
 private theorem r5e2_word : (CFSGCoTwoPositiveRelatorWords.r5 unitA unitB)^2=u_R05e02 := by
   calc
@@ -521,11 +522,11 @@ private theorem r5e4_word : (CFSGCoTwoPositiveRelatorWords.r5 unitA unitB)^4=u_R
     _=u_R05e04 := rfl
 
 private theorem r6_word : CFSGCoTwoPositiveRelatorWords.r6 unitA unitB=u_R06p07 := by
-  simpa only [CFSGCoTwoPositiveRelatorWords.r6,b2_word,b3_word,b4_word] using
+  simpa only [CFSGCoTwoPositiveRelatorWords.r6,b2_word,b3_word,b4_word] using!
     (show unitA*u_B4*unitA*u_B4*unitA*unitB*unitA*unitB=u_R06p07 from rfl)
 
 private theorem r6e1_word : (CFSGCoTwoPositiveRelatorWords.r6 unitA unitB)^1=u_R06p07 := by
-  simpa only [pow_one] using r6_word
+  simpa only [pow_one] using! r6_word
 
 private theorem r6e2_word : (CFSGCoTwoPositiveRelatorWords.r6 unitA unitB)^2=u_R06e02 := by
   calc
@@ -540,11 +541,11 @@ private theorem r6e3_word : (CFSGCoTwoPositiveRelatorWords.r6 unitA unitB)^3=u_R
     _=u_R06e03 := rfl
 
 private theorem r7_word : CFSGCoTwoPositiveRelatorWords.r7 unitA unitB=u_R07p11 := by
-  simpa only [CFSGCoTwoPositiveRelatorWords.r7,b2_word,b3_word,b4_word] using
+  simpa only [CFSGCoTwoPositiveRelatorWords.r7,b2_word,b3_word,b4_word] using!
     (show unitA*u_B4*unitA*u_B3*unitA*u_B4*unitA*unitB*unitA*u_B2*unitA*unitB=u_R07p11 from rfl)
 
 private theorem r7e1_word : (CFSGCoTwoPositiveRelatorWords.r7 unitA unitB)^1=u_R07p11 := by
-  simpa only [pow_one] using r7_word
+  simpa only [pow_one] using! r7_word
 
 private theorem r7e2_word : (CFSGCoTwoPositiveRelatorWords.r7 unitA unitB)^2=u_R07e02 := by
   calc
@@ -553,11 +554,11 @@ private theorem r7e2_word : (CFSGCoTwoPositiveRelatorWords.r7 unitA unitB)^2=u_R
     _=u_R07e02 := rfl
 
 private theorem r8_word : CFSGCoTwoPositiveRelatorWords.r8 unitA unitB=u_R08p07 := by
-  simpa only [CFSGCoTwoPositiveRelatorWords.r8,b2_word,b3_word,b4_word] using
+  simpa only [CFSGCoTwoPositiveRelatorWords.r8,b2_word,b3_word,b4_word] using!
     (show unitA*u_B2*unitA*u_B4*unitA*unitB*unitA*u_B3=u_R08p07 from rfl)
 
 private theorem r8e1_word : (CFSGCoTwoPositiveRelatorWords.r8 unitA unitB)^1=u_R08p07 := by
-  simpa only [pow_one] using r8_word
+  simpa only [pow_one] using! r8_word
 
 private theorem r8e2_word : (CFSGCoTwoPositiveRelatorWords.r8 unitA unitB)^2=u_R08e02 := by
   calc
@@ -572,11 +573,11 @@ private theorem r8e3_word : (CFSGCoTwoPositiveRelatorWords.r8 unitA unitB)^3=u_R
     _=u_R08e03 := rfl
 
 private theorem r9_word : CFSGCoTwoPositiveRelatorWords.r9 unitA unitB=u_R09p11 := by
-  simpa only [CFSGCoTwoPositiveRelatorWords.r9,b2_word,b3_word,b4_word] using
+  simpa only [CFSGCoTwoPositiveRelatorWords.r9,b2_word,b3_word,b4_word] using!
     (show unitA*u_B2*unitA*u_B4*unitA*u_B2*unitA*u_B3*unitA*unitB*unitA*u_B3=u_R09p11 from rfl)
 
 private theorem r9e1_word : (CFSGCoTwoPositiveRelatorWords.r9 unitA unitB)^1=u_R09p11 := by
-  simpa only [pow_one] using r9_word
+  simpa only [pow_one] using! r9_word
 
 private theorem r9e2_word : (CFSGCoTwoPositiveRelatorWords.r9 unitA unitB)^2=u_R09e02 := by
   calc
@@ -585,11 +586,11 @@ private theorem r9e2_word : (CFSGCoTwoPositiveRelatorWords.r9 unitA unitB)^2=u_R
     _=u_R09e02 := rfl
 
 private theorem r10_word : CFSGCoTwoPositiveRelatorWords.r10 unitA unitB=u_R10p07 := by
-  simpa only [CFSGCoTwoPositiveRelatorWords.r10,b2_word,b3_word,b4_word] using
+  simpa only [CFSGCoTwoPositiveRelatorWords.r10,b2_word,b3_word,b4_word] using!
     (show unitA*unitB*unitA*u_B2*unitA*u_B4*unitA*u_B3=u_R10p07 from rfl)
 
 private theorem r10e1_word : (CFSGCoTwoPositiveRelatorWords.r10 unitA unitB)^1=u_R10p07 := by
-  simpa only [pow_one] using r10_word
+  simpa only [pow_one] using! r10_word
 
 private theorem r10e2_word : (CFSGCoTwoPositiveRelatorWords.r10 unitA unitB)^2=u_R10e02 := by
   calc
@@ -628,7 +629,7 @@ theorem relatorPacket : RelatorPacket unitA unitB :=
     (r10e7_word.trans one_R10e07)
 
 private theorem w_word : positiveWord unitA unitB=u_Wp05 := by
-  simpa only [positiveWord,b2_word,b3_word] using
+  simpa only [positiveWord,b2_word,b3_word] using!
     (show unitA*u_B3*unitA*unitB*unitA*u_B2=u_Wp05 from rfl)
 
 theorem selectedWord_value : ((positiveWord unitA unitB : Image) : M)=CFSGCoTwoNativeTwentyTwoCaches13.Wp05_data.matrix 2 :=

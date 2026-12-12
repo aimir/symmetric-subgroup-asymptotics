@@ -1,13 +1,18 @@
-import Mathlib.LinearAlgebra.Dimension.RankNullity
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Projectivization.Cardinality
-import Mathlib.Algebra.Module.Submodule.Equiv
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.LinearAlgebra.Dimension.RankNullity
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Projectivization.Cardinality
+public import Mathlib.Algebra.Module.Submodule.Equiv
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! A two-plane meeting disjoint P,Q in points is determined by those
 SAME two intersections. Over a finite field, the number of such planes
 is at most (q+1)^2 when P,Q themselves have dimension two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped LinearAlgebra.Projectivization
 namespace SymmetricSubgroupAsymptotics.CFSGTwoPlaneIntersectionCoordinates
@@ -53,7 +58,7 @@ theorem coordinates_injective (P Q : Submodule K V) (hPQ : Disjoint P Q) :
     congrArg (fun z : PointInside P × PointInside Q => z.2.val) he
   have hp := congrArg (fun L : Submodule K P => L.map P.subtype) hP
   have hq := congrArg (fun L : Submodule K Q => L.map Q.subtype) hQ
-  dsimp only at hp hq
+  dsimp -failIfUnchanged only at hp hq
   rw [Submodule.map_comap_subtype, Submodule.map_comap_subtype] at hp hq
   apply Subtype.ext
   calc
@@ -81,6 +86,6 @@ theorem crossing_card_le [Finite K] [Finite V] (P Q : Submodule K V)
   letI : Finite (PointInside Q) := Finite.of_equiv (ℙ K Q) (Projectivization.equivSubmodule K Q)
   have hb := Nat.card_le_card_of_injective (coordinates P Q) (coordinates_injective P Q hPQ)
   rw [Nat.card_prod, pointInside_card P hP, pointInside_card Q hQ] at hb
-  simpa only [pow_two] using hb
+  simpa only [pow_two] using! hb
 
 end SymmetricSubgroupAsymptotics.CFSGTwoPlaneIntersectionCoordinates

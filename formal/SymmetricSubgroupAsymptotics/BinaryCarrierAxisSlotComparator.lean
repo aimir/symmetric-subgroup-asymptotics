@@ -15,6 +15,7 @@ maximum over carrier routes is taken.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -84,7 +85,7 @@ theorem epi_card_le_completeQuotientWeight
       (S.slot.carrier ⧸ M.1)) ≤
       completeQuotientCount (R := S.slot.carrier) J := by
     unfold completeQuotientCount
-    exact Finset.single_le_sum
+    convert Finset.single_le_sum
       (fun K _ ↦ Nat.zero_le
         (Nat.card (GroupEpimorphism J (S.slot.carrier ⧸ K.1))))
       (Finset.mem_univ M)

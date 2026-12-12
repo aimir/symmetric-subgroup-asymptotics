@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CFSGPrimitiveAffineChiefWeightTailNumerics
 /-! The actual affine three-tenths chief-weight tail, retaining every
 original chief series and the actual full-affine order divisor. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineProfile
 open CFSGPrimitiveTernaryTailNumerics CFSGPrimitiveAffineChiefWeightTailNumerics
@@ -18,7 +21,7 @@ theorem chiefThreeWeight_threeTenths_tail (P : PrimitiveAffineProfile G X)
   by_cases hs : Nat.card X < 1024
   · obtain ⟨p,d,hp',hd,he,hdiv,hne⟩ := P.exists_prime_dimension_order_divisor hp
     by_cases hd1 : d=1
-    · have hprime : (Nat.card X).Prime := by simpa only [he,hd1,pow_one] using hp'
+    · have hprime : (Nat.card X).Prime := by simpa only [he,hd1,pow_one] using! hp'
       have hh := P.chiefThreeWeight_strict_prime_tail hp hprime (by omega) c
       omega
     · have hv := (Nat.factorization_le_iff_dvd Nat.card_pos.ne' hne).2 hdiv 3

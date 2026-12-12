@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleModelPairOrdinaryTail
-import SymmetricSubgroupAsymptotics.CFSGSuzukiTwoGeneration
-import SymmetricSubgroupAsymptotics.CFSGSuzukiOuterBound
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleModelPairOrdinaryTail
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiTwoGeneration
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiOuterBound
+
+@[expose] public section
 
 /-! The whole original Suzuki family in the one-factor ordinary tail.
 Its displayed pair and sharp outer/index bound are both proved in the
 same pinned matrix model. No generation or permutation callback is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleSuzukiOneFactorOrdinaryTail
 open PrimitiveSocleRawStructure

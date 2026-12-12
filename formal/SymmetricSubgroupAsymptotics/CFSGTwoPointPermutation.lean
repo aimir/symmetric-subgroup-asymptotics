@@ -1,4 +1,8 @@
-import Mathlib.GroupTheory.Perm.Basic
+module
+
+public import Mathlib.GroupTheory.Perm.Basic
+
+@[expose] public section
 
 /-! A literal two-transposition extension of any bijection on two
 specified distinct points. -/

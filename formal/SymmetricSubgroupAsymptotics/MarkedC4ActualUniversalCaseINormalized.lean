@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualSingleGlobalHallPolynomial
 /-! Universal actual Case-I endpoint with ONE global P(r). Its remaining
 cost is independent of the marking rank; no recurrence multiplies P again. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualUniversalCaseINormalized

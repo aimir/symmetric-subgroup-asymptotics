@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFixedParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFixedParameters
+
+@[expose] public section
 
 /-! Exact fixedness inside the bounded four-coordinate middle cell.
 This classifies that actual cell only, and supplies no whole-U cover. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFixedClassification

@@ -7,6 +7,9 @@ The two abelian-quotient fields and the nilpotent class-number field in
 the original four-field internal API are supplied by proved theorems. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 
 namespace SymmetricSubgroupAsymptotics
 

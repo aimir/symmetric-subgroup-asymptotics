@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawChart
-import Mathlib.Order.Preorder.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawChart
+public import Mathlib.Order.Preorder.Finite
+
+@[expose] public section
 
 /-! A one-factor FULL socle is contained in every nontrivial ambient
 normal subgroup. This deduction is deliberately absent from the raw input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure

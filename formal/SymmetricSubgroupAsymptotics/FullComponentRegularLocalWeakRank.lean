@@ -6,6 +6,7 @@ set times the original block set. Local chief quotients need not retain
 the original local permutation action. Their actual regular action is
 faithful, and has degree |D|*|I|. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FullComponentRegularLocalWeakRank
 open PermutationalWreathProduct WeakTransitiveDegreeInduction
@@ -58,7 +59,7 @@ theorem rank_le_of_uniform [Finite H] [Finite D] [Finite I] [Nonempty I]
     exact hbudget n hn J hJ
   have h := rank_of_faithful_transitive_action C (Nat.card (D × I)+1) hbelow
     H (D × I) hdegree (Nat.lt_succ_self _)
-  simpa only [Nat.card_prod] using h
+  simpa only [Nat.card_prod] using! h
 
 theorem exists_uniform_regular_rank (hCFSG : CFSG.CFSGClassification) :
     ∃ C : ℝ,1≤C ∧ ∀ (H D Q I : Type) [Group H] [Finite H] [Group D] [Finite D]

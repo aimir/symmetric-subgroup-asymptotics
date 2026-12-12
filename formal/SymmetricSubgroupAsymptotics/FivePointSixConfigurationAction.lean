@@ -9,6 +9,7 @@ No identification with PGL2(5), group census, or group-order calculation
 is needed for the resulting surjective complement maps. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -95,7 +96,7 @@ theorem symmetric_generators : Subgroup.closure ({a, second13} : Set Source) = �
   have hs : second13 ∈ H := Subgroup.subset_closure (by simp)
   have ht : t ∈ H := by
     have hword := H.mul_mem (H.mul_mem (H.inv_mem (H.pow_mem ha 2)) hs) (H.pow_mem ha 2)
-    simpa [second13, mul_assoc] using hword
+    simpa [second13, mul_assoc] using! hword
   apply top_unique
   rw [← PrimitiveAffineDegreeTwoPrimitiveSixteenRows18And19Complements.symmetric_generators]
   apply (Subgroup.closure_le _).mpr
@@ -129,7 +130,7 @@ theorem alternating_generators :
   have hs : second15 ∈ H := Subgroup.subset_closure (by simp)
   have hu : commutator ∈ H := by
     have hword := H.mul_mem (H.mul_mem (H.inv_mem (H.pow_mem ha 3)) hs) (H.pow_mem ha 3)
-    simpa [second15, mul_assoc] using hword
+    simpa [second15, mul_assoc] using! hword
   apply le_antisymm
   · apply (Subgroup.closure_le _).mpr
     intro p hp

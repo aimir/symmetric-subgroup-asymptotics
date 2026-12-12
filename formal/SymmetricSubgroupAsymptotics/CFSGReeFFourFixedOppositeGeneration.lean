@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleWeylUnipotentGeneration
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleTorusInversion
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleTorusSquareReduction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleWeylUnipotentGeneration
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleTorusInversion
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleTorusSquareReduction
+
+@[expose] public section
 
 /-! Whole generation of the literal exceptional-fixed original F4 group
 by its actual opposite unipotent subgroups, including field order two.
 This does not identify that fixed group with its derived subgroup and
 does not assert generation of the original derived-center quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourFixedOppositeGeneration

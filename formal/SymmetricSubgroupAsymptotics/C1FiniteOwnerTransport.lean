@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.C1FiniteOwnerWitness
-import SymmetricSubgroupAsymptotics.C1TernaryPrimeBaseOwner
-import SymmetricSubgroupAsymptotics.C1BinaryNineTopOwner
+module
+
+public import SymmetricSubgroupAsymptotics.C1FiniteOwnerWitness
+public import SymmetricSubgroupAsymptotics.C1TernaryPrimeBaseOwner
+public import SymmetricSubgroupAsymptotics.C1BinaryNineTopOwner
+
+@[expose] public section
 
 /-!
 # Transport of the bounded c=1 owners
@@ -15,6 +19,7 @@ the actual top kernel and its equivariant coordinates.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -43,12 +48,12 @@ variable (W : C1TernaryPrimeBaseOwnerWitness G) (e : G ≃* H)
 /-- The transported natural-A4 top.  Its kernel is identified below with the
 literal original kernel, rather than replaced by an abstract isomorphic
 ternary group. -/
-private def mappedTop : H →* A4 :=
+def mappedTop : H →* A4 :=
   W.top.comp e.symm.toMonoidHom
 
 /-- Pull the kernel of the transported top back to the actual original top
 kernel. -/
-private def mappedKernel : (W.mappedTop e).ker →* W.top.ker where
+def mappedKernel : (W.mappedTop e).ker →* W.top.ker where
   toFun k := ⟨e.symm k, by
     change W.top (e.symm k) = 1
     exact k.2⟩
@@ -59,7 +64,7 @@ private def mappedKernel : (W.mappedTop e).ker →* W.top.ker where
     apply Subtype.ext
     exact e.symm.map_mul x y
 
-private theorem mappedKernel_injective :
+theorem mappedKernel_injective :
     Function.Injective (W.mappedKernel e) := by
   intro x y hxy
   apply Subtype.ext
@@ -104,17 +109,17 @@ variable {G₀ H₀ Ω Ξ : Type} [Group G₀] [Group H₀]
     [MulAction G₀ Ω] [MulAction H₀ Ξ]
     (W : C1BinaryNineTopOwnerWitness G₀ Ω) (e : G₀ ≃* H₀)
 
-private abbrev mappedBase : Subgroup H₀ := W.base.map e.toMonoidHom
+abbrev mappedBase : Subgroup H₀ := W.base.map e.toMonoidHom
 
-private instance mappedBase_normal : (W.mappedBase e).Normal :=
+local instance mappedBase_normal : (W.mappedBase e).Normal :=
   W.base_normal.map e.toMonoidHom e.surjective
 
-private instance mappedBase_finite : Finite (W.mappedBase e) :=
+local instance mappedBase_finite : Finite (W.mappedBase e) :=
   Finite.of_equiv W.base (e.subgroupMap W.base).toEquiv
 
 /-- The equivalence of whole quotients induced by the ambient group
 equivalence.  This retains the literal image of the original binary base. -/
-private def mappedQuotientEquiv :
+def mappedQuotientEquiv :
     (G₀ ⧸ W.base) ≃* (H₀ ⧸ W.mappedBase e) :=
   QuotientGroup.congr W.base (W.mappedBase e) e rfl
 
@@ -210,8 +215,8 @@ namespace C1CyclicBinaryModuleOwnerWitness
 
 variable (W : C1CyclicBinaryModuleOwnerWitness G) (e : G ≃* H)
 
-private abbrev mappedBase : Subgroup H := W.base.map e.toMonoidHom
-private abbrev mappedComplement : Subgroup H := W.complement.map e.toMonoidHom
+abbrev mappedBase : Subgroup H := W.base.map e.toMonoidHom
+abbrev mappedComplement : Subgroup H := W.complement.map e.toMonoidHom
 
 private theorem map_normalConjugate (v : W.base) (g : G) :
     e.subgroupMap W.base (normalConjugate W.base W.base_normal v g) =
@@ -249,7 +254,6 @@ private theorem map_conjugate_prod (l : List W.complement) :
               (l.map fun d : W.complement =>
                 normalConjugate W.base W.base_normal W.vector (d : G)).prod)
       rw [← W.map_normalConjugate e W.vector (c : G), ih, map_mul]
-      rfl
 
 /-- A cyclic elementary binary base with its actual elementary ternary
 complement transports across an ambient equivalence.  The proof explicitly

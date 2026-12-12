@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPenultimateWeyl
-import SymmetricSubgroupAsymptotics.CyclicFourInvolutionIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPenultimateWeyl
+public import SymmetricSubgroupAsymptotics.CyclicFourInvolutionIntersection
+
+@[expose] public section
 
 /-! The SAME actual inner length-seven element normalizes the ambient
 middle C4, hence fixes y². This identifies the actual opposed square.
 No arbitrary automorphism of Tits is applied to y or the ambient C4. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryMiddleSquareOpposition
@@ -24,8 +29,8 @@ private theorem opposed_conjugate {G : Type*} [Group G] (a b x : G)
   have hi : a⁻¹=a := inv_eq_of_mul_eq_one_right ((pow_two a).symm.trans ha)
   have hh := congrArg (fun z : G => a⁻¹*z*a) he
   have hh' : b*x*b⁻¹=a⁻¹*x*a := by
-    simpa only [mul_inv_rev,mul_assoc,inv_mul_cancel,inv_mul_cancel_left,mul_one,one_mul] using hh
-  simpa only [hi] using hh'.symm
+    simpa only [mul_inv_rev,mul_assoc,inv_mul_cancel,inv_mul_cancel_left,mul_one,one_mul] using! hh
+  simpa only [hi] using! hh'.symm
 
 theorem binary_penultimate_normalizes_middle :
     shortModelWord 0 (13 : Fin 16)∈

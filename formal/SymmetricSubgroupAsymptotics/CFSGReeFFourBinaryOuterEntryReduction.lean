@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySeedOuterMatrix
-import SymmetricSubgroupAsymptotics.CFSGFFourNormSparseWordMatrix
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySeedOuterMatrix
+public import SymmetricSubgroupAsymptotics.CFSGFFourNormSparseWordMatrix
+
+@[expose] public section
 
 /-! The selected commutator entry is one literal entry of the arbitrary
 other matrix. This uses the checked outer two-root matrix, and does not
 assert any unproved formula for the ordered twelve-bit chart. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOuterEntryReduction
 open CFSGReeFFourBinarySeedOuterMatrix

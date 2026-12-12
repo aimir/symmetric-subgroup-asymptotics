@@ -7,6 +7,7 @@ and the ordinary Aschbacher--Guralnick soluble-generation theorem.
 Every hypothesis is named ordinary literature; no project reduction
 constructor or marked-moment proposition is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualGlobalMarkedMoment
 open RDTOriginalWordStructure RDTNormalFInterface OrdinaryNilpotentGeneration

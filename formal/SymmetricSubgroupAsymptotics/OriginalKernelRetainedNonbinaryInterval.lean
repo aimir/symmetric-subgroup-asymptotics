@@ -6,6 +6,8 @@ axis below the retained odd preimage has a NONBINARY residual linear top.
 This leaves all binary quotients to the single retained comparator. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.OriginalKernelModuleChart
@@ -24,7 +26,7 @@ theorem retained_linear_nonbinary (hpi : Function.Surjective pi)
     apply (hbinary.powEquiv (by decide : Nat.Coprime 2 3)).injective
     have ho : (o : B)^3=1 := congrArg (fun z : O => (z : B)) (hcubic o)
     have hc := congrArg (sectionTop pi N hpi) ho
-    simpa only [IsPGroup.powEquiv_apply,map_pow,map_one,one_pow] using hc
+    simpa only [IsPGroup.powEquiv_apply,map_pow,map_one,one_pow] using! hc
   have hsectionzero (v : E.sectionModule pi A N) : v=0 := by
     apply E.sectionFixedFreeOnOdd pi A N hpi O hfixed v
     intro o

@@ -13,6 +13,7 @@ the product of three conjugate local flips. Row52 contains the exact
 row5 tuple with the rotation written as a product of two involutions. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

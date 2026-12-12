@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorPairOrdinaryTail
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorPairOrdinaryTail
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+
+@[expose] public section
 
 /-! A literal model isomorphism transports its displayed pair and its sharp
 outer/index theorem to the SAME original simple factor. Named-family
 consumers prove both facts internally; no global model callback is installed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleModelPairOrdinaryTail

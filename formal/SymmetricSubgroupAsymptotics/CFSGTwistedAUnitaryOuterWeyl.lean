@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralOpposite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralOpposite
+
+@[expose] public section
 
 /-! A genuine outer two-root Weyl word in the actual upper/opposite
 join sends the last axis to the first axis, with its exact parameter.

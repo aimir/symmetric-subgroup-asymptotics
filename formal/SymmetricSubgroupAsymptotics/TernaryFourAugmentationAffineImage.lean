@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.TernaryFourAugmentationRepresentation
-import SymmetricSubgroupAsymptotics.TernaryMonomialSemidirect
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryFourAugmentationRepresentation
+public import SymmetricSubgroupAsymptotics.TernaryMonomialSemidirect
+
+@[expose] public section
 
 /-! The faithful augmentation affine group on the original twelve points.
 The block labels use the centered four-triple chart. Every range statement
@@ -128,7 +132,7 @@ theorem translation_mem_of_irreducible
         translationPerm (Multiplicative.ofAdd w) * (blockPerm (blockMap R hR q))⁻¹ =
         translationPerm (Multiplicative.ofAdd (r w)) := by
       simpa only [map_mul,map_inv,action_inl,action_inr,
-        SemidirectProduct.right_inr,AffineModel.linAut_apply] using
+        SemidirectProduct.right_inr,AffineModel.linAut_apply] using!
         congrArg (action R hR)
           (AffineModel.conj_inl R (inr q) (Multiplicative.ofAdd w))
     change translationPerm (Multiplicative.ofAdd (r w)) ∈ H

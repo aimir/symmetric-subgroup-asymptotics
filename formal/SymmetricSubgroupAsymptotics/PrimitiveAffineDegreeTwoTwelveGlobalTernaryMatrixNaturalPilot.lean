@@ -7,6 +7,7 @@ All operators are explicit words in its original twelve-point generators.
 The resulting natural capacity one retains its historical natural capacity. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveGlobalTernaryMatrixNaturalPilot

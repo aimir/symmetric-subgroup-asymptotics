@@ -6,6 +6,7 @@ index. This is a numerical lemma only: no G2 pairing or index theorem
 is inferred from it. One quadratic-degree tail covers every q>=6;
 the prime field of order five is an exact scalar seed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.GTwoMiddlePairingClassNumerics
 
 theorem quadratic_index_budget (q : ℕ) (hq : 6 ≤ q) :
@@ -15,7 +16,7 @@ theorem quadratic_index_budget (q : ℕ) (hq : 6 ≤ q) :
     (by decide) (by decide +kernel) (by decide +kernel) (q^2) hq2
   calc
     q^60 = (q^2)^30 := by rw [←pow_mul]
-    _ ≤ 25^(q^2-1) := by simpa only [one_mul] using ht
+    _ ≤ 25^(q^2-1) := by simpa only [one_mul] using! ht
     _ = 5^(2*(q^2-1)) := by rw [show (25:ℕ)=5^2 by decide,←pow_mul]
     _ ≤ 5^(2*q^2-1) := Nat.pow_le_pow_right (by decide) (by omega)
 

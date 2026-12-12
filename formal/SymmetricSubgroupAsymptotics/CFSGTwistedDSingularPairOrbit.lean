@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDOrthogonalSecondNormalization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDOrthogonalSecondNormalization
+
+@[expose] public section
 
 /-! Every independent singular pair in the actual defining-fixed
 space is sent to the first positive pair by the SAME relative group.
 Independence is over the literal fixed field, rather than an ambient
 scalar-extension hypothesis. All characteristics are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

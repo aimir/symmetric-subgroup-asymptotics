@@ -12,6 +12,7 @@ the original literal closures, using forward bindings and reverse words.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
 noncomputable section
 open scoped Classical

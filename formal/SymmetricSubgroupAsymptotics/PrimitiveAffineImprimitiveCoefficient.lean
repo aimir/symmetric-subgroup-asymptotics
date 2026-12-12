@@ -13,6 +13,7 @@ block degree, without replacing the component by a catalogue action.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
 noncomputable section
 open scoped Classical
@@ -86,10 +87,10 @@ theorem affineComponentCoefficientExponent_le_widthCost
   let qS : ℝ := Real.sqrt (Real.logb 2 S)
   let qW : ℝ := Real.sqrt (Real.logb 2 X)
   let qH : ℝ := Real.sqrt (Real.logb 2 X / 2)
-  have hR2 : (2 : ℝ) ≤ R := by simpa [R] using (show (2 : ℝ) ≤ r by exact_mod_cast hr)
-  have hS2 : (2 : ℝ) ≤ S := by simpa [S] using (show (2 : ℝ) ≤ s by exact_mod_cast hs)
+  have hR2 : (2 : ℝ) ≤ R := by simpa [R] using! (show (2 : ℝ) ≤ r by exact_mod_cast hr)
+  have hS2 : (2 : ℝ) ≤ S := by simpa [S] using! (show (2 : ℝ) ≤ s by exact_mod_cast hs)
   have hXeq : X = R * S := by
-    simpa [X, R, S] using (show (w : ℝ) = (r : ℝ) * s by exact_mod_cast hw)
+    simpa [X, R, S] using! (show (w : ℝ) = (r : ℝ) * s by exact_mod_cast hw)
   have hX4 : (4 : ℝ) ≤ X := by nlinarith
   have hX0 : 0 ≤ X := by positivity
   have hM0 : 0 ≤ M := by positivity
@@ -110,18 +111,18 @@ theorem affineComponentCoefficientExponent_le_widthCost
     apply Real.one_le_sqrt.mpr
     have hlog := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
       (by norm_num : (0 : ℝ) < 2) hS2
-    simpa [qS, S, Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using hlog
+    simpa [qS, S, Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using! hlog
   have hqW1 : 1 ≤ qW := by
     apply Real.one_le_sqrt.mpr
     have hlog := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
       (by norm_num : (0 : ℝ) < 2) (show (2 : ℝ) ≤ X by linarith)
-    simpa [qW, X, Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using hlog
+    simpa [qW, X, Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using! hlog
   have hqHpos : 0 < qH := by
     apply Real.sqrt_pos.2
     exact div_pos (Real.logb_pos (by norm_num) (by linarith)) (by norm_num)
   have hg := traceyPermutationGeneratorCeiling_cast_le w (by omega)
   have hgX : (traceyPermutationGeneratorCeiling w : ℝ) ≤ X / qW + 1 := by
-    simpa [X, qW] using hg
+    simpa [X, qW] using! hg
   have hlogb0 : 0 ≤ Real.logb 2 (b + 1) :=
     Real.logb_nonneg (by norm_num) (by exact_mod_cast (show 1 ≤ b + 1 by omega))
   by_cases hsmall : S ≤ Real.sqrt X
@@ -221,10 +222,10 @@ theorem affineComponentCoefficientExponent_le_widthCost
     have hlog : Real.logb 2 X ≤ 2 * Real.logb 2 S := by
       have h := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
         (by linarith : (0 : ℝ) < X) hwSsq
-      simpa [Real.logb_pow] using h
+      simpa [Real.logb_pow] using! h
     have hqHS : qH ≤ qS := by
       apply Real.sqrt_le_sqrt
-      dsimp [qH, qS]
+      dsimp -failIfUnchanged [qH, qS]
       linarith
     have hqSpos : 0 < qS := lt_of_lt_of_le (by norm_num) hqS1
     have hdiv : X ^ 2 / qS ≤ X ^ 2 / qH := by
@@ -251,7 +252,7 @@ theorem affineComponentCoefficientExponent_le_widthCost
         _ ≤ 16 * X ^ 2 / qH := by gcongr
     have hqHW : qH ≤ qW := by
       apply Real.sqrt_le_sqrt
-      dsimp [qH, qW]
+      dsimp -failIfUnchanged [qH, qW]
       have : 0 ≤ Real.logb 2 X := (Real.logb_pos (by norm_num) (by linarith)).le
       linarith
     have hgen : S * ((traceyPermutationGeneratorCeiling w : ℝ) + 2) * M ≤
@@ -313,7 +314,7 @@ theorem affineComponentCoefficientExponent_le_widthCost
     have hlargeDom : 84 * X ^ 2 / qH + 24 * X + X * L ≤
         100 * X ^ 2 / qH + 100 * X * L := by
       have hXleXL : X ≤ X * L := by
-        simpa only [mul_one] using mul_le_mul_of_nonneg_left hL1 hX0
+        simpa only [mul_one] using! mul_le_mul_of_nonneg_left hL1 hX0
       have hQ : 84 * (X ^ 2 / qH) ≤ 100 * (X ^ 2 / qH) := by
         nlinarith
       have hlin : 24 * X + X * L ≤ 100 * (X * L) := by
@@ -378,7 +379,7 @@ theorem component_logb_card_le_logSquare :
     hposR hcardR
   simpa only [Nat.cast_pow, Nat.cast_ofNat, Real.logb_pow,
     Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2), one_mul, mul_one,
-    Nat.cast_add, Nat.cast_one] using hlog
+    Nat.cast_add, Nat.cast_one] using! hlog
 
 /-- Both retained tower budgets are bounded by the same literal local-order
 budget. -/
@@ -414,7 +415,7 @@ theorem tower_coefficient_le_explicit
   have hs0 := T.semisimpleLogBudget_nonneg
   have hm0 : 0 ≤ m := by positivity
   have hsBlocks : 2 ≤ Fintype.card block.Points := by
-    simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have hraw := T.envelope_coefficient_le_two_rpow_linearSemisimpleBudget
     hgen hsBlocks b
   have hraw' : T.envelope.coefficient b ≤ (2 : ℝ) ^
@@ -429,7 +430,7 @@ theorem tower_coefficient_le_explicit
           3 * Nat.card block.Points * T.semisimpleLogBudget +
           2 * Nat.card block.Points * T.semisimpleLogBudget *
             Real.logb 2 (b + 1)) := by
-    simpa only [Fintype.card_eq_nat_card, initialState] using hraw
+    simpa only [Fintype.card_eq_nat_card, initialState] using! hraw
   refine hraw'.trans (Real.rpow_le_rpow_of_exponent_le (by norm_num) ?_)
   have hsqrt : 0 < Real.sqrt (Real.logb 2 (Nat.card block.Points)) :=
     Real.sqrt_pos.2 (Real.logb_pos (by norm_num)
@@ -480,14 +481,14 @@ noncomputable def preE7Margin
     RelativeCompleteSourceEnvelope.PreE7Margin
       (envelope hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P) where
   eta_nonneg := by
-    simpa only [envelope, tower] using
+    simpa only [envelope, tower] using!
       ActualWreathCompressionTower.envelope_eta_nonneg
         (tower hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P)
   seedDegree_two_le := by
     rw [envelope, ActualWreathCompressionTower.envelope_v]
-    simpa using block.degrees_ge_two.2
+    simpa using! block.degrees_ge_two.2
   margin := by
-    simpa only [envelope, tower, trace, capacity] using S.margin
+    simpa only [envelope, tower, trace, capacity] using! S.margin
   coefficient_bound := coefficient_bound
     hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P hgen
 

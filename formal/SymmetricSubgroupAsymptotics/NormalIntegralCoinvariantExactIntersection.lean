@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.NormalIntegralCoinvariantExtension
 is the actual intersection [N,G]∩ker f, so extra mixed commutators are
 retained rather than replaced by the smaller radical of N∩ker f. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
@@ -58,7 +61,7 @@ theorem normalIntegralCoinvariantOrder_le_of_actual_intersection_budget
       Nat.card (⁅N,(⊤ : Subgroup G)⁆ ⊓ f.ker : Subgroup G)≤
       (b*normalIntegralCoinvariantOrder (N.map f))*
         Nat.card (⁅N,(⊤ : Subgroup G)⁆ ⊓ f.ker : Subgroup G) := by
-    simpa only [Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm] using hm
+    simpa only [Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm] using! hm
   exact Nat.le_of_mul_le_mul_right hb Nat.card_pos
 
 end SymmetricSubgroupAsymptotics

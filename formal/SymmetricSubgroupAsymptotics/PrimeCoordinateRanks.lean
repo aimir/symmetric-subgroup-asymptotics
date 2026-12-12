@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.PrimeSubdirectRank
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeSubdirectRank
+
+@[expose] public section
 
 /-! Relative-head bounds on original coordinate actions control every
 full subdirect subgroup. This is the orbit-filtration mechanism, before
 any classification or numerical bound is substituted for its local heads. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 namespace SymmetricSubgroupAsymptotics

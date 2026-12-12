@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.TerminalIncidencePullback
-import SymmetricSubgroupAsymptotics.CriticalProducts
+module
+
+public import SymmetricSubgroupAsymptotics.TerminalIncidencePullback
+public import SymmetricSubgroupAsymptotics.CriticalProducts
+
+@[expose] public section
 
 /-!
 # Original critical-product sections and terminal incidence
@@ -10,6 +14,7 @@ Its diagonal is the already verified hyperbolic square form.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

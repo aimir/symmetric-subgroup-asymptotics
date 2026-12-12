@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PrimeDerivedCrossingDetection
-import SymmetricSubgroupAsymptotics.PrimeDerivedCharacterKernelQuotient
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeDerivedCrossingDetection
+public import SymmetricSubgroupAsymptotics.PrimeDerivedCharacterKernelQuotient
+
+@[expose] public section
 
 /-! Exact correlated quotient invariants for crossing original normals.
 Pair separation reduces the complete vanishing space to one line. Actual
@@ -7,6 +11,7 @@ radical containment identifies the original intersection with its character
 kernel, and a uniform exact single-form radical dimension determines the
 center of the same original quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

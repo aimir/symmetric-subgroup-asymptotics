@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.SmallPermutationQuotientAbelian
 Coefficient three uses the exact published degree-eight forcing fact;
 coefficient one retains the actual excessive quotient witness. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualExcessHistoryUniversal

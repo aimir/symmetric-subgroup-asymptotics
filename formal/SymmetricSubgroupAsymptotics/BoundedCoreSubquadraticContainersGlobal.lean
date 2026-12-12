@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.MarkedC4SubquadraticContainersGlobal
 /-! The global weighted moment with the bounded-chief-section nilpotent
 core construction. The sharp unrestricted Theorem Seven is not an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open Filter
 namespace SymmetricSubgroupAsymptotics.MarkedC4.BoundedCoreSubquadraticContainersGlobal

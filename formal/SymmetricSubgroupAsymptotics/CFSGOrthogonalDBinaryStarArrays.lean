@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryRotationArrays
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryRotationArrays
+
+@[expose] public section
 
 /-! Two sparse recovery identities for the binary D pair. The A1
 rotation moves one star root to the adjacent star root. Ordinary star
 commutators then recover all same-side chain roots. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped CharTwo

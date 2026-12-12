@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.LinearThreeSolvable
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.GroupTheory.Index
-import Mathlib.GroupTheory.Perm.ViaEmbedding
-import Mathlib.Data.Fintype.EquivFin
+module
+
+public import SymmetricSubgroupAsymptotics.LinearThreeSolvable
+public import Mathlib.GroupTheory.GroupAction.Quotient
+public import Mathlib.GroupTheory.Index
+public import Mathlib.GroupTheory.Perm.ViaEmbedding
+public import Mathlib.Data.Fintype.EquivFin
+
+@[expose] public section
 
 /-! A nonabelian finite simple group has no proper subgroup of index below five.
 The proof uses its faithful coset action and the internally proved solvability of S₄.
 No classification or published index estimate is assumed. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -22,7 +27,7 @@ theorem nonabelianSimple_proper_index_five_le
   by_contra hindex
   have hsmall : H.index ≤ 4 := by omega
   have hcore : H.normalCore = ⊥ := by
-    rcases IsSimpleGroup.eq_bot_or_eq_top_of_normal H.normalCore H.normalCore_normal with h | h
+    rcases IsSimpleGroup.eq_bot_or_eq_top_of_normal H.normalCore with h | h
     · exact h
     · exact False.elim (hH (top_le_iff.mp (h ▸ H.normalCore_le)))
   let f : T →* Equiv.Perm (T ⧸ H) := MulAction.toPermHom T (T ⧸ H)
@@ -34,10 +39,10 @@ theorem nonabelianSimple_proper_index_five_le
     simpa only [Fintype.card_fin, ← Nat.card_eq_fintype_card,
       ← Subgroup.index_eq_card, Nat.card_fin] using hsmall
   obtain ⟨e⟩ := Function.Embedding.nonempty_of_card_le hcard
-  letI : IsSolvable (Equiv.Perm (Fin 4)) := naturalS4_isSolvable
-  letI : IsSolvable (Equiv.Perm (T ⧸ H)) :=
-    solvable_of_solvable_injective (Equiv.Perm.viaEmbeddingHom_injective e)
-  have hsol : IsSolvable T := solvable_of_solvable_injective hf
+  letI : Group.IsSolvable (Equiv.Perm (Fin 4)) := naturalS4_isSolvable
+  letI : Group.IsSolvable (Equiv.Perm (T ⧸ H)) :=
+    Group.isSolvable_of_isSolvable_injective (Equiv.Perm.viaEmbeddingHom_injective e)
+  have hsol : Group.IsSolvable T := Group.isSolvable_of_isSolvable_injective hf
   exact hnoncomm (IsSimpleGroup.comm_iff_isSolvable.mpr hsol)
 
 /-- The witness half of a least-proper-index specification already implies the bound. -/

@@ -11,6 +11,7 @@ kernel `{±I}`, hence kernel order two.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -80,7 +81,7 @@ theorem mem_ker_projective (g : GL3) :
   constructor
   · intro h line
     have hline := congrArg (fun sigma : Perm (Fin 4) => sigma line) h
-    simpa [projective_apply] using hline
+    simpa [projective_apply] using! hline
   · intro h
     ext line
     simp [projective_apply, h line]

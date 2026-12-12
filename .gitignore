@@ -16,20 +16,3 @@ paper/**/*.out
 paper/**/*.run.xml
 paper/**/*.synctex.gz
 paper/**/*.toc
-
-# Reproducible bulk finite witnesses; generated and kernel-checked locally.
-formal/SymmetricSubgroupAsymptotics/GeneratedAction16/
-formal/SymmetricSubgroupAsymptotics/GeneratedNormal16/
-formal/SymmetricSubgroupAsymptotics/GeneratedTopNormals/
-
-formal/SymmetricSubgroupAsymptotics/GeneratedKernelAxes/
-
-formal/SymmetricSubgroupAsymptotics/GeneratedPairBindings/
-formal/SymmetricSubgroupAsymptotics/GeneratedSchreierActions/
-formal/SymmetricSubgroupAsymptotics/GeneratedCarrier16T1086/
-
-# Reproducible individually selected sparse composition certificates.
-formal/SymmetricSubgroupAsymptotics/GeneratedPrimeComposition/
-
-# Reproducible individually selected original-action order-stop certificates.
-formal/SymmetricSubgroupAsymptotics/GeneratedPrunedActions/

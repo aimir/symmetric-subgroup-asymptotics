@@ -6,6 +6,7 @@ adding proved exclusion of all four actual Y tags in primitive degree≤21
 and original component degree≤10. Existing global-exclusion guards are
 retained on the SAME simple group and block. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BoundedSharpTenClosedYExcludedActualResidual
@@ -37,7 +38,7 @@ theorem refine_primitive (hhi : n≤21)
   obtain ⟨hp,D,s,⟨e⟩,hglobal⟩ := h
   refine ⟨hp,D,s,⟨e⟩,hglobal,?_⟩
   exact PrimitiveSocleYSectionSmallActionExclusion.not_y_section_of_degree_lt_twentySeven
-    D s e (by simpa only [Nat.card_fin] using (show n<27 by omega))
+    D s e (by simpa only [Nat.card_fin] using! (show n<27 by omega))
 
 theorem refine_original_nonaffine
     (h : BoundedSharpTitsCompleteActualResidual.OriginalNonaffineSporadicResidual J) :

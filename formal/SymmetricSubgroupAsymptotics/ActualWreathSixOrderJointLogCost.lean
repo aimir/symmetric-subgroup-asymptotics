@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.ActualWreathUnitDivisorWeightBudget
-import SymmetricSubgroupAsymptotics.ActualWreathSixOrderChooseCost
-import SymmetricSubgroupAsymptotics.LargestPrimePowerQuadraticEntropy
-import Mathlib.Tactic.IntervalCases
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathUnitDivisorWeightBudget
+public import SymmetricSubgroupAsymptotics.ActualWreathSixOrderChooseCost
+public import SymmetricSubgroupAsymptotics.LargestPrimePowerQuadraticEntropy
+public import Mathlib.Tactic.IntervalCases
+
+@[expose] public section
 
 /-! A single ACTUAL order-six chief cost has simultaneous joint bounds:
 8/5 times the unit logarithmic rate, and half the block degree when the
@@ -9,6 +13,7 @@ largest primary divisor is at least8. Distinct defining characteristics
 cannot both saturate their primary rates at the same original degree.
 No group is replaced by independent coordinate factors. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ActualWreathSixOrderJointLogCost
 open ActualWreathChiefWeightedPrimeBudget ActualWreathChooseDivisorCapacity
@@ -25,7 +30,7 @@ private theorem binary_rate_le (a : ℕ) (hM : 8 ≤ 2^a) : primaryRate 2 a ≤ 
     by_contra hn
     have ha' : a ≤ 2 := by omega
     interval_cases a <;> norm_num at hM
-  simpa only [primaryRate,Nat.reduceSub,mul_one] using normalized_le_three_eighths a ha
+  simpa only [primaryRate,Nat.reduceSub,mul_one] using! normalized_le_three_eighths a ha
 
 private theorem ternary_rate_le (a : ℕ) (hM : 8 ≤ 3^a) : primaryRate 3 a ≤ 3/8 := by
   have ha : 2 ≤ a := by
@@ -64,11 +69,11 @@ theorem exists_cost (i : I) (hI : 2 ≤ Fintype.card I)
     (min_le_right _ _).trans (divisorWeight_le_divisorRate t q a p ht0 hq hdiv)
   have hwOther (p : ℕ) (hp : p ≠ q) : W p ≤ (t : ℝ)/(M : ℝ) := by
     have hh := hwD p
-    simpa only [divisorRate,if_neg hp,M,Nat.cast_pow] using hh
+    simpa only [divisorRate,if_neg hp,M,Nat.cast_pow] using! hh
   have hwPrimary : W q ≤ (t : ℝ)*primaryRate q a := by
-    simpa only [divisorRate,if_pos rfl] using hwD q
+    simpa only [divisorRate,if_pos rfl] using! hwD q
   have hrec : (t : ℝ)/(M : ℝ) ≤ (3/5)*V := by
-    simpa only [V,mul_div_assoc] using
+    simpa only [V,mul_div_assoc] using!
       LargestPrimePowerQuadraticEntropy.reciprocal_rate_le_three_fifths t M ht hM1 hmax
   have hsumLog : W 2+W 3 ≤ (8/5)*V := by
     by_cases hq2 : q = 2
@@ -87,16 +92,16 @@ theorem exists_cost (i : I) (hI : 2 ≤ Fintype.card I)
       have hh := mul_le_mul_of_nonneg_left hM8R htR
       nlinarith only [hh]
     by_cases hq2 : q = 2
-    · have hr := binary_rate_le a (by simpa only [M,hq2] using hM8)
+    · have hr := binary_rate_le a (by simpa only [M,hq2] using! hM8)
       have h2 : W 2 ≤ (t : ℝ)*(3/8) := by
-        have hh : W 2 ≤ (t : ℝ)*primaryRate 2 a := by simpa only [hq2] using hwPrimary
+        have hh : W 2 ≤ (t : ℝ)*primaryRate 2 a := by simpa only [hq2] using! hwPrimary
         exact hh.trans (mul_le_mul_of_nonneg_left hr htR)
       have h3 := (hwOther 3 (by omega)).trans hrec8
       linarith only [h2,h3]
     · by_cases hq3 : q = 3
-      · have hr := ternary_rate_le a (by simpa only [M,hq3] using hM8)
+      · have hr := ternary_rate_le a (by simpa only [M,hq3] using! hM8)
         have h3 : W 3 ≤ (t : ℝ)*(3/8) := by
-          have hh : W 3 ≤ (t : ℝ)*primaryRate 3 a := by simpa only [hq3] using hwPrimary
+          have hh : W 3 ≤ (t : ℝ)*primaryRate 3 a := by simpa only [hq3] using! hwPrimary
           exact hh.trans (mul_le_mul_of_nonneg_left hr htR)
         have h2 := (hwOther 2 (by omega)).trans hrec8
         linarith only [h2,h3]

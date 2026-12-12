@@ -7,6 +7,7 @@ import Mathlib.Algebra.CharP.Two
 and preserves its middle grading. Parameter signs are first integral
 units and are removed only in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityBinaryShortWeylTensorRoots
@@ -63,7 +64,7 @@ theorem short_word_preserving (K : Type) [Field K] :
   have hw : CFSGNormTwoGeckHeightSupport.weight A hs hp Base middleFunctional=middleWeight := by
     funext i
     exact CFSGNormTwoGeckLatticeDegree.weight_proj A hs hp Base (1 : Fin 4) i
-  simpa only [hw] using h
+  simpa only [hw] using! h
 
 theorem short_word_conjugate_parameter (K : Type) [Field K] [CharP K 2]
     (a : Cube) (t : K) :

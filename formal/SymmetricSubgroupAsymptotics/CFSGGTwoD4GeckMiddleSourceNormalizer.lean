@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointNormalizerAction
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddlePositiveShear
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedCommutators
-import SymmetricSubgroupAsymptotics.CFSGFixedSubgroupConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointNormalizerAction
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddlePositiveShear
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedCommutators
+public import SymmetricSubgroupAsymptotics.CFSGFixedSubgroupConjugation
+
+@[expose] public section
 
 /-! The actual endpoint normalizer is restricted to the original
 fixed-root generated source before any action on original cosets is used.
 The same middle radical is a normal subgroup of that literal intersection;
 no arbitrary ambient matrix normalizer is treated as an original element. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleSourceNormalizer

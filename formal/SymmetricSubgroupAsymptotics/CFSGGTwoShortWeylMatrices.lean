@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoImageRealization
-import SymmetricSubgroupAsymptotics.CFSGGTwoShortRootVectorActions
-import Mathlib.Tactic.Abel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoImageRealization
+public import SymmetricSubgroupAsymptotics.CFSGGTwoShortRootVectorActions
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! The actual short-node Weyl word is a signed permutation of the eight
 literal D4 coordinates. This single sparse identity is integral and does
 not require a group census or inversion of a bad prime. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

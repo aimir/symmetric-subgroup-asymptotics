@@ -9,6 +9,7 @@ elementary Sylow two-subgroup leaves a kernel of order at most two above
 the actual four-point top. This uses original source divisibility and
 literal faithful kernel coordinates, with no A4/S4 recognition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ElementarySylowEightBinaryBlockOrdinary
 open TwoBlockWreathNormalGenerators
@@ -22,11 +23,11 @@ theorem genRank_le_three (P : Sylow 2 J) (hel : ∀ g : P, g^2 = 1)
   let S := OriginalBlockOrdinaryCompressionState.initialState J block
   let f := top S.rho
   have hproduct : 2*Nat.card block.Points = 8 := by
-    simpa only [hr,Nat.card_fin] using block.degree_product
+    simpa only [hr,Nat.card_fin] using! block.degree_product
   have ht : Nat.card block.Points = 4 := by omega
   have hlocalcard : Nat.card block.Component ∣ 2 := by
     have h := Subgroup.card_dvd_of_injective block.Component.subtype block.Component.subtype_injective
-    simpa only [Nat.card_perm,hr,show Nat.factorial 2 = 2 by decide] using h
+    simpa only [Nat.card_perm,hr,show Nat.factorial 2 = 2 by decide] using! h
   have hlocalSquare (a : block.Component) : a^2 = 1 :=
     orderOf_dvd_iff_pow_eq_one.mp ((orderOf_dvd_natCard a).trans hlocalcard)
   have hker : IsPGroup 2 f.ker := by
@@ -35,7 +36,7 @@ theorem genRank_le_three (P : Sylow 2 J) (hel : ∀ g : P, g^2 = 1)
     rw [pow_one]
     apply coordinates_joint_injective S.rho S.rho_injective
     funext i
-    simpa only [map_pow,map_one] using hlocalSquare (coordinate S.rho i x)
+    simpa only [map_pow,map_one] using! hlocalSquare (coordinate S.rho i x)
   letI : MulAction.IsPretransitive block.Top block.Points := block.top_pretransitive
   have hfour : 4 ∣ Nat.card block.Top := by
     rw [←ht,←MulAction.index_stabilizer_of_transitive block.Top block.base]

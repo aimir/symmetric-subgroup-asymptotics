@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.LocalChiefQuotientCoordinates
-import SymmetricSubgroupAsymptotics.ChiefTernaryFiltration
+module
+
+public import SymmetricSubgroupAsymptotics.LocalChiefQuotientCoordinates
+public import SymmetricSubgroupAsymptotics.ChiefTernaryFiltration
+
+@[expose] public section
 
 /-! An actual local factor of order prime to three contributes no
 ternary head. The actual source section embeds by the literal conjugate

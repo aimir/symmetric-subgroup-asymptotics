@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckPairNormalizerScalars
-import SymmetricSubgroupAsymptotics.CFSGRootParameterScalarNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckPairNormalizerScalars
+public import SymmetricSubgroupAsymptotics.CFSGRootParameterScalarNormalizer
+
+@[expose] public section
 
 /-! Actual positive simple-chart maps are scalar times field automorphisms.
 Both scalar bounds and complete realization are proved for the same

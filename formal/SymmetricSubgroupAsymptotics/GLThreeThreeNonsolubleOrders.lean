@@ -12,6 +12,7 @@ Burnside transfer at the small order702, and the simple determinant
 kernel's elementary coset-index obstruction. No primitive catalogue or
 irreducible matrix-group classification is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.GLThreeThreeNonsolubleOrders
@@ -26,7 +27,7 @@ private theorem order_receipt : ∀ m∈(11232 : ℕ).divisors,13∣m →
   decide +kernel
 
 theorem isSolvable_of_card702 {L : Type} [Group L] [Finite L]
-    (hL : Nat.card L=702) : IsSolvable L := by
+    (hL : Nat.card L=702) : Group.IsSolvable L := by
   let P : Sylow 2 L := Classical.choice inferInstance
   have hP : Nat.card P=2 := by rw [P.card_eq_multiplicity,hL]; decide +kernel
   letI : IsCyclic P := isCyclic_of_prime_card hP
@@ -39,8 +40,8 @@ theorem isSolvable_of_card702 {L : Type} [Group L] [Finite L]
     change Nat.card f.ker*Nat.card P=Nat.card L at hm
     rw [hP,hL] at hm
     omega
-  letI : IsSolvable f.ker := burnsideTwoPrimeSolvability.solvable f.ker 3 13 3 1
-    Nat.prime_three (by decide) (by simpa only [pow_one] using hker)
+  letI : Group.IsSolvable f.ker := burnsideTwoPrimeSolvability.solvable f.ker 3 13 3 1
+    Nat.prime_three (by decide) (by simpa only [pow_one] using! hker)
   letI : Group.IsNilpotent P := P.isPGroup'.isNilpotent
   exact solvable_of_ker_le_range f.ker.subtype f (by rw [Subgroup.range_subtype])
 
@@ -98,7 +99,7 @@ theorem actual_order_cases {L : Type} [Group L] [Finite L]
 
 theorem nonsoluble_order {L : Type} [Group L] [Finite L]
     (f : L →* GeneralThree 3) (hf : Function.Injective f)
-    (hL : ¬IsSolvable L) : Nat.card L=5616 ∨ Nat.card L=11232 := by
+    (hL : ¬Group.IsSolvable L) : Nat.card L=5616 ∨ Nat.card L=11232 := by
   have h13 := GLThreeThreePrimeThirteenReduction.thirteen_dvd_of_nonsoluble f hf hL
   rcases actual_order_cases f hf h13 with h|h|h|h|h|h|h|h|h|h|h|h|h
   · exact (hL (isSolvable_of_small_twentySeven_complement_order
@@ -108,10 +109,10 @@ theorem nonsoluble_order {L : Type} [Group L] [Finite L]
   · exact (hL (isSolvable_of_small_twentySeven_complement_order
       (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))))).elim
   · exact (hL (burnsideTwoPrimeSolvability.solvable L 2 13 2 1
-      Nat.prime_two (by decide) (by simpa only [pow_one] using h))).elim
+      Nat.prime_two (by decide) (by simpa only [pow_one] using! h))).elim
   · exact (hL (isSolvable_of_card_seventyEight h)).elim
   · exact (hL (burnsideTwoPrimeSolvability.solvable L 3 13 3 1
-      Nat.prime_three (by decide) (by simpa only [pow_one] using h))).elim
+      Nat.prime_three (by decide) (by simpa only [pow_one] using! h))).elim
   · exact (hL (isSolvable_of_card702 h)).elim
   · have he := MonoidHom.ofInjective hf
     have hc : Nat.card f.range=1404 := (Nat.card_congr he.toEquiv).symm.trans h

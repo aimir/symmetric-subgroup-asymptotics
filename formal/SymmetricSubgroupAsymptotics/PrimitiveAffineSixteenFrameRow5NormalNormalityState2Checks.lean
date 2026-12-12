@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineSixteenFrameRow5NormalCore
 
 /-! Normality checks for state 2.  Generated from a selected certificate; Lean rechecks all words. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 noncomputable section
@@ -65,7 +66,7 @@ private theorem positiveWords_checked : ∀ (j : Fin 3) (k : Fin 5),
       (PrimitiveAffineSixteenFrameRow5NormalCore.topAmbient j)⁻¹)
   simpa only [PrimitiveAffineSixteenFrameRow5NormalCore.stateGenerators_eq_used, PrimitiveAffineSixteenFrameRow5NormalCore.topAmbient_eq_used,
     PrimitiveAffineSixteenFrameRow5NormalCore.sourceCode_encode_used, PrimitiveAffineSixteenFrameRow5NormalCore.sourceCode.encode_mul,
-    PrimitiveAffineSixteenFrameRow5NormalCore.sourceCode.encode_inv] using
+    PrimitiveAffineSixteenFrameRow5NormalCore.sourceCode.encode_inv] using!
       ((FiniteGeneratorWord.evalCodeOps_eq_evalCode PrimitiveAffineSixteenFrameRow5NormalCore.sourceCode
         (fun q ↦ PrimitiveAffineSixteenFrameRow5NormalCore.usedCode (PrimitiveAffineSixteenFrameRow5NormalCore.stateUsed 2 q))
         (positiveWords j k)).symm.trans (all_code_checked.1 j k))
@@ -81,7 +82,7 @@ private theorem negativeWords_checked : ∀ (j : Fin 3) (k : Fin 5),
       PrimitiveAffineSixteenFrameRow5NormalCore.topAmbient j)
   simpa only [PrimitiveAffineSixteenFrameRow5NormalCore.stateGenerators_eq_used, PrimitiveAffineSixteenFrameRow5NormalCore.topAmbient_eq_used,
     PrimitiveAffineSixteenFrameRow5NormalCore.sourceCode_encode_used, PrimitiveAffineSixteenFrameRow5NormalCore.sourceCode.encode_mul,
-    PrimitiveAffineSixteenFrameRow5NormalCore.sourceCode.encode_inv] using
+    PrimitiveAffineSixteenFrameRow5NormalCore.sourceCode.encode_inv] using!
       ((FiniteGeneratorWord.evalCodeOps_eq_evalCode PrimitiveAffineSixteenFrameRow5NormalCore.sourceCode
         (fun q ↦ PrimitiveAffineSixteenFrameRow5NormalCore.usedCode (PrimitiveAffineSixteenFrameRow5NormalCore.stateUsed 2 q))
         (negativeWords j k)).symm.trans (all_code_checked.2 j k))

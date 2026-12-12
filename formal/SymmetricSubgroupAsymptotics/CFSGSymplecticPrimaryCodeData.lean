@@ -9,6 +9,7 @@ original elementary symplectic representation. The binary fixed-free
 mass is at most r; the unrestricted mass is at most 2r. Both are read
 from the SAME original operator and its actual primary chart. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix Classical
@@ -54,11 +55,11 @@ theorem normalizedFactor_mass_le (r : ℕ) (g : elementaryRootGroup K r) :
   let C := LinearMapPositivePrimaryDecomposition.chart A
   rw [LinearMapPrimaryWeightedCode.normalizedFactors_card C]
   simpa only [Module.finrank_fintype_fun_eq_card,Fintype.card_sum,Fintype.card_fin,two_mul]
-    using C.exponent_sum_le_dimension
+    using! C.exponent_sum_le_dimension
 
 theorem polynomialIndex_card_le [Finite K] [CharP K 2] (r : ℕ) :
     Nat.card (PolynomialIndex K r) ≤ Nat.card K ^ r := by
-  simpa only [Fintype.card_fin] using
+  simpa only [Fintype.card_fin] using!
     (SymplecticSelfReciprocalCode.card_charpoly_range_le (I := Fin r) (K := K))
 
 theorem normalizedFactor_mass_le_binary [Finite K] [CharP K 2]

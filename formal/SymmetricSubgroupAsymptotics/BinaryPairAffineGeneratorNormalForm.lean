@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairLiftCarryExponent
 actual conjugacy of permutation subgroups. Changes of lift by vectors in
 the actual kernel do not change the generated subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 
@@ -93,7 +96,7 @@ theorem physical_conjugate_eq_affineGeneratedModel
     apply (Subgroup.closure_le C).mpr
     rintro p (⟨k, rfl⟩ | ⟨i, rfl⟩)
     · let b : F.top.ker := ⟨k.val, by
-        simpa only [MonoidHom.ker_rangeRestrict] using k.property⟩
+        simpa only [MonoidHom.ker_rangeRestrict] using! k.property⟩
       have he : j k.val = F.physicalFlip (F.bits b) :=
         F.physicalFlip_conjugate_kernel a b
       change j k.val ∈ C

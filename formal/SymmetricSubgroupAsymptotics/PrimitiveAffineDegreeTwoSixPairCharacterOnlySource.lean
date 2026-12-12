@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoSixPairCatalogueDispatcher
-import SymmetricSubgroupAsymptotics.ZmudFaithfulCharacterInput
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoSixPairCatalogueDispatcher
+public import SymmetricSubgroupAsymptotics.ZmudFaithfulCharacterInput
+
+@[expose] public section
 
 /-!
 # Character-only six-pair catalogue rows
@@ -24,6 +28,7 @@ character-table completeness, or an owner-order statement.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -61,10 +66,10 @@ theorem sixPairBlockChart_preserves
   rw [sixPairBlockChart_fst] at hxy ⊢
   calc
     (F.frame.symm (u x)).1 = F.top g (F.frame.symm x).1 := by
-      simpa only [F.frame.apply_symm_apply] using hx
+      simpa only [F.frame.apply_symm_apply] using! hx
     _ = F.top g (F.frame.symm y).1 := congrArg (F.top g) hxy
     _ = (F.frame.symm (u y)).1 := by
-      simpa only [F.frame.apply_symm_apply] using hy.symm
+      simpa only [F.frame.apply_symm_apply] using! hy.symm
 
 /-- The finite datum retained by a character-only catalogue row.  Each
 literal normal quotient carries its fixed jointly faithful tuple, and the
@@ -148,7 +153,7 @@ noncomputable def tuple (hZmud : ZmudFaithfulCharacterTupleInput) :
       intro i
       have hi : i = (0 : Fin 1) := Subsingleton.elim _ _
       subst i
-      simpa only [inflatedGeneral, MonoidHom.comp_apply] using
+      simpa only [inflatedGeneral, MonoidHom.comp_apply] using!
         hgeneral (0 : Fin 1)
     have hK : q ∈ D.linear.ker :=
       (MonoidHom.mem_ker).2 (hlinear 0)
@@ -156,7 +161,7 @@ noncomputable def tuple (hZmud : ZmudFaithfulCharacterTupleInput) :
       exact (QuotientGroup.eq_one_iff q).mp hquot
     have hbot : q ∈ D.linear.ker ⊓ D.generalKernel := ⟨hK, hL⟩
     rw [D.kernel_inf] at hbot
-    simpa only [Subgroup.mem_bot] using hbot
+    simpa only [Subgroup.mem_bot] using! hbot
 
 /-- The mixed certificate consumed by the common character counting
 theorem. -/

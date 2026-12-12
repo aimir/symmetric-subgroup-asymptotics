@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.FourPointBlockMultipleKernelOrdinaryInduction
-import SymmetricSubgroupAsymptotics.BinaryPlaneSingleKernelTwoBlockUniform
-import SymmetricSubgroupAsymptotics.PermutationOrdinarySmallerActions
-import SymmetricSubgroupAsymptotics.AbelianKernelOrdinaryGeneration
-import SymmetricSubgroupAsymptotics.OriginalMinimalBlock
+module
+
+public import SymmetricSubgroupAsymptotics.FourPointBlockMultipleKernelOrdinaryInduction
+public import SymmetricSubgroupAsymptotics.BinaryPlaneSingleKernelTwoBlockUniform
+public import SymmetricSubgroupAsymptotics.PermutationOrdinarySmallerActions
+public import SymmetricSubgroupAsymptotics.AbelianKernelOrdinaryGeneration
+public import SymmetricSubgroupAsymptotics.OriginalMinimalBlock
+
+@[expose] public section
 
 /-! Sharp ordinary generation for an actual four-point block action
 whose nonzero odd layer has one literal local-kernel class. The actual
 translation kernel is correlated and no affine splitting is assumed.
 Only strictly smaller permutation degrees are used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite
@@ -109,8 +114,8 @@ theorem subgroup_half_degree_generators (n : ℕ) (J : Subgroup (Equiv.Perm (Fin
   letI : Nontrivial D.Points :=
     Finite.one_lt_card_iff_nontrivial.mp (by have h := D.degrees_ge_two; omega)
   have hbase : SmallerActionBound (Nat.card (Fin n)) := by
-    simpa only [Nat.card_fin] using smallerActionBound_of_subgroup_generators n hbelow
+    simpa only [Nat.card_fin] using! smallerActionBound_of_subgroup_generators n hbelow
   have hh := exists_half_degree_generators D.map D.map_equivariant D.base hfour hO hsingle hbase
-  simpa only [Nat.card_fin] using hh
+  simpa only [Nat.card_fin] using! hh
 
 end SymmetricSubgroupAsymptotics.FourPointBlockSingleKernelOrdinaryInduction

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! An actual automorphism overgroup can normalize automorphisms into a
 literal stabilizer without being an inner group. Its contribution is
 charged by the index of a subgroup acting by inner automorphisms.
 No automorphism lift, stabilizer rigidity or outer-order bound is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OuterAutomorphismOvergroupNormalization
 open PrimitiveSocleRawStructure
@@ -36,7 +41,7 @@ theorem outer_card_le_index_mul_stabilizer
     rw [map_mul, inv_mul_cancel_left]
     exact hf
   have hcard : Nat.card (Outer G) ≤ Nat.card chi.range * Nat.card S := by
-    simpa only [Nat.card_prod] using Nat.card_le_card_of_surjective F hF
+    simpa only [Nat.card_prod] using! Nat.card_le_card_of_surjective F hF
   exact hcard.trans (Nat.mul_le_mul_right _ hrange)
 
 end SymmetricSubgroupAsymptotics.OuterAutomorphismOvergroupNormalization

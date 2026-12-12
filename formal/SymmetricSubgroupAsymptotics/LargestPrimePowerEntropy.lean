@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.TraceyElementarySharperLogBudget
+module
+
+public import SymmetricSubgroupAsymptotics.TraceyElementarySharperLogBudget
+
+@[expose] public section
 
 /-! Literal dominant prime powers for every integer degree at least two.
 Both the dominant prime and the largest complementary power come from
 the ACTUAL factorization. Their entropy inequalities require no action
 classification, finite frontier or generator bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.LargestPrimePowerEntropy

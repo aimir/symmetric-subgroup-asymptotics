@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoScalars
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.NoncommRing
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoScalars
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.NoncommRing
+
+@[expose] public section
 
 /-! Literal invertible Hermitian congruence as an auxiliary coordinate
 change. This is generic matrix algebra, not an assertion that an
 arbitrary GL2 element lies in the original unitary group. It preserves
 the actual Hermitian cone, fixed scalars and rank-one vector labels. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix BigOperators
@@ -32,7 +37,7 @@ theorem coefficientAdjoint_one (sigma : K ≃+* K) :
   ext i j
   by_cases hij : i = j <;> simp [coefficientAdjoint, Matrix.one_apply, hij, eq_comm]
 
-private theorem congruence_hermitian (sigma : K ≃+* K) (hsigma : ∀ a, sigma (sigma a) = a)
+theorem congruence_hermitian (sigma : K ≃+* K) (hsigma : ∀ a, sigma (sigma a) = a)
     (D : Matrix (Fin 2) (Fin 2) K) (A : parameters sigma) :
     Hermitian sigma (D * A.val * coefficientAdjoint sigma D) := by
   have hA : coefficientAdjoint sigma A.val = A.val := by
@@ -45,7 +50,7 @@ private theorem congruence_hermitian (sigma : K ≃+* K) (hsigma : ∀ a, sigma 
   intro i j
   exact congrFun (congrFun hh i) j
 
-private def congruenceHom (sigma : K ≃+* K) (hsigma : ∀ a, sigma (sigma a) = a)
+def congruenceHom (sigma : K ≃+* K) (hsigma : ∀ a, sigma (sigma a) = a)
     (D : Matrix (Fin 2) (Fin 2) K) : parameters sigma →+ parameters sigma where
   toFun A := ⟨D * A.val * coefficientAdjoint sigma D, congruence_hermitian sigma hsigma D A⟩
   map_zero' := by
@@ -69,7 +74,7 @@ def coefficientCongruence (sigma : K ≃+* K) (hsigma : ∀ a, sigma (sigma a) =
     have hi : (D⁻¹).val * D.val = 1 := D.inv_val
     have hs : coefficientAdjoint sigma D.val * coefficientAdjoint sigma (D⁻¹).val = 1 := by
       have hh := congrArg (coefficientAdjoint sigma) hi
-      simpa only [coefficientAdjoint_mul, coefficientAdjoint_one] using hh
+      simpa only [coefficientAdjoint_mul, coefficientAdjoint_one] using! hh
     calc
       _ = ((D⁻¹).val * D.val) * A.val *
         (coefficientAdjoint sigma D.val * coefficientAdjoint sigma (D⁻¹).val) := by noncomm_ring
@@ -81,7 +86,7 @@ def coefficientCongruence (sigma : K ≃+* K) (hsigma : ∀ a, sigma (sigma a) =
     have hi : D.val * (D⁻¹).val = 1 := D.val_inv
     have hs : coefficientAdjoint sigma (D⁻¹).val * coefficientAdjoint sigma D.val = 1 := by
       have hh := congrArg (coefficientAdjoint sigma) hi
-      simpa only [coefficientAdjoint_mul, coefficientAdjoint_one] using hh
+      simpa only [coefficientAdjoint_mul, coefficientAdjoint_one] using! hh
     calc
       _ = (D.val * (D⁻¹).val) * A.val *
         (coefficientAdjoint sigma (D⁻¹).val * coefficientAdjoint sigma D.val) := by noncomm_ring

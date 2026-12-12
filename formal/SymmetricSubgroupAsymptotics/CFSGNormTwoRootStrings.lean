@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoPairingBounds
-import SymmetricSubgroupAsymptotics.CFSGNormTwoRootPairingReduced
-import Mathlib.LinearAlgebra.RootSystem.Chain
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoPairingBounds
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoRootPairingReduced
+public import Mathlib.LinearAlgebra.RootSystem.Chain
+
+@[expose] public section
 
 /-! Genuine simply-laced root-string coefficients for the same norm-two
 lattice: whenever adding a root is possible, the opposite coefficient is

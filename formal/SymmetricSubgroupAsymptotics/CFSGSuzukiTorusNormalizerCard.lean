@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiTorusNormalizerFaithful
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldScalarNormalizerCard
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiTorusNormalizerFaithful
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldScalarNormalizerCard
+
+@[expose] public section
 
 /-! The actual torus normalizer inside Aut(U) has order at most
 (q-1)(2m+1). Faithfulness comes from the original root-group rigidity,
 and the field factor is the exact literal finite-field automorphism group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -13,7 +18,7 @@ open CFSGSuzukiFieldParameters CFSGFiniteFieldScalarNormalizer
 
 def normalizerScalarMap (m : ℕ) (hm : 1≤m)
     (f : Subgroup.normalizer ((torusAutHom m).range : Set (MulAut (unipotentSubgroup m)))) :
-    Subgroup.normalizer (scalarSubgroup (Field m) : Set (AddAut (Field m))) :=
+    Subgroup.normalizer (scalarSubgroup (Field m) : Set (Multiplicative (AddAut (Field m)))) :=
   ⟨firstLayerAddAut m hm f.val,firstLayer_mem_scalar_normalizer m hm f.val f.property⟩
 
 theorem normalizerScalarMap_injective (m : ℕ) (hm : 1≤m) :
@@ -31,6 +36,6 @@ theorem card_torus_normalizer_le (m : ℕ) (hm : 1≤m) :
   have hcard : Nat.card ((Field m)ˣ)=2^(2*m+1)-1 := by rw [Nat.card_units,field_card]
   have haut : Nat.card (Field m ≃+* Field m)=2*m+1 :=
     CFSGFiniteFieldAutomorphisms.card_galoisField_ringAut 2 (2*m+1) (by omega)
-  exact hmap.trans (by simpa only [hcard,haut] using hbound)
+  exact hmap.trans (by simpa only [hcard,haut] using! hbound)
 
 end SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotent

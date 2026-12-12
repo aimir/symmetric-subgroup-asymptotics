@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSpecialLinearLastBlock
-import SymmetricSubgroupAsymptotics.CFSGSpecialLinearTranspose
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSpecialLinearLastBlock
+public import SymmetricSubgroupAsymptotics.CFSGSpecialLinearTranspose
+
+@[expose] public section
 
 /-! The last-coordinate block embedding commutes with literal transpose
 and inverse. These identities retain the contragredient action without
 changing the original coordinate carrier. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSpecialLinearLastBlockTranspose

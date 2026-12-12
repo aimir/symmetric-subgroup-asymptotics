@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleStrictOuterOrdinaryRecurrence
-import SymmetricSubgroupAsymptotics.ActualWreathUniformLocalOrderCost
-import SymmetricSubgroupAsymptotics.CFSGCoarsePrimitiveNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleStrictOuterOrdinaryRecurrence
+public import SymmetricSubgroupAsymptotics.ActualWreathUniformLocalOrderCost
+public import SymmetricSubgroupAsymptotics.CFSGCoarsePrimitiveNumerics
+
+@[expose] public section
 
 /-! Actual ordinary costs for product-index socle actions. The simple
 rank comes from its genuine smaller transitive coset action, and the
@@ -8,6 +12,7 @@ quotient is the original full-socle quotient. The outer-order hypothesis
 is a group bound, not a numerical fitting condition. No simple
 two-generation theorem or global permutation-generator theorem is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleProductIndexOrdinaryCost
 open PrimitiveSocleRawStructure TraceyStrictlySmallerTransitiveActions
@@ -18,9 +23,9 @@ theorem ceiling_le_degree (ell : ℕ) (hell : 2 ≤ ell) :
   have hL : 1 ≤ Real.logb 2 (ell : ℝ) := by
     have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
       (by norm_num : (0 : ℝ) < 2) he
-    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using hh
+    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using! hh
   have hs : 1 ≤ Real.sqrt (Real.logb 2 (ell : ℝ)) := by
-    simpa only [Real.sqrt_one] using Real.sqrt_le_sqrt hL
+    simpa only [Real.sqrt_one] using! Real.sqrt_le_sqrt hL
   change ⌈(ell : ℝ)/Real.sqrt (Real.logb 2 (ell : ℝ))⌉₊ ≤ ell
   apply Nat.ceil_le.mpr
   apply (div_le_iff₀ (by linarith : 0 < Real.sqrt (Real.logb 2 (ell : ℝ)))).mpr
@@ -65,13 +70,13 @@ theorem genRank_le_square_root_log_cost (n ell : ℕ)
     have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
       (by norm_num : (0 : ℝ) < 2)
       (show (2 : ℝ) ≤ ell by exact_mod_cast hell2)
-    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using hh
+    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using! hh
   have hk0 : (0 : ℝ) ≤ D.factorCount := by positivity
   have hkl : (D.factorCount : ℝ)*l ≤ L := by
     have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
       (pow_pos (by exact_mod_cast hell0 : (0 : ℝ) < ell) D.factorCount)
       (show (ell : ℝ)^D.factorCount ≤ n by exact_mod_cast hdegree)
-    simpa only [Real.logb_pow] using hh
+    simpa only [Real.logb_pow] using! hh
   have hkL : (D.factorCount : ℝ) ≤ L := by
     nlinarith only [hkl,mul_le_mul_of_nonneg_left hl hk0]
   have hL0 : 0 ≤ L := hk0.trans hkL
@@ -95,7 +100,7 @@ theorem genRank_le_square_root_log_cost (n ell : ℕ)
       rw [show (8 : ℝ) = (2 : ℝ)^3 by norm_num,Real.logb_pow,
         Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)]
       norm_num
-    simpa only [h8,Nat.cast_ofNat] using hh
+    simpa only [h8,Nat.cast_ofNat] using! hh
   have houtOmega := (ActualWreathUniformLocalOrderCost.cardFactors_le_logb
     (Nat.card (Outer D.Simple)) (Nat.card_pos (α := Outer D.Simple)).ne').trans houtLog
   have houter := mul_le_mul_of_nonneg_left houtOmega hk0

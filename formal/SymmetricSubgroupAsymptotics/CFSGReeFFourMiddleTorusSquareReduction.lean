@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorusGroup
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOppositeGenerationAssembly
-import SymmetricSubgroupAsymptotics.NormalizerInversionSquareExtraction
-import Mathlib.Algebra.Group.Subgroup.Pointwise
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorusGroup
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOppositeGenerationAssembly
+public import SymmetricSubgroupAsymptotics.NormalizerInversionSquareExtraction
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+
+@[expose] public section
 
 /-! The actual retained fixed diagonal group normalizes both original
 opposite unipotent groups. Thus inversion by an already generated
 middle Weyl word suffices for the entire middle torus family, by square
 extraction. Actual Weyl membership and inversion remain explicit. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleTorusSquareReduction

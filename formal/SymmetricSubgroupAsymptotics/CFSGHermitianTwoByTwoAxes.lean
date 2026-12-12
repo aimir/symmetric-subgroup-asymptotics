@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoScalars
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoScalars
+
+@[expose] public section
 
 /-! Exact diagonal/off-diagonal coordinates and the all-characteristic
 no-axis-hit rigidity step for Hermitian rank-one cone reconstruction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -69,7 +74,7 @@ theorem automorphism_symm_fixed_of_commute (sigma tau : K ≃+* K)
   apply tau.injective
   calc
     tau (sigma (tau.symm a)) = sigma a := by
-      simpa only [tau.apply_symm_apply] using (hcomm (tau.symm a)).symm
+      simpa only [tau.apply_symm_apply] using! (hcomm (tau.symm a)).symm
     _ = tau (tau.symm a) := by rw [ha, tau.apply_symm_apply]
 
 theorem zero_of_fixed_semilinear_avoids (sigma tau : K ≃+* K)

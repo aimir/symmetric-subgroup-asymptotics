@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalFiftyTwoFamily
-import SymmetricSubgroupAsymptotics.CFSGSerreSimpleBracketLowering
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalFiftyTwoFamily
+public import SymmetricSubgroupAsymptotics.CFSGSerreSimpleBracketLowering
+
+@[expose] public section
 
 /-! The first original source-span layer: all simple-simple brackets
 belong to the displayed 24-root family, and their opposite lowerings

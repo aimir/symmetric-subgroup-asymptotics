@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourInversionSuffixSignPilot
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourInversionSuffixSignPilot
+
+@[expose] public section
 
 /-! A bounded E6 root-string pilot for the proposed middle-square
 commutator relation. Only thirteen explicit lattice vectors, two literal
 Weyl words and their pairings are checked. No field action or group-word
 identity is asserted by these integer certificates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryPairAffineChart
-import SymmetricSubgroupAsymptotics.PermutationBinaryTwoOrbitSplit
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairAffineChart
+public import SymmetricSubgroupAsymptotics.PermutationBinaryTwoOrbitSplit
+
+@[expose] public section
 
 /-! Literal block parities of the full original affine graph.
 
@@ -10,6 +14,7 @@ original lift is retained by the graph-fibre identity; neither a zero
 twist nor an original splitting is assumed or concluded.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite

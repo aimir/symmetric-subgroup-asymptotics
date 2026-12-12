@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGFieldRootTorusConjugacy
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalRootFamily
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootCardinality
-import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFieldRootTorusConjugacy
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalRootFamily
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootCardinality
+public import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+
+@[expose] public section
 
 /-! The actual original dominant-root group gives a field-size lower
 bound for every proper subgroup index. Full unit scaling supplies literal
@@ -67,6 +71,10 @@ theorem originalSelectedHom_unit_scaling [Nontrivial (Fin r)]
   rw [← map_inv, ← map_mul, ← map_mul]
   apply congrArg (originalProjection A hd hs hp ho K i)
   apply Subtype.ext
+  change CFSGNormTwoGeckParameterizedTorus.parameterTorus A hs hp b₀ s₀ K j t *
+      selectedRootElement A hd hs hp ho K θ a *
+      (CFSGNormTwoGeckParameterizedTorus.parameterTorus A hs hp b₀ s₀ K j t)⁻¹ =
+    selectedRootElement A hd hs hp ho K θ (a * (t : K))
   simpa only [hpair, zpow_one] using torus_conjugate_selected_root A hd hs hp ho K j t θ a
 
 theorem field_card_le_proper_index [Finite K] [Nontrivial (Fin r)]

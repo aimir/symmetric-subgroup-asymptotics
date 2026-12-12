@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleDerivedFiveSurvival
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryDerivedGeneration
-import SymmetricSubgroupAsymptotics.CFSGInvolutionOrder
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleDerivedFiveSurvival
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryDerivedGeneration
+public import SymmetricSubgroupAsymptotics.CFSGInvolutionOrder
+
+@[expose] public section
 
 /-! Two genuine derived-fixed involutions give parity in the ORIGINAL
 ReeF4 model for EVERY m, including its full-centre Tits quotient at0.
@@ -9,6 +13,7 @@ central quotient; here it is factored into actual square-one elements.
 No group order, simple/finite premise, ambient identification or new
 full-positive membership assumption is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourAndTitsEvenOrder

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralDerived
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalRadicalSupport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralDerived
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalRadicalSupport
+
+@[expose] public section
 
 /-! The actual central upper radical is the literal extreme-entry
 transvection. Its precise inverse parameter remains a valid central

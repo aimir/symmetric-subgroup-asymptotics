@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.NonabelianMonolithicQuotientChiefSaving
 normal subgroup may occur either in the original group or in an actual
 monolithic quotient. Neither constructor assumes a chief-series bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace Non2UnipotentPrefixFiniteMenu

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOpposedSubgroupPeelingChain
-import Mathlib.Data.Fin.Tuple.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOpposedSubgroupPeelingChain
+public import Mathlib.Data.Fin.Tuple.Basic
+
+@[expose] public section
 
 /-! Actual ordered parameter coverage from genuine opposed peels.
 Each coordinate is an element of its literal inversion block, conjugated
 by the original inverse prefix. No finite enumeration, cardinal equality
 or subgroup generation assertion is substituted for coverage. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOpposedPeelingOrderedParameters
@@ -44,8 +49,8 @@ theorem exists_residual_parameters (U V : Subgroup G) (w : ℕ → G) (n : ℕ)
     refine ⟨p.1.val,p.1.property,Fin.snoc b p.2.val,?_,?_⟩
     · intro j
       refine Fin.lastCases ?_ (fun i => ?_) j
-      · simpa only [Fin.snoc_last,Fin.val_last] using p.2.property
-      · simpa only [Fin.snoc_castSucc,Fin.val_castSucc] using hb i
+      · simpa only [Fin.snoc_last,Fin.val_last] using! p.2.property
+      · simpa only [Fin.snoc_castSucc,Fin.val_castSucc] using! hb i
     · rw [he,←hrow]
       simp only [wordPrefix,orderedProduct,Fin.snoc_last,Fin.snoc_castSucc]
       group
@@ -64,6 +69,6 @@ theorem exists_parameters_of_opposition (U V : Subgroup G) (w : ℕ → G) (n : 
     rw [residual_eq_bot_of_opposition U V w n hdis hopp] at hr
     exact hr
   refine ⟨b,hb,?_⟩
-  simpa only [hr1,mul_one,inv_mul_cancel,one_mul] using he
+  simpa only [hr1,mul_one,inv_mul_cancel,one_mul] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGOpposedPeelingOrderedParameters

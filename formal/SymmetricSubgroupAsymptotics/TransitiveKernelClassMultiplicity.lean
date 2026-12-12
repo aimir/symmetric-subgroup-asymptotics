@@ -1,10 +1,15 @@
-import Mathlib.Data.Finite.Card
-import Mathlib.Data.Fintype.Sum
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.SetTheory.Cardinal.NatCard
+public import Mathlib.Data.Fintype.Sum
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! A homogeneous actual partition with at least two classes has every
 class of size at most half the carrier. No primitivity is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.TransitiveKernelClassMultiplicity

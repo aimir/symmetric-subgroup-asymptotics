@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBStarBridge
-import SymmetricSubgroupAsymptotics.CFSGSingularPlaneTriangle
-import SymmetricSubgroupAsymptotics.CFSGIncidenceStarAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBStarBridge
+public import SymmetricSubgroupAsymptotics.CFSGSingularPlaneTriangle
+public import SymmetricSubgroupAsymptotics.CFSGIncidenceStarAction
+
+@[expose] public section
 
 /-! Original singular points are recovered from the intersecting,
 nonadjacent relation on original singular two-planes. Every local star
 axiom is proved from the original Gram form. Preservation of this plane
 relation by an arbitrary group automorphism is a separate count step. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneFamilyAction

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.NormalSubgroupOrbitIndex
-import Mathlib.GroupTheory.IndexNormal
-import Mathlib.GroupTheory.Exponent
+module
+
+public import SymmetricSubgroupAsymptotics.NormalSubgroupOrbitIndex
+public import Mathlib.GroupTheory.IndexNormal
+public import Mathlib.GroupTheory.Exponent
+
+@[expose] public section
 
 /-! Original-action square tests used by the two-half natural-module
 induction. The terminal elementary kernel is kept as an actual index-two
 subgroup. No wreath classification or replacement action is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinarySquareActionStructure
 
@@ -100,7 +105,7 @@ theorem semiregular_four_of_index_two_elementary_kernel
   · intro x
     have he := hK z x
     change (g ^ 2) ^ 2 • x = x at he
-    simpa only [← pow_mul] using he
+    simpa only [← pow_mul] using! he
   · intro x hx
     obtain ⟨h, hh⟩ := MulAction.exists_smul_eq G x y
     have he := Equiv.congr_fun (hz h).eq x

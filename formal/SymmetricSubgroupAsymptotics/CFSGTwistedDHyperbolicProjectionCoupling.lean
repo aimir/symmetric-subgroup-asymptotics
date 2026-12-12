@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicCoordinates
-import SymmetricSubgroupAsymptotics.CFSGDotProductMixedProbes
-import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarPointFunctionals
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGDotProductMixedProbes
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarPointFunctionals
+
+@[expose] public section
 
 /-! Fixing every actual singular point in the hyperbolic coordinate
 sum forces ONE common nonzero scalar on both paired projections of
@@ -8,6 +12,7 @@ any image representative with nonzero paired dot product. The two
 scalars are coupled on a genuine actual mixed singular plane; the
 proof works unchanged in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicProjectionCoupling

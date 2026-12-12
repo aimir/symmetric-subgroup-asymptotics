@@ -5,6 +5,9 @@ rank-ten degree32 templates. Only denominators of order two/four need the
 small original-coordinate capacity; larger ones use the proved universal
 quotient-centre bound. The selected normal F is the whole actual quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
@@ -63,13 +66,13 @@ theorem derived_five_twelve_normalF_packet
         exact (Nat.mul_le_mul (Nat.pow_le_pow_left hd256 4) (Nat.pow_le_pow_left hz64 5)).trans (by norm_num)
       · have hlarge : 8≤Nat.card L := by
           have hp := Nat.pow_le_pow_right (by decide : 0<2) (by omega : 3≤k)
-          simpa only [←hk] using hp
+          simpa only [←hk] using! hp
         have hd64 : Nat.card (commutator (G ⧸ N))≤64 := by nlinarith
         exact (Nat.mul_le_mul (Nat.pow_le_pow_left hd64 4) (Nat.pow_le_pow_left hz256 5)).trans (by norm_num)
   have hp := normalF_fiveQuarter_packet_of_actual_product_bound
     (⊤ : Subgroup (G ⧸ N)) 16 8 (by
       simpa only [targetCommutator,commutator_def,targetCentralizer,
-        Subgroup.coe_top,Subgroup.centralizer_univ] using hb) (by
-      simpa only [targetCentralizer,Subgroup.coe_top,Subgroup.centralizer_univ] using hz256)
+        Subgroup.coe_top,Subgroup.centralizer_univ] using! hb) (by
+      simpa only [targetCentralizer,Subgroup.coe_top,Subgroup.centralizer_univ] using! hz256)
   exact ⟨⊤,inferInstance,hp⟩
 end SymmetricSubgroupAsymptotics

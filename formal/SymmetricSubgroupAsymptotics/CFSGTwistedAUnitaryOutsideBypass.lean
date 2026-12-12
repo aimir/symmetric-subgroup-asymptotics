@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryIndependentProjectionNeighbor
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRankFourProjectionNorm
-import SymmetricSubgroupAsymptotics.CFSGHermitianRankTwoMixedSpace
-import SymmetricSubgroupAsymptotics.CFSGHermitianAnisotropicBypass
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryIndependentProjectionNeighbor
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRankFourProjectionNorm
+public import SymmetricSubgroupAsymptotics.CFSGHermitianRankTwoMixedSpace
+public import SymmetricSubgroupAsymptotics.CFSGHermitianAnisotropicBypass
+
+@[expose] public section
 
 /-! The actual odd-five outside graph has no proportional-projection
 obstruction. A nonzero vector in the original standard-plane kernel gives
 an adjacent outside singular vector with independent half-projection. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
@@ -29,7 +34,7 @@ theorem exists_unitaryRankFour_outside_bypass (q : CFSG.PrimePower)
     fun x hx y hy => unitaryStandardSingularSpace_pair_zero q 4 x hx y hy⟩
   have hdP : 2 ≤ Module.finrank (q.Extension 2) P.val := by
     change 2 ≤ Module.finrank (q.Extension 2) (unitaryStandardSingularSpace q 4)
-    simpa only [unitaryStandardSingularSpace_finrank] using (show 2 ≤ (4 + 1) / 2 by decide)
+    simpa only [unitaryStandardSingularSpace_finrank] using! (show 2 ≤ (4 + 1) / 2 by decide)
   obtain ⟨u, hu, hu0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot
     (restrictedHermitianKernel_nonzero_of_two_le sig H P hdP R)
   have huP : u ∈ unitaryStandardSingularSpace q 4 := hu.1
@@ -44,10 +49,10 @@ theorem exists_unitaryRankFour_outside_bypass (q : CFSG.PrimePower)
   have hTn : unitaryNaturalPair q 4 (R + u) (R + u) = 0 := by
     have hh := hermitian_orthogonal_sum_self sig H R u 1 hRu huR
     change hermitianPair sig H (R + u) (R + u) = 0
-    simpa only [one_smul, hnR, hnu, mul_zero, zero_add] using hh
+    simpa only [one_smul, hnR, hnu, mul_zero, zero_add] using! hh
   have hTW : R + u ∉ unitaryRankFourHalf q := by
     intro h
-    exact hRW (by simpa only [add_sub_cancel_right] using (unitaryRankFourHalf q).sub_mem h huW)
+    exact hRW (by simpa only [add_sub_cancel_right] using! (unitaryRankFourHalf q).sub_mem h huW)
   have hRT : unitaryNaturalPair q 4 R (R + u) = 0 := by
     change hermitianPair sig H R (R + u) = 0
     rw [hermitianPair_add_right, hnR, hru, zero_add]
@@ -62,7 +67,7 @@ theorem exists_unitaryRankFour_outside_bypass (q : CFSG.PrimePower)
   obtain ⟨c,hc⟩ := hprop
   have hc0 : c ≠ 0 := by
     intro h
-    exact hpS (by simpa only [h, zero_smul] using hc.symm)
+    exact hpS (by simpa only [h, zero_smul] using! hc.symm)
   have hxu : LinearIndependent (q.Extension 2) ![unitaryRankFourProjection q R,u] :=
     hermitian_anisotropic_singular_independent sig H _ _
       (unitaryRankFourProjection_norm_ne_zero q R hRW hR) hu0 hun

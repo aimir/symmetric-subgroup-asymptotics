@@ -1,6 +1,11 @@
-import SymmetricSubgroupAsymptotics.Non2LiftBound
-import SymmetricSubgroupAsymptotics.ElementaryBinaryKernelOriginalChart
+module
+
+public import SymmetricSubgroupAsymptotics.Non2LiftBound
+public import SymmetricSubgroupAsymptotics.ElementaryBinaryKernelOriginalChart
+
+@[expose] public section
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalKernelModuleChart
 variable {G B : Type} [Group G] [Group B] (pi : G →* B)

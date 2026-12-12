@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Module.LinearMap.End
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.Module.LinearMap.End
+public import Mathlib.Tactic.Module
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Parameterized rank-one word calculations on literal quadratic
 strings, without division by two. They apply in every characteristic. -/

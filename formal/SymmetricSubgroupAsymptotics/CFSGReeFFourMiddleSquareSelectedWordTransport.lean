@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareBracketRootData
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordRootElementSign
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSimpleRootParametrization
-import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveRootUnits
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareBracketRootData
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordRootElementSign
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSimpleRootParametrization
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveRootUnits
+
+@[expose] public section
 
 /-! Literal characteristic-two Weyl-word transport to the SAME selected
 E6 root parameter. The target lattice equality is retained explicitly;
 there is no choice of a replacement finite-field root parametrization. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix

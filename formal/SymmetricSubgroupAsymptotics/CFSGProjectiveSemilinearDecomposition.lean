@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGProjectiveFrameFieldSurjectivity
-import SymmetricSubgroupAsymptotics.CFSGProjectiveFrameAlignment
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveFrameFieldSurjectivity
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveFrameAlignment
+
+@[expose] public section
 
 /-! Every actual finite-field collineation is the composite of an
 actual linear point map and a coordinate field automorphism. This is
 derived from the proved frame alignment and exact frame stabilizer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped LinearAlgebra.Projectivization
 namespace SymmetricSubgroupAsymptotics.CFSGProjectiveSemilinearDecomposition
@@ -42,6 +47,6 @@ theorem exists_decomposition (f : collineationGroup (F := F) (n := n))
     (linearPointEquiv a) (k.val p)) he
   change (linearPointEquiv a) (pointEquiv s p) =
     (linearPointEquiv a) ((linearPointEquiv a).symm (f.val p)) at hh
-  simpa only [Equiv.apply_symm_apply] using hh.symm
+  simpa only [Equiv.apply_symm_apply] using! hh.symm
 
 end SymmetricSubgroupAsymptotics.CFSGProjectiveSemilinearDecomposition

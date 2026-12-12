@@ -53,7 +53,7 @@ theorem representationHom_weighted_finrank_le_coordinates
   have h := moduleHom_weighted_finrank_le_coordinate_bounds
     (k := k) (R := k[G]) (A := sigma.asModule) weight n
     (fun i ↦ (tau i).asModule) allowance hmodule rho.asModule fi hi
-  simpa only [rho.asModuleEquiv.finrank_eq] using h
+  simpa only [rho.asModuleEquiv.finrank_eq] using! h
 
 /-- The sharp four-point head bound also records the dimension required
 to attain two. This is valid for every transitive binary-group action. -/
@@ -67,7 +67,7 @@ theorem twoGroup_fourPoint_subrepresentationHead_weighted
           (Representation.trivial (ZMod 2) G (ZMod 2))) ≤
       Module.finrank (ZMod 2) S.toSubmodule + 3 := by
   have hhead := twoGroup_permutationSubrepresentationHead_le_width hG 2
-    (by simpa using hcard) x S
+    (by simpa using! hcard) x S
   norm_num at hhead
   by_cases htwo : 2 ≤ Module.finrank (ZMod 2)
       (S.toRepresentation.IntertwiningMap

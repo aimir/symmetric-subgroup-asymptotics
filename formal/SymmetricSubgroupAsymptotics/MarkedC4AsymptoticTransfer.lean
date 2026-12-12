@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.MarkedC4MomentGraphs
-import SymmetricSubgroupAsymptotics.MarkedC4PsiAnalysis
-import SymmetricSubgroupAsymptotics.MarkerDefectSum
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4MomentGraphs
+public import SymmetricSubgroupAsymptotics.MarkedC4PsiAnalysis
+public import SymmetricSubgroupAsymptotics.MarkerDefectSum
+
+@[expose] public section
 
 /-!
 # From the explicit marked-word error to the global asymptotic moment
@@ -11,6 +15,7 @@ estimate implies the epsilon formulation consumed by the F20 owner.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 

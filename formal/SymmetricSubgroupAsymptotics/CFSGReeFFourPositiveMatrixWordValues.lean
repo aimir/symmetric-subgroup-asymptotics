@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleWordInjective
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterFixedRoot
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleWordInjective
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterFixedRoot
+
+@[expose] public section
 
 /-! Opaque source-value bridges into one coordinate realization. The
 factor expressions contain no cross-owner highestMiddle or middlePair
 arguments when used in later conjugation statements. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

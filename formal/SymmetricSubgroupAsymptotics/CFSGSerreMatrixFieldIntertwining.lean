@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreSquareZeroMatrixOperators
-import SymmetricSubgroupAsymptotics.CFSGSerreFieldTensor
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreSquareZeroMatrixOperators
+public import SymmetricSubgroupAsymptotics.CFSGSerreFieldTensor
+
+@[expose] public section
 
 /-! Coefficient automorphisms intertwine the original tensor space and
 every proved integral square-zero matrix realization. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped TensorProduct
 namespace SymmetricSubgroupAsymptotics.CFSGSerreSquareZeroMatrix

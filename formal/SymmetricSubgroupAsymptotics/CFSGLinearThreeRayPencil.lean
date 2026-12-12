@@ -1,11 +1,16 @@
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+public import Mathlib.Tactic.Module
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Three genuine rays of a pencil determine its linear representative.
 The codomain may be larger than the domain: no ambient surjectivity or
 projective recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -42,7 +47,7 @@ theorem exists_scalar_of_three_pencil_rays (e L : V →ₗ[K] W) (x y : V)
   have hprod : (t' - t) * (c - b) = 0 := by
     calc
       _ = c * t' - c * t - (t' - t) * b := by ring
-      _ = 0 := by simpa only [hdc'] using hcoeff
+      _ = 0 := by simpa only [hdc'] using! hcoeff
   have hcb : c = b := sub_eq_zero.mp ((mul_eq_zero.mp hprod).resolve_left
     (sub_ne_zero.mpr (Ne.symm htt)))
   refine ⟨c, ?_, by rw [hcb]; exact hb.symm⟩

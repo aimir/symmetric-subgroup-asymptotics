@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.S8Seed6LowModels
 /-! Actual low-root equality and the selected normalizer's swap of the
  two literal low rows. Bidirectional ordinary words prove each equality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed6LowRelations
@@ -64,7 +65,7 @@ theorem inverse_normalizer_two :
     MulAut.conj (S8Seed6NormalizerRoots.normalizer⁻¹) • rows 2 = rows 1 := by
   have h := congrArg (fun W : Subgroup Ambient =>
     MulAut.conj (S8Seed6NormalizerRoots.normalizer⁻¹) • W) normalizer_one
-  simpa only [map_inv, inv_smul_smul] using h.symm
+  simpa only [map_inv, inv_smul_smul] using! h.symm
 
 end SymmetricSubgroupAsymptotics.S8Seed6LowRelations
 end

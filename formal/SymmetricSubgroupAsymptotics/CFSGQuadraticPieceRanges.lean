@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticMaximalSingularGallery
-import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarSemilinearPiece
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticMaximalSingularGallery
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarSemilinearPiece
+
+@[expose] public section
 
 /-! Ranges of genuine local linear representatives are actual singular
 spaces of the same dimension. A maximal domain has maximal range;
 disjoint domains have disjoint ranges because their rays are carried by
 the SAME injective point permutation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGQuadraticPieceRanges

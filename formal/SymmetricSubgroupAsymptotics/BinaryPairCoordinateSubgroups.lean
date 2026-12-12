@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.BinaryPairInvariantAxes
-import SymmetricSubgroupAsymptotics.BinaryCoordinateCuts
-import SymmetricSubgroupAsymptotics.BinaryPairJointSignatures
-import Mathlib.FieldTheory.Finiteness
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairInvariantAxes
+public import SymmetricSubgroupAsymptotics.BinaryCoordinateCuts
+public import SymmetricSubgroupAsymptotics.BinaryPairJointSignatures
+public import Mathlib.FieldTheory.Finiteness
+
+@[expose] public section
 
 /-! Checked coordinate cuts are transported to literal original subgroups
 through the reversible physical flip chart. Their cardinalities and full

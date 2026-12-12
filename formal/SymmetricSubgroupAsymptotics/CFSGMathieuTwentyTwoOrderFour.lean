@@ -6,6 +6,7 @@ construction. Pairwise disjoint cycle supports prove the eighth-power
 identity; only one selected original coordinate proves fourth-power
 nontriviality. No group order, identification, or catalogue is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyTwoOrderFour
 open CFSG.Models.Mathieu22Construction
@@ -87,9 +88,9 @@ theorem exists_order_four : ∃ g : CFSG.Models.Mathieu22, orderOf g = 4 := by
     change B.val^4 = 1 at hv
     rw [show B.val = b from rfl] at hv
     exact b_fourth_ne hv
-  have hg4 : (B^2)^4 = 1 := by simpa only [←pow_mul] using hB8
-  have hg2 : (B^2)^2 ≠ 1 := by simpa only [←pow_mul] using hB4
+  have hg4 : (B^2)^4 = 1 := by simpa only [←pow_mul] using! hB8
+  have hg2 : (B^2)^2 ≠ 1 := by simpa only [←pow_mul] using! hB4
   refine ⟨B^2,?_⟩
-  exact orderOf_eq_prime_pow (p := 2) (n := 1) (by simpa using hg2) (by simpa using hg4)
+  exact orderOf_eq_prime_pow (p := 2) (n := 1) (by simpa using! hg2) (by simpa using! hg4)
 
 end SymmetricSubgroupAsymptotics.CFSGMathieuTwentyTwoOrderFour

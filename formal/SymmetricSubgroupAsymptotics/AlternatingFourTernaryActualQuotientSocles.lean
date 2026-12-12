@@ -23,8 +23,8 @@ theorem quotientSocle
   let A := LinearSemidirectActualImageKernelChart.kernelModule action K
   let E := LinearSemidirectActualImageKernelChart.originalKernelChart action K
   have hpi : Function.Surjective pi := (projection action K).rangeRestrict_surjective
-  letI : IsSolvable B := AlternatingSignedImageStructure.isSolvable B
-  letI : IsSolvable K := E.isSolvable_of_solvable_base pi A
+  letI : Group.IsSolvable B := AlternatingSignedImageStructure.isSolvable B
+  letI : Group.IsSolvable K := E.isSolvable_of_solvable_base pi A
   have hu : UniformSubrepresentationGeneratorBound A.ρ 1 :=
     (ambient_uniform K heven).of_injective
       (LinearSemidirectActualImageKernelChart.inclusion action K)

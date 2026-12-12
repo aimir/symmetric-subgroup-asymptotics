@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Algebra.Algebra.Basic
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Module
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! Rational exponential collecting for a commuting cubic-nilpotent
 pair. The sum-cube identity removes the degree-three and degree-four

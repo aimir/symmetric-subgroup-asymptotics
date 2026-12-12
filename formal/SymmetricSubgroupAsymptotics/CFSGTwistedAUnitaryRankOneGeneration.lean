@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRankOneField
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnitRootTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRankOneField
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnitRootTwist
+
+@[expose] public section
 
 /-! Unconditional rank-one Gaussian base. Actual fixed-field SL2
 elementary generation gives membership in the literal upper/opposite

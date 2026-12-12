@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.BinaryPlaneCubicOrFixedVector
 real regular V4 lift available, or the actual linear image preserves a
 nonzero line in each quartet. No semantic catalogue case is discarded. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneZeroOddDichotomy
@@ -24,7 +27,7 @@ def localStabilizer (C : Subgroup Frame) : stabilizer C →* Linear where
     have hg : ((g : C) : Frame).right 0=0 := g.property
     have hi : ((g : C) : Frame).right⁻¹ 0=0 := by
       have he := congrArg ((g : C) : Frame).right.symm hg
-      simpa only [Equiv.symm_apply_apply] using he.symm
+      simpa only [Equiv.symm_apply_apply] using! he.symm
     change ((((g : C) : Frame)*((h : C) : Frame)).left 0)=_
     rw [PermutationalWreathProduct.mul_left]
     change ((g : C) : Frame).left 0*((h : C) : Frame).left
@@ -43,7 +46,7 @@ theorem dichotomy (C : Subgroup Frame) (hzero : oddKernel C=⊥)
     obtain ⟨q,hq⟩ := a.property
     have hqc : (((q : C) : Frame).left 0)^3=1 := by
       have hh : (a : Linear)^3=1 := by
-        simpa only [Subgroup.coe_pow, Subgroup.coe_one] using congrArg Subtype.val ha
+        simpa only [Subgroup.coe_pow, Subgroup.coe_one] using! congrArg Subtype.val ha
       rw [← hq] at hh
       exact hh
     have hqn : (((q : C) : Frame).left 0)≠1 := by

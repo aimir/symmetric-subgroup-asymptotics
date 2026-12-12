@@ -7,6 +7,7 @@ import Mathlib.Tactic.FinCases
 coordinates for half the original Gram norm. The opposite coordinate
 is twice the original negative head, so no factor two is suppressed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix BigOperators
@@ -30,7 +31,7 @@ theorem from_coordinates (h2 : (2 : K) ≠ 0) (n : ℕ) (v : Index (n + 1) → K
   obtain ⟨i, rfl⟩ := (tailEquiv n).surjective i
   cases i with
   | inl j =>
-    simpa only [fromCoordinates, Equiv.symm_apply_apply, Sum.elim_inl] using
+    simpa only [fromCoordinates, Equiv.symm_apply_apply, Sum.elim_inl] using!
       (show tailRestriction K n v j = v (tailEquiv n (Sum.inl j)) from rfl)
   | inr j =>
     fin_cases j

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalizerEnvelope
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckAmbientPositiveSylow
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalizerEnvelope
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckAmbientPositiveSylow
+
+@[expose] public section
 
 /-! The checked simultaneous-normalizer envelope specialized to the literal
 E6 Geck image. No identification of its diagonal factor with the generated

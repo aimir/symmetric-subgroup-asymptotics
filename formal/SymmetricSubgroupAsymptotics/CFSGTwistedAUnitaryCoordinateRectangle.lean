@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedPairing
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPairReciprocity
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedPairing
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPairReciprocity
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! One literal four-axis singular rectangle works in every original
 unitary rank at least three and every characteristic. Its nonzero cross
 value will detect that a common mixed ratio is fixed by the involution. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
@@ -70,14 +75,14 @@ theorem exists_unitary_coordinate_rectangle (q : CFSG.PrimePower) (s : ℕ) :
       unitaryNaturalPair q (s+3) v (e • w) = e * unitaryNaturalPair q (s+3) v w := by
     have hh := hermitianPair_smul (definingFieldAutomorphism q 2)
       (signedReversalUnit (q.Extension 2) (s+3) : Mat (q.Extension 2) (s+3)) 1 e v w
-    simpa only [one_smul,map_one,one_mul] using hh
+    simpa only [one_smul,map_one,one_mul] using! hh
   have hscaledLeft : unitaryNaturalPair q (s+3) (e • Z) U = 0 := by
     have hh := hermitianPair_smul (definingFieldAutomorphism q 2)
       (signedReversalUnit (q.Extension 2) (s+3) : Mat (q.Extension 2) (s+3)) e 1 Z U
     simp only [one_smul,mul_one] at hh
     change unitaryNaturalPair q (s+3) (e • Z) U =
       definingFieldAutomorphism q 2 e * unitaryNaturalPair q (s+3) Z U at hh
-    simpa only [mul_one,hZU,mul_zero] using hh
+    simpa only [mul_one,hZU,mul_zero] using! hh
   refine ⟨X,U,Y,e • Z,unitaryStandard_single_mem q (s+3) a (by change 2 * a.val + 1 ≤ s+3; omega),
     unitaryStandard_single_mem q (s+3) b (by change 2 * b.val + 1 ≤ s+3; omega),
     unitaryOpposite_single_mem q (s+3) b.rev (by rw [Fin.rev_rev]; change 2 * b.val + 1 ≤ s+3; omega),

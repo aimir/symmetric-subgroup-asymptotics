@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSubnormalSimpleProduct
-import SymmetricSubgroupAsymptotics.SubnormalCompositionRefinement
-import Mathlib.Data.Finset.Card
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSubnormalSimpleProduct
+public import SymmetricSubgroupAsymptotics.SubnormalCompositionRefinement
+public import Mathlib.Data.Finset.Card
+
+@[expose] public section
 
 /-! Any actual composition series of a finite product of nonabelian
 simple groups has at most one step per original coordinate. This bounds
 all original subnormal chains, rather than choosing a convenient series. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSimpleProductCompositionLength
 open CFSGNormalSubgroupSimpleProduct CFSGSubnormalSimpleProduct
@@ -65,7 +70,7 @@ theorem length_le_card_factors (s : SubnormalCompositionSeries (∀ i, S i)) :
       have hc := Finset.card_lt_card (support_strict S hn
         (s.chain j.castSucc).property (s.chain j.succ).property hstep)
       change j.val + 1 ≤ _
-      exact Nat.succ_le_of_lt (lt_of_le_of_lt (by simpa only [Fin.val_castSucc] using ih) hc)
+      exact Nat.succ_le_of_lt (lt_of_le_of_lt (by simpa only [Fin.val_castSucc] using! ih) hc)
   exact (hb (Fin.last _)).trans (Finset.card_le_univ _)
 
 end SymmetricSubgroupAsymptotics.CFSGSimpleProductCompositionLength

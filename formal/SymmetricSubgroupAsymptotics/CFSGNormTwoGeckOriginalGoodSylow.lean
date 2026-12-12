@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOriginalSylowGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOriginalSylowGeneration
+
+@[expose] public section
 
 /-! Actual good Sylow data descends from the canonical matrix group onto
 the ORIGINAL simple projective Serre model, through the established actual

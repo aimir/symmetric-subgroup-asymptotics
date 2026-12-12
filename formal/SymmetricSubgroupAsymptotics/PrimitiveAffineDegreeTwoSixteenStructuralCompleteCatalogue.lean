@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoSixteenInstalledSocl
 /-! Complete the exact original sixty-four one-frame callbacks. The two
 new families are structural proofs with the same published parameters. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer

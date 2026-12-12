@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimeRelativeCharacters
-import Mathlib.GroupTheory.Goursat
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeRelativeCharacters
+public import Mathlib.GroupTheory.Goursat
+
+@[expose] public section
 
 /-! Actual subdirect pair cores admit the correct relative-head rank step.
 The kernel of the second projection is identified with the literal normal
 axis of the first action. Its ambient conjugation is retained. The factors
 may be nonabelian, and no direct-product replacement of the core is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 variable {A B : Type*} [Group A] [Group B]
@@ -67,7 +72,7 @@ theorem subdirectRelativeCharacterMap_injective (K : Subgroup (A×B))
   apply Subtype.ext
   apply primeCharacterInflation_injective p (subdirectKernelEquiv K).symm.toMonoidHom
     (subdirectKernelEquiv K).symm.surjective
-  simpa only [subdirectRelativeCharacterMap,primeCharacterInflation] using congrArg Subtype.val h
+  exact congrArg Subtype.val h
 
 /-- Retained extendible axis characters of the original pair core. -/
 def subdirectRetainedCharacters (K : Subgroup (A×B))
@@ -93,7 +98,8 @@ theorem primeCharacterRank_subdirect_eq [Finite A] [Finite B]
     ext χ
     simp only [LinearMap.mem_ker,r,LinearMap.comp_apply]
     exact (subdirectRelativeCharacterMap_injective p K hA).eq_iff' (map_zero _) 
-  have h := r.finrank_range_add_finrank_ker
+  have h := LinearMap.finrank_range_add_finrank_ker (K := ZMod p)
+    (V := PrimeCharacters p K) (V₂ := primeRelativeCharacters p K.goursatFst) r
   rw [hk,primeCharacterRestriction_ker p (subdirectSecond K) hB,
     LinearMap.finrank_range_of_inj (primeCharacterInflation_injective p (subdirectSecond K) hB)] at h
   exact h.symm.trans (Nat.add_comm _ _)

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLatticeDegree
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixDiagonalKernel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLatticeDegree
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixDiagonalKernel
+
+@[expose] public section
 
 /-! The actual original Geck lattice grading has singleton nonzero fibres.
 Consequently a subgroup preserving each root degree and fixing the original

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimeDerivedOrderTwoProfiles
-import SymmetricSubgroupAsymptotics.BinaryCarrierWordHistory
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeDerivedOrderTwoProfiles
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWordHistory
+
+@[expose] public section
 
 /-! The six natural-number invariants of an original normal subgroup
 are the exact carrier row, after casting its two quotient slopes to the
 reals. This bridge changes no normal axis and assumes no numerical bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierProfileRows

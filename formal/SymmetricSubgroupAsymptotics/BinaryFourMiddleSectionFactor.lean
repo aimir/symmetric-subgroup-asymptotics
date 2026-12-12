@@ -5,6 +5,7 @@ submodule's literal middle-coordinate quotient. No complement is chosen
 in E, its target, or the original group extension. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryFourBlockAugmentation

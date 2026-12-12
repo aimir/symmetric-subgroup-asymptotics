@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4QuadraticStarIntersections
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4DualPolarFixedSpace
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4QuadraticStarIntersections
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4DualPolarFixedSpace
+
+@[expose] public section
 
 /-! The connected classes of ORIGINAL point/maximal-space star labels,
 joined by TWO distinct common original planes, are EXACTLY the original
 point labels. The converse is proved by fixed-space dual-polar paths;
 no residual quotient or connectedness assumption is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace
@@ -73,7 +78,8 @@ theorem pointStar_connected_iff_point_eq [Finite K] (S T : PointStarLabels K) :
       change Module.finrank K ↥(M.val.val ⊓ N.val.val) + 1 = 4 at hd
       change Module.finrank K ↥(M.val.val ⊓ N.val.val) = 3
       omega
-    have hh := Relation.ReflTransGen.lift e himage hp
+    have hh : Relation.ReflTransGen (SharedStarPair K) (e A) (e B) :=
+      Relation.ReflTransGen.lift e himage A B hp
     have ha : e A = S := Subtype.ext rfl
     have hb : e B = T := Subtype.ext (Prod.ext hU rfl)
     rw [ha, hb] at hh

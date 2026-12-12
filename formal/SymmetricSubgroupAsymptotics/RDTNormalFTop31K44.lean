@@ -9,6 +9,9 @@ import SymmetricSubgroupAsymptotics.NormalFPacketOfActualProduct
 zero-axis coordinate bound supplements generic source/derived cardinal
 estimates. No original normal or source-row census is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 open BinaryRegularEightNaturalRegistry (chart0 chart44)
@@ -69,7 +72,7 @@ theorem top31_kernel44_all_normal_unit
           (hU.to_quotient N) hdsmall hAbQ hnonab
       · have hc : Nat.card (F.ambientAxis N) =
             2^Module.finrank (ZMod 2) (F.ambientAxis N) := by
-          simpa only [Nat.card_zmod] using
+          simpa only [Nat.card_zmod] using!
             (Module.natCard_eq_pow_finrank (K := ZMod 2) (V := F.ambientAxis N))
         have hzero : Module.finrank (ZMod 2) (F.ambientAxis N) = 0 := by
           by_contra h
@@ -90,8 +93,8 @@ theorem top31_kernel44_all_normal_unit
   have hp := normalF_unit_packet_of_actual_product_bound (⊤ : Subgroup (U ⧸ N)) 8 4
     (by simpa only [MarkedC4.RDTNormalFInterface.targetCommutator,
       MarkedC4.RDTNormalFInterface.targetCentralizer,Subgroup.coe_top,
-      Subgroup.centralizer_univ] using (Nat.mul_le_mul hd hz).trans (by norm_num : 16*16 ≤ 2^8))
+      Subgroup.centralizer_univ] using! (Nat.mul_le_mul hd hz).trans (by norm_num : 16*16 ≤ 2^8))
     (by simpa only [MarkedC4.RDTNormalFInterface.targetCentralizer,Subgroup.coe_top,
-      Subgroup.centralizer_univ] using hz)
+      Subgroup.centralizer_univ] using! hz)
   exact ⟨⊤,inferInstance,hp.1,hp.2⟩
 end SymmetricSubgroupAsymptotics.BinaryPairFrame

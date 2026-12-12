@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalRankTwoTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalRankTwoTorus
+
+@[expose] public section
 
 /-! A literal long-axis rank-one Gauss identity in the whole original
 Model. The only computation is the checked sparse long action on eight
 coordinates, with two nonzero unit parameters. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -46,7 +51,7 @@ theorem longParameter_gauss (c a : Kˣ) :
       modelRoot CartanMatrix.G₂ K false 1 (-(c:K)^2*(a⁻¹:Kˣ)) *
         torusNode K 1 (-c*a⁻¹) * modelRoot CartanMatrix.G₂ K true 1 (a⁻¹:Kˣ) := by
   apply (modelEquivNatural K).injective
-  simpa only [map_mul,longParameter_native,longNode_native,modelEquivNatural_root] using
+  simpa only [map_mul,longParameter_native,longNode_native,modelEquivNatural_root] using!
     long_native_gauss K c a
 
 end SymmetricSubgroupAsymptotics.CFSGGTwoOriginalLongGauss

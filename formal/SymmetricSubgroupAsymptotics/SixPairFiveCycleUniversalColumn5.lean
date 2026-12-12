@@ -6,6 +6,7 @@ import Mathlib.Data.Fintype.Perm
 coordinates, and the720 actual permutations of six points. No subgroups,
 normal census, generated-group exporter, or owner classification occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SixPairFiveCycleUniversalPolynomial
 open BinarySixPointFiveCyclePolynomial

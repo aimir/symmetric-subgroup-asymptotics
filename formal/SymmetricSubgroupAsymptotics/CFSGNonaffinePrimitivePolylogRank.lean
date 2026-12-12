@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
 The finite menu is absorbed by genuine finite constants, not by assuming
 orders, displayed pairs or numerical outer callbacks. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGNonaffinePrimitivePolylogRank
@@ -33,8 +34,8 @@ theorem logb_le_natLog_add_one (n : ℕ) (hn : 0<n) :
     Real.logb 2 (n : ℝ) ≤ (Nat.log 2 n : ℝ)+1 := by
   have hh := IntegerLogSquareRootCeilingCertificate.log_upper n 1 (Nat.log 2 n+1)
     hn (by decide)
-    (by simpa only [pow_one] using (Nat.lt_pow_succ_log_self (by decide : 1<2) n).le)
-  simpa only [Nat.cast_add,Nat.cast_one,div_one] using hh
+    (by simpa only [pow_one] using! (Nat.lt_pow_succ_log_self (by decide : 1<2) n).le)
+  simpa only [Nat.cast_add,Nat.cast_one,div_one] using! hh
 
 theorem exists_uniform_rank_budget (hCFSG : CFSG.CFSGClassification) :
     ∃ A : ℕ, ∀ {G X : Type} [Group G] [Finite G] [Finite X] [MulAction G X]
@@ -54,7 +55,7 @@ theorem exists_uniform_rank_budget (hCFSG : CFSG.CFSGClassification) :
     have hL : 1≤Real.logb 2 (Nat.card X : ℝ) := by
       have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ)<2)
         (by norm_num : (0 : ℝ)<2) (by exact_mod_cast h2 : (2 : ℝ)≤Nat.card X)
-      simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ)<2)] using hh
+      simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ)<2)] using! hh
     have hl0 : (0 : ℝ)≤l := by positivity
     have hc0 : (0 : ℝ)≤C := by positivity
     have hs : (Real.logb 2 (Nat.card X : ℝ))^2≤((l : ℝ)+1)^2 :=

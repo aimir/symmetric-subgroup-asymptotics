@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticAllNaturalTransvections
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticAllNaturalTransvections
+
+@[expose] public section
 
 /-! Nontrivial natural transvections determine their original
 projective vector line. Full parameter root subgroups have exactly
 these labels, in every characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticTransvectionGeometry
 open CFSGSymplecticSerreMatrices

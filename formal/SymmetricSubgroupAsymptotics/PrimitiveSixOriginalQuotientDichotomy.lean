@@ -86,15 +86,15 @@ theorem quotientAlternative (N : Subgroup G) [N.Normal] :
     have hR : IsPGroup 2 R := by
       have hp : 0 < Nat.card R := Nat.card_pos
       by_cases hcard : Nat.card R=1
-      · exact IsPGroup.of_card (n := 0) (by simpa using hcard)
+      · exact IsPGroup.of_card (n := 0) (by simpa using! hcard)
       · have htwo : Nat.card R = 2 := by omega
-        exact IsPGroup.of_card (n := 1) (by simpa only [pow_one] using htwo)
+        exact IsPGroup.of_card (n := 1) (by simpa only [pow_one] using! htwo)
     have hk : IsPGroup 2 f.ker :=
       (ZModModule.isPGroup_multiplicative (n := 2) (G := S)).of_equiv C.equiv
     have hQ : IsPGroup 2 (G ⧸ N) := by
       have ht := (hR.to_subgroup (⊤ : Subgroup R)).comap_of_ker_isPGroup f hk
       have ht' : IsPGroup 2 (⊤ : Subgroup (G ⧸ N)) := by
-        simpa only [Subgroup.comap_top] using ht
+        simpa only [Subgroup.comap_top] using! ht
       exact ht'.of_equiv Subgroup.topEquiv
     let idMap : Representation.IntertwiningMap A.ρ A.ρ :=
       { toLinearMap := LinearMap.id, isIntertwining' _ := rfl }

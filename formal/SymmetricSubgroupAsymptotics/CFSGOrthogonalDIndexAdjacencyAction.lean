@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPlaneFamilyAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveRootRelation
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualNeighborCount
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPlaneFamilyAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveRootRelation
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualNeighborCount
+
+@[expose] public section
 
 /-! Every automorphism of the SAME projective D quotient preserves
 the exact adjacency of ALL original Q-singular two-planes, in every
 characteristic and rank>=4. This uses the intrinsic root-product test;
 it does not distinguish the D4 triality-related point types. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPlaneFamilyAction

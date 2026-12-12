@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.NormalImageQuotient
+module
+
+public import SymmetricSubgroupAsymptotics.NormalImageQuotient
+
+@[expose] public section
 
 /-! The relative second isomorphism theorem retains the original ambient
 conjugation. It identifies the heads of N/(N∩K) and NK/K, including the

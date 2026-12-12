@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourInnerBracketFixedBlocks
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleRootSupport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourInnerBracketFixedBlocks
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleRootSupport
+
+@[expose] public section
 
 /-! The six actual root arrows for the degree-two commutator of the
 whole outer parameter and its middle-Weyl conjugate C. Two arrows have
@@ -7,6 +11,7 @@ the SAME root and cancel in characteristic two; the other four are
 exactly the degree-two roots of the already proved whole blocks D,E.
 Their degree-three terms are retained, not equated to one. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

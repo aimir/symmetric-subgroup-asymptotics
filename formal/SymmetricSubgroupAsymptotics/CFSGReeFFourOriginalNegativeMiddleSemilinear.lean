@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeMiddleRestriction
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMiddleSemilinear
-import SymmetricSubgroupAsymptotics.CFSGReeFFourTorusScalarCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeMiddleRestriction
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMiddleSemilinear
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourTorusScalarCoordinates
+
+@[expose] public section
 
 /-! The genuine original negative middle restriction normalizes the
 native Suzuki torus. Every required conjugator is an actual element of
 the intrinsic diagonal; no negative normalizer premise is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeMiddleSemilinear
@@ -27,7 +32,7 @@ private theorem transported_action {C G : Type*} [Group G] (i j : C→G) (w d : 
 private theorem inverse_conj_mem {G : Type*} [Group G] (D : Subgroup G) (w x : G)
     (hw : w∈Subgroup.normalizer (D : Set G)) (hx : x∈D) : w⁻¹*x*w∈D := by
   have hwi := (Subgroup.normalizer (D : Set G)).inv_mem hw
-  simpa only [inv_inv] using (Subgroup.mem_normalizer_iff.mp hwi x).mp hx
+  simpa only [inv_inv] using! (Subgroup.mem_normalizer_iff.mp hwi x).mp hx
 
 private theorem invert_conjugation {G : Type*} [Group G] (w x t : G)
     (he : w⁻¹*x*w=t) : x=w*t*w⁻¹ := by rw [←he];group
@@ -63,7 +68,7 @@ theorem negativeMiddleAction_conjugate_torus (m : ℕ) (hm : 0<m)
   have hRp (x : CFSGSuzukiUnipotent.unipotentSubgroup m) :
       originalMiddleEmbedding m hm (CFSGSuzukiUnipotent.torusAutHom m c x)=
         dp*originalMiddleEmbedding m hm x*dp⁻¹ := by
-    simpa only [middleScalar_outer,inv_inv] using original_fixed_torus_middle_action m hm c 1 x
+    simpa only [middleScalar_outer,inv_inv] using! original_fixed_torus_middle_action m hm c 1 x
   have hR (x : CFSGSuzukiUnipotent.unipotentSubgroup m) :
       originalNegativeMiddleEmbedding m hm (CFSGSuzukiUnipotent.torusAutHom m c x)=
         dn*originalNegativeMiddleEmbedding m hm x*dn⁻¹ :=

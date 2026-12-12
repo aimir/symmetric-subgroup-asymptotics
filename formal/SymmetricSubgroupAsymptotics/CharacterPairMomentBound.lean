@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CharacterPairMoment
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.Linarith
+module
+
+public import SymmetricSubgroupAsymptotics.CharacterPairMoment
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-!
 # Turning retained four-selection incidence into the pair moment
@@ -13,6 +17,7 @@ may be dropped merely because the local reversible model exists.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 attribute [local instance] Fintype.ofFinite
@@ -64,7 +69,7 @@ theorem aggregate_card_le_quarter_power (hzero : ∀ b i, f b i ≠ 0)
   apply aggregate_card_le_of_incidence f hzero (A ^ (1 / 4 : ℝ))
     (Real.rpow_nonneg hA _)
   have hp : (A ^ (1 / 4 : ℝ)) ^ 4 = A := by
-    simpa only [one_div] using Real.rpow_inv_natCast_pow hA (by decide : (4 : ℕ) ≠ 0)
+    simpa only [one_div, Nat.cast_ofNat] using Real.rpow_inv_natCast_pow hA (by decide : (4 : ℕ) ≠ 0)
   rw [hp]
   exact hinc
 

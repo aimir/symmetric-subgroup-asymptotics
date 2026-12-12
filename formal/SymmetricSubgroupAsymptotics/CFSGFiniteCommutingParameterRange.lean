@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFiniteCommutingParameterHom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFiniteCommutingParameterHom
+
+@[expose] public section
 
 /-! The explicit finite commuting-parameter word parametrizes exactly the
 join of its actual factor ranges. This supports radical normalization by
 its displayed root generators, without a root census or new recognition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFiniteCommutingParameterRange

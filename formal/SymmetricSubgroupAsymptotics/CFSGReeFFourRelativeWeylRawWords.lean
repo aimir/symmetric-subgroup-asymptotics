@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeSimpleWeyl
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordDegree
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeSimpleWeyl
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordDegree
+
+@[expose] public section
 
 /-! Literal E6 word values of the two exceptional-fixed original F4
 relative Weyl elements. These equalities use the faithful original map,
 without a claim about the size of a relative Weyl group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

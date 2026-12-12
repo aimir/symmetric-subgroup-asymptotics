@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingMaximalCliques
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingMaximalCliques
+
+@[expose] public section
 
 /-! Every full coordinate-axis pullback is maximal, with no collapse
 of the original fibres. This supplies all three genuine local cliques. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingTwins
 variable {A B C X : Type*} [Nontrivial A] [Nontrivial B] [Nontrivial C]

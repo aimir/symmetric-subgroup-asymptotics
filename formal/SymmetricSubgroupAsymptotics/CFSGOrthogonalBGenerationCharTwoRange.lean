@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCharTwoRestriction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCharTwoRestriction
+
+@[expose] public section
 
 /-! Exact image of characteristic-two restriction: the actual C
 elementary root subgroup. Surjectivity uses finite-field square roots on
 the terminal parameters, not an unproved B/C model identification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCharTwoRange
@@ -35,7 +40,7 @@ theorem restriction_range_eq [Finite K] (r : ℕ) :
   · refine ⟨rootElement K r neg i a, ?_⟩
     rw [naturalRestriction_root, if_pos hi]
   · obtain ⟨t, ht⟩ := isSquare_of_charTwo' a
-    have ht' : t ^ 2 = a := by simpa only [pow_two] using ht.symm
+    have ht' : t ^ 2 = a := by simpa only [pow_two] using! ht.symm
     refine ⟨rootElement K r neg i t, ?_⟩
     rw [naturalRestriction_root, if_neg hi, ht']
 

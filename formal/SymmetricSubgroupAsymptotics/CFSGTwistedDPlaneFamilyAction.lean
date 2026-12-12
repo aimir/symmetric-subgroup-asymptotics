@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDProjectivePlaneLabel
-import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyPermutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDProjectivePlaneLabel
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyPermutation
+
+@[expose] public section
 
 /-! Arbitrary automorphisms of the actual relative central quotient
 permute all singular two-planes of its fixed-field quadratic space.
 The action uses exact injective whole-root-subgroup labels, rather
 than a presumed polar point action or a lift to the matrix group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDPlaneFamilyAction

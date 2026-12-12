@@ -5,6 +5,7 @@ import Mathlib.Data.Nat.Prime.Basic
 GL determinant kernel and the actual full central SL quotient. No order
 formula for SL or projective SL, or recognition theorem, is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ProjectiveLinearPrimeDivisor

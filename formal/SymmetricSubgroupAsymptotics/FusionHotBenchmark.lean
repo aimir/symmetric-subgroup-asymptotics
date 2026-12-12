@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.FusionPointingRatio
+module
+
+public import SymmetricSubgroupAsymptotics.FusionPointingRatio
+
+@[expose] public section
 
 /-!
 # An elementary hot-pointing denominator

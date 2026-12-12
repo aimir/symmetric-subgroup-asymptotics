@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleRootCharacters
-import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorusWordAction
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleFactorInjective
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleRootCharacters
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorusWordAction
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleFactorInjective
+
+@[expose] public section
 
 /-! Genuine product-torus action on the two literal middle A3 factors.
 The paired factor requires just equality of its two original simple
 scalars; the application to folded F4 supplies this equality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -37,7 +42,7 @@ theorem product_torus_highestMiddle (K : Type) [Field K] (x : Fin 6 → Kˣ) (a 
       highestMiddle K (a*((powerHom A x 2*powerHom A x 3)*powerHom A x 4 : Kˣ)) := by
   have h := product_torus_positive_word_action K x [2,4] 3 a
   rw [highest_character] at h
-  simpa only [rootWord,canonicalWord,mul_one,highestMiddle] using h
+  simpa only [rootWord,canonicalWord,mul_one,highestMiddle] using! h
 
 theorem product_torus_middlePair (K : Type) [Field K] (x : Fin 6 → Kˣ)
     (h24 : powerHom A x 2=powerHom A x 4) (a : K) :

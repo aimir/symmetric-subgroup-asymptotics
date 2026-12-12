@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleScalarColumnAction
-import SymmetricSubgroupAsymptotics.CFSGFFourMiddleScalarWordLists
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleScalarResidual
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleScalarColumnAction
+public import SymmetricSubgroupAsymptotics.CFSGFFourMiddleScalarWordLists
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleScalarResidual
+
+@[expose] public section
 
 /-! The single tested variable column belongs to the literal original
 middle residual. The bridge uses prescribed original root parameters,
 not recognition of a separate rank-one action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix
@@ -22,7 +27,7 @@ open CFSGReeFFourOriginalMiddleWeylScalarWord CFSGReeFFourRelativeSimpleWeyl
 open CFSGFFourOriginalMiddleWords CFSGFFourOriginalMiddleParameterHoms
 open CFSGReeFFourOppositeGenerationAssembly
 
-private def tokenRoot (K : Type) [Field K] [Finite K] [CharP K 2]
+def tokenRoot (K : Type) [Field K] [Finite K] [CharP K 2]
     (c d : K) (a : Action) : Model CartanMatrix.F₄ K :=
   modelRoot CartanMatrix.F₄ K a.1.1 a.1.2 (monomialValue c d a.2)
 

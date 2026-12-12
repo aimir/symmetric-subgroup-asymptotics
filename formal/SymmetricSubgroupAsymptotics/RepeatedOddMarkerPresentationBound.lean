@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.RepeatedOddMarkerPartitionSum
-import SymmetricSubgroupAsymptotics.RepeatedCharacterPresentations
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedOddMarkerPartitionSum
+public import SymmetricSubgroupAsymptotics.RepeatedCharacterPresentations
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+@[expose] public section
 
 /-!
 # Weighted presentation upper bound for the original marker family
@@ -13,6 +17,7 @@ no assertion that all presentations are distinct original images, is used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

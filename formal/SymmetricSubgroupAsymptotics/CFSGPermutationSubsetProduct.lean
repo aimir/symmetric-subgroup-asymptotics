@@ -6,6 +6,9 @@ import Mathlib.Algebra.Pointwise.Stabilizer
 subgroup preserving a subset. The split embedding is the actual
 sum-complement chart; pure projected elements stay in the SAME Sylow. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical Pointwise
 

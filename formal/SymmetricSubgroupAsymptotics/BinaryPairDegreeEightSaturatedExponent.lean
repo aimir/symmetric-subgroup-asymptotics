@@ -6,6 +6,9 @@ abelianization extension bound forces exponent two in the original whole
 abelianization. All actual lifts and the full correlated kernel remain in
 the original physical pair frame. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -28,9 +31,9 @@ theorem saturated_pair_kernel_radical
   have he := pGroup_relativeRadical_eq_inf_commutator_of_abelianization_saturation
     2 hU F.top.rangeRestrict F.top.rangeRestrict_surjective
     (fun k => F.physical_kernel_pow_two ⟨k.val, by
-      simpa only [MonoidHom.ker_rangeRestrict] using k.property⟩)
-    (by simpa only [MonoidHom.ker_rangeRestrict] using hsat)
-  simpa only [MonoidHom.ker_rangeRestrict] using he
+      simpa only [MonoidHom.ker_rangeRestrict] using! k.property⟩)
+    (by simpa only [MonoidHom.ker_rangeRestrict] using! hsat)
+  simpa only [MonoidHom.ker_rangeRestrict] using! he
 
 theorem regular_abelianization_pow_two_of_saturated_kernel
     (hH : F.top.range = Subgroup.closure (Set.range BinaryMenuCayley8T3.generators))

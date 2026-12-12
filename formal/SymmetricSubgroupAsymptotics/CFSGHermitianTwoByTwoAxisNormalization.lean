@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoCongruence
-import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoConeGeneration
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoCongruence
+public import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoConeGeneration
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+@[expose] public section
 
 /-! A genuine GL2 coordinate change normalizes two independent rank-one
 image rays. The matrix is constructed from the displayed columns, and
 its invertibility follows from their actual nonzero determinant. No
 unitary-group membership for this auxiliary coordinate change is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -21,7 +26,7 @@ theorem exists_two_column_unit (v w : Fin 2 → K)
   have hM : M.det ≠ 0 := by
     rw [Matrix.det_fin_two]
     change v 0 * w 1 - w 0 * v 1 ≠ 0
-    simpa only [mul_comm] using hdet
+    simpa only [mul_comm] using! hdet
   obtain ⟨D, hD⟩ := (Matrix.isUnit_iff_isUnit_det M).mpr (isUnit_iff_ne_zero.mpr hM)
   refine ⟨D, ?_, ?_⟩
   · rw [hD]

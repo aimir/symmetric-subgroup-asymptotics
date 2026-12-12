@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PrimeAbelianization
-import SymmetricSubgroupAsymptotics.Non2SylowReduction
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeAbelianization
+public import SymmetricSubgroupAsymptotics.Non2SylowReduction
+
+@[expose] public section
 
 /-! Actual automorphism and Sylow-normalizer actions on the prime quotient. -/
 

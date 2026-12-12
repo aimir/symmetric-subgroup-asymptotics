@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveSections
-import SymmetricSubgroupAsymptotics.CFSGFFourE6DiagramFixed
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedHeightClassLifting
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveSections
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6DiagramFixed
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedHeightClassLifting
+
+@[expose] public section
 
 /-! Every identity-field diagram-fixed E6 height class has a representative
 in the actual folded F4 subgroup. Singleton and paired root sections are
 combined by the proved finite involution-orbit product theorem. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

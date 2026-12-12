@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.BinaryEightTop29CoordinateAction
 /-! A small original-top center bound, on the same certified64 rows and
 five literal original generators. No quotient-center substitution is made. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxHeartbeats 1000000
 noncomputable section
@@ -29,6 +32,6 @@ theorem center_card_le_two : Nat.card (Subgroup.center H) ≤ 2 := by
     apply rowEquiv.symm.injective
     exact congrArg (fun i : {i : Fin 64 // centralGenerators (rowEquiv i)} => i.val) h
   exact (Nat.card_le_card_of_injective f hf).trans_eq (by
-    simpa only [Nat.card_eq_fintype_card] using central_count)
+    simpa only [Nat.card_eq_fintype_card] using! central_count)
 
 end SymmetricSubgroupAsymptotics.BinaryEightTop29GroupBounds

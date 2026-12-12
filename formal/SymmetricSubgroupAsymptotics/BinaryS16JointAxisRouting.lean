@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryS16JointOrbitData
-import SymmetricSubgroupAsymptotics.BinaryCarrierCanonicalCertifiedSlotBridge
-import SymmetricSubgroupAsymptotics.FusionOrbitQuotientAxisTransport
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16JointOrbitData
+public import SymmetricSubgroupAsymptotics.BinaryCarrierCanonicalCertifiedSlotBridge
+public import SymmetricSubgroupAsymptotics.FusionOrbitQuotientAxisTransport
+
+@[expose] public section
 
 /-!
 # Certified routing for the joint S16 orbit profile
@@ -11,6 +15,7 @@ uses no second orbit-profile choice.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 open scoped Classical Pointwise
@@ -249,7 +254,7 @@ theorem occurrence_eq_self
     (BinaryS16JointOrbitData.data H hH).occurrence q.1 q.2 =
       ⟨q.1,rfl⟩ := by
   apply Subtype.ext
-  simpa [BinaryS16JointOrbitData.data] using
+  simpa [BinaryS16JointOrbitData.data] using!
     ((BinaryS16JointOrbitData.data H hH).occurrence q.1 q.2).property
 
 @[simp] theorem exactOrbitChart_transport_point_coe
@@ -325,11 +330,11 @@ theorem localModelDeletedAxis_map_eq
       exact hy
     · intro hx
       exact ⟨x,hx,rfl⟩
-  simpa [K,localModelActionEquivOfEq] using hid
+  simpa [K,localModelActionEquivOfEq] using! hid
 
 /-- The positive width-four certificate transports its stored physical slot
 to the canonical occurrence axis. -/
-private def positiveRouteC4Core
+def positiveRouteC4Core
     (o : OrbitProfileFromOrbits.Orbit H)
     (j : Fin ((BinaryS16JointOrbitData.data H hH).multiplicity o))
     (W : SmallOrbitWitness 4 H)
@@ -404,7 +409,7 @@ private def positiveRouteC4Core
                   D.pointEquiv T.eC).symm H)).goursatFst).map
               T.E.toMonoidHom := by
             rw [localModelDeletedAxis_map_eq H hmodel ho T.eC]
-      _ = W.axis := by simpa [M] using T.axis_eq
+      _ = W.axis := by simpa [M] using! T.axis_eq
   · exact R.certified.toCertifiedSlot
 
 /-- The width-four core, reindexed by the two certificate-dependent numerical
@@ -448,7 +453,7 @@ physical slot of a width-four route unchanged. -/
 
 /-- The positive degree-eight certificate transports its stored physical slot
 to the canonical occurrence axis. -/
-private def positiveRouteC8Core
+def positiveRouteC8Core
     (o : OrbitProfileFromOrbits.Orbit H)
     (j : Fin ((BinaryS16JointOrbitData.data H hH).multiplicity o))
     (W : BinaryDegreeEightNormalizerSaturatedDirect.OrbitWitness H)
@@ -523,7 +528,7 @@ private def positiveRouteC8Core
                   D.pointEquiv T.eC).symm H)).goursatFst).map
               T.E.toMonoidHom := by
             rw [localModelDeletedAxis_map_eq H hmodel ho T.eC]
-      _ = W.axis := by simpa [M] using T.axis_eq
+      _ = W.axis := by simpa [M] using! T.axis_eq
   · exact R.certified.toCertifiedSlot
 
 
@@ -564,7 +569,7 @@ physical slot of a degree-eight route unchanged. -/
   unfold positiveRouteC8Core
   simp
 
-private def positiveRouteC16Core
+def positiveRouteC16Core
     (o : OrbitProfileFromOrbits.Orbit H)
     (j : Fin ((BinaryS16JointOrbitData.data H hH).multiplicity o))
     (W : BinaryDegree16PhysicalAnalyticClosure.OrbitWitness H)
@@ -639,7 +644,7 @@ private def positiveRouteC16Core
                   D.pointEquiv T.eC).symm H)).goursatFst).map
               T.E.toMonoidHom := by
             rw [localModelDeletedAxis_map_eq H hmodel ho T.eC]
-      _ = W.axis := by simpa [M] using T.axis_eq
+      _ = W.axis := by simpa [M] using! T.axis_eq
   · exact R.certified.toCertifiedSlot
 
 /-- The degree-sixteen core, reindexed without changing its physical slot. -/

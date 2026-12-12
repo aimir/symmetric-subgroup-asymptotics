@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveCollecting
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalHigherRootCovariance
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedCoordinateArithmetic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveCollecting
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalHigherRootCovariance
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedCoordinateArithmetic
+
+@[expose] public section
 
 /-! The actual ORIGINAL Ree automorphism has the checked signed polynomial
 coordinate map on the injective six-root word chart. This is a source group
 identity, not a claim that arbitrary fixed quotient coordinates lift. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoSixWordTwist

@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualNormalFMarkedPeel
 /-! One original degree-eight proper-normal-F packet. Its mixed
 commutator and centralizer are bounded in the same original carrier. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped commutatorElement
 namespace SymmetricSubgroupAsymptotics.RDTNormalFSelectedEightThirtyFive

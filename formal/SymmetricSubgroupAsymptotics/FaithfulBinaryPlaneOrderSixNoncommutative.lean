@@ -11,6 +11,7 @@ eight-frame local-row catalogue.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -28,7 +29,7 @@ theorem binaryPlaneGL_not_isMulCommutative :
   let e := Matrix.GeneralLinearGroup.toLin (n := Fin 2) (R := ZMod 2)
   apply hAB
   apply e.injective
-  simpa only [map_mul] using (mul_comm' (e A) (e B))
+  simpa only [map_mul] using! (mul_comm' (e A) (e B))
 
 theorem not_isMulCommutative_of_faithful_binary_plane_card_six
     {G V : Type} [Group G] [Finite G]
@@ -51,8 +52,8 @@ theorem not_isMulCommutative_of_faithful_binary_plane_card_six
         representationGeneralLinear rho h := by
       apply (LinearMap.GeneralLinearGroup.congrLinearEquiv e).injective
       simpa only [phi, coordinateGeneralLinearRepresentation,
-        MonoidHom.comp_apply] using hgh
-    simpa only [representationGeneralLinear] using congrArg Units.val hunits
+        MonoidHom.comp_apply] using! hgh
+    simpa only [representationGeneralLinear] using! congrArg Units.val hunits
   let glEquiv := Matrix.GeneralLinearGroup.toLin
     (n := Fin 2) (R := ZMod 2)
   letI : Finite BinaryPlaneGL :=

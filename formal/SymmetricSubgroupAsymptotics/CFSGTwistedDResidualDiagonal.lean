@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDCoordinateDiagonal
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFrameReduction
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankPairedTorus
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNormOneTorusIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDCoordinateDiagonal
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFrameReduction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankPairedTorus
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNormOneTorusIndex
+
+@[expose] public section
 
 /-! Literal final-pair diagonals are the actual frame residues. The
 retained norm/quotient fibre is realized by the original paired-torus
 words in the same relative-root subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDResidualDiagonal
@@ -37,7 +42,7 @@ theorem pairedTorus_norm_one (n : ℕ) (q : CFSG.PrimePower) (c : (q.Extension 2
   have hnorm : (c : q.Extension 2) * (unitFrobenius q c : q.Extension 2) = 1 := by
     have h := congrArg (fun z : (CFSGTwistedA2FixedField.fixedField q)ˣ =>
       ((z : CFSGTwistedA2FixedField.fixedField q) : q.Extension 2)) hn
-    simpa only [normHom_val, Units.val_one, OneMemClass.coe_one, unitFrobenius_val] using h
+    simpa only [normHom_val, Units.val_one, OneMemClass.coe_one, unitFrobenius_val] using! h
   have hσ : (unitFrobenius q c : q.Extension 2) = (c : q.Extension 2)⁻¹ := by
     apply mul_left_cancel₀ (Units.ne_zero c)
     rw [hnorm, mul_inv_cancel₀ (Units.ne_zero c)]

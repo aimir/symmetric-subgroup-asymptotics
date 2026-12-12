@@ -1,11 +1,16 @@
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! The characteristic-prime factor justified by a nonabelian central
 extension with an isotropic quotient image. This is not a bound for an
 abelian radical. All cardinal factors come from one stabilizer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 
 namespace SymmetricSubgroupAsymptotics.CentralExtensionIsotropicOrbitNumerics
@@ -23,7 +28,7 @@ theorem prime_mul_orbit_le_index (p q v m c w l O : ℕ)
         _ = (p * c) * v ^ 2 := by ring
         _ ≤ q * v ^ 2 := Nat.mul_le_mul_right (v ^ 2) hcentral
         _ ≤ q * v ^ 2 * l := by
-          simpa only [mul_one] using Nat.mul_le_mul_left (q * v ^ 2) (show 1 ≤ l by omega)
+          simpa only [mul_one] using! Nat.mul_le_mul_left (q * v ^ 2) (show 1 ≤ l by omega)
         _ = _ := hexact.symm
     exact (Nat.mul_le_mul_left p hO).trans (Nat.le_of_mul_le_mul_right hbound hc)
   · have hwgt : 1 < w := by omega

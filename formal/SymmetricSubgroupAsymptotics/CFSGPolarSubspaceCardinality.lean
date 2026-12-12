@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGPolarSubspaceEquivalence
-import Mathlib.LinearAlgebra.Projectivization.Cardinality
-import Mathlib.Algebra.Module.Submodule.Equiv
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPolarSubspaceEquivalence
+public import Mathlib.LinearAlgebra.Projectivization.Cardinality
+public import Mathlib.Algebra.Module.Submodule.Equiv
+
+@[expose] public section
 
 /-! Original points in a singular subspace are exactly its projective
 points. Over a finite field the reversible incidence transport therefore
 preserves its actual dimension, including the zero subspace. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped LinearAlgebra.Projectivization
 namespace SymmetricSubgroupAsymptotics.CFSGPolarSubspacePoints
@@ -60,7 +65,7 @@ def imagePointsEquiv (W : Subspaces B) :
     PointsInside B W≃PointsInside B (imageSubspace B f l hinc horth W) where
   toFun P := ⟨f P.val,(point_le_image_iff B f l hinc W P.val).mpr P.property⟩
   invFun P := ⟨f.symm P.val,(point_le_image_iff B f l hinc W (f.symm P.val)).mp (by
-    simpa only [f.apply_symm_apply] using P.property)⟩
+    simpa only [f.apply_symm_apply] using! P.property)⟩
   left_inv P := Subtype.ext (f.symm_apply_apply P.val)
   right_inv P := Subtype.ext (f.apply_symm_apply P.val)
 

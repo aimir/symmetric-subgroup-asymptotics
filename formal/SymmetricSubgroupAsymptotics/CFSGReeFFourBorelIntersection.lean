@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMiddleParabolic
-import SymmetricSubgroupAsymptotics.CFSGReeFFourDerivedOppositeSylow
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMiddleParabolic
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourDerivedOppositeSylow
+
+@[expose] public section
 
 /-! The retained diagonal in the original exceptional-fixed group is the
 intersection of its two actual Sylow normalizers. A positive element
 normalizing the opposite Sylow is trivial, so the proved U-D Borel
 factorization suffices. No new torus identification is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBorelIntersection
@@ -31,6 +36,9 @@ private theorem diagonal_le_negative_normalizer (m : ℕ) :
 
 private theorem positive_inf_negative_normalizer (m : ℕ) :
     fixedPositive m⊓Subgroup.normalizer (fixedNegative m : Set (originalModelFixed m))=⊥ := by
+  letI : Finite (originalModelFixed m) :=
+    Finite.of_injective (CFSGReeFFourFixedAmbientHom.fixedAmbientHom m)
+      (CFSGReeFFourFixedAmbientHom.fixedAmbientHom_injective m)
   let e := MulAut.conj (oppositionFixed m)
   let Q : Sylow 2 (originalModelFixed m) :=
     (fixedPositiveSylow m).mapSurjective (f:=e.toMonoidHom) e.surjective

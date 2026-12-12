@@ -10,6 +10,7 @@ relative exact sequence adds the head of the actual normal top image.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -56,8 +57,8 @@ theorem eightPair_relativeHead_le_six
       Module.finrank (ZMod 2) (primeRelativeCharacters 2 M) ≤ 2)
     (N : Subgroup U) [N.Normal] :
     Module.finrank (ZMod 2) (primeRelativeCharacters 2 N) ≤ 6 := by
-  have hpow : Nat.card I = 2 ^ 3 := by simpa only [hcard] using (by decide : 8 = 2 ^ 3)
-  simpa only [hcard] using F.relativeHead_le_half_add_top hact hpow 2 htop N
+  have hpow : Nat.card I = 2 ^ 3 := by simpa only [hcard] using! (by decide : 8 = 2 ^ 3)
+  simpa only [hcard] using! F.relativeHead_le_half_add_top hact hpow 2 htop N
 
 end SymmetricSubgroupAsymptotics.BinaryPairFrame
 

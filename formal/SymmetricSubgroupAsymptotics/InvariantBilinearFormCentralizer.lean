@@ -6,6 +6,7 @@ pullback becomes adjoint congruence. This does not classify any orbit
 of forms, and does not identify characteristic-two quadratic forms
 having the same polar form. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -47,7 +48,7 @@ theorem nondegenerate_iff_bijective (B : LinearMap.BilinForm K V) (hB : B.Nondeg
       have hz : operatorEquiv B hB C x = 0 := hB.1 _ (fun y =>
         (operatorEquiv_apply B hB C x y).trans (hx y))
       apply hC.1
-      simpa only [map_zero] using hz
+      simpa only [map_zero] using! hz
     · intro y hy
       apply hB.2 y
       intro x

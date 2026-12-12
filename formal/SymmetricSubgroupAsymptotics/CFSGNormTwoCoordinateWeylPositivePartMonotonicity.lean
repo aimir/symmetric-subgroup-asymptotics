@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylIntersectionCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylIntersectionCardinality
+
+@[expose] public section
 
 /-! Root-sign containment gives containment of the full positive Weyl
 intersections. These are the actual sign parts, rather than recursively
 peeled residual subgroups. No converse to a residual containment is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -40,8 +45,8 @@ theorem positive_part_le_of_root_implication (K : Type) [Field K] [Finite K]
   intro k hk
   have hw : ∀ j, 0 ≤ (wordRoot A hs hp b₀ s₀ w k.val).val j := by
     simpa only [signRoots, Bool.false_eq_true, if_false, Finset.mem_filter,
-      Finset.mem_univ, true_and] using hk
+      Finset.mem_univ, true_and] using! hk
   simpa only [signRoots, Bool.false_eq_true, if_false, Finset.mem_filter,
-    Finset.mem_univ, true_and] using hroot k hw
+    Finset.mem_univ, true_and] using! hroot k hw
 
 end SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylPositivePartMonotonicity

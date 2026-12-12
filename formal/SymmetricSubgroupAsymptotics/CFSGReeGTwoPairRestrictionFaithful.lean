@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoRootRestrictionFaithful
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPairRestriction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoRootRestrictionFaithful
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPairRestriction
+
+@[expose] public section
 
 /-! The actual derived opposite-pair stabilizer restricts faithfully to
 its same positive Ree subgroup. Transitivity on the other Sylows, not an
 assumed rank-one recognition theorem, discharges the kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoPairRestrictionFaithful

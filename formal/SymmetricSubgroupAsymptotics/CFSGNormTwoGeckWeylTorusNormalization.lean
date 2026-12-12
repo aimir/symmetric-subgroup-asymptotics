@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSignedRootColumns
-import SymmetricSubgroupAsymptotics.CFSGNormTwoReflectedPairing
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylSquareTorus
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelNormalization
-import SymmetricSubgroupAsymptotics.CFSGConjugationClosureNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSignedRootColumns
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoReflectedPairing
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylSquareTorus
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelNormalization
+public import SymmetricSubgroupAsymptotics.CFSGConjugationClosureNormalizer
+
+@[expose] public section
 
 /-! Actual Weyl normalization of the literal diagonal torus.
 The matrix proof checks the original Cartan and signed root columns,
@@ -64,7 +68,7 @@ theorem weyl_mul_torus (K : Type) [Field K] (i j : Fin r) (t : Kˣ) :
       module
   ext u v
   have hh := congrFun (hcol v) u
-  simpa only [Matrix.mulVec_single_one] using hh
+  simpa only [Matrix.mulVec_single_one, Matrix.col_apply] using hh
 
 theorem weyl_conjugate_torus_generator (K : Type) [Field K] (i j : Fin r) (t : Kˣ) :
     canonicalWeyl (realizationData A hs hp b s) K i*parameterTorus A hs hp b s K j t*

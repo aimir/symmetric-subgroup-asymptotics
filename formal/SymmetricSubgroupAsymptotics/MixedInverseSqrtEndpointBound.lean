@@ -1,12 +1,17 @@
-import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
-import Mathlib.Analysis.Convex.Jensen
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
+public import Mathlib.Analysis.Convex.Jensen
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 
 /-! A shared endpoint principle for the inverse-rate square-root envelopes
 appearing after characteristic divisor weights. Squaring gives a positive
 linear combination of x^-2, x^-1, a constant and x. Convexity retains the
 whole interval; no grid, cutoff, group or asymptotic premise is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.MixedInverseSqrtEndpointBound
 
@@ -42,7 +47,7 @@ theorem square_convex (a b c k : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
     (convexOn_const (2*a*b*k+b^2*c) (convex_Ioi (0 : ℝ)))).add
       (ConvexOn.smul hD hlin)
   have hexp : ConvexOn ℝ (Set.Ioi 0) (expanded a b c k) := by
-    simpa only [expanded,Pi.add_apply,smul_eq_mul,id_eq] using hsum
+    simpa only [expanded,Pi.add_apply,smul_eq_mul,id_eq] using! hsum
   apply hexp.congr
   intro x hx
   exact (square_expansion a b c k x hc hk hx).symm

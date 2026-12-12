@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleFixedCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleFixedCoordinates
+
+@[expose] public section
 
 /-! Primitive coefficient coordinates for the two endpoint axes. The
 last signed tensor vector is an integral unit times its actual original
 root coefficient, uniformly over every field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointAxisCoefficients

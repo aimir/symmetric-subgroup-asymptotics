@@ -7,6 +7,7 @@ at most two normal generators. The proof uses the actual kernel and image,
 so it also applies to a nontrivial action on the cyclic kernel. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

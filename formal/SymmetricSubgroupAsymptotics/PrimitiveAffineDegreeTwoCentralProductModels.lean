@@ -1,10 +1,14 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoCentralProductSummed
-import SymmetricSubgroupAsymptotics.CentralBinaryProductNormalAxes
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoThreePairsEasySource
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveLin
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoCentralProductSummed
+public import SymmetricSubgroupAsymptotics.CentralBinaryProductNormalAxes
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoThreePairsEasySource
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveLin
+
+@[expose] public section
 
 /-!
-# The literal `A4 × C2` and `S4 × C2` three-pair models
+# The literal `CentralProductA4 × C2` and `CentralProductS4 × C2` three-pair models
 
 This file supplies the group-specific input to the source-summed theorem.
 The checked `CentralBinaryProductCore` dichotomy is used literally.  An axis
@@ -15,15 +19,15 @@ source.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
 namespace SymmetricSubgroupAsymptotics
 namespace Non2UnipotentPrefixFiniteMenu
 
-private abbrev C2 := Multiplicative (ZMod 2)
-private abbrev A4 := NaturalA4ScalarFourHead.G
-private abbrev S4 := Equiv.Perm (Fin 4)
+abbrev CentralProductA4 := NaturalA4ScalarFourHead.G
+abbrev CentralProductS4 := Equiv.Perm (Fin 4)
 
 namespace CentralBinaryProductModels
 
@@ -33,6 +37,11 @@ theorem epi_prod_two_le {J L : Type*} [Group J] [Finite J]
     [Group L] [Finite L] :
     Nat.card (GroupEpimorphism J (L × C2)) ≤
       Nat.card (GroupEpimorphism J L) * Nat.card (J →* C2) := by
+  letI : Finite (GroupEpimorphism J L) := Finite.of_injective
+    (fun f : GroupEpimorphism J L => (f.1 : J → L))
+    (fun _ _ h => Subtype.ext (DFunLike.coe_injective h))
+  letI : Finite (J →* C2) := Finite.of_injective
+    DFunLike.coe DFunLike.coe_injective
   let f : GroupEpimorphism J (L × C2) →
       GroupEpimorphism J L × (J →* C2) := fun φ =>
     (⟨(MonoidHom.fst L C2).comp φ.1, fun x => by
@@ -175,7 +184,7 @@ noncomputable def mapCoreEquiv
     have hW0V : W0 ≤ D.V := by
       intro x hx
       have hex : e x ∈ D.V.map e.toMonoidHom := hWV hx
-      simpa only [Subgroup.mem_map_equiv, e.symm_apply_apply] using hex
+      simpa only [Subgroup.mem_map_equiv, e.symm_apply_apply] using! hex
     have hmapW0 : W0.map e.toMonoidHom = W := by
       dsimp only [W0]
       exact Subgroup.map_comap_eq_self_of_surjective
@@ -194,9 +203,9 @@ noncomputable def mapCoreEquiv
     have hx' : e.symm x ∈ D.V := by
       apply D.selfCentralizing
       intro v hv
-      have h := hx (e v) ((Subgroup.mem_map_equiv).mpr (by simpa using hv))
+      have h := hx (e v) ((Subgroup.mem_map_equiv).mpr (by simpa using! hv))
       apply e.injective
-      simpa only [map_mul, e.apply_symm_apply, e.symm_apply_apply] using h
+      simpa only [map_mul, e.apply_symm_apply, e.symm_apply_apply] using! h
     exact (Subgroup.mem_map_equiv).mpr hx'
   noFixed := by
     intro v hv hcomm
@@ -204,7 +213,7 @@ noncomputable def mapCoreEquiv
     have hfix : ∀ x : L, x * e.symm v = e.symm v * x := by
       intro x
       apply e.injective
-      simpa only [map_mul, e.apply_symm_apply, e.symm_apply_apply] using hcomm (e x)
+      simpa only [map_mul, e.apply_symm_apply, e.symm_apply_apply] using! hcomm (e x)
     have hv1 := D.noFixed (e.symm v) hv' hfix
     calc
       v = e (e.symm v) := (e.apply_symm_apply v).symm
@@ -222,7 +231,7 @@ theorem naturalA4_eq_alternating :
   exact (show ∀ y : Equiv.Perm (Fin 4),
     y ∈ NaturalS4.a4Set ↔ Equiv.Perm.sign y = 1 by decide) x
 
-def naturalA4Equiv : NaturalS4.a4 ≃* A4 :=
+def naturalA4Equiv : NaturalS4.a4 ≃* CentralProductA4 :=
   MulEquiv.subgroupCongr naturalA4_eq_alternating
 
 def naturalA4Core : CentralBinaryProductCore NaturalS4.a4 where
@@ -240,7 +249,7 @@ def naturalA4Core : CentralBinaryProductCore NaturalS4.a4 where
       simp
     exact Subtype.ext (NaturalS4.t3_fixedPointFree _ hv ht)
 
-def a4Core : CentralBinaryProductCore A4 :=
+def a4Core : CentralBinaryProductCore CentralProductA4 :=
   mapCoreEquiv naturalA4Core naturalA4Equiv
 
 /-- The transported natural Klein layer is the kernel of the concrete
@@ -259,7 +268,7 @@ theorem a4Core_eq_topKernel :
     have hv2' : naturalA4Equiv.symm v ^ 2 = 1 := Subtype.ext hv2perm
     have hv2 : v ^ 2 = 1 := by
       apply naturalA4Equiv.symm.injective
-      simpa only [map_pow, map_one, naturalA4Equiv.symm_apply_apply] using hv2'
+      simpa only [map_pow, map_one, naturalA4Equiv.symm_apply_apply] using! hv2'
     have htop2 : NaturalA4ScalarFourHead.top v ^ 2 = 1 := by
       rw [← map_pow, hv2, map_one]
     exact (show ∀ z : CyclicThree, z ^ 2 = 1 → z = 1 by decide)
@@ -280,7 +289,7 @@ theorem a4Core_eq_topKernel :
       hmulcomm.is_comm.comm _ _
     exact congrArg Subtype.val hcomm
 
-def s4Core : CentralBinaryProductCore S4 where
+def s4Core : CentralBinaryProductCore CentralProductS4 where
   V := NaturalS4.klein
   minimal := NaturalS4.klein_minimal
   selfCentralizing := NaturalS4.klein_selfCentralizing
@@ -293,7 +302,7 @@ def s4Core : CentralBinaryProductCore S4 where
 
 /-! ## Comparator actions -/
 
-def a4ProductTop : A4 × C2 →* CyclicThree × C2 :=
+def a4ProductTop : CentralProductA4 × C2 →* CyclicThree × C2 :=
   NaturalA4ScalarFourHead.top.prodMap (MonoidHom.id C2)
 
 theorem a4ProductTop_surjective : Function.Surjective a4ProductTop :=
@@ -320,20 +329,20 @@ theorem a4ProductTop_ker : a4ProductTop.ker = a4Core.core := by
       exact hx
     · exact hsnd
 
-def a4QuotientTopEquiv : ((A4 × C2) ⧸ a4Core.core) ≃*
+def a4QuotientTopEquiv : ((CentralProductA4 × C2) ⧸ a4Core.core) ≃*
     CyclicThree × C2 :=
   (QuotientGroup.quotientMulEquivOfEq a4ProductTop_ker.symm).trans
     (QuotientGroup.quotientKerEquivOfSurjective a4ProductTop
       a4ProductTop_surjective)
 
-def a4QuotientAction : ((A4 × C2) ⧸ a4Core.core) →*
+def a4QuotientAction : ((CentralProductA4 × C2) ⧸ a4Core.core) →*
     Equiv.Perm (Fin 5) :=
   cyclicSixComparatorAction.comp a4QuotientTopEquiv.toMonoidHom
 
 theorem a4QuotientAction_injective : Function.Injective a4QuotientAction := by
   exact cyclicSixComparatorAction_injective.comp a4QuotientTopEquiv.injective
 
-def s4ProductTop : S4 × C2 →* Equiv.Perm (Fin 3) × C2 :=
+def s4ProductTop : CentralProductS4 × C2 →* Equiv.Perm (Fin 3) × C2 :=
   NaturalS4.pairing.prodMap (MonoidHom.id C2)
 
 theorem s4ProductTop_surjective : Function.Surjective s4ProductTop :=
@@ -361,13 +370,13 @@ theorem s4ProductTop_ker : s4ProductTop.ker = s4Core.core := by
       exact hfst
     · exact hsnd
 
-def s4QuotientTopEquiv : ((S4 × C2) ⧸ s4Core.core) ≃*
+def s4QuotientTopEquiv : ((CentralProductS4 × C2) ⧸ s4Core.core) ≃*
     Equiv.Perm (Fin 3) × C2 :=
   (QuotientGroup.quotientMulEquivOfEq s4ProductTop_ker.symm).trans
     (QuotientGroup.quotientKerEquivOfSurjective s4ProductTop
       s4ProductTop_surjective)
 
-def s4QuotientAction : ((S4 × C2) ⧸ s4Core.core) →*
+def s4QuotientAction : ((CentralProductS4 × C2) ⧸ s4Core.core) →*
     Equiv.Perm (Fin 5) :=
   s3c2Action.comp s4QuotientTopEquiv.toMonoidHom
 
@@ -378,22 +387,22 @@ theorem s4QuotientAction_injective : Function.Injective s4QuotientAction := by
 
 theorem a4_first_cold {b : ℕ} (J : Subgroup (Equiv.Perm (Fin b)))
     (hJ : ¬ CentralProductRankHot b J) :
-    (Nat.card (GroupEpimorphism J A4) : ℝ) ≤
+    (Nat.card (GroupEpimorphism J CentralProductA4) : ℝ) ≤
       156 * (2 : ℝ) ^ ((1 / 3 : ℝ) * b) :=
   NaturalA4RankTail.bottom_epi_cold J (not_or.mp hJ).2
 
-def s4ColdConstant : ℝ := 2 * Nat.card (S4 ≃* S4)
+def s4ColdConstant : ℝ := 2 * Nat.card (CentralProductS4 ≃* CentralProductS4)
 
 theorem s4ColdConstant_nonneg : 0 ≤ s4ColdConstant := by
   exact mul_nonneg (by norm_num) (Nat.cast_nonneg _)
 
 theorem s4_first_cold {b : ℕ} (J : Subgroup (Equiv.Perm (Fin b)))
     (_hJ : ¬ CentralProductRankHot b J) :
-    (Nat.card (GroupEpimorphism J S4) : ℝ) ≤
+    (Nat.card (GroupEpimorphism J CentralProductS4) : ℝ) ≤
       s4ColdConstant * (2 : ℝ) ^ ((1 / 3 : ℝ) * b) := by
   have h := NaturalS4.epi_card_le J
   calc
-    _ ≤ (2 * Nat.card (S4 ≃* S4) : ℝ) *
+    _ ≤ (2 * Nat.card (CentralProductS4 ≃* CentralProductS4) : ℝ) *
         (2 : ℝ) ^ ((1 / 4 : ℝ) * b) := h
     _ ≤ s4ColdConstant * (2 : ℝ) ^ ((1 / 3 : ℝ) * b) := by
       apply mul_le_mul_of_nonneg_left
@@ -402,9 +411,9 @@ theorem s4_first_cold {b : ℕ} (J : Subgroup (Equiv.Perm (Fin b)))
           nlinarith))
       exact s4ColdConstant_nonneg
 
-/-- The exact `A4 × C2` quotient package. -/
+/-- The exact `CentralProductA4 × C2` quotient package. -/
 noncomputable def a4TimesTwo :
-    PreE7CentralProductRankTailData (A4 × C2) where
+    PreE7CentralProductRankTailData (CentralProductA4 × C2) where
   E := a4Core.core
   action := a4QuotientAction
   action_injective := a4QuotientAction_injective
@@ -416,9 +425,9 @@ noncomputable def a4TimesTwo :
     rw [Nat.card_prod, alternatingGroup.card_of_card_eq_four (by simp)]
     norm_num [C2]
 
-/-- The exact `S4 × C2` quotient package. -/
+/-- The exact `CentralProductS4 × C2` quotient package. -/
 noncomputable def s4TimesTwo :
-    PreE7CentralProductRankTailData (S4 × C2) where
+    PreE7CentralProductRankTailData (CentralProductS4 × C2) where
   E := s4Core.core
   action := s4QuotientAction
   action_injective := s4QuotientAction_injective

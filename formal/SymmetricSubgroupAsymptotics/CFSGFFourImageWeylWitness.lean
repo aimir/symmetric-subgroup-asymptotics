@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourImageWeylAction
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRootFixed
-import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearEvenOrder
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourImageWeylAction
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRootFixed
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearEvenOrder
+
+@[expose] public section
 
 /-! Noncentrality in the SAME original F4 source-image group is witnessed
 on the image of its actual E_2 generator. This works in characteristic two

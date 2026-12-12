@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPointStars
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPointStars
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+@[expose] public section
 
 /-! Incidence with original singular two-planes recovers orthogonality
 on the original singular points. Consequently the constructed point
 action preserves the original polar relation, without assuming a
 semilinear realization or a polar automorphism theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneFamilyAction
 open CFSGOrthogonalBSerreMatrices CFSGOrthogonalBUnipotent

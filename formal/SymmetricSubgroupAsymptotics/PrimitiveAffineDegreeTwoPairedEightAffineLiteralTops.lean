@@ -4,6 +4,7 @@ import Mathlib.GroupTheory.Perm.Fin
 /-! Literal binary affine tops, independent of the growing paired catalogue. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

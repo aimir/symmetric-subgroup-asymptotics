@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.RepresentationFixedDisplacement
-import SymmetricSubgroupAsymptotics.PermutationBinaryOrbitSection
+module
+
+public import SymmetricSubgroupAsymptotics.RepresentationFixedDisplacement
+public import SymmetricSubgroupAsymptotics.PermutationBinaryOrbitSection
+
+@[expose] public section
 
 /-! Joint displacement slices for actual subgroups of the original
 acting group. Their preimages are actual fixed spaces, and are pulled
@@ -159,7 +163,7 @@ theorem permutationSection_displacementJoint_finrank_le_uniform_orbits
   have hb := permutationSection_displacementJoint_finrank_le_orbit_widths
     ρ K hG M q hq (fun _ => a) hcard
   simpa only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,
-    Fintype.card_eq_nat_card,horbits] using hb
+    Fintype.card_eq_nat_card,horbits,Nat.cast_id] using hb
 
 end OriginalPermutationSection
 end SymmetricSubgroupAsymptotics

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckInversionParts
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckEnvelopeBlocks
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateEnvelopeIntersection
-import SymmetricSubgroupAsymptotics.CFSGCentralTwistedProductCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckInversionParts
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckEnvelopeBlocks
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateEnvelopeIntersection
+public import SymmetricSubgroupAsymptotics.CFSGCentralTwistedProductCoordinates
+
+@[expose] public section
 
 /-! Unique actual E6 inversion and U/diagonal coordinates of a centrally
 twisted element retain genuine fixedness in the unipotent coordinates.
 Only the diagonal coordinate carries the central difference. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

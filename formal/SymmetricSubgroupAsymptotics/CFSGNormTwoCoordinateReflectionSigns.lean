@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoPositiveRootExcludedHeight
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLatticeDegree
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSignedRootColumns
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoPositiveRootExcludedHeight
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLatticeDegree
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSignedRootColumns
+
+@[expose] public section
 
 /-! An original coordinate reflection preserves the positive roots other
 than its own simple root, and the analogous negative statement. Only the

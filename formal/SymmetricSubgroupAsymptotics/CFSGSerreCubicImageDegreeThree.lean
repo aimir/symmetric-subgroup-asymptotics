@@ -1,14 +1,20 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreCubicMatrixOperators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreCubicMatrixOperators
+
+@[expose] public section
 
 /-! A proved rational fourth adjoint on a genuine cubic Serre image
 descends to the SAME integral lattice and every tensor base change.
 All mapped divided-power coefficients of degree at least four vanish;
 the actual third coefficient is retained in every characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped TensorProduct
 namespace SymmetricSubgroupAsymptotics.CFSGSerreCubicMatrix
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 open CFSG.Models.Chevalley
 variable {n : ℕ} {A : Matrix (Fin n) (Fin n) ℤ}
     {I : Type*} [Fintype I] [DecidableEq I] (D : Data A I)
@@ -75,6 +81,6 @@ theorem baseChange_rootOperator_conjugation (K : Type) [Field K]
   have hh := CFSGIntegralCubicRootOperators.operator_sum_eq_conjugation K t
     (fieldRoot D K neg i) (fieldSecond D K neg i) (fieldThird D K neg i) (baseChange D K x)
   simpa only [Finset.sum_range_succ,Finset.sum_range_zero,hz 4 (by omega),hz 5 (by omega),
-    hz 6 (by omega),smul_zero,add_zero] using hh
+    hz 6 (by omega),smul_zero,add_zero] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGSerreCubicMatrix

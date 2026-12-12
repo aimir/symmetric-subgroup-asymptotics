@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Group.End
-import Mathlib.Algebra.Group.Prod
-import Mathlib.Algebra.Group.Subgroup.Map
-import Mathlib.Algebra.Group.Subgroup.Basic
+module
+
+public import Mathlib.Algebra.Group.End
+public import Mathlib.Algebra.Group.Prod
+public import Mathlib.Algebra.Group.Subgroup.Map
+public import Mathlib.Algebra.Group.Subgroup.Basic
+
+@[expose] public section
 
 /-! Actual conjugation lifts of generators suffice to realize an
 entire parameter action. No homomorphism from the acting group into
@@ -9,6 +13,7 @@ the ambient group is required: the literal intertwining pairs form a
 subgroup of their product. This keeps all relations and possible
 central discrepancies in the original ambient group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGConjugationActionGraph
 variable {P L G : Type*} [Group P] [Group L] [Group G]
     (rho : L →* MulAut P) (psi : P →* G)
@@ -34,10 +39,10 @@ def intertwiningPairs : Subgroup (L×G) where
     have hh := ha ((rho a.1).symm p)
     rw [MulEquiv.apply_symm_apply] at hh
     have he := congrArg (fun z:G => a.2⁻¹*z*a.2⁻¹) hh
-    dsimp only at he
+    dsimp -failIfUnchanged only at he
     change a.2⁻¹*psi p=psi (rho (a.1⁻¹) p)*a.2⁻¹
     simpa only [map_inv,MulAut.coe_inv,mul_assoc,inv_mul_cancel_left,mul_inv_cancel,mul_one]
-      using he.symm
+      using! he.symm
 
 theorem lift_every_of_generators (S : Set L) (hgen : Subgroup.closure S=⊤)
     (hS : ∀ a∈S, ∃ g:G, ∀ p, g*psi p=psi (rho a p)*g) (a:L) :
@@ -76,12 +81,12 @@ theorem range_nonidentity_conjugate (S : Set L) (hgen : Subgroup.closure S=⊤)
     intro he
     apply ha
     apply Subtype.ext
-    simpa only [he,map_one] using hx.symm
+    simpa only [he,map_one] using! hx.symm
   have hy1 : y≠1 := by
     intro he
     apply hb
     apply Subtype.ext
-    simpa only [he,map_one] using hy.symm
+    simpa only [he,map_one] using! hy.symm
   obtain ⟨g,hg⟩ := conjugate_of_generators rho psi S hgen hS x y (htrans x y hx1 hy1)
   exact ⟨g,by rw [←hx,←hy]; exact hg⟩
 

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveTemplate
-import SymmetricSubgroupAsymptotics.Non2PreE7NumericalEarlierPackage
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveTemplate
+public import SymmetricSubgroupAsymptotics.Non2PreE7NumericalEarlierPackage
+
+@[expose] public section
 
 /-!
 # Numerical packaging for small fixed-degree additive owners
@@ -16,6 +20,7 @@ each of the fifteen small owners from rebuilding the catalogue plumbing.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

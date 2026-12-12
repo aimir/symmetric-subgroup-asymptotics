@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNormalizerMatrices
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryTriangularSimilitude
-import SymmetricSubgroupAsymptotics.CFSGUpperTriangularPSubgroups
-import Mathlib.GroupTheory.Sylow
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNormalizerMatrices
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryTriangularSimilitude
+public import SymmetricSubgroupAsymptotics.CFSGUpperTriangularPSubgroups
+public import Mathlib.GroupTheory.Sylow
+
+@[expose] public section
 
 /-! Every defining-characteristic p-subgroup of the SAME ORIGINAL upper
 normalizer lies in the actual original upper subgroup. Sylow lifting in
 the genuine finite natural pullback supplies the diagonal-one witnesses;
 no splitting of a central quotient or ambient unitary order is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -21,10 +26,10 @@ theorem pGroup_upper_diagonal_one {K G : Type} [Field K] [Group G]
   obtain ⟨k, hk⟩ := hG g
   have hp : rho g ^ (p ^ k) = 1 := by rw [← map_pow, hk, map_one]
   have he := congrArg (fun M : Mat K r => M i i) hp
-  dsimp only at he
+  dsimp -failIfUnchanged only at he
   rw [CFSGUpperUnitriangular.upper_diag_pow (hupper g), Matrix.one_apply_eq] at he
   apply iterateFrobenius_inj K p k
-  simpa only [iterateFrobenius_def, one_pow] using he
+  simpa only [iterateFrobenius_def, one_pow] using! he
 
 theorem originalFixed_finite (q : CFSG.PrimePower) (r : ℕ) (hr : 1 ≤ r) :
     Finite (Fixed r q) := by
@@ -54,7 +59,7 @@ theorem original_normalizer_pSubgroups (q : CFSG.PrimePower) (r : ℕ) (hr : 1 �
     · exact Subtype.ext hu
   let S : Sylow q.prime R := default
   have htop : ((S.mapSurjective hf : Sylow q.prime P) : Subgroup P) = ⊤ :=
-    ((S.mapSurjective hf).3 (hP.to_subgroup ⊤) le_top).symm
+    (S.mapSurjective hf).maximal_isPGroup.eq_of_le (hP.to_subgroup ⊤) le_top
   intro g hg
   have hgmap : (⟨g, hg⟩ : P) ∈ (S : Subgroup R).map f := by
     rw [← Sylow.coe_mapSurjective hf S, htop]

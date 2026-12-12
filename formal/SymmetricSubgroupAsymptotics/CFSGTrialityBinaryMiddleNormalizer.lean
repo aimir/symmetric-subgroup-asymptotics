@@ -7,6 +7,7 @@ It contains the same fixed middle radical, the actual short positive
 parameters, and the actual short Weyl word. Thus every displayed action
 retains the original-model projection provenance. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityBinaryMiddleNormalizer

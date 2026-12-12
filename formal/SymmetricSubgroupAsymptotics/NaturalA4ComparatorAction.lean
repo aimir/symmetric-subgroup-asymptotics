@@ -1,15 +1,20 @@
-import SymmetricSubgroupAsymptotics.ScalarFourHeadDefinitions
+module
+
+public import SymmetricSubgroupAsymptotics.ScalarFourHeadDefinitions
+
+@[expose] public section
 
 /-! # The regular C3 comparator on three labelled points -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
 namespace Non2UnipotentPrefixFiniteMenu
 namespace NaturalA4RankTail
 
-private noncomputable def c3PointEquiv : CyclicThree ≃ Fin 3 :=
+noncomputable def c3PointEquiv : CyclicThree ≃ Fin 3 :=
   Fintype.equivFin CyclicThree
 
 /-- The regular `C3` comparator on three labelled points. -/

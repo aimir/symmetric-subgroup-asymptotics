@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineWeightedOrderCost
-import SymmetricSubgroupAsymptotics.PrimeMultiplicityTwoRateBound
-import SymmetricSubgroupAsymptotics.ActualDivisorWeightRateBounds
-import SymmetricSubgroupAsymptotics.BinaryGeneralLinearMatchingPrimeMultiplicity
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineWeightedOrderCost
+public import SymmetricSubgroupAsymptotics.PrimeMultiplicityTwoRateBound
+public import SymmetricSubgroupAsymptotics.ActualDivisorWeightRateBounds
+public import SymmetricSubgroupAsymptotics.BinaryGeneralLinearMatchingPrimeMultiplicity
+
+@[expose] public section
 
 /-! Actual two-divisor rates on the ORIGINAL affine block action. The
 matching coefficient and all other prime multiplicities come from the
@@ -9,6 +13,7 @@ SAME actual GL order. Both divisor rates dominate one, so the genuine
 nonabelian ordinary costs remain paid. No final scalar estimate or
 current-degree Tracey/MN theorem is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineDominantDivisorCost
 open OriginalAffineBlockCharacteristicHead OriginalBinaryAffineWeightedOrderCost
@@ -69,12 +74,12 @@ theorem genRank_le_two_divisor_rates (hp : P.p = 2) (i : block.Points)
   let M := Nat.card (Matrix.GeneralLinearGroup (Fin d) (ZMod 2))
   let weight : ℕ → ℝ := fun p => min (divisorWeight t q e p) (divisorWeight t r f p)
   have ht : 2 ≤ t := by
-    simpa only [t,Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [t,Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have ht0 : (0 : ℝ) ≤ t := by positivity
   have hprimary : weight q ≤ (t : ℝ)*min (primaryRate q e) (1/(r : ℝ)^f) := by
     rw [mul_min_of_nonneg _ _ ht0]
     simpa only [weight,divisorRate,if_pos rfl,if_neg hqr,primaryRate,
-      div_eq_mul_inv,one_mul] using
+      div_eq_mul_inv,one_mul] using!
       min_divisorWeights_le_rate t q e r f q ht hq he hqd hr hf hrd
   have hother (p : ℕ) (hpq : p ≠ q) : weight p ≤ (t : ℝ)/(q : ℝ)^e := by
     calc
@@ -87,6 +92,6 @@ theorem genRank_le_two_divisor_rates (hp : P.p = 2) (i : block.Points)
   have hrank := genRank_le_min_divisorWeights J block P hp i q e r f hq he hqd hr hf hrd
   have hcombined := hrank.trans (add_le_add hcost le_rfl)
   simpa only [twoDivisorCost,totalMultiplicity,matchingMultiplicity,
-    Nat.cast_add,Nat.cast_ite,Nat.cast_zero,mul_assoc,mul_div_assoc,d,M,t,weight] using hcombined
+    Nat.cast_add,Nat.cast_ite,Nat.cast_zero,mul_assoc,mul_div_assoc,d,M,t,weight] using! hcombined
 
 end SymmetricSubgroupAsymptotics.OriginalBinaryAffineDominantDivisorCost

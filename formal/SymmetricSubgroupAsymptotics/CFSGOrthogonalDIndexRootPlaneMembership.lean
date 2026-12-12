@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootDisplacements
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootDisplacements
+
+@[expose] public section
 
 /-! A nonidentity actual D root belongs to the original root subgroup
 labelled by its SAME natural displacement range. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootDisplacements
@@ -18,7 +23,7 @@ theorem mem_conjugateRootLine_iff_exists (s : ℕ)
     obtain ⟨a, ha⟩ := (mem_highestRootLine_iff K s y).mp hy
     refine ⟨a, ?_⟩
     change g * y * g⁻¹ = x at he
-    simpa only [ha] using he.symm
+    simpa only [ha] using! he.symm
   · rintro ⟨a, rfl⟩
     exact ⟨highestRoot K s a, (mem_highestRootLine_iff K s _).mpr ⟨a, rfl⟩, rfl⟩
 

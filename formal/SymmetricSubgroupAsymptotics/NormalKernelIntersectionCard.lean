@@ -5,6 +5,9 @@ import Mathlib.Tactic.Linarith
 its SAME kernel intersection. Normality is unnecessary for the cardinal
 statement itself. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 variable {G : Type*} [Group G] [Finite G]

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7NonPairPhysicalFrontier
-import SymmetricSubgroupAsymptotics.FusionCarrierIncidence
-import SymmetricSubgroupAsymptotics.GrowingMenuMassCertificate
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7NonPairPhysicalFrontier
+public import SymmetricSubgroupAsymptotics.FusionCarrierIncidence
+public import SymmetricSubgroupAsymptotics.GrowingMenuMassCertificate
+
+@[expose] public section
 
 /-!
 # Numerical closure of the non-pair pre-E7 frontier
@@ -11,6 +15,7 @@ unowned axes charge their radical/transgression flag and Yoneda fibre jointly.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

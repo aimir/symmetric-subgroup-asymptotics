@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSLDoubleEmbedding
-import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryProjectiveCenter
-import SymmetricSubgroupAsymptotics.CFSGTypeAIndexReindex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSLDoubleEmbedding
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryProjectiveCenter
+public import SymmetricSubgroupAsymptotics.CFSGTypeAIndexReindex
+
+@[expose] public section
 
 /-! An actual C root star with q^(rank-1) parameters. The literal
 SL double embedding is faithful and lands in the SAME C elementary
 group. Centrality after its centre quotient pulls back to the actual
 SL group, where the original point-root chart separates parameters. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticIndexStarSubgroup

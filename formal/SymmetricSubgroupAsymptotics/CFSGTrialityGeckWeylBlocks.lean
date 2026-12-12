@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4SeparatingWeight
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDiagramCovariance
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWordLatticeSupport
-import Mathlib.Logic.Equiv.Option
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4SeparatingWeight
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDiagramCovariance
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWordLatticeSupport
+public import Mathlib.Logic.Equiv.Option
+
+@[expose] public section
 
 /-! Actual Geck Weyl words are invertible block permutations of the
 twenty-four root lines and the single Cartan block. The lattice support
 theorem supplies this assertion in every coefficient characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

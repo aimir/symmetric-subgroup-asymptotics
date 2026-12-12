@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckPositiveScalarNormalization
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalSignedSemilinear
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalMiddleTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckPositiveScalarNormalization
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalSignedSemilinear
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalMiddleTorus
+
+@[expose] public section
 
 /-! The literal middle torus has Cartan exponent minus one on the short
 axis, so the two normalized signed field actions agree. Undoing the

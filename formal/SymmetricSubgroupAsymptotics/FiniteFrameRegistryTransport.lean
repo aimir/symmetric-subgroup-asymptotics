@@ -13,6 +13,7 @@ transport steps and keeps the identifying equivalences explicit.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -114,7 +115,7 @@ def descendGroupEquiv
     Subrepresentation sigma where
   toSubmodule := B.toSubmodule
   apply_mem_toSubmodule g v hv := by
-    simpa using B.apply_mem_toSubmodule (e.symm g) hv
+    simpa using! B.apply_mem_toSubmodule (e.symm g) hv
 
 /-- The source and descended actions have equal coinvariant dimensions. -/
 theorem coinvariants_finrank_descendGroupEquiv

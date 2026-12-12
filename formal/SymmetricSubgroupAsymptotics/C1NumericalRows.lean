@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.C1LowCone
-import SymmetricSubgroupAsymptotics.FusionArbitraryWidth
+module
+
+public import SymmetricSubgroupAsymptotics.C1LowCone
+public import SymmetricSubgroupAsymptotics.FusionArbitraryWidth
+
+@[expose] public section
 
 /-! Numerical c=1 earlier-owner rows, with every polynomial and original
 divisor retained. These prove the complete numerical step for the listed
 exponents; concrete local epimorphism bounds and actual ownership remain
 separate group-theoretic obligations, not assumptions hidden in this file. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 open Filter

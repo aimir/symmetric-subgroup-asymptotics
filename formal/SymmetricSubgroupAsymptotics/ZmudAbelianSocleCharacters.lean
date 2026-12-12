@@ -7,6 +7,8 @@ all characters belonging to other primes. Nonabelian minimal normal
 subgroups are killed by every factor. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical BigOperators
 

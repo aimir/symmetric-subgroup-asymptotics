@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexShears
-import SymmetricSubgroupAsymptotics.CFSGMatrixBlockCell
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexShears
+public import SymmetricSubgroupAsymptotics.CFSGMatrixBlockCell
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! An actual opposite block cell in the literal D elementary group.
 The middle is ANY actual SL block, not just a triangular subfamily; the
 upper/lower alternating parameters are independently recovered from the
 original four matrix blocks. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexCell
@@ -52,7 +57,7 @@ theorem full_middle_cell_card_lower [Finite K] (s : ℕ) :
   rw [← pow_add] at h
   have he : Nat.card (EntryIndex (s + 4)) + Nat.card (EntryIndex (s + 4)) =
       (s + 4) * (s + 4 - 1) := by have hh := entryIndex_card_twice (s + 4); omega
-  simpa only [he] using h
+  simpa only [he] using! h
 
 def triangularCell (s : ℕ) (p : Parameters K (s + 4) ×
     (Parameters K (s + 4) × Parameters K (s + 4))) : elementaryRootGroup K (s + 4) :=
@@ -77,7 +82,7 @@ theorem triangular_cell_card_lower [Finite K] (s : ℕ) :
   have he : Nat.card (EntryIndex (s + 4)) +
       (Nat.card (EntryIndex (s + 4)) + Nat.card (EntryIndex (s + 4))) =
       3 * Nat.card (EntryIndex (s + 4)) := by omega
-  simpa only [he] using h
+  simpa only [he] using! h
 
 theorem triangular_projective_cell_card_lower [Finite K] (s : ℕ) :
     Nat.card K ^ (3 * Nat.card (EntryIndex (s + 4))) ≤

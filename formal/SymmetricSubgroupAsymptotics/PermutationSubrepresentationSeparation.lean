@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.PermutationSubrepresentationHead
 /-! A point-separating actual permutation submodule is faithful. This
 criterion is independent of its dimension and retains the literal action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

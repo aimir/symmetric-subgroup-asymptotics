@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPlaneFamilyAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPlaneFamilyAction
+
+@[expose] public section
 
 /-! Intrinsic root elements and the commuting/root-product test in
 the actual relative central quotient. All abstract automorphisms
 preserve this test. Its identification with quadratic Grassmann
 adjacency is a separate concrete geometric theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDIntrinsicRootProduct
@@ -52,7 +57,7 @@ theorem automorphism_isProjectiveRootElement_iff (s : ℕ) (q : CFSG.PrimePower)
   constructor
   · intro hx
     have h := automorphism_isProjectiveRootElement s q f.symm (f x) hx
-    simpa only [MulEquiv.symm_apply_apply] using h
+    simpa only [MulEquiv.symm_apply_apply] using! h
   · exact automorphism_isProjectiveRootElement s q f x
 
 def RootProductRelation (s : ℕ) (q : CFSG.PrimePower) (L M : Subgroup (Projective s q)) : Prop :=
@@ -69,8 +74,8 @@ theorem automorphism_maps_RootProductRelation (s : ℕ) (q : CFSG.PrimePower)
   · intro he
     exact hyn (f.injective (he.trans f.map_one.symm))
   · change f x * f y = f y * f x
-    simpa only [map_mul] using congrArg f hc.eq
-  · simpa only [map_mul] using automorphism_isProjectiveRootElement s q f (x * y) hp
+    simpa only [map_mul] using! congrArg f hc.eq
+  · simpa only [map_mul] using! automorphism_isProjectiveRootElement s q f (x * y) hp
 
 private theorem map_symm_map (s : ℕ) (q : CFSG.PrimePower)
     (f : MulAut (Projective s q)) (L : Subgroup (Projective s q)) :

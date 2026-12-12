@@ -8,6 +8,7 @@ import Mathlib.Tactic.Ring
 preimages at every nonzero value gives an exact fibre recurrence. The
 old coordinate function is arbitrary. No isometry group is counted here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -18,10 +19,10 @@ variable {F E K : Type*} [AddCommGroup F] [Finite E] [Finite K]
 private def sumFibreEquiv (Q : E → F) (N : K → F) (c : F) :
     {p : E × K // Q p.1+N p.2=c} ≃ Σ e : E, {t : K // N t=c-Q e} where
   toFun p := ⟨p.val.1, ⟨p.val.2, eq_sub_iff_add_eq.mpr
-    (by simpa only [add_comm] using p.property)⟩⟩
+    (by simpa only [add_comm] using! p.property)⟩⟩
   invFun p := ⟨(p.1,p.2.val), by
     have h := eq_sub_iff_add_eq.mp p.2.property
-    simpa only [add_comm] using h⟩
+    simpa only [add_comm] using! h⟩
   left_inv p := rfl
   right_inv p := rfl
 
@@ -69,8 +70,8 @@ theorem two_state_step (Q : E → F) (N : K → F) (q A B : ℕ)
     ∀ c : F, c ≠ 0 →
       Nat.card {p : E × K // Q p.1+N p.2=c}+q*B=(q+1)*Nat.card E := by
   constructor
-  · simpa only [hQzero] using sum_fibre_card_recurrence Q N q hzero hnonzero 0
+  · simpa only [hQzero] using! sum_fibre_card_recurrence Q N q hzero hnonzero 0
   · intro c hc
-    simpa only [hQnonzero c hc] using sum_fibre_card_recurrence Q N q hzero hnonzero c
+    simpa only [hQnonzero c hc] using! sum_fibre_card_recurrence Q N q hzero hnonzero c
 
 end SymmetricSubgroupAsymptotics.FiniteNormSumFibreRecurrence

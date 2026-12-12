@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleFixedCoordinates
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleInvariantPairing
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleFixedCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleInvariantPairing
+
+@[expose] public section
 
 /-! The actual four-coordinate alternating pairing for the diagram-fixed
 D4 middle coefficient space. Nondegeneracy retains the explicit
 characteristic-not-three hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4CrossExtensions
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularComponents
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveSpace
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4CrossExtensions
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularComponents
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveSpace
+
+@[expose] public section
 
 /-! The two local residual ruling families agree with the GENUINE
 intersection-parity components of maximal singular D4 spaces. Opposite
 families meet in dimension3; the already-proved quadratic triangle
 parity makes each individual ruling one component, in every characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization

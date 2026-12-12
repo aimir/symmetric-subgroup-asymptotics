@@ -17,6 +17,7 @@ structural fields below.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -118,7 +119,7 @@ theorem degreeTwoFourTernaryCatalogueIndex_complete
     rw [ternary_count_certified, hselected_card]
   have hj : j ∈ selected := by
     rw [hselected_eq]
-    simpa using h
+    simpa using! h
   rcases Finset.mem_image.mp hj with ⟨r, -, hr⟩
   exact ⟨r, hr⟩
 

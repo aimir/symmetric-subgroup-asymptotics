@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6HeisenbergStableRootFamilies
-import SymmetricSubgroupAsymptotics.CFSGSelectedRootDiagramParameterTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6HeisenbergStableRootFamilies
+public import SymmetricSubgroupAsymptotics.CFSGSelectedRootDiagramParameterTwist
+
+@[expose] public section
 
 /-! Integral parameter signs on the SAME reoriented E6 Heisenberg roots.
 The signs are chosen before the coefficient field, and the displayed
 twist is the actual original Geck diagram--field matrix automorphism.
 No fixed-coordinate cardinality or sign normalization is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

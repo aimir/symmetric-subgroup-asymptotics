@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGYE6ActualTriple
-import SymmetricSubgroupAsymptotics.TernaryThreeCycleHeisenberg
-import Mathlib.GroupTheory.GroupAction.ConjAct
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGYE6ActualTriple
+public import SymmetricSubgroupAsymptotics.TernaryThreeCycleHeisenberg
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+
+@[expose] public section
 
 /-! Actual paired derived inverters certify the Heisenberg centre
 nontrivial in the FULL Y derived-centre quotient. The resulting injective
@@ -8,6 +12,7 @@ homomorphism has no independence, recognition, finiteness or group-order
 premise. Its only model input is inherited quotient noncommutativity.
 This does not yet assert compatible Fourier/shear normalization. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGYE6ActualHeisenberg
@@ -82,7 +87,7 @@ private theorem derived_second_c (arms : Arms) :
   change eval arms [1,5]*eval arms wordC*(eval arms [1,5])⁻¹=(eval arms wordC)⁻¹
   simp only [eval_pair,raw_c,(generator_commutes arms 1 5 rfl).eq]
   exact pair_inverts _ _ _ (generator_square arms 5)
-    (by simpa only [pow_two] using theta_square arms)
+    (by simpa only [pow_two] using! theta_square arms)
     ((generator_commutes arms 1 5 rfl).mul_right
       (CFSGYE6FirstThetaCommutation.theta_commutes_first arms))
 
@@ -91,27 +96,27 @@ def secondInverter (arms : Arms) : SimpleSection arms := quotient arms (derivedS
 
 theorem first_a (arms : Arms) : firstInverter arms*a arms*(firstInverter arms)⁻¹=(a arms)⁻¹ := by
   have h := congrArg (quotient arms) (derived_first_a arms)
-  simpa only [map_mul,map_inv] using h
+  simpa only [map_mul,map_inv] using! h
 
 theorem first_b (arms : Arms) : firstInverter arms*b arms*(firstInverter arms)⁻¹=(b arms)⁻¹ := by
   have h := congrArg (quotient arms) (derived_first_b arms)
-  simpa only [map_mul,map_inv] using h
+  simpa only [map_mul,map_inv] using! h
 
 theorem first_c (arms : Arms) : firstInverter arms*c arms*(firstInverter arms)⁻¹=c arms := by
   have h := congrArg (quotient arms) (derived_first_c arms)
-  simpa only [map_mul,map_inv] using h
+  simpa only [map_mul,map_inv] using! h
 
 theorem second_a (arms : Arms) : secondInverter arms*a arms*(secondInverter arms)⁻¹=(a arms)⁻¹ := by
   have h := congrArg (quotient arms) (derived_second_a arms)
-  simpa only [map_mul,map_inv] using h
+  simpa only [map_mul,map_inv] using! h
 
 theorem second_b (arms : Arms) : secondInverter arms*b arms*(secondInverter arms)⁻¹=b arms := by
   have h := congrArg (quotient arms) (derived_second_b arms)
-  simpa only [map_mul,map_inv] using h
+  simpa only [map_mul,map_inv] using! h
 
 theorem second_c (arms : Arms) : secondInverter arms*c arms*(secondInverter arms)⁻¹=(c arms)⁻¹ := by
   have h := congrArg (quotient arms) (derived_second_c arms)
-  simpa only [map_mul,map_inv] using h
+  simpa only [map_mul,map_inv] using! h
 
 def firstConjugation (arms : Arms) : SimpleSection arms →* SimpleSection arms :=
   (MulAut.conj (firstInverter arms)).toMonoidHom

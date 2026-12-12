@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+@[expose] public section
 
 /-! Ordinary generators from a finite family of ACTUAL parameter
 homomorphisms whose ranges generate the original group. This is an
 ordinary union of finite generating sets; no normal-generation number,
 independence of ranges, or direct-product assertion is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.FiniteHomFamilyOrdinaryGenerators

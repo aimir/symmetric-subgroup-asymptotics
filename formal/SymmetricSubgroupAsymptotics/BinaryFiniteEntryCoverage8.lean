@@ -1,27 +1,32 @@
-import SymmetricSubgroupAsymptotics.BinaryNormalCoverage8
-import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T1
-import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T2
-import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T3
-import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T4
-import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T5
-import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T6
-import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T7
-import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T8
-import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T9
-import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T10
-import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T11
-import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T15
-import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T16
-import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T17
-import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T19
-import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T20
-import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T21
-import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T30
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryNormalCoverage8
+public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T1
+public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T2
+public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T3
+public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T4
+public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T5
+public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T6
+public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T7
+public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T8
+public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T9
+public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T10
+public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T11
+public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T15
+public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T16
+public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T17
+public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T19
+public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T20
+public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T21
+public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T30
+
+@[expose] public section
 
 /-! Complete finite-entry coverage in width eight. All 203 nonbase normal
 records are installed; the eight existing base action indices stay explicit.
 This is not an analytic character-owner or global weighted-sum theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 noncomputable section

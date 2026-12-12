@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.ProductBlockFrameGenerators
 /-! Reindex only the fibre of an actual block frame. The original group,
 permutation domain and top homomorphism are unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ProductBlockFrame
 
@@ -15,6 +18,6 @@ def reindexFibre (C : ProductBlockFrame U I F) (e : F' ≃ F) :
   intertwine u p := by
     simpa only [Equiv.trans_apply, Equiv.symm_trans_apply,
       Equiv.prodCongr_apply, Equiv.prodCongr_symm, Equiv.refl_apply]
-      using C.intertwine u (p.1, e p.2)
+      using! C.intertwine u (p.1, e p.2)
 
 end SymmetricSubgroupAsymptotics.ProductBlockFrame

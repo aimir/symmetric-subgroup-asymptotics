@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiTwoGeneration
-import SymmetricSubgroupAsymptotics.CFSGTypeAModelGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiTwoGeneration
+public import SymmetricSubgroupAsymptotics.CFSGTypeAModelGeneration
+
+@[expose] public section
 
 /-! Exact concrete-model dispatch after proving the full original Suzuki
 family. The remaining callback explicitly omits only the already-proved
 branches; this file does not assert that the other Lie models are solved. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

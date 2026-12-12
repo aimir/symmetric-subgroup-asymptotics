@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryDisplacementCentralCut
-import SymmetricSubgroupAsymptotics.Non2CentralCutNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryDisplacementCentralCut
+public import SymmetricSubgroupAsymptotics.Non2CentralCutNumerics
+
+@[expose] public section
 
 /-!
 # The retained nonbinary annihilator cut
@@ -12,6 +16,7 @@ retained cut without choosing bases or pivot coordinates.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

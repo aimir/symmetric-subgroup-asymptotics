@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSimpleWeyl
-import SymmetricSubgroupAsymptotics.CFSGMatrixPairRotationAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSimpleWeyl
+public import SymmetricSubgroupAsymptotics.CFSGMatrixPairRotationAction
+
+@[expose] public section
 
 /-! Literal basis action of the actual C simple Weyl words. These
 local formulas supply the ordered Coxeter-cycle proof in all fields. -/

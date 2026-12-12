@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.MarkedC4CaseIComplete
-import SymmetricSubgroupAsymptotics.MarkedC4CaseIIPeel
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4CaseIComplete
+public import SymmetricSubgroupAsymptotics.MarkedC4CaseIIPeel
+
+@[expose] public section
 
 /-!
 # Aggregating the Case-II peel recurrence
@@ -12,6 +16,7 @@ explicit marked-word error.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -33,12 +38,12 @@ theorem normalized_peel_recurrence_le
   induction n using Nat.strong_induction_on with
   | h n ih =>
       rcases n.eq_zero_or_pos with rfl | hn
-      · simpa using hx0
+      · simpa using! hx0
       · let B : ℝ := E n * (n + 1)
         have hB : 1 ≤ B := by
           have hn1 : (1 : ℝ) ≤ (n : ℝ) + 1 := by
             exact_mod_cast (show 1 ≤ n + 1 by omega)
-          simpa only [one_mul] using
+          simpa only [one_mul] using!
             (mul_le_mul (hE n) hn1 (by norm_num : (0 : ℝ) ≤ 1)
               (le_trans (by norm_num) (hE n)))
         have hterm : ∀ k ∈ Finset.range n, x k ≤ B ^ (n - 1) := by

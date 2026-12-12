@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBZeroMiddleScalarCoupling
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBMiddleNormDichotomy
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBMiddleFlip
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBZeroMiddleScalarCoupling
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBMiddleNormDichotomy
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBMiddleFlip
+
+@[expose] public section
 
 /-! The actual image point, with its own original representative,
 normalizes to exactly the original vector or its paired antipode.
 No image-recognition hypothesis is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBPointMiddleDichotomy

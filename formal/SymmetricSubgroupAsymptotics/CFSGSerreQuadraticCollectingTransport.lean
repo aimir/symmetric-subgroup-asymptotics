@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixPolynomialTransport
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticWeylConjugationTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixPolynomialTransport
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticWeylConjugationTransport
+
+@[expose] public section
 
 /-! Exact integer PARAMETER-word transport of adjacent positive
 collecting. The words themselves are evaluated over ℤ[X]; equality at

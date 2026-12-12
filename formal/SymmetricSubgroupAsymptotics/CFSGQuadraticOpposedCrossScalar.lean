@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticMaximalCrossPairing
-import SymmetricSubgroupAsymptotics.CFSGQuadraticPiecePairing
-import SymmetricSubgroupAsymptotics.CFSGBilinearZeroLocusScalar
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticMaximalCrossPairing
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticPiecePairing
+public import SymmetricSubgroupAsymptotics.CFSGBilinearZeroLocusScalar
+
+@[expose] public section
 
 /-! Actual local linear representatives on disjoint maximal singular
 spaces have one common cross-pairing multiplier. The ambient quadratic
 space need not be split, and no characteristic restriction is imposed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGQuadraticOpposedCrossScalar

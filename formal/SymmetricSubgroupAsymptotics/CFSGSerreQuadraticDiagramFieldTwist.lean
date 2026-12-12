@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticRootReindex
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalWeyl
-import Mathlib.Algebra.Group.Units.Equiv
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticRootReindex
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalWeyl
+public import Mathlib.Algebra.Group.Units.Equiv
+
+@[expose] public section
 
 /-! Literal diagram--field twists on any actual integral quadratic root
 datum. The full elementary group is preserved because every displayed

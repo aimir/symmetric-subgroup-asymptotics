@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.FourPointBlockPrimitiveZeroOddImage
-import SymmetricSubgroupAsymptotics.WreathCompressionKernelCongruence
-import SymmetricSubgroupAsymptotics.OriginalAffineBlockCharacteristicHead
-import SymmetricSubgroupAsymptotics.FourPointBlockSingleKernelOrdinaryInduction
+module
+
+public import SymmetricSubgroupAsymptotics.FourPointBlockPrimitiveZeroOddImage
+public import SymmetricSubgroupAsymptotics.WreathCompressionKernelCongruence
+public import SymmetricSubgroupAsymptotics.OriginalAffineBlockCharacteristicHead
+public import SymmetricSubgroupAsymptotics.FourPointBlockSingleKernelOrdinaryInduction
+
+@[expose] public section
 
 /-! The structural and native translation kernels are equal as subgroups
 of the SAME original source. Thus the checked actual cubic-kernel sharing
 bound, including correlated and single-isotypic odd images, applies to the
 original head without a smaller-action or published Tracey hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.OriginalFourPointSharedTranslationKernel
@@ -84,7 +89,7 @@ theorem genRank_le_half_add_quotient (hfour : Nat.card block.Fibre = 4) (hp : P.
     refine { is_comm := ⟨?_⟩ }
     intro x y
     apply e.injective
-    simpa only [map_mul] using hcomm.is_comm.comm (e x) (e y)
+    simpa only [map_mul] using! hcomm.is_comm.comm (e x) (e y)
   letI : IsMulCommutative q.ker := by
     change IsMulCommutative (QuotientGroup.mk' E).ker
     rw [QuotientGroup.ker_mk']

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSignedLongCoverage
-import SymmetricSubgroupAsymptotics.CFSGSymplecticInitialShortSaturation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSignedLongCoverage
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticInitialShortSaturation
+
+@[expose] public section
 
 /-! The complete actual elementary C group is recovered from its two
 initial full root lines and the actual Coxeter word. This theorem is
 uniform in characteristic and uses the original simple-root generator
 set, without identifying the group with the full symplectic group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
 open CFSGActualMatrixRootLines
@@ -31,7 +36,7 @@ private theorem elementary_eq_top_initial_lines_succ (K : Type) [Field K] (s : �
     refine ⟨(firstLongRoot K (s + 1) a).val, ⟨_, hupper a, rfl⟩, ?_⟩
     simpa only [coordinateLongRootMatrix, coordinatePoint, Bool.not_false,
       Bool.false_eq_true, if_false, if_true, Matrix.transvection,
-      Matrix.smul_single, smul_eq_mul, mul_one] using firstLongRoot_coe K (s + 1) a
+      Matrix.smul_single, smul_eq_mul, mul_one] using! firstLongRoot_coe K (s + 1) a
   have hlong := coordinate_long_coverage K (s + 1) H' hW' hL0
   have hroot : ∀ (neg : Bool) (i : Fin (s + 2)),
       HasRootLine H' (rootMatrix K (s + 2) neg i) := by
@@ -42,8 +47,8 @@ private theorem elementary_eq_top_initial_lines_succ (K : Type) [Field K] (s : �
       cases neg
       · apply hasRootLine_smul H' (rootMatrix K (s + 2) false i) (-1 : K)
           (neg_ne_zero.mpr one_ne_zero)
-        simpa only [signedChainRoot_true, hk, neg_one_smul] using hshort true k
-      · simpa only [signedChainRoot_false, hk] using hshort false k
+        simpa only [signedChainRoot_true, hk, neg_one_smul] using! hshort true k
+      · simpa only [signedChainRoot_false, hk] using! hshort false k
     · have he : i = Fin.last (s + 1) := by
         apply Fin.ext
         have hb := i.isLt
@@ -51,10 +56,10 @@ private theorem elementary_eq_top_initial_lines_succ (K : Type) [Field K] (s : �
         omega
       subst i
       cases neg
-      · simpa [coordinateLongRootMatrix, coordinatePoint, rootMatrix, positive] using
+      · simpa [coordinateLongRootMatrix, coordinatePoint, rootMatrix, positive] using!
           hlong false (Fin.last (s + 1))
       · simpa [coordinateLongRootMatrix, coordinatePoint, rootMatrix, negative,
-          positive, Matrix.transpose_single] using hlong true (Fin.last (s + 1))
+          positive, Matrix.transpose_single] using! hlong true (Fin.last (s + 1))
   have hmem : ∀ (neg : Bool) (i : Fin (s + 2)) (a : K), elementaryRoot K (s + 2) neg i a ∈ H := by
     intro neg i a
     obtain ⟨u, hu, he⟩ := hroot neg i a

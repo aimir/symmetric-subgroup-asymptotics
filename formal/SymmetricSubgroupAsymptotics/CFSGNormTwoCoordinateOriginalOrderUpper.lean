@@ -7,6 +7,7 @@ the U-T-word-U cover. Every factor is counted on its literal image in the
 same original projective group. No order formula or normalizer equality
 is supplied as a premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOrderUpper

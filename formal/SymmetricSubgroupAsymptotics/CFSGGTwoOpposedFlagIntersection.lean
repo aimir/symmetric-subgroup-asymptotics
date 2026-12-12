@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalBruhatUniqueness
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalOpposition
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalBruhatUniqueness
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalOpposition
+
+@[expose] public section
 
 /-! Opposition reverses the actual native complete flag. Thus the actual
 positive unipotent group has trivial intersection with the opposed original
 Borel. This is matrix geometry, without any simplicity or Bruhat assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoOpposedFlagIntersection
@@ -73,10 +78,10 @@ theorem unipotent_opposed_upper_eq_one (M : (Mat K)ˣ)
         rw [opposed_entry] at ho
         have oi : oppositePermutation (oppositePermutation i)=i := by cases i <;> rfl
         have oj : oppositePermutation (oppositePermutation j)=j := by cases j <;> rfl
-        simpa only [oi,oj] using ho
+        simpa only [oi,oj] using! ho
       · exact hM.1 hij
     change (M : Mat K) i j=(1 : Mat K) i j
-    simpa only [Matrix.one_apply,if_neg h] using hz
+    simpa only [Matrix.one_apply,if_neg h] using! hz
 
 theorem nativeHom_longestWord : nativeHom K (longestWord K)=longestUnit K :=
   longestWord_native K
@@ -92,6 +97,6 @@ theorem original_opposed_positive_intersection
   apply unipotent_opposed_upper_eq_one K (nativeHom K u)
     (native_positive_unipotent K u hu)
   have h := native_borel_upper K _ hb
-  simpa only [map_mul,map_inv,nativeHom_longestWord] using h
+  simpa only [map_mul,map_inv,nativeHom_longestWord] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGGTwoOpposedFlagIntersection

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDOuterCardinality
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexStarLower
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSquare
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsBounds
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDOuterCardinality
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexStarLower
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSquare
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsBounds
+
+@[expose] public section
 
 /-! Both required simple-index conclusions for EVERY original type-D
 model of rank at least five, in every characteristic. The proved actual
@@ -9,6 +13,7 @@ polar realization and O/E index give the field factor; the original
 root-star lower bound supplies the logarithmic budget. Rank four remains
 the separate genuine triality case. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
 open PrimitiveSocleRawStructure

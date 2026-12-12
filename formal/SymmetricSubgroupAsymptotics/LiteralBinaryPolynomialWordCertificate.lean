@@ -4,13 +4,14 @@ import SymmetricSubgroupAsymptotics.LiteralPolynomialSpanWitness
 The operator is a finite sum of actual acting words; the recurrence and
 coordinate inverse are checked separately on the literal twelve coordinates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators MonoidAlgebra
 namespace SymmetricSubgroupAsymptotics
 namespace LiteralBinaryPolynomialWordCertificate
 
 def algebraElement {G : Type} [Group G] {s : ℕ} (words : Fin s → G) :
-    (ZMod 2)[G] := ∑ j, Finsupp.single (words j) 1
+    (ZMod 2)[G] := ∑ j, MonoidAlgebra.single (words j) 1
 
 theorem uniform_of_basis {G : Type} [Group G] {s h : ℕ}
     (rho : Representation (ZMod 2) G (Fin 12 → ZMod 2))
@@ -25,7 +26,7 @@ theorem uniform_of_basis {G : Type} [Group G] {s h : ℕ}
   intro i
   rw [Pi.basisFun_apply]
   funext x
-  simpa [algebraElement, Representation.asAlgebraHom_single] using hbasis i x
+  simpa [algebraElement, Representation.asAlgebraHom_single] using! hbasis i x
 
 end LiteralBinaryPolynomialWordCertificate
 end SymmetricSubgroupAsymptotics

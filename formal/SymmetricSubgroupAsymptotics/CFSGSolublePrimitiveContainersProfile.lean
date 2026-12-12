@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineProfileStructure
 attached to its SAME point stabilizer and an explicit translation chart.
 The point relabelling and every original permutation are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGSolublePrimitiveContainers
@@ -88,13 +89,13 @@ theorem profile_range_le_labelledEnvelope :
   rw [Equiv.symm_apply_apply]
   exact profileEmbedding_point P x a g t
 
-theorem profileComplement_soluble [IsSolvable G] :
-    IsSolvable (profileComplement P x a) :=
+theorem profileComplement_soluble [Group.IsSolvable G] :
+    Group.IsSolvable (profileComplement P x a) :=
   solvable_of_surjective (profileComplementHom P x a).rangeRestrict_surjective
 
-theorem profile_labelledEnvelope_soluble [IsSolvable G] [IsSolvable T] :
-    IsSolvable (labelledEnvelope T (profileComplement P x a) (profilePoints P x a)) := by
-  letI solublePrimitiveProfile_complement : IsSolvable (profileComplement P x a) :=
+theorem profile_labelledEnvelope_soluble [Group.IsSolvable G] [Group.IsSolvable T] :
+    Group.IsSolvable (labelledEnvelope T (profileComplement P x a) (profilePoints P x a)) := by
+  letI solublePrimitiveProfile_complement : Group.IsSolvable (profileComplement P x a) :=
     profileComplement_soluble P x a
   exact labelledEnvelope_soluble T _ _
 

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNormalizedEntries
-import SymmetricSubgroupAsymptotics.CFSGNormTwoRootStepCoordinates
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldRootColumns
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNormalizedEntries
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoRootStepCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldRootColumns
+
+@[expose] public section
 
 /-! The actual positive Geck root and integral half raise the same
 integer lattice grading by one and two, respectively. -/

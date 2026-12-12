@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.ChiefTernaryWeights
-import SymmetricSubgroupAsymptotics.SubnormalCompositionRefinement
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.GroupTheory.Abelianization.Defs
+module
+
+public import SymmetricSubgroupAsymptotics.ChiefTernaryWeights
+public import SymmetricSubgroupAsymptotics.SubnormalCompositionRefinement
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.GroupTheory.Abelianization.Defs
+
+@[expose] public section
 
 /-! Individual composition edges lying inside an actual abelian chief
 interval have at most one ternary factor. These bounds prepare the

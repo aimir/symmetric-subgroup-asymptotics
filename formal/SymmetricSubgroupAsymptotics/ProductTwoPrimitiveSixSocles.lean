@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.NormalGeneratingTuplesExtension
 kernel components. This retains every diagonal/full-product correlation.
 Together with natural capacity one, (3,1) is an existing admissible profile. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ProductBlockFrame
 open Non2UnipotentPrefixFiniteMenu

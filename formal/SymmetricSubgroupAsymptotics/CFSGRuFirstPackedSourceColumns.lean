@@ -1,6 +1,7 @@
 import SymmetricSubgroupAsymptotics.MatrixNaturalRowPowerReflection
 import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.Ru
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGRuFirstPackedSourceColumns
 open MatrixNaturalRowDotReflection CFSG.Models.MatrixGroups.Ru

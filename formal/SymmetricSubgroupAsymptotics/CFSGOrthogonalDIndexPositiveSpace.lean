@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+
+@[expose] public section
 
 /-! The literal positive coordinate space is maximal totally singular
 for the SAME bundled split Q. The SAME actual elementary matrices act

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.TwoMinimalNormalQuotientSocles
-import SymmetricSubgroupAsymptotics.TernaryCentralComplementSocles
-import SymmetricSubgroupAsymptotics.AlternatingFourCentralTwoSocles
+module
+
+public import SymmetricSubgroupAsymptotics.TwoMinimalNormalQuotientSocles
+public import SymmetricSubgroupAsymptotics.TernaryCentralComplementSocles
+public import SymmetricSubgroupAsymptotics.AlternatingFourCentralTwoSocles
+
+@[expose] public section
 
 /-! The scalar-diagonal quotients needed by the full four-block modules.
 For A4 times D3 the two literal minimal cores are separated by the first
@@ -9,6 +13,7 @@ checked quotients C3 times D3 and A4 times C2. S4 times D3 uses the uniform
 two-position bound from its two actual normal chains. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical commutatorElement
 

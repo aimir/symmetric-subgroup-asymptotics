@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.PrimeSubdirectRank
-import SymmetricSubgroupAsymptotics.RelativeAmbientTransport
-import Mathlib.GroupTheory.Commutator.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeSubdirectRank
+public import SymmetricSubgroupAsymptotics.RelativeAmbientTransport
+public import Mathlib.GroupTheory.Commutator.Basic
+
+@[expose] public section
 
 /-! Relative heads of actual normal subgroups in a full subdirect product.
 The two terms use the original normal image in the second factor and the
 literal first-axis kernel, with conjugation by the entire corresponding
 factor. No splitting, numerical rank bound or carrier acceptance is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace SubdirectNormalHead
@@ -140,7 +145,7 @@ theorem kernelCharacterMap_injective
   apply Subtype.ext
   apply primeCharacterInflation_injective p (kernelEquiv K M).symm.toMonoidHom
     (kernelEquiv K M).symm.surjective
-  simpa only [kernelCharacterMap,primeCharacterInflation] using congrArg Subtype.val h
+  exact congrArg Subtype.val h
 
 end Characters
 

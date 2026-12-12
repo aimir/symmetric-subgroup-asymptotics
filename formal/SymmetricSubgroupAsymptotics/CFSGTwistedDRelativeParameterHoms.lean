@@ -1,17 +1,22 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeRootOrders
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeRootOrders
+
+@[expose] public section
 
 /-! Actual additive parameter homomorphisms for the relative D source.
 The two terminal roots commute in every characteristic, so their
 Frobenius-paired product is additive in the full extension parameter.
 These are homomorphisms into the literal relative-root subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeParameterHoms
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDBinaryElements
 open CFSGTwistedDRelativeElementaryGroup CFSGOrthogonalDGenerationForkTorus
 open CFSGSerreOrdinaryTwists CFSGTwistedA2FixedField CFSGTwistedDSingularPrefix
 
-private theorem root_zero (K : Type) [CommRing K] (r : ℕ) (neg : Bool) (i : Fin r) :
+theorem root_zero (K : Type) [CommRing K] (r : ℕ) (neg : Bool) (i : Fin r) :
     rootTransvection K r neg i 0 = 1 :=
   congrArg Subtype.val (rootElement_zero K r neg i)
 

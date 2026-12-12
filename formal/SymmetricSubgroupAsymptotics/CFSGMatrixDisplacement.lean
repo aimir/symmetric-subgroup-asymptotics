@@ -1,9 +1,14 @@
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Tactic.NoncommRing
+module
+
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.Tactic.NoncommRing
+
+@[expose] public section
 
 /-! Literal unit-matrix displacements determine the original unit and
 satisfy the exact product identity, including the actual mixed term. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMatrixDisplacement
 variable {K I : Type*} [Field K] [Fintype I] [DecidableEq I]
@@ -17,9 +22,9 @@ theorem displacement_injective : Function.Injective (displacement (K := K) (I :=
   have hm : ((g : Matrix I I K) - 1) = ((h : Matrix I I K) - 1) := by
     ext i j
     have hx := congrFun (LinearMap.congr_fun he (Pi.single j 1)) i
-    simpa only [displacement, Matrix.mulVecLin_apply, Matrix.mulVec_single_one] using hx
+    simpa only [displacement, Matrix.mulVecLin_apply, Matrix.mulVec_single_one] using! hx
   have h := congrArg (fun M : Matrix I I K => M + 1) hm
-  simpa only [sub_add_cancel] using h
+  simpa only [sub_add_cancel] using! h
 
 theorem displacement_mul (g h : (Matrix I I K)ˣ) :
     displacement (g * h) = displacement g + displacement h +

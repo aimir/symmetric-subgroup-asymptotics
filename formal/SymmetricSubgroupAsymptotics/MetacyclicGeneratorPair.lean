@@ -5,6 +5,7 @@ generator and its inverse preserve the cyclic subgroup of the first.
 The normal subgroup and quotient in this proof are the literal ones. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -20,7 +21,7 @@ theorem zpowers_normal_of_generating_pair
   have hback : K ≤ K.comap (MulAut.conj b⁻¹).toMonoidHom := by
     apply Subgroup.zpowers_le.mpr
     change b⁻¹ * a * (b⁻¹)⁻¹ ∈ Subgroup.zpowers a
-    simpa only [inv_inv] using hbia
+    simpa only [inv_inv] using! hbia
   have hbn : b ∈ Subgroup.normalizer (K : Set G) := by
     apply Subgroup.mem_normalizer_iff.mpr
     intro x
@@ -29,7 +30,7 @@ theorem zpowers_normal_of_generating_pair
     · intro hx
       have hh := hback hx
       change b⁻¹ * (b * x * b⁻¹) * (b⁻¹)⁻¹ ∈ K at hh
-      simpa [mul_assoc] using hh
+      simpa [mul_assoc] using! hh
   apply Subgroup.normalizer_eq_top_iff.mp
   apply top_unique
   rw [← hgen]
@@ -94,7 +95,7 @@ theorem closure_pair_subtype_generators
         Set (Subgroup.closure ({a, b} : Set G))) := by
     ext x
     simp only [Set.mem_preimage, Set.mem_insert_iff, Set.mem_singleton_iff, Subtype.ext_iff]
-  simpa only [hset] using (Subgroup.closure_closure_coe_preimage (k := ({a, b} : Set G)))
+  simpa only [hset] using! (Subgroup.closure_closure_coe_preimage (k := ({a, b} : Set G)))
 
 /-- Direct adapter for literal generator closures. Only the two displayed
 conjugation identities remain to be checked in the original action. -/

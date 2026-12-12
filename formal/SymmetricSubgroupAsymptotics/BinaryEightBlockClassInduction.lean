@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryEightPointBlocks
-import SymmetricSubgroupAsymptotics.PermutationCharacterRankSplit
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryEightPointBlocks
+public import SymmetricSubgroupAsymptotics.PermutationCharacterRankSplit
+
+@[expose] public section
 
 /-! The eight-block class-count induction on actual binary actions.
 The only unproved finite installation is stated explicitly as a base on
@@ -9,6 +13,7 @@ This does not install or alter the separate 38/25 nilpotent class input.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -77,7 +82,8 @@ theorem transitive_seventh_bound_of_smaller
     intro x L hL
     apply (Nat.pow_le_pow_iff_left (by decide : 4 ≠ 0)).mp
     have h := hbase (D.Fibre x) L hL (by rw [D.fibre_card])
-    simpa only [D.fibre_card] using h
+    norm_num only [D.fibre_card] at h ⊢
+    exact h
   have htop := hsmaller D.Top D.Points (D.top_isPGroup hG) D.points_card_lt
   have hblock := OriginalBlockClassBound.class_card_le_power_mul_top
     D.map D.map_equivariant 2 hG 25 hlocal

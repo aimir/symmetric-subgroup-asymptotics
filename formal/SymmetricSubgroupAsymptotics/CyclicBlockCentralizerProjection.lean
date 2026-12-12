@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryEightBlockClassInduction
 /-! A full cycle on the original block set lets one selected block detect
 an outside centralizer. The actual kernel on the other blocks is retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CyclicBlockCentralizerProjection
 open PermutationCharacterRankSplit

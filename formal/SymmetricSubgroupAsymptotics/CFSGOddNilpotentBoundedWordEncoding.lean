@@ -7,6 +7,8 @@ letters, the full correlated subdirect image and original labels are
 retained. This is the odd-nilpotent analogue of the checked prime encoding. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -125,6 +127,6 @@ theorem bounded_odd_nilpotent_card_le (C b : ℕ) :
     exact source_eq G.val G.property.2.2 G.property.2.1 H.val H.property.2.2 H.property.2.1
       (congrArg Prod.fst he) (congrArg Prod.snd he)
   have h := Nat.card_le_card_of_injective code hinj
-  simpa only [Nat.card_prod,Nat.card_perm,Nat.card_fin,Nat.mul_comm] using h
+  simpa only [Nat.card_prod,Nat.card_perm,Nat.card_fin,Nat.mul_comm] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGOddNilpotentBoundedWordEncoding

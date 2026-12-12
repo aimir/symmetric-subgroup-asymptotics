@@ -16,6 +16,7 @@ subgroup, then recurses on its exact image in the remaining coordinates.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -48,7 +49,7 @@ theorem primeRelativeHead_fullCoordinate_le (n : ℕ)
       simp only [hm]
       exact χ.1.map_zero.trans ψ.1.map_zero.symm
     letI := hc
-    simpa only [Finset.sum_empty, Finset.univ_eq_empty, Nat.le_zero] using
+    simpa only [Finset.sum_empty, Finset.univ_eq_empty, Nat.le_zero] using!
       Module.finrank_zero_of_subsingleton
         (R := ZMod p) (M := primeRelativeCharacters p M)
   | succ n ih =>

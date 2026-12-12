@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.Row74PairProjectionGraphPacket02
 import SymmetricSubgroupAsymptotics.Row74PairProjectionGraphPacket03
 import Mathlib.Order.Fin.Basic
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Row74PairProjectionGraph

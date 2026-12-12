@@ -4,6 +4,8 @@ import SymmetricSubgroupAsymptotics.OriginalKernelSmallTopQuotientCard
 row, can supply the dimension bound for a faithful eight-point comparator. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalKernelModuleChart
 variable {G B : Type} [Group G] [Finite G] [Group B]

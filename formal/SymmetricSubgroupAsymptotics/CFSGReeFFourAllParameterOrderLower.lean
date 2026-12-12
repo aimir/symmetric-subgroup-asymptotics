@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourDerivedPositiveCardLower
-import SymmetricSubgroupAsymptotics.CFSGDisjointSylowProjectiveCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourDerivedPositiveCardLower
+public import SymmetricSubgroupAsymptotics.CFSGDisjointSylowProjectiveCardinality
+
+@[expose] public section
 
 /-! Actual lower order bounds for every original ReeF4 parameter and Tits.
 Two disjoint opposed Sylows are retained in the SAME derived group and its
 full central quotient; their proved injectivity also separates their images.
 No whole-fixed-group perfectness or known exceptional order is invoked. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourAllParameterOrderLower
@@ -34,7 +39,7 @@ theorem derivedPositive_square_le_original_order (m : ℕ) :
       Nat.card (commutator (originalModelFixed m) ⧸
         Subgroup.center (commutator (originalModelFixed m))) :=
     Nat.card_congr (originalReeEquiv m).toEquiv
-  simpa only [pow_two] using hc.trans_eq he.symm
+  simpa only [pow_two] using! hc.trans_eq he.symm
 
 theorem original_order_lower (m : ℕ) :
     (2^(2*m+1))^18 ≤ Nat.card (CFSG.Models.ReeF4 m) := by

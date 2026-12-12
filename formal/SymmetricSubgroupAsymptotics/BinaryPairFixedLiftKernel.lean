@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryPairMaximalSection
-import SymmetricSubgroupAsymptotics.PermutationBinaryFourSection
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairMaximalSection
+public import SymmetricSubgroupAsymptotics.PermutationBinaryFourSection
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! A fixed quotient lift with nonzero displacement forces the whole
 original pair kernel to consist of constant flips. This is an injection
 of the actual kernel, not a comparison of abstract quotient dimensions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -22,7 +27,7 @@ private theorem fixedLift_displacement_bits (z : F.top.ker) (i : I) :
     have hi := congrArg (fun a : Multiplicative (I → ZMod 2) => a.toAdd i)
       (F.bitsHom.map_inv z)
     change F.bits z⁻¹ i = -F.bits z i at hi
-    simpa only [CharTwo.neg_eq] using hi
+    simpa only [CharTwo.neg_eq] using! hi
   change m ((((z⁻¹ : F.top.ker):U):Equiv.Perm X) (F.frame (i,0)))-m (F.frame (i,0))=_
   rw [F.kernel_action_frame,zero_add,hinv]
   have hbits : ∀ b : ZMod 2, b=0 ∨ b=1 := by decide +kernel
@@ -64,7 +69,7 @@ include hsum hfixed in
 theorem kernel_card_le_two_of_fixed_lift (i : I) : Nat.card F.top.ker≤2 := by
   have h := Nat.card_le_card_of_injective _
     (F.kernel_eval_injective_of_fixed_lift m hsum hfixed i)
-  simpa only [Nat.card_zmod] using h
+  simpa only [Nat.card_zmod] using! h
 
 include hsum hfixed in
 /-- The complete original source cardinal is bounded using its actual

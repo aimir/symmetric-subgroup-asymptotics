@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveWordActions
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveWordActions
+
+@[expose] public section
 
 /-! Applied-coordinate interfaces for the six checked sparse actions.
 Every identity is definitional. Rewriting applied coordinates rather than
 unfolding whole vector functions keeps collecting proofs small. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoPositiveActionCoordinates

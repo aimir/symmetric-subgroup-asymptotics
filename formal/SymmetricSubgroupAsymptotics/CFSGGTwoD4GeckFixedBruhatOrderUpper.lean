@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckCoarsePairNormalizerCard
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFiniteFixedBruhatCover
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckFixedPositiveCardinality
-import SymmetricSubgroupAsymptotics.FiniteFourFactorCoverCardinality
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckCoarsePairNormalizerCard
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFiniteFixedBruhatCover
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckFixedPositiveCardinality
+public import SymmetricSubgroupAsymptotics.FiniteFourFactorCoverCardinality
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsParameters
+
+@[expose] public section
 
 /-! The actual twelve-word fixed Bruhat cover descends to original G2.
 Its two positive factors have order q^6; the actual opposed-pair
@@ -50,7 +54,7 @@ theorem exists_original_finite_cell (p : ℕ) [Fact p.Prime] [CharP K p]
     (mem_originalPairNormalizer_iff K p D).mpr hd
   refine ⟨⟨_,huO⟩,⟨_,hdO⟩,i,⟨_,hvO⟩,?_⟩
   have hx : x=U*D*W*V := Subtype.ext he
-  simpa only [map_mul,originalMenuWord,W] using congrArg (generatedToOriginal K) hx
+  simpa only [map_mul,originalMenuWord,W] using! congrArg (generatedToOriginal K) hx
 
 theorem originalPositiveSylow_card_le (p : ℕ) [Fact p.Prime] [CharP K p] :
     Nat.card (originalPositiveSylow K p : Subgroup (Projective CartanMatrix.G₂ K)) ≤

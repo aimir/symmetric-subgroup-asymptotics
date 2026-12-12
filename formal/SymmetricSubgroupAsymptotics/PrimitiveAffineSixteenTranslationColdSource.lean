@@ -23,12 +23,12 @@ def sixteenTwoBlockColdSource
     PreE7RankTailSourceOrYonedaTopData w U := by
   let S := sixteenTwoBlockColdData block P hTraceyPerm hr hs
   have hw : w=32 := by rw [width_eq block,hr,hs]
-  have hc : Fintype.card block.Points=2 := by simpa only [Fintype.card_eq_nat_card] using hs
+  have hc : Fintype.card block.Points=2 := by simpa only [Fintype.card_eq_nat_card] using! hs
   have hp : PreE7CharacterEntryParameters preE7CharacterRho w S.v
       (51/50) (1/100) (401/200) (121/40) 0 := by
     change PreE7CharacterEntryParameters preE7CharacterRho w (8*Fintype.card block.Points)
       (51/50) (1/100) (401/200) (121/40) 0
-    simpa only [hw,hc,Nat.reduceMul] using FixedAffineSixteenColdNumerics.parameters_two
+    simpa only [hw,hc,Nat.reduceMul] using! FixedAffineSixteenColdNumerics.parameters_two
   let M : S.NumericalMargin := FixedColdRankSourceInstallation.numericalMargin
     S 16 (39+2^31) 1521 2730 (by omega) (by decide) (by omega)
     (51/50) (1/100) (401/200) (121/40)
@@ -39,7 +39,7 @@ def sixteenTwoBlockColdSource
       rw [Real.rpow_natCast] at hh
       have hg := (pow_le_pow_right₀ (by norm_num : (1 : ℝ)≤2)
         (by decide : 2730≤5000)).trans hh
-      simpa only [hw] using hg)
+      simpa only [hw] using! hg)
   exact .inr (.inr (S.toResidualChoice M))
 
 /-- The actual four-block affine16 cell, retaining all original normals. -/
@@ -49,12 +49,12 @@ def sixteenFourBlockColdSource
     PreE7RankTailSourceOrYonedaTopData w U := by
   let S := sixteenFourBlockColdData block P hTraceyPerm hr hs
   have hw : w=64 := by rw [width_eq block,hr,hs]
-  have hc : Fintype.card block.Points=4 := by simpa only [Fintype.card_eq_nat_card] using hs
+  have hc : Fintype.card block.Points=4 := by simpa only [Fintype.card_eq_nat_card] using! hs
   have hp : PreE7CharacterEntryParameters preE7CharacterRho w S.v
       (51/25) (1/100) (801/200) (1209/200) 0 := by
     change PreE7CharacterEntryParameters preE7CharacterRho w (8*Fintype.card block.Points)
       (51/25) (1/100) (801/200) (1209/200) 0
-    simpa only [hw,hc,Nat.reduceMul] using FixedAffineSixteenColdNumerics.parameters_four
+    simpa only [hw,hc,Nat.reduceMul] using! FixedAffineSixteenColdNumerics.parameters_four
   let M : S.NumericalMargin := FixedColdRankSourceInstallation.numericalMargin
     S 32 (81+2^65) 6561 11826 (by omega) (by decide) (by omega)
     (51/25) (1/100) (801/200) (1209/200)
@@ -64,7 +64,7 @@ def sixteenFourBlockColdSource
       rw [Real.rpow_natCast] at hh
       have hg := (pow_le_pow_right₀ (by norm_num : (1 : ℝ)≤2)
         (by decide : 11826≤12500)).trans hh
-      simpa only [hw] using hg)
+      simpa only [hw] using! hg)
   exact .inr (.inr (S.toResidualChoice M))
 
 /-- Both formerly exceptional soluble cells are covered by the SAME

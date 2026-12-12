@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailDecomposition
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualCorrection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailDecomposition
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualCorrection
+
+@[expose] public section
 
 /-! Literal extension of a residual split D2 submodule through the
 original D4 root plane <e0,e1>. The two negative head coordinates are
 retained as equations, so all quadratic identities include char2. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace
@@ -20,7 +25,7 @@ def rootPlane : Submodule K (Index 4 → K) := Submodule.span K {head0 K, head1 
 def extension (L : Submodule K (Index 2 → K)) : Submodule K (Index 4 → K) where
   carrier := {x | x (Sum.inr 0) = 0 ∧ x (Sum.inr (tailSecondIndex 2)) = 0 ∧
     twiceTailRestriction K 2 x ∈ L}
-  zero_mem' := ⟨rfl, rfl, by simpa only [map_zero] using L.zero_mem⟩
+  zero_mem' := ⟨rfl, rfl, by simpa only [map_zero] using! L.zero_mem⟩
   add_mem' := by
     intro x y hx hy
     refine ⟨?_, ?_, ?_⟩
@@ -53,7 +58,7 @@ theorem head1_mem_extension (L : Submodule K (Index 2 → K)) : head1 K ∈ exte
 theorem twiceTail_mem_extension (L : Submodule K (Index 2 → K)) (z : Index 2 → K) (hz : z ∈ L) :
     twiceTailExtension K 2 z ∈ extension K L :=
   ⟨twiceTail_negative_zero K 2 z, twiceTail_negative_second K 2 z,
-    by simpa only [twiceTail_leftInverse] using hz⟩
+    by simpa only [twiceTail_leftInverse] using! hz⟩
 
 theorem rootPlane_le_extension (L : Submodule K (Index 2 → K)) : rootPlane K ≤ extension K L := by
   apply Submodule.span_le.mpr

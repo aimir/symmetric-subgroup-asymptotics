@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateOrbitCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateOrbitCardinality
+
+@[expose] public section
 
 /-! Conjugating one subgroup by a normalizer of the other preserves
 trivial intersection. The statement concerns actual subgroup images. -/
@@ -19,7 +23,7 @@ theorem inf_conjugate_eq_bot_iff (R S : Subgroup G) (g : G)
   · intro h
     apply Subgroup.map_injective (f := (MulAut.conj g).toMonoidHom)
       (MulEquiv.injective (MulAut.conj g))
-    simpa only [Subgroup.map_bot] using h
+    simpa only [Subgroup.map_bot] using! h
   · intro h
     rw [h,Subgroup.map_bot]
 

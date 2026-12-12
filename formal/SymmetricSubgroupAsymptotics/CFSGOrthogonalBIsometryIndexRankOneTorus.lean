@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationShortMembership
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationTerminalWeyl
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.FieldSimp
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationShortMembership
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationTerminalWeyl
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-! The rank-one square torus is an explicit six-short-root word in
 the original B elementary group. Its literal three-coordinate diagonal
 is proved directly, without identifying B1 with PSL2 or SO3. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators

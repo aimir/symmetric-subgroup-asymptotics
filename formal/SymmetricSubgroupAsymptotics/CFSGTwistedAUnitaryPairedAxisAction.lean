@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPairedRootJoin
-import SymmetricSubgroupAsymptotics.CFSGTwistedAEndpointBlock
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPairedRootJoin
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAEndpointBlock
+
+@[expose] public section
 
 /-! Exact actions of the literal endpoint-paired roots on the first
 two coordinate axes. The remote endpoint contributes zero on these axes;
@@ -66,7 +70,7 @@ theorem endpointPair_axis_action (q : CFSG.PrimePower) (s : ℕ)
   · simp only [Bool.false_eq_true, if_false, rootMatrix, positive,
       Matrix.smul_single, smul_eq_mul, mul_one, h0, h1]
     fin_cases i
-    · simpa only [if_true] using disjoint_root_first_axis
+    · simpa only [Fin.mk_zero,ite_true] using disjoint_root_first_axis
         (CFSGTwistedAFirstBlock.head s 0) (CFSGTwistedAFirstBlock.head s 1)
         (endpointNode s).rev.castSucc (endpointNode s).rev.succ hd (ht 0)
         a (definingFieldAutomorphism q 2 a) b
@@ -77,7 +81,7 @@ theorem endpointPair_axis_action (q : CFSG.PrimePower) (s : ℕ)
   · simp only [if_true, rootMatrix, negative, positive, Matrix.transpose_single,
       Matrix.smul_single, smul_eq_mul, mul_one, h0, h1]
     fin_cases i
-    · simpa only [if_true] using disjoint_root_second_axis
+    · simpa only [Fin.mk_zero,ite_true] using disjoint_root_second_axis
         (CFSGTwistedAFirstBlock.head s 1) (CFSGTwistedAFirstBlock.head s 0)
         (endpointNode s).rev.succ (endpointNode s).rev.castSucc (hc 0)
         a (definingFieldAutomorphism q 2 a) b

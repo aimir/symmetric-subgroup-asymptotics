@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylRootMembership
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordAlgebra
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylRootMembership
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordAlgebra
+
+@[expose] public section
 
 /-! A literal Weyl word with positive images of all simple roots
 normalizes the SAME finite positive group. Only actual containment and

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryDisplacementCentralCut
-import SymmetricSubgroupAsymptotics.BinaryPairSection
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryDisplacementCentralCut
+public import SymmetricSubgroupAsymptotics.BinaryPairSection
+
+@[expose] public section
 
 /-!
 # Small actual sections on an eight-pair frame
@@ -16,6 +20,7 @@ four are outside the strict six-cost conclusion.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

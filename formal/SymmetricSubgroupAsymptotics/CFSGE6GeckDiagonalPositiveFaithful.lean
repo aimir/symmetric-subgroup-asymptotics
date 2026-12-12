@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckDiagonalScalarReciprocity
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDiagonalCartan
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCharTwoColumnRigidity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckDiagonalScalarReciprocity
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDiagonalCartan
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCharTwoColumnRigidity
+
+@[expose] public section
 
 /-! The positive simple parameter actions alone faithfully determine an
 actual E6 diagonal-normalizer element in characteristic two. Negative
 scalars are reciprocal by the literal rank-one constraint, and the proved
 Cartan/column rigidity then kills the entire residual. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix
@@ -25,7 +30,7 @@ local notation "ho" => CartanMatrix.E₆_off_diag_nonpos
 private theorem commute_of_conjugate_eq {G : Type*} [Group G] (d x : G)
     (h : d*x*d⁻¹=x) : Commute d x := by
   have he := congrArg (fun z : G=>z*d) h
-  exact (by simpa only [mul_assoc,inv_mul_cancel,mul_one] using he : d*x=x*d)
+  exact (by simpa only [mul_assoc,inv_mul_cancel,mul_one] using! he : d*x=x*d)
 
 theorem diagonal_eq_one_of_positive_simple_fixed (K : Type) [Field K] [CharP K 2]
     (d : (Matrix GeckIndex GeckIndex K)ˣ) (hD : d∈diagonalNormalizer K)
@@ -36,10 +41,10 @@ theorem diagonal_eq_one_of_positive_simple_fixed (K : Type) [Field K] [CharP K 2
     have hc : ∀a,d*canonicalRoot rawData K false i a*d⁻¹=
         canonicalRoot rawData K false i (((1 : Kˣ):K)*a) := by
       intro a
-      simpa only [Units.val_one,one_mul] using hpos i a
+      simpa only [Units.val_one,one_mul] using! hpos i a
     have he1 : e=1 := by
-      simpa only [inv_one] using negative_scalar_eq_inverse K d i 1 e hc he
-    simpa only [he1,Units.val_one,one_mul] using he t
+      simpa only [inv_one] using! negative_scalar_eq_inverse K d i 1 e hc he
+    simpa only [he1,Units.val_one,one_mul] using! he t
   have hcomm (neg : Bool) (i : Fin 6) (t : K) : Commute d (canonicalRoot rawData K neg i t) := by
     cases neg
     · exact commute_of_conjugate_eq _ _ (hpos i t)

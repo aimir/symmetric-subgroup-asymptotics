@@ -5,6 +5,7 @@ member for every original cutoff action. Both physical degree and the full
 C4-character weight are preserved. Enumeration of this family is NOT an
 input or a conclusion of this file. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.FiniteBinaryWordTargets

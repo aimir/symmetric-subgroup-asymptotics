@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGPolarLocalFieldCoherence
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPolarLocalFieldCoherence
+
+@[expose] public section
 
 /-! A linear piece's actual range is determined by its point images
 and dimension. This supplies the literal range equality required by
 paired-block normalization, with no extra representative hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPolarSubspacePoints
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2RationalBasis
-import Mathlib.Algebra.Module.NatInt
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2RationalBasis
+public import Mathlib.Algebra.Module.NatInt
+
+@[expose] public section
 
 /-! An exact basis for the ORIGINAL divided-power-stable A2 lattice.
 Integrality follows from the checked integral matrix descent, not from a

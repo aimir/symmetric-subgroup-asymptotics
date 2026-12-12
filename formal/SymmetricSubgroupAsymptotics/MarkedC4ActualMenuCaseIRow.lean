@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualOccupiedMenuCover
 /-! The Case-I optimized row for every occupied finite menu. Its density
 packet is constructed from the actual source selecting that menu. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualMenuCaseIRow
@@ -79,11 +80,11 @@ theorem menu_hall_sum_le
     simp only [nAt,dif_pos hk]
     exact Nat.cast_nonneg _
   · intro k hk
-    simpa only [cAt,dif_pos hk,density] using
+    simpa only [cAt,dif_pos hk,density] using!
       ActualBinaryLogDensityBinding.selectedDensity_nonneg F H.val weight
         (selectedPlan F weight H) (index F weight H ⟨k,hk⟩)
   · intro k hk
-    simpa only [cAt,dif_pos hk,density] using
+    simpa only [cAt,dif_pos hk,density] using!
       ActualBinaryLogDensityBinding.selectedDensity_le_one F H.val weight
         (selectedPlan F weight H) hw hcard (index F weight H ⟨k,hk⟩)
   · intro j k hjk hk
@@ -91,12 +92,12 @@ theorem menu_hall_sum_le
     simp only [cAt,dif_pos hj,dif_pos hk,density]
     exact selectedDensity_mono F H.val weight (selectedPlan F weight H) hjk
   · intro i j hji
-    simpa only [cAt,nAt,dif_pos i.isLt,dif_pos j.isLt] using
+    simpa only [cAt,nAt,dif_pos i.isLt,dif_pos j.isLt] using!
       entry_log_bound F weight H hw i j hji
   · intro i
-    simpa only [cAt,nAt,dif_pos i.isLt] using diagonal_log F weight H hw i
+    simpa only [cAt,nAt,dif_pos i.isLt] using! diagonal_log F weight H hw i
   · intro i
-    simpa only [cAt,nAt,dif_pos i.isLt] using diagonal_clog F weight H hw hbinary i
+    simpa only [cAt,nAt,dif_pos i.isLt] using! diagonal_clog F weight H hw hbinary i
   · intro i
     simp only [nAt,dif_pos i.isLt]
     apply hquarter ((key F weight H).1 i)

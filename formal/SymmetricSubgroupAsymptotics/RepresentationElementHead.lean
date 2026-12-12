@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.RepresentationGeneratorHead
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.RepresentationTheory.Subrepresentation
+module
+
+public import SymmetricSubgroupAsymptotics.RepresentationGeneratorHead
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.RepresentationTheory.Subrepresentation
+
+@[expose] public section
 
 /-! An invariant character annihilates the image of each actual element
 minus the identity. Dual rank-nullity therefore bounds the character head

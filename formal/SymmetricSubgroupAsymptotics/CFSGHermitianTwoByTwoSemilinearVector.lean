@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoRankOneSemilinear
-import Mathlib.LinearAlgebra.Pi
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoRankOneSemilinear
+public import Mathlib.LinearAlgebra.Pi
+
+@[expose] public section
 
 /-! The vector map obtained from normalized Hermitian coefficient
 rigidity is an actual injective quadratic-field semilinear map. Both
 orientations of the involution are allowed, with their field map
 constructed explicitly. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -58,13 +63,13 @@ theorem exists_normalized_cone_vector_map (sigma tau : K ≃+* K)
               (by rw [map_div₀, automorphism_fixed_of_commute sigma theta htheta a ha, halpha]) (L v) := by
   have hgamma0 : gamma ≠ 0 := by
     intro h
-    have hh : alpha * beta = 0 := by simpa only [h, zero_mul] using hgamma.symm
+    have hh : alpha * beta = 0 := by simpa only [h, zero_mul] using! hgamma.symm
     exact mul_ne_zero halpha0 hbeta0 hh
   have hsgamma0 : sigma gamma ≠ 0 := by
     intro h
     apply hgamma0
     apply sigma.injective
-    simpa only [map_zero] using h
+    simpa only [map_zero] using! h
   have finish (theta : K ≃+* K) (htheta : Function.Commute sigma theta)
       (hS : ∀ (a : K) (ha : sigma a = a) (A : parameters sigma),
         E (fixedScaleHom sigma a ha A) = fixedScaleHom sigma (theta a)
@@ -91,7 +96,7 @@ theorem exists_normalized_cone_vector_map (sigma tau : K ≃+* K)
         E (fixedScaleHom sigma a ha A) = fixedScaleHom sigma (theta a)
           (automorphism_fixed_of_commute sigma theta htheta a ha) (E A) := by
       have he : theta a = tau a := congrArg tau ha
-      simpa only [he] using hscalar a ha A
+      simpa only [he] using! hscalar a ha A
     obtain ⟨L, hL, hR⟩ := finish theta htheta hS hoff
     exact ⟨theta, htheta, L, hL, hR⟩
 

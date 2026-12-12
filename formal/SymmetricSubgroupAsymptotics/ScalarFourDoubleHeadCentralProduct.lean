@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.ScalarFourDoubleHeadJointCount
 The central factor is retained through two jointly injective binary maps;
 zero maps allow central rank zero or one. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -78,8 +79,8 @@ def headed : ScalarFourHeadedQuotient (H × B) where
     rw [MonoidHom.mem_ker]
     apply hjoint
     apply Prod.ext
-    · simpa using hp i
-    · simpa using hp j
+    · simpa using! hp i
+    · simpa using! hp j
   coord_twisted := by
     intro q p k
     change h.coord k (firstKernel h (MulAut.conjNormal q p)) = _

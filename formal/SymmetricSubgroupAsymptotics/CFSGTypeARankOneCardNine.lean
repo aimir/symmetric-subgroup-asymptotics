@@ -5,6 +5,7 @@ import Mathlib.Data.Nat.Prime.Int
 /-! Actual order, class and outer data for the original nine-element
 field model. No exceptional A6 identification is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeARankOneCardNine
 open PrimitiveSocleRawStructure

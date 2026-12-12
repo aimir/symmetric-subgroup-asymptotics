@@ -1,13 +1,18 @@
-import Mathlib.Algebra.Group.Hom.End
-import Mathlib.Algebra.Group.Equiv.Basic
-import Mathlib.Algebra.Ring.Equiv
-import Mathlib.Data.Finite.Card
+module
+
+public import Mathlib.Algebra.Group.Hom.End
+public import Mathlib.Algebra.Group.Equiv.Basic
+public import Mathlib.Algebra.Ring.Equiv
+public import Mathlib.SetTheory.Cardinal.NatCard
+
+@[expose] public section
 
 /-! An injective finite scalar ring normalized by an actual ring
 conjugation acquires an actual ring AUTOMORPHISM. Finiteness upgrades
 the proved injective endomorphism; a field automorphism is not supplied
 as an input. Additive conjugation on endomorphisms is literal. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

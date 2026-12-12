@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPairedTorusAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTranspose
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPairedTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTranspose
+
+@[expose] public section
 
 /-! Negative terminal root conjugation follows by transposing the checked
 positive identities and solving the actual conjugation equality. No
 transpose automorphism of the original Serre model is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDNegativeTorusAction
@@ -80,7 +85,7 @@ theorem paired_negative_conjugation (s : ℕ) (q : CFSG.PrimePower) (c : (q.Exte
     have h := (CFSGSerreOrdinaryTwists.definingFieldAutomorphism q 2).map_mul
       (((c : q.Extension 2)⁻¹)^2) a
     rw [map_pow, map_inv₀] at h
-    simpa only [CFSGSerreOrdinaryTwists.definingFieldAutomorphism_apply] using h
+    simpa only [CFSGSerreOrdinaryTwists.definingFieldAutomorphism_apply] using! h
   change pairedNaturalTorus s q c *
       (naturalRoot s q true (pen (s + 2)) a *
         naturalRoot s q true (last (s + 2)) (a^q.order)) *

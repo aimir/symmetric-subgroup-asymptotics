@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CentralExtensionLayerOrbitIndex
-import Mathlib.GroupTheory.GroupAction.ConjAct
+module
+
+public import SymmetricSubgroupAsymptotics.CentralExtensionLayerOrbitIndex
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+
+@[expose] public section
 
 /-! Index and layer orbits for an actual normal subgroup, without a chosen
 complement or a semidirect-product recognition. The subgroup preserving a
 layer is always the same join `M ⊔ N`; its index is coupled to the literal
 intersection `M.comap N.subtype`. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

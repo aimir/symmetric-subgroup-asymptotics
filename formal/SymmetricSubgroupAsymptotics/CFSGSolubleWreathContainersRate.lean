@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CFSGSolubleWreathContainersNumerics
 /-! A fixed quantitative rate for the constructed cover by actual
 soluble groups. This counts every original orbit label and point relabelling. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 namespace SymmetricSubgroupAsymptotics.CFSGSolubleWreathContainers
 
 theorem cover_card_le_polylog (b : ℕ) :

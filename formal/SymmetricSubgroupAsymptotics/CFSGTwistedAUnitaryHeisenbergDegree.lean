@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergOrbitSums
-import SymmetricSubgroupAsymptotics.CFSGScaledConstantFixedDegree
-import SymmetricSubgroupAsymptotics.CFSGCentralMovingPart
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergOrbitSums
+public import SymmetricSubgroupAsymptotics.CFSGScaledConstantFixedDegree
+public import SymmetricSubgroupAsymptotics.CFSGCentralMovingPart
+
+@[expose] public section
 
 /-! The Heisenberg lower degree on an ACTUAL action of the original
 radical. Constant central nonidentity fixed counts are the remaining
 geometric input, to be supplied by literal norm-torus conjugacy. The
 proof removes centre-fixed points and uses exact orbit divisibility. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -46,7 +51,7 @@ theorem radical_degree_lower_of_constant_central_fixedBy {X : Type*}
     (radical_moving_orbit_divisibility q s hnone)
   rw [radicalCentre_card, ← pow_succ] at hh
   have hY : q.order ^ (s + 2) ≤ Nat.card Y := by
-    simpa only [Nat.add_assoc] using hh
+    simpa only [Nat.add_assoc] using! hh
   exact hY.trans (CFSGCentralMovingPart.movingPart_card_le (radicalCentre q s))
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CoarseTopCeilingRelativeError
+module
+
+public import SymmetricSubgroupAsymptotics.CoarseTopCeilingRelativeError
+
+@[expose] public section
 
 /-! Uniform scalar intervals for the SAME order-six joint chief cost.
 The largest primary>=8 regime and the nonmatching small-primary regime
 are both paid without a top-degree grid. Five tiny top degrees are left
 for exact integer ceiling certificates in the original installer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OrderSixJointCoarseCeilingNumerics
 
@@ -58,8 +63,8 @@ theorem large_primary_aggregate (t : ℕ) (ht : 8 ≤ t) (s g : ℝ)
   have ht0 : (0 : ℝ) ≤ t := by positivity
   have hL3 : 3 ≤ L := by
     have hh := IntegerLogSquareRootCeilingCertificate.log_lower t 1 3 (by omega)
-      (by decide) (by simpa only [pow_one] using ht)
-    simpa only [Nat.cast_ofNat,Nat.cast_one,div_one] using hh
+      (by decide) (by simpa only [pow_one] using! ht)
+    simpa only [Nat.cast_ofNat,Nat.cast_one,div_one] using! hh
   have hL : 0 < L := by linarith only [hL3]
   have hrootL := Real.sqrt_pos.mpr hL
   have hrootS := Real.sqrt_pos.mpr (show 0 < s+L by linarith only [hs0,hL])
@@ -69,8 +74,8 @@ theorem large_primary_aggregate (t : ℕ) (ht : 8 ≤ t) (s g : ℝ)
   by_cases h16 : t ≤ 16
   · have hL4 : L ≤ 4 := by
       have hh := IntegerLogSquareRootCeilingCertificate.log_upper t 1 4 (by omega)
-        (by decide) (by simpa only [pow_one] using h16)
-      simpa only [Nat.cast_ofNat,Nat.cast_one,div_one] using hh
+        (by decide) (by simpa only [pow_one] using! h16)
+      simpa only [Nat.cast_ofNat,Nat.cast_one,div_one] using! hh
     have hrootLower : (5/3 : ℝ) ≤ Real.sqrt L := by
       nlinarith only [Real.sq_sqrt hL.le,Real.sqrt_nonneg L,hL3]
     have hdiv : (t : ℝ)/Real.sqrt L ≤ (3/5)*(t : ℝ) := by
@@ -93,8 +98,8 @@ theorem large_primary_aggregate (t : ℕ) (ht : 8 ≤ t) (s g : ℝ)
   · have ht16 : 16 ≤ t := by omega
     have hL4 : 4 ≤ L := by
       have hh := IntegerLogSquareRootCeilingCertificate.log_lower t 1 4 (by omega)
-        (by decide) (by simpa only [pow_one] using ht16)
-      simpa only [Nat.cast_ofNat,Nat.cast_one,div_one] using hh
+        (by decide) (by simpa only [pow_one] using! ht16)
+      simpa only [Nat.cast_ofNat,Nat.cast_one,div_one] using! hh
     have hceil := CoarseTopCeilingRelativeError.ceil_le_nine_eighths t ht16
     change (⌈(t : ℝ)/Real.sqrt L⌉₊ : ℝ) ≤ (9/8)*((t : ℝ)/Real.sqrt L) at hceil
     by_cases h10 : L ≤ 10
@@ -159,8 +164,8 @@ theorem small_nonmatching_aggregate (t : ℕ) (ht : 4 ≤ t) (s g : ℝ)
   let L := Real.logb 2 (t : ℝ)
   have hL2 : 2 ≤ L := by
     have hh := IntegerLogSquareRootCeilingCertificate.log_lower t 1 2 (by omega)
-      (by decide) (by simpa only [pow_one] using ht)
-    simpa only [Nat.cast_ofNat,Nat.cast_one,div_one] using hh
+      (by decide) (by simpa only [pow_one] using! ht)
+    simpa only [Nat.cast_ofNat,Nat.cast_one,div_one] using! hh
   have hL : 0 < L := by linarith only [hL2]
   have hrootS := Real.sqrt_pos.mpr (show 0 < s+L by linarith only [hs0,hL])
   have hceil := CoarseTopCeilingRelativeError.ceil_le_three_halves t (by omega)

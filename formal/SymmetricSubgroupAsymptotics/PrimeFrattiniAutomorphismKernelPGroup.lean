@@ -6,6 +6,7 @@ action on every lift of one fixed quotient generating tuple is free;
 the complete lift-set cardinality is a power of the original Frattini
 cardinality. No automorphism-group order formula is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimeFrattiniAutomorphismKernelPGroup
@@ -34,7 +35,7 @@ theorem card_dvd_frattini_pow_primeRank
   obtain ⟨g,hgen⟩ := exists_primeFrattini_generating_tuple p hN
   have hd := card_dvd_kernel_pow (primeAbelianizationGroupMap p N) g
     (all_lifts_generate p hN g hgen) A htrivial
-  simpa only [primeAbelianizationGroupMap_ker p N hN,Fintype.card_fin] using hd
+  simpa only [primeAbelianizationGroupMap_ker p N hN,Fintype.card_fin] using! hd
 
 theorem isPGroup_of_trivial_primeFrattini_action
     (hN : IsPGroup p N) (A : Subgroup (MulAut N))

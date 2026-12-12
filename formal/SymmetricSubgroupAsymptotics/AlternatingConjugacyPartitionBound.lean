@@ -8,6 +8,7 @@ partitions. Nonsplit even types contribute once; split types contribute
 at most once more and inject into odd types by the checked reversible
 partition map. No conjugacy-class formula is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.AlternatingConjugacyPartitionBound
@@ -39,11 +40,11 @@ theorem class_card_le_even_add_split (t:Perm I)(ht:sign t= -1) :
       (if p.parts.Nodup ∧ ∀a∈p.parts,Odd a then 1 else 0) := by
     by_cases he:Even (Fintype.card I+p.parts.card)
     · by_cases hs:p.parts.Nodup ∧ ∀a∈p.parts,Odd a
-      · simpa only [if_pos he,if_pos hs] using fibre_card_le_two t ht p
-      · simpa only [if_pos he,if_neg hs] using fibre_card_le_one (I:=I) p hs
+      · simpa only [if_pos he,if_pos hs] using! fibre_card_le_two t ht p
+      · simpa only [if_pos he,if_neg hs] using! fibre_card_le_one (I:=I) p hs
     · letI : IsEmpty (Fibre (I:=I) p) := ⟨fun c=>he (by
         have hh:=partition_even c.val
-        simpa only [c.property] using hh)⟩
+        simpa only [c.property] using! hh)⟩
       have hz:Nat.card (Fibre (I:=I) p)=0 := by simp
       rw [hz,if_neg he,zero_add]
       exact Nat.zero_le _

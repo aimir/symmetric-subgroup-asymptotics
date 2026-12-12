@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.C3HighOrbitDichotomy
-import SymmetricSubgroupAsymptotics.C1PrimitiveTail
-import SymmetricSubgroupAsymptotics.FaithfulFiniteActionImage
+module
+
+public import SymmetricSubgroupAsymptotics.C3HighOrbitDichotomy
+public import SymmetricSubgroupAsymptotics.C1PrimitiveTail
+public import SymmetricSubgroupAsymptotics.FaithfulFiniteActionImage
+
+@[expose] public section
 
 /-!
 # Primitive-tail reduction for the high C3 orbit pair
@@ -16,6 +20,7 @@ entry point for the finite primitive menu and the minimal-block recurrence.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

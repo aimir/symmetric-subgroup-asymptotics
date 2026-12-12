@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSubgroups
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSubgroups
+
+@[expose] public section
 
 /-! Weak triangular subgroups for literal integer gradings, including
 repeated weights. Opposite triangularity is exactly block preservation. -/

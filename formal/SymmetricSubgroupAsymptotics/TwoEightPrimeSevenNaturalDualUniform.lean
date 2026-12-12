@@ -6,6 +6,9 @@ import Mathlib.Logic.Equiv.Fin.Basic
 fibres gives the whole actual sixteen-point natural dual module bound four.
 The input records actual operators and points, not a module-capacity bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -17,7 +20,7 @@ private theorem seven_image_orbit_cover
   let O := MulAction.orbitRel.Quotient R (Fin 8)
   letI : Fintype O := Fintype.ofFinite O
   have hc : Fintype.card O ≤ 2 := by
-    simpa only [O, Nat.card_eq_fintype_card] using
+    simpa only [O, Nat.card_eq_fintype_card] using!
       primeSeven_eight_orbit_count hR (Nat.card_fin 8)
   let e : O ≃ Fin (Fintype.card O) := Fintype.equivFin O
   let orbitAt : Fin 2 → O := fun j => if hj : j.val < Fintype.card O then

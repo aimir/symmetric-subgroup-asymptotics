@@ -8,6 +8,7 @@ element supplies actual norm roots of selfadjoint unipotent elements;
 the construction is a finite Artin--Schreier iteration and assumes no
 norm-surjectivity or form-classification theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

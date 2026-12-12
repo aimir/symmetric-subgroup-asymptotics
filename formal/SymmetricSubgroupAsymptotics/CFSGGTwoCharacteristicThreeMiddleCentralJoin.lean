@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleSourceRadical
-import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleCentralCoordinates
-import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeCentralGraph
-import SymmetricSubgroupAsymptotics.CentralizingJoinIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleSourceRadical
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleCentralCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeCentralGraph
+public import SymmetricSubgroupAsymptotics.CentralizingJoinIntersection
+
+@[expose] public section
 
 /-! The full central preimage of one literal source subgroup is invariant
 under the actual source involution whenever that involution belongs to
 the SAME radical join. No field-linearity of the central intersection
 or action is imposed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleCentralJoin

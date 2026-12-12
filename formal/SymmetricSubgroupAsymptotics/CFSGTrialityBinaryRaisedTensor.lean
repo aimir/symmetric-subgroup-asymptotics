@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.CFSGTrialityBinaryTensorTranslationAction
 fixed envelope, and all actual positive short parameters fix it. This
 identifies the regular translation fixed line without a power-sum table. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityBinaryRaisedTensor
@@ -18,7 +19,7 @@ local instance trialityRaisedRootsDecidableEq :
 
 def raised (q : CFSG.PrimePower) : fullEnvelope q := ⟨Pi.single 7 1,by
   apply mem_tensorEnvelope
-  · simpa only [Pi.single_apply,show (7 : Fin 8)≠0 by decide,if_false] using
+  · simpa only [Pi.single_apply,show (7 : Fin 8)≠0 by decide,if_false] using!
       (fixedScalarSpace q).zero_mem
   · simp only [Pi.single_eq_same]
     exact ⟨1,rfl⟩
@@ -27,7 +28,7 @@ def raised (q : CFSG.PrimePower) : fullEnvelope q := ⟨Pi.single 7 1,by
 theorem raised_ne_zero (q : CFSG.PrimePower) : raised q≠0 := by
   intro h
   have he := congrArg (fun v : fullEnvelope q => v.val 7) h
-  have hz : (1 : K q)=0 := by simpa only [raised,Pi.single_eq_same] using he
+  have hz : (1 : K q)=0 := by simpa only [raised,Pi.single_eq_same] using! he
   exact one_ne_zero hz
 
 theorem raised_embedding (q : CFSG.PrimePower) :

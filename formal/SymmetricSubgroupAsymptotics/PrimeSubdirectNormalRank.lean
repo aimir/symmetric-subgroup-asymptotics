@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimeSubdirectNormalHead
-import Mathlib.Data.Finset.Lattice.Fold
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeSubdirectNormalHead
+public import Mathlib.Data.Finset.Lattice.Fold
+
+@[expose] public section
 
 /-! Finite maxima of actual ambient-invariant normal heads. The derived
 normal rank and the subdirect axis maximum range over literal normal
 subgroups of the original groups. Attaining normals are retained, and the
 subdirect bound follows from the checked original-action restriction theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

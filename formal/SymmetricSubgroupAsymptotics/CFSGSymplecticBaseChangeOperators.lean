@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBaseChange
-import SymmetricSubgroupAsymptotics.CFSGSymplecticIntegralOperators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBaseChange
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticIntegralOperators
+
+@[expose] public section
 
 /-! Every actual base-changed source divided power intertwines with its
 integral matrix formula. This uses the original integral lattice and

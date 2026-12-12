@@ -5,6 +5,7 @@ import Mathlib.Data.Fin.VecNotation
 the point-1-fixing generators of the pinned primitive row. Only a small
 right-generator transition certificate is used, with no normal census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace SmallAffineSoluble16Row8Order

@@ -8,6 +8,7 @@ prime-field kernel and projected GL2 subgroup. Its detecting dual orbit
 omits zero, so binary quotient cardinality raises index18 to24. The
 already checked class192 and outer6 bounds then pay the scaled packet. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticFieldFourPuncturedClassPacket
@@ -70,7 +71,7 @@ private theorem projective_index_lower (K : Type) [Field K] [Finite K] [CharP K 
   rw [ho] at hb
   have hc := hb.trans (Nat.card_le_card_of_injective
     (fun y : MulAction.orbit (Siegel K) x => y.val) Subtype.val_injective)
-  simpa only [Subgroup.index_eq_card] using hc
+  simpa only [Subgroup.index_eq_card] using! hc
 
 theorem typeC_field_four_index_lower (q : CFSG.PrimePower) (hq : q.order=4)
     [IsSimpleGroup (CFSG.Models.C 2 q)]
@@ -111,7 +112,7 @@ theorem scaled_class_cube_le_proper_index (q : CFSG.PrimePower) (hq : q.order=4)
       (ConjClasses.map_surjective e.symm.surjective)).trans
       (hquot.trans (CFSGSymplecticSmallClassBounds.four_rankTwo q.Field (q.card_field.trans hq)))
   have ho : Nat.card (Outer (CFSG.Models.C 2 q)) ≤ 6 := by
-    simpa only [CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q,hp.2] using
+    simpa only [CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q,hp.2] using!
       typeC_outer_card_le 2 (by decide) q
   exact ((Nat.mul_le_mul_left 25 (Nat.pow_le_pow_left (Nat.mul_le_mul hc ho) 3)).trans
     (by decide +kernel : 25*((192:ℕ)*6)^3 ≤ 3^24)).trans

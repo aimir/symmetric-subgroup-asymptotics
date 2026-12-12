@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationRootLineCommutators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationRootLineCommutators
+
+@[expose] public section
 
 /-! The natural A-chain commutator inside the original D matrix
 coordinates, with its complete field parameter. -/

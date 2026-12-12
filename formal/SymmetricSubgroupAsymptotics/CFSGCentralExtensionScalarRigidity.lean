@@ -1,13 +1,18 @@
-import Mathlib.Algebra.Group.Action.End
-import Mathlib.GroupTheory.Subgroup.Center
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.Group.Action.End
+public import Mathlib.GroupTheory.Subgroup.Center
+public import Mathlib.Tactic.Group
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Rigidity for a literal central extension of an additive field.
 One quotient scalar different from one, acting trivially on the kernel,
 eliminates every central error. No choice of cocycle or shear is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

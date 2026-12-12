@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPairDiagonal
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedOuterTorusAction
-import SymmetricSubgroupAsymptotics.CFSGCoordinateConjugationNormalizer
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldScalarNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPairDiagonal
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedOuterTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGCoordinateConjugationNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldScalarNormalizer
+
+@[expose] public section
 
 /-! An actual pair-preserving automorphism of the SAME original Ree
 quotient has a scalar-semilinear outer root restriction. Its scalar
 normalizer premise is proved using the intrinsic diagonal and literal
 fixed-torus conjugations, without lifting the automorphism. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalOuterSemilinear
@@ -19,7 +24,7 @@ open CFSGReeFFourFixedDiagonalCardinality CFSGFiniteFieldScalarNormalizer
 open CFSGCoordinateConjugationNormalizer
 
 /-- A typed value wrapper prevents repeated coercion of the concrete restriction hom. -/
-def outerAction (m : ℕ) (hm : 0<m) (f : pairStabilizer m hm) : AddAut (Field m) :=
+def outerAction (m : ℕ) (hm : 0<m) (f : pairStabilizer m hm) : Multiplicative (AddAut (Field m)) :=
   outerRestriction m hm f
 
 theorem outerAction_apply (m : ℕ) (hm : 0<m) (f : pairStabilizer m hm) (a : Field m) :
@@ -50,13 +55,13 @@ theorem outerRestriction_conjugate_scalar (m : ℕ) (hm : 0<m)
   have hR (x : Field m) : i (scalarHom (Field m) c x)=d*i x*d⁻¹ := by
     have he := original_torus_outer_action m hm a x
     have hac : (a : Field m)^2=(c : Field m) := by
-      simpa only [Units.val_pow_eq_pow_val] using congrArg Units.val ha
+      simpa only [Units.val_pow_eq_pow_val] using! congrArg Units.val ha
     rw [hac] at he
-    simpa only [scalarHom_apply,mul_comm] using he.symm
+    simpa only [scalarHom_apply,mul_comm] using! he.symm
   have hR' (x : Field m) : i (scalarHom (Field m) (outerScalar m u v) x)=
       f.val d*i x*(f.val d)⁻¹ := by
     rw [huv]
-    simpa only [scalarHom_apply,mul_comm] using
+    simpa only [scalarHom_apply,mul_comm] using!
       (original_fixed_torus_outer_action m hm u v x).symm
   apply AddEquiv.ext
   intro x
@@ -65,8 +70,8 @@ theorem outerRestriction_conjugate_scalar (m : ℕ) (hm : 0<m)
 
 theorem outerRestriction_mem_scalar_normalizer (m : ℕ) (hm : 0<m)
     (f : pairStabilizer m hm) :
-    outerAction m hm f∈Subgroup.normalizer (scalarSubgroup (Field m) : Set (AddAut (Field m))) := by
-  have hc (g : pairStabilizer m hm) (R : AddAut (Field m))
+    outerAction m hm f∈Subgroup.normalizer (scalarSubgroup (Field m) : Set (Multiplicative (AddAut (Field m)))) := by
+  have hc (g : pairStabilizer m hm) (R : Multiplicative (AddAut (Field m)))
       (hR : R∈scalarSubgroup (Field m)) :
       outerAction m hm g*R*(outerAction m hm g)⁻¹∈scalarSubgroup (Field m) := by
     obtain ⟨c,rfl⟩ := hR

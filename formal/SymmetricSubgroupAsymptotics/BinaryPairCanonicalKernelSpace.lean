@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairCanonicalRadicalMembership
 expressed through the literal canonical layer matrix. This transports the
 correlated subspace, not only its two projections or its dimension. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 variable {X : Type} {U : Subgroup (Equiv.Perm X)}

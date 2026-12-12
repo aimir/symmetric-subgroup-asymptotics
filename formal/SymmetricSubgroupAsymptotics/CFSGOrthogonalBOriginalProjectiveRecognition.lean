@@ -25,9 +25,12 @@ theorem sourceToElementaryProjective_injective :
   have hh := congrArg
     (fun z : elementaryProjective K (r + 1) =>
       ((elementaryProjectiveActionEquiv K r h2) z).val) he
-  simpa only [sourceToElementaryProjective, MonoidHom.comp_apply,
+  simp only [sourceToElementaryProjective, MonoidHom.comp_apply,
     MulEquiv.coe_toMonoidHom, MulEquiv.apply_symm_apply,
-    sourceActionIntoElementaryRange] using hh
+    sourceActionIntoElementaryRange] at hh
+  change orthogonalImageRepresentation K (r+1) g =
+    orthogonalImageRepresentation K (r+1) h at hh
+  exact hh
 
 theorem serreToElementaryProjective_injective :
     Function.Injective (serreToElementaryProjective K r h2) := by

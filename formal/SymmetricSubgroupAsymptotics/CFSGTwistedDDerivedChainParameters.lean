@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedChainParameters
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDChainDoubleCommutators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedChainParameters
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDChainDoubleCommutators
+
+@[expose] public section
 
 /-! Full positive and negative relative chain lines lie in the SAME
 original Derived action image. Natural double commutators retain every
 field-fixed parameter; original source relations are not postulated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -54,19 +59,19 @@ theorem parameter_mem_derived_preimage (s : ℕ) (q : CFSG.PrimePower) (neg : Bo
       have heq : ⁅⁅R false i t, R false j 1⁆, R true j 1⁆ = R false i t := by
         dsimp only [R]
         rw [positive_parameter, positive_parameter, negative_parameter]
-        simpa only [he] using
+        simpa only [he] using!
           (first_edge (q.Extension 2) (s + 4) _ _ _ hij (chainNode_ne_next s j) hik t)
-      simpa only [heq] using hm
+      simpa only [heq] using! hm
     · have hm := commutator_mem_derived_preimage s q (R false j 1) ⁅R true j 1, R true i t⁆
         (hfixed false j 1 hone)
         (comm_mem_fixed s q _ _ (hfixed true j 1 hone) (hfixed true i t ht))
       have heq : ⁅R false j 1, ⁅R true j 1, R true i t⁆⁆ = R true i t := by
         dsimp only [R]
         rw [positive_parameter, negative_parameter, negative_parameter]
-        simpa only [he] using
+        simpa only [he] using!
           (second_edge (q.Extension 2) (s + 4) _ _ _ (Ne.symm (chainNode_ne_next s j))
             (Ne.symm hij) (Ne.symm hik) t)
-      simpa only [heq] using hm
+      simpa only [heq] using! hm
   · have hi0 : 0 < i.val := by have := i.isLt; omega
     let j : Fin (s + 2) := ⟨i.val - 1, by have := i.isLt; omega⟩
     have he : CFSGTwistedDFixedChainRoots.nextCoordinate s j = chainNode (s + 2) i := by
@@ -90,18 +95,18 @@ theorem parameter_mem_derived_preimage (s : ℕ) (q : CFSG.PrimePower) (neg : Bo
       have heq : ⁅R true j 1, ⁅R false j 1, R false i t⁆⁆ = R false i t := by
         dsimp only [R]
         rw [negative_parameter, positive_parameter, positive_parameter]
-        simpa only [he] using
+        simpa only [he] using!
           (second_edge (q.Extension 2) (s + 4) _ _ _ hji (chainNode_ne_next s i) hjk t)
-      simpa only [heq] using hm
+      simpa only [heq] using! hm
     · have hm := commutator_mem_derived_preimage s q ⁅R true i t, R true j 1⁆ (R false j 1)
         (comm_mem_fixed s q _ _ (hfixed true i t ht) (hfixed true j 1 hone))
         (hfixed false j 1 hone)
       have heq : ⁅⁅R true i t, R true j 1⁆, R false j 1⁆ = R true i t := by
         dsimp only [R]
         rw [negative_parameter, negative_parameter, positive_parameter]
-        simpa only [he] using
+        simpa only [he] using!
           (first_edge (q.Extension 2) (s + 4) _ _ _ (Ne.symm (chainNode_ne_next s i))
             (Ne.symm hji) (Ne.symm hjk) t)
-      simpa only [heq] using hm
+      simpa only [heq] using! hm
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedDDerivedChainParameters

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierHistoryEnergy
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierHistoryEnergy
+
+@[expose] public section
 
 /-! Exact finite-prefix algebra for numerical carrier histories. A cons
 history peels its head cost and shifts both tail marks by that same row's
 slopes. No sign, row-certificate, group or counting assumptions are used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

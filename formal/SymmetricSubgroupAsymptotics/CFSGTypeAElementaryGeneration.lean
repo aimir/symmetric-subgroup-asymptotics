@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryMatrices
-import Mathlib.Algebra.BigOperators.Pi
-import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
-import Mathlib.Algebra.Group.Submonoid.Operations
-import Mathlib.Algebra.Group.Submonoid.BigOperators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryMatrices
+public import Mathlib.Algebra.BigOperators.Pi
+public import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
+public import Mathlib.Algebra.Group.Submonoid.Operations
+public import Mathlib.Algebra.Group.Submonoid.BigOperators
+
+@[expose] public section
 
 /-! Uniform elementary generation of the literal special linear group.
 Diagonal factors are assembled in the commutative coordinate-function

@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.FiniteGeneratorEquivWordCertificate
 /-! Selected original8T17 normalizer forest. The actual normalizer
 generator, both seed-word inclusions and every forest edge are checked. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 noncomputable section
 open scoped Pointwise

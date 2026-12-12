@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineExactChooseDivisorCost
-import SymmetricSubgroupAsymptotics.FiveComplementCeilingAggregation
-import SymmetricSubgroupAsymptotics.BinarySmallFiveComplementDegree
-import SymmetricSubgroupAsymptotics.LargestPrimePowerEntropy
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineExactChooseDivisorCost
+public import SymmetricSubgroupAsymptotics.FiveComplementCeilingAggregation
+public import SymmetricSubgroupAsymptotics.BinarySmallFiveComplementDegree
+public import SymmetricSubgroupAsymptotics.LargestPrimePowerEntropy
+
+@[expose] public section
 
 /-! The literal original affine action with complementary power five.
 All affine dimensions and binary exponents above five are covered by a
 single envelope. Both divisors, prime-to-binary entropy and the top ceiling
 belong to the actual original action. No scalar-fit conclusion is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineFiveComplementInterval
 open OriginalAffineBlockCharacteristicHead OriginalBinaryAffineExactChooseDivisorCost
@@ -42,14 +47,14 @@ theorem genRank_le_ceiling_of_other_power_five (hp : P.p = 2)
   let C : ℝ := totalMultiplicity d
   let m : ℝ := matchingMultiplicity d 2
   have ht : 2 ≤ t := by
-    simpa only [t,Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [t,Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have ht0 : t ≠ 0 := by omega
   have hrprime := Nat.prime_of_mem_primeFactors hr
   have hproduct0 : 2^a*(r^t.factorization r) ∣ t :=
     (Nat.coprime_pow_primes a (t.factorization r) Nat.prime_two hrprime
       (Ne.symm hr2)).mul_dvd_of_dvd_of_dvd (Nat.ordProj_dvd t 2) (Nat.ordProj_dvd t r)
   have hv5' : r^t.factorization r = 5 := hv5
-  have hproduct : 2^a*5 ∣ t := by simpa only [hv5'] using hproduct0
+  have hproduct : 2^a*5 ∣ t := by simpa only [hv5'] using! hproduct0
   have hMt : 2^a*5 ≤ t := Nat.le_of_dvd (by omega : 0 < t) hproduct
   have hL : 33/4 ≤ Real.logb 2 (t : ℝ) := by
     have hh := BinarySmallFiveComplementDegree.degree_log_lower t a hMt
@@ -110,7 +115,7 @@ theorem genRank_le_ceiling_of_other_power_five (hp : P.p = 2)
   have htopR : (MarkedC4.genRank block.Top : ℝ) ≤
       (traceyPermutationGeneratorCeiling t : ℝ) := by
     exact_mod_cast (show MarkedC4.genRank block.Top ≤ traceyPermutationGeneratorCeiling t by
-      simpa only [t,Fintype.card_eq_nat_card] using htop)
+      simpa only [t,Fintype.card_eq_nat_card] using! htop)
   change (MarkedC4.genRank block.Top : ℝ) ≤
     (⌈(t : ℝ)/Real.sqrt (Real.logb 2 (t : ℝ))⌉₊ : ℝ) at htopR
   have hreal := FiveComplementCeilingAggregation.aggregate_le a d t ha6 hd1 ht
@@ -119,7 +124,7 @@ theorem genRank_le_ceiling_of_other_power_five (hp : P.p = 2)
   have hn : n = 2^d*t := by
     calc
       n = Nat.card block.Fibre*Nat.card block.Points := by
-        simpa only [Nat.card_fin] using block.degree_product.symm
+        simpa only [Nat.card_fin] using! block.degree_product.symm
       _ = 2^d*t := by
         rw [fibre_card_eq_prime_pow_dimension J block P,hp]
         simp only [d,t,Fintype.card_eq_nat_card]

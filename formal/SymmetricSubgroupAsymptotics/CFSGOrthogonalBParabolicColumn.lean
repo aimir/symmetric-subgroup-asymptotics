@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPositiveRadicalWords
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSpecialFormGroup
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularVectorCount
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPositiveRadicalWords
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSpecialFormGroup
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularVectorCount
+
+@[expose] public section
 
 /-! Concrete first elimination in the actual maximal-singular-space
 stabilizer. Its middle column has no negative coordinates, and actual
 short-root words clear its positive coordinates pointwise on V⁺. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

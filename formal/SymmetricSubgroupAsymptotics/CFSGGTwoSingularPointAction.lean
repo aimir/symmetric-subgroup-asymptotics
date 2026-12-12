@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoSingularPointCount
-import SymmetricSubgroupAsymptotics.CFSGGTwoLongRootVectorActions
-import Mathlib.LinearAlgebra.Projectivization.Action
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoSingularPointCount
+public import SymmetricSubgroupAsymptotics.CFSGGTwoLongRootVectorActions
+public import Mathlib.LinearAlgebra.Projectivization.Action
+
+@[expose] public section
 
 /-! The literal natural group acts on singular rays in its invariant
 seven-space. An actual long-root word moves a specified singular ray. -/

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SaprimBinaryAffine
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveInstances
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7SaprimBinaryAffine
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveInstances
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+
+@[expose] public section
 
 /-!
 # Odd primitive affine SAPRIM actions with cyclic complement
@@ -13,6 +17,7 @@ every odd prime.  Thus the whole literal normal menu is one pure cold row.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -43,7 +48,7 @@ theorem primeLogSlope_le_three {p : ℕ} (hp : 3 ≤ p) :
   rw [Real.logb_pow, Real.logb_pow] at hlog
   have hpR : (0 : ℝ) < p := by exact_mod_cast (show 0 < p by omega)
   rw [div_le_div_iff₀ hpR (by norm_num : (0 : ℝ) < 3)]
-  simpa [mul_comm] using hlog
+  simpa [mul_comm] using! hlog
 
 /-- Onto maps to a finite cyclic group inject into the source character
 group, and hence number at most the source abelianization. -/
@@ -103,7 +108,7 @@ namespace PreE7SaprimOddCyclicAffineSource
 
 variable {w : ℕ} {i : PreE7NonPairActionClass w}
 
-private theorem bottom_epi_le (S : PreE7SaprimOddCyclicAffineSource w i) {b : ℕ}
+theorem bottom_epi_le (S : PreE7SaprimOddCyclicAffineSource w i) {b : ℕ}
     (J : Subgroup (Equiv.Perm (Fin b))) :
     (Nat.card (GroupEpimorphism J (AffineModel.Aff S.R)) : ℝ) ≤
       (Nat.card (AffineModel.Aff S.R ≃* AffineModel.Aff S.R) : ℝ) *
@@ -166,14 +171,14 @@ def axis (S : PreE7SaprimOddCyclicAffineSource w i)
       _ = 1 * (2 : ℝ) ^ ((Real.logb 2 3 / 3) * b) := by
         rw [one_mul, three_rpow_third_eq]
 
-private theorem axis_mainCoefficient (S : PreE7SaprimOddCyclicAffineSource w i)
+theorem axis_mainCoefficient (S : PreE7SaprimOddCyclicAffineSource w i)
     (hKP : KovacsPraegerAbelianizationBound)
     (N : {N : Subgroup (preE7NonPairAction w i) // N.Normal}) :
     (S.axis hKP N).mainCoefficient = 0 := by
   by_cases hN : N.1 = ⊥ <;>
     simp [axis, hN, PreE7SmallAxisCertificate.mainCoefficient]
 
-private theorem axis_tailCoefficient_le (S : PreE7SaprimOddCyclicAffineSource w i)
+theorem axis_tailCoefficient_le (S : PreE7SaprimOddCyclicAffineSource w i)
     (hKP : KovacsPraegerAbelianizationBound)
     (N : {N : Subgroup (preE7NonPairAction w i) // N.Normal}) :
     (S.axis hKP N).tailCoefficient ≤
@@ -229,11 +234,10 @@ noncomputable def numericalData (S : PreE7SaprimOddCyclicAffineSource w i)
         apply Finset.sum_le_sum
         intro N _
         have h := S.axis_tailCoefficient_le hKP N
-        convert h using 1
-        congr 2
-        exact propext ⟨
-          fun hn => by simpa [B] using congrArg Subtype.val hn,
-          fun hn => Subtype.ext (by simpa [B] using hn)⟩
+        have hB : N = B ↔ N.1 = ⊥ := ⟨
+          fun hn => by simpa [B] using! congrArg Subtype.val hn,
+          fun hn => Subtype.ext (by simpa [B] using! hn)⟩
+        simpa only [hB] using! h
       _ = (Nat.card {N : Subgroup (preE7NonPairAction w i) // N.Normal} : ℝ) +
           Nat.card (AffineModel.Aff S.R ≃* AffineModel.Aff S.R) := by
         rw [Finset.sum_add_distrib]

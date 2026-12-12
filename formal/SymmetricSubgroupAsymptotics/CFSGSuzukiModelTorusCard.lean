@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiPairTorusImage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiPairTorusImage
+
+@[expose] public section
 
 /-! Exact cardinality and faithful inner action of the original model's
 diagonal torus. Its inner automorphisms preserve the actual opposite pair,
 so the same q-1 factor is charged before passing to Out. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

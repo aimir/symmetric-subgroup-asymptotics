@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckHeightSupport
-import SymmetricSubgroupAsymptotics.CFSGWeightedRootPGroup
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldOpposition
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckHeightSupport
+public import SymmetricSubgroupAsymptotics.CFSGWeightedRootPGroup
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldOpposition
+
+@[expose] public section
 
 /-! The literal positive simple-root generated Geck subgroup is a p-group
 in defining characteristic, by the actual height support. Its actual

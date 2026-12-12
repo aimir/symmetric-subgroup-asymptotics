@@ -12,6 +12,7 @@ literal degree-six comparator itself.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 noncomputable section
 open scoped Classical
@@ -174,7 +175,7 @@ theorem degreeThreeFourBlockTwoSignSectionSemidirect_compatible
     apply Subtype.ext
     simpa only [action, Subgroup.coe_inclusion,
       degreeThreeFourBlockTwoSignSectionComplementTopEquiv_apply,
-      topEquiv] using hconj.symm
+      topEquiv] using! hconj.symm
   have haction := degreeThreeFourBlockTwoSignSectionTernaryEquiv_action
     block P hr hs hcomponent hbinary htwo N (topEquiv h) v
   change
@@ -190,7 +191,7 @@ theorem degreeThreeFourBlockTwoSignSectionSemidirect_compatible
     degreeThreeFourBlockTwoSignSectionComplementD8Map,
     MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
     degreeThreeFourBlockTwoSignSectionComplementTopEquiv_apply,
-    topEquiv, c, chart, K, H, action] using haction
+    topEquiv, c, chart, K, H, action] using! haction
 
 /-- Semidirect-product epimorphism from the literal split section to the
 canonical split model of `S₃ ≀ C₂`. -/

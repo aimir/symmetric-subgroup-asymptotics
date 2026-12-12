@@ -16,7 +16,7 @@ namespace SymmetricSubgroupAsymptotics.CubicKernelSingleTopSocleTwo
 open OriginalKernelModuleChart
 local instance : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
 
-theorem socle_two {G B : Type} [Group G] [Finite G] [IsSolvable G]
+theorem socle_two {G B : Type} [Group G] [Finite G] [Group.IsSolvable G]
     [Group B] [Finite B] (pi : G →* B) (hpi : Function.Surjective pi)
     (A : Rep.{0} (ZMod 3) B) [FiniteDimensional (ZMod 3) A]
     (E : OriginalKernelModuleChart pi A)
@@ -41,7 +41,7 @@ theorem socle_two {G B : Type} [Group G] [Finite G] [IsSolvable G]
   have hr : Module.finrank (ZMod 3) (PrimeCharacters 3 (P.map pi))≤1 := by
     apply (Nat.pow_le_pow_iff_right (by decide : 1<3)).mp
     exact (primeCharacters_pow_finrank_le_card 3 (P.map pi)).trans
-      (by simpa only [pow_one] using Nat.le_of_dvd (by decide : 0<3) hd)
+      (by simpa only [pow_one] using! Nat.le_of_dvd (by decide : 0<3) hd)
   have hI : MarkedC4.normalGen (P.map pi)≤1 :=
     (MarkedC4.normalGen_normalSubgroup_le_primeCharacterRank 3 (P.map pi) hpiP).trans hr
   have hP : MarkedC4.normalGen P≤2 :=

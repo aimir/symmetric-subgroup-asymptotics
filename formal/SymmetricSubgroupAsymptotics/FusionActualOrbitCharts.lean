@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.FusionPhysicalCharts
-import SymmetricSubgroupAsymptotics.PermutationCharacterRankSplit
-import Mathlib.GroupTheory.GroupAction.Basic
-import Mathlib.Logic.Equiv.Set
+module
+
+public import SymmetricSubgroupAsymptotics.FusionPhysicalCharts
+public import SymmetricSubgroupAsymptotics.PermutationCharacterRankSplit
+public import Mathlib.GroupTheory.GroupAction.Basic
+public import Mathlib.Logic.Equiv.Set
+
+@[expose] public section
 
 /-!
 # Exact physical charts from actual original orbits
@@ -15,6 +19,7 @@ No binary hypothesis on the entire subgroup or its complement is needed.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

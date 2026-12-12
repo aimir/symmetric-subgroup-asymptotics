@@ -131,7 +131,7 @@ theorem irreducible_pair (e : LinearGroup) (β : Equiv.Perm (Fin 6)) :
   change (MulAut.conj e) PrimitiveAffineDegreeTwoPrimitiveSixteenRow1AffineSocles.cycle ∈ S
   have ha : conjugateHom e alpha ∈ S := Subgroup.subset_closure (by simp)
   have hi := S.inv_mem ha
-  simpa only [conjugateHom, MonoidHom.comp_apply, hom_alpha, map_inv, inv_inv] using hi
+  simpa only [conjugateHom, MonoidHom.comp_apply, hom_alpha, map_inv, inv_inv] using! hi
 
 theorem irreducible16 : AffineModel.Irreducible R16 := irreducible_pair chart16 beta16
 theorem irreducible17 : AffineModel.Irreducible R17 := irreducible_pair chart17 beta17

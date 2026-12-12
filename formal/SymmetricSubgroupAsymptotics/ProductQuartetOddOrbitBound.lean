@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.QuartetOddKernelOrbitCover
 Reindexing the four plane points changes neither the original group nor
 its action. Correlated local odd images are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ProductBlockFrame
 open BinaryPlanePermutationAffineEquiv
@@ -22,7 +25,7 @@ private def fourPointFrame : ProductBlockFrame T (Fin 4) (Fin 4) where
   intertwine u p := by
     simpa only [Equiv.trans_apply, Equiv.symm_trans_apply,
       Equiv.prodCongr_apply, Equiv.prodCongr_symm, Equiv.refl_apply]
-      using C.intertwine u (p.1,planeLabels p.2)
+      using! C.intertwine u (p.1,planeLabels p.2)
 
 omit [Finite X] in
 private theorem fourPoint_local (i : Fin 4) (u : C.top.ker) (b : Fin 4) :

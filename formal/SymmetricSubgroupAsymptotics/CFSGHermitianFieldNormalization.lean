@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianFieldAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianFieldAction
+
+@[expose] public section
 
 /-! Removing the same actual common field component makes every local
 representative linear on its original singular subspace. The actual
 inverse field map, and the exact original point-ray equation, are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianFieldAction

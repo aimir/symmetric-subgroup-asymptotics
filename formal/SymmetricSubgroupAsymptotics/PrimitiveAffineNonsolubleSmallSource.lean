@@ -10,6 +10,7 @@ used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -24,7 +25,7 @@ private noncomputable def source32
     (hprimitive : MulAction.IsPreprimitive
       (preE7NonPairAction 32 U) (Fin 32))
     (P : PrimitiveAffineProfile (preE7NonPairAction 32 U) (Fin 32))
-    (hnonsolvable : ¬ IsSolvable
+    (hnonsolvable : ¬ Group.IsSolvable
       (P.complement ⟨0, by norm_num⟩)) :
     PreE7RankTailOwnerSourceData 32 U := by
   let x : Fin 32 := ⟨0, by norm_num⟩
@@ -40,7 +41,7 @@ private noncomputable def source49
     (hprimitive : MulAction.IsPreprimitive
       (preE7NonPairAction 49 U) (Fin 49))
     (P : PrimitiveAffineProfile (preE7NonPairAction 49 U) (Fin 49))
-    (hnonsolvable : ¬ IsSolvable
+    (hnonsolvable : ¬ Group.IsSolvable
       (P.complement ⟨0, by norm_num⟩)) :
     PreE7RankTailOwnerSourceData 49 U := by
   let x : Fin 49 := ⟨0, by norm_num⟩
@@ -56,7 +57,7 @@ private noncomputable def source64
     (hprimitive : MulAction.IsPreprimitive
       (preE7NonPairAction 64 U) (Fin 64))
     (P : PrimitiveAffineProfile (preE7NonPairAction 64 U) (Fin 64))
-    (hnonsolvable : ¬ IsSolvable
+    (hnonsolvable : ¬ Group.IsSolvable
       (P.complement ⟨0, by norm_num⟩)) :
     PreE7RankTailOwnerSourceData 64 U := by
   let x : Fin 64 := ⟨0, by norm_num⟩
@@ -72,7 +73,7 @@ private noncomputable def source81
     (hprimitive : MulAction.IsPreprimitive
       (preE7NonPairAction 81 U) (Fin 81))
     (P : PrimitiveAffineProfile (preE7NonPairAction 81 U) (Fin 81))
-    (hnonsolvable : ¬ IsSolvable
+    (hnonsolvable : ¬ Group.IsSolvable
       (P.complement ⟨0, by norm_num⟩)) :
     PreE7RankTailOwnerSourceData 81 U := by
   let x : Fin 81 := ⟨0, by norm_num⟩
@@ -91,7 +92,7 @@ noncomputable def primitiveAffineNonsolubleSmall_rankTailOwnerSourceData
       (preE7NonPairAction w U) (Fin w))
     (P : PrimitiveAffineProfile (preE7NonPairAction w U) (Fin w))
     (hdegree : w = 32 ∨ w = 49 ∨ w = 64 ∨ w = 81) :
-    (hnonsolvable : ¬ IsSolvable
+    (hnonsolvable : ¬ Group.IsSolvable
       (P.complement ⟨0, by
         rcases hdegree with h32 | h49 | h64 | h81 <;> omega⟩)) →
     PreE7RankTailOwnerSourceData w U := by

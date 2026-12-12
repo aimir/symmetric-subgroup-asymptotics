@@ -1,10 +1,15 @@
-import Mathlib.Data.Set.Function
+module
+
+public import Mathlib.Data.Set.Function
+
+@[expose] public section
 
 /-! Reconstructing points from a relation on incident lines. The hypotheses
 are local triangle and common-neighbour statements, not an assumed point
 action. Concrete polar geometries must prove these statements before using
 the theorem; no polar-space classification is imported here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGIncidenceStarReconstruction
 variable {P L : Type*}
@@ -63,7 +68,7 @@ theorem exists_point_equiv (f : L ≃ L)
   have hfi : ∀ {x y}, rel x y → rel (f.symm x) (f.symm y) := by
     intro x y h
     apply (hf (f.symm x) (f.symm y)).mp
-    simpa only [f.apply_symm_apply] using h
+    simpa only [f.apply_symm_apply] using! h
   obtain ⟨h,hh⟩ := exists_star_map G f.symm hfi
   have hleft : ∀ p, h (g p)=p := by
     intro p
@@ -84,7 +89,7 @@ theorem exists_point_equiv (f : L ≃ L)
   constructor
   · intro hp
     have ht := hh (g p) (f t) hp
-    simpa only [f.symm_apply_apply,hleft] using ht
+    simpa only [f.symm_apply_apply,hleft] using! ht
   · exact hg p t
 
 theorem point_equiv_unique {f : L ≃ L} {g h : P ≃ P}

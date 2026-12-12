@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.BinaryDegreeEightPhysicalDecoration
-import SymmetricSubgroupAsymptotics.BinaryCarrierCrossVariableWordReconstruction
-import SymmetricSubgroupAsymptotics.BinaryCarrierRoutedProfileAxisClosure
-import SymmetricSubgroupAsymptotics.BinaryCarrierSourceExtraction
-import SymmetricSubgroupAsymptotics.OrbitProfileFromOrbits
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryDegreeEightPhysicalDecoration
+public import SymmetricSubgroupAsymptotics.BinaryCarrierCrossVariableWordReconstruction
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRoutedProfileAxisClosure
+public import SymmetricSubgroupAsymptotics.BinaryCarrierSourceExtraction
+public import SymmetricSubgroupAsymptotics.OrbitProfileFromOrbits
+
+@[expose] public section
 
 /-!
 # Canonical orbit words and physical reconstruction
@@ -25,6 +29,7 @@ profile sum.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 open scoped Classical BigOperators
@@ -63,7 +68,7 @@ def model : Subgroup (Equiv.Perm (OrbitProfilePoints Ω C.multiplicity)) :=
 theorem model_fullOn :
     OrbitProfileFullOn U (Equiv.refl _) (model Ω U H C) := by
   have h := C.chart_full.relabel C.chart.symm
-  simpa only [Equiv.self_trans_symm] using h
+  simpa only [Equiv.self_trans_symm] using! h
 
 theorem model_full : OrbitProfileFull U 1 (model Ω U H C) :=
   (orbitProfileFullOn_iff U (Equiv.refl _) (model Ω U H C)).mp

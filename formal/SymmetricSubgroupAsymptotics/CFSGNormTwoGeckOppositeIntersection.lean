@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixOpposite
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckQuadraticMembership
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOppositionDegree
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordDegree
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelProper
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixOpposite
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckQuadraticMembership
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOppositionDegree
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordDegree
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelProper
+
+@[expose] public section
 
 /-! Actual U+ and U- have trivial intersection. A parameter-one simple
 root is nontrivial in every field, proved through its original opposite
@@ -43,7 +47,8 @@ theorem negative_le_strict_opposite (height : (n→ℤ)→ₗ[ℤ]ℤ)
   have he : weight A hs hp b (-height)=(fun j=> -weight A hs hp b height j) := by
     funext j
     cases j <;> rfl
-  simpa only [he] using hh
+  rw [he] at hh
+  exact hh
 
 theorem positive_inf_negative (height : (n→ℤ)→ₗ[ℤ]ℤ)
     (hheight : ∀i : b.support,height (i:Roots A).val=1) (K : Type) [Field K] :

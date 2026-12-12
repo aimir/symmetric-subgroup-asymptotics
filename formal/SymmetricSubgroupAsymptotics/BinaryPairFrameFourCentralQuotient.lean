@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.BinaryPairFrameFourMonolith
 cover. The literal kernel test is only identity versus the original
 constant flip; it does not enumerate ambient normal subgroups. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 
@@ -40,7 +41,7 @@ theorem centralQuotient_normalCover
     exact hcne (Subgroup.mem_bot.mp hm)
   · intro N hN hne g hg
     rcases (hker g).mp hg with hgone | hgc
-    · simpa only [hgone] using N.one_mem
+    · simpa only [hgone] using! N.one_mem
     · rw [hgc]
       exact F.constantFlip_mem_every_nontrivial_normal P hP u v hu hv c hc hsep N hN hne
 

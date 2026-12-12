@@ -1,12 +1,17 @@
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Tactic.NormNum
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Tactic.NormNum
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Exact natural ceilings of n/sqrt(k), verified through literal
 integer-square inequalities. No floating-point estimate, permutation
 theorem, or logarithmic approximation is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.IntegerSquareRootQuotientCeiling
 

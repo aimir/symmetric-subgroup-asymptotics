@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.SymmetricThreeEmbeddedTopEpiEnvelope
 /-! The complete cold epimorphism estimate counts every top map and has a
 strict width-sixteen slope. No simultaneous-type theorem is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ScalarFourCentralTopCoordinates
 open Non2UnipotentPrefixFiniteMenu
@@ -35,7 +36,7 @@ theorem cold_envelope (hc : c≤3) (hd : d≤3)
       (Nat.card (GroupEpimorphism J T) : ℝ)*
         ((Nat.card Q^Nat.card T : ℕ) : ℝ)*((2^(3*((51*b)/200)) : ℕ) : ℝ) := by
     have hnreal := (Nat.cast_le (α := ℝ)).mpr hn
-    simpa only [Nat.cast_mul,mul_assoc] using hnreal
+    simpa only [Nat.cast_mul,mul_assoc] using! hnreal
   calc
     _ ≤ _ := hn'
     _ ≤ ((Nat.card (T ≃* T) : ℝ)*(2 : ℝ)^((Real.logb 2 5/3)*b))*

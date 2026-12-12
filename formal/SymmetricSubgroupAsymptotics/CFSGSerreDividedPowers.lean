@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.Chevalley
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
+module
+
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.Chevalley
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! Actual divided-power identities on the pinned integral Serre lattice.
 These do not require a finite-type basis or any unproved nilpotence bound. -/
@@ -47,7 +51,7 @@ theorem dividedPower_mul (negative : Bool) (i : Fin n) (k l : ℕ) :
     (rational_dividedPower_mul
       (LieAlgebra.ad ℚ (RationalLie A) (rootVector A negative i)) k l)
   simpa only [dividedPower, Module.End.mul_apply, LinearMap.smul_apply,
-    Nat.cast_smul_eq_nsmul] using h
+    LinearMap.coe_restrictScalars, Nat.cast_smul_eq_nsmul] using h
 
 @[simp] theorem integralOperator_zero (negative : Bool) (i : Fin n) :
     integralOperator A negative i 0 = 1 := by
@@ -85,7 +89,11 @@ theorem baseChangedIntegralOperator_mul (negative : Bool) (i : Fin n) (k l : ℕ
   have h := congrArg (fun f : Module.End ℤ (integralLattice A) =>
       (Module.End.baseChangeHom ℤ K (integralLattice A)) f)
     (integralOperator_mul A negative i k l)
-  simpa only [map_mul, map_nsmul] using h
+  simp only [map_mul, map_nsmul] at h
+  change (integralOperator A negative i k).baseChange K *
+      (integralOperator A negative i l).baseChange K =
+      (k + l).choose l • (integralOperator A negative i (k + l)).baseChange K at h
+  exact h
 
 /-- The zero root parameter gives the identity on the actual reduced
 integral lattice, in every characteristic. -/

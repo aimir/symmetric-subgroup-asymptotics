@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.GrowingQuotientPhysicalAssembly
-import SymmetricSubgroupAsymptotics.ForwardEstimateAlgebra
+module
+
+public import SymmetricSubgroupAsymptotics.GrowingQuotientPhysicalAssembly
+public import SymmetricSubgroupAsymptotics.ForwardEstimateAlgebra
+
+@[expose] public section
 
 /-!
 # Additive cold tails in growing quotient envelopes
@@ -17,6 +21,7 @@ subquadratic.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -94,6 +99,11 @@ theorem fusionPhysical_completeQuotient_additiveTail_normalized_bound
         linarith
   have hphysical := fusionPhysical_original_weight U P hP
   simp only [Fintype.card_fin, Nat.add_comm w b] at hphysical
+  have hfU : Fintype.ofFinite (Subgroup U) =
+      (inferInstance : Fintype (Subgroup U)) := Subsingleton.elim _ _
+  have hfJ : Fintype.ofFinite (Subgroup (Equiv.Perm (Fin b))) =
+      (inferInstance : Fintype (Subgroup (Equiv.Perm (Fin b)))) := Subsingleton.elim _ _
+  rw [hfU, hfJ] at hphysical
   have hnormalized :
       (Nat.card
           (FusionOrbitFamily U (FusionAcceptedOrbitPredicate U P)) : ℝ) /

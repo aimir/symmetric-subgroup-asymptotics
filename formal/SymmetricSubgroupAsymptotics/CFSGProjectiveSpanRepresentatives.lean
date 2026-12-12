@@ -1,9 +1,14 @@
-import Mathlib.LinearAlgebra.Projectivization.Subspace
+module
+
+public import Mathlib.LinearAlgebra.Projectivization.Subspace
+
+@[expose] public section
 
 /-! Projective span is exactly projectivization of the linear span of
 the literal chosen representatives. No coordinates or collineation
 classification is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped LinearAlgebra.Projectivization
 namespace SymmetricSubgroupAsymptotics.CFSGProjectiveSpanRepresentatives
@@ -19,10 +24,10 @@ theorem projectivization_span_representatives (p : I → Projectivization F V) :
       apply Submodule.span_le.mpr
       rintro _ ⟨i, rfl⟩
       apply (Projectivization.Subspace.mem_submodule_iff _ (p i).rep_nonzero).mpr
-      simpa only [Projectivization.mk_rep] using
+      simpa only [Projectivization.mk_rep] using!
         (Projectivization.Subspace.subset_span (Set.range p) ⟨i, rfl⟩)
     have hh := (Submodule.projectivization (K := F) (V := V)).monotone hs
-    simpa only [Submodule.projectivization, OrderIso.symm_apply_apply] using hh
+    simpa only [Submodule.projectivization, OrderIso.symm_apply_apply] using! hh
   · apply Projectivization.Subspace.span_le_subspace_iff.mpr
     rintro _ ⟨i, rfl⟩
     rw [← Projectivization.mk_rep (p i)]

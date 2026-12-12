@@ -7,6 +7,9 @@ from the full linear-order trace budget. Solubility is irrelevant to this
 consumer, so no degree81 soluble-complement cube or composition theorem is
 required. This proves the needed source, not the stronger order inequality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
 namespace CFSGPrimitiveAffineEightyOneOrderSource

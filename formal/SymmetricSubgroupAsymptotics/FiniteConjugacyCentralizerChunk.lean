@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FiniteConjugacyCentralizerCard
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteConjugacyCentralizerCard
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-!
 # Proof-carrying centralizer chunks
@@ -12,6 +16,7 @@ cover used by the normal-state registry.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

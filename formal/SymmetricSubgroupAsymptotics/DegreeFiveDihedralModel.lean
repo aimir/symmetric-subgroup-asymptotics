@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.DegreeFiveAffineCoordinates
 /-! # The literal dihedral subgroup of the natural degree-five affine group -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -131,7 +134,7 @@ theorem half_card : Nat.card half = 10 := by
     exact Nat.card_le_card_of_injective (Subgroup.inclusion hle)
       (Subgroup.inclusion_injective hle)
   have hdiv : Nat.card half ∣ 20 := by
-    simpa only [F20.card_G] using Subgroup.card_subgroup_dvd_card half
+    simpa only [F20.card_G] using! Subgroup.card_subgroup_dvd_card half
   have hne : Nat.card half ≠ 20 := by
     intro hcard
     apply half_ne_top
@@ -167,12 +170,12 @@ theorem subgroup_card_ten_eq_half (H : Subgroup F20.G)
     rw [mem_half]
     have hten : orderOf (F20.topC4 g) ∣ 10 := by
       apply (orderOf_map_dvd (F20.topC4.comp H.subtype) (⟨g, hg⟩ : H)).trans
-      simpa only [hH] using orderOf_dvd_natCard (⟨g, hg⟩ : H)
+      simpa only [hH] using! orderOf_dvd_natCard (⟨g, hg⟩ : H)
     have hfour : orderOf (F20.topC4 g) ∣ 4 := by
-      simpa only [Nat.card_congr Multiplicative.toAdd, Nat.card_zmod] using
+      simpa only [Nat.card_congr Multiplicative.toAdd, Nat.card_zmod] using!
         orderOf_dvd_natCard (F20.topC4 g)
     apply orderOf_dvd_iff_pow_eq_one.mp
-    simpa using Nat.dvd_gcd hten hfour
+    simpa using! Nat.dvd_gcd hten hfour
   · rw [hH, half_card]
 
 end DegreeFiveDihedralModel

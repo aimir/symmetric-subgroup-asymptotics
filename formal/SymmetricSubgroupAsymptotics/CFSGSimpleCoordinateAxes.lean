@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Group.TypeTags.Basic
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.Algebra.Group.Pi.Basic
+module
+
+public import Mathlib.Algebra.Group.TypeTags.Basic
+public import Mathlib.Algebra.Group.Subgroup.Basic
+public import Mathlib.Algebra.Group.Pi.Basic
+
+@[expose] public section
 
 /-! Literal additive coordinate axes, viewed multiplicatively for
 compatibility with group abelianizations. -/

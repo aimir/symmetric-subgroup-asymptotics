@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7NumericalOwnedPolynomialEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7NumericalOwnedPolynomialEnvelope
+
+@[expose] public section
 
 /-!
 # Main-row numerics for the disjoint numerical/SNS2 catalogue
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -122,7 +127,7 @@ private theorem preE7NumericalSns2Main_envelope :
     · have hold := (Residual w U).main_total_bound (n - w)
       have hold' : (Residual w U).D (n - w) ≤ (2 : ℝ) ^
           (16 * (w : ℝ) * Real.log ((n : ℝ) + 2) ^ 2) := by
-        simpa only [hwb, Nat.cast_add, Nat.cast_ofNat] using hold
+        simpa only [hwb, Nat.cast_add, Nat.cast_ofNat] using! hold
       have hexp : 16 * (w : ℝ) * Real.log ((n : ℝ) + 2) ^ 2 ≤
           ε * (w : ℝ) ^ 2 + L * w +
             C' * w * Real.log ((n : ℝ) + 2) ^ 2 := by
@@ -135,7 +140,7 @@ private theorem preE7NumericalSns2Main_envelope :
             (ε * (w : ℝ) ^ 2 + L * w +
               C' * w * Real.log ((n : ℝ) + 2) ^ 2) :=
         Real.rpow_le_rpow_of_exponent_le (by norm_num) hexp
-      simpa only [preE7NumericalSns2D] using
+      simpa only [preE7NumericalSns2D] using!
         hold'.trans (hpow.trans (by
           nth_rewrite 1 [← one_mul ((2 : ℝ) ^ _)]
           exact mul_le_mul_of_nonneg_right hKone (by positivity)))

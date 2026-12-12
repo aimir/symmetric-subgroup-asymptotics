@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightTwoSpan
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalSimpleImageCoordinates
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalSeparatingCartan
-import Mathlib.LinearAlgebra.Eigenspace.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightTwoSpan
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalSimpleImageCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalSeparatingCartan
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
+
+@[expose] public section
 
 /-! The first seven positive source vectors have independent SAME
 rational matrix images. Nonzero adjacent images follow by actual
@@ -11,6 +15,7 @@ proves rational injectivity on this initial source span. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightTwoImage
 open CFSG.Models.Chevalley CFSGFFourSerreMatrices CFSGSerreSignedRootWeights
@@ -34,7 +39,7 @@ theorem adjacent_image_ne_zero (i j:Fin 4) (hij:i≠j) (ha:A i j≠0) :
   intro hz
   have hl:⁅oppositeVector A false i,⁅rootVector A false i,rootVector A false j⁆⁆=
       -(A i j:ℚ) • rootVector A false j := by
-    simpa only [if_pos rfl,if_neg hij,add_zero] using opposite_simple_bracket A false i i j
+    simpa only [if_pos rfl,if_neg hij,add_zero,ite_true,ite_false] using opposite_simple_bracket A false i i j
   have h:=congrArg rationalRepresentation hl
   rw [LieHom.map_lie,hz,lie_zero,map_smul] at h
   have hc:-(A i j:ℚ)≠0:=neg_ne_zero.mpr (by exact_mod_cast ha)
@@ -91,7 +96,7 @@ theorem rationalRepresentation_injective_on_initialSpace :
   obtain ⟨b,hb⟩:=(Submodule.mem_span_range_iff_exists_fun ℚ).mp hy
   have himage:(∑j:Fin 7,a j • initialImages j)=∑j:Fin 7,b j • initialImages j := by
     rw [←ha,←hb,map_sum,map_sum] at he
-    simpa only [map_smul] using he
+    simpa only [map_smul,initialImages] using he
   have hab:a=b:=funext ((Fintype.linearIndependent_iffₛ.mp initial_images_linearIndependent) a b himage)
   rw [←ha,←hb,hab]
 

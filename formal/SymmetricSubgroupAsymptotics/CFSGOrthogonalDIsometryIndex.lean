@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexComponentCover
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldSquareIndex
-import SymmetricSubgroupAsymptotics.CFSGIndexFromSubgroupCosetCover
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexComponentCover
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldSquareIndex
+public import SymmetricSubgroupAsymptotics.CFSGIndexFromSubgroupCosetCover
+
+@[expose] public section
 
 /-! The original elementary split-D group has index at most TWO in the
 actual quadratic even component, and at most FOUR in the full quadratic
@@ -8,6 +12,7 @@ isometry group. These include characteristic two; determinant alone is
 not a component test. The proof uses actual one-sided root-word cosets
 and the actual finite-field square subgroup, with no named Ω identity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndex

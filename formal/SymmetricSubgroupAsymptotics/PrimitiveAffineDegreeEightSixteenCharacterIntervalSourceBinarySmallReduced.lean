@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeEightSixteenSocleGenera
 and finite certificate declarations are imported unchanged. Only the
 changed consumer declarations and their private helper closure are copied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 
 noncomputable section
 
@@ -33,7 +36,7 @@ noncomputable def binaryAffineExceptionalSocleGeneratorInterval
     (published : BinaryAffineSmallCatalogueData)
     (shape : BinaryAffineExceptionalShape
       (Nat.card block.Fibre) (Nat.card block.Points))
-    (hsoluble : IsSolvable (P.complement (origin block))) :
+    (hsoluble : Group.IsSolvable (P.complement (origin block))) :
     SocleGeneratorCharacterIntervalData (preE7NonPairAction w U) where
   E := E block P
   quotientDegree := quotientDegree block
@@ -53,7 +56,7 @@ noncomputable def binaryAffineExceptionalCompleteCharacterInterval
     (published : BinaryAffineSmallCatalogueData)
     (shape : BinaryAffineExceptionalShape
       (Nat.card block.Fibre) (Nat.card block.Points))
-    (hsoluble : IsSolvable (P.complement (origin block))) :
+    (hsoluble : Group.IsSolvable (P.complement (origin block))) :
     CompleteCharacterIntervalData (preE7NonPairAction w U) :=
   (_root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.BinarySmallReduced.binaryAffineExceptionalSocleGeneratorInterval block P hgen hClifford
     hTraceyPerm published shape hsoluble).toCompleteCharacterIntervalData hZmud
@@ -67,7 +70,7 @@ noncomputable def binaryAffineExceptionalCharacterIntervalSource
     (published : BinaryAffineSmallCatalogueData)
     (shape : BinaryAffineExceptionalShape
       (Nat.card block.Fibre) (Nat.card block.Points))
-    (hsoluble : IsSolvable (P.complement (origin block))) :
+    (hsoluble : Group.IsSolvable (P.complement (origin block))) :
     PreE7RankTailSourceOrYonedaTopData w U := by
   let D := _root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.BinarySmallReduced.binaryAffineExceptionalCompleteCharacterInterval block P hZmud hgen
     hClifford hTraceyPerm published shape hsoluble
@@ -82,7 +85,7 @@ noncomputable def binaryAffineExceptionalCharacterIntervalSource
             w = Nat.card block.Fibre * Nat.card block.Points := width_eq block
             _ = 8 * Nat.card block.Points := by rw [hr]
         have hq := degreeEight_quotientDegree_eq_seven_mul block hr
-        simpa only [hw, hq] using
+        simpa only [hw, hq] using!
           degreeEight_comparator_margin_of_width
             (Nat.card block.Points) hs
     | degreeSixteen hr hcounts =>
@@ -91,7 +94,7 @@ noncomputable def binaryAffineExceptionalCharacterIntervalSource
             w = Nat.card block.Fibre * Nat.card block.Points := width_eq block
             _ = 16 * Nat.card block.Points := by rw [hr]
         have hq := degreeSixteen_quotientDegree_eq_fifteen_mul block hr
-        simpa only [hw, hq] using
+        simpa only [hw, hq] using!
           degreeSixteen_comparator_margin_of_width
             (Nat.card block.Points) hs
   · change
@@ -142,7 +145,7 @@ noncomputable def binaryAffineExceptionalCharacterIntervalSource_of_capacityExce
     (hexception : ImprimitiveAffineCapacityException
       (Nat.card block.Fibre) (Nat.card block.Points))
     (hbinary : Nat.card block.Fibre = 8 ∨ Nat.card block.Fibre = 16)
-    (hsoluble : IsSolvable (P.complement (origin block))) :
+    (hsoluble : Group.IsSolvable (P.complement (origin block))) :
     PreE7RankTailSourceOrYonedaTopData w U :=
   _root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.BinarySmallReduced.binaryAffineExceptionalCharacterIntervalSource block P hZmud lit hgen
     hClifford hTraceyPerm published

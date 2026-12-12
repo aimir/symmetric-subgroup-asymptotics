@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryOrderSevenCharacterFusion
-import SymmetricSubgroupAsymptotics.BinaryOrderCharacterDirectFusion
-import SymmetricSubgroupAsymptotics.BinaryPermutationClassBound
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryOrderSevenCharacterFusion
+public import SymmetricSubgroupAsymptotics.BinaryOrderCharacterDirectFusion
+public import SymmetricSubgroupAsymptotics.BinaryPermutationClassBound
+
+@[expose] public section
 
 /-!
 # Unconditional direct fusion for the binary seven-power class bound
@@ -12,6 +16,7 @@ physical family still needs literal coverage by the supplied finite menu.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -20,7 +25,7 @@ namespace SymmetricSubgroupAsymptotics
 
 private theorem sevenClassInput : BinarySevenPermutationClassInput := by
   intro b P hP
-  simpa only [Nat.card_fin] using
+  simpa only [Nat.card_fin] using!
     BinaryPermutationClassBound.literal_class_card_pow_seven_le (Fin b) P hP
 
 section Menu
@@ -61,7 +66,7 @@ theorem binaryOrderSevenCharacterSelection_direct_recurrence
     (fun i N => (C i N).prefixDegree_lt (by have := hh i; omega))
     (fun i => (C i).liftConstant_nonneg)
     (fun i => (C i).original_envelope sevenClassInput (hU i) (n-2*h i) (P i))
-    (fun i N => by simpa only [pow_one, one_mul] using
+    (fun i N => by simpa only [pow_one, one_mul] using!
       (C i).moment_le N (n-2*h i) 1)
 
 /-- The complete original weighted direct row has a positive exponential

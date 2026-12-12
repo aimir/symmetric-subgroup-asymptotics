@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.BinaryPlaneSingleKernelOrbitUniform
-import SymmetricSubgroupAsymptotics.BinaryCubicProperTopUniform
-import SymmetricSubgroupAsymptotics.BinaryCubicTransitiveCyclic
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPlaneSingleKernelOrbitUniform
+public import SymmetricSubgroupAsymptotics.BinaryCubicProperTopUniform
+public import SymmetricSubgroupAsymptotics.BinaryCubicTransitiveCyclic
+
+@[expose] public section
 
 /-! The two-block state uses the actual global binary action, which
 may be semilinear outside the cubic centralizer. Its ambient supported
 seed is cyclic; every proper invariant scalar subspace has dimension
 at most one. No scalar-linear action of the larger group is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneSingleKernelTwoBlockUniform
@@ -81,7 +86,7 @@ theorem supported_seed (g : C) (i : I) : ∃ a : Scalarˣ,
     have h2 := (w.left j).injective (h1.trans (map_zero (w.left j)).symm)
     have h3 := congrArg (coordinateChart C i₀ hsingle hO i) h2
     have h10 : (1 : Scalar) = 0 := by
-      simpa only [LinearEquiv.apply_symm_apply,map_zero] using h3
+      simpa only [LinearEquiv.apply_symm_apply,map_zero] using! h3
     exact one_ne_zero h10
   refine ⟨Units.mk0 c hc,?_⟩
   change functionChart C i₀ hsingle hO

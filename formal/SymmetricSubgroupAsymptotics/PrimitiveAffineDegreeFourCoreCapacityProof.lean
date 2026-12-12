@@ -73,20 +73,20 @@ theorem degreeFourCoreLocalDualOrbitCard_eq_one
     (degreeFourTernaryCoordinate_surjective block P hr hD i).comp
       (degreeFourCoreLocalQuotient_surjective block P i)
   have hp : C.p=2 := by
-    simpa only [C,localTranslationChart] using degreeFour_profilePrime_eq_two block P hr
+    simpa only [C,localTranslationChart] using! degreeFour_profilePrime_eq_two block P hr
   have hdim : Module.finrank (ZMod C.p) C.V=2 := by
     let C0 := chart block P
     letI : Finite C0.V := Finite.of_injective
       (fun v : C0.V => C0.equiv.symm (Multiplicative.ofAdd v)) C0.equiv.symm.injective
     have hdegree : 4=P.p^C0.d := by
       rw [←hr]
-      simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+      simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
         P.degree_eq_prime_pow_finrank C0.equiv (origin block)
     have hd0 : C0.d=2 :=
       (prime_pow_positive_injective (d := C0.d) (e := 2)
         P.p_prime Nat.prime_two C0.d_pos (by norm_num)
         (hdegree.symm.trans (by norm_num))).2
-    simpa only [C,C0,localTranslationChart,PrimitiveAffineProfile.ElementaryChart.d] using hd0
+    simpa only [C,C0,localTranslationChart,PrimitiveAffineProfile.ElementaryChart.d] using! hd0
   have hfaith : Function.Injective sigma :=
     (degreeFiveLocalLinearRepresentation_injective block P).comp K.subtype_injective
   apply prime_binaryPlane_dualOrbitCard_eq_one hp sigma
@@ -118,7 +118,7 @@ theorem degreeFourCoreInduced_uniform_half
   letI : Finite C.V := Module.finite_of_finite (ZMod C.p)
   have hdim : 0<Module.finrank (ZMod C.p) C.V := by
     let C0 := chart block P
-    simpa only [C,C0,localTranslationChart,PrimitiveAffineProfile.ElementaryChart.d] using C0.d_pos
+    simpa only [C,C0,localTranslationChart,PrimitiveAffineProfile.ElementaryChart.d] using! C0.d_pos
   letI : Nontrivial C.V := Module.nontrivial_of_finrank_pos hdim
   let N := degreeFourTraceySubgroup block P hTraceyPerm hs
   let B := degreeFourTernaryPreimage block P

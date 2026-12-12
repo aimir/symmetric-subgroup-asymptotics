@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSubgroups
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSubgroups
+
+@[expose] public section
 
 /-! Strict units for opposite literal integer gradings have trivial
 intersection, including when coefficient eigenvalues would coincide. -/

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCommutingTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCommutingTransport
+
+@[expose] public section
 
 /-! Zero brackets between either signs of actual rational root operators
 imply commutation of their integral parameter groups in every characteristic.
 The integer word retains both independent parameters and both signs. -/
 set_option autoImplicit false
 set_option Elab.async false
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSignedCommutation
 open CFSGSerreQuadraticMatrix

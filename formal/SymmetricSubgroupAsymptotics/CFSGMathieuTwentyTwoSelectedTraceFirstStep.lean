@@ -5,6 +5,7 @@ word `a³ b²` at point zero. The bounded primary diagnostic recorded
 `0,17,10,18,1,14`; every entry is checked below from the pinned cycles.
 No full action table, group closure, or other selected word is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyTwoSelectedTraceFirstStep
 open CFSG.Models.Mathieu22Construction

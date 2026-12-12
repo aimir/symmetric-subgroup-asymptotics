@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Group.Units.Basic
-import Mathlib.Algebra.Group.Semiconj.Defs
-import Mathlib.Algebra.Ring.Defs
+module
+
+public import Mathlib.Algebra.Group.Units.Basic
+public import Mathlib.Algebra.Group.Semiconj.Defs
+public import Mathlib.Algebra.Ring.Defs
+
+@[expose] public section
 
 /-! Nilpotence transport through an ACTUAL algebra-unit conjugation,
 using semiconjugation powers. No inverse on the ambient ring is used. -/
@@ -12,6 +16,7 @@ variable {R : Type*} [Ring R]
 theorem pow_eq_zero_of_conjugate (u : Rˣ) (x y : R)
     (h : (u:R)*x*((u⁻¹:Rˣ):R)=y) (n : ℕ) (hx : x^n=0) : y^n=0 := by
   have hc : SemiconjBy (u:R) x y := by
+    change (u:R)*x = y*(u:R)
     have hh := congrArg (fun z : R=>z*(u:R)) h
     simpa only [mul_assoc,Units.inv_mul,mul_one] using hh
   have hh := hc.pow_right n

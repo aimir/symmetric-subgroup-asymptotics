@@ -1,9 +1,14 @@
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! The actual singular-ray index estimate and a q^12 group-order
 lower bound imply the strict least-index square, including q=3. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoIndexSquareNumerics
 
 theorem index_square_lt (q ell order : ℕ) (hq : 3 ≤ q)

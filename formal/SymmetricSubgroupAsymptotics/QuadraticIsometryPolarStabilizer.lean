@@ -6,6 +6,7 @@ the literal full polar-preserver group. This binds the affine-refinement
 class comparison to the same isometry-group definition used by the
 original split and twisted orthogonal models. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -23,7 +24,7 @@ def polarPreservers (B : LinearMap.BilinForm K V) : Subgroup (V ≃ₗ[K] V) whe
     rw [hS, hT]
   inv_mem' {T} hT x y := by
     change B (T.symm x) (T.symm y) = B x y
-    simpa only [T.apply_symm_apply] using (hT (T.symm x) (T.symm y)).symm
+    simpa only [T.apply_symm_apply] using! (hT (T.symm x) (T.symm y)).symm
 
 def polarRepresentation (Q : QuadraticForm K V) :
     polarPreservers Q.polarBilin →* (V ≃ₗ[K] V) :=

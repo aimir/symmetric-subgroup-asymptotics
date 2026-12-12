@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.TinyComplementOddMargins
+module
+
+public import SymmetricSubgroupAsymptotics.TinyComplementOddMargins
+
+@[expose] public section
 
 /-! Uniform higher-dimensional tiny-complement budgets. These scalar
 inequalities use induction in every dimension at least four. They retain
 the separate binary shared-divisor cost and the actual three/six-point
 ternary shapes; no action catalogue or assumed scalar fitting is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TinyComplementHigherPolynomialBudgets
 

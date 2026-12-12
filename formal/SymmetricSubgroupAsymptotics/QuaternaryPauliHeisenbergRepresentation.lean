@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.QuaternaryPauliMatrices
-import SymmetricSubgroupAsymptotics.CFSGHeisenbergCoordinateGroup
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.QuaternaryPauliMatrices
+public import SymmetricSubgroupAsymptotics.CFSGHeisenbergCoordinateGroup
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! A faithful literal degree-three representation of the coordinate
 Heisenberg27 in F4 matrices. Multiplication is proved by one supported
 matrix entry and a scalar character identity, not by enumerating group
 pairs, matrices, subgroups or actions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.QuaternaryPauliHeisenbergRepresentation
 open CFSGHeisenbergCoordinateGroup BinaryQuadraticField
@@ -54,7 +59,7 @@ def matrixHom : Heis →* Mat where
   map_mul' g h := by
     change monomial (g.a 0+h.a 0) (g.b 0+h.b 0) (g.c+h.c+dot g.b h.a)=
       monomial (g.a 0) (g.b 0) g.c*monomial (h.a 0) (h.b 0) h.c
-    simpa only [dot,Fin.sum_univ_one] using
+    simpa only [dot,Fin.sum_univ_one] using!
       (monomial_mul (g.a 0) (g.b 0) g.c (h.a 0) (h.b 0) h.c).symm
 
 def representation : Heis →* Matˣ where

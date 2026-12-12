@@ -13,6 +13,7 @@ Tits/sporadic factor data. No induction, current-degree Tracey/MN bound,
 primitive action catalogue, or new model callback is assumed. The
 imprimitive affine sharp problem is separate from this theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveBoundedSharpCFSGReduction
 open PrimitiveSocleRawStructure TraceySharpHalfDegreeNumerics
@@ -32,7 +33,7 @@ theorem prime_power_band (p d n : ℕ) (hp : p.Prime) (heq : n = p^d)
     rw [hd0,pow_zero] at heq
     omega
   by_cases hd1 : d = 1
-  · exact Or.inl (by simpa only [heq,hd1,pow_one] using hp)
+  · exact Or.inl (by simpa only [heq,hd1,pow_one] using! hp)
   have hd2 : 2 ≤ d := by omega
   have hp5 : p < 5 := by
     by_contra hh
@@ -53,16 +54,16 @@ theorem prime_power_band (p d n : ℕ) (hp : p.Prime) (heq : n = p^d)
       omega
     have hc : d = 2 ∨ d = 3 ∨ d = 4 := by omega
     rcases hc with h | h | h
-    · exact Or.inr (Or.inl (by simpa only [h] using heq))
-    · exact Or.inr (Or.inr (Or.inl (by simpa only [h] using heq)))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (by simpa only [h] using heq))))
+    · exact Or.inr (Or.inl (by simpa only [h] using! heq))
+    · exact Or.inr (Or.inr (Or.inl (by simpa only [h] using! heq)))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (by simpa only [h] using! heq))))
   · have hdle : d ≤ 2 := by
       by_contra hh
       have hb : 27 ≤ 3^d := Nat.pow_le_pow_right (by decide : 0 < 3) (by omega : 3 ≤ d)
       rw [← heq] at hb
       omega
     have hd : d = 2 := by omega
-    exact Or.inr (Or.inr (Or.inr (Or.inl (by simpa only [hd] using heq))))
+    exact Or.inr (Or.inr (Or.inr (Or.inl (by simpa only [hd] using! heq))))
 
 private theorem two_le_sharpFloor_of_band (n : ℕ) (hlo : 4 ≤ n) (hhi : n ≤ 21) :
     2 ≤ sharpFloor n := by
@@ -97,7 +98,7 @@ theorem genRank_le_sharpFloor_or_actual_residual
     exact Or.inl ((SmallFourPointOrdinaryGenerators.subgroup_genRank_le_two J).trans
       two_le_sharpFloor_four)
   letI : Nontrivial (Fin n) := Finite.one_lt_card_iff_nontrivial.mp
-    (by simpa only [Nat.card_fin] using (show 1 < n by omega))
+    (by simpa only [Nat.card_fin] using! (show 1 < n by omega))
   letI : MulAction.IsPreprimitive J (Fin n) := hprimitive
   obtain ⟨P⟩ := publishedONanScottStructure J (Fin n)
   cases P with
@@ -120,7 +121,7 @@ theorem genRank_le_sharpFloor_or_actual_residual
       · subst n
         have hg := PrimitiveAffineNineOrdinaryGenerators.genRank_le_sharpFloor P hprimitive
           (by simp only [Nat.card_fin])
-        exact Or.inl (by simpa only [Nat.card_fin] using hg)
+        exact Or.inl (by simpa only [Nat.card_fin] using! hg)
       · omega
   | inl D =>
       by_cases h5 : n = 5
@@ -129,11 +130,11 @@ theorem genRank_le_sharpFloor_or_actual_residual
           J D hCFSG with hg | ⟨j,hj,e⟩
         · exact Or.inl hg
         · exact Or.inr (Or.inr ⟨D,j,hj,e⟩)
-      · have hlow : 6 ≤ Nat.card (Fin n) := by simpa only [Nat.card_fin] using (show 6 ≤ n by omega)
-        have hhigh : Nat.card (Fin n) ≤ 10 := by simpa only [Nat.card_fin] using hsmall
+      · have hlow : 6 ≤ Nat.card (Fin n) := by simpa only [Nat.card_fin] using! (show 6 ≤ n by omega)
+        have hhigh : Nat.card (Fin n) ≤ 10 := by simpa only [Nat.card_fin] using! hsmall
         rcases PrimitiveSocleSixToTenSharpCFSGReduction.genRank_le_sharpFloor_or_actual_remaining_model
           D hCFSG hlow hhigh with hg | ⟨j,hj,e⟩
-        · exact Or.inl (by simpa only [Nat.card_fin] using hg)
+        · exact Or.inl (by simpa only [Nat.card_fin] using! hg)
         · exact Or.inr (Or.inr ⟨D,j,hj,e⟩)
 
 theorem exists_generating_finset_or_actual_residual

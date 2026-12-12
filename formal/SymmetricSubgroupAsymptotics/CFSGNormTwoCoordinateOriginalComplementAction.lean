@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateComplementKernel
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalLeadingAutomorphism
-import SymmetricSubgroupAsymptotics.CFSGSimpleCoordinateHyperplanes
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateComplementKernel
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalLeadingAutomorphism
+public import SymmetricSubgroupAsymptotics.CFSGSimpleCoordinateHyperplanes
+
+@[expose] public section
 
 /-! The actual original positive complements ARE the coordinate kernels
 in its genuine abelianization. Thus its actual axis permutation also

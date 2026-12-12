@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRationalForm
 Gram form. The source realization is not assumed injective. -/
 set_option autoImplicit false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBFullBlockCoordinates
 open CFSGOrthogonalBSerreMatrices CFSGOrthogonalBOriginalRootCandidates
 open CFSGOrthogonalBFullMatrixCoordinates

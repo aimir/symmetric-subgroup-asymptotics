@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.TerminalRankRecords
-import SymmetricSubgroupAsymptotics.TerminalGaussian
-import SymmetricSubgroupAsymptotics.BinaryFrameEstimates
+module
+
+public import SymmetricSubgroupAsymptotics.TerminalRankRecords
+public import SymmetricSubgroupAsymptotics.TerminalGaussian
+public import SymmetricSubgroupAsymptotics.BinaryFrameEstimates
+
+@[expose] public section
 
 /-! Dividing by the original terminal record multiplicity. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

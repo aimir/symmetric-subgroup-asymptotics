@@ -8,6 +8,7 @@ the bound. Outside it, the forced kernel cover transfers the bound from
 the actual block image, including the extra scalar in the larger source. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

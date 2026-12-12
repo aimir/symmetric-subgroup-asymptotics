@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourLongRootFourthCoefficient
-import SymmetricSubgroupAsymptotics.CFSGFFourLongRootMatrices
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSelectedRootAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourLongRootFourthCoefficient
+public import SymmetricSubgroupAsymptotics.CFSGFFourLongRootMatrices
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSelectedRootAction
+
+@[expose] public section
 
 /-! The selected long-root word acts by its literal E6 Weyl matrix on the
 SAME original F4 integral image. The remaining source generators are
@@ -55,6 +59,6 @@ theorem imageWeyl_four : (imageWeyl K)^4=1 := by
   intro y
   apply Subtype.ext
   have hh := weyl_image_power K 4 y
-  simpa only [long_weyl_four,map_one] using hh
+  simpa only [long_weyl_four,map_one] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGFFourSerreMatrices

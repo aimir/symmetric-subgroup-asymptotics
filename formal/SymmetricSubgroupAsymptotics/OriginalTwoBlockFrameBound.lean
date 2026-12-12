@@ -30,7 +30,7 @@ theorem twoBlock_top_card_dvd_two (hs : Nat.card D.Points = 2) :
 
 theorem twoBlock_top_isPGroup (hs : Nat.card D.Points = 2) : IsPGroup 2 D.Top := by
   have h : Nat.card D.Top ∣ 2 ^ 1 := by
-    simpa only [pow_one] using D.twoBlock_top_card_dvd_two hs
+    simpa only [pow_one] using! D.twoBlock_top_card_dvd_two hs
   obtain ⟨n, _, hn⟩ := (Nat.dvd_prime_pow Nat.prime_two).mp h
   exact IsPGroup.of_card hn
 

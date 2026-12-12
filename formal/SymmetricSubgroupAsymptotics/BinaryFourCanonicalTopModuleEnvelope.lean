@@ -6,6 +6,7 @@ import Mathlib.LinearAlgebra.Dimension.Free
 original conjugation law. The actual normal denominator is split into
 zero/nonzero cases; no source module or quotient group is replaced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryFourCanonicalTopModuleEnvelope
@@ -49,7 +50,7 @@ theorem scalarSlot_fixed (g : SymmetricComplement) (a : Scalar) :
 private theorem scalar_injection_of_card_le_two [FiniteDimensional Scalar V] [Finite V]
     (hc : Nat.card V ≤ 2) : ∃ j : V →ₗ[Scalar] Scalar, Function.Injective j := by
   have hpow : 2 ^ Module.finrank Scalar V ≤ 2 ^ 1 := by
-    simpa only [Module.natCard_eq_pow_finrank (K := Scalar) (V := V),Nat.card_zmod,pow_one] using hc
+    simpa only [Module.natCard_eq_pow_finrank (K := Scalar) (V := V),Nat.card_zmod,pow_one] using! hc
   have hd : Module.finrank Scalar V ≤ 1 :=
     (Nat.pow_le_pow_iff_right (by decide : 1 < (2 : ℕ))).mp hpow
   by_cases hz : Module.finrank Scalar V = 0
@@ -203,7 +204,7 @@ theorem a4_nonzero_top_intertwiner
     have hm : f (Multiplicative.ofAdd v) ∈ f.range := ⟨_,rfl⟩
     rw [hz] at hm
     have he : f (Multiplicative.ofAdd v) = 1 := Subgroup.mem_bot.mp hm
-    simpa only [show Multiplicative.ofAdd (0 : V)=1 from rfl,map_one] using he
+    simpa only [show Multiplicative.ofAdd (0 : V)=1 from rfl,map_one] using! he
   letI : Subsingleton V := ⟨fun v w => (hv v).trans (hv w).symm⟩
   refine ⟨0,fun _ _ _ => Subsingleton.elim _ _,?_,?_⟩
   · intro v

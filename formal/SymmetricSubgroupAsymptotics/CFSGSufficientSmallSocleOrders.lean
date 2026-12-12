@@ -7,6 +7,7 @@ component of the sufficient boundary. All coset actions, literal full socles
 and finite order exclusions are retained. No sharp outer-order premise is
 manufactured. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics
@@ -86,7 +87,7 @@ theorem NonaffineData.degreeFive_socle_card_of_sufficient
     apply IsMulCommutative.of_comm
     intro a b
     have hh := congrArg e (hs.is_comm.comm (e.symm a) (e.symm b))
-    simpa only [map_mul,e.apply_symm_apply] using hh
+    simpa only [map_mul,e.apply_symm_apply] using! hh
   letI : Group.IsPerfect S := simple_perfect_of_nonabelian hnc
   let j := perfectPermutationToAlternating (MulAction.toPermHom S (Fin 5))
   have hj : Function.Injective j := perfectPermutationToAlternating_injective _
@@ -100,7 +101,7 @@ theorem NonaffineData.degreeFive_socle_card_of_sufficient
     decide
   have hd : Nat.card S ∣ 60 := by
     have h := H.card_subgroup_dvd_card
-    simpa only [hH,hA] using h
+    simpa only [hH,hA] using! h
   obtain ⟨ell,hell⟩ := exists_leastProperIndex S
   have hf : 5 ≤ ell := nonabelianSimple_leastProperIndex_five_le
     (fun hc => hnc (isMulCommutative_iff.mpr hc)) hell.1
@@ -119,7 +120,7 @@ theorem NonaffineData.degreeFive_quotient_card_le_two_of_sufficient
     have hi := Nat.card_le_card_of_injective (MulAction.toPermHom G (Fin 5))
       (show Function.Injective (MulAction.toPermHom G (Fin 5)) from
         MulAction.toPerm_injective)
-    simpa only [Nat.card_perm,Nat.card_fin] using hi
+    simpa only [Nat.card_perm,Nat.card_fin] using! hi
   have hm := (finiteGroupSocle G).card_mul_index
   rw [D.degreeFive_socle_card_of_sufficient hindex,Subgroup.index_eq_card] at hm
   omega
@@ -220,7 +221,7 @@ theorem NonaffineData.degreeSix_socle_card_of_sufficient
     apply IsMulCommutative.of_comm
     intro a b
     have hh := congrArg e (hs.is_comm.comm (e.symm a) (e.symm b))
-    simpa only [map_mul,e.apply_symm_apply] using hh
+    simpa only [map_mul,e.apply_symm_apply] using! hh
   letI : Group.IsPerfect S := simple_perfect_of_nonabelian hnc
   let j := perfectPermutationToAlternating (MulAction.toPermHom S (Fin 6))
   have hj : Function.Injective j := perfectPermutationToAlternating_injective _
@@ -229,13 +230,13 @@ theorem NonaffineData.degreeSix_socle_card_of_sufficient
   have hH : Nat.card H=Nat.card S := (Nat.card_congr (MonoidHom.ofInjective hj).toEquiv).symm
   have hd : Nat.card S∣360 := by
     have h := H.card_subgroup_dvd_card
-    simpa only [hH,card_alt_six] using h
+    simpa only [hH,card_alt_six] using! h
   letI : MulAction.IsPretransitive S (Fin 6) := D.socle_transitive
   have h6 : 6∣Nat.card S := by
-    simpa only [Nat.card_fin] using degree_dvd_card_of_transitive_normal (X := Fin 6) S
+    simpa only [Nat.card_fin] using! degree_dvd_card_of_transitive_normal (X := Fin 6) S
   have h5 : 5∣Nat.card S := by
     by_contra h
-    letI : IsSolvable S := isSolvable_of_faithful_degreeSix_not_five (G := S) (X := Fin 6) (by simp) h
+    letI : Group.IsSolvable S := isSolvable_of_faithful_degreeSix_not_five (G := S) (X := Fin 6) (by simp) h
     exact hnc (isMulCommutative_iff.mpr (IsSimpleGroup.comm_iff_isSolvable.mpr inferInstance))
   have hle : Nat.card S≤360 := Nat.le_of_dvd (by decide) hd
   rcases sixPoint_simpleOrder_receipt ⟨Nat.card S,by omega⟩ hd h6 h5 with h|h|h|h|h|h

@@ -18,6 +18,7 @@ Burnside's basis theorem then supplies the normal generators.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -110,7 +111,7 @@ theorem centralPrimeSoclePart_le_center :
 
 theorem centralPrimeSoclePart_isPGroup :
     IsPGroup p (centralPrimeSoclePart p G) := by
-  simpa only [centralPrimeSoclePart] using
+  simpa only [centralPrimeSoclePart] using!
     primePrimarySoclePart_isPGroup_of_predicate p G
       (fun M ↦ M ≤ Subgroup.center G)
 

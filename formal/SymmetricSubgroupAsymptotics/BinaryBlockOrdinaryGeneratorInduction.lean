@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.TransitivePermutationModuleGenerators
-import SymmetricSubgroupAsymptotics.BinaryPairKernelNormalGenerators
-import SymmetricSubgroupAsymptotics.AbelianKernelOrdinaryGeneration
-import SymmetricSubgroupAsymptotics.TransitiveBinaryPairFrame
-import SymmetricSubgroupAsymptotics.PermutationOrdinarySmallerActions
+module
+
+public import SymmetricSubgroupAsymptotics.TransitivePermutationModuleGenerators
+public import SymmetricSubgroupAsymptotics.BinaryPairKernelNormalGenerators
+public import SymmetricSubgroupAsymptotics.AbelianKernelOrdinaryGeneration
+public import SymmetricSubgroupAsymptotics.TransitiveBinaryPairFrame
+public import SymmetricSubgroupAsymptotics.PermutationOrdinarySmallerActions
+
+@[expose] public section
 
 /-! The entire binary-block branch of ordinary generator induction.
 The correlated original kernel is an actual binary permutation
@@ -11,6 +15,7 @@ bound is used only after proving this actual kernel is abelian.
 Rounded smaller-action generation pays even the full S3 top exception.
 No split-extension assumption or current-degree generator bound is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryBlockOrdinaryGeneratorInduction
@@ -89,8 +94,8 @@ theorem subgroup_half_degree_generators (n : ℕ) (U : Subgroup (Equiv.Perm (Fin
     exact hh
   letI : Nontrivial D.Points := Finite.one_lt_card_iff_nontrivial.mp (by omega)
   have hbase : SmallerActionBound (Nat.card (Fin n)) := by
-    simpa only [Nat.card_fin] using smallerActionBound_of_subgroup_generators n hbelow
+    simpa only [Nat.card_fin] using! smallerActionBound_of_subgroup_generators n hbelow
   have hh := exists_half_degree_generators D.frame (fun _ _ => rfl) hbase
-  simpa only [Nat.card_fin] using hh
+  simpa only [Nat.card_fin] using! hh
 
 end SymmetricSubgroupAsymptotics.BinaryBlockOrdinaryGeneratorInduction

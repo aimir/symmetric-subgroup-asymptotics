@@ -1,6 +1,10 @@
-import Mathlib.GroupTheory.GroupAction.Transitive
-import Mathlib.GroupTheory.Subgroup.Center
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import Mathlib.GroupTheory.GroupAction.Transitive
+public import Mathlib.GroupTheory.Subgroup.Center
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-! Central subgroups of a faithful transitive action act freely. If a
 central subgroup has as many elements as the original point set, the entire

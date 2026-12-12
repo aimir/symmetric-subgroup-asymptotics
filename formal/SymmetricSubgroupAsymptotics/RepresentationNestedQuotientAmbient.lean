@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.RepresentationSelfDualNestedQuotient
+module
+
+public import SymmetricSubgroupAsymptotics.RepresentationSelfDualNestedQuotient
+
+@[expose] public section
 
 /-!
 # Nested quotients are independent of a containing subrepresentation
@@ -104,7 +108,7 @@ theorem nestedQuotientAmbientIntertwiner_injective
           (nestedSubrepresentation B C hBC)
           (nestedSubrepresentation_mono A B C hAB hBC)).toSubmodule :=
     by
-      simpa only [map_sub] using
+      simpa only [map_sub] using!
         (Submodule.Quotient.eq
           (nestedSubrepresentation
             (nestedSubrepresentation A C (hAB.trans hBC))

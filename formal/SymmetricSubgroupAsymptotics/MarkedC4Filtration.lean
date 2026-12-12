@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.MarkedC4PsiAnalysis
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4PsiAnalysis
+
+@[expose] public section
 
 /-!
 # Binary columns of an abelianization along a normal filtration

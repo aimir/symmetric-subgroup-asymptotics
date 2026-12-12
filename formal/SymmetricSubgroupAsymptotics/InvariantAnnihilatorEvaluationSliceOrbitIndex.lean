@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.InvariantAnnihilatorOrbitIndex
-import Mathlib.Tactic.Abel
+module
+
+public import SymmetricSubgroupAsymptotics.InvariantAnnihilatorOrbitIndex
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! A projected subgroup fixing a vector preserves the affine value-one
 slice of the actual kernel's annihilator. Exact fibre counting retains
@@ -7,6 +11,7 @@ the base-field factor. This is not a prime multiplier asserted for an
 arbitrary abelian radical: fixed-vector and SAME-subgroup invariance
 are explicit and are used in the proof. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

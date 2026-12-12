@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOppositeAlignment
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOrderLower
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOppositeAlignment
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOrderLower
+
+@[expose] public section
 
 /-! The two literal original projective root-generated subgroups have
 trivial intersection and equal size. Central-kernel separation of ALL

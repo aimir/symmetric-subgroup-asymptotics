@@ -16,6 +16,7 @@ not enumerate the proper normal axes.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -115,9 +116,9 @@ theorem degreeThreeFourBlockTwoSignSectionTop_card_le_thirty_two
   rcases degreeThreeFourBlockTwoSign_signedQuotient_card_cases
     block P hr hs hcomponent hbinary htwo with h | h
   · rw [h] at hcard
-    simpa only [D] using hcard.trans (by norm_num : 16 ≤ 32)
+    simpa only [D] using! hcard.trans (by norm_num : 16 ≤ 32)
   · rw [h] at hcard
-    simpa only [D] using hcard
+    simpa only [D] using! hcard
 
 /-- Every proper literal quotient in the two-sign stratum has order at most
 `288`.  This is the order hypothesis required by the uniform `2^200`

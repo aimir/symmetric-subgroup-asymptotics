@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.BinaryPairFramePairing
-import SymmetricSubgroupAsymptotics.TransitiveBinaryPairFrame
-import SymmetricSubgroupAsymptotics.OrbitProfileAssembly
-import Mathlib.Data.Finite.Card
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairFramePairing
+public import SymmetricSubgroupAsymptotics.TransitiveBinaryPairFrame
+public import SymmetricSubgroupAsymptotics.OrbitProfileAssembly
+public import Mathlib.SetTheory.Cardinal.NatCard
+
+@[expose] public section
 
 /-!
 # Original pair-frame tops and reindexing
@@ -13,6 +17,7 @@ The existence theorem uses an actual original point-stabilizer cover.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

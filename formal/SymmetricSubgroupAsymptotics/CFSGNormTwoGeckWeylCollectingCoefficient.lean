@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalWeylCollecting
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticWeylConjugationTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalWeylCollecting
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticWeylConjugationTransport
+
+@[expose] public section
 
 /-! The actual adjacent collecting coefficient over EVERY ring.
 The rational string identity is first recovered as an integer matrix
 identity, so reduction at two and three requires no division. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylCollectingCoefficient
@@ -27,7 +32,7 @@ theorem weyl_conjugate_adjacent_all_rings (K : Type*) [CommRing K]
       ⁅fieldRoot (realizationData A hs hp b s) K false i,
         fieldRoot (realizationData A hs hp b s) K false j⁆ := by
   apply weyl_root_bracket_of_rational (realizationData A hs hp b s) K i j
-  simpa only [parameterWeyl,canonicalWeyl,Units.val_one,inv_one] using
+  simpa only [parameterWeyl,canonicalWeyl,Units.val_one,inv_one] using!
     weyl_conjugate_adjacent A hs hp b s i j hij
 
 end SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylCollectingCoefficient

@@ -7,6 +7,7 @@ difference from the identity. Commutators with one such lift force the
 entire original translation kernel. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -31,14 +32,14 @@ theorem kernel_cover
   let t : Model rho := inl (Multiplicative.ofAdd v)
   have hc : g * t * g⁻¹ * t⁻¹ ∈ N := by
     have h := hN.conj_mem g⁻¹ (N.inv_mem hgN) t
-    simpa only [mul_assoc] using N.mul_mem hgN h
+    simpa only [mul_assoc] using! N.mul_mem hgN h
   have hcomm : g * t * g⁻¹ * t⁻¹ = e := by
     dsimp only [t]
     rw [conjugate_translation, ← map_inv, ← map_mul]
     apply SemidirectProduct.ext
     · apply Multiplicative.toAdd.injective
       change rho g.right v + -v = e.left.toAdd
-      simpa only [sub_eq_add_neg] using hv
+      simpa only [sub_eq_add_neg] using! hv
     · exact (show e.right = 1 from he).symm
   exact hcomm ▸ hc
 

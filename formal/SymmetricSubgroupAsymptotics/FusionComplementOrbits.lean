@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.FusionOrbitProfileChart
+module
+
+public import SymmetricSubgroupAsymptotics.FusionOrbitProfileChart
+
+@[expose] public section
 
 /-!
 # Literal orbits after deleting one invariant orbit
@@ -11,6 +15,7 @@ two restriction coordinates is assumed.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -189,7 +194,8 @@ theorem ambientOrbit_injective :
                 ((eC o.out : ↥((orbitSubaction H selected)ᶜ)) : X), _⟩ = p.out
         apply eC.injective
         apply Subtype.ext
-        simpa only [Equiv.apply_symm_apply] using hh⟩)
+        simp only [Equiv.apply_symm_apply]
+        exact hh⟩)
   exact hq.symm.trans (Quotient.out_eq' p)
 
 /-- The second projection of the actual deleted fusion model is exactly the

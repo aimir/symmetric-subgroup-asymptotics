@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryBooleanFourDerivativeWords
 pure translation identities are unnecessary; triangular action errors
 may remain in every original intermediate vector. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryBooleanFourPolynomialCoordinates
 open BinaryElementaryPairMonomialWidth

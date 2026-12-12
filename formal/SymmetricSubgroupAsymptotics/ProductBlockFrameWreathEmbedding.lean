@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.PermutationalWreathProduct
 /-! The full physical coordinate action embeds an original product-frame
 subgroup in its permutational wreath, retaining the literal top map. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ProductBlockFrame
 variable {X I F : Type} {U : Subgroup (Equiv.Perm X)}
@@ -25,12 +26,12 @@ private def localPerm (u : U) (i : I) : Equiv.Perm F where
     rw [map_inv] at h
     have hi : C.top u ((C.top u)⁻¹ i) = i := (C.top u).apply_symm_apply i
     rw [hi] at h
-    simpa only [Equiv.Perm.inv_def, Equiv.symm_apply_apply] using h.symm
+    simpa only [Equiv.Perm.inv_def, Equiv.symm_apply_apply] using! h.symm
   right_inv x := by
     have h := congrArg (fun z => (coordinates C u z).2)
       (coordinates_pair C u⁻¹ i x)
     rw [map_inv] at h
-    simpa only [map_inv, Equiv.Perm.inv_def, Equiv.apply_symm_apply] using h.symm
+    simpa only [map_inv, Equiv.Perm.inv_def, Equiv.apply_symm_apply] using! h.symm
 
 /-- Destination-indexed local maps together with the exact original top. -/
 def wreathEmbedding : U →*
@@ -80,6 +81,6 @@ theorem wreathEmbedding_injective : Function.Injective C.wreathEmbedding := by
     change (coordinates C u ((C.top u)⁻¹ (C.top u i),x)).2 =
       (coordinates C v ((C.top v)⁻¹ (C.top u i),x)).2 at h
     rw [ht] at h
-    simpa only [Equiv.Perm.inv_def, Equiv.symm_apply_apply] using h
+    simpa only [Equiv.Perm.inv_def, Equiv.symm_apply_apply] using! h
 
 end SymmetricSubgroupAsymptotics.ProductBlockFrame

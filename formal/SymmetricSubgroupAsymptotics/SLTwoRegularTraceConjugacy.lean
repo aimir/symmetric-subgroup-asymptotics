@@ -8,6 +8,7 @@ of an SL2 matrix has surjective determinant. A determinant-correcting
 centralizer factor turns every actual GL2 conjugator into an SL2
 conjugator. No split/nonsplit torus classification is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SLTwoRegularTraceConjugacy

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryDuplicatePairIntrinsicIncidence
-import SymmetricSubgroupAsymptotics.PermutationPairOrbitBudget
-import SymmetricSubgroupAsymptotics.BinaryFamilies
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryDuplicatePairIntrinsicIncidence
+public import SymmetricSubgroupAsymptotics.PermutationPairOrbitBudget
+public import SymmetricSubgroupAsymptotics.BinaryFamilies
+
+@[expose] public section
 
 /-!
 # The complete binary pair moment in benchmark normalization
@@ -12,6 +16,7 @@ original-point budget `t(H) <= N - 1`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 attribute [local instance] Fintype.ofFinite

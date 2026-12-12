@@ -10,6 +10,7 @@ hence is soluble by Burnside. An actual nonabelian full socle excludes this;
 the remaining affine primitive alternative cannot have degree six. No
 primitive-group or simple-group catalogue is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics
@@ -23,11 +24,11 @@ embedding rather than an order assigned to a catalogue row. -/
 theorem isSolvable_of_faithful_degreeSix_not_five
     {G X : Type} [Group G] [Finite G] [Finite X] [MulAction G X]
     [FaithfulSMul G X] (hX : Nat.card X=6) (hfive : ¬5 ∣ Nat.card G) :
-    IsSolvable G := by
+    Group.IsSolvable G := by
   have hd : Nat.card G ∣ 720 := by
     have h := Subgroup.card_dvd_of_injective (MulAction.toPermHom G X)
       (show Function.Injective (MulAction.toPermHom G X) from MulAction.toPerm_injective)
-    simpa only [Nat.card_perm,hX] using h
+    simpa only [Nat.card_perm,hX] using! h
   have hle : Nat.card G≤720 := Nat.le_of_dvd (by decide) hd
   obtain ⟨a,b,hab⟩ := sixPoint_twoPrimeOrder_receipt
     ⟨Nat.card G,by omega⟩ hd hfive
@@ -40,10 +41,10 @@ namespace PrimitiveSocleRawStructure
 excludes solubility without any classification of that factor. -/
 theorem NonaffineData.not_isSolvable
     {G X : Type} [Group G] [Finite G] [Finite X] [MulAction G X]
-    (D : NonaffineData G X) : ¬IsSolvable G := by
+    (D : NonaffineData G X) : ¬Group.IsSolvable G := by
   intro hs
-  letI : IsSolvable G := hs
-  letI : IsSolvable (finiteGroupSocle G) := inferInstance
+  letI : Group.IsSolvable G := hs
+  letI : Group.IsSolvable (finiteGroupSocle G) := inferInstance
   let i : Fin D.factorCount := ⟨0,D.factorCount_pos⟩
   let f : finiteGroupSocle G →* D.Simple :=
     (Pi.evalMonoidHom (fun _ : Fin D.factorCount => D.Simple) i).comp
@@ -53,7 +54,7 @@ theorem NonaffineData.not_isSolvable
     refine ⟨D.socleEquiv.symm (fun _ => t),?_⟩
     change D.socleEquiv (D.socleEquiv.symm (fun _ => t)) i=t
     rw [D.socleEquiv.apply_symm_apply]
-  letI : IsSolvable D.Simple := solvable_of_surjective (f := f) hf
+  letI : Group.IsSolvable D.Simple := solvable_of_surjective (f := f) hf
   exact D.noncommutative
     (isMulCommutative_iff.mpr (IsSimpleGroup.comm_iff_isSolvable.mpr inferInstance))
 

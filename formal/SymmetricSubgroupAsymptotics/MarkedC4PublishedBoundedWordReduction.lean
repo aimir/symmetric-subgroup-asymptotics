@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.MarkedC4BoundedWordAssembly
-import SymmetricSubgroupAsymptotics.MarkedC4CaseIComplete
-import SymmetricSubgroupAsymptotics.MarkedC4CaseIIPeel
-import SymmetricSubgroupAsymptotics.MarkedC4PublishedCaseIEncoding
-import SymmetricSubgroupAsymptotics.MarkedC4PublishedCaseIIEncoding
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4BoundedWordAssembly
+public import SymmetricSubgroupAsymptotics.MarkedC4CaseIComplete
+public import SymmetricSubgroupAsymptotics.MarkedC4CaseIIPeel
+public import SymmetricSubgroupAsymptotics.MarkedC4PublishedCaseIEncoding
+public import SymmetricSubgroupAsymptotics.MarkedC4PublishedCaseIIEncoding
+
+@[expose] public section
 
 /-!
 # The published RDT bounded-word rows imply the marked recurrence
@@ -25,6 +29,7 @@ proof, while the new marked conclusion remains a theorem of this project.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -87,7 +92,7 @@ theorem bound
       D.first_cap D.joint_cap D.n_nonneg D.c_nonneg D.c_le_one D.c_mono
       D.d_nonneg D.d_le_quarter D.d_le_density
     rw [D.degree_eq] at h
-    simpa only [publishedCaseIExponent] using h
+    simpa only [publishedCaseIExponent] using! h
   have hpow :
       (2 : ℝ) ^ publishedCaseIExponent D.c D.n D.d D.t D.a r
           D.sourceFirst D.sourceSecond ≤ markedBase b r := by
@@ -156,7 +161,7 @@ theorem bound
       (Nat.cast_nonneg r) D.residual_width D.excessive D.z_cap
       D.source_rank D.normal_rank
     rw [← D.remaining_degree] at h
-    simpa only [publishedCaseIIPeelExponent] using h
+    simpa only [publishedCaseIIPeelExponent] using! h
   have hpow :
       (2 : ℝ) ^ publishedCaseIIPeelExponent D.z D.dSource D.g D.dNormal ≤
         (2 : ℝ) ^ (markedF b r - markedF k r) :=
@@ -169,7 +174,7 @@ theorem bound
         (((b : ℝ) + r + 2) ^ A) * count k r := D.enumeration
     _ ≤ (2 : ℝ) ^ (markedF b r - markedF k r) *
         (((b : ℝ) + r + 2) ^ A) * count k r := by
-      simpa only [mul_assoc] using hstep
+      simpa only [mul_assoc] using! hstep
     _ = markedBase b r * (((b : ℝ) + r + 2) ^ A) *
         (count k r / markedBase k r) := by
       rw [markedBase_eq_mul D.remaining_degree]
@@ -250,7 +255,7 @@ noncomputable def row
   degree_eq := D.degree_eq
   enumeration := by
     have h := D.encoding.bound D.a_nonneg D.a_le_degree D.A₀_nonneg r
-    simpa only [publishedCaseIExponent, D.A_eq] using h
+    simpa only [publishedCaseIExponent, D.A_eq] using! h
 
 end PublishedBoundedWordLiteralCaseI
 
@@ -312,7 +317,7 @@ noncomputable def row
   enumeration := by
     have h := D.encoding.bound r
     rw [← Real.rpow_natCast] at h
-    simpa only [publishedCaseIIPeelExponent, Nat.cast_add, Nat.cast_mul] using h
+    simpa only [publishedCaseIIPeelExponent, Nat.cast_add, Nat.cast_mul] using! h
 
 end PublishedBoundedWordLiteralCaseII
 
@@ -353,7 +358,7 @@ noncomputable def toBoundedWordCaseDecomposition
   zero := by
     intro r
     exact (D.zero_unmarked r).trans (by
-      simpa [markedBase, markedF] using
+      simpa [markedBase, markedF] using!
         (Real.one_le_rpow (by norm_num : (1 : ℝ) ≤ 2)
           (by positivity : (0 : ℝ) ≤ (r : ℝ) ^ 2 / 2)))
   partition := D.partition

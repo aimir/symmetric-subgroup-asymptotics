@@ -5,6 +5,9 @@ import Mathlib.GroupTheory.Solvable
 first. Consequently, a soluble coordinate centralizer forces a product
 of non-soluble factors to have only that coordinate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGProductSolubleCentralizer
@@ -25,15 +28,15 @@ theorem otherFactorHom_injective (i j : I) (hji : j ≠ i) :
   exact factorHom_injective j (congrArg Subtype.val hab)
 
 theorem index_eq_of_soluble_centralizer (i : I)
-    [IsSolvable (Subgroup.centralizer (factor (S := S) i : Set (I → S)))]
-    (hns : ¬ IsSolvable S) (j : I) : j = i := by
+    [Group.IsSolvable (Subgroup.centralizer (factor (S := S) i : Set (I → S)))]
+    (hns : ¬ Group.IsSolvable S) (j : I) : j = i := by
   by_contra hji
   exact hns (solvable_of_solvable_injective
     (otherFactorHom_injective (S := S) i j hji))
 
 theorem subsingleton_of_soluble_centralizer (i : I)
-    [IsSolvable (Subgroup.centralizer (factor (S := S) i : Set (I → S)))]
-    (hns : ¬ IsSolvable S) : Subsingleton I :=
+    [Group.IsSolvable (Subgroup.centralizer (factor (S := S) i : Set (I → S)))]
+    (hns : ¬ Group.IsSolvable S) : Subsingleton I :=
   ⟨fun j k => (index_eq_of_soluble_centralizer i hns j).trans
     (index_eq_of_soluble_centralizer i hns k).symm⟩
 

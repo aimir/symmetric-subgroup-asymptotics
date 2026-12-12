@@ -56,7 +56,7 @@ theorem originalCubicFixedFibreChart
     apply Subtype.ext
     change (raw (c (c (c v)))).1 = (raw v).1
     rw [hraw,hraw,hraw]
-    simpa [pow_succ,mul_smul] using congrArg
+    simpa [pow_succ,mul_smul] using! congrArg
       (fun g : preE7NonPairAction w U => g • (raw v).1) hs
   obtain ⟨e,he⟩ := BinaryFourLocalCubicPointGauge.cubic_gauge c hc hcn
   refine ⟨e.symm.trans raw,?_⟩

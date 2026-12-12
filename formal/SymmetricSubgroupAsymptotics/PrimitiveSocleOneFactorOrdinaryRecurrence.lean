@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleStrictOuterOrdinaryRecurrence
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawOneFactor
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleStrictOuterOrdinaryRecurrence
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawOneFactor
+
+@[expose] public section
 
 /-! The actual one-factor socle costs ONE copy of the original simple
 ordinary rank. The quotient is retained before its genuine outer-order
 multiplicity estimate is applied. This permits actual model generator
 sets to be used without a global simple two-generation premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorOrdinaryRecurrence
 open PrimitiveSocleRawStructure
@@ -18,7 +23,7 @@ theorem genRank_le_simple_add_actual_quotient (hk : D.factorCount = 1) :
       MarkedC4.genRank (G ⧸ finiteGroupSocle G) := by
   have he := CoprimeNilpotentProductGenerators.genRank_mulEquiv (D.oneFactorEquiv hk)
   have hh := MarkedC4.genRank_le_of_normal (finiteGroupSocle G)
-  simpa only [he] using hh
+  simpa only [he] using! hh
 
 theorem genRank_le_simple_add_outer_multiplicity (hk : D.factorCount = 1) :
     MarkedC4.genRank G ≤ MarkedC4.genRank D.Simple+

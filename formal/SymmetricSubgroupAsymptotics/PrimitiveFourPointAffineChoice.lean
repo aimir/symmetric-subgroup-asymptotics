@@ -6,6 +6,7 @@ profile of an original minimal-block component without an extra profile
 existence hypothesis. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalProjection
-import SymmetricSubgroupAsymptotics.CFSGInjectiveHomCenterImage
-import SymmetricSubgroupAsymptotics.CFSGNormalizerCenterAtoms
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalProjection
+public import SymmetricSubgroupAsymptotics.CFSGInjectiveHomCenterImage
+public import SymmetricSubgroupAsymptotics.CFSGNormalizerCenterAtoms
+
+@[expose] public section
 
 /-! Literal positive subgroup and its FULL centre in the ORIGINAL simple
 projective Serre model. The canonical U equivalence uses the proved

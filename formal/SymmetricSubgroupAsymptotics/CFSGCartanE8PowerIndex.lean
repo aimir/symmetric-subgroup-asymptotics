@@ -1,16 +1,20 @@
-import SymmetricSubgroupAsymptotics.CFSGCartanPowerIndex
-import Mathlib.Data.Matrix.Cartan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCartanPowerIndex
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+@[expose] public section
 
 /-! Explicit integral Smith witnesses for the literal Mathlib E8 Cartan
 matrix. The displayed finite integer identities are checked by the kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 set_option maxRecDepth 4096
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGCartanE8PowerIndex
 open CFSGIntegerMatrixPowerHom CFSGCartanPowerIndex
 
-private def left : Matrix (Fin 8) (Fin 8) ℤ :=
+def left : Matrix (Fin 8) (Fin 8) ℤ :=
   !![0, 0, -1, 0, 0, 0, 0, 0;
       0, 0, 0, -1, 0, 0, 0, 0;
       1, 1, 2, 2, 0, 0, 0, 0;
@@ -20,7 +24,7 @@ private def left : Matrix (Fin 8) (Fin 8) ℤ :=
       0, 0, 0, 0, 0, 0, 0, -1;
       2, 3, 4, 6, 5, 4, 3, 2]
 
-private def right : Matrix (Fin 8) (Fin 8) ℤ :=
+def right : Matrix (Fin 8) (Fin 8) ℤ :=
   !![1, 0, 2, -3, -2, -1, 0, 1;
       0, 1, -1, 3, 3, 3, 3, 3;
       0, 0, 1, -1, 0, 1, 2, 3;
@@ -30,7 +34,7 @@ private def right : Matrix (Fin 8) (Fin 8) ℤ :=
       0, 0, 0, 0, 0, 0, 1, 2;
       0, 0, 0, 0, 0, 0, 0, 1]
 
-private def rightInv : Matrix (Fin 8) (Fin 8) ℤ :=
+def rightInv : Matrix (Fin 8) (Fin 8) ℤ :=
   !![1, 0, -2, 1, 0, 0, 0, 0;
       0, 1, 1, -2, 1, 0, 0, 0;
       0, 0, 1, 1, -2, 0, 0, 0;

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierMixedActions
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierMixedActions
+
+@[expose] public section
 
 /-! Original group-order bounds in physical carrier weight. Every P
 occurrence contributes one extra binary exponent: its order is128 while
@@ -6,6 +10,7 @@ its physical scale is1. The sharp cap6T+#P implies the uniform cap7T.
 Original occurrences and physical scales are never changed by this count.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierMixedActions

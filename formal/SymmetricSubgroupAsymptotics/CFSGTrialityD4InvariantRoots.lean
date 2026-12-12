@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4PositiveRootIndex
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckColumns
-import SymmetricSubgroupAsymptotics.CFSGIntegralNormTwoSigns
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4PositiveRootIndex
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckColumns
+public import SymmetricSubgroupAsymptotics.CFSGIntegralNormTwoSigns
+
+@[expose] public section
 
 /-! The actual roots fixed by triality are precisely the six signed
 long roots, and every nonfixed root is a signed short root. This uses
 the proved positive-root cover and literal triality orbit formulas. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

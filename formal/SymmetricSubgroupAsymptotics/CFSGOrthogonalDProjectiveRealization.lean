@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDImageRealization
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDProjectiveCenter
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryEvenOrder
-import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDImageRealization
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDProjectiveCenter
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryEvenOrder
+public import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+
+@[expose] public section
 
 /-! The original untransposed type-D Serre projective model is the actual
 central quotient of the literal natural elementary root matrix subgroup.

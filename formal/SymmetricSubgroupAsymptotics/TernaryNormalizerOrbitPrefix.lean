@@ -133,7 +133,7 @@ theorem binaryPrefixOrbitInput_of_normalizer
   letI : Fact (Nat.Prime 3) := ⟨by decide⟩
   letI : IsCyclic H := isCyclic_of_prime_card hHcard
   have hH : ∀ a : H, a ^ 3 = 1 := fun a ↦ by
-    simpa only [hHcard] using (pow_card_eq_one' (x := a))
+    simpa only [hHcard] using! (pow_card_eq_one' (x := a))
   have hAut : Nat.card (MulAut H) = 2 := by
     rw [IsCyclic.card_mulAut, hHcard]
     decide

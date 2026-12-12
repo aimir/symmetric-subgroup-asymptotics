@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7RankTailNumericalRows
-import SymmetricSubgroupAsymptotics.Non2PreE7Sns2MainNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7RankTailNumericalRows
+public import SymmetricSubgroupAsymptotics.Non2PreE7Sns2MainNumerics
+
+@[expose] public section
 
 /-!
 # Main-row numerics for the complete rank-tail catalogue
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -197,7 +202,7 @@ private theorem preE7NumericalRankTailMain_envelope :
       · have hold := hmain (n - w)
         have hold' : (Residual w t).D (n - w) ≤ (2 : ℝ) ^
             (16 * (w : ℝ) * Real.log ((n : ℝ) + 2) ^ 2) := by
-          simpa only [hwb, Nat.cast_add, Nat.cast_ofNat] using hold
+          simpa only [hwb, Nat.cast_add, Nat.cast_ofNat] using! hold
         have hexp : 16 * (w : ℝ) * Real.log ((n : ℝ) + 2) ^ 2 ≤
             ε * (w : ℝ) ^ 2 + L * w +
               C' * w * Real.log ((n : ℝ) + 2) ^ 2 := by
@@ -210,7 +215,7 @@ private theorem preE7NumericalRankTailMain_envelope :
               (ε * (w : ℝ) ^ 2 + L * w +
                 C' * w * Real.log ((n : ℝ) + 2) ^ 2) :=
           Real.rpow_le_rpow_of_exponent_le (by norm_num) hexp
-        simpa only [preE7NumericalRankTailD] using
+        simpa only [preE7NumericalRankTailD] using!
           hold'.trans (hpow.trans (by
             nth_rewrite 1 [← one_mul ((2 : ℝ) ^ _)]
             exact mul_le_mul_of_nonneg_right hKone (by positivity)))
@@ -231,7 +236,7 @@ private theorem preE7NumericalRankTailMain_envelope :
           _ ≤ (2 : ℝ) ^
               (PrimitiveAffineImprimitiveBlockTransfer.affineComponentWidthCost w +
                 8 * (w : ℝ) * Real.logb 2 ((n - w + 1 : ℕ) : ℝ)) := by
-            simpa only [preE7NumericalRankTailD, Nat.cast_add, Nat.cast_one] using hold
+            simpa only [preE7NumericalRankTailD, Nat.cast_add, Nat.cast_one] using! hold
           _ = (2 : ℝ) ^
               PrimitiveAffineImprimitiveBlockTransfer.affineComponentWidthCost w *
               (2 : ℝ) ^ (8 * (w : ℝ) *

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryS16FinalFibreAssembly
-import SymmetricSubgroupAsymptotics.BinaryS16DirectDecoderBridge
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16FinalFibreAssembly
+public import SymmetricSubgroupAsymptotics.BinaryS16DirectDecoderBridge
+
+@[expose] public section
 
 /-!
 # Unconditional closure of the direct S16 target fibre
@@ -12,6 +16,7 @@ orbit action recovers the labelled subgroup.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 open scoped Classical

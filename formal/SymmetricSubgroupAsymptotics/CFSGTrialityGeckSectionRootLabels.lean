@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedRootSections
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4RelativeRootWords
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4PositiveRootIndex
-import SymmetricSubgroupAsymptotics.CFSGTrialityFixedWeylWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedRootSections
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4RelativeRootWords
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4PositiveRootIndex
+public import SymmetricSubgroupAsymptotics.CFSGTrialityFixedWeylWords
+
+@[expose] public section
 
 /-! Exact original lattice labels and heights of the fixed sections.
 The top short layer has the explicit cyclic reindexing forced by its
 actual relative reflection word. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

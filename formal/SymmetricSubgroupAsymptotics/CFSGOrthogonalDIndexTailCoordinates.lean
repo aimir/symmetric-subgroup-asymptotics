@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryGroup
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryGroup
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! Exact original D tail coordinates, omitting only the first
 hyperbolic pair. No low-rank model identification is involved. -/
@@ -11,11 +15,11 @@ def tailIndex (n : ℕ) : Index n → Index (n + 1)
   | .inl i => .inl i.succ
   | .inr i => .inr i.succ
 
-private def joinIndex (n : ℕ) : Index n ⊕ Fin 2 → Index (n + 1)
+def joinIndex (n : ℕ) : Index n ⊕ Fin 2 → Index (n + 1)
   | .inl x => tailIndex n x
   | .inr i => if i = 0 then .inl 0 else .inr 0
 
-private def splitIndex (n : ℕ) : Index (n + 1) → Index n ⊕ Fin 2
+def splitIndex (n : ℕ) : Index (n + 1) → Index n ⊕ Fin 2
   | .inl i => Fin.cases (.inr 0) (fun j => .inl (.inl j)) i
   | .inr i => Fin.cases (.inr 1) (fun j => .inl (.inr j)) i
 

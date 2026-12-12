@@ -9,6 +9,8 @@ frame with rank-five actual top. The smaller-top theorem is applied to
 that top's actual sixteen-point permutation action. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 
@@ -56,7 +58,7 @@ theorem rank_five_top_proper_normal_integral_order_le_256
     have hsup : E ⊔ F.top.ker = ⊤ := by
       have h := congrArg (Subgroup.comap f) hfull
       simpa only [Subgroup.comap_map_eq, Subgroup.comap_top, f,
-        MonoidHom.ker_rangeRestrict] using h
+        MonoidHom.ker_rangeRestrict] using! h
     have he := relative_integral_order_mul_index_of_abelian_supplement E F.top.ker hsup
     have hi : 2 ≤ E.index := E.one_lt_index_of_ne_top hproper
     have hm : (⁅E, (⊤ : Subgroup U)⁆).relIndex E * 2 ≤ 512 :=
@@ -69,12 +71,12 @@ theorem rank_five_top_proper_normal_integral_order_le_256
   have hpowers : ∀ k : f.ker, (k : U) ^ 2 = 1 := by
     intro k
     exact F.physical_kernel_pow_two
-      ⟨k.val, by simpa only [f, MonoidHom.ker_rangeRestrict] using k.property⟩
+      ⟨k.val, by simpa only [f, MonoidHom.ker_rangeRestrict] using! k.property⟩
   have hb := normalIntegralCoinvariantOrder_le_elementary_kernel 2 hU f hf hpowers E
   dsimp only [f] at hb
   rw [MonoidHom.ker_rangeRestrict] at hb
   have hhead : MarkedC4.normalGen (E ⊓ F.top.ker) ≤ 4 := by
-    simpa only [Nat.card_fin] using F.normalGen_le_quarter_of_not_elementary
+    simpa only [Nat.card_fin] using! F.normalGen_le_quarter_of_not_elementary
       hact hU hnon (E ⊓ F.top.ker) (show E ⊓ F.top.ker ≤ F.top.ker from inf_le_right)
   have hp := Nat.pow_le_pow_right (by decide : 0 < (2 : ℕ)) hhead
   exact hb.trans (Nat.mul_le_mul hp hTint)

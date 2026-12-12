@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.CFSGAlternatingJoinMoves
 and eight. The extra outsider at degree eight is absorbed using the actual
 Sylow no-fixed-point theorem. No exceptional subgroup classification is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

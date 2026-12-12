@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PermutationCharacterRankGap
-import SymmetricSubgroupAsymptotics.OrbitProfileAssembly
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationCharacterRankGap
+public import SymmetricSubgroupAsymptotics.OrbitProfileAssembly
+
+@[expose] public section
 
 /-! A full local action on an embedded original block supplies a rank gap
 for the complete correlated permutation subgroup. The restriction image is
 constructed on that block itself; all other points remain in its original
 complement. No independent product decomposition of the subgroup is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -9,6 +9,7 @@ map give an integral retraction up to two. No Z-spanning or realization
 faithfulness hypothesis occurs, and characteristic two is not asserted. -/
 set_option autoImplicit false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDOriginalScaledRealization
 open CFSG.Models.Chevalley CFSGSerreDiagram CFSGOrthogonalDSerreMatrices
 open CFSGOrthogonalDOriginalRootCandidates CFSGOrthogonalDOriginalIntegralAction

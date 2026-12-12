@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleWords
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalAutomorphism
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleWords
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalAutomorphism
+
+@[expose] public section
 
 /-! Actual exceptional covariance of the original middle B2 Weyl/root
 words. The two higher words swap with the literal beta/alpha powers.
 No whole fixed-positive-group or derived-quotient claim occurs here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleRootCovariance

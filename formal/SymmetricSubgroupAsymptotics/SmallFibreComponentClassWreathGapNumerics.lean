@@ -6,6 +6,7 @@ factorial and the lower bound on the ACTUAL top degree are retained.
 There is no assertion about an unproved model capacity or a short-index
 action. The scalar input deliberately allows B^3 <= 5^(b+1). -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.SmallFibreComponentClassWreathGapNumerics
 
@@ -14,7 +15,7 @@ private theorem factorial_exponent_room (b k : ℕ) (hb : 5 ≤ b) (hk : 2 ≤ k
   induction k,hk using Nat.le_induction with
   | base =>
     have hs : 5*b ≤ b^2 := by
-      simpa only [pow_two,Nat.mul_comm] using Nat.mul_le_mul_right b hb
+      simpa only [pow_two,Nat.mul_comm] using! Nat.mul_le_mul_right b hb
     have hh : 4*(5*b) ≤ (b-1)*b^2 :=
       Nat.mul_le_mul (by omega : 4 ≤ b-1) hs
     nlinarith
@@ -128,7 +129,7 @@ theorem binary_multi_product_cube_gap (B b k n : ℕ)
     (hb : 5 ≤ b) (hk : 2 ≤ k) (hB : B^3 ≤ 5^(b+1)) (hdegree : b^k ≤ n) :
     (2^n*(B^k*k.factorial))^3 ≤ 5^(2*n-2) := by
   have hp : b ≤ b^k := by
-    simpa only [pow_one] using Nat.pow_le_pow_right (by omega : 0 < b)
+    simpa only [pow_one] using! Nat.pow_le_pow_right (by omega : 0 < b)
       (by omega : 1 ≤ k)
   apply binary_gap_of_scaled_envelope n _ (by omega)
   exact (component_scaled_envelope B b k hb hk hB).trans
@@ -138,7 +139,7 @@ theorem ternary_multi_product_cube_gap (B b k n : ℕ)
     (hb : 5 ≤ b) (hk : 2 ≤ k) (hB : B^3 ≤ 5^(b+1)) (hdegree : b^k ≤ n) :
     (3^n*(B^k*k.factorial))^3 ≤ 5^(3*n-2) := by
   have hp : b ≤ b^k := by
-    simpa only [pow_one] using Nat.pow_le_pow_right (by omega : 0 < b)
+    simpa only [pow_one] using! Nat.pow_le_pow_right (by omega : 0 < b)
       (by omega : 1 ≤ k)
   exact ternary_gap_of_binary n _ (by omega)
     (binary_multi_product_cube_gap B b k n hb hk hB hdegree)

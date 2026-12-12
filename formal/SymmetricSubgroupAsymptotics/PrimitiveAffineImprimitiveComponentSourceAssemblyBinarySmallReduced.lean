@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineImprimitiveCapacityExhaustion
 and finite certificate declarations are imported unchanged. Only the
 changed consumer declarations and their private helper closure are copied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 

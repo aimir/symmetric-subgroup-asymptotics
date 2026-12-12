@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldParameters
+
+@[expose] public section
 
 /-! The nontrivial unit needed by the derived regular witness exists
 for m>0. No such choice is asserted for m=0. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourNontrivialTorusUnit

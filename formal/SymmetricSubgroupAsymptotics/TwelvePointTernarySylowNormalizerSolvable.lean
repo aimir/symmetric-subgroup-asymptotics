@@ -10,6 +10,9 @@ permutation suffice to make a containing Sylow-three normalizer soluble
 when the source order divides95040. The Frattini image and the literal
 permutation centralizer retain the same prime divisors throughout. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -21,7 +24,7 @@ private theorem two_prime_divisor_receipt :
       ∃ a : Fin 7, ∃ b : Fin 4, n = 2 ^ a.val * 3 ^ b.val := by decide +kernel
 
 theorem isSolvable_of_card_dvd_1728 {K : Type*} [Group K] [Finite K]
-    (hcard : Nat.card K ∣ 1728) : IsSolvable K := by
+    (hcard : Nat.card K ∣ 1728) : Group.IsSolvable K := by
   obtain ⟨a,b,he⟩ := two_prime_divisor_receipt (Nat.card K)
     (Nat.mem_divisors.mpr ⟨hcard,by decide⟩)
   letI : Fact (Nat.Prime 2) := ⟨by decide⟩
@@ -39,7 +42,7 @@ theorem centralizer_card_dvd_1944 (P : Subgroup G) (y : G) (hy : y ∈ P)
     toFun := fun x => ⟨rho x.val,by
       apply Subgroup.mem_centralizer_singleton_iff.mpr
       have hh := Subgroup.mem_centralizer_iff.mp x.property y hy
-      simpa only [← map_mul] using (congrArg rho hh).symm⟩
+      simpa only [← map_mul] using! (congrArg rho hh).symm⟩
     map_one' := Subtype.ext rho.map_one
     map_mul' x z := Subtype.ext (rho.map_mul x.val z.val) }
   have hf : Function.Injective f := by
@@ -84,12 +87,12 @@ theorem normalizer_card_dvd_1728 (P : Sylow 3 G) (hcard : Nat.card G ∣ 95040)
     hc.coprime_dvd_left hd
   apply hNcop.dvd_mul_right.mp
   have hN := (Subgroup.normalizer (P : Set G)).card_subgroup_dvd_card.trans hcard
-  simpa only [show (1728 : ℕ) * 55 = 95040 by decide] using hN
+  simpa only [show (1728 : ℕ) * 55 = 95040 by decide] using! hN
 
 theorem normalizer_isSolvable (P : Sylow 3 G) (hcard : Nat.card G ∣ 95040)
     (y : G) (hy : y ∈ P)
     (htype : (MulAction.toPermHom G (Fin 12) y).cycleType = Multiset.replicate 4 3) :
-    IsSolvable (Subgroup.normalizer (P : Set G)) :=
+    Group.IsSolvable (Subgroup.normalizer (P : Set G)) :=
   isSolvable_of_card_dvd_1728 (normalizer_card_dvd_1728 P hcard y hy htype)
 
 theorem goodSylowPrime_of_two_p_subgroups (U : Subgroup G) (hU : IsPGroup 3 U)

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.PrimitiveBoundedIndexRow
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveBoundedIndexRow
+
+@[expose] public section
 
 /-!
 # Bounded primitive quotient-index rows in degrees 25--29
@@ -11,6 +15,7 @@ the quotient-index inequality, locator uniqueness, and the degree range.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace SymmetricSubgroupAsymptotics
 

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CriticalFamilyAsymptotic
-import SymmetricSubgroupAsymptotics.Recurrence
+module
+
+public import SymmetricSubgroupAsymptotics.CriticalFamilyAsymptotic
+public import SymmetricSubgroupAsymptotics.Recurrence
+
+@[expose] public section
 
 /-! The literal noncritical complement among all subgroups of S_n, using
 the complete critical family in both parities. Exact partition precedes
 normalization. The final recurrence theorem retains its actual counting
 and row estimates as explicit inputs; it assumes no bounded total count. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 namespace SymmetricSubgroupAsymptotics

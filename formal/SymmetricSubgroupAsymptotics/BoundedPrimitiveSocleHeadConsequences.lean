@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveBoundedCataloguePublishedLocator
 the strict ternary-head consumer on its entire domain. No253-row match is
 constructed or assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -53,7 +54,7 @@ theorem primitiveBoundedIndexRow_ternaryHead_receipt (i : Fin 116) :
       primitiveBoundedIndexRow i∈primitiveBoundedIndexRows12To18.toList ∨
       primitiveBoundedIndexRow i∈primitiveBoundedIndexRows19To24.toList ∨
       primitiveBoundedIndexRow i∈primitiveBoundedIndexRows25To29.toList := by
-    simpa only [primitiveBoundedIndexRows,Array.toList_append,List.mem_append,or_assoc] using hm
+    simpa only [primitiveBoundedIndexRows,Array.toList_append,List.mem_append,or_assoc] using! hm
   rcases hc with h|h|h|h
   · exact fiveToEleven_head_receipt _ h
   · exact twelveToEighteen_head_receipt _ h

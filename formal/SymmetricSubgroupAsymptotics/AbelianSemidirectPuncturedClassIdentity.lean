@@ -6,6 +6,7 @@ functionals, the original semidirect class count is exactly the sum of
 the projected group's class count and that of its actual functional
 stabilizer. The two stabilizers are identified inside the same group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators

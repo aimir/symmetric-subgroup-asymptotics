@@ -7,6 +7,7 @@ positive coordinates r-i, and negative coordinates -(r-i). All signed
 root grades agree with the actual original-path heights. -/
 set_option autoImplicit false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBUniformRootGrading
 open CFSGOrthogonalBSerreMatrices CFSGOrthogonalBOriginalRootCandidates
 open CFSGOrthogonalBFullMatrixCoordinates CFSGOrthogonalBFullBlockCoordinates

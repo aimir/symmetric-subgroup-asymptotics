@@ -1,14 +1,20 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveGeneration
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveGeneration
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! Exact cardinal recursion for the ACTUAL triality-fixed height tails.
 The coordinate hom is surjective because the proved section representative
 is genuinely fixed. No exactness of fixed points is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedTailCardinality
+attribute [local instance] CFSGTrialityGeckHeightQuotientTwist.quotientGroup
 open CFSGTrialityD4NormTwo CFSGTrialityGeckPositiveTwist
 open CFSGTrialityGeckFixedPositiveGeneration CFSGTrialityGeckFixedHeightClassLifting
 open CFSGTrialityGeckWordHeightCoordinates CFSGTrialityGeckWordCoordinateTwist
@@ -74,7 +80,7 @@ private theorem symm_eq_one_iff {C Q : Type*} [Group C] [Group Q]
   constructor
   · intro he
     have hh := congrArg e he
-    have hx : x = 1 := by simpa only [MulEquiv.apply_symm_apply,map_one] using hh
+    have hx : x = 1 := by simpa only [MulEquiv.apply_symm_apply,map_one] using! hh
     exact congrArg Subtype.val hx
   · intro he
     have hx : x = 1 := Subtype.ext he
@@ -94,7 +100,7 @@ theorem coordinateHom_eq_one_iff (h : ℤ) (hh : 0 < h) (u : fixedTail K sigma h
           (CartanMatrix.D_transpose 4) D4_positive_definite
           (CartanMatrix.D_off_diag_nonpos 4) K (h+1)) u.val
 
-private theorem next_le (h : ℤ) : fixedTail K sigma (h+1) ≤ fixedTail K sigma h := by
+theorem next_le (h : ℤ) : fixedTail K sigma (h+1) ≤ fixedTail K sigma h := by
   intro u hu
   refine ⟨?_,hu.2⟩
   exact heightTail_antitone (CartanMatrix.D 4) (CartanMatrix.D_diag 4)

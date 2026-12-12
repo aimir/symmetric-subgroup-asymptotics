@@ -5,6 +5,7 @@ import Mathlib.Data.Nat.Factorial.Basic
 /-! Uniform physical cost for Case I. The actual abelian order supplies
 all column bounds; the global marking polynomial is absent from this cost. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualUniformCaseICost
@@ -25,7 +26,7 @@ theorem physical_polynomial_le (m b : ℕ) (A : Type) [CommGroup A] [Finite A]
       ((b : ℝ)+2)^(2+m) := by
     calc
       _≤∏ _k∈Finset.range (2+m),((b : ℝ)+2) := by
-        apply Finset.prod_le_prod
+        apply Finset.prod_le_prod₀
         · intro k hk
           positivity
         · exact hcol
@@ -34,7 +35,7 @@ theorem physical_polynomial_le (m b : ℕ) (A : Type) [CommGroup A] [Finite A]
     have hb : (4 : ℝ)≤((b : ℝ)+2)^2 := by
       have : (0 : ℝ)≤b := Nat.cast_nonneg _
       nlinarith
-    simpa only [pow_mul] using pow_le_pow_left₀ (by norm_num : (0 : ℝ)≤4) hb m
+    simpa only [pow_mul] using! pow_le_pow_left₀ (by norm_num : (0 : ℝ)≤4) hb m
   unfold physicalPolynomial
   calc
     _≤((b : ℝ)+2)^(2*m)*((b : ℝ)+2)^(2+m) :=

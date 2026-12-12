@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.SimpleSocleQuotientOrderBudget
 below degree25. This applies to the actual raw socle chart, without any
 bounded primitive correspondence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylRootStrings
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylRootStrings
+
+@[expose] public section
 
 /-! The square of the actual norm-two Weyl word is the integral weight
 parity sign. This is derived from the proved one/two/three root strings,

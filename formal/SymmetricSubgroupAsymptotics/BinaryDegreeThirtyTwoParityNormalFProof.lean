@@ -10,6 +10,9 @@ import SymmetricSubgroupAsymptotics.PGroupGeneratorAbelianizationOrder
 proved rank-six-top quotient-centre bound256 supplies every original
 normal quotient directly; no small-denominator scalar packet is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -31,7 +34,7 @@ theorem regular_parity_rank_ten_all_normalF_packet
     (N : Subgroup U) [N.Normal] (hnonab : ¬∀ a b : U ⧸ N,a*b=b*a) :
     ∃ V : Subgroup (U ⧸ N),V.Normal ∧
       commutatorLog V+(5/4 : ℝ)*centralLog V≤16 ∧ centralLog V≤8 := by
-  have hdegree : Nat.card X=32 := by simpa only [Nat.card_fin] using F.card_points
+  have hdegree : Nat.card X=32 := by simpa only [Nat.card_fin] using! F.card_points
   have hAb : Nat.card (Abelianization U)=1024 := by
     have hu := twoGroup_transitive_abelianization_card_le_quarter_add_two U hU
     rw [hdegree] at hu
@@ -60,9 +63,9 @@ theorem regular_parity_rank_ten_all_normalF_packet
   have hz := F.rank_six_top_nonabelian_quotient_center_card_le_256 hU hTopRank N hnonab
   have hp := normalF_fiveQuarter_packet_of_actual_product_bound (⊤ : Subgroup (U ⧸ N)) 16 8 (by
     simpa only [targetCommutator,commutator_def,targetCentralizer,Subgroup.coe_top,
-      Subgroup.centralizer_univ] using
+      Subgroup.centralizer_univ] using!
       (Nat.mul_le_mul (Nat.pow_le_pow_left hd 4) (Nat.pow_le_pow_left hz 5)).trans
         (by norm_num : 32^4*256^5≤2^(4*16))) (by
-    simpa only [targetCentralizer,Subgroup.coe_top,Subgroup.centralizer_univ] using hz)
+    simpa only [targetCentralizer,Subgroup.coe_top,Subgroup.centralizer_univ] using! hz)
   exact ⟨⊤,inferInstance,hp⟩
 end SymmetricSubgroupAsymptotics.BinaryPairFrame

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryNormalizerShortWords
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryMiddleGenerators
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMinimalParabolics
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryNormalizerShortWords
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryMiddleGenerators
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMinimalParabolics
+
+@[expose] public section
 
 /-! The actual binary Bruhat cover and the proved short-word exclusion
 put the normalizer of the SAME large positive subgroup in one of the
 two literal minimal parabolics. Subgroup-union containment chooses the
 parabolic; no whole-group simplicity or generation assumption is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryNormalizerParabolicCover
@@ -49,7 +54,7 @@ theorem normalizer_mem_one_simpleParabolic
       (le_of_eq fixedDiagonal_zero_eq_bot) d.property
     exact Subgroup.mem_bot.mp hb
   have he' : g = u.val * shortModelWord 0 i * v.val := by
-    simpa only [hd, mul_one] using he
+    simpa only [hd, mul_one] using! he
   have hw : shortModelWord 0 i ∈ N := by
     have hc : u.val⁻¹ * g * v.val⁻¹ = shortModelWord 0 i := by
       rw [he']

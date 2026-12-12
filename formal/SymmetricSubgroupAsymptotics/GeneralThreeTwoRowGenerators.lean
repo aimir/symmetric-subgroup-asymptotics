@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.GeneralThreeTwoActualSubgroupCoverage
-import SymmetricSubgroupAsymptotics.GeneralThreeTwoMatrixRows
+module
+
+public import SymmetricSubgroupAsymptotics.GeneralThreeTwoActualSubgroupCoverage
+public import SymmetricSubgroupAsymptotics.GeneralThreeTwoMatrixRows
+
+@[expose] public section
 
 /-! Explicit matrix generators for each exact actual subgroup row. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.GeneralThreeTwoRowGenerators

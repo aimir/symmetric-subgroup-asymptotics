@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOppositeProjection
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRootAxisPairing
-import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalClosure
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOppositeProjection
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRootAxisPairing
+public import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalClosure
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+
+@[expose] public section
 
 /-! Every literal unitary isotropic subspace is the intersection of its
 maximal isotropic extensions. A separating functional is represented by
@@ -9,6 +13,7 @@ an actual opposite-half singular vector, then the checked normalization
 words transport the separation to an arbitrary subspace. All ranks and
 characteristics are retained; no polar-space classification is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
@@ -75,7 +80,7 @@ theorem unitary_isotropic_separated_by_maximal (q : CFSG.PrimePower) (r : ℕ)
       intro z hz
       have hez : e.symm z ∈ N := by
         change e (e.symm z) ∈ M
-        simpa only [LinearEquiv.apply_symm_apply] using hz
+        simpa only [LinearEquiv.apply_symm_apply] using! hz
       exact ⟨e.symm z, hNU hez, e.apply_symm_apply z⟩
     have heq := hM.2 (unitarySubspaceImage q r g U) (unitarySubspaceImage_pair_zero q r g U hU) hMle
     apply le_antisymm

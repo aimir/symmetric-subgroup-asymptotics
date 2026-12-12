@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourDerivedOppositeSylow
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPositiveSylow
-import SymmetricSubgroupAsymptotics.CFSGDisjointSylowProjectiveCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourDerivedOppositeSylow
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPositiveSylow
+public import SymmetricSubgroupAsymptotics.CFSGDisjointSylowProjectiveCardinality
+
+@[expose] public section
 
 /-! The actual derived positive Sylow survives faithfully in the
 literal original ReeF4 full central quotient. Disjoint opposed Sylows
 kill its central 2-kernel; no whole-U or generation claim is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveCentralQuotient

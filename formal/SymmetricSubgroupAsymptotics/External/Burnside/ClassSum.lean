@@ -1,3 +1,5 @@
+module
+
 /-
 Copyright (c) 2026 Rado Kirov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -7,9 +9,11 @@ Authors: Rado Kirov
 https://github.com/ianklatzco/odd-order-lean/tree/22f7b889b7919c0487057b928079b79baf4f2e00/
 leaneval/finite_group_isSolvable_of_card_eq_prime_pow_mul_prime_pow/Submission.
 Upstream attribution and Apache-2.0 license are retained. -/
-import SymmetricSubgroupAsymptotics.External.Burnside.ClassFunction
-import Mathlib.LinearAlgebra.Basis.Defs
-import Mathlib.LinearAlgebra.StdBasis
+public import SymmetricSubgroupAsymptotics.External.Burnside.ClassFunction
+public import Mathlib.LinearAlgebra.Basis.Defs
+public import Mathlib.LinearAlgebra.StdBasis
+
+@[expose] public section
 
 /-!
 # Class sums, the center basis, and structure constants
@@ -99,12 +103,12 @@ open scoped Classical in
 `centralOfClassFunction`) to keep coefficient-level lemmas `rfl`-adjacent. MathComp: `gring`
 class-sum basis vectors (exact name unconfirmed). -/
 def MonoidAlgebra.classSum (c : ConjClasses G) : MonoidAlgebra ℂ G :=
-  Finsupp.equivFunOnFinite.symm fun g => if g ∈ c.carrier then (1 : ℂ) else 0
+  MonoidAlgebra.ofCoeff (Finsupp.equivFunOnFinite.symm fun g => if g ∈ c.carrier then (1 : ℂ) else 0)
 
 open scoped Classical in
 @[simp]
 theorem MonoidAlgebra.classSum_apply (c : ConjClasses G) (g : G) :
-    MonoidAlgebra.classSum G c g = if g ∈ c.carrier then (1 : ℂ) else 0 :=
+    (MonoidAlgebra.classSum G c).coeff g = if g ∈ c.carrier then (1 : ℂ) else 0 :=
   rfl
 
 open scoped Classical in
@@ -113,7 +117,13 @@ as a sum over the Finset `{x | x ∈ c.carrier}` of `G`. -/
 theorem MonoidAlgebra.classSum_eq_sum_single (c : ConjClasses G) :
     MonoidAlgebra.classSum G c
       = ∑ x ∈ Finset.univ.filter (· ∈ c.carrier), MonoidAlgebra.single x (1 : ℂ) := by
-  rw [← Finsupp.univ_sum_single (MonoidAlgebra.classSum G c), Finset.sum_filter]
+  have h := congrArg (fun x : G →₀ ℂ => MonoidAlgebra.ofCoeff x)
+    (Finsupp.univ_sum_single (MonoidAlgebra.classSum G c).coeff)
+  have heq : MonoidAlgebra.classSum G c =
+      ∑ g : G, MonoidAlgebra.single g ((MonoidAlgebra.classSum G c).coeff g) := by
+    simpa only [MonoidAlgebra.ofCoeff_sum, MonoidAlgebra.ofCoeff_single,
+      MonoidAlgebra.ofCoeff_coeff] using! h.symm
+  rw [heq, Finset.sum_filter]
   refine Finset.sum_congr rfl fun g _ => ?_
   rw [MonoidAlgebra.classSum_apply]
   by_cases h : g ∈ c.carrier
@@ -264,7 +274,7 @@ theorem MonoidAlgebra.classSum_mul (c d : ConjClasses G) :
     intro p; simp [hs]
   rw [MonoidAlgebra.mul_apply_antidiagonal (MonoidAlgebra.classSum G c)
     (MonoidAlgebra.classSum G d) z s hmem]
-  have hterm : ∀ p : G × G, MonoidAlgebra.classSum G c p.1 * MonoidAlgebra.classSum G d p.2
+  have hterm : ∀ p : G × G, (MonoidAlgebra.classSum G c).coeff p.1 * (MonoidAlgebra.classSum G d).coeff p.2
       = if p.1 ∈ c.carrier ∧ p.2 ∈ d.carrier then (1 : ℂ) else 0 := by
     intro p
     rw [MonoidAlgebra.classSum_apply, MonoidAlgebra.classSum_apply]
@@ -285,23 +295,22 @@ theorem MonoidAlgebra.classSum_mul (c d : ConjClasses G) :
   rw [hcardL]
   -- the RHS: only the class of `z` contributes to the sum over `e`
   have hRHS : (∑ e : ConjClasses G,
-      MonoidAlgebra.classMulCoeff G c d e • MonoidAlgebra.classSum G e) z
+      MonoidAlgebra.classMulCoeff G c d e • MonoidAlgebra.classSum G e).coeff z
       = (MonoidAlgebra.classMulCoeff G c d (ConjClasses.mk z) : ℂ) := by
     have hterm2 : ∀ e : ConjClasses G,
-        (MonoidAlgebra.classMulCoeff G c d e • MonoidAlgebra.classSum G e) z
+        (MonoidAlgebra.classMulCoeff G c d e • MonoidAlgebra.classSum G e).coeff z
           = if e = ConjClasses.mk z then (MonoidAlgebra.classMulCoeff G c d e : ℂ) else 0 := by
       intro e
-      rw [MonoidAlgebra.smul_apply, MonoidAlgebra.classSum_apply, nsmul_eq_mul]
+      rw [MonoidAlgebra.coeff_smul_apply, MonoidAlgebra.classSum_apply, nsmul_eq_mul]
       by_cases h : z ∈ e.carrier
       · rw [if_pos h, mul_one, if_pos (ConjClasses.mem_carrier_iff_mk_eq.mp h).symm]
       · rw [if_neg h, mul_zero,
           if_neg fun heq : e = ConjClasses.mk z => h (heq ▸ ConjClasses.mem_carrier_mk)]
     have hsum_apply : (∑ e : ConjClasses G,
-        MonoidAlgebra.classMulCoeff G c d e • MonoidAlgebra.classSum G e) z
+        MonoidAlgebra.classMulCoeff G c d e • MonoidAlgebra.classSum G e).coeff z
         = ∑ e : ConjClasses G,
-            (MonoidAlgebra.classMulCoeff G c d e • MonoidAlgebra.classSum G e) z :=
-      map_sum (Finsupp.applyAddHom z)
-        (fun e => MonoidAlgebra.classMulCoeff G c d e • MonoidAlgebra.classSum G e) Finset.univ
+            (MonoidAlgebra.classMulCoeff G c d e • MonoidAlgebra.classSum G e).coeff z :=
+      by simp only [MonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply]
     rw [hsum_apply, Finset.sum_congr rfl fun e _ => hterm2 e,
       Finset.sum_ite_eq' Finset.univ (ConjClasses.mk z)
         fun e => (MonoidAlgebra.classMulCoeff G c d e : ℂ)]

@@ -6,6 +6,7 @@ import Mathlib.GroupTheory.Index
 normalizer with its original normal-subgroup index. Actual subgroup and
 quotient maps are retained; no splitting or group-order table is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.NormalSubgroupSylowNormalizerIndex
 
@@ -48,7 +49,7 @@ theorem index_eq_of_sup_eq_top {G : Type} [Group G] [Finite G]
       Nat.card_congr e.toEquiv] at hh
     exact hh
   have hS : Nat.card S*Nat.card (G ⧸ S)=Nat.card G := by
-    simpa only [Subgroup.index_eq_card] using S.card_mul_index
+    simpa only [Subgroup.index_eq_card] using! S.card_mul_index
   apply Nat.eq_of_mul_eq_mul_left (show 0 < Nat.card N from Nat.card_pos)
   calc
     Nat.card N*N.index=Nat.card G := N.card_mul_index

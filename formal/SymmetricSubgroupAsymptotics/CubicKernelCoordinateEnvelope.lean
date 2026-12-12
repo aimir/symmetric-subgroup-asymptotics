@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CubicKernelNonzeroHead
-import SymmetricSubgroupAsymptotics.CubicZeroScalarKernelEnvelope
-import SymmetricSubgroupAsymptotics.ScalarFourDoubleHeadB6Envelope
-import SymmetricSubgroupAsymptotics.OriginalKernelQuotientChart
+module
+
+public import SymmetricSubgroupAsymptotics.CubicKernelNonzeroHead
+public import SymmetricSubgroupAsymptotics.CubicZeroScalarKernelEnvelope
+public import SymmetricSubgroupAsymptotics.ScalarFourDoubleHeadB6Envelope
+public import SymmetricSubgroupAsymptotics.OriginalKernelQuotientChart
+
+@[expose] public section
 
 /-! Actual cubic kernel coordinates yield the B6 envelope in both cases:
 a surviving scalar coordinate uses the joint trace count; no scalar
 coordinate leaves an actual central binary kernel and the KP cube-map route. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -25,7 +30,7 @@ theorem inverseChart_conjugate (q : Q) (p : top.ker) :
   rw [MulEquiv.apply_symm_apply]
   apply Subtype.ext
   change q*(p : Q)*q⁻¹ = _
-  simpa only [ofAdd_toAdd,MulEquiv.apply_symm_apply] using
+  simpa only [ofAdd_toAdd,MulEquiv.apply_symm_apply] using!
     (E.conjugate q (Multiplicative.toAdd (E.equiv.symm p))).symm
 
 include A E in

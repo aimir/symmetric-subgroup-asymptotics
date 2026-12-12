@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.OriginalNonaffineThirtyTwoOrdinaryStep
-import SymmetricSubgroupAsymptotics.OriginalNonaffinePairFamiliesAllDegreeOrdinaryStep
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalNonaffineThirtyTwoOrdinaryStep
+public import SymmetricSubgroupAsymptotics.OriginalNonaffinePairFamiliesAllDegreeOrdinaryStep
+
+@[expose] public section
 
 /-! Whole original nonaffine imprimitive ordinary reduction. Every local
 size>=32 is handled by actual strict-coset induction, and the proved pair
@@ -7,6 +11,7 @@ families are handled at every smaller local size. The residual is an
 explicit SAME-factor model witness, not a hidden generator callback.
 This theorem does not discharge the global coarse permutation input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalNonaffineOrdinarySmallLocalFrontier
 open PrimitiveSocleRawStructure TraceyStrictlySmallerTransitiveActions

@@ -1,15 +1,20 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineOrdinaryGeneratorRank
-import SymmetricSubgroupAsymptotics.PrimitiveAffineComplementGLDivisibility
-import SymmetricSubgroupAsymptotics.PrimitiveAffineLinearOrderDivisor
-import SymmetricSubgroupAsymptotics.FiniteGroupPrimeMultiplicityGenerators
-import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
-import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineOrdinaryGeneratorRank
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineComplementGLDivisibility
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineLinearOrderDivisor
+public import SymmetricSubgroupAsymptotics.FiniteGroupPrimeMultiplicityGenerators
+public import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+public import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
+
+@[expose] public section
 
 /-! A finite arithmetic certificate for actual primitive-affine ordinary
 generators. The only group estimate uses the original complement's faithful
 linear representation. The selected ternary plane is a checked pilot,
 not a primitive-group census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -32,7 +37,7 @@ theorem genRank_le_linearBudget
   have hdvd := P.complement_card_dvd_GL_order hprimitive C x
   have hGL : Nat.card (Matrix.GeneralLinearGroup (Fin C.d) (ZMod P.p)) =
       fullLinearOrder P.p C.d := by
-    simpa only [fullLinearOrder, Fintype.card_eq_nat_card, Nat.card_zmod] using
+    simpa only [fullLinearOrder, Fintype.card_eq_nat_card, Nat.card_zmod] using!
       (Matrix.card_GL_field (𝔽 := ZMod P.p) C.d)
   have hne : fullLinearOrder P.p C.d ≠ 0 := by rw [← hGL]; exact Nat.card_pos.ne'
   have hc := FiniteGroupPrimeMultiplicityGenerators.cardFactors_mono_of_dvd
@@ -52,7 +57,7 @@ theorem genRank_le_ceiling_of_arithmetic
   letI : Finite C.V := Finite.of_injective
     (fun v : C.V => C.equiv.symm (Multiplicative.ofAdd v)) C.equiv.symm.injective
   have hn : Nat.card X = P.p ^ C.d := by
-    simpa only [PrimitiveAffineProfile.ElementaryChart.d] using
+    simpa only [PrimitiveAffineProfile.ElementaryChart.d] using!
       P.degree_eq_prime_pow_finrank C.equiv x
   have h := IntegerLogSquareRootCeilingCertificate.le_ceil_of_square
     (P.p ^ C.d) D u (linearBudget P.p C.d)

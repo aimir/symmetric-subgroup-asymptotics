@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalSignedForm
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperIsometry
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalSignedForm
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperIsometry
+
+@[expose] public section
 
 /-! Exact natural-coordinate binding of the three-block radical form.
 The ORIGINAL signedReversalUnit in rank s+2 splits as a hyperbolic pair
@@ -26,9 +30,14 @@ def splitEquiv (s : ℕ) : Index (Fin (s + 1)) ≃ Fin (s + 3) where
     rintro (u | (i | u))
     · cases u
       simp [splitIndex]
-    · have h0 : i.val + 1 ≠ 0 := by omega
-      have hl : i.val + 1 ≠ s + 2 := by have hi := i.isLt; omega
-      simp only [splitIndex, dif_neg h0, dif_neg hl]
+    · have hi := i.isLt
+      have hz : i.val+1≠0 := by omega
+      have hl : i.val+1≠s+2 := by omega
+      change (if hzero : i.val+1=0 then (Sum.inl () : Index (Fin (s+1)))
+        else if hlast : i.val+1=s+2 then Sum.inr (Sum.inr ())
+        else Sum.inr (Sum.inl (⟨i.val+1-1, by omega⟩ : Fin (s+1)))) =
+          Sum.inr (Sum.inl i)
+      rw [dif_neg hz,dif_neg hl]
       apply congrArg Sum.inr
       apply congrArg Sum.inl
       apply Fin.ext

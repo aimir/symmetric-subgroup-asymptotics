@@ -9,6 +9,9 @@ composition catalogue. Small complements retain their actual order and
 solvability; the two large alternatives retain actual matrix-image isomorphisms.
 The nine literal soluble row isomorphisms are not asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -18,7 +21,7 @@ open StandardThreeDimensionalLinearGroups
 
 inductive AffineTwentySevenComplementAlternative
     (L : Type) [Group L] [Finite L] : Type
-  | small (order_le : Nat.card L ≤ 78) (soluble : IsSolvable L)
+  | small (order_le : Nat.card L ≤ 78) (soluble : Group.IsSolvable L)
   | special (equiv : L ≃* SpecialThree 3)
   | general (equiv : L ≃* GeneralThree 3)
 
@@ -65,7 +68,7 @@ theorem primitiveAffineTwentySeven_soluble_complement_card_le
     (catalogue : PublishedPrimitiveCompositionCatalogueCorrespondence)
     (P : PrimitiveAffineProfile G (Fin 27))
     (hprimitive : MulAction.IsPreprimitive G (Fin 27)) (x : Fin 27)
-    (hsoluble : IsSolvable (P.complement x)) : Nat.card (P.complement x) ≤ 78 := by
+    (hsoluble : Group.IsSolvable (P.complement x)) : Nat.card (P.complement x) ≤ 78 := by
   letI := hsoluble
   cases affineTwentySevenComplementAlternative catalogue P hprimitive x with
   | small h _ => exact h
@@ -81,7 +84,7 @@ theorem primitiveAffineTwentySeven_nonsoluble_abelianLength_le_one
     (P : PrimitiveAffineProfile G (Fin 27))
     (hprimitive : MulAction.IsPreprimitive G (Fin 27)) (x : Fin 27)
     (T : FixedTargetCompositionTrace (P.complement x))
-    (hnonsoluble : ¬ IsSolvable (P.complement x)) : T.envelope.abelianLength ≤ 1 := by
+    (hnonsoluble : ¬ Group.IsSolvable (P.complement x)) : T.envelope.abelianLength ≤ 1 := by
   cases affineTwentySevenComplementAlternative catalogue P hprimitive x with
   | small _ hs => exact (hnonsoluble hs).elim
   | special e =>

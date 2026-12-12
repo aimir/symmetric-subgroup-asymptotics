@@ -10,6 +10,7 @@ this conditional reduction neither proves that callback nor adds a new
 T1 assumption. Both one- and multiple-factor local socles are handled by
 the shared installer. No global ordinary bound is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.OriginalNonaffineYAndTitsSmallBlockOrdinaryStep

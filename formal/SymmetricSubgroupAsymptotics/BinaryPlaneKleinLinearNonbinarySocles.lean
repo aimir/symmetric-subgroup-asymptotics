@@ -9,6 +9,8 @@ coordinates construct the ternary kernel chart internally. The binary
 quotients are not bounded here and belong to the retained comparator. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -60,7 +62,7 @@ theorem ambient_injective (B : Subgroup Signs) : Function.Injective (ambient B) 
     funext i
     exact congrArg Prod.fst (hp i)
   · apply inv_injective
-    simpa only [mul_one] using congrArg Prod.snd (hp 1)
+    simpa only [mul_one] using! congrArg Prod.snd (hp 1)
 
 variable (C : Subgroup (W (R := R) (I := R)))
 

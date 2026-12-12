@@ -8,6 +8,7 @@ including both independent local factors. Capacity three is exact for
 row235 and an alternate capacity for row201. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleWeylColumnPilot
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientOppositionLabels
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleWeylColumnPilot
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientOppositionLabels
+
+@[expose] public section
 
 /-! Exact identification of the selected computational 26 labels with
 the proved norm-image basis, including the actual negative-label action.
 This is finite label arithmetic, independent of any matrix-word claim. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleWeylBasisLabels
 open CFSGFFourE6MiddleWeylColumnPilot CFSGFFourE6NormPairRepresentatives

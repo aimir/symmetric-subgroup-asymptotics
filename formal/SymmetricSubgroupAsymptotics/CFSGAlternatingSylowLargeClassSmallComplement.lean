@@ -8,6 +8,9 @@ a normalizer transposition class with at most one outside point. Restriction
 is faithful and normal in the full class symmetric group; normal two-group
 triviality contradicts the actual nontrivial Sylow order. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical Pointwise
 
@@ -18,7 +21,7 @@ open CFSGNormalTwoGroupSmallComplement
 theorem alternating_card_even {X : Type*} [Fintype X] [DecidableEq X]
     (hsize : 4 ≤ Nat.card X) : 2 ∣ Nat.card (alternatingGroup X) := by
   have hc : 1 < Fintype.card X := by
-    simpa only [Nat.card_eq_fintype_card] using (show 1 < Nat.card X by omega)
+    simpa only [Nat.card_eq_fintype_card] using! (show 1 < Nat.card X by omega)
   letI : Nontrivial X := Fintype.one_lt_card_iff_nontrivial.mp hc
   have hd : 4 ∣ Nat.factorial (Nat.card X) :=
     (show 4 ∣ Nat.factorial 4 by decide).trans (Nat.factorial_dvd_factorial hsize)

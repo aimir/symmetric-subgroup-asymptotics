@@ -10,6 +10,7 @@ the normalizer of its regular Sylow-three subgroup of order nine. The
 normalizer order divides432, whereas the putative quotient forces81 to
 divide it. No primitive or simple-group correspondence is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics
@@ -25,16 +26,16 @@ theorem ninePoint_normal_transitive_quotient_card_ne_nine
     have h := Subgroup.card_dvd_of_injective (MulAction.toPermHom G (Fin 9))
       (show Function.Injective (MulAction.toPermHom G (Fin 9)) from
         MulAction.toPerm_injective)
-    simpa only [Nat.card_perm,Nat.card_fin] using h
+    simpa only [Nat.card_perm,Nat.card_fin] using! h
   have hmS : Nat.card S * 9 = Nat.card G := by
-    simpa only [Subgroup.index_eq_card,hquot] using S.card_mul_index
+    simpa only [Subgroup.index_eq_card,hquot] using! S.card_mul_index
   have hSdvd : Nat.card S ∣ 40320 := by
     obtain ⟨k,hk⟩ := hGdvd
     refine ⟨k,?_⟩
     have hh := congrArg (fun n : ℕ => n*k) hmS
     nlinarith
   have hnine : 9 ∣ Nat.card S := by
-    simpa only [Nat.card_fin] using degree_dvd_card_of_transitive_normal (X := Fin 9) S
+    simpa only [Nat.card_fin] using! degree_dvd_card_of_transitive_normal (X := Fin 9) S
   have hval : (Nat.card S).factorization 3 = 2 := by
     have hhi := (Nat.factorization_le_iff_dvd Nat.card_pos.ne'
       (by decide : 40320 ≠ 0)).mpr hSdvd 3
@@ -59,7 +60,7 @@ theorem ninePoint_normal_transitive_quotient_card_ne_nine
     obtain ⟨p,hp⟩ := MulAction.exists_smul_eq P x y
     exact ⟨⟨(p.1 : G),⟨p.1,p.2,rfl⟩⟩,hp⟩⟩
   have hcomm : IsMulCommutative H := IsMulCommutative.of_comm
-    (IsPGroup.commutative_of_card_eq_prime_sq (p := 3) (by simpa using hH))
+    (IsPGroup.commutative_of_card_eq_prime_sq (p := 3) (by simpa using! hH))
   let N := Subgroup.normalizer (H : Set G)
   have hNdvd : Nat.card N ∣ 432 := by
     have hn := normalizer_card_dvd_degree_mul_aut_of_abelian_transitive (X := Fin 9) H hcomm

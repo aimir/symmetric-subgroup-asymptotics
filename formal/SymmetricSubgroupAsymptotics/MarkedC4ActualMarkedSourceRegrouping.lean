@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualGlobalMarkGeneratorRank
 source geometry. The independent physical tail remains the P-side. All
 groups below are actual images of the same original marked subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualMarkedSourceRegrouping

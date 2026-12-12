@@ -8,6 +8,7 @@ subgroup with its conjugates. The original short-cell cover reduces each
 intersection cardinality to the already proved exact short intersection.
 The same Borel coordinates give the exact normalizer/Sylow relative index. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourConjugatePositiveIndices
@@ -73,7 +74,7 @@ theorem field_dvd_proper_intersection_index (m : ℕ) (g : originalModelFixed m)
   have hw : inversionWeight i≠0 := by
     intro he
     have h1 : (positiveIntersection m g).relIndex (fixedPositive m)=1 := by
-      simpa only [he,pow_zero] using hi
+      simpa only [he,pow_zero] using! hi
     have hUI : fixedPositive m≤positiveIntersection m g :=
       (Subgroup.relIndex_eq_one (H:=positiveIntersection m g) (K:=fixedPositive m)).mp h1
     exact hproper (le_antisymm inf_le_left hUI)

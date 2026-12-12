@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.ProductQuartetNonzeroOddQuotientSocles
 /-! Complete source in the actual nonzero odd-local-kernel quartet branch.
 The top socle, natural module and binary target bounds are all constructed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.WidthThirtyTwoQuartetNonzeroSource
 open Non2UnipotentPrefixFiniteMenu

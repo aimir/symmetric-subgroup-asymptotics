@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2HighestRootUnits
-import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryMatrices
-import Mathlib.Tactic.FieldSimp
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2HighestRootUnits
+public import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryMatrices
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-! Actual determinant-one natural diagonal words for rank-two twisted A.
 Two adjacent four-root words give diag(z,σz/z,(σz)^-1), with no assumed

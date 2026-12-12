@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryS16UnrecordedC2V4ImageRecovery
-import SymmetricSubgroupAsymptotics.BinaryS16UnrecordedD8E8ImageRecovery
-import SymmetricSubgroupAsymptotics.BinaryS16UnrecordedCyclicFourImageRecovery
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16UnrecordedC2V4ImageRecovery
+public import SymmetricSubgroupAsymptotics.BinaryS16UnrecordedD8E8ImageRecovery
+public import SymmetricSubgroupAsymptotics.BinaryS16UnrecordedCyclicFourImageRecovery
+
+@[expose] public section
 
 /-!
 # Complete action recovery on every unrecorded S16 source orbit
@@ -13,6 +17,7 @@ the unconditional unrecorded result below.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -41,7 +46,7 @@ theorem unrecorded_sourceOrbitImage_is_targetOrbitImage
     (hunrecorded : recordAt (subgroup C A) (residualSector C A) o = none) :
     ∃ p : OrbitProfileFromOrbits.Orbit (targetSubgroup C A),
       ∃ hp : p.orbit = o.orbit,
-        relabelSubgroup (Equiv.setCongr hp)
+        relabelSubgroup (Set.equivOfEq hp)
             (OrbitProfileFromOrbits.orbitImage (targetSubgroup C A) p) =
           OrbitProfileFromOrbits.orbitImage (subgroup C A) o := by
   generalize hp : profile (subgroup C A) (residualSector C A) o = P at hunrecorded

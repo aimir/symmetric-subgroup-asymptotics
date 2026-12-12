@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoCentralExtensionLayers
-import SymmetricSubgroupAsymptotics.CentralExtensionLayerOrbitIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoCentralExtensionLayers
+public import SymmetricSubgroupAsymptotics.CentralExtensionLayerOrbitIndex
+
+@[expose] public section
 
 /-! Actual torus orbit sizes on both characteristic layers, including
 the gcd(3,q+1) loss on the vector layer. All finite quadratic fields and
 both characteristics are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -20,7 +25,7 @@ theorem rankTwoFirstWeight_kernel_pow_norm (q : CFSG.PrimePower)
   have hw : (z : q.Extension 2) ^ 2 / definingFieldAutomorphism q 2 z = 1 := by
     have he := congrArg (fun u : (q.Extension 2)ˣ => (u : q.Extension 2)) hz
     simpa only [rankTwoFirstWeightHom_val, CFSGTwistedA2DiagonalTorus.firstWeight,
-      Units.val_one] using he
+      Units.val_one] using! he
   have hs : definingFieldAutomorphism q 2 (z : q.Extension 2) = (z : q.Extension 2) ^ 2 :=
     ((div_eq_one_iff_eq ((map_ne_zero _).mpr (Units.ne_zero z))).mp hw).symm
   apply Units.ext

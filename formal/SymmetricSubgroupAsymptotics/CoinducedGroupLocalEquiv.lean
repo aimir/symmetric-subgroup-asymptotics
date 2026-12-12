@@ -30,7 +30,7 @@ theorem intertwiner_surjective :
     rw [ht]
     have he := Representation.IntertwiningMap.isIntertwining _ _
       eV.symm.toIntertwiningMap h (t.1 (eG g))
-    simpa only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom] using he⟩
+    simpa only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom] using! he⟩
   refine ⟨s, ?_⟩
   apply Subtype.ext
   funext q

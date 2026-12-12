@@ -5,6 +5,7 @@ import Mathlib.GroupTheory.SemidirectProduct
 semidirect-product map into the SAME elementary/projective group. It
 need not be injective; actual central survival is retained separately. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

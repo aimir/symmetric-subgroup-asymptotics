@@ -7,6 +7,7 @@ normal-generator bound and frame estimate is proved. The ambient normal
 subgroup and the given stabilizer epimorphism are unchanged. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.OriginalMinimalBlock

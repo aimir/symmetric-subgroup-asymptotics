@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6SignedOriginalProjection
-import SymmetricSubgroupAsymptotics.CFSGE6GeckSignedSimpleParameters
-import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveRootUnits
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NegativeRootUnits
-import Mathlib.Algebra.Group.Subgroup.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6SignedOriginalProjection
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckSignedSimpleParameters
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveRootUnits
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NegativeRootUnits
+public import Mathlib.Algebra.Group.Subgroup.Finite
+
+@[expose] public section
 
 /-! All eight actual signed simple-root parameter charts in the ORIGINAL
 F4 model. Every chart has |K| elements. In particular no root-length
@@ -44,7 +48,7 @@ theorem foldedFixedHom_injective (K : Type) [Field K] (neg : Bool) (i : Fin 4) :
     Function.Injective (foldedFixedHom K neg i) := by
   intro a b he
   have hh := congrArg (fun z : signedFixed K (RingEquiv.refl K) neg=>z.val) he
-  dsimp only at hh
+  dsimp (config := { failIfUnchanged := false }) only at hh
   rw [foldedFixedHom_val_as_raw,foldedFixedHom_val_as_raw] at hh
   fin_cases i
   · exact rawPaired_injective K (RingEquiv.refl K) neg 0 hh

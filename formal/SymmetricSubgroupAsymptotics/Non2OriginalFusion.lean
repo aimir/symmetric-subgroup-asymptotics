@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2SectionCapacity
-import SymmetricSubgroupAsymptotics.OriginalCentralCutFusion
+module
+
+public import SymmetricSubgroupAsymptotics.Non2SectionCapacity
+public import SymmetricSubgroupAsymptotics.OriginalCentralCutFusion
+
+@[expose] public section
 
 /-!
 # Counting-ready original-weight nonbinary fusion
@@ -12,6 +16,7 @@ applications.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical MonoidAlgebra
 

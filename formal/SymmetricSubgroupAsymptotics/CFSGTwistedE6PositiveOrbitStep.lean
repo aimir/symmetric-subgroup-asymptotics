@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6DiagramRootOrthogonality
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6RelativeWeylOrbits
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOrthogonalPositiveStep
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6DiagramRootOrthogonality
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6RelativeWeylOrbits
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOrthogonalPositiveStep
+
+@[expose] public section
 
 /-! A genuine height-decreasing relative reflection step for every
 nonsimple positive E6 root. The positive norm of k+sigma(k) selects an
@@ -93,16 +97,20 @@ theorem orbit_word_height (a : Fin 4) (k : Roots CartanMatrix.E₆) :
     height (rootAction (orbitWord a) k).val=height k.val-orbitPairing k a := by
   fin_cases a
   · change height (rootAction [0,5] k).val=height k.val-(simplePairing k 0+(simplePairing k 5+0))
-    simpa only [add_zero] using orthogonal_pair_height CartanMatrix.E₆ CartanMatrix.E₆_diag
+    simp only [add_zero]
+    exact orthogonal_pair_height CartanMatrix.E₆ CartanMatrix.E₆_diag
       CartanMatrix.E₆_transpose E6_positive_definite CartanMatrix.E₆_off_diag_nonpos 0 5 (by decide) k
   · change height (rootAction [2,4] k).val=height k.val-(simplePairing k 2+(simplePairing k 4+0))
-    simpa only [add_zero] using orthogonal_pair_height CartanMatrix.E₆ CartanMatrix.E₆_diag
+    simp only [add_zero]
+    exact orthogonal_pair_height CartanMatrix.E₆ CartanMatrix.E₆_diag
       CartanMatrix.E₆_transpose E6_positive_definite CartanMatrix.E₆_off_diag_nonpos 2 4 (by decide) k
   · change height ((E6Pairing.reflectionPerm (E6Index 3)) k).val=height k.val-(simplePairing k 3+0)
-    simpa only [add_zero] using simple_reflection_height CartanMatrix.E₆ CartanMatrix.E₆_diag
+    simp only [add_zero]
+    exact simple_reflection_height CartanMatrix.E₆ CartanMatrix.E₆_diag
       CartanMatrix.E₆_transpose E6_positive_definite CartanMatrix.E₆_off_diag_nonpos 3 k
   · change height ((E6Pairing.reflectionPerm (E6Index 1)) k).val=height k.val-(simplePairing k 1+0)
-    simpa only [add_zero] using simple_reflection_height CartanMatrix.E₆ CartanMatrix.E₆_diag
+    simp only [add_zero]
+    exact simple_reflection_height CartanMatrix.E₆ CartanMatrix.E₆_diag
       CartanMatrix.E₆_transpose E6_positive_definite CartanMatrix.E₆_off_diag_nonpos 1 k
 
 theorem orbit_word_nonnegative (a : Fin 4) (k : Roots CartanMatrix.E₆)

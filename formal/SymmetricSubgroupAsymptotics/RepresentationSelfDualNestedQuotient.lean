@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.RepresentationGeneratorExtension
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+
+public import SymmetricSubgroupAsymptotics.RepresentationGeneratorExtension
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+
+@[expose] public section
 
 /-!
 # Duality for nested quotients in a self-dual representation

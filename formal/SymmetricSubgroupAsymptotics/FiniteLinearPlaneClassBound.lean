@@ -10,6 +10,7 @@ at most ten classes. Its literal action on the four projective points
 has a scalar kernel of cardinal at most two and a faithful four-point
 image. No exceptional PGL isomorphism or group catalogue is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical LinearAlgebra.Projectivization
 namespace SymmetricSubgroupAsymptotics.FiniteLinearPlaneClassBound
@@ -86,6 +87,6 @@ theorem class_card_le_ten [Finite V] [Finite H] (hV : Nat.card V = 9)
     (Nat.card_le_card_of_surjective (ConjClasses.map a.symm.toMonoidHom)
       (ConjClasses.map_surjective a.symm.surjective)).trans
         (FourPointPermutationClassBound.subgroup_class_card_le_five _)
-  exact hs.trans (by simpa only [show 2*5=10 by decide] using Nat.mul_le_mul hk hi)
+  exact hs.trans (by simpa only [show 2*5=10 by decide] using! Nat.mul_le_mul hk hi)
 
 end SymmetricSubgroupAsymptotics.FiniteLinearPlaneClassBound

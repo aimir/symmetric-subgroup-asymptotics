@@ -7,6 +7,8 @@ restriction are invariant under both supplement factors, hence under the
 whole actual group. This applies to each factor of an actual direct product. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra
 
@@ -37,7 +39,7 @@ theorem restriction_isotypic_of_centralizer_supplement
         have he : c * (h : G) = (h : G) * c :=
           ((Subgroup.mem_centralizer_iff.mp hc) h h.property).symm
         have hh := congrArg (fun a : G => rho a x) he
-        simpa only [map_mul, Module.End.mul_apply] using hh)
+        simpa only [map_mul, Module.End.mul_apply] using! hh)
     let F : Module.End k[H] tau.asModule :=
       Representation.IntertwiningMap.equivLinearMapAsModule tau tau f
     have hh := hm F hv

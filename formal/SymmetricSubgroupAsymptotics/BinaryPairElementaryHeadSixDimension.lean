@@ -6,6 +6,8 @@ axis of an elementary sixteen-point top. No pure polynomial template is
 substituted for the original axis. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 open BinaryBooleanFourPolynomialCoordinates

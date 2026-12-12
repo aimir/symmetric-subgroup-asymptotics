@@ -11,6 +11,9 @@ high reasoning).
 -/
 import Mathlib.Algebra.Group.Subgroup.Finite
 import SymmetricSubgroupAsymptotics.External.CFSG.Certificates.Mathieu23.Permutations
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 
 /-!
 # The generated subgroup

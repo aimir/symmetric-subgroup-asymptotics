@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.BinaryAffineDominantPrimeRemainderNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryAffineDominantPrimeRemainderNumerics
+
+@[expose] public section
 
 /-! Three uniform exponential margins for the complementary-divisor
 interval [16,M]. These are polynomial inductions in the affine dimension,
 not tables of actions, dimensions, exponents or fitted scalar premises. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryAffineComplementaryLargeIntervalMargins
 

@@ -6,6 +6,9 @@ radical subspaces have at most ONE nontrivial cubic slot. The constant
 annihilation needed by the rank factorization is proved from the actual
 V4 operators; it is not an extra head-capacity premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryTwistedQuartetCoinvariantRadicalHead
 open BinaryTwistedQuartetPolynomial (Bit Plane cubic)

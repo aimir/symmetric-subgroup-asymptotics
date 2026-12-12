@@ -15,6 +15,7 @@ is a global smaller action: it is NOT asserted to be a subquotient of the
 original input group. No new finite-model generator hypothesis is used,
 and the sporadic disjunction is not an unconditional eight-point bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.EightPointHalfDegreeFiniteModelReduction
@@ -45,7 +46,7 @@ private theorem half_degree_of_imprimitive_small (n : ℕ) (hn : 4 ≤ n) (hsmal
     2*MarkedC4.genRank J ≤ n := by
   letI : MulAction.IsPretransitive J (Fin n) := ht
   letI : Nontrivial (Fin n) := Finite.one_lt_card_iff_nontrivial.mp
-    (by simpa only [Nat.card_fin] using (show 1 < n by omega))
+    (by simpa only [Nat.card_fin] using! (show 1 < n by omega))
   let x : Fin n := ⟨0,by omega⟩
   obtain ⟨block⟩ := originalMinimalBlock_nonempty (A := J) x hp
   letI : Fintype block.Points := Fintype.ofFinite _
@@ -100,7 +101,7 @@ theorem exists_minimal_primitive_sporadic_counterexample
     obtain ⟨S,hcard,hgen⟩ := MarkedC4.genRank_spec (G := L)
     exact ⟨S,hgen,by rw [hcard]; exact hmin k hk L hL⟩
   have hb : SmallerActionBound (Nat.card (Fin m)) := by
-    simpa only [Nat.card_fin] using smallerActionBound_of_subgroup_generators m hbelow
+    simpa only [Nat.card_fin] using! smallerActionBound_of_subgroup_generators m hbelow
   have ht : MulAction.IsPretransitive K (Fin m) := by
     by_contra hh
     have hhalf := IntransitiveOrdinaryGeneratorInduction.half_degree_of_intransitive hh hb
@@ -120,7 +121,7 @@ theorem exists_minimal_primitive_sporadic_counterexample
   · cases j <;> try exact hj.elim
     case tits =>
       exact (PrimitiveSocleEightPointTitsExclusion.not_tits_of_degree_le_eight D
-        (by simpa only [Nat.card_fin] using hm8) e).elim
+        (by simpa only [Nat.card_fin] using! hm8) e).elim
     case sporadic s =>
       exact ⟨⟨m,hm4,hmn,K,ht,hp,hKbad,hmin,D,s,e⟩⟩
 

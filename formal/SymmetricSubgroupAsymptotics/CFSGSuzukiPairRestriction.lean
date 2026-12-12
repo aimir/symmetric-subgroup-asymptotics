@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiFixedRootKernel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiFixedRootKernel
+
+@[expose] public section
 
 /-! The subgroup of original-model automorphisms preserving both actual
 opposite unipotent groups restricts faithfully to the original U. All
 subtype transports retain the same original matrices. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBElementaryGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBElementaryGroup
+
+@[expose] public section
 
 /-! Literal quadratic B root elements, with additive parameters and
 their original defining-family coverage in the actual natural subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationElements

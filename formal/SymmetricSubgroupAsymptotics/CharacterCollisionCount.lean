@@ -1,9 +1,13 @@
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Data.Fintype.Sum
-import Mathlib.SetTheory.Cardinal.Finite
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-!
 # Distinct labels and actual duplicate pairs
@@ -16,6 +20,7 @@ distinctness of the remaining labels is assumed.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite

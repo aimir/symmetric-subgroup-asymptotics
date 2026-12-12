@@ -9,6 +9,7 @@ The literal recurrence below certifies this shared construction, and the
 polynomial/PID theorem bounds every actual invariant subspace. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped MonoidAlgebra BigOperators
 

@@ -39,7 +39,7 @@ theorem intertwining_finrank_le_four
         (Representation.trivial (ZMod 2) PrimitiveAffineDegreeTwoTwelveRow32BinaryBlocks.P (ZMod 2)))
   · rw [PrimitiveAffineDegreeTwoTwelveRow32BinaryBlocks.eq_augmentation_of_binary_head_ge_six M hhead]
     have h := PrimitiveAffineDegreeTwoTwelveRow32AugmentationGenerators.augmentation_hom_finrank_le_two_mul sigma
-    simpa only [hdim] using h
+    simpa only [hdim] using! h
   · letI : Finite W := Module.finite_of_finite (ZMod 2)
     have hfix := normal_pSubgroup_simple_representation_fixed
       sigma PrimitiveAffineDegreeTwoTwelveRow32BinaryChart.beta.ker PrimitiveAffineDegreeTwoTwelveRow32BinaryChart.binaryKernel_isPGroup

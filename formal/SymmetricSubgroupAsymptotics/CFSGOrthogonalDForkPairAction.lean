@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalFork
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalFork
+
+@[expose] public section
 
 /-! Arbitrary-parameter action of the literal orthogonal terminal pair.
 The product retains its quadratic cross term, also in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

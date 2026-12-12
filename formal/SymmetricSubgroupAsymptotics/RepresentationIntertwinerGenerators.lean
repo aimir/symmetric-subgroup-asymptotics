@@ -10,6 +10,7 @@ frame files linear in the number of generator matrices.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

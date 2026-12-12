@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSignedPermutation
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationMonomialAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationRootArrays
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSignedPermutation
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationMonomialAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationRootArrays
+
+@[expose] public section
 
 /-! Actual signed SL coordinate permutations transport D upper skew
 roots in every rank. Both paired weights are retained, with their
 square-one identity proving equality of the two required coefficients. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSignedCoordinateRoots
@@ -41,10 +46,10 @@ theorem signedPermutation_plus_conjugation (r : ℕ) (b : Fin r)
     (signedPermutationElement_coe K r b σ)
     (Sum.inl i) (Sum.inr j) (Sum.inl j) (Sum.inr i) t
     (by simpa only [Equiv.sumCongr_symm, Equiv.sumCongr_apply, Sum.map_inr, Sum.elim_inr]
-      using weight_ne_zero K b σ (σ.symm j))
+      using! weight_ne_zero K b σ (σ.symm j))
     (by simpa only [Equiv.sumCongr_symm, Equiv.sumCongr_apply, Sum.map_inr, Sum.elim_inr]
-      using weight_ne_zero K b σ (σ.symm i))
+      using! weight_ne_zero K b σ (σ.symm i))
   simpa only [plusArray, Equiv.sumCongr_symm, Equiv.sumCongr_apply, Sum.map_inl,
-    Sum.map_inr, Sum.elim_inl, Sum.elim_inr, weight_ratio] using h
+    Sum.map_inr, Sum.elim_inl, Sum.elim_inr, weight_ratio] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSignedCoordinateRoots

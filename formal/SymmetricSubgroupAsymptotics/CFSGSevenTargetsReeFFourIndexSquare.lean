@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGReeFFourIndexSquareSufficientSimpleIndex
 Four published bundles and the explicit remaining model callbacks are
 still parameters; this is not a CFSG-only endpoint. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu

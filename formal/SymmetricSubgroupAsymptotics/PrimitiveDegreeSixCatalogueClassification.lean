@@ -7,6 +7,9 @@ import Mathlib.Order.Atoms.Finite
 primitive composition catalogue. The order-60 case uses that same catalogue
 only to exclude a hypothetical primitive action of S₆ on twelve cosets. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 open Equiv Subgroup MulAction
@@ -57,7 +60,7 @@ private theorem divides_twelve (n : ℕ) (hn : n ∣ 12) :
   have hmem := Nat.mem_divisors.mpr ⟨hn, by decide⟩
   have hset : Nat.divisors 12 = {1, 2, 3, 4, 6, 12} := by decide
   rw [hset] at hmem
-  simpa only [Finset.mem_insert, Finset.mem_singleton] using hmem
+  simpa only [Finset.mem_insert, Finset.mem_singleton] using! hmem
 
 /-- Order-60 subgroups of S₆ are A₅. The catalogue dependency is explicit:
 it is applied to a new maximal-overgroup coset action, not to a certificate
@@ -119,7 +122,7 @@ def subgroupSixtyEquiv
     have hA : alternatingGroup (Fin 6) ≤ K :=
       (Equiv.Perm.alternatingGroup_le_of_normal (by simp) hnt).trans K.normalCore_le
     have hcardK : 360 ≤ Nat.card K := by
-      simpa only [card_alt_six] using Subgroup.card_le_of_le hA
+      simpa only [card_alt_six] using! Subgroup.card_le_of_le hA
     have hmul := Nat.mul_le_mul_right K.index hcardK
     rw [K.card_mul_index] at hmul
     rw [card_perm_six] at hmul

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralLineAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralLineAction
+
+@[expose] public section
 
 /-! Same-line conjugation of extreme roots, at the raw matrix level.
 The relative conjugator's actual signed-form equation is the only form

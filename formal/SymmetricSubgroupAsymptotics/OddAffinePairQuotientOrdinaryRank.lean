@@ -6,6 +6,7 @@ kernels are actual abelian kernels, so their proved ambient normal generators
 may be used for ordinary extension. No desired quotient rank or global
 permutation-generator input is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OddAffinePairQuotientOrdinaryRank
 open OddPrimePowerAffineBlockCoordinates OddPrimePowerAffineBlockPairCompression

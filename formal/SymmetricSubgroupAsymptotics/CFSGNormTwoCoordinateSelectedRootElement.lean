@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWordString
-import SymmetricSubgroupAsymptotics.CFSGUnitConjugationPolynomial
-import SymmetricSubgroupAsymptotics.CFSGUnitConjugationNilpotence
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRationalRootValues
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWordString
+public import SymmetricSubgroupAsymptotics.CFSGUnitConjugationPolynomial
+public import SymmetricSubgroupAsymptotics.CFSGUnitConjugationNilpotence
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRationalRootValues
+
+@[expose] public section
 
 /-! The selected rootWitness parametrization as an ACTUAL integral
 root word, including its rational quadratic exponential and base change.
@@ -24,7 +28,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
 local notation "D" => realizationData A hs hp b₀ s₀
-private abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
+abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
 
 def selectedRootElement (K : Type) [CommRing K] (k : Roots A) (a : K) :
     (CoordMat A hd hs hp ho K)ˣ :=

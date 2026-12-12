@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGCentralKernelPSubgroups
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCentralKernelPSubgroups
+
+@[expose] public section
 
 /-! Two disjoint Sylow p-subgroups survive the actual central quotient,
 including their mutual intersection. The central p-element argument is
 explicit; separate injectivity alone is not used to separate images. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGDisjointSylowProjectiveCardinality

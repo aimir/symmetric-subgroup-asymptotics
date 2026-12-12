@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelToolkit
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelToolkit
+
+@[expose] public section
 
 /-!
 # The literal normal menu and second derived head of natural `S₄`
@@ -14,6 +18,7 @@ All finite facts are checked by `decide` on the literal permutations.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 

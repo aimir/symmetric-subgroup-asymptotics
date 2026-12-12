@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPairedMatrixActions
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSelfRootConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPairedMatrixActions
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSelfRootConjugation
+
+@[expose] public section
 
 /-! The original fixed paired Weyl word sends its positive paired root
 at -t to its negative paired root at t, in the SAME actual matrix group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

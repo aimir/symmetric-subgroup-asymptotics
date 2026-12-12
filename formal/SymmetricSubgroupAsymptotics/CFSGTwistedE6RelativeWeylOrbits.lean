@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6WeylChamber
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOrthogonalDescent
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLatticeWord
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6WeylChamber
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOrthogonalDescent
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLatticeWord
+
+@[expose] public section
 
 /-! The four actual E6 diagram-orbit reflection words commute with the
 diagram involution. A negative orbit strictly lowers the finite root

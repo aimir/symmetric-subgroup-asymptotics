@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticRootOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalProjection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticRootOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalProjection
+
+@[expose] public section
 
 /-! Prime-field ordinary generators of the literal original simply-laced
 projective Serre model. The finite parameter set is mapped through the
@@ -8,6 +12,7 @@ unspecified isomorphism, global permutation input, or two-generation
 theorem is assumed. Simplicity is required only by the existing original
 projection construction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.SurjectiveRepresentationGeneratorTransport
 /-! Fixed-top lift counting from actual dual generators of the original kernel.
 Section values are retained, so no multiplicity of top maps is discarded. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.OriginalKernelDualFixedTopCount

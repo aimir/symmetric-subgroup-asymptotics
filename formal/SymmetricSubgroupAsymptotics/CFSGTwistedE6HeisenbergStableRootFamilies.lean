@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergRootPilot
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRootSubgroupTwist
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6WeylChamber
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergRootPilot
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRootSubgroupTwist
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6WeylChamber
+
+@[expose] public section
 
 /-! The actual twenty-one-root E6 Heisenberg configuration admits two
 commuting complementary families which are separately diagram-stable.
@@ -8,6 +12,7 @@ Only pairs 8 and 9 are reversed.  The resulting literal root-subgroup
 join is stable under every actual diagram--field matrix twist.  No
 fixed-point surjectivity or descended commutator pairing is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -18,9 +23,9 @@ open CFSGTwistedE6GeckRootSubgroupTwist CFSGTwistedE6GeckMatrixTwist
 open CFSGNormTwoCoordinateRootSubgroup
 open CFSGSerreDiagram
 
-private def first (i : Fin 10) : Fin 6 → ℤ :=
+def first (i : Fin 10) : Fin 6 → ℤ :=
   if i.val = 8 ∨ i.val = 9 then E6.y i else E6.x i
-private def second (i : Fin 10) : Fin 6 → ℤ :=
+def second (i : Fin 10) : Fin 6 → ℤ :=
   if i.val = 8 ∨ i.val = 9 then E6.x i else E6.y i
 
 def configuration : RootConfig CartanMatrix.E₆ 10 where

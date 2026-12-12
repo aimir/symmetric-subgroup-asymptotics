@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.BinaryPairFrameTransport
 24 pinned canonical actions, then transferred through checked literal
 conjugacies. The actual pair points and coordinate conjugator are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.PairedEightActualTopLocator

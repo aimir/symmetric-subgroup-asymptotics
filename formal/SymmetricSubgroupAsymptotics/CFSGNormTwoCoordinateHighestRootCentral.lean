@@ -1,10 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDominantRootUnique
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePairCommute
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootGenerators
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightQuotient
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootElementRange
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.GroupTheory.Subgroup.Center
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDominantRootUnique
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePairCommute
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootGenerators
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightQuotient
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootElementRange
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+public import Mathlib.GroupTheory.Subgroup.Center
+
+@[expose] public section
 
 /-! The actual dominant positive root subgroup is central in the literal
 Geck matrix image-U. This is proved from original all-field root word
@@ -24,7 +28,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
     [Fintype (Roots A)] [DecidableEq (Roots A)]
     [(rootPairing A hs hp).IsReduced] [(rootPairing A hs hp).IsIrreducible]
 local notation "b₀" => coordinateBase A hd hs hp ho
-private abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
+abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
 
 theorem dominant_root_commutes_positive_root (K : Type) [Field K] (k l : Roots A)
     (hk : ∀i,0≤k.val i) (hl : ∀i,0≤l.val i)

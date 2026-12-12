@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.SmallPrimaryLargeComplementMargins
+module
+
+public import SymmetricSubgroupAsymptotics.SmallPrimaryLargeComplementMargins
+
+@[expose] public section
 
 /-! The dimension-three companion uses the SAME actual total coefficient
 8, including the translation head. This coefficient is not replaced by
 7 or by an independent complement budget. The narrow rational margin
 is uniform in the whole complementary interval v>=5. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SmallPrimaryLargeComplementThreeMargin
 

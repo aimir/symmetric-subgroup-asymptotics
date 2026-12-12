@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.GaussianCount
-import SymmetricSubgroupAsymptotics.Saddle
-import SymmetricSubgroupAsymptotics.Constants
+module
+
+public import SymmetricSubgroupAsymptotics.GaussianCount
+public import SymmetricSubgroupAsymptotics.Saddle
+public import SymmetricSubgroupAsymptotics.Constants
+
+@[expose] public section
 
 /-! The complete semantic and positivity obligations for the explicit benchmarks. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace SymmetricSubgroupAsymptotics
 

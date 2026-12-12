@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSectionDiagramLabels
-import SymmetricSubgroupAsymptotics.CFSGCartanDiagramLinearAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSectionDiagramLabels
+public import SymmetricSubgroupAsymptotics.CFSGCartanDiagramLinearAction
+
+@[expose] public section
 
 /-! Every positive E6 root has an INTEGRAL diagram-fixed Cartan test
 with pairing exactly one. Six tiny simple-seed tests are transported by
@@ -7,6 +11,7 @@ actual relative Weyl words. No root census or characteristic restriction
 is used, so the resulting folded weights cannot all vanish modulo p. -/
 set_option autoImplicit false
 set_option Elab.async false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGFFourE6PrimitiveWeights

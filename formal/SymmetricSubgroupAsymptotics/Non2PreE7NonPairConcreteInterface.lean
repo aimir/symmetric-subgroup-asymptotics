@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7NonPairNumericalClosure
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7NonPairNumericalClosure
+
+@[expose] public section
 
 /-!
 # Concrete interface for the non-pair pre-E7 action consumers
@@ -10,6 +14,7 @@ certificate.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

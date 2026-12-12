@@ -8,6 +8,7 @@ transitive top uses induction. No simple coset induction, source order,
 index-square estimate, model classification, or global permutation bound is
 assumed. The actual raw Y443 consumer supplies all local facts internally. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalElevenHeadTrivialOuterOrdinaryStep
 open PrimitiveSocleRawStructure CFSGReduction TraceyStrictlySmallerTransitiveActions
@@ -39,11 +40,11 @@ private theorem degree_ge_sixty (ell : ℕ) (hell : LeastProperIndex D.Simple el
         (Nat.pow_le_pow_right (by omega : 0 < a) hk)
     rw [←he] at hp
     have hp' : 729 ≤ Nat.card block.Fibre := by
-      simpa only [show (27 : ℕ)^2=729 by decide] using hp
+      simpa only [show (27 : ℕ)^2=729 by decide] using! hp
     exact (by decide : 60 ≤ 729).trans hp'
   · have ha1 : 1 ≤ a := by omega
     have hp : Nat.card D.Simple ≤ (Nat.card D.Simple)^a := by
-      simpa only [pow_one] using Nat.pow_le_pow_right (Nat.card_pos (α := D.Simple)) ha1
+      simpa only [pow_one] using! Nat.pow_le_pow_right (Nat.card_pos (α := D.Simple)) ha1
     exact ho.trans (hp.trans_eq he.symm)
 
 private theorem seven_power_le_degree (ell : ℕ) (hell : LeastProperIndex D.Simple ell)
@@ -77,13 +78,13 @@ theorem genRank_le_ceiling (i : block.Points)
   have htop : (MarkedC4.genRank block.Top : ℝ) ≤ traceyPermutationGeneratorCeiling t := by
     letI : MulAction.IsPretransitive block.Top block.Points := block.top_pretransitive
     exact_mod_cast rank_of_faithful_transitive_action n hbelow block.Top block.Points
-      block.degrees_ge_two.2 (by simpa only [Nat.card_fin] using block.degrees_lt.2)
+      block.degrees_ge_two.2 (by simpa only [Nat.card_fin] using! block.degrees_lt.2)
   have hsource : (MarkedC4.genRank J : ℝ) ≤ (H : ℝ)+(B : ℝ)*rate t+
       traceyPermutationGeneratorCeiling t := by
     have hheadR : (MarkedC4.genRank D.Simple : ℝ) ≤ 11 := by exact_mod_cast hhead
     by_cases hk : D.factorCount=1
     · have hI : 2 ≤ Fintype.card block.Points := by
-        simpa only [Fintype.card_eq_nat_card] using ht
+        simpa only [Fintype.card_eq_nat_card] using! ht
       have hs := genRank_le_simple_add_outer_rate_of_one_factor
         (initialState J block) D i hI hk
       simp only [Fintype.card_eq_nat_card] at hs
@@ -108,8 +109,8 @@ theorem genRank_le_ceiling (i : block.Points)
     · have hp := FiniteModelPrimitiveOrdinaryBudget.two_pow_factorCount_le_degree D
       have hklog : (D.factorCount : ℝ) ≤ Real.logb 2 (r : ℝ) := by
         have hh := IntegerLogSquareRootCeilingCertificate.log_lower r 1 D.factorCount
-          (by omega) (by decide) (by simpa only [pow_one] using hp)
-        simpa only [Nat.cast_one,div_one] using hh
+          (by omega) (by decide) (by simpa only [pow_one] using! hp)
+        simpa only [Nat.cast_one,div_one] using! hh
       have hbNat : B ≤ D.factorCount^2 := by
         rw [hB]
         exact FiniteModelPrimitiveOrdinaryBudget.factorial_cardFactors_le_square _
@@ -154,7 +155,7 @@ theorem genRank_le_ceiling (i : block.Points)
             by exact_mod_cast hH22,by exact_mod_cast hBtwo⟩
       exact hsource.trans (ElevenHeadTrivialOuterBlockScaling.small_local_cost_le
         r t hr hsmall ht (H : ℝ) (B : ℝ) (by positivity) hB0 hband)
-  have hproduct : r*t=n := by simpa only [Nat.card_fin] using block.degree_product
+  have hproduct : r*t=n := by simpa only [Nat.card_fin] using! block.degree_product
   have hproductR : (r : ℝ)*(t : ℝ)=(n : ℝ) := by exact_mod_cast hproduct
   rw [hproductR] at hreal
   have hh := hreal.trans (Nat.le_ceil ((n : ℝ)/Real.sqrt (Real.logb 2 (n : ℝ))))

@@ -7,6 +7,7 @@ its physical two-orbit cover, and a separately proved natural capacity.
 The interface's exact original subgroup is identified by equality; its
 existing registries and the published admissible parameter menu are kept. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TwelvePointRemainingStructural
 open Non2UnipotentPrefixFiniteMenu

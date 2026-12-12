@@ -12,6 +12,7 @@ profiles from the existing numerical menu. The previously checked natural
 bounds concern these same literal actions. No literature input is added. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

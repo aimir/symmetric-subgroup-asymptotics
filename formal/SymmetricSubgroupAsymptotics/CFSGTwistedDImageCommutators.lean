@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDDerivedPairedRoots
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedChainRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDDerivedPairedRoots
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedChainRoots
+
+@[expose] public section
 
 /-! Genuine original fixed-root parameter membership and commutator
 lifting to the SAME Derived image. These lemmas allow natural relative
 root calculations without postulating relations on the source model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -20,7 +25,7 @@ theorem fixed_node_root_mem_preimage (s : ℕ) (q : CFSG.PrimePower)
     (t : q.Extension 2) (ht : definingFieldAutomorphism q 2 t = t) :
     CFSGTwistedDPairedRootImages.naturalRoot s q neg i t ∈ naturalFixedPreimage s q := by
   let x := fixedRoot (CartanMatrix.D (s + 4)) (q.Extension 2) CFSG.Models.dTwist
-    (fun _ => q.order) neg i t hi (by simpa only [definingFieldAutomorphism_apply] using ht)
+    (fun _ => q.order) neg i t hi (by simpa only [definingFieldAutomorphism_apply] using! ht)
   refine ⟨x, ?_⟩
   exact CFSGTwistedDPairedRootImages.root_image s q neg i t
 

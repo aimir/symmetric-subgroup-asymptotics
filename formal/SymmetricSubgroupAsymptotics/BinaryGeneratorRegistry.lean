@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCharacterRegistry
-import SymmetricSubgroupAsymptotics.BinaryGeneratorConjugacy
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCharacterRegistry
+public import SymmetricSubgroupAsymptotics.BinaryGeneratorConjugacy
+
+@[expose] public section
 
 /-!
 # Generator-sized checked conjugacy edges
@@ -11,6 +15,7 @@ few original generator membership witnesses.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics

@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.LinearMapSelectedKrylovPeriod
 
 /-! SAME selected original matvecs. Separate arithmetic commands; no whole-word order. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

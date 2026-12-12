@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailSource
 on lifts of generators of the top. The finite coefficient therefore uses
 the number of top generators, rather than the order of the top. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.OriginalKernelDualFixedGeneratorCount
@@ -34,7 +35,7 @@ theorem eq_of_kernel_and_generators (theta : J →* T)
     change theta (x⁻¹*g)=1
     rw [map_mul,map_inv,hxg,inv_mul_cancel]
   have hmem := L.mul_mem hx (hk hkg)
-  simpa only [mul_inv_cancel_left] using hmem
+  simpa only [mul_inv_cancel_left] using! hmem
 
 variable (pi : Q →* T) (A : Rep.{0} (ZMod 2) T)
     (E : OriginalKernelModuleChart pi A) (theta : J →* T)
@@ -67,7 +68,7 @@ theorem fixed_top_card_le_generators [Finite Q] [Finite J]
     · intro x
       have hr := congrArg (fun z => z.2.hom (Additive.ofMul x)) h
       have hv := congrArg (fun v : A => (E.equiv (Multiplicative.ofAdd v) : Q)) hr
-      simpa [encoding,OriginalKernelDualFixedTopCount.restriction] using hv
+      simpa [encoding,OriginalKernelDualFixedTopCount.restriction] using! hv
     · intro t
       exact congrArg (fun z => z.1 t) h
   have hc := EquivariantBinaryRestrictionCount.card_le theta.ker (A.ρ.comp theta) hdual

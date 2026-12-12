@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarRootRealization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarRootRealization
+
+@[expose] public section
 
 /-! The converse natural containment: every original central root at a
 point of the displayed singular two-plane is in the actual shear group.
 Both directions use explicit norm-scaled parameters in the SAME fixed
 group, rather than a projective or named-group recognition assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

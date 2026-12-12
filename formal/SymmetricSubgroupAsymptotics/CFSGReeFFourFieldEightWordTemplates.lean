@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightKrylovData
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightKrylovData
+
+@[expose] public section
 
 /-! The selected70-letter list is precisely two fixed-word templates.
 This is a finite equality of displayed field parameters, separate from
 its interpretation in the original fixed group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightWordTemplates
 open CFSGReeFFourFieldEightCertificateField

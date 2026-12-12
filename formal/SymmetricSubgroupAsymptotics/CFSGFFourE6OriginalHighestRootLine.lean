@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalRootLineNontrivial
-import SymmetricSubgroupAsymptotics.CFSGFFourE6CentralizerRootPilot
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalRootLineNontrivial
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6CentralizerRootPilot
+
+@[expose] public section
 
 /-! The literal dominant diagram-fixed E6 root defines a nontrivial
 proper subgroup of the ORIGINAL F4 model, with an actual fixed-upper
 conjugate-family cover and no remaining root-label premises. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianOpposedPieceSum
-import SymmetricSubgroupAsymptotics.CFSGHermitianRangeIsometry
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedLocalFields
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPairReciprocity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianOpposedPieceSum
+public import SymmetricSubgroupAsymptotics.CFSGHermitianRangeIsometry
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedLocalFields
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPairReciprocity
+
+@[expose] public section
 
 /-! Actual partial isometry for the two original unitary coordinate
 halves. It is constructed from the literal local point-action pieces,
 and its original source range has the proved dimension twice the half
 dimension. No target opposed-range normalization is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

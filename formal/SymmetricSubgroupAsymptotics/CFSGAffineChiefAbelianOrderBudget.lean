@@ -6,13 +6,16 @@ import SymmetricSubgroupAsymptotics.MarkedC4AbelianSectionSize
 are weaker than a primitive composition-length theorem and suffice for
 the large-component capacity consumer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
 theorem cardFactors_le_dyadic_exponent {n a : ℕ} (hn : n ≠ 0) (ha : n ≤ 2^a) :
     ArithmeticFunction.cardFactors n ≤ a := by
   have hh : 2^(ArithmeticFunction.cardFactors n) ≤ n := by
-    simpa only [ArithmeticFunction.cardFactors_apply, MarkedC4.AbelianSectionSize.omega] using
+    simpa only [ArithmeticFunction.cardFactors_apply, MarkedC4.AbelianSectionSize.omega] using!
       (MarkedC4.AbelianSectionSize.two_pow_omega_le hn)
   exact (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp (hh.trans ha)
 

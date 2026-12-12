@@ -5,6 +5,9 @@ import Mathlib.GroupTheory.Solvable
 automorphisms. In particular the acting representation and its centralizer
 need not already have the chosen coordinate carrier. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGLinearCentralizerTransport
 open CFSGIrreducibleLinearCentralizer
@@ -48,11 +51,11 @@ theorem centralizerHom_injective :
   have hh := congrArg (fun f : linearCentralizer tau => e.symm (f.val (e v))) hcd
   change e.symm (e (c.val (e.symm (e v)))) =
     e.symm (e (d.val (e.symm (e v)))) at hh
-  simpa only [e.symm_apply_apply] using hh
+  simpa only [e.symm_apply_apply] using! hh
 
 include e he in
-theorem solvable_of_chart [IsSolvable (linearCentralizer tau)] :
-    IsSolvable (linearCentralizer rho) :=
+theorem solvable_of_chart [Group.IsSolvable (linearCentralizer tau)] :
+    Group.IsSolvable (linearCentralizer rho) :=
   solvable_of_solvable_injective (f := centralizerHom rho tau e he)
     (centralizerHom_injective rho tau e he)
 

@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.FinitePermutationCodeGroup
 
 /-! Executable normal-state core.  Generated from a selected certificate; Lean rechecks all words. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 noncomputable section
@@ -76,7 +77,7 @@ theorem usedPermutation_eq_original (k : Fin 11) :
   have hcode :
       permutationCode (PrimitiveAffineSixteenFrameRow2TopCertificate.certificate.toCayley.elements (usedSource k).index) =
         PrimitiveAffineSixteenFrameRow2TopCertificate.certificate.rows (usedSource k).index := by
-    simpa only [permutationGeneratorEncoding] using
+    simpa only [permutationGeneratorEncoding] using!
       PrimitiveAffineSixteenFrameRow2TopCertificate.certificate.encode_elements (usedSource k).index
   rw [hcode]
   change finFunctionFinEquiv (finFunctionFinEquiv.symm (usedForwardCode k)) = _

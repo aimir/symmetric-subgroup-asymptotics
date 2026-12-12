@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreModelRootGeneration
-import SymmetricSubgroupAsymptotics.CFSGGeneratedActionRange
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreModelRootGeneration
+public import SymmetricSubgroupAsymptotics.CFSGGeneratedActionRange
+
+@[expose] public section
 
 /-! A prescribed root graph is functional once the prescribed root images
 are realized by an actual homomorphism of the ORIGINAL Model. The map

@@ -1,15 +1,23 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPreimageOppositeAlignment
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalRootFamily
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPreimageOppositeAlignment
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalRootFamily
+
+@[expose] public section
 
 /-! The SAME derived-image preimage surjects onto the ORIGINAL simple
 triality model and is injective on its actual positive Sylow. This is
 the precise cover needed for opposite-pair alignment descent. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalPreimageProjection
 open CFSGTrialityGeckDerivedSylowNormalizer CFSGTrialityGeckFixedPositiveImageSylow
 open CFSGTrialityGeckOriginalIndexSquare CFSGTrialityGeckOriginalRootFamily
+
+local instance (q : CFSG.PrimePower) : Finite (DerivedImage q) :=
+  Finite.of_surjective (preimageToImage q) (preimageToImage_surjective q)
 
 private theorem injective_cover_comp {G H J : Type*} [Group G] [Group H] [Group J]
     (f : G→*H) (g : H→*J) (P : Subgroup G) (Q : Subgroup H)
@@ -37,19 +45,18 @@ theorem originalPreimageProjection_positive_injective (q : CFSG.PrimePower)
     Function.Injective ((originalPreimageProjection q).comp
       (preimageSylow q : Subgroup (naturalDerivedPreimage q)).subtype) := by
   apply injective_cover_comp (preimageToImage q) (originalProjection q)
-    (preimageSylow q : Subgroup (naturalDerivedPreimage q))
-    (imagePositiveSylow q : Subgroup (DerivedImage q)) (preimage_sylow_action_injective q)
+    (preimageSylow q).toSubgroup
+    (imagePositiveSylow q).toSubgroup (preimage_sylow_action_injective q)
     ?_ (originalProjection_sylow_injective q)
-  exact le_of_eq (show (preimageSylow q : Subgroup (naturalDerivedPreimage q)).map (preimageToImage q)=
-    (imagePositiveSylow q : Subgroup (DerivedImage q)) from rfl)
+  exact le_of_eq (Sylow.coe_mapSurjective (preimageToImage_surjective q) (preimageSylow q)).symm
 
 theorem originalPreimageProjection_positive_image (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.TrialityD4 q)] :
     (preimageSylow q : Subgroup (naturalDerivedPreimage q)).map (originalPreimageProjection q)=
       (originalSylow q : Subgroup (CFSG.Models.TrialityD4 q)) := by
-  change (preimageSylow q : Subgroup (naturalDerivedPreimage q)).map
-    ((originalProjection q).comp (preimageToImage q))=_
-  rw [←Subgroup.map_map]
-  rfl
+  have h1 := Sylow.coe_mapSurjective (preimageToImage_surjective q) (preimageSylow q)
+  have h2 := Sylow.coe_mapSurjective (originalProjection_surjective q) (imagePositiveSylow q)
+  exact (Subgroup.map_map _ (originalProjection q) (preimageToImage q)).symm.trans
+    ((congrArg (Subgroup.map (originalProjection q)) h1.symm).trans h2.symm)
 
 end SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalPreimageProjection

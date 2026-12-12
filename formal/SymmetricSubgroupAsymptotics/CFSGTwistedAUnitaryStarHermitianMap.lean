@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarGroup
-import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarGroup
+public import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoParameters
+
+@[expose] public section
 
 /-! Normalized Hermitian coordinates for the literal unitary root star.
 A genuine nonzero central parameter t removes the signed skew factor.
 The actual coefficient B is multiplied on the right by diag(1,-1)
 and divided by t. No Hermitian-form identification is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -19,7 +24,7 @@ theorem star_central_div_fixed (q : CFSG.PrimePower) (s : ℕ)
     definingFieldAutomorphism q 2 (b.val / t) = b.val / t := by
   have h := centralParameter_div_fixed q (s + 1) t ht htc b
   change definingFieldAutomorphism q 2 (t⁻¹ * b.val) = t⁻¹ * b.val at h
-  simpa only [div_eq_mul_inv, mul_comm] using h
+  simpa only [div_eq_mul_inv, mul_comm] using! h
 
 theorem star_offDiagonal_div_sigma (q : CFSG.PrimePower) (s : ℕ)
     (t : q.Extension 2) (htc : t ∈ centralParameters q (s + 1)) (d : q.Extension 2) :
@@ -62,7 +67,7 @@ theorem starHermitianRaw_hermitian (q : CFSG.PrimePower) (s : ℕ)
   have h00 : definingFieldAutomorphism q 2 (starHermitianRaw q s t x 0 0) =
       starHermitianRaw q s t x 0 0 := by
     change definingFieldAutomorphism q 2 ((x.1.val / t) * 1) = (x.1.val / t) * 1
-    simpa only [mul_one] using star_central_div_fixed q s t ht htc x.1
+    simpa only [mul_one] using! star_central_div_fixed q s t ht htc x.1
   have h11 : definingFieldAutomorphism q 2 (starHermitianRaw q s t x 1 1) =
       starHermitianRaw q s t x 1 1 := by
     change definingFieldAutomorphism q 2 ((x.2.2.val / t) * (-1)) = (x.2.2.val / t) * (-1)
@@ -111,6 +116,6 @@ theorem starHermitianHom_injective (q : CFSG.PrimePower) (s : ℕ)
     split_ifs <;> simp
   have hd := mul_right_cancel₀ hw he
   have hc := congrArg (fun a : q.Extension 2 => a * t) hd
-  simpa only [div_mul_cancel₀ _ ht] using hc
+  simpa only [div_mul_cancel₀ _ ht] using! hc
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

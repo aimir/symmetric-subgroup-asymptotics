@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimeDegreeFactorialMultiplicity
-import SymmetricSubgroupAsymptotics.SimpleInvolutionPrimeCycleGoodSylow
-import SymmetricSubgroupAsymptotics.SimplePrimeSylowIndexSquare
-import Mathlib.Data.Finite.Perm
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeDegreeFactorialMultiplicity
+public import SymmetricSubgroupAsymptotics.SimpleInvolutionPrimeCycleGoodSylow
+public import SymmetricSubgroupAsymptotics.SimplePrimeSylowIndexSquare
+public import Mathlib.Data.Finite.Perm
+
+@[expose] public section
 
 /-! Faithful prime/next-prime degree supplies prime-square nondivisibility
 internally. These wrappers require no numerical source-order bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4CoprimeGridEquivariance
 /-! Equivariance of the ORIGINAL point-set decomposition. The orbit
 index stays fixed and the two physical coset coordinates act separately. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.NilpotentPointGridEquivariance

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalizerWord
-import Mathlib.Algebra.Group.Subgroup.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalizerWord
+public import Mathlib.Algebra.Group.Subgroup.Finite
+
+@[expose] public section
 
 /-! Disjoint positive Sylow candidates force every simple image of the
 actual Weyl word to be negative. In finite fields this identifies its

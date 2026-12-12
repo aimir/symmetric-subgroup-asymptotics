@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.ZmudFixedSpaceConstituents
-import SymmetricSubgroupAsymptotics.SemisimpleOuterFibre
+module
+
+public import SymmetricSubgroupAsymptotics.ZmudFixedSpaceConstituents
+public import SymmetricSubgroupAsymptotics.SemisimpleOuterFibre
+
+@[expose] public section
 
 /-! A centerless FULL finite-group socle has trivial ambient centralizer.
 No primitive action or classification hypothesis is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

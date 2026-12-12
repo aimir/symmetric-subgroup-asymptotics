@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGCentralKernelPSubgroupReflection
-import Mathlib.Algebra.Group.Subgroup.Map
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCentralKernelPSubgroupReflection
+public import Mathlib.Algebra.Group.Subgroup.Map
+
+@[expose] public section
 
 /-! Actual simple-root intersection identities descend through central
 quotients. Kernel containment justifies the intersection; p-element
@@ -18,7 +22,7 @@ theorem map_inf_of_ker_le_right (f : G→*H) (U R : Subgroup G) (hker : f.ker≤
     change f (u*v⁻¹)=1
     rw [map_mul,map_inv,he,mul_inv_cancel]
   have hr := R.mul_mem (hker hk) hv
-  have huR : u∈R := by simpa only [mul_assoc,inv_mul_cancel,mul_one] using hr
+  have huR : u∈R := by simpa only [mul_assoc,inv_mul_cancel,mul_one] using! hr
   exact ⟨u,⟨hu,huR⟩,rfl⟩
 
 theorem normalizer_map_eq_of_central_p_separation {p : ℕ} [Fact p.Prime]
@@ -40,7 +44,7 @@ theorem opposite_normalizer_intersection_map {p : ℕ} [Fact p.Prime]
   have hk : f.ker≤Subgroup.normalizer (V : Set G)⊔R :=
     hker.trans ((Subgroup.center_le_normalizer (V : Set G)).trans le_sup_left)
   have hh := congrArg (fun S : Subgroup G=>S.map f) hinter
-  dsimp only at hh
+  dsimp (config := { failIfUnchanged := false }) only at hh
   rw [map_inf_of_ker_le_right f U _ hk,Subgroup.map_sup,
     normalizer_map_eq_of_central_p_separation f hf P hP hker V hV] at hh
   exact hh

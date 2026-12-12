@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.BinaryBooleanFourLeadingDerivatives
 /-! Five actual quadratic leading supports omit at most one quadratic.
 Every variable remains covered by one of those actual supports. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 namespace SymmetricSubgroupAsymptotics.BinaryBooleanFourPolynomialCoordinates
 
 open BinaryElementaryPairMonomialWidth

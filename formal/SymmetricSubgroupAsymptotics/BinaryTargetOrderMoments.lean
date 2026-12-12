@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryTargetOrderEnvelope
-import SymmetricSubgroupAsymptotics.JointSourceGraphs
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryTargetOrderEnvelope
+public import SymmetricSubgroupAsymptotics.JointSourceGraphs
+
+@[expose] public section
 
 /-!
 # Same-source moments for the binary target-order envelope
@@ -12,6 +16,7 @@ fusion gap requires that marker degree to be smaller than the original
 width; the central-involution character criterion alone does not imply it.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 namespace SymmetricSubgroupAsymptotics

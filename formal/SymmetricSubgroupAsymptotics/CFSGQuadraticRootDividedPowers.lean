@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegralQuadraticRootOperators
-import SymmetricSubgroupAsymptotics.CFSGSquareZeroDividedPowers
-import Mathlib.Tactic.NoncommRing
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegralQuadraticRootOperators
+public import SymmetricSubgroupAsymptotics.CFSGSquareZeroDividedPowers
+public import Mathlib.Tactic.NoncommRing
+
+@[expose] public section
 
 /-! Actual factorial identities for a quadratic integral root exponential.
 They retain the fourth adjoint coefficient and prove all higher ones zero;
 there is no uniform four-term truncation premise. -/
 set_option autoImplicit false
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGQuadraticRootDividedPowers
 open CFSGIntegralQuadraticRootOperators
 variable {B : Type*} [Ring B] [Algebra ℚ B]

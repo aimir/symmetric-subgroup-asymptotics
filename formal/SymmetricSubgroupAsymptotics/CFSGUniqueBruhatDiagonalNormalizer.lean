@@ -1,9 +1,14 @@
-import Mathlib.GroupTheory.GroupAction.ConjAct
-import Mathlib.Tactic.Group
+module
+
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Unique actual Bruhat factors detect diagonal-normalizing elements.
 No torus recognition or Weyl census is part of this abstract statement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGUniqueBruhatDiagonalNormalizer
 variable {G : Type*} [Group G]
@@ -28,7 +33,7 @@ theorem eq_diagonal_word_of_normalizes_diagonal (U D R : Subgroup G) (w g u d v 
     let tp := g⁻¹*t*g
     have htp : tp∈D := by
       have he := conjugate_mem D ((Subgroup.normalizer (D : Set G)).inv_mem hg) ht
-      simpa only [inv_inv] using he
+      simpa only [inv_inv] using! he
     have hu' : t*u*t⁻¹∈U := conjugate_mem U (hDU ht) hu
     have hv' : tp*v*tp⁻¹∈R := conjugate_mem R (hDR htp) hv
     have hd' : t*d*(w*tp⁻¹*w⁻¹)∈D :=

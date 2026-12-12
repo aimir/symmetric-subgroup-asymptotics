@@ -39,7 +39,7 @@ theorem originalReflectionMovingFibreChart
     apply Subtype.ext
     change (raw (t (t v))).1 = (raw v).1
     rw [hraw,hraw]
-    simpa only [pow_two,mul_smul,one_smul] using congrArg
+    simpa only [pow_two,mul_smul,one_smul] using! congrArg
       (fun h : preE7NonPairAction w U => h • (raw v).1) hg
   have hell2 : ell^2=1 := by
     apply Subtype.ext

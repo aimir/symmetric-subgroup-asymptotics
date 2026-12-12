@@ -1,15 +1,20 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckCentralTwistedBruhatCell
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckCentralTwistedCellFactors
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeRootGenerated
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootNormalizerEnvelope
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBorelRootNormalization
-import SymmetricSubgroupAsymptotics.CFSGFixedSubgroupConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckCentralTwistedBruhatCell
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckCentralTwistedCellFactors
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeRootGenerated
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootNormalizerEnvelope
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBorelRootNormalization
+public import SymmetricSubgroupAsymptotics.CFSGFixedSubgroupConjugation
+
+@[expose] public section
 
 /-! One literal E6 relative-root cover works for every coefficient-field
 automorphism, including identity (the folded F4 case). The finite menu
 is the actual relative-Weyl orbit of the chosen dominant root. Fixedness
 is retained in the positive coordinate, and the enlarged diagonal
 normalizer normalizes each root line without a torus-recognition premise. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
@@ -106,7 +111,7 @@ theorem conjugate_eq_fixed_positive_conjugate (K : Type) [Field K] [Finite K]
       (RootLine K theta).map (MulAut.conj g).toMonoidHom =
         (RootLine K k.val).map (MulAut.conj u.val).toMonoidHom := by
   have hz : (1 : MatrixGroup K)∈Subgroup.center (MatrixGroup K) := Subgroup.one_mem _
-  have htwist : unitTwist K sigma g=(1 : MatrixGroup K).val*g := by simpa using hfixed
+  have htwist : unitTwist K sigma g=(1 : MatrixGroup K).val*g := by simpa using! hfixed
   obtain ⟨r,b,hb,v,he⟩ := exists_central_twisted_relative_cell K sigma g hg 1 hz htwist
   have hW : unitTwist K sigma (wordUnit A hs hp E6Base E6Index K (expandRelative r))=
       wordUnit A hs hp E6Base E6Index K (expandRelative r) := by

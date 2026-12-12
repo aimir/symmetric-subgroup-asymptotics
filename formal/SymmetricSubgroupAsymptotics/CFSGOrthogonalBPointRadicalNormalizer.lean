@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.QuadraticHyperbolicRadicalHom
 radical. Its action on the parameter is exactly its original natural
 tail action, including the middle coordinate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -72,7 +73,7 @@ theorem tail_radical_commutation (h2 : (2 : K) ≠ 0) (s : ℕ)
   apply Matrix.ext
   intro i j
   have hh := congrFun (he (Pi.single j 1)) i
-  simpa only [Matrix.mulVec_single_one, Matrix.col_apply] using hh
+  simpa only [Matrix.mulVec_single_one, Matrix.col_apply] using! hh
 
 theorem radical_tail_conjugation (h2 : (2 : K) ≠ 0) (s : ℕ)
     (g : elementaryRootGroup K (s + 2)) (z : Index (s + 2) → K) :
@@ -81,6 +82,6 @@ theorem radical_tail_conjugation (h2 : (2 : K) ≠ 0) (s : ℕ)
         (tailElementaryHom K (s + 2) g)⁻¹ := by
   have hh := congrArg (fun x : elementaryRootGroup K (s + 3) =>
     x * (tailElementaryHom K (s + 2) g)⁻¹) (tail_radical_commutation K h2 s g z)
-  simpa only [mul_assoc, mul_inv_cancel, mul_one] using hh.symm
+  simpa only [mul_assoc, mul_inv_cancel, mul_one] using! hh.symm
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBPointRadicalNormalizer

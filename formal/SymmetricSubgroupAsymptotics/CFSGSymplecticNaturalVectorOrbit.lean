@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSymmetricShearMembership
-import SymmetricSubgroupAsymptotics.CFSGSymmetricMatrixVector
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSymmetricShearMembership
+public import SymmetricSubgroupAsymptotics.CFSGSymmetricMatrixVector
+
+@[expose] public section
 
 /-! Actual natural nonzero-vector transitivity follows from the
 symmetric shear words, without identifying the elementary group with a

@@ -133,7 +133,7 @@ theorem original_head_le_eight (j : Fin 11)
     Module.finrank (ZMod 2)
       (B.toRepresentation.IntertwiningMap
         (Representation.trivial (ZMod 2) (top j) (ZMod 2))) ≤ 8 := by
-  simpa only [hdim, Nat.reduceMul] using
+  simpa only [hdim, Nat.reduceMul] using!
     CoinducedOddPointOrbitCover.binary_head_le_of_odd_cyclic_cover
       x (witness j).element 35 (by decide) (witness_pow j)
       (witness j).representative (witness j).orbit_cover rho B

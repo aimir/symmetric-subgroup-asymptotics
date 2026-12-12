@@ -6,6 +6,7 @@ in augmentation or is the whole module. Only its two block-sum entries
 are split into finite cases; subspaces are not enumerated. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -122,7 +123,7 @@ theorem fullSpace_eq_top_of_nonzero_augmentation
   rw [← (Pi.basisFun Scalar (Fin 8)).span_eq]
   apply Submodule.span_le.mpr
   rintro _ ⟨i, rfl⟩
-  simpa only [Pi.basisFun_apply] using hb i
+  simpa only [Pi.basisFun_apply] using! hb i
 
 theorem fullSpace_eq_top_or_augmentation
     (W : Submodule Scalar FullCoordinates)

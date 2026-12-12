@@ -7,6 +7,7 @@ tail pairing. These statements are literal matrix identities over
 every field; no parabolic recognition or characteristic assumption
 is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

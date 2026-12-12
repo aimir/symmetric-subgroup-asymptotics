@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleWordMultiplication
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleWordMultiplication
+
+@[expose] public section
 
 /-! An actual order-q-squared middle subgroup of the pinned original
 ReeF4 fixed group. Closure comes from the literal four-word multiplication
 and inverse, while the fixed classification identifies its two-parameter
 range. No whole-U or derived-central-quotient identification is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFixedSubgroup
@@ -42,7 +47,7 @@ theorem middleFixedSubgroup_card (m : ℕ) :
     Nat.card (middleFixedSubgroup m)=(2^(2*m+1))^2 := by
   calc
     _=Nat.card (Set.range (fixedMiddleParameter m)) :=
-      Nat.card_congr (Equiv.setCongr (middleFixedSubgroup_set m))
+      Nat.card_congr (Set.equivOfEq (middleFixedSubgroup_set m))
     _=_ := fixedMiddleParameter_range_card m
 
 def originalMiddleFixedSubgroup (m : ℕ) :
@@ -74,7 +79,7 @@ theorem originalMiddleFixedSubgroup_card (m : ℕ) :
     Nat.card (originalMiddleFixedSubgroup m)=(2^(2*m+1))^2 := by
   calc
     _=Nat.card (Set.range (originalFixedMiddleParameter m)) :=
-      Nat.card_congr (Equiv.setCongr (originalMiddleFixedSubgroup_set m))
+      Nat.card_congr (Set.equivOfEq (originalMiddleFixedSubgroup_set m))
     _=_ := originalFixedMiddleParameter_range_card m
 
 end SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFixedSubgroup

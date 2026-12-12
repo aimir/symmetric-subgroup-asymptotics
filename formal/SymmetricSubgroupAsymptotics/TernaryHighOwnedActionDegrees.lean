@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.TernaryDegreeFourClosure
-import SymmetricSubgroupAsymptotics.TernaryDegreeTwentySevenReduction
-import SymmetricSubgroupAsymptotics.TernaryHighActionDegrees
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryDegreeFourClosure
+public import SymmetricSubgroupAsymptotics.TernaryDegreeTwentySevenReduction
+public import SymmetricSubgroupAsymptotics.TernaryHighActionDegrees
+
+@[expose] public section
 
 /-!
 # Owner-aware high ternary action menu
@@ -12,6 +16,7 @@ whole actions to the existing 3-group owner.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

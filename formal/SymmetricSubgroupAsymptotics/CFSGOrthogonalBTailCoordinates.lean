@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBElementaryGroup
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBElementaryGroup
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! The original B tail coordinates plus the first hyperbolic pair are
 an explicit reindexing of the next-rank original natural space. The
 middle coordinate belongs to the tail and is never discarded. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailCoordinates
 open CFSGOrthogonalBSerreMatrices
 
@@ -13,11 +18,11 @@ def tailIndex (n : ℕ) : Index n → Index (n + 1)
   | .inl (.inr i) => neg (n + 1) i.succ
   | .inr _ => middle (n + 1)
 
-private def joinIndex (n : ℕ) : Index n ⊕ Fin 2 → Index (n + 1)
+def joinIndex (n : ℕ) : Index n ⊕ Fin 2 → Index (n + 1)
   | .inl x => tailIndex n x
   | .inr i => if i = 0 then pos (n + 1) 0 else neg (n + 1) 0
 
-private def splitIndex (n : ℕ) : Index (n + 1) → Index n ⊕ Fin 2
+def splitIndex (n : ℕ) : Index (n + 1) → Index n ⊕ Fin 2
   | .inl (.inl i) => Fin.cases (.inr 0) (fun j => .inl (pos n j)) i
   | .inl (.inr i) => Fin.cases (.inr 1) (fun j => .inl (neg n j)) i
   | .inr _ => .inl (middle n)

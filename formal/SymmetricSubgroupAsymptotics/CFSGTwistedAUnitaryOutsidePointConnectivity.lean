@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOutsidePointCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOutsideConnectivity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOutsidePointCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOutsideConnectivity
+
+@[expose] public section
 
 /-! The checked literal outside-vector paths descend to the original
 singular point lines. This is exact projective transport, with no new
 building-connectivity or representative-compatibility premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
@@ -15,7 +20,7 @@ def UnitaryRankFourOutsidePointAdjacent (q : CFSG.PrimePower)
   Orthogonal (definingFieldAutomorphism q 2)
     (signedReversalUnit (q.Extension 2) 4 : Mat (q.Extension 2) 4) R.val.val S.val.val
 
-private theorem outside_nonzero (q : CFSG.PrimePower) (R : UnitaryRankFourOutside q) : R.val ≠ 0 := by
+theorem unitaryRankFourOutside_nonzero (q : CFSG.PrimePower) (R : UnitaryRankFourOutside q) : R.val ≠ 0 := by
   intro h
   exact R.property.2 (h ▸ (unitaryRankFourHalf q).zero_mem)
 
@@ -23,7 +28,7 @@ def unitaryRankFourOutsideRay (q : CFSG.PrimePower) (R : UnitaryRankFourOutside 
     UnitaryRankFourOutsidePoint q :=
   ⟨singularRay (definingFieldAutomorphism q 2)
     (signedReversalUnit (q.Extension 2) 4 : Mat (q.Extension 2) 4) R.val
-    (outside_nonzero q R) R.property.1, by
+    (unitaryRankFourOutside_nonzero q R) R.property.1, by
       intro hle
       exact R.property.2 (hle (Submodule.mem_span_singleton_self _))⟩
 
@@ -47,10 +52,11 @@ theorem unitaryRankFour_outside_point_connected (q : CFSG.PrimePower)
       (signedReversalUnit (q.Extension 2) 4 : Mat (q.Extension 2) 4)
       (unitaryRankFourOutsideRay q A).val (unitaryRankFourOutsideRay q B).val A.val B.val
       (Submodule.mem_span_singleton_self _) (Submodule.mem_span_singleton_self _)
-      (outside_nonzero q A) (outside_nonzero q B)).mpr
+      (unitaryRankFourOutside_nonzero q A) (unitaryRankFourOutside_nonzero q B)).mpr
     exact h
   have hh := Relation.ReflTransGen.lift (unitaryRankFourOutsideRay q) he
+    (unitaryRankFourOutsideVertex q R) (unitaryRankFourOutsideVertex q S)
     (unitaryRankFour_outside_connected q (unitaryRankFourOutsideVertex q R) (unitaryRankFourOutsideVertex q S))
-  simpa only [unitaryRankFourOutsideRay_vertex] using hh
+  simpa only [Function.onFun, unitaryRankFourOutsideRay_vertex] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

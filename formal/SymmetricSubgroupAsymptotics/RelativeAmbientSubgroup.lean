@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PrimeRelativeHeadChain
-import SymmetricSubgroupAsymptotics.RelativeSecondIsomorphism
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeRelativeHeadChain
+public import SymmetricSubgroupAsymptotics.RelativeSecondIsomorphism
+
+@[expose] public section
 
 /-!
 # Restricting the ambient group of a relative head
@@ -12,6 +16,7 @@ written as `N.subgroupOf K`, in the smaller ambient `K`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckHeightTwist
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightQuotient
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckHeightTwist
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightQuotient
+
+@[expose] public section
 
 /-! Genuine induced automorphisms of the actual positive height
 quotients. The denominator invariance is proved from matrix height-tail
 invariance; it is not an extra input to the fixed-coordinate argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -36,6 +41,9 @@ theorem tailInPositive_twist (K : Type) [Field K] [Finite K] (σ : K ≃+* K) (h
 
 abbrev Quotient (K : Type) [Field K] (h : ℤ) :=
   Positive K ⧸ TailInPositive K (h + 1)
+
+local instance quotientGroup (K : Type) [Field K] (h : ℤ) : Group (Quotient K h) :=
+  @QuotientGroup.Quotient.group _ _ (TailInPositive K (h + 1)) (tailNormal K (h + 1))
 
 def quotientTwist (K : Type) [Field K] [Finite K] (σ : K ≃+* K) (h : ℤ) :
     MulAut (Quotient K h) :=

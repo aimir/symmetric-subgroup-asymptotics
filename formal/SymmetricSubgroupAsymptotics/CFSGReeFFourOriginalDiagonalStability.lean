@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeStability
-import SymmetricSubgroupAsymptotics.CFSGConjugateComap
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeStability
+public import SymmetricSubgroupAsymptotics.CFSGConjugateComap
+
+@[expose] public section
 
 /-! The retained original diagonal part is intrinsically the intersection
 of the two original positive/opposite normalizers. The proved positive
 normalizer reflection is transported by actual opposition. Consequently
 Ree T preserves this diagonal part, with no torus recognition premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

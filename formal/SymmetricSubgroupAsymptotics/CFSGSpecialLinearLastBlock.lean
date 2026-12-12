@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSpecialLinearReindex
-import SymmetricSubgroupAsymptotics.CFSGTypeABlockEmbedding
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSpecialLinearReindex
+public import SymmetricSubgroupAsymptotics.CFSGTypeABlockEmbedding
+
+@[expose] public section
 
 /-! The literal determinant-one block lift fixing the LAST coordinate.
 Its elementary parameters and full natural vector action are explicit. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

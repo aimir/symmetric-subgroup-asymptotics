@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSylowCenterConjugacy
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSylowCenterConjugacy
+
+@[expose] public section
 
 /-! The family of whole Sylow-centre subgroups is intrinsic, not just
 the union of their elements. This generic fact will be applied to the

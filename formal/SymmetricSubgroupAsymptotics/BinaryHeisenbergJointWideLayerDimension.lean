@@ -7,6 +7,8 @@ original inner kernel and outer pair-layer dimensions by fourteen.
 Only the three actual high-head states occur in the two outer layers. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryHeisenbergEightNaturalHeads
 
@@ -66,7 +68,7 @@ theorem head_four_joint_layer_dimension_le_fourteen
     exact hproduct (binaryCoordinateProductSpan.product_mem _ _ _ ha _ hb)
   by_contra hbad
   have hd : 14 < (charts k).1 + (charts (highIndex s)).1 + (charts (highIndex l)).1 := by
-    simpa only [states_space, BinaryCoordinateSpace.finrank] using Nat.lt_of_not_ge hbad
+    simpa only [states_space, BinaryCoordinateSpace.finrank] using! Nat.lt_of_not_ge hbad
   rcases high_dimension_cover k s l hc hd with heq | hk | hk
   · subst l
     exact hne rfl
@@ -78,10 +80,10 @@ theorem head_four_joint_layer_dimension_le_fourteen
       _ _ hproduct hhead
     have hsd : (charts (highIndex s)).1 = 3 := by
       have h := congrArg (fun A : Subrepresentation rho => Module.finrank (ZMod 2) A.toSubmodule) hS
-      simpa only [states_space, BinaryCoordinateSpace.finrank] using h
+      simpa only [states_space, BinaryCoordinateSpace.finrank] using! h
     have hld : (charts (highIndex l)).1 = 7 := by
       have h := congrArg (fun A : Subrepresentation rho => Module.finrank (ZMod 2) A.toSubmodule) hL
-      simpa only [states_space, BinaryCoordinateSpace.finrank] using h
+      simpa only [states_space, BinaryCoordinateSpace.finrank] using! h
     have hkd : (charts (14 : Fin 15)).1 = 3 := by decide
     omega
 

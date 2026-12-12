@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoSixPairSelectedWitness
-import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailInstance
-import SymmetricSubgroupAsymptotics.Non2PreE7PairPayload
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoSixPairSelectedWitness
+public import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailInstance
+public import SymmetricSubgroupAsymptotics.Non2PreE7PairPayload
+
+@[expose] public section
 
 /-!
 # Checked six-pair catalogue rows and dispatcher
@@ -21,6 +25,7 @@ missing action witness or quotient certificate.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Pointwise
 

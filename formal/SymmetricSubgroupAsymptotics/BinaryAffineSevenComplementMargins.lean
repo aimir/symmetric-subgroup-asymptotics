@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.ExactChoosePrimaryRateBounds
+module
+
+public import SymmetricSubgroupAsymptotics.ExactChoosePrimaryRateBounds
+
+@[expose] public section
 
 /-! Uniform margins for binary dominant powers with complementary
 prime powers at least seven. The dimension estimate is a polynomial
 induction, not a list of dimensions or exponents. Actual complementary
 entropy and the original action are supplied by separate consumers. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryAffineSevenComplementMargins
 

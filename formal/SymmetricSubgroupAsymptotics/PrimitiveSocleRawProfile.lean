@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveBoundedCataloguePublishedLocator
 separate ordinary simple-index inequalities. One factor uses the regular
 action and exact order of the ORIGINAL quotient, not the full outer group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure

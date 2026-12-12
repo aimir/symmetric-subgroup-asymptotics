@@ -7,6 +7,7 @@ removed by an explicit quotient-product equivalence. Their weighted
 degrees, and hence their exponent mass, are controlled by the original
 operator dimension. No canonical-form uniqueness is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators DirectSum
@@ -89,6 +90,6 @@ theorem Chart.mul_exponent_sum_le_dimension {A : Module.End K V} (C : Chart A)
     d * (∑ i : C.cyclic.ι, C.exponent i) ≤ Module.finrank K V := by
   rw [Finset.mul_sum,← C.degree_sum]
   exact Finset.sum_le_sum (fun i _ => by
-    simpa only [Nat.mul_comm] using Nat.mul_le_mul_left (C.exponent i) (hd i))
+    simpa only [Nat.mul_comm] using! Nat.mul_le_mul_left (C.exponent i) (hd i))
 
 end SymmetricSubgroupAsymptotics.LinearMapPositivePrimaryDecomposition

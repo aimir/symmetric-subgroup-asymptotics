@@ -9,6 +9,7 @@ and both groups have order20160. Its inverse supplies an eight-point
 permutation action for the actual matrix group. No ambient Cayley table
 or subgroup classification is used, and matrix conjugators are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Pointwise
 namespace SymmetricSubgroupAsymptotics.GeneralFourTwoAlternatingEquiv
@@ -27,7 +28,7 @@ theorem hom8_injective : Function.Injective BinaryFanoHeptadRepresentation.hom8 
   letI := alternatingGroup.isSimpleGroup (α := Fin 8) (by norm_num)
   apply (MonoidHom.ker_eq_bot_iff BinaryFanoHeptadRepresentation.hom8).mp
   rcases IsSimpleGroup.eq_bot_or_eq_top_of_normal
-      BinaryFanoHeptadRepresentation.hom8.ker inferInstance with h | h
+      BinaryFanoHeptadRepresentation.hom8.ker with h | h
   · exact h
   · have hb : BinaryFanoHeptadRepresentation.hom8 BinaryFanoHeptadGenerators.b8 = 1 := by
       change BinaryFanoHeptadGenerators.b8 ∈ BinaryFanoHeptadRepresentation.hom8.ker

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBase
-import SymmetricSubgroupAsymptotics.CFSGNormTwoPairingBounds
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBase
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoPairingBounds
+
+@[expose] public section
 
 /-! A positive norm-two root supported on pairwise orthogonal simple
 coordinates is itself one of those simple roots. This is a lattice
 argument, with no root census or coefficient-field restriction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix

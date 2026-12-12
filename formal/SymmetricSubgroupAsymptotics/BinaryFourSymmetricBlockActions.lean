@@ -6,6 +6,7 @@ the local two-dimensional module. All linear identities are checked on
 eight basis vectors; no invariant-subspace enumeration is used. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperCompression
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalMiddleAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperCompression
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalMiddleAction
+
+@[expose] public section
 
 /-! Exact recursive factorization of the ACTUAL upper subgroup into its
 actual outer radical and literal embedded smaller upper subgroup. The

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreRootOperatorInvertible
-import Mathlib.Tactic.IntervalCases
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreRootOperatorInvertible
+public import Mathlib.Tactic.IntervalCases
+
+@[expose] public section
 
 /-! In characteristic two the original four-term Serre root polynomial
 is an involution. The integral binomial coefficients 2, 6 and 20 kill the
 squares of its three positive divided powers; no uniform nilpotence or
 additive root-parameter theorem is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators

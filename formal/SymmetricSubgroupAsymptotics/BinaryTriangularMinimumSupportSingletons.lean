@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryTriangularMinimumSingletonsElementary
 original vectors. Singleton leading supports force exponent two without
 permuting point coordinates or assuming pure translations. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped MonoidAlgebra
@@ -48,10 +51,10 @@ theorem squaresActTrivially_of_minimum_singleton_supports
   obtain ⟨e, he⟩ := singleton_label_reindex label hinj hcard
   apply T.squaresActTrivially_of_minimum_singleton_generators W (fun i => v (e i))
   · intro i
-    simpa only [he] using hlead (e i)
+    simpa only [he] using! hlead (e i)
   · intro i j hij r hr
     apply hnocollision (e i) (e j) (fun h => hij (e.injective h)) r
-    simpa only [he] using hr
+    simpa only [he] using! hr
 
 end BinaryTriangularPointCoordinates
 end SymmetricSubgroupAsymptotics

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDIntrinsicRootProduct
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveRootAdjacency
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDIntrinsicRootProduct
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveRootAdjacency
+
+@[expose] public section
 
 /-! The actual relative central quotient embeds in the ambient split-D
 central quotient because both restricted centres are literal scalars.
 Its fixed-field root lines map into ambient root lines, rather than
 being asserted equal to the larger extension-field root lines. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDProjectiveAmbientEmbedding

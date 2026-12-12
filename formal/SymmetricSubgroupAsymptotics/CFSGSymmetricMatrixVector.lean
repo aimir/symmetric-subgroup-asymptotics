@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.Matrix.Symmetric
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Symmetric
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Symmetric matrices send a fixed nonzero vector onto every vector.
 The rank-two formula is valid even in characteristic two. -/

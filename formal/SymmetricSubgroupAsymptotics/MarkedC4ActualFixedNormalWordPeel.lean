@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualNormalizedWordPeel
 /-! Actual one-step fibre decoder when the original normal menu is FIXED
 by the global history. No normal-menu factor is charged at this step. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualFixedNormalWordPeel

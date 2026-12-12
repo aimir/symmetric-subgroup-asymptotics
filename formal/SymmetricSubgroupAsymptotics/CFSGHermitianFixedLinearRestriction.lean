@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianGlobalFieldCoherence
-import SymmetricSubgroupAsymptotics.CFSGEmbeddedLinearRayScalar
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianGlobalFieldCoherence
+public import SymmetricSubgroupAsymptotics.CFSGEmbeddedLinearRayScalar
+
+@[expose] public section
 
 /-! Pointwise fixed singular domains force the genuine semilinear field
 component to be trivial, and linear representatives are one scalar on
 their fixed subspaces. These are vector statements on the original
 embedding, rather than a projective or abstract character surrogate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization

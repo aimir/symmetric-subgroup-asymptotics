@@ -12,6 +12,7 @@ The remaining finite obligations and the published classification inputs
 stay explicit; this file does not assert completion of the catalogue. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -129,7 +130,7 @@ noncomputable def flexible (D : RemainingData) :
     by_cases halt : j ∈ alternateIndices
     · exact alternatePackage j halt
     · exact D.row j (by simpa only [installedIndices, Finset.mem_union,
-        not_or] using And.intro hexact halt) hbranch
+        not_or] using! And.intro hexact halt) hbranch
 
 noncomputable def resolution (D : RemainingData)
     (hZmud : ZmudFaithfulCharacterTupleInput) (lit : PreE7CharacterLiterature) :

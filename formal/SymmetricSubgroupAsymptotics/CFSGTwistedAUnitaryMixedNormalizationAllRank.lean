@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMixedNormalization
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPointCommonRatio
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMixedNormalization
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPointCommonRatio
+
+@[expose] public section
 
 /-! The actual all-rank common fixed ratio extends the constructed
 inverse half-similitude normalization to every original unitary rank
 at least three, including every characteristic and q2. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

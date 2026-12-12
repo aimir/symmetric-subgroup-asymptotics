@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearPointAction
-import SymmetricSubgroupAsymptotics.CFSGOrbitCoverCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearPointAction
+public import SymmetricSubgroupAsymptotics.CFSGOrbitCoverCardinality
+
+@[expose] public section
 
 /-! The actual PGL frame alignment bounds the whole collineation group
 by PGL times its actual coordinate-frame stabilizer. The scalar quotient
 is taken before counting, so no spurious field-unit factor is charged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical LinearAlgebra.Projectivization
 namespace SymmetricSubgroupAsymptotics.CFSGProjectiveFrameOrbitCount
@@ -45,6 +50,6 @@ theorem collineation_card_le_projective_mul_frame (b : n) :
       | inr u => cases u; exact hS
   have h := CFSGOrbitCoverCardinality.card_le_cover_mul_stabilizer
     (G := Matrix.ProjGenLinGroup n F) (H := collineationGroup (F := F) (n := n)) frame hcover
-  simpa only [hstab] using h
+  simpa only [hstab] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGProjectiveFrameOrbitCount

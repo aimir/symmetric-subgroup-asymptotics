@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.FaithfulFiniteActionImage
 The ambient group, full socle, simple factors and outer quotient map are
 literally unchanged. No new primitive classification is invoked. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure
 
@@ -34,6 +35,6 @@ def NonaffineData.transportPoints
     exact hh
   indexForm := by
     have hc : Nat.card Y = Nat.card X := (Nat.card_congr e).symm
-    simpa only [hc] using D.indexForm
+    simpa only [hc] using! D.indexForm
 
 end SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure

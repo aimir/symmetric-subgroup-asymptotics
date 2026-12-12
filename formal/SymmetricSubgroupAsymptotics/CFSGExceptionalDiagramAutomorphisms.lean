@@ -1,7 +1,12 @@
-import Mathlib.Data.Matrix.Cartan
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.GroupTheory.Solvable
-import Mathlib.Tactic.FinCases
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.GroupTheory.Solvable
+public import Mathlib.Tactic.FinCases
+
+public import Mathlib.LinearAlgebra.Matrix.Defs
+@[expose] public section
 
 /-! Actual diagram automorphisms of the three literal exceptional Cartan
 matrices. Short walk invariants distinguish all E7/E8 vertices, and distinguish
@@ -68,6 +73,7 @@ theorem E6_fix_zero (σ : Equiv.Perm (Fin 6))
     (h0 : σ 0=0) : σ=1 := by
   apply Equiv.ext
   intro i
+  change σ i = i
   apply E6_marked_injective
   apply Prod.ext
   · exact fingerprint_invariant _ σ hσ i
@@ -102,6 +108,7 @@ def diagramGroup (A : Matrix I I ℤ) : Subgroup (Equiv.Perm I) where
     exact (hσ (τ i) (τ j)).trans (hτ i j)
   inv_mem' := by
     intro σ hσ i j
+    change A (σ.symm i) (σ.symm j) = A i j
     have hh := hσ (σ.symm i) (σ.symm j)
     simpa only [Equiv.apply_symm_apply] using hh.symm
 

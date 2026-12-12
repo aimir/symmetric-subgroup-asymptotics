@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4SupportedRestrictionCutoff
 /-! The filtered physical target maps injectively to the SAME-cutoff
 canonical binary family. Odd choices remain unmarked finite multiplicities. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.BoundedNilpotentTargetConvolution
@@ -65,7 +66,7 @@ theorem canonical_sum (C b r : ℕ) :
 theorem target_le_convolution (C b r : ℕ) : targetCount C b r≤
     PhysicalOddConvolution.count (binaryMoment C) NilpotentTargetConvolution.oddCount b r := by
   have h := (restrictionEncoding C b).homMoment_sum_le r
-  simpa only [Fintype.card_unit,Nat.cast_one,one_mul,canonical_sum] using h
+  simpa only [Fintype.card_unit,Nat.cast_one,one_mul,canonical_sum] using! h
 
 theorem nilpotent_moment_le {C : ℕ} (hC : 1<C) (b r : ℕ) : nilpotentCount C b r≤
     ((b+1 : ℕ)^(3*b) : ℝ) *
@@ -74,5 +75,5 @@ theorem nilpotent_moment_le {C : ℕ} (hC : 1<C) (b r : ℕ) : nilpotentCount C 
   rw [PhysicalGridLabels.card_code] at h
   have hh := mul_le_mul_of_nonneg_left (target_le_convolution C b r)
     (Nat.cast_nonneg ((b+1)^(3*b)) : (0 : ℝ)≤((b+1)^(3*b) : ℕ))
-  simpa only [Nat.cast_pow] using h.trans hh
+  simpa only [Nat.cast_pow] using! h.trans hh
 end SymmetricSubgroupAsymptotics.MarkedC4.BoundedNilpotentTargetConvolution

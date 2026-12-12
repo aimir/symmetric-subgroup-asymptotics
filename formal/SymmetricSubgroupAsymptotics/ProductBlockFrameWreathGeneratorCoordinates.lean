@@ -1,5 +1,6 @@
 import SymmetricSubgroupAsymptotics.ProductBlockFrameWreathEmbedding
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ProductBlockFrame
 variable {X I F : Type} {U : Subgroup (Equiv.Perm X)} (C : ProductBlockFrame U I F)

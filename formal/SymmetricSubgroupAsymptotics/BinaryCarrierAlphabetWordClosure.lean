@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierSourceExtraction
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierSourceExtraction
+
+@[expose] public section
 
 /-!
 # Closure of the complete finite carrier source alphabet
@@ -12,6 +16,7 @@ of these occurrences simultaneously.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

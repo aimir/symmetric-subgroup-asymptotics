@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeOpposition
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckNegativeOrbitRootGroups
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNegativeSimpleRootLine
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootLineNormalizers
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylLatticeLinear
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeOpposition
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckNegativeOrbitRootGroups
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNegativeSimpleRootLine
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootLineNormalizers
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylLatticeLinear
+
+@[expose] public section
 
 /-! The literal relative opposition exchanges both signs of the whole
 root groups and each orbit-zero group. This uses its proved lattice
@@ -60,13 +64,13 @@ theorem opposition_simple_group_map (K : Type) [Field K] (neg : Bool) (i : Fin 4
       (MulAut.conj (canonicalWord rawData K oppositionWord)).toMonoidHom=
       RootLine K (wordRoot A hs hp Base Index oppositionWord (Index i)) at hh
     rw [simple_opposition_label,hpos,hneg] at hh
-    simpa only [relativeOpposition,word_eq_canonicalWord] using hh
+    simpa only [relativeOpposition,word_eq_canonicalWord] using! hh
   · have hh := rootSubgroup_map_word A hd hs hp ho K oppositionWord (negativeIndex A hs hp (Index i))
     change (RootLine K (negativeIndex A hs hp (Index i))).map
       (MulAut.conj (canonicalWord rawData K oppositionWord)).toMonoidHom=
       RootLine K (wordRoot A hs hp Base Index oppositionWord (negativeIndex A hs hp (Index i))) at hh
     rw [negative_simple_opposition_label,hneg,hpos] at hh
-    simpa only [relativeOpposition,word_eq_canonicalWord] using hh
+    simpa only [relativeOpposition,word_eq_canonicalWord] using! hh
 
 theorem opposition_signed_group_map (K : Type) [Field K] (neg : Bool) :
     (rootGroup A hs hp Base Index K neg).map (MulAut.conj (relativeOpposition K)).toMonoidHom=

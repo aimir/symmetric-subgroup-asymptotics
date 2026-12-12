@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveSylow
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckNormalizerEnvelope
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeRootGenerated
-import SymmetricSubgroupAsymptotics.CFSGFixedSubgroupConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveSylow
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckNormalizerEnvelope
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeRootGenerated
+public import SymmetricSubgroupAsymptotics.CFSGFixedSubgroupConjugation
+
+@[expose] public section
 
 /-! Inside any actual intermediate fixed matrix group, the intrinsic
 normalizer of the genuine fixed positive group is exactly the ambient
@@ -69,7 +73,7 @@ theorem upperIn_eq_normalizer_inter (K : Type) [Field K] [Finite K] (sigma : K �
     have hreg := (Subgroup.mem_normalizer_iff.mp hdInv (regularMatrix K).val).mp
       (regularMatrix_mem_signedFixed K sigma)
     have hpositive : d⁻¹ * (regularMatrix K).val * d ∈ Positive K := by
-      simpa only [inv_inv] using hreg.1
+      simpa only [inv_inv] using! hreg.1
     let g : MatrixGroup K := ⟨d,hdH⟩
     have hg : g⁻¹ * regularMatrix K * g ∈ AmbientPositive K := hpositive
     have hn := regular_unique_positive K g hg

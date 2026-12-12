@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDProjectiveSimilitudes
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDProjectiveSimilitudes
+
+@[expose] public section
 
 /-! An actual linear similitude is represented by an actual original
 matrix unit through the checked ambient coordinate equivalence. Its
@@ -6,6 +10,7 @@ permutation on the SAME Q-singular points agrees exactly with the
 original linear similitude point permutation. This is coordinate
 transport, not an abstract recognition hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDLinearSimilitudeCoordinates

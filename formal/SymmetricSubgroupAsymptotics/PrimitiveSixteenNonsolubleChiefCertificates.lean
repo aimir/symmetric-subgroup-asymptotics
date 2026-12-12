@@ -10,6 +10,7 @@ carriers. Only explicit source maps, their proved faithfulness, and
 projective scalar-kernel order3 are used. The scalar cases are quotient
 receipts and make no unique-core claim in the original complement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
@@ -36,7 +37,7 @@ def row12 : SmallAffineChiefOrderSavingCertificate C12 2 := by
     (MonoidHom.range_eq_top.mp
       PrimitiveAffineDegreeTwoPrimitiveSixteenRows12And14Complements.projective12_range)
   have ha : Nat.card (alternatingGroup (Fin 5))=60 := by
-    simpa only [Nat.card_fin] using (nat_card_alternatingGroup (α := Fin 5))
+    simpa only [Nat.card_fin] using! (nat_card_alternatingGroup (α := Fin 5))
   rw [PrimitiveSixteenRows12And14KernelOrders.card12,ha]
   decide +kernel
 
@@ -48,7 +49,7 @@ def row14 : SmallAffineChiefOrderSavingCertificate C14 1 := by
     PrimitiveAffineDegreeTwoPrimitiveSixteenRows12And14Complements.evenProjective14
     PrimitiveAffineDegreeTwoPrimitiveSixteenRows12And14Complements.evenProjective14_surjective
   have ha : Nat.card (alternatingGroup (Fin 5))=60 := by
-    simpa only [Nat.card_fin] using (nat_card_alternatingGroup (α := Fin 5))
+    simpa only [Nat.card_fin] using! (nat_card_alternatingGroup (α := Fin 5))
   rw [PrimitiveSixteenRows12And14KernelOrders.card14,ha]
   decide +kernel
 

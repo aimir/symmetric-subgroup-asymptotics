@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveCover
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralRootLabels
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveCover
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralRootLabels
+
+@[expose] public section
 
 /-! Equal original projective images of genuine defining-characteristic
 p-elements are equal natural matrices. The scalar ambiguity is proved

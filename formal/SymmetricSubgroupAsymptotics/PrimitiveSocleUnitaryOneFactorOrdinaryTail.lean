@@ -1,15 +1,20 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorSylowOrderOrdinaryTail
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryDerivedGoodSylow
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveOrderLower
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2DerivedGoodSylow
-import SymmetricSubgroupAsymptotics.CFSGUnitaryCompleteOuterBudget
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorSylowOrderOrdinaryTail
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryDerivedGoodSylow
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveOrderLower
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2DerivedGoodSylow
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryCompleteOuterBudget
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+
+@[expose] public section
 
 /-! Every admissible ORIGINAL unitary model in the one-factor ordinary
 large-degree tail. The original upper Sylow is restricted to the original
 derived fixed source and then mapped through its actual central quotient.
 Its proved q^(r(r+1)/2) cardinal replaces an unproved generating-pair claim. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleUnitaryOneFactorOrdinaryTail
@@ -36,7 +41,7 @@ theorem genRank_le_ceiling (hk : D.factorCount = 1)
     apply isMulCommutative_iff.mpr
     intro x y
     apply e.injective
-    simpa only [map_mul] using (isMulCommutative_iff.mp h) (e x) (e y)
+    simpa only [map_mul] using! (isMulCommutative_iff.mp h) (e x) (e y)
   obtain ⟨ell,hell⟩ := exists_leastProperIndex D.Simple
   have hellM := CFSGReduction.leastProperIndex_of_mulEquiv e ell hell
   have hfield : q.order ^ r ≤ ell :=

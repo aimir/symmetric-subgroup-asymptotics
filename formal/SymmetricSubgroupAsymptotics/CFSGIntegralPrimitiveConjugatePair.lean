@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegralPrimitiveConjugate
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegralPrimitiveConjugate
+
+@[expose] public section
 
 /-! Two integral unimodular conjugates of primitive matrix generators
 can span the same rational line only with scalar +1 or -1. The argument
@@ -24,7 +28,7 @@ theorem scalar_eq_sign (u v : (Matrix I I ℤ)ˣ) (A B : Matrix I I ℤ)
     rw [←map_mul,Units.inv_mul,map_one]
   have hh := congrArg (fun M : Matrix I I ℚ=>
     f (((v⁻¹ : (Matrix I I ℤ)ˣ) : Matrix I I ℤ))*M*f (v : Matrix I I ℤ)) hc
-  dsimp only at hh
+  try dsimp only at hh
   have hleft : f (((v⁻¹ : (Matrix I I ℤ)ˣ) : Matrix I I ℤ))*
       f ((u : Matrix I I ℤ)*A*((u⁻¹ : (Matrix I I ℤ)ˣ) : Matrix I I ℤ))*
         f (v : Matrix I I ℤ)=

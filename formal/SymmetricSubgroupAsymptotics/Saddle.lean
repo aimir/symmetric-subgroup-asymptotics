@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Foundations
+module
+
+public import SymmetricSubgroupAsymptotics.Foundations
+
+@[expose] public section
 
 /-!
 # The positive saddle

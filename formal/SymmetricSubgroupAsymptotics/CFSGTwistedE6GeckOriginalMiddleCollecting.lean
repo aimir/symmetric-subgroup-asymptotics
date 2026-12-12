@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalSingletonA2
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddlePairedCollecting
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalSingletonA2
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddlePairedCollecting
+
+@[expose] public section
 
 /-! The genuine middle-edge two-factor relation in the ORIGINAL model.
 The singleton factor has its actual norm parameter, while the paired
 factor has coefficient -ab. No factor uniqueness or field agreement is
 assumed in this transport of the literal J word identity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical commutatorElement
@@ -68,6 +73,6 @@ theorem original_middle_commutator (q : CFSG.PrimePower)
         (Multiplicative.ofAdd (-(a*(b : q.Extension 2))))*(simpleWeylGenerated q 2).val⁻¹)
     rw [hw1,hw2]
     exact middle_paired_commutator (q.Extension 2) (definingFieldAutomorphism q 2) a b b.property
-  simpa only [map_commutatorElement,map_mul,map_inv] using congrArg (generatedToOriginal q) hJ
+  simpa only [map_commutatorElement,map_mul,map_inv] using! congrArg (generatedToOriginal q) hJ
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalMiddleCollecting

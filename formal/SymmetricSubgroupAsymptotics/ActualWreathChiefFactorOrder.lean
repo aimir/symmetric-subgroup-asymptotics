@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.SemisimpleChartCoordinateFactorEmbedding
-import SymmetricSubgroupAsymptotics.PermutationalWreathQuotient
-import SymmetricSubgroupAsymptotics.FiniteGroupBinaryOrderGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.SemisimpleChartCoordinateFactorEmbedding
+public import SymmetricSubgroupAsymptotics.PermutationalWreathQuotient
+public import SymmetricSubgroupAsymptotics.FiniteGroupBinaryOrderGenerators
+
+@[expose] public section
 
 /-! Genuine selected-factor order charges in the original wreath kernel.
 An internal simple factor is detected by one literal local-kernel
 coordinate; neither chart origins nor independence of original coordinates
 is assumed. The generator cost remains the factor's actual ordinary rank. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ActualWreathChiefFactorOrder
 open PermutationalWreathProduct

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAColumnRootConjugacy
-import Mathlib.LinearAlgebra.Matrix.Reindex
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAColumnRootConjugacy
+public import Mathlib.LinearAlgebra.Matrix.Reindex
+public import Mathlib.Logic.Equiv.Fin.Basic
+
+@[expose] public section
 
 /-! Literal simultaneous row/column reindexing of SL and its central
 quotient, transporting the proved column-root degree bound to Fin. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -28,7 +33,7 @@ def slReindex (e : m≃n) : Matrix.SpecialLinearGroup m F≃*Matrix.SpecialLinea
     apply Subtype.ext
     exact (Matrix.reindexAlgEquiv F F e).map_mul A.val B.val
 
-private theorem map_center_eq {G K : Type*} [Group G] [Group K] (e : G≃*K) :
+theorem map_center_eq {G K : Type*} [Group G] [Group K] (e : G≃*K) :
     (Subgroup.center G).map e.toMonoidHom=Subgroup.center K := by
   apply le_antisymm
   · rintro x ⟨y,hy,rfl⟩
@@ -61,7 +66,7 @@ theorem field_power_le_proper_index [Finite F] (d : ℕ) (hd : 2≤d)
     intro x _
     have hx : e.symm x∈H.comap e.toMonoidHom := by rw [he];exact Subgroup.mem_top _
     change e (e.symm x)∈H at hx
-    simpa only [MulEquiv.apply_symm_apply] using hx
+    simpa only [MulEquiv.apply_symm_apply] using! hx
   have hh := CFSGTypeAColumnRootConjugacy.field_power_le_proper_index
     (F:=F) (⟨0,by omega⟩ : Fin d) (⟨1,by omega⟩ : Fin d)
     (by
@@ -72,6 +77,6 @@ theorem field_power_le_proper_index [Finite F] (d : ℕ) (hd : 2≤d)
     (H.comap e.toMonoidHom) hK
   have hi : (H.comap e.toMonoidHom).index=H.index :=
     H.index_comap_of_surjective (f:=e.toMonoidHom) e.surjective
-  simpa only [Fintype.card_fin] using hh.trans_eq hi
+  simpa only [Fintype.card_fin] using! hh.trans_eq hi
 
 end SymmetricSubgroupAsymptotics.CFSGTypeAIndexReindex

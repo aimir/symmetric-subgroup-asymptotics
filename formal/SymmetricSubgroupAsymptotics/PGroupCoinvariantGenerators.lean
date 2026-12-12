@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.InducedSubrepresentationCount
-import SymmetricSubgroupAsymptotics.RepresentationCoinvariantHead
-import SymmetricSubgroupAsymptotics.RepresentationHeadExact
-import SymmetricSubgroupAsymptotics.SchurPGroupCapacity
-import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
-import Mathlib.LinearAlgebra.Basis.VectorSpace
+module
+
+public import SymmetricSubgroupAsymptotics.InducedSubrepresentationCount
+public import SymmetricSubgroupAsymptotics.RepresentationCoinvariantHead
+public import SymmetricSubgroupAsymptotics.RepresentationHeadExact
+public import SymmetricSubgroupAsymptotics.SchurPGroupCapacity
+public import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+
+@[expose] public section
 
 /-!
 # Generators from coinvariants for defining-characteristic p-groups
@@ -90,7 +94,7 @@ theorem pGroup_representationGeneratedBy_of_coinvariant_span
   have hqCzero : qC = 0 := by
     apply LinearMap.ext_on_range hspan
     intro i
-    simpa using hqv i
+    simpa using! hqv i
   letI : Finite (V ⧸ M.toSubmodule) :=
     Finite.of_surjective M.toSubmodule.mkQ M.toSubmodule.mkQ_surjective
   have hMlt : M.toSubmodule < ⊤ := lt_top_iff_ne_top.mpr (by
@@ -101,7 +105,7 @@ theorem pGroup_representationGeneratedBy_of_coinvariant_span
     have hx : x ∈ M.toSubmodule ↔
         x ∈ (⊤ : Submodule (ZMod p) V) := by
       rw [htop]
-    simpa only [Submodule.mem_top] using hx)
+    simpa only [Submodule.mem_top] using! hx)
   obtain ⟨x, hx⟩ := SetLike.exists_of_lt hMlt
   letI : Nontrivial (V ⧸ M.toSubmodule) :=
     ⟨⟨M.toSubmodule.mkQ x, 0, by
@@ -116,7 +120,7 @@ theorem pGroup_representationGeneratedBy_of_coinvariant_span
     intro hbot
     have hfmem : f ∈ sigma.dual.invariants := hfixed
     rw [hbot] at hfmem
-    exact hf0 (by simpa only [Submodule.mem_bot] using hfmem)
+    exact hf0 (by simpa only [Submodule.mem_bot] using! hfmem)
   have hinv_pos : 0 < Module.finrank (ZMod p) sigma.dual.invariants :=
     Nat.zero_lt_one.trans_le (Submodule.one_le_finrank_iff.mpr hinv_ne)
   have hhead_pos : 0 < Module.finrank (ZMod p)
@@ -163,7 +167,7 @@ theorem pGroup_representationGeneratedBy_coinvariants
   have hfun : (fun i ↦ Representation.Coinvariants.mk rho
       (rho.asModuleEquiv (v i))) = b := by
     funext i
-    simpa only [v, rho.asModuleEquiv.apply_symm_apply] using hlift i
+    simpa only [v, rho.asModuleEquiv.apply_symm_apply] using! hlift i
   rw [hfun]
   exact b.span_eq
 

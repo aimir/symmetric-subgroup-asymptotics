@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CFSGAlternatingGoodSylowReduction
 /-! The actual original G2 family leaves the exact remaining good-Sylow
 model cases. All undischargeable cases stay explicit in the residual. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

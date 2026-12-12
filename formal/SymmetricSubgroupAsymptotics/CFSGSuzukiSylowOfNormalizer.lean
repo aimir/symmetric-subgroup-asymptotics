@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiBorelPSubgroups
-import SymmetricSubgroupAsymptotics.CFSGSylowNormalizerMaximality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiBorelPSubgroups
+public import SymmetricSubgroupAsymptotics.CFSGSylowNormalizerMaximality
+
+@[expose] public section
 
 /-! Exact conditional assembly inside the pinned actual Suzuki group.
 The normalizer premise is intersected with that original group: scalar
@@ -7,6 +11,7 @@ matrices in the ambient GL normalizer are not silently discarded. This
 helper does not assert that the pending Bruhat/normalizer premise has
 already been proved. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSuzukiSylowOfNormalizer
@@ -30,8 +35,8 @@ theorem modelUnipotent_isPGroup (m : ℕ) : IsPGroup 2 (modelUnipotent m) :=
   (unipotentSubgroup_isPGroup m).comap_of_injective
     (CFSG.Models.SuzukiConstruction.subgroup m).subtype Subtype.val_injective
 
-theorem modelBorel_soluble (m : ℕ) : IsSolvable (modelBorel m) := by
-  letI : IsSolvable (borelEnvelope m) := borelEnvelope_soluble m
+theorem modelBorel_soluble (m : ℕ) : Group.IsSolvable (modelBorel m) := by
+  letI : Group.IsSolvable (borelEnvelope m) := borelEnvelope_soluble m
   let f : modelBorel m →* borelEnvelope m :=
     { toFun := fun x => ⟨x.val.val,x.property⟩
       map_one' := Subtype.ext rfl
@@ -80,8 +85,8 @@ def modelSylow : Sylow 2 (ActualGroup m) :=
     (modelSylow m hN : Subgroup (ActualGroup m))=modelUnipotent m := rfl
 
 theorem modelSylow_normalizer_soluble :
-    IsSolvable (Subgroup.normalizer (modelSylow m hN : Set (ActualGroup m))) := by
-  letI : IsSolvable (modelBorel m) := modelBorel_soluble m
+    Group.IsSolvable (Subgroup.normalizer (modelSylow m hN : Set (ActualGroup m))) := by
+  letI : Group.IsSolvable (modelBorel m) := modelBorel_soluble m
   exact solvable_of_solvable_injective
     (f := Subgroup.inclusion (model_normalizer_le_borel m hN))
     (Subgroup.inclusion_injective _)

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianPairTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianPairTransport
+
+@[expose] public section
 
 /-! Reciprocal orthogonality and fixed multipliers for literal signed
 Hermitian matrix pairings. All characteristics are retained; no

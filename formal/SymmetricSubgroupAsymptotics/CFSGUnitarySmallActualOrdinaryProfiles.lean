@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryActualSylowOrdinaryHead
-import SymmetricSubgroupAsymptotics.CFSGUnitaryCoprimeOuterCardinality
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoOuterGcdBound
-import SymmetricSubgroupAsymptotics.UnitaryBelowThirtyTwoFieldRankParameters
-import SymmetricSubgroupAsymptotics.SmallSharpOuterPairNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryActualSylowOrdinaryHead
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryCoprimeOuterCardinality
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoOuterGcdBound
+public import SymmetricSubgroupAsymptotics.UnitaryBelowThirtyTwoFieldRankParameters
+public import SymmetricSubgroupAsymptotics.SmallSharpOuterPairNumerics
+
+@[expose] public section
 
 /-! The SAME original model supplies both ordinary head and outer
 multiplicity in the bounded unitary parameters. Five parameter states
 have uniform proved cost profiles; the binary rank-three state remains
 explicit, rather than being declared nonsimple or two-generated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGUnitarySmallActualOrdinaryProfiles
 open PrimitiveSocleRawStructure CFSGTwistedAUnitaryCoordinates
@@ -37,7 +42,7 @@ theorem profiles (r : ℕ) (q : CFSG.PrimePower) (hr : 2 ≤ r)
   · have he := ClassicalClassEquationCapacity.exponent_eq_one_of_prime_order q (by rw [hq]; decide)
     have hh := CFSGUnitaryActualSylowOrdinaryHead.genRank_le 2 q (by decide) hs
     have hout := twistedA_rankTwo_outer_order_le_gcd_exponent q (by omega)
-    have hh4 : MarkedC4.genRank (CFSG.Models.TwistedA 2 q) ≤ 4 := by simpa only [he] using hh
+    have hh4 : MarkedC4.genRank (CFSG.Models.TwistedA 2 q) ≤ 4 := by simpa only [he] using! hh
     have hout2 : Nat.card (Outer (CFSG.Models.TwistedA 2 q)) ≤ 2 := by
       norm_num [hq,he] at hout
       exact hout
@@ -47,7 +52,7 @@ theorem profiles (r : ℕ) (q : CFSG.PrimePower) (hr : 2 ≤ r)
       (show q.prime^q.exponent = 2^2 from hq)).2
     have hh := CFSGUnitaryActualSylowOrdinaryHead.genRank_le 2 q (by decide) hs
     have hout := twistedA_rankTwo_outer_order_le_gcd_exponent q (by omega)
-    have hh7 : MarkedC4.genRank (CFSG.Models.TwistedA 2 q) ≤ 7 := by simpa only [he] using hh
+    have hh7 : MarkedC4.genRank (CFSG.Models.TwistedA 2 q) ≤ 7 := by simpa only [he] using! hh
     have hout4 : Nat.card (Outer (CFSG.Models.TwistedA 2 q)) ≤ 4 := by
       norm_num [hq,he] at hout
       exact hout
@@ -55,7 +60,7 @@ theorem profiles (r : ℕ) (q : CFSG.PrimePower) (hr : 2 ≤ r)
   · have he := ClassicalClassEquationCapacity.exponent_eq_one_of_prime_order q (by rw [hq]; decide)
     have hh := CFSGUnitaryActualSylowOrdinaryHead.genRank_le 2 q (by decide) hs
     have hout := twistedA_rankTwo_outer_order_le_gcd_exponent q (by omega)
-    have hh4 : MarkedC4.genRank (CFSG.Models.TwistedA 2 q) ≤ 4 := by simpa only [he] using hh
+    have hh4 : MarkedC4.genRank (CFSG.Models.TwistedA 2 q) ≤ 4 := by simpa only [he] using! hh
     have hout6 : Nat.card (Outer (CFSG.Models.TwistedA 2 q)) ≤ 6 := by
       norm_num [hq,he] at hout
       exact hout
@@ -65,7 +70,7 @@ theorem profiles (r : ℕ) (q : CFSG.PrimePower) (hr : 2 ≤ r)
   · have he := ClassicalClassEquationCapacity.exponent_eq_one_of_prime_order q (by rw [hq]; decide)
     have hh := CFSGUnitaryActualSylowOrdinaryHead.genRank_le 3 q (by decide) hs
     have hout := twistedA_higher_outer_order_le q 0 hn
-    have hh7 : MarkedC4.genRank (CFSG.Models.TwistedA 3 q) ≤ 7 := by simpa only [he] using hh
+    have hh7 : MarkedC4.genRank (CFSG.Models.TwistedA 3 q) ≤ 7 := by simpa only [he] using! hh
     have hout8 : Nat.card (Outer (CFSG.Models.TwistedA 3 q)) ≤ 8 := by
       norm_num [he] at hout
       exact hout
@@ -73,7 +78,7 @@ theorem profiles (r : ℕ) (q : CFSG.PrimePower) (hr : 2 ≤ r)
       omega_le 3 8 hout8 (by decide)⟩)))
   · have he := ClassicalClassEquationCapacity.exponent_eq_one_of_prime_order q (by rw [hq]; decide)
     have hh := CFSGUnitaryActualSylowOrdinaryHead.genRank_le 4 q (by decide) hs
-    have hh11 : MarkedC4.genRank (CFSG.Models.TwistedA 4 q) ≤ 11 := by simpa only [he] using hh
+    have hh11 : MarkedC4.genRank (CFSG.Models.TwistedA 4 q) ≤ 11 := by simpa only [he] using! hh
     have hout2 := CFSGUnitaryCoprimeOuterCardinality.binary_rank_three_or_four_outer_card_le_two
       q hq 1 (Or.inr rfl) hn
     exact Or.inl (Or.inr (Or.inr (Or.inr ⟨by norm_num [hq],hh11,omega_le 1 2 hout2 (by decide)⟩)))

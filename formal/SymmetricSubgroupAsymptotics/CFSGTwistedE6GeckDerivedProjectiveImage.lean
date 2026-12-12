@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedPositiveNoncommute
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckDerivedSylowNormalizer
-import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedPositiveNoncommute
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckDerivedSylowNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+
+@[expose] public section
 
 /-! The literal original simple twisted-E6 model is the central quotient
 of its SAME Derived action image. Actual noncommuting singleton actions
 prove nontriviality. The checked soluble Sylow normalizer transfers;
 two-Sylow generation is still separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -52,7 +57,7 @@ def originalProjectiveImageEquiv (q : CFSG.PrimePower)
 theorem original_exists_sylow_soluble_normalizer (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.TwistedE6 q)] :
     ∃P : Sylow q.prime (CFSG.Models.TwistedE6 q),
-      IsSolvable (Subgroup.normalizer (P : Set (CFSG.Models.TwistedE6 q))) := by
+      Group.IsSolvable (Subgroup.normalizer (P : Set (CFSG.Models.TwistedE6 q))) := by
   let H := (derivedImageAction q).range
   letI : Finite H := Finite.of_surjective (preimageToImage q) (preimageToImage_surjective q)
   let e := originalProjectiveImageEquiv q

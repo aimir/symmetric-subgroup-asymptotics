@@ -16,6 +16,7 @@ normal quotients of a fixed central extension.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -180,7 +181,7 @@ theorem epi_card_le {b : ℕ} (J : Subgroup (Equiv.Perm (Fin b))) :
       calc x = 1 * x := by omega
         _ ≤ m * x := Nat.mul_le_mul_right x (Nat.le_max_left 1 c)
     have hy : y * c ≤ m * y := by
-      simpa [Nat.mul_comm] using Nat.mul_le_mul_right y (Nat.le_max_right 1 c)
+      simpa [Nat.mul_comm] using! Nat.mul_le_mul_right y (Nat.le_max_right 1 c)
     calc x + y * c ≤ m * x + m * y := Nat.add_le_add hx hy
       _ = m * (x + y) := (Nat.mul_add _ _ _).symm
   calc
@@ -215,6 +216,8 @@ namespace DegreeNineCentralProductModel
 
 variable {R : Type*} [Group R] [Finite R]
   (D : DegreeNineCentralProductModel R)
+
+local instance : Fintype (Subgroup R) := Fintype.ofFinite (Subgroup R)
 
 /-- The finite coefficient that pays every literal quotient and every
 factoring projective binary character. -/

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAGeneralLinearCardBound
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
-import Mathlib.RingTheory.RootsOfUnity.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAGeneralLinearCardBound
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
+public import Mathlib.RingTheory.RootsOfUnity.Basic
+
+@[expose] public section
 
 /-! The actual scalar quotient PGL has at most n times the order of PSL.
 The factor n is the proved polynomial-root bound for the actual SL centre;
 no formula for the outer automorphism group is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGProjectiveLinearCardComparison
@@ -16,7 +21,7 @@ theorem specialLinear_center_card_le_dimension :
     Nat.card (Subgroup.center (Matrix.SpecialLinearGroup n F)) ≤ Fintype.card n := by
   letI : NeZero (Fintype.card n) := ⟨Fintype.card_ne_zero⟩
   rw [Nat.card_congr (Matrix.SpecialLinearGroup.center_equiv_rootsOfUnity'
-    (n := n) (R := F) (Classical.arbitrary n)).toEquiv, Nat.card_eq_fintype_card]
+    (n := n) (R := F) (Classical.arbitrary n)).toEquiv]
   exact card_rootsOfUnity F (Fintype.card n)
 
 theorem scalar_injective :
@@ -25,7 +30,7 @@ theorem scalar_injective :
   obtain ⟨i⟩ := ‹Nonempty n›
   apply Units.ext
   have hentry := congrArg (fun A : Matrix.GeneralLinearGroup n F => A.val i i) hab
-  simpa [Matrix.GeneralLinearGroup.scalar, Matrix.scalar_apply] using hentry
+  simpa [Matrix.GeneralLinearGroup.scalar, Matrix.scalar_apply] using! hentry
 
 theorem generalLinear_center_card_eq_units :
     Nat.card (Subgroup.center (Matrix.GeneralLinearGroup n F)) = Nat.card Fˣ := by

@@ -1,4 +1,8 @@
-import Mathlib.GroupTheory.RegularWreathProduct
+module
+
+public import Mathlib.GroupTheory.RegularWreathProduct
+
+@[expose] public section
 
 /-!
 # The faithful permutational wreath action
@@ -12,6 +16,7 @@ sets.  In finite degrees `u` and `s`, the action is then relabelled on
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

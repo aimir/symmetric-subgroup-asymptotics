@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
-import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.FieldSimp
+module
+
+public import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+public import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-! A single small-exponent scalar family for the ACTUAL shared head:
 t=3*2^a, 1<=a<=5. Two fixed integer power certificates provide uniform
 logarithm brackets; only five small square comparisons remain. These
 are arithmetic states, not group or action representatives. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FourPointSharedSmallBinaryTopCeiling
 open IntegerLogSquareRootCeilingCertificate

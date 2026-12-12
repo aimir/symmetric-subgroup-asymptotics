@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.OddKernelCyclicUpperRelativeHead
 /-! A normal binary-kernel head and an odd-by-cyclic actual top share
 at most two relative-head positions for every original normal subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryKernelOddCyclicTopRelativeHeads
 local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩

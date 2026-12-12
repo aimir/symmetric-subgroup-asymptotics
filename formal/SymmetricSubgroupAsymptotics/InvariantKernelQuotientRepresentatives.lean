@@ -6,6 +6,9 @@ import Mathlib.Tactic.Abel
 state modulo whose radical they are measured. Sparse quotient coordinates
 therefore reduce point tests from2^16 assignments to at most2^8. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics
@@ -60,7 +63,7 @@ theorem stabilizer_count_le_of_quotient_representatives
     · intro h
       convert R.sub_mem h hd using 1 <;> abel
     · intro h
-      simpa only [sub_add_cancel] using R.add_mem hd h
+      simpa only [sub_add_cancel] using! R.add_mem hd h
   let e : {i : Fin r // rho (row i) v - v ∈ R} ≃
       {i : Fin r // rho (row i) (sectionMap (projection v)) - sectionMap (projection v) ∈ R} := {
     toFun i := ⟨i.val, (hiff i.val).mp i.property⟩

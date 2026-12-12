@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.PGroupNormalGeneratorCharacterEquality
 proper-normal degree-eight bound. Only finite scalar tables are inspected;
 no normal state is regenerated and no stored profile is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

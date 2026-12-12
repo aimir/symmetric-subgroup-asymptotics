@@ -6,6 +6,7 @@ commutator once their abelianization images agree. The family need not
 generate the ambient group. In particular this applies inside an actual
 node centralizer without claiming to generate that entire centralizer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.InvolutionEvenWordDerived
 

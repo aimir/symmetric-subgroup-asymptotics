@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2HeisenbergCentralAction
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOppositeDisjoint
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2HeisenbergCentralAction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOppositeDisjoint
+
+@[expose] public section
 
 /-! The rank-two Heisenberg centre survives the SAME original derived
 centre quotient. The reversal belongs to that derived source by the
 proved rank-two cover, and literal upper/opposite intersection is one. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -26,7 +31,7 @@ theorem rankTwoOriginalDerived_central_upper_eq_one (q : CFSG.PrimePower)
     refine ⟨z.val, hu, ?_⟩
     have hh := congrArg (fun x : D => x.val) hconj
     change w.val * z.val * w.val⁻¹ = z.val at hh
-    simpa only [hw] using hh
+    simpa only [hw] using! hh
   have hh : z.val ∈ originalUnipotent 2 q ⊓ originalOppositeUnipotent q 2 := ⟨hu, hv⟩
   rw [original_upper_inf_opposite q 2 (by decide)] at hh
   exact Subtype.ext hh
@@ -61,7 +66,7 @@ theorem rankTwoCentralParameterHom_injective (q : CFSG.PrimePower)
   rw [radicalCentral_matrix] at hm
   have hzero : c.toAdd.val = 0 := by
     simpa only [Matrix.add_apply, Matrix.one_apply, if_neg (by decide : (0 : Fin 3) ≠ Fin.last 2),
-      Matrix.single_apply_same, zero_add] using hm
+      Matrix.single_apply_same, zero_add] using! hm
   apply Multiplicative.toAdd.injective
   exact Subtype.ext hzero
 

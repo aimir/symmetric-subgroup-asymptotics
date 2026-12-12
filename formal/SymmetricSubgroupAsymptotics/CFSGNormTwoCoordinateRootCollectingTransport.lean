@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRationalRootCollecting
-import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixMultivariateTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRationalRootCollecting
+public import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixMultivariateTransport
+
+@[expose] public section
 
 /-! Integral two-parameter transport of actual simple/positive-root
 collecting. This is equality of literal unit words over EVERY commutative
@@ -19,7 +23,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
 local notation "D" => realizationData A hs hp b₀ s₀
-private abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
+abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
 
 def positiveRootCommutator (K : Type) [CommRing K] (k : Roots A) (i : Fin r) (t a : K) :
     (CoordMat A hd hs hp ho K)ˣ :=
@@ -59,8 +63,9 @@ theorem simple_positive_collecting (K : Type) [CommRing K] (k : Roots A)
       (MvPolynomial.eval₂Hom (Int.castRingHom ℚ) b).mapMatrix N := by
     intro b
     dsimp only [M,N]
-    simpa only [map_positiveRootCommutator_val,map_weylSelectedRootElement_val,map_mul,
-      MvPolynomial.eval₂Hom_X'] using
+    rw [map_positiveRootCommutator_val,map_weylSelectedRootElement_val]
+    simpa only [map_mul,MvPolynomial.eval₂Hom_X',positiveRootCommutator,
+      weylSelectedRootElement] using
       congrArg (fun u : (CoordMat A hd hs hp ho ℚ)ˣ=>(u : CoordMat A hd hs hp ho ℚ))
         (CFSGNormTwoCoordinateRationalRootCollecting.simple_positive_collecting
           A hd hs hp ho k hk i hpair (b 0) (b 1))

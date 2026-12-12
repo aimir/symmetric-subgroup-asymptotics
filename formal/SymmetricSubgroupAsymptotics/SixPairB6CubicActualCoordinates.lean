@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.SixPairB6CubicPointStabilizer
-import SymmetricSubgroupAsymptotics.SixPairB6CubicOrbitCoordinates
-import SymmetricSubgroupAsymptotics.BinaryPairSubgroupCuts
-import SymmetricSubgroupAsymptotics.CubicKernelCoordinateEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.SixPairB6CubicPointStabilizer
+public import SymmetricSubgroupAsymptotics.SixPairB6CubicOrbitCoordinates
+public import SymmetricSubgroupAsymptotics.BinaryPairSubgroupCuts
+public import SymmetricSubgroupAsymptotics.CubicKernelCoordinateEnvelope
+
+@[expose] public section
 
 /-! Canonical joint cubic coordinates from the ORIGINAL transitive
 12-point action. Its actual point stabilizer gives a rank2 local
 observation; the three original conjugates separate by faithfulness.
 There is no literal point chart, enumeration or coordinate-bound premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace SixPairB6CubicActualCoordinates
@@ -50,7 +55,7 @@ theorem localSpace_mem_iff (v : A) : v ∈ localSpace top A E ↔
       localSpace top A E ↔
     (E.equiv (Multiplicative.ofAdd v) : U) ∈
       MulAction.stabilizer U (0 : Fin 12) at h
-  simpa only [MulEquiv.symm_apply_apply,toAdd_ofAdd] using h
+  simpa only [MulEquiv.symm_apply_apply,toAdd_ofAdd] using! h
 
 variable [MulAction.IsPretransitive U (Fin 12)]
 
@@ -79,7 +84,7 @@ def localChart : (A ⧸ localSpace top A E) ≃ₗ[ZMod 2] (Fin 2 → ZMod 2) :=
   letI : Finite A := module_finite top A E
   have hc : Nat.card (A ⧸ localSpace top A E) =
       2 ^ Module.finrank (ZMod 2) (A ⧸ localSpace top A E) := by
-    simpa only [Nat.card_zmod] using
+    simpa only [Nat.card_zmod] using!
       (Module.natCard_eq_pow_finrank (K := ZMod 2) (V := A ⧸ localSpace top A E))
   have hp : 2 ^ Module.finrank (ZMod 2) (A ⧸ localSpace top A E) = 2^2 :=
     hc.symm.trans (local_quotient_card_four top htop A E)
@@ -110,11 +115,11 @@ theorem observations_separate (v : A)
     obtain ⟨g,hg⟩ := MulAction.exists_smul_eq U (0 : Fin 12) y
     have hm := (observation_eq_zero_iff top htop A E (A.ρ (top g⁻¹) v)).mp (hv (top g⁻¹))
     have hc : g⁻¹*k*g ∈ MulAction.stabilizer U (0 : Fin 12) := by
-      simpa only [E.conjugate,inv_inv] using hm
+      simpa only [E.conjugate,inv_inv] using! hm
     have hz : (g⁻¹*k*g) • (0 : Fin 12) = 0 := MulAction.mem_stabilizer_iff.mp hc
     have he := congrArg (fun x : Fin 12 => g • x) hz
     have he' : k • (g • (0 : Fin 12)) = g • (0 : Fin 12) := by
-      simpa only [mul_smul,smul_inv_smul] using he
+      simpa only [mul_smul,smul_inv_smul] using! he
     rwa [hg] at he'
   have hk : k = 1 := by
     apply eq_of_smul_eq_smul (α := Fin 12)

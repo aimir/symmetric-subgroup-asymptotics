@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.FinitePermutationRegistry
+module
+
+public import SymmetricSubgroupAsymptotics.FinitePermutationRegistry
+
+@[expose] public section
 
 /-!
 # Index-two subgroups are determined by original-generator bits
@@ -10,6 +14,7 @@ are rejected by the original-generator transition equations.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

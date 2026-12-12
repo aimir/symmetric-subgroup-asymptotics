@@ -6,6 +6,7 @@ import Mathlib.Tactic.NormNum
 proper index64 onwards. A single dyadic induction replaces any degree
 menu or finite-field enumeration. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.RankOneComponentOrderCubeNumerics
 
 theorem dyadic_exponent_le (l : ℕ) (hl : 6 ≤ l) :
@@ -21,7 +22,7 @@ theorem dyadic_exponent_le (l : ℕ) (hl : 6 ≤ l) :
 theorem order_cube_le (m : ℕ) (hm : 64 ≤ m) :
     (64 * m ^ 5) ^ 3 ≤ 5 ^ (m - 1) := by
   let l := Nat.log 2 m
-  have hl : 6 ≤ l := Nat.le_log_of_pow_le (by decide) (by simpa using hm)
+  have hl : 6 ≤ l := Nat.le_log_of_pow_le (by decide) (by simpa using! hm)
   have hupper : m ≤ 2 ^ (l + 1) := (Nat.lt_pow_succ_log_self (by decide) m).le
   have hlower : 2 ^ l ≤ m := Nat.pow_log_le_self 2 (by omega)
   have hd := dyadic_exponent_le l hl

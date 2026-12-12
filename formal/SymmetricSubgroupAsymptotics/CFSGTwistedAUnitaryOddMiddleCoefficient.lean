@@ -1,7 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOddOutsidePointCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOddOutsidePointCoordinates
+
+@[expose] public section
 
 /-! Uniform odd-dimensional reconstruction in the literal signed unitary coordinates. The finite field may have order two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
@@ -34,14 +39,14 @@ theorem unitaryOdd_middle_coefficient_unique (q : CFSG.PrimePower) (m : ℕ)
   have hcr := projection_middle_chart q m R r
   have hcs := projection_middle_chart q m R s
   rw [map_smul, hcr, hcs] at hproj
-  have hc1 : c = 1 := smul_left_injective (q.Extension 2) hp0 (by simpa only [one_smul] using hproj)
+  have hc1 : c = 1 := smul_left_injective (q.Extension 2) hp0 (by simpa only [one_smul] using! hproj)
   have hp2 : p (unitaryOddMiddleIndex m) = 0 := unitaryOddHalf_middle_zero q m _ (unitaryOddProjection_mem q m _)
   have hh2 : unitaryOddMiddle q m (unitaryOddMiddleIndex m) = 1 := by
     simp only [unitaryOddMiddle, Pi.single_eq_same]
   have hmid := congrFun hc (unitaryOddMiddleIndex m)
   change (c • (p + r • unitaryOddMiddle q m)) (unitaryOddMiddleIndex m) =
     (p + s • unitaryOddMiddle q m) (unitaryOddMiddleIndex m) at hmid
-  simpa only [hc1, one_smul, Pi.add_apply, Pi.smul_apply, hp2, hh2, smul_eq_mul, mul_one, one_mul, zero_add] using hmid
+  simpa only [hc1, one_smul, Pi.add_apply, Pi.smul_apply, hp2, hh2, smul_eq_mul, mul_one, one_mul, zero_add] using! hmid
 
 theorem exists_unitaryOdd_middle_image_coefficient (q : CFSG.PrimePower) (m : ℕ)
     (f : Equiv.Perm (UnitaryOddPoint q m))

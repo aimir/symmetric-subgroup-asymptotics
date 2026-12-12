@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveAutomorphismLayers
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCube
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveAutomorphismLayers
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCube
+
+@[expose] public section
 
 /-! Fixing the literal centre pointwise fixes the first U3 coordinate
 by cubing, and the middle coordinate on U3-derived by the actual mixed
 commutator. No torus equivariance is needed for these two facts. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoCentreFixingLayers
@@ -16,7 +21,7 @@ open scoped commutatorElement
 theorem cube_coordinates (m : ℕ) (u : fixedPositiveGroup m) :
     u^3=centralHom m (Multiplicative.ofAdd (cubeScalar m (coordinates m u 0))) := by
   obtain ⟨x,rfl⟩ := fixedPositiveChart_surjective m u
-  simpa only [coordinates_chart] using chart_cube m x
+  simpa only [coordinates_chart] using! chart_cube m x
 
 theorem first_fixed (m : ℕ) (f : MulAut (fixedPositiveGroup m))
     (hcentre : ∀ d : Field m,f (centralHom m (Multiplicative.ofAdd d))=

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGE6PositiveRootLowerWitness
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOrderLower
-import SymmetricSubgroupAsymptotics.CFSGExceptionalNormalizerWordIdentity
-import SymmetricSubgroupAsymptotics.PerfectSmallPermutationEmbedding
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6PositiveRootLowerWitness
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOrderLower
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalNormalizerWordIdentity
+public import SymmetricSubgroupAsymptotics.PerfectSmallPermutationEmbedding
+
+@[expose] public section
 
 /-! The small-index E6 branch forces the literal field to have two
 elements. The proof uses only a positive-root lower witness, the proved
 original order lower bound, and the actual faithful coset action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGE6SmallIndexField
@@ -42,7 +47,7 @@ theorem serreTypeE6_order_lower (K : Type) [Field K] [Finite K]
   have hq : 1 ≤ Nat.card K := (Finite.one_lt_card (α := K)).le
   have hpow : Nat.card K ^ 72 ≤ Nat.card K ^ (2 * Nat.card (PositiveRoot CartanMatrix.E₆)) :=
     Nat.pow_le_pow_right hq (by omega)
-  simpa only [hC] using hpow.trans h
+  simpa only [hC] using! hpow.trans h
 
 private theorem e6_projective_finite (K : Type) [Field K] [Finite K]
     [IsSimpleGroup (Projective CartanMatrix.E₆ K)] : Finite (Projective CartanMatrix.E₆ K) := by
@@ -61,7 +66,7 @@ private theorem e6_projective_finite (K : Type) [Field K] [Finite K]
     infer_instance
   have h := original_projective_finite CartanMatrix.E₆ CartanMatrix.E₆_diag CartanMatrix.E₆_transpose
     E6_positive_definite CartanMatrix.E₆_off_diag_nonpos K 0
-  simpa only [hC] using h
+  simpa only [hC] using! h
 
 theorem field_card_eq_two_of_index_lt_twentySeven (K : Type) [Field K] [Finite K]
     (p : ℕ) [Fact p.Prime] [CharP K p] [IsSimpleGroup (Projective CartanMatrix.E₆ K)]

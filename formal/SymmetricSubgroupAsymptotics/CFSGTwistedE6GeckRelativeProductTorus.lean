@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorus
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeTorus
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckNormalizerEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorus
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeTorus
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckNormalizerEnvelope
+
+@[expose] public section
 
 /-! Compatible scalar tuples give actual torus words in the SAME fixed
 root-generated group J. Both literal fixed upper subgroups are normalized,
 and the projected words therefore stabilize both original Sylow groups. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

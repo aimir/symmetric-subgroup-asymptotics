@@ -10,6 +10,7 @@ dual linear part and an explicitly retained translation. No quadratic
 type, orbit classification or equality of forms from their polars is
 assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -19,8 +20,8 @@ variable {K V : Type*} [Field K] [Finite K] [AddCommGroup V] [Module K V]
 
 private theorem square_eq_self (hK : Nat.card K = 2) (a : K) : a * a = a := by
   letI : Fintype K := Fintype.ofFinite K
-  have hc : Fintype.card K = 2 := by simpa only [Nat.card_eq_fintype_card] using hK
-  simpa only [hc, pow_two] using FiniteField.pow_card a
+  have hc : Fintype.card K = 2 := by simpa only [Nat.card_eq_fintype_card] using! hK
+  simpa only [hc, pow_two] using! FiniteField.pow_card a
 
 abbrev Refinement (Q₀ : QuadraticForm K V) :=
   {Q : QuadraticForm K V // Q.polarBilin = Q₀.polarBilin}

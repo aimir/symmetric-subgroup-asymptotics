@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryS16FinalFibreReflection
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16FinalFibreReflection
+
+@[expose] public section
 
 /-!
 # Fixed-label literal naturality for the direct S16 fibre
@@ -12,6 +16,7 @@ applied.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 open scoped Classical

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.External.CFSG.Parameters
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.Chevalley
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.Suzuki
-import Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup
+module
+
+public import SymmetricSubgroupAsymptotics.External.CFSG.Parameters
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.Chevalley
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.Suzuki
+public import Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup
+
+@[expose] public section
 
 namespace CFSG.Models
 noncomputable section

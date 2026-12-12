@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleWeylColumnAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleWeylColumnAction
+
+@[expose] public section
 
 /-! Literal finite-letter bookkeeping for the constant middle word.
 The 56-letter identity here only identifies the tested right-hand word
 with its three factors; equality to the 12-letter word still requires
 all 26 actual-action certificates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGFFourMiddleWeylWordLists
 open CFSGFFourE6MiddleWeylColumnPilot CFSGFFourE6MiddleWeylColumnAction

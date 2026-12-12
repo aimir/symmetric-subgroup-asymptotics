@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankPairedWeyl
-import SymmetricSubgroupAsymptotics.CFSGMatrixPairRotationMonomial
-import SymmetricSubgroupAsymptotics.CFSGMonomialProductCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankPairedWeyl
+public import SymmetricSubgroupAsymptotics.CFSGMatrixPairRotationMonomial
+public import SymmetricSubgroupAsymptotics.CFSGMonomialProductCoordinates
+
+@[expose] public section
 
 /-! All-rank signed monomial chart of the literal paired Weyl word.
 The last two pairs flip, with coefficient minus one; the original
 rank-two and rank-three coordinate carriers are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankWeylCoordinates

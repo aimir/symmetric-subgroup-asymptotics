@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelEnvelope
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckTorusConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelEnvelope
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckTorusConjugation
+
+@[expose] public section
 
 /-! The actual positive subgroup is normal in its literal soluble torus
 envelope. This is the forward containment B ≤ N(U); the reverse

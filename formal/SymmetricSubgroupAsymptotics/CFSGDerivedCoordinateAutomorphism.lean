@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import Mathlib.GroupTheory.Abelianization.Defs
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+@[expose] public section
 
 /-! A genuine surjective coordinate homomorphism with derived kernel
 transports EVERY group automorphism to its actual coordinate group.

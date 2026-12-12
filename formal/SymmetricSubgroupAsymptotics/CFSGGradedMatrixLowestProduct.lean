@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixHighLayerProducts
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixHighLayerProducts
+
+@[expose] public section
 
 /-! Lowest-height multiplication before any root or characteristic
 specialization. Commuting actual units have commuting lowest parts. -/

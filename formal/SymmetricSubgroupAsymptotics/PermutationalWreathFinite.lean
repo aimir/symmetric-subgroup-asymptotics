@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PermutationalWreathProduct
-import Mathlib.Data.Finite.Card
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationalWreathProduct
+public import Mathlib.SetTheory.Cardinal.NatCard
+
+@[expose] public section
 
 /-!
 # Finite cardinality of a permutational wreath product
@@ -10,6 +14,7 @@ equivalence and its cardinality, without changing the group law.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

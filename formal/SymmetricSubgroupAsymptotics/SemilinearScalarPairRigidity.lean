@@ -1,13 +1,18 @@
-import Mathlib.Algebra.Field.Equiv
-import Mathlib.Algebra.Ring.Equiv
-import Mathlib.Algebra.Group.Units.Hom
-import Mathlib.Algebra.GroupWithZero.Units.Basic
+module
+
+public import Mathlib.Algebra.Field.Equiv
+public import Mathlib.Algebra.Ring.Equiv
+public import Mathlib.Algebra.Group.Units.Hom
+public import Mathlib.Algebra.GroupWithZero.Units.Basic
+
+@[expose] public section
 
 /-! One shear reflection forces a common field automorphism on two
 scalar axes. This elementary argument is independent of any group model.
 An application must prove the actual compatibility with its Weyl word;
 this file does not assume or supply that geometric compatibility. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.SemilinearScalarPairRigidity
 variable {K : Type*} [Field K]
@@ -38,6 +43,6 @@ theorem ringEquiv_eq_of_commute (tau nu : K ≃+* K)
   have he := congrArg (fun p : Kˣ × Kˣ => p.2) (h (u,1))
   change Units.map nu.toMonoidHom (u*1) =
     Units.map tau.toMonoidHom u * Units.map nu.toMonoidHom 1 at he
-  simpa only [mul_one, map_one] using he.symm
+  simpa only [mul_one, map_one] using! he.symm
 
 end SymmetricSubgroupAsymptotics.SemilinearScalarPairRigidity

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.TransitiveBinaryGenerators
-import SymmetricSubgroupAsymptotics.CocycleGeneratorBound
+module
+
+public import SymmetricSubgroupAsymptotics.TransitiveBinaryGenerators
+public import SymmetricSubgroupAsymptotics.CocycleGeneratorBound
+
+@[expose] public section
 
 /-! Uniform cocycle and first-cohomology bounds on every original quotient
 of a faithful transitive binary group. The actual source generators are

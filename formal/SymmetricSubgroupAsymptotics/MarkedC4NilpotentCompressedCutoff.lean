@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4EmbeddedPermutationOrbit
 /-! The SAME original orbit cutoff passes through actual fiber compression
 and finite-label images. No cutoff property of a replacement group is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.NilpotentCompressedCutoff
@@ -39,7 +40,7 @@ theorem binary_cutoff : ∀ x : Fin (b+1),
     have ha := (Nat.le_add_right (Nat.card (BinarySupport K (Fin b)))
       (Nat.card (OddSupport K (Fin b)))).trans h
     change Nat.card (PhysicalGridLabels.Active (BinaryFiber K (Fin b))) ≤ Nat.card (Fin b) at ha
-    simpa only [Nat.card_fin,Nat.card_eq_fintype_card,Fintype.card_fin] using ha
+    simpa only [Nat.card_fin,Nat.card_eq_fintype_card,Fintype.card_fin] using! ha
   let p : K →* Binary K := (MonoidHom.fst _ _).comp (equiv K).toMonoidHom
   have hp : Function.Surjective p := by
     intro g
@@ -63,7 +64,7 @@ theorem odd_cutoff : ∀ x : Fin (b+1),
     have ha := (Nat.le_add_left (Nat.card (OddSupport K (Fin b)))
       (Nat.card (BinarySupport K (Fin b)))).trans h
     change Nat.card (PhysicalGridLabels.Active (OddFiber K (Fin b))) ≤ Nat.card (Fin b) at ha
-    simpa only [Nat.card_fin,Nat.card_eq_fintype_card,Fintype.card_fin] using ha
+    simpa only [Nat.card_fin,Nat.card_eq_fintype_card,Fintype.card_fin] using! ha
   let p : K →* OddFactor K := (MonoidHom.snd _ _).comp (equiv K).toMonoidHom
   have hp : Function.Surjective p := by
     intro g

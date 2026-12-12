@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGHomConjugateOrbitCardinality
-import SymmetricSubgroupAsymptotics.CFSGCentralizerFamilySquare
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHomConjugateOrbitCardinality
+public import SymmetricSubgroupAsymptotics.CFSGCentralizerFamilySquare
+
+@[expose] public section
 
 /-! A finite seed menu and literal homomorphism centralizers charge a
 whole root family jointly. The source-group cardinal stays symbolic;
@@ -7,6 +11,7 @@ no exact unipotent order or action-map injectivity is needed. Combining
 this count with strict double-Sylow growth gives the original simple
 least-index square without a separate root-by-root numerical argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHomRootFamilyCoverCardinality

@@ -13,6 +13,7 @@ pair-top `product_triples` table.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -57,11 +58,11 @@ theorem apply_mem
       exact product_mem A.toSubmodule B.toSubmodule
         _ (A.apply_mem_toSubmodule g hx)
         _ (B.apply_mem_toSubmodule g hy)
-  | zero => simpa only [map_zero] using
+  | zero => simpa only [map_zero] using!
       (binaryCoordinateProductSpan A.toSubmodule B.toSubmodule).zero_mem
-  | add x y _ _ hx hy => simpa only [map_add] using
+  | add x y _ _ hx hy => simpa only [map_add] using!
       (binaryCoordinateProductSpan A.toSubmodule B.toSubmodule).add_mem hx hy
-  | smul a x _ hx => simpa only [map_smul] using
+  | smul a x _ hx => simpa only [map_smul] using!
       (binaryCoordinateProductSpan A.toSubmodule B.toSubmodule).smul_mem a hx
 
 /-- The product span as an actual subrepresentation of the natural
@@ -97,16 +98,16 @@ theorem le_of_basis_products
       | mem y hy =>
           obtain ⟨j, rfl⟩ := hy
           exact hproduct i j
-      | zero => simpa using L.zero_mem
+      | zero => simpa using! L.zero_mem
       | add y z _ _ hy hz =>
-          simpa only [mul_add] using L.add_mem hy hz
+          simpa only [mul_add] using! L.add_mem hy hz
       | smul c y _ hy =>
-          simpa only [mul_smul_comm] using L.smul_mem c hy
-  | zero => simpa using L.zero_mem
+          simpa only [mul_smul_comm] using! L.smul_mem c hy
+  | zero => simpa using! L.zero_mem
   | add x z _ _ hx hz =>
-      simpa only [add_mul] using L.add_mem hx hz
+      simpa only [add_mul] using! L.add_mem hx hz
   | smul c x _ hx =>
-      simpa only [smul_mul_assoc] using L.smul_mem c hx
+      simpa only [smul_mul_assoc] using! L.smul_mem c hx
 
 end binaryCoordinateProductSpan
 

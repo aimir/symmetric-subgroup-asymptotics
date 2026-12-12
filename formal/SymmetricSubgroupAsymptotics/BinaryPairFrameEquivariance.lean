@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryPairFrames
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairFrames
+
+@[expose] public section
 
 /-! The literal pair coordinates intertwine original conjugation with
 the actual top permutation action. The offsets of an arbitrary original

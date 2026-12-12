@@ -12,6 +12,7 @@ the original-point binary registry. The original subgroup, its inclusion
 and its actual point conjugator are retained. Nonbinary U is necessary:
 a binary seed itself has no row in the24 nonbinary catalogue. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8LargerBinarySeedCanonicalCoverage

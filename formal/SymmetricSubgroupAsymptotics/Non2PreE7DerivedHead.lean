@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.EpimorphismKernelLabels
-import SymmetricSubgroupAsymptotics.PrimeAbelianization
-import Mathlib.GroupTheory.Solvable
+module
+
+public import SymmetricSubgroupAsymptotics.EpimorphismKernelLabels
+public import SymmetricSubgroupAsymptotics.PrimeAbelianization
+public import Mathlib.GroupTheory.Solvable
+
+@[expose] public section
 
 /-!
 # One common derived source for onto maps
@@ -28,6 +32,7 @@ field of `V`, is in `Non2PreE7DerivedHeadCount`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

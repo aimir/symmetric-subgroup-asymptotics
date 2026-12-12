@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGMatrixDiagonalBlockLift
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMatrixDiagonalBlockLift
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 /-! Every literal general-linear matrix is a chosen one-coordinate
 diagonal times an actual special-linear matrix. No finite-field or
 generation theorem is involved. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGeneralLinearDeterminantCosets
 open CFSGMatrixDiagonalBlockLift

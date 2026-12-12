@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryOriginalWidePhysical
-import SymmetricSubgroupAsymptotics.BinaryOriginalFinitePrefixPhysical
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryOriginalWidePhysical
+public import SymmetricSubgroupAsymptotics.BinaryOriginalFinitePrefixPhysical
+
+@[expose] public section
 
 /-!
 # Every actual binary orbit of degree at least 1024
@@ -12,6 +16,7 @@ The complementary action and all correlations remain unrestricted.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -58,14 +63,16 @@ theorem cover {n : ℕ} (H : Subgroup (Equiv.Perm (Fin n)))
   · subst k
     left
     refine ⟨0,x,?_,hP⟩
-    simpa only [BinaryOriginalFinitePrefixPhysical.halfWidth,
-      BinaryOriginalFinitePrefixPhysical.pairExponent, Fin.val_zero, Nat.add_zero] using hk
+    norm_num [BinaryOriginalFinitePrefixPhysical.halfWidth,
+      BinaryOriginalFinitePrefixPhysical.pairExponent, Fin.val_zero, Nat.add_zero] at hk ⊢
+    exact hk
   by_cases heleven : k=11
   · subst k
     left
     refine ⟨1,x,?_,hP⟩
-    simpa only [BinaryOriginalFinitePrefixPhysical.halfWidth,
-      BinaryOriginalFinitePrefixPhysical.pairExponent] using hk
+    norm_num [BinaryOriginalFinitePrefixPhysical.halfWidth,
+      BinaryOriginalFinitePrefixPhysical.pairExponent] at hk ⊢
+    exact hk
   · right
     refine ⟨2^(k-1),⟨?_,?_⟩,x,?_,hP⟩
     · rw [Nat.log_pow (by decide : 1<2)]

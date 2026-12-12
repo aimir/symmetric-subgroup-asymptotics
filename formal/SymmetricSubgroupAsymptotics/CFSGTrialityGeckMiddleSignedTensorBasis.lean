@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeEdgeOperators
-import Mathlib.LinearAlgebra.LinearIndependent.Defs
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeEdgeOperators
+public import Mathlib.LinearAlgebra.LinearIndependent.Defs
+
+@[expose] public section
 
 /-! The ordered tensor words in the ACTUAL outer edge operators form a
 basis of the eight middle-root coefficient lines. Each is an integral
@@ -39,7 +43,7 @@ private theorem edgePowerSign_unit (a : Cube) (j : Fin 3) (b : Fin 2) (hbit : a 
     edgePowerSign a j b = 1 ∨ edgePowerSign a j b = -1 := by
   by_cases hb : b = 0
   · exact Or.inl (if_pos hb)
-  · simpa only [edgePowerSign, if_neg hb] using edgeSign_unit a j hbit
+  · simpa only [edgePowerSign, if_neg hb] using! edgeSign_unit a j hbit
 
 private theorem edgePower_cube (K : Type) [Field K] (a : Cube) (j : Fin 3)
     (b : Fin 2) (hbit : a j = 0) :
@@ -102,7 +106,7 @@ theorem tensorBasis_unit_sign (a : Cube) :
     ∃ ε : ℤ, (ε=1 ∨ ε= -1) ∧ ∀ (K : Type) [Field K],
       tensorBasis K a = (ε:K) • cubeCoefficient K a := by
   obtain ⟨ε, hε, he⟩ := tensorStage_unit_sign a 3 (by omega)
-  exact ⟨ε, hε, fun K _ => by simpa only [tensorBasis, cubePrefix_three] using he K⟩
+  exact ⟨ε, hε, fun K _ => by simpa only [tensorBasis, cubePrefix_three] using! he K⟩
 
 theorem tensor_coefficients_unique (K : Type) [Field K] (c d : Cube → K)
     (h : (∑ a, c a • tensorBasis K a) = ∑ a, d a • tensorBasis K a) : c = d := by
@@ -117,7 +121,7 @@ theorem tensor_coefficients_unique (K : Type) [Field K] (c d : Cube → K)
   have hsquare : (ε a : K) * (ε a : K) = 1 := by
     rcases hunit with he | he <;> rw [show ε a = _ from he] <;> norm_num
   have he := congrArg (fun x : K => x * (ε a : K)) (congrFun hcoeff a)
-  simpa only [mul_assoc, hsquare, mul_one] using he
+  simpa only [mul_assoc, hsquare, mul_one] using! he
 
 theorem tensorBasis_linearIndependent (K : Type) [Field K] :
     LinearIndependent K (tensorBasis K) := by

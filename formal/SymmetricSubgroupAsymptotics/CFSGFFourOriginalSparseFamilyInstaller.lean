@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreSparseRootFamilyCertificate
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalRootFamilyParents
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalSimpleActionEntries
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreSparseRootFamilyCertificate
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalRootFamilyParents
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalSimpleActionEntries
+
+@[expose] public section
 
 /-! The actual-source binding for the finite F4 integer certificate.
 All rational source weights, simple/Cartan base actions and twenty

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOrbitRootGroups
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSignedSimpleParameters
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootGeneratedPGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOrbitRootGroups
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSignedSimpleParameters
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootGeneratedPGroup
+
+@[expose] public section
 
 /-! Uniform K-parameter homomorphisms for the four actual signed
 identity-twist simple groups. Bool false denotes the outer orbit and
@@ -59,9 +63,9 @@ private theorem negative_parameter_injective {R G : Type*} [AddGroup R] [Group G
   have hneg : x (-t) = x (-u) := by
     apply e.injective
     calc
-      e (x (-t)) = y t := by simpa only [neg_neg] using he (-t)
+      e (x (-t)) = y t := by simpa only [neg_neg] using! he (-t)
       _ = y u := htu
-      _ = e (x (-u)) := by simpa only [neg_neg] using (he (-u)).symm
+      _ = e (x (-u)) := by simpa only [neg_neg] using! (he (-u)).symm
   exact neg_injective (hx hneg)
 
 theorem simpleGeneratedHom_injective (isNegative a : Bool) :
@@ -89,6 +93,6 @@ theorem simpleGeneratedHom_injective (isNegative a : Bool) :
   intro t u he
   apply (Multiplicative.toAdd : Multiplicative K ≃ K).injective
   apply hraw
-  simpa only [simpleGeneratedHom_val] using congrArg Subtype.val he
+  simpa only [simpleGeneratedHom_val] using! congrArg Subtype.val he
 
 end SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckSimpleParameters

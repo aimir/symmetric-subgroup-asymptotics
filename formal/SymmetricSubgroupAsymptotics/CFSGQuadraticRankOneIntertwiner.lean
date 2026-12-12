@@ -1,13 +1,18 @@
-import Mathlib.Algebra.Module.LinearMap.End
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Mathlib.Algebra.Module.LinearMap.End
+public import Mathlib.Tactic.Module
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! Opposite-root intertwining detects the inverse relation in a
 literal quadratic adjoint string, including characteristic two. Only
 one coefficient-one Cartan functional is used; division by two and a
 faithful natural two-dimensional representation are unnecessary. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGQuadraticRankOneIntertwiner
 variable {K M : Type*} [Field K] [AddCommGroup M] [Module K M]
@@ -40,6 +45,6 @@ theorem one_add_mul_eq_zero_of_intertwines
     smul_eq_mul,mul_zero,mul_one,zero_add,add_zero] at hc
   have hz : s*(1+a*b)^2=0 := by linear_combination -hc
   have hp : (1+a*b)^2=0 := (mul_eq_zero.mp hz).resolve_left hs
-  exact mul_self_eq_zero.mp (by simpa only [pow_two] using hp)
+  exact mul_self_eq_zero.mp (by simpa only [pow_two] using! hp)
 
 end SymmetricSubgroupAsymptotics.CFSGQuadraticRankOneIntertwiner

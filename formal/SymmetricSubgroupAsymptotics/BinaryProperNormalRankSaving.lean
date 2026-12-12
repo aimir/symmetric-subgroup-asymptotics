@@ -8,6 +8,8 @@ supplements them. The image and the index refer to the original group.
 These elementary lemmas do not use a finite excess classifier. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -26,7 +28,7 @@ theorem normalGen_add_one_le_top_of_elementary_supplement
   have hjpos : 0 < j := by
     by_contra he
     have hjzero : j = 0 := by omega
-    have hi : N.index = 1 := by simpa only [hjzero, pow_zero] using hj
+    have hi : N.index = 1 := by simpa only [hjzero, pow_zero] using! hj
     exact hproper (Subgroup.index_eq_one.mp hi)
   have heq := normalGen_add_indexExponent_eq_of_elementary_supplement
     p E N hsup hE hexp hG j hj
@@ -84,7 +86,7 @@ theorem normalGen_add_one_le_top_of_full_actual_image
       (F.top.ker ⊔ N).mul_mem
         ((show F.top.ker ≤ F.top.ker ⊔ N from le_sup_left) hk)
         ((show N ≤ F.top.ker ⊔ N from le_sup_right) hn)
-    simpa only [inv_mul_cancel_right] using hprod
+    simpa only [inv_mul_cancel_right] using! hprod
   have hcomm : IsMulCommutative F.top.ker := IsMulCommutative.of_comm fun a b =>
     F.kernelChart.injective (by rw [map_mul, map_mul, mul_comm])
   have hexp (e : F.top.ker) : e ^ 2 = 1 := by

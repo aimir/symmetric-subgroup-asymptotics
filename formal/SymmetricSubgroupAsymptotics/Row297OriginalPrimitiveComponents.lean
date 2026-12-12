@@ -1,6 +1,7 @@
 import SymmetricSubgroupAsymptotics.Row297OriginalBlockFrame
 import SymmetricSubgroupAsymptotics.PrimitiveReferencePairWitness
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Row297OriginalBlockFrame
@@ -18,7 +19,7 @@ def rawWitness (s : Fin 2) (x y : Fin 6) : Original :=
   ((pairWord s x y).map signedGenerator).prod
 private theorem rawWitness_top (s : Fin 2) (x y : Fin 6) :
     blockFrame.top (rawWitness s x y) = 1 := by
-  simpa only [rawWitness, map_list_prod, List.map_map, Function.comp_def, top_signed] using word_top s x y
+  simpa only [rawWitness, map_list_prod, List.map_map, Function.comp_def, top_signed] using! word_top s x y
 def kernelWitness (s : Fin 2) (x y : Fin 6) : blockFrame.top.ker :=
   ⟨rawWitness s x y, rawWitness_top s x y⟩
 private theorem pair_points : ∀ (s : Fin 2) (x y : Fin 6), x ≠ y →

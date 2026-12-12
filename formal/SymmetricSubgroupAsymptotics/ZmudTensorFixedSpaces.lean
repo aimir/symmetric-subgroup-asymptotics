@@ -8,6 +8,8 @@ the other factor remains fixed-free. The proof uses the actual tensor
 coordinates, not only a kernel or character calculation. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical TensorProduct
 
@@ -62,7 +64,7 @@ theorem fixedFree_right
     rw [hz n] at h
     exact h.symm)
   apply e.injective
-  simpa only [map_zero] using he
+  simpa only [map_zero] using! he
 
 /-- Literal trivial action survives the tensor product. -/
 theorem trivial

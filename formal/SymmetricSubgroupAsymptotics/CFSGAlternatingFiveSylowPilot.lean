@@ -6,6 +6,9 @@ Only four displayed permutations and their sixteen pair products occur;
 no collection of subgroups or elements of the full alternating group is
 enumerated. The generic Sylow/normalizer argument is a separate consumer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 
 namespace SymmetricSubgroupAsymptotics.CFSGAlternatingFiveSylowPilot
 

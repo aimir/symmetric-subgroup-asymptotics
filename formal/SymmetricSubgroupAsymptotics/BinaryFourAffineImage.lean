@@ -41,9 +41,9 @@ theorem linearPerm_mem_of_closure {I : Type} (g : I → LinearGroup)
     {r : LinearGroup} (hr : r ∈ Subgroup.closure (Set.range g)) : linearPerm r ∈ H := by
   induction hr using Subgroup.closure_induction with
   | mem r hr => obtain ⟨i, rfl⟩ := hr; exact hg i
-  | one => simpa only [map_one] using H.one_mem
-  | mul r s _ _ hr hs => simpa only [map_mul] using H.mul_mem hr hs
-  | inv r _ hr => simpa only [map_inv] using H.inv_mem hr
+  | one => simpa only [map_one] using! H.one_mem
+  | mul r s _ _ hr hs => simpa only [map_mul] using! H.mul_mem hr hs
+  | inv r _ hr => simpa only [map_inv] using! H.inv_mem hr
 
 /-- One nonzero translation and the actual irreducible linear subgroup
 force every translation into the original permutation subgroup. -/
@@ -75,7 +75,7 @@ theorem translation_mem_of_irreducible
     have hconj : linearPerm r * translationPerm (Multiplicative.ofAdd w) *
         (linearPerm r)⁻¹ = translationPerm (Multiplicative.ofAdd (r w)) := by
       simpa only [map_mul, map_inv, action_inl, action_inr,
-        SemidirectProduct.right_inr, AffineModel.linAut_apply] using
+        SemidirectProduct.right_inr, AffineModel.linAut_apply] using!
         congrArg (action R)
           (AffineModel.conj_inl R (SemidirectProduct.inr (⟨r, hr⟩ : R))
             (Multiplicative.ofAdd w))

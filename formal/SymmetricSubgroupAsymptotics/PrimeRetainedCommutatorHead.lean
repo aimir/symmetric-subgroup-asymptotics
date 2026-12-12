@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PrimeRelativeHeadChainCapacity
-import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalPresentation
-import Mathlib.Data.Nat.Log
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeRelativeHeadChainCapacity
+public import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalPresentation
+public import Mathlib.Data.Nat.Log
+
+@[expose] public section
 
 /-! Retained characters on an original normal chain annihilate its actual
 mixed commutators. This gives a kernel-dimension bound that can be checked
@@ -9,6 +13,7 @@ The quotient and every conjugating element remain those of the original
 ambient group. No splitting, p-group hypothesis or finite menu is used.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 

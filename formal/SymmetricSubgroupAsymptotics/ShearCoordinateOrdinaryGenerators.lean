@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.FiniteGroupPrimeMultiplicityGenerators
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.LinearAlgebra.Basis.Basic
-import Mathlib.Algebra.Module.ZMod
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteGroupPrimeMultiplicityGenerators
+public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.LinearAlgebra.Basis.Basic
+public import Mathlib.Algebra.Module.ZMod
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! Actual two-coordinate shear generation. Ordinary generators for the
 literal coordinate kernel, one prime-field basis of second-axis lifts,
@@ -10,6 +14,7 @@ and the actual shear element generate the original group. Neither a
 split extension nor ordinary generation by arbitrary normal generators is
 assumed. The same coordinate map and same conjugating element are used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ShearCoordinateOrdinaryGenerators
 

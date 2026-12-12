@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDIndexStarSubgroup
-import SymmetricSubgroupAsymptotics.CFSGTypeAColumnRootConjugacy
-import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDIndexStarSubgroup
+public import SymmetricSubgroupAsymptotics.CFSGTypeAColumnRootConjugacy
+public import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+
+@[expose] public section
 
 /-! The original twisted-D least index is at least q^(r-2). The
 retained SL star has all nonidentity elements conjugate in the SAME
 original relative central quotient. The Burnside degree lemma applies
 there directly; no faithful action of a PSL quotient is presumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDIndexStarLower
@@ -42,7 +47,7 @@ theorem star_nonidentity_conjugate (s : ℕ) (q : CFSG.PrimePower)
   rw [← hf, ← hg]
   change j A * j (transvectionSL f.toAdd.property) * (j A)⁻¹ = j (transvectionSL g.toAdd.property)
   have he := congrArg j hA
-  simpa only [map_mul, map_inv] using he
+  simpa only [map_mul, map_inv] using! he
 
 theorem projective_field_power_le_proper_index (s : ℕ) (q : CFSG.PrimePower)
     [IsSimpleGroup (Projective s q)] (H : Subgroup (Projective s q)) (hH : H ≠ ⊤) :
@@ -77,7 +82,7 @@ theorem typeTwistedD_order_power_le_leastProperIndex (r : ℕ) (hr : 4 ≤ r) (q
     [IsSimpleGroup (CFSG.Models.TwistedD r q)] (ell : ℕ)
     (hell : LeastProperIndex (CFSG.Models.TwistedD r q) ell) : q.order ^ (r - 2) ≤ ell := by
   obtain ⟨s, rfl⟩ : ∃ s : ℕ, r = s + 4 := ⟨r - 4, by omega⟩
-  simpa only [show s + 4 - 2 = s + 2 by omega] using
+  simpa only [show s + 4 - 2 = s + 2 by omega] using!
     CFSGTwistedDIndexStarLower.original_field_power_le_leastProperIndex s q ell hell
 
 end SymmetricSubgroupAsymptotics.CFSGReduction

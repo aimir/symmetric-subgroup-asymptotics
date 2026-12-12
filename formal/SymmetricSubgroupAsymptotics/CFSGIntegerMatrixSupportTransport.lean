@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSupport
-import Mathlib.Data.Rat.Cast.CharZero
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSupport
+public import Mathlib.Data.Rat.Cast.CharZero
+
+@[expose] public section
 
 /-! Literal matrix support proved after rational casting descends to the
 integer matrix and hence to every coefficient ring. The grading set is

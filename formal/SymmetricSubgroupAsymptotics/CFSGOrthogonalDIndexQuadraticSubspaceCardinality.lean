@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspaceEquivalence
-import Mathlib.LinearAlgebra.Projectivization.Cardinality
-import Mathlib.Algebra.Module.Submodule.Equiv
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspaceEquivalence
+public import Mathlib.LinearAlgebra.Projectivization.Cardinality
+public import Mathlib.Algebra.Module.Submodule.Equiv
+
+@[expose] public section
 
 /-! Point incidence determines the dimension of an actual Q-zero
 subspace over a finite field. The zero subspace is included. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped LinearAlgebra.Projectivization
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspacePoints
@@ -54,7 +59,7 @@ variable (f : Points Q ≃ Points Q) (l : Planes Q ≃ Planes Q)
 def imagePointsEquiv (W : Subspaces Q) : PointsInside Q W ≃ PointsInside Q (imageSubspace Q f l hinc W) where
   toFun P := ⟨f P.val, (point_le_image_iff Q f l hinc W P.val).mpr P.property⟩
   invFun P := ⟨f.symm P.val, (point_le_image_iff Q f l hinc W (f.symm P.val)).mp (by
-    simpa only [f.apply_symm_apply] using P.property)⟩
+    simpa only [f.apply_symm_apply] using! P.property)⟩
   left_inv P := Subtype.ext (f.symm_apply_apply P.val)
   right_inv P := Subtype.ext (f.apply_symm_apply P.val)
 

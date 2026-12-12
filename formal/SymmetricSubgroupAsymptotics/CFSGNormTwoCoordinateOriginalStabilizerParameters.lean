@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSimpleStabilizer
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalNegativeSimpleAction
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalParameterRigidity
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalCommonField
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSimpleStabilizer
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalNegativeSimpleAction
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalParameterRigidity
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalCommonField
+
+@[expose] public section
 
 /-! The ACTUAL original simple-line stabilizer has common-field scalar
 data, and its positive simple-root parameter action is faithful. Negative
 range preservation is deduced from actual opposite-root geometry, not a
 new input. The original elementary generation discharges final rigidity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalStabilizerParameters
@@ -57,7 +62,7 @@ theorem simple_stabilizer_semilinear
       (simpleStabilizerAction A hd hs hp ho K i f).toMonoidHom =
         originalFullRootLine A hd hs hp ho K i (s₀ j) := by
     have hh := simple_stabilizer_preserves_simple A hd hs hp ho K i f j
-    simpa only [originalSimpleRootGroup_eq_fullRootLine] using hh
+    simpa only [originalSimpleRootGroup_eq_fullRootLine] using! hh
   let F : MulAut (Projective (cartan b₀ s₀) K) := simpleStabilizerAction A hd hs hp ho K i f
   have hdata : ∃ (σ : K ≃+* K) (c : Fin r → K), ∀ j,
       c j ≠ 0 ∧ ∀ a,

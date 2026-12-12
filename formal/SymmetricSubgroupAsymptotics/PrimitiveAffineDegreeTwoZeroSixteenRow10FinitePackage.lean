@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoSixteenOneFrameFinit
 quotient-socle proof with its checked literal natural-module witness. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

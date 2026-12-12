@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGCommutatorProductCrossCommute
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSourceWordAction
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterizedCollecting
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalWeyl
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCommutatorProductCrossCommute
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSourceWordAction
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterizedCollecting
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalWeyl
+
+@[expose] public section
 
 /-! The two paired E6 simple orbits form two commuting A2 edges. Their
 literal paired-root commutator is a paired Weyl conjugate with coefficient
 ONE, uniformly in the coefficient ring and diagram-field parameter. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
@@ -17,7 +22,7 @@ open CFSGNormTwoGeckParameterizedCollecting CFSGNormTwoGeckOrthogonalWeyl
 open CFSGSerreQuadraticMatrix CFSGGeckSerreRepresentation
 open CFSGCommutatorProductCrossCommute
 
-private abbrev partner (i : Fin 2) : Fin 6 := CFSG.Models.e6Twist (pairedNode i)
+abbrev partner (i : Fin 2) : Fin 6 := CFSG.Models.e6Twist (pairedNode i)
 
 private theorem cross_cartan (i j : Fin 2) :
     cartan E6Base E6Index (pairedNode i) (partner j)=0 := by

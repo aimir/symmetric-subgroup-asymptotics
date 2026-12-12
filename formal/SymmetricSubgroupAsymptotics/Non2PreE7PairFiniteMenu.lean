@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7PairPayload
-import SymmetricSubgroupAsymptotics.Non2OriginalFusionPayloadSelection
-import SymmetricSubgroupAsymptotics.ForwardEstimateAlgebra
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7PairPayload
+public import SymmetricSubgroupAsymptotics.Non2OriginalFusionPayloadSelection
+public import SymmetricSubgroupAsymptotics.ForwardEstimateAlgebra
+
+@[expose] public section
 
 /-!
 # Finite residual pair menus on the pre-E7 frontier
@@ -13,6 +17,7 @@ and an exponentially decaying forward estimate.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical

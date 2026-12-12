@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.GrowingMenuMassCertificate
+module
+
+public import SymmetricSubgroupAsymptotics.GrowingMenuMassCertificate
+
+@[expose] public section
 
 /-!
 # Aggregating a growing menu from index and entry bounds
@@ -10,6 +14,7 @@ result keeps the ambient-degree polynomial and adds the two width exponents.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

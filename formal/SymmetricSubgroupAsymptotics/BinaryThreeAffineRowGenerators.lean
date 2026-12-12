@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.FiniteSubgroupJoinWords
 closure equality is structural, so later finite point-word bindings need
 no affine-group cardinality or unproved row correspondence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryThreeAffineRowGenerators
 open BinaryThreeAffineRowActions
@@ -23,7 +24,7 @@ theorem translations_eq_closure : translation.range =
     have h : translationGenerators (points v) ∈
         Subgroup.closure (Set.range translationGenerators) :=
       Subgroup.subset_closure (Set.mem_range_self _)
-    simpa only [translationGenerators,points.symm_apply_apply] using h
+    simpa only [translationGenerators,points.symm_apply_apply] using! h
   · apply (Subgroup.closure_le _).mpr
     rintro g ⟨j,rfl⟩
     exact ⟨points.symm j,rfl⟩

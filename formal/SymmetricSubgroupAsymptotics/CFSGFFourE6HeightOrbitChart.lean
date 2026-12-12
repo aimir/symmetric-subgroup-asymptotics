@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OrbitFactorHeightClass
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OrbitRepresentativeHeights
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OrbitFactorHeightClass
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OrbitRepresentativeHeights
+
+@[expose] public section
 
 /-! Actual per-height products for the nine transported orbit labels.
 Intrinsic root-line coordinates prove separation MODULO the next tail,
 not merely injection of each individual root line. These are the exact
 coset charts consumed by the proved filtered-cardinality inequality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

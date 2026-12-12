@@ -8,6 +8,7 @@ from its displayed three-cycle on the nonzero Klein vectors and its faithful
 action, without identifying a group from its order or listing normal subgroups. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -46,7 +47,7 @@ theorem kleinKernel_minimal (W : Subgroup Complement) (hW : W.Normal)
   by_cases hvp : v.left.toAdd = 0
   · have hvone : v = 1 :=
       SemidirectProduct.ext (Multiplicative.toAdd.injective hvp) hvr
-    simpa only [hvone] using W.one_mem
+    simpa only [hvone] using! W.one_mem
   obtain ⟨z, hz⟩ := local_nonzero_transitive w.left.toAdd v.left.toAdd hwp hvp
   have hc := hW.conj_mem w hw (inr z)
   have hwform : (inl w.left : Complement) = w := SemidirectProduct.ext rfl hwr.symm

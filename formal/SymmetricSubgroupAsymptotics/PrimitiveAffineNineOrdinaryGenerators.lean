@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.TraceySharpLogSquareNumerics
 translation group and literal four-point projective action of its
 complement. No primitive catalogue or general generator bound is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineNineOrdinaryGenerators
@@ -22,7 +23,7 @@ theorem genRank_le_four (hprimitive : MulAction.IsPreprimitive G X)
   have hp9 : P.p ∣ 9 := by
     rcases P.V_pgroup.card_eq_or_dvd with h | h
     · omega
-    · simpa only [hV] using h
+    · simpa only [hV] using! h
   have hp3 : P.p ∣ 3 := P.p_prime.dvd_of_dvd_pow
     (show P.p ∣ (3:ℕ)^2 from hp9)
   have hp : P.p=3 := (Nat.prime_dvd_prime_iff_eq P.p_prime Nat.prime_three).mp hp3

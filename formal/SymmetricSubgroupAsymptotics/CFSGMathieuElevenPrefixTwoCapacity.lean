@@ -5,6 +5,7 @@ eight-code whitelist or has a sparse failed-relator/point witness.
 Whitelisted codes need no positive relation check for this upper bound.
 No proof/resource setting is raised. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuElevenPrefixTwoCapacity

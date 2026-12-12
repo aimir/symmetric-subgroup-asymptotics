@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalBorelNormalizers
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOppositeMinimalParabolics
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalBorelNormalizers
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOppositeMinimalParabolics
+
+@[expose] public section
 
 /-! Both exhaustive minimal-overgroup families descend through the
 actual original projection. Its central kernel lies in the literal
 normalizers, so strictness, minimality and labels survive the quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMinimalParabolics

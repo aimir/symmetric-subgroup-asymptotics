@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairSplitAffineRows
 original frame to the literal low/high point formulas of the carry
 packets. This statement asserts no split model or group classification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 variable {X : Type} {U : Subgroup (Equiv.Perm X)} (F : BinaryPairFrame U (Fin 8))

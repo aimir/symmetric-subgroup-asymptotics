@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalIndexSquare
-import SymmetricSubgroupAsymptotics.CFSGFFourCompleteSufficientSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalIndexSquare
+public import SymmetricSubgroupAsymptotics.CFSGFFourCompleteSufficientSimpleIndex
+
+@[expose] public section
 
 /-! G2's original index square is discharged from the remaining model
 data. Its outer-order budget is still explicit; every other branch is
 unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

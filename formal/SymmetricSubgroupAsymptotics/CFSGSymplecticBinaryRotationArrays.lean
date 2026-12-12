@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
-import Mathlib.Algebra.CharP.Two
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
+public import Mathlib.Algebra.CharP.Two
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! A binary symplectic order-three rotation and a disjoint short root
 can be separated by powers. Three conjugate short-root matrices then
 recover a pure long root. These sparse identities hold in every rank at
 least three; in particular they retain the formerly exceptional rank3. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped CharTwo

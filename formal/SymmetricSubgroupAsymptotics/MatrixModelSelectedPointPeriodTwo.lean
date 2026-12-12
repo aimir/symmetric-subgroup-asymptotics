@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.NoncommutativeTwoFibreGenerators
-import Mathlib.GroupTheory.GroupAction.Period
+module
+
+public import SymmetricSubgroupAsymptotics.NoncommutativeTwoFibreGenerators
+public import Mathlib.GroupTheory.GroupAction.Period
+
+@[expose] public section
 
 /-! Generic bridge extracted from the checked selected Co1 pilot.
 A return at2 and nonreturn at1 for one vector under the FIRST literal
@@ -8,6 +12,7 @@ Noncommutativity supplies genuine units in its two fibres. No raw matrix
 invertibility, whole-matrix power, field primality, finiteness or simplicity
 premise is assumed. The selected vector equations remain explicit inputs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -50,7 +55,7 @@ theorem exists_two_dvd_orderOf (p n : ℕ) (a b : Array String) (v : Vector p n)
     rw [map_pow,hraw]
   have htwo : g ^ 2 • v = v := (hpow 2).trans hreturn
   have hone : g • v = firstEnd p n a v := by
-    simpa only [pow_one] using hpow 1
+    simpa only [pow_one] using! hpow 1
   have hne : g • v ≠ v := fun h => hmoved (hone.symm.trans h)
   have hd : MulAction.period g v ∣ 2 :=
     MulAction.pow_smul_eq_iff_period_dvd.mp htwo
@@ -59,7 +64,7 @@ theorem exists_two_dvd_orderOf (p n : ℕ) (a b : Array String) (v : Vector p n)
     exact hne (MulAction.period_eq_one_iff.mp h)
   have he : MulAction.period g v = 2 :=
     (Nat.dvd_prime Nat.prime_two).mp hd |>.resolve_left hperiod
-  exact ⟨g,by simpa only [he] using MulAction.period_dvd_orderOf g v⟩
+  exact ⟨g,by simpa only [he] using! MulAction.period_dvd_orderOf g v⟩
 
 theorem even_card_of_first_vector_period_two (p n : ℕ) (a b : Array String)
     (v : Vector p n) (hreturn : (firstEnd p n a ^ 2) v = v)

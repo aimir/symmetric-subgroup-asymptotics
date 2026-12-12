@@ -16,6 +16,7 @@ coordinate basis vector is reconstructed as a sum of literal terms
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -176,14 +177,14 @@ theorem generatorDisplacementSpan_le_of_basis_mem
     change delta
       (⟨S.inclusion (Pi.single j 1),
         hSB ⟨Pi.single j 1, rfl⟩⟩ : B.toSubmodule) ∈ D.submodule
-    simpa only [delta, LinearMap.sub_apply, LinearMap.id_apply] using hbasis i j
+    simpa only [delta, LinearMap.sub_apply, LinearMap.id_apply] using! hbasis i j
   have hv : v ∈ S.submoduleOf B.toSubmodule hSB := by
     change (v : Fin w → ZMod 2) ∈ S.space
     rw [← hstate]
     exact v.2
   have := hchart hv
   simpa only [Submodule.mem_comap, delta, LinearMap.sub_apply,
-    LinearMap.id_apply] using this
+    LinearMap.id_apply] using! this
 
 /-- A full-state reverse basis check upgrades the generated displacement
 certificate to an equality. -/

@@ -1,10 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDPositiveSupport
-import SymmetricSubgroupAsymptotics.CFSGSymplecticPositiveSerreSupport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDPositiveSupport
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticPositiveSerreSupport
+
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+@[expose] public section
 
 /-! Nonadjacent literal D simple roots commute, including the two fork
 siblings whose individual matrix products need not vanish. -/
 set_option autoImplicit false
 set_option Elab.async false
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreMatrices
 variable (R : Type*) [CommRing R] (r : ℕ)
 

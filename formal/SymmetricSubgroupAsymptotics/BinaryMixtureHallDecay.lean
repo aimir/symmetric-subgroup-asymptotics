@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryMixtureSmallSupportDecay
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryMixtureSmallSupportDecay
+
+@[expose] public section
 
 /-! Uniform normalized decay in the small-carrier Hall regime. These
 scalar estimates retain the original coefficient shift 2a+4T, the complete
@@ -8,6 +12,7 @@ The actual model count and its original normalizer weights are installed
 by separate counting theorems.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 

@@ -4,6 +4,9 @@ import Mathlib.Analysis.SpecialFunctions.Log.Base
 /-! Conversion of the native logarithmic budget to one fixed real
 polylogarithmic rate, uniformly including degree zero. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 namespace SymmetricSubgroupAsymptotics.CFSGSolubleWreathContainers
 open CFSGSolublePrimitiveContainers
 
@@ -27,7 +30,7 @@ theorem logBudget_real_le (b : ℕ) :
     (logBudget b : ℝ) ≤ 81 * (Real.logb 2 ((b : ℝ) + 2)) ^ 4 := by
   have h := pow_le_pow_left₀ (by positivity :
     (0 : ℝ) ≤ ((logSize b + 1 : ℕ) : ℝ)) (logSize_add_one_real_le b) 4
-  simpa only [logBudget, Nat.cast_pow, mul_pow, show (3 : ℝ) ^ 4 = 81 by norm_num] using h
+  simpa only [logBudget, Nat.cast_pow, mul_pow, show (3 : ℝ) ^ 4 = 81 by norm_num] using! h
 
 theorem containerBudget_real_le (b : ℕ) :
     (containerBudget b : ℝ) ≤ 2592 * (b : ℝ) *
@@ -37,7 +40,7 @@ theorem containerBudget_real_le (b : ℕ) :
   calc
     (containerBudget b : ℝ) ≤ 32 * (b : ℝ) *
         (81 * (Real.logb 2 ((b : ℝ) + 2)) ^ 4) := by
-      simpa only [containerBudget, Nat.cast_mul, Nat.cast_ofNat] using h
+      simpa only [containerBudget, Nat.cast_mul, Nat.cast_ofNat] using! h
     _ = _ := by ring
 
 theorem fullContainerBudget_real_le (b : ℕ) :
@@ -48,7 +51,7 @@ theorem fullContainerBudget_real_le (b : ℕ) :
   calc
     ((33 * b * logBudget b : ℕ) : ℝ) ≤ 33 * (b : ℝ) *
         (81 * (Real.logb 2 ((b : ℝ) + 2)) ^ 4) := by
-      simpa only [Nat.cast_mul, Nat.cast_ofNat] using h
+      simpa only [Nat.cast_mul, Nat.cast_ofNat] using! h
     _ = 2673 * (b : ℝ) * (Real.logb 2 ((b : ℝ) + 2)) ^ 4 := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right (by norm_num : (2673 : ℝ) ≤ 4096)

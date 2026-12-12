@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreRootOperatorInvertible
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreRootOperatorInvertible
+
+@[expose] public section
 
 /-! The first projection of the ACTUAL generated twist graph is onto the
 ACTUAL untwisted model. This uses the now-proved invertibility of every

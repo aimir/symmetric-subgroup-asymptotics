@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGCentralKernelPSubgroups
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateOrbitCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCentralKernelPSubgroups
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateOrbitCardinality
+
+@[expose] public section
 
 /-! Central-kernel separation of p-elements reflects the actual
 inclusion and normalizer geometry of p-subgroups. Separate restriction

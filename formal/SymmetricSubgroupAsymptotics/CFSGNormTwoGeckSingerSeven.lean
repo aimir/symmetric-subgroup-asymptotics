@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSingerCartan
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSingerOutside
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSingerCartan
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSingerOutside
+
+@[expose] public section
 
 /-! Whole-space Singer power seven, proved on the original norm-two Geck
 basis using the six A2 roots, seven outside weights, and Cartan complement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

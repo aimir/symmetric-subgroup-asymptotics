@@ -12,6 +12,8 @@ the elementary kernel's induced-module embedding.
 -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra
 
@@ -48,7 +50,7 @@ theorem topPointStabilizer_index (S : WreathState Q I) (i : I) :
     (S.topPointStabilizer i).index = Fintype.card I := by
   rw [topPointStabilizer, Subgroup.index_comap_of_surjective _ S.top_surjective]
   letI : MulAction.IsPretransitive Q I := S.top_pretransitive
-  simpa only [Fintype.card_eq_nat_card] using
+  simpa only [Fintype.card_eq_nat_card] using!
     MulAction.index_stabilizer_of_transitive Q i
 
 end WreathState
@@ -271,7 +273,7 @@ theorem inducedIntertwiner_injective (i₀ : I) :
     have hraw : PermutationalWreathProduct.Compression.kernelCoordinate
         S.rho phi i₀ (MulAut.conjNormal a n) = 1 := by
       apply C.equiv.injective
-      simpa only [map_one] using hlocal
+      simpa only [map_one] using! hlocal
     have hleft := congrArg Subtype.val hraw
     have hnright : (S.rho n.1).right = 1 :=
       ((PermutationalWreathProduct.mem_mapBase_ker_iff
@@ -300,7 +302,7 @@ theorem inducedIntertwiner_injective (i₀ : I) :
     apply PermutationalWreathProduct.Compression.kernelCoordinate_joint_injective
       S.rho phi S.rho_injective
     funext i
-    simpa only [map_one] using hcoord i
+    simpa only [map_one] using! hcoord i
   have hvw0 : v - w = 0 := by
     rw [← hnval, hn1, map_one]
     rfl
@@ -331,7 +333,7 @@ theorem exists_kernel_normalGen_bound
     RepresentationGeneratedBy.of_comp (E S phi C).quotientRepresentation.ρ
       (QuotientGroup.mk' (K S phi)) hambient
   refine ⟨H, ?_, ?_⟩
-  · simpa only [S.topPointStabilizer_index i] using hbounds
+  · simpa only [S.topPointStabilizer_index i] using! hbounds
   · exact normalGen_le_of_elementaryQuotientRepresentation_generated
       (K S phi) (E S phi C) H hquot
 

@@ -1,6 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGExceptionalDiagramAutomorphisms
-import Mathlib.LinearAlgebra.StdBasis
-import Mathlib.Algebra.Module.Equiv.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalDiagramAutomorphisms
+public import Mathlib.LinearAlgebra.StdBasis
+public import Mathlib.Algebra.Module.Equiv.Basic
+
+public import Mathlib.LinearAlgebra.Matrix.Defs
+@[expose] public section
 
 /-! The actual permutation-linear image of a Cartan diagram group. An
 integral linear map sending every simple vector to its diagram permutation
@@ -58,8 +63,8 @@ def diagramLinearHom (A : Matrix I I ℤ) :
 def diagramLinearGroup (A : Matrix I I ℤ) :
     Subgroup ((I→ℤ)≃ₗ[ℤ](I→ℤ)) := (diagramLinearHom A).range
 
-theorem diagramLinearGroup_soluble (A : Matrix I I ℤ) [IsSolvable (diagramGroup A)] :
-    IsSolvable (diagramLinearGroup A) := by
+theorem diagramLinearGroup_soluble (A : Matrix I I ℤ) [Group.IsSolvable (diagramGroup A)] :
+    Group.IsSolvable (diagramLinearGroup A) := by
   exact solvable_of_surjective (f:=(diagramLinearHom A).rangeRestrict)
     (diagramLinearHom A).rangeRestrict_surjective
 

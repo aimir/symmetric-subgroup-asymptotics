@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGMatrixFlagNormalizer
-import Mathlib.LinearAlgebra.Span.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMatrixFlagNormalizer
+public import Mathlib.LinearAlgebra.Span.Basic
+
+@[expose] public section
 
 /-! A coordinate flag grows by its actual next coordinate vector. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFlagPrefixSpan
 open CFSGMatrixFlagNormalizer
@@ -48,13 +53,13 @@ theorem succ_eq_sup_single (e : I ≃ Fin m) (k : ℕ) (hk : k < m) :
           apply hji
           apply e.injective
           apply Fin.ext
-          simpa only [hei] using he
+          simpa only [hei] using! he
         have hvj := hv j (by omega)
         simp [Pi.sub_apply, Pi.smul_apply, Pi.single_eq_of_ne hji, hvj]
     exact Submodule.mem_sup.mpr ⟨v - v i • Pi.single i (1 : K), hw,
       v i • Pi.single i (1 : K),
       Submodule.smul_mem _ _ (Submodule.subset_span (Set.mem_singleton _)), sub_add_cancel _ _⟩
   · apply sup_le (monotone e (Nat.le_succ k))
-    exact Submodule.span_le.mpr (by simpa only [Set.singleton_subset_iff] using hs)
+    exact Submodule.span_le.mpr (by simpa only [Set.singleton_subset_iff] using! hs)
 
 end SymmetricSubgroupAsymptotics.CFSGFlagPrefixSpan

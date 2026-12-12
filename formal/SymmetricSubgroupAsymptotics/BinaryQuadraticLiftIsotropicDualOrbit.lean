@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryQuadraticLiftDualOrbit
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryQuadraticLiftDualOrbit
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+@[expose] public section
 
 /-! A normalized binary central character already has a sufficiently
 large dual orbit under transvections from ONE totally isotropic coordinate
 space. No full symplectic action or quadratic-type classification is
 assumed. The kernel of its literal restriction supplies all parameters. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryQuadraticLiftIsotropicDualOrbit
@@ -27,7 +32,7 @@ theorem dual_orbit_card_lower [Finite K] (hK : Nat.card K=2)
     ((LinearMap.inl K (Vector (K := K) (I := I)) K).comp
       (LinearMap.inr K (I → K) (I → K)))
   have hr : Module.finrank K L.range ≤ 1 := by
-    simpa only [Module.finrank_self] using Submodule.finrank_le L.range
+    simpa only [Module.finrank_self] using! Submodule.finrank_le L.range
   have hdim := L.finrank_range_add_finrank_ker
   rw [Module.finrank_fintype_fun_eq_card] at hdim
   have hk : Fintype.card I-1 ≤ Module.finrank K L.ker := by omega
@@ -40,7 +45,7 @@ theorem dual_orbit_card_lower [Finite K] (hK : Nat.card K=2)
     have hv : φ ((0,v.val),0)=0 := v.property
     rw [←hcoeff]
     change q0 (0,v.val)+φ ((0,v.val),0)=0
-    simpa only [q0,zero_dotProduct,zero_add] using hv⟩
+    simpa only [q0,zero_dotProduct,zero_add] using! hv⟩
   let g : (I → K) → G := fun v => Classical.choose (htransY v)
   have hg (v : I → K) (x : Vector (K := K) (I := I)) :
       ρ (g v) x=transvectionMap (0,v) x := Classical.choose_spec (htransY v) x

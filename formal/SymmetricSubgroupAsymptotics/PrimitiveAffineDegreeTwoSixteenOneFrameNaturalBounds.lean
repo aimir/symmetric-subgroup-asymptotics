@@ -77,6 +77,7 @@ families. This file does not assume or assert those remaining families.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

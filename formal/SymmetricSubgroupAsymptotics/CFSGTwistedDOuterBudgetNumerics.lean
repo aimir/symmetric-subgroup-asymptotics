@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFieldFactorPermutationBudget
-import SymmetricSubgroupAsymptotics.CFSGSufficientSimpleIndexBounds
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFieldFactorPermutationBudget
+public import SymmetricSubgroupAsymptotics.CFSGSufficientSimpleIndexBounds
+
+@[expose] public section
 
 /-! A quadratic field-power degree lower bound suffices for the actual
 8f outer estimate, refined to 4f in characteristic two. Retaining the
 prime in the logarithm gives the sharp 3 log₂(ell) bound uniformly; no
 extra low-degree case or cubic degree lower bound is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDOuterBudgetNumerics

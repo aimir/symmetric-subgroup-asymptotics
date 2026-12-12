@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSimpleRootCells
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylSquareTorus
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRootSubgroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSimpleRootCells
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylSquareTorus
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRootSubgroup
+
+@[expose] public section
 
 /-! The nonzero-parameter rank-one Gauss factor used in higher-rank
 Bruhat multiplication: W_i U_i(a) belongs to B times a negative simple

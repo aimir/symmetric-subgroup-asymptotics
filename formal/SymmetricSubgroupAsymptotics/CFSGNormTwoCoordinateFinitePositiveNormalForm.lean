@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootParameterEquiv
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootParameterEquiv
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveCardinality
+
+@[expose] public section
 
 /-! A genuine unique ordered-height normal form for the actual Geck U
 over FINITE fields. Surjectivity is the checked actual collection theorem;

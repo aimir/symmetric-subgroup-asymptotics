@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckWordRootIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckWordRootIndex
+
+@[expose] public section
 
 /-! Additive group equivalences for the ACTUAL word-parametrized root
 lines. Their group law is derived from canonicalRoot_add and conjugation;
 the already-proved root-line bijections give the inverse maps. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

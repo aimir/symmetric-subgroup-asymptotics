@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeARootIncidenceGraph
-import SymmetricSubgroupAsymptotics.CFSGTypeARootActionFaithfulness
-import SymmetricSubgroupAsymptotics.CFSGProjectiveIncidenceCollineation
-import SymmetricSubgroupAsymptotics.CFSGSumSideStabilizer
-import SymmetricSubgroupAsymptotics.CFSGColorOrientationIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeARootIncidenceGraph
+public import SymmetricSubgroupAsymptotics.CFSGTypeARootActionFaithfulness
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveIncidenceCollineation
+public import SymmetricSubgroupAsymptotics.CFSGSumSideStabilizer
+public import SymmetricSubgroupAsymptotics.CFSGColorOrientationIndex
+
+@[expose] public section
 
 /-! The actual orientation-preserving automorphisms of PSL inject into
 the canonical projective collineation group. The complementary orientation
 factor is at most two, obtained from the connected incidence graph. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization

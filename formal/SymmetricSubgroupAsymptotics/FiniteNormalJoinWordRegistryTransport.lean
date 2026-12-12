@@ -9,6 +9,7 @@ without adding a normal-list or completeness assumption.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -29,7 +30,7 @@ def mapEquiv (e : G ≃* H) :
     calc
       (C.words i).eval (fun j => e (target j)) =
           e ((C.words i).eval target) := by
-        simpa only [MulEquiv.coe_toMonoidHom] using
+        simpa only [MulEquiv.coe_toMonoidHom] using!
           (FiniteGeneratorWord.map_eval e.toMonoidHom target
             (C.words i)).symm
       _ = e (source i) := congrArg e (C.equations i)
@@ -50,7 +51,7 @@ def mapEquiv (e : G ≃* H) :
     calc
       (C.positiveWords i j).eval (fun j => e (state j)) =
           e ((C.positiveWords i j).eval state) := by
-        simpa only [MulEquiv.coe_toMonoidHom] using
+        simpa only [MulEquiv.coe_toMonoidHom] using!
           (FiniteGeneratorWord.map_eval e.toMonoidHom state
             (C.positiveWords i j)).symm
       _ = e (ambient i * state j * (ambient i)⁻¹) :=
@@ -62,7 +63,7 @@ def mapEquiv (e : G ≃* H) :
     calc
       (C.negativeWords i j).eval (fun j => e (state j)) =
           e ((C.negativeWords i j).eval state) := by
-        simpa only [MulEquiv.coe_toMonoidHom] using
+        simpa only [MulEquiv.coe_toMonoidHom] using!
           (FiniteGeneratorWord.map_eval e.toMonoidHom state
             (C.negativeWords i j)).symm
       _ = e ((ambient i)⁻¹ * state j * ambient i) :=
@@ -105,7 +106,7 @@ def mapEquiv (e : G ≃* H) :
     calc
       C.representativeWord.eval (fun j => e (child j)) =
           e (C.representativeWord.eval child) := by
-        simpa only [MulEquiv.coe_toMonoidHom] using
+        simpa only [MulEquiv.coe_toMonoidHom] using!
           (FiniteGeneratorWord.map_eval e.toMonoidHom child
             C.representativeWord).symm
       _ = e representative := congrArg e C.representativeEquation
@@ -115,7 +116,7 @@ def mapEquiv (e : G ≃* H) :
       ((C.childWords j).map e.toMonoidHom).eval
           (parent := fun i => e (parent i)) (e representative) =
           e ((C.childWords j).eval (parent := parent) representative) := by
-        simpa only [MulEquiv.coe_toMonoidHom] using
+        simpa only [MulEquiv.coe_toMonoidHom] using!
           FiniteNormalJoinWord.eval_map e.toMonoidHom parent representative
             (C.childWords j)
       _ = e (child j) := congrArg e (C.childEquations j)

@@ -13,6 +13,7 @@ simple-group coset action embeds the group into a symmetric group, and
 seven divides the group order. No small-group isomorphism or subgroup
 census is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -30,18 +31,18 @@ theorem projective_card_eq_168 (F : Type*) [Field F] [Finite F]
       Subtype.val_injective
   have hGL : Nat.card (Matrix.GeneralLinearGroup (Fin 3) F) = 168 := by
     rw [Matrix.card_GL_field]
-    have hc : Fintype.card F = 2 := by simpa only [Nat.card_eq_fintype_card] using hF
+    have hc : Fintype.card F = 2 := by simpa only [Nat.card_eq_fintype_card] using! hF
     rw [hc]
     norm_num [Fin.prod_univ_three]
   have hu : Nat.card Fˣ = 1 := by rw [Nat.card_units, hF]
   have hlo : 168 ≤ Nat.card (Matrix.SpecialLinearGroup (Fin 3) F) := by
     have hh := generalLinear_card_le_specialLinear_mul_units (F := F) (n := Fin 3)
-    simpa only [hGL, hu, mul_one] using hh
+    simpa only [hGL, hu, mul_one] using! hh
   have hhi : Nat.card (Matrix.SpecialLinearGroup (Fin 3) F) ≤ 168 := by
     have hh := Nat.card_le_card_of_injective
       (Matrix.SpecialLinearGroup.toGL : Matrix.SpecialLinearGroup (Fin 3) F →
         Matrix.GeneralLinearGroup (Fin 3) F) Matrix.SpecialLinearGroup.toGL_injective
-    simpa only [hGL] using hh
+    simpa only [hGL] using! hh
   have hSL : Nat.card (Matrix.SpecialLinearGroup (Fin 3) F) = 168 := Nat.le_antisymm hhi hlo
   have hZ : Nat.card (Subgroup.center (Matrix.SpecialLinearGroup (Fin 3) F)) = 1 := by
     have hh := specialLinear_center_card_eq_gcd (F := F) (I := Fin 3)
@@ -50,7 +51,7 @@ theorem projective_card_eq_168 (F : Type*) [Field F] [Finite F]
   change Nat.card (Subgroup.center (Matrix.SpecialLinearGroup (Fin 3) F)) *
     Nat.card (Matrix.ProjectiveSpecialLinearGroup (Fin 3) F) =
       Nat.card (Matrix.SpecialLinearGroup (Fin 3) F) at hh
-  simpa only [hZ, one_mul, hSL] using hh
+  simpa only [hZ, one_mul, hSL] using! hh
 
 theorem order_eq_168 (q : CFSG.PrimePower) (hq : q.order = 2) :
     Nat.card (CFSG.Models.A 2 q) = 168 :=

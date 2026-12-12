@@ -6,6 +6,7 @@ permutation actions. The comparator, full original normal-axis sum, actual
 untouched complement, exact hot/cold kernels and fixedrho margin are retained.
 No non-pair/no-C3 action-class membership is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -101,23 +102,23 @@ theorem outer_bound (b : ℕ) (J : Subgroup (Equiv.Perm (Fin b))) :
       D.chart.outerFactor (Real.logb 2 (Nat.card J)) ≤
         D.chart.outerFactor (Real.logb 2 (Nat.factorial b)) := by
     unfold SemisimpleNormalChart.outerFactor
-    apply Finset.prod_le_prod
+    apply Finset.prod_le_prod₀
     · intro k _
       exact add_nonneg zero_le_one
         (D.chart.factorWeight_nonneg
           (Real.logb_nonneg (by norm_num)
             (by exact_mod_cast Nat.card_pos)) k)
     · intro k _
-      simpa only [add_comm] using add_le_add_left
+      simpa only [add_comm] using! add_le_add_left
         (D.chart.factorWeight_mono hlog k) 1
-  simpa only [zero_mul, Real.rpow_zero, mul_one, coefficient] using hfactor
+  simpa only [zero_mul, Real.rpow_zero, mul_one, coefficient] using! hfactor
 
 theorem entryParameters :
     PreE7CharacterEntryParameters preE7CharacterRho w D.degree 0 D.delta
       D.cutoff D.cutoff 0 := by
-  simpa [degree, delta, cutoff] using
+  simpa [degree, delta, cutoff] using!
     (preE7Padded_entryParameters (w := w) (v0 := D.seedDegree) (eta := 0)
-      (by norm_num) D.seedDegree_two_le (by simpa using D.padded_margin))
+      (by norm_num) D.seedDegree_two_le (by simpa using! D.padded_margin))
 
 /-- All original normal axes are paid together, for every predicate. -/
 theorem source_bound (b : ℕ)
@@ -153,8 +154,8 @@ theorem kernel_bound (b : ℕ)
     U P hP D.paddedAction D.paddedAction_injective
     (D.coefficient b) 0 0 0 D.delta D.cutoff (D.coefficient_nonneg b) le_rfl (by
       intro J
-      simpa only [zero_mul,add_zero] using D.source_bound b P J)
-  simpa only [zero_add,fusionWidthColdKernel,zero_div,mul_zero,zero_mul,add_zero] using h
+      simpa only [zero_mul,add_zero] using! D.source_bound b P J)
+  simpa only [zero_add,fusionWidthColdKernel,zero_div,mul_zero,zero_mul,add_zero] using! h
 
 end SemisimpleRoundingFusionData
 end SymmetricSubgroupAsymptotics

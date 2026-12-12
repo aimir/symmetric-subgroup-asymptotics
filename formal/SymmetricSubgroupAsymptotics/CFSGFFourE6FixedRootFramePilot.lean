@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGE6FixedPositiveRootMenu
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6FixedPositiveRootMenu
+
+@[expose] public section
 
 /-! Small literal geometry pilot for the F4 relative Weyl frame count.
 The menu is the diagram-fixed part of the already complete E6 menu;

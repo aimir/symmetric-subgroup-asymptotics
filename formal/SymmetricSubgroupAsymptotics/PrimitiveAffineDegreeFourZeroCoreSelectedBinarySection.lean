@@ -170,7 +170,7 @@ theorem degreeFourSelectedBinaryTranslationSectionMulHom_surjective
     Function.Surjective
       (degreeFourSelectedBinaryTranslationSectionMulHom block P select N) := by
   simpa only [degreeFourSelectedBinaryTranslationSectionMulHom,
-    MonoidHom.coe_comp, Function.comp_apply] using
+    MonoidHom.coe_comp, Function.comp_apply] using!
     (degreeFourSelectedBinaryTargetIntersectionEquiv block P select N).surjective.comp
       ((degreeFourSelectedBinaryTranslationIntersectionHom_surjective block P select N).comp
         (degreeFourSelectedBinarySourceIntersectionEquiv block P select N).symm.surjective)
@@ -184,7 +184,7 @@ private theorem additive_surjective_of_multiplicative_surjective
   obtain ⟨v, hv⟩ := hf (Multiplicative.ofAdd w)
   refine ⟨v.toAdd, ?_⟩
   apply Multiplicative.ofAdd.injective
-  simpa only [ofAdd_toAdd] using hv
+  simpa only [ofAdd_toAdd] using! hv
 
 /-- The original quotient map sees every vector in the selected socle
 intersection. -/
@@ -255,7 +255,7 @@ theorem degreeFourSelectedBinaryTargetIntersectionEquiv_action
           (degreeFourSelectedBinaryTargetIntersectionEquiv block P select N y).toAdd) := by
   simpa only [degreeFourSelectedBinaryTargetIntersectionEquiv,
     degreeFourSelectedBinarySocleTopMap, MonoidHom.coe_comp,
-    Function.comp_apply] using
+    Function.comp_apply] using!
     elementaryIntersectionMulEquiv_equivariant
       (DegreeFourSelectedBinarySocle block P select N)
       (DegreeFourSelectedBinarySocleChart block P select N)
@@ -289,7 +289,7 @@ theorem degreeFourSelectedBinaryTranslationSectionMulHom_equivariant
       ((DegreeFourSelectedBinarySourceSectionInflated block P select N).toRepresentation
         g v.toAdd)) = MulAut.conjNormal g x := by
     have h := congrArg sourceEquiv.symm hsource
-    simpa only [sourceEquiv.symm_apply_apply] using h
+    simpa only [sourceEquiv.symm_apply_apply] using! h
   have htarget : targetEquiv
       (MulAut.conjNormal (QuotientGroup.mk' N.1 g)
         (degreeFourSelectedBinaryTranslationIntersectionHom block P select N x)) =

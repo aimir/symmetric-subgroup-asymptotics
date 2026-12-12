@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.BinaryThreeInvariantSubspaces
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryThreeInvariantSubspaces
+
+@[expose] public section
 
 /-! A fixed vector or fixed dual vector is a subgroup condition, so it
 suffices to check the literal generators of a listed subgroup. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 open scoped Matrix
 
 namespace SymmetricSubgroupAsymptotics.BinaryThreeInvariantSubspaces

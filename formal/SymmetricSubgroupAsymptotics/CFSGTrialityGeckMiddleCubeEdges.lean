@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4MiddleCubeStrings
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionRootLabels
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSignedRootCollecting
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSimpleRootParametrization
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePairCommute
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4MiddleCubeStrings
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionRootLabels
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSignedRootCollecting
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSimpleRootParametrization
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePairCommute
+
+@[expose] public section
 
 /-! Actual outer-simple conjugation on the eight middle roots. A zero
 bit is raised with one fixed integral UNIT sign, valid in every ring;

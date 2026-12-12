@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckHeightSubgroupLifting
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedPositiveSourceImage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckHeightSubgroupLifting
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedPositiveSourceImage
+
+@[expose] public section
 
 /-! Genuine fixed root sections generate the whole twist-fixed upper group.
 The subgroup supplies fixed singleton sections and the literal paired
@@ -7,6 +11,7 @@ products; the finite height filtration supplies the conclusion. In
 particular, surjectivity on fixed height quotients is proved by the
 root-section construction, rather than assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

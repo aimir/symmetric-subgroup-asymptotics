@@ -8,6 +8,7 @@ nine act faithfully on its original additive F3 plane. Both the class
 budget and the nonidentity fixed-space budget are derived internally.
 There is no primitive-action or supplied linear-recognition premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.OrderNineAutomorphismClassBound
@@ -23,8 +24,8 @@ private def ternaryModule (hN : Nat.card N = 9) (hnc : ¬ IsCyclic N) :
     change x.toMul^3=1
     have hexp : Monoid.exponent N=3 :=
       (not_isCyclic_iff_exponent_eq_prime (by decide : Nat.Prime 3)
-        (by simpa only [show (3 : ℕ)^2=9 by decide] using hN)).mp hnc
-    simpa only [hexp] using Monoid.pow_exponent_eq_one x.toMul)
+        (by simpa only [show (3 : ℕ)^2=9 by decide] using! hN)).mp hnc
+    simpa only [hexp] using! Monoid.pow_exponent_eq_one x.toMul)
 
 def automorphismLinear [Module Scalar (Additive N)] :
     MulAut N →* (Additive N ≃ₗ[Scalar] Additive N) where

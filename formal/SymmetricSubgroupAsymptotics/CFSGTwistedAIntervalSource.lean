@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAIntervalBrackets
-import SymmetricSubgroupAsymptotics.CFSGSerreCrossNodeCommutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAIntervalBrackets
+public import SymmetricSubgroupAsymptotics.CFSGSerreCrossNodeCommutation
+
+@[expose] public section
 
 /-! Actual type-A Serre interval vectors, in every rank. Out-of-range
 indices are zero only for convenient recursion; every valid node is the

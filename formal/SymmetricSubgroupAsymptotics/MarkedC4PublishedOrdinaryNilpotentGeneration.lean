@@ -10,6 +10,7 @@ it is exactly the upper bound sl(G) ≤ n, without choosing a numerical sl.
 All literature hypotheses concern ordinary finite groups, not counts,
 characters, marked objects, chosen nilpotent cores, or recovery data. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.OrdinaryNilpotentGeneration
@@ -25,7 +26,10 @@ theorem height_of_subsingleton (n : ℕ) (G : Type) [Group G] [Subsingleton G] :
   | zero =>
     change Subsingleton G
     infer_instance
-  | succ n ih => exact ih (G ⧸ finiteGroupSocle G)
+  | succ n ih =>
+    change Height n (G ⧸ finiteGroupSocle G)
+    haveI : Subsingleton (G ⧸ finiteGroupSocle G) := Quotient.instSubsingletonQuotient _
+    exact ih (G ⧸ finiteGroupSocle G)
 
 theorem height_mono {n m : ℕ} (hnm : n ≤ m) (G : Type) [Group G]
     (h : Height n G) : Height m G := by
@@ -80,8 +84,8 @@ at most the maximum of the factor socle lengths. The equivalent uniform
 upper-bound formulation avoids a choice of an index attaining the maximum. -/
 def PublishedSolubleSubdirectHeight : Prop :=
   ∀ (I : Type) [Fintype I] [Nonempty I]
-    (F : I → Type) [∀ i,Group (F i)] [∀ i,Finite (F i)] [∀ i,IsSolvable (F i)]
-    (G : Type) [Group G] [Finite G] [IsSolvable G]
+    (F : I → Type) [∀ i,Group (F i)] [∀ i,Finite (F i)] [∀ i,Group.IsSolvable (F i)]
+    (G : Type) [Group G] [Finite G] [Group.IsSolvable G]
     (f : G →* ∀ i,F i), Function.Injective f →
     (∀ i,Function.Surjective (fun g => f g i)) →
     ∀ L : ℕ,(∀ i,Height L (F i)) → Height L G
@@ -90,7 +94,7 @@ def PublishedSolubleSubdirectHeight : Prop :=
 length and M bounds Ω of EVERY actual abelian section. Monotonicity of
 4 L √M gives this upper-bound form of the exact published statement. -/
 def PublishedTheoremSeven : Prop :=
-  ∀ (G : Type) [Group G] [Finite G] [IsSolvable G] (L M : ℕ),
+  ∀ (G : Type) [Group G] [Finite G] [Group.IsSolvable G] (L M : ℕ),
     Height L G →
     (∀ (H : Subgroup G) (A : Type) [CommGroup A] [Finite A]
       (f : H →* A), Function.Surjective f →
@@ -101,13 +105,13 @@ def PublishedTheoremSeven : Prop :=
 
 /-- Actual orbit images, not an assumed decomposition, instantiate Lemma8.5. -/
 theorem bounded_height (hsub : PublishedSolubleSubdirectHeight)
-    {C b : ℕ} (G : Subgroup (PermutationGroup b)) [IsSolvable G]
+    {C b : ℕ} (G : Subgroup (PermutationGroup b)) [Group.IsSolvable G]
     (hG : OrbitCutoffFamilies.OrbitCutoff C G) : Height C.factorial G := by
   by_cases hb : b=0
   · subst b
     exact height_of_subsingleton _ G
   · letI : Nonempty (Fin b) := Fin.pos_iff_nonempty.mp (Nat.pos_of_ne_zero hb)
-    letI (x : Fin b) : IsSolvable (BoundedOrbitImages.Image G x) :=
+    letI (x : Fin b) : Group.IsSolvable (BoundedOrbitImages.Image G x) :=
       BoundedOrbitImages.image_solvable G x
     apply hsub (Fin b) (fun x => ↥(BoundedOrbitImages.Image G x)) G
       (BoundedOrbitImages.subdirect G) (BoundedOrbitImages.subdirect_injective G)
@@ -132,7 +136,7 @@ finite generator set in EACH bounded-orbit source. No encoding is assumed. -/
 theorem bounded_nilpotent_generation
     (hsub : PublishedSolubleSubdirectHeight)
     (hseven : PublishedTheoremSeven) (hKP : KovacsPraegerAbelianizationBound)
-    {C b : ℕ} (G : Subgroup (PermutationGroup b)) [IsSolvable G]
+    {C b : ℕ} (G : Subgroup (PermutationGroup b)) [Group.IsSolvable G]
     (hG : OrbitCutoffFamilies.OrbitCutoff C G) :
     ∃ (K : Subgroup G) (S : Finset G), Group.IsNilpotent K ∧
       (S.card : ℝ) ≤ 4*(C.factorial : ℝ)*Real.sqrt (2*b : ℕ) ∧

@@ -1,10 +1,15 @@
-import Mathlib.Data.Matrix.Block
-import Mathlib.Algebra.Group.Subgroup.Defs
+module
+
+public import Mathlib.Data.Matrix.Block
+public import Mathlib.Algebra.Group.Subgroup.Defs
+
+@[expose] public section
 
 /-! Restriction of actual block units with last row (0,1). This is a
 homomorphism on that proved subgroup, not an upper-left-block operation
 asserted multiplicative on arbitrary ambient matrices. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationBlockRestriction
@@ -25,7 +30,7 @@ theorem fixedLastRow_mul (A B : ExtendedMatrix K n)
     (hA : FixedLastRow K n A) (hB : FixedLastRow K n B) : FixedLastRow K n (A * B) := by
   intro j
   have hA' (k : n ⊕ Unit) : A (Sum.inr ()) k = if k = Sum.inr () then 1 else 0 := hA k
-  simpa [Matrix.mul_apply, hA'] using hB j
+  simpa [Matrix.mul_apply, hA'] using! hB j
 
 theorem fixedLastRow_inv (g : (ExtendedMatrix K n)ˣ)
     (hg : FixedLastRow K n g) : FixedLastRow K n (↑g⁻¹ : ExtendedMatrix K n) := by
@@ -34,7 +39,7 @@ theorem fixedLastRow_inv (g : (ExtendedMatrix K n)ˣ)
   have hh := congrArg (fun A : ExtendedMatrix K n => A (Sum.inr ()) j) hm
   have hg' (k : n ⊕ Unit) : (g : ExtendedMatrix K n) (Sum.inr ()) k =
       if k = Sum.inr () then 1 else 0 := hg k
-  simpa [Matrix.mul_apply, hg', Matrix.one_apply, eq_comm] using hh
+  simpa [Matrix.mul_apply, hg', Matrix.one_apply, eq_comm] using! hh
 
 def rowSubgroup : Subgroup (ExtendedMatrix K n)ˣ where
   carrier := {g | FixedLastRow K n g}
@@ -52,7 +57,7 @@ theorem upperBlock_one : upperBlock K n 1 = 1 := by
 theorem upperBlock_mul (A B : ExtendedMatrix K n) (hB : FixedLastRow K n B) :
     upperBlock K n (A * B) = upperBlock K n A * upperBlock K n B := by
   ext i j
-  have hB' : B (Sum.inr ()) (Sum.inl j) = 0 := by simpa using hB (Sum.inl j)
+  have hB' : B (Sum.inr ()) (Sum.inl j) = 0 := by simpa using! hB (Sum.inl j)
   simp [upperBlock, Matrix.mul_apply, Fintype.sum_sum_type, hB']
 
 def upperBlockUnit (g : rowSubgroup K n) : (Matrix n n K)ˣ where

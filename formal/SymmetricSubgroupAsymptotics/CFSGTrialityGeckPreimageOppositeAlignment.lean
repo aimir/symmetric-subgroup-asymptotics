@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPreimageRawCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedBruhatOppositeAlignment
-import SymmetricSubgroupAsymptotics.CFSGConjugateComap
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPreimageRawCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedBruhatOppositeAlignment
+public import SymmetricSubgroupAsymptotics.CFSGConjugateComap
+
+@[expose] public section
 
 /-! The actual fixed-matrix alignment restricts to the SAME derived
 image preimage. Only its genuine positive Sylow is required to cover
@@ -24,7 +28,7 @@ private theorem restrict_alignment {G H : Type*} [Group G] [Group H]
     ∃b∈U,U.map (MulAut.conj g).toMonoidHom=(S.comap i).map (MulAut.conj b).toMonoidHom := by
   have hraw : R⊓R.map (MulAut.conj (i g)).toMonoidHom=⊥ := by
     have hh := congrArg (fun T : Subgroup G=>T.map i) hdisj
-    dsimp only at hh
+    dsimp -failIfUnchanged only at hh
     rwa [Subgroup.map_inf _ _ _ hi,map_conjugate,hU,Subgroup.map_bot] at hh
   obtain ⟨u,hu,he⟩ := halign g hraw
   have huim : u∈U.map i := hU.symm ▸ hu
@@ -33,7 +37,7 @@ private theorem restrict_alignment {G H : Type*} [Group G] [Group H]
     rw [←hU,Subgroup.comap_map_eq_self_of_injective (f := i) hi]
   rw [←hbu] at he
   have hh := congrArg (fun T : Subgroup H=>T.comap i) he
-  dsimp only at hh
+  dsimp -failIfUnchanged only at hh
   rw [comap_conjugate,comap_conjugate,hc] at hh
   exact ⟨b,hb,hh⟩
 

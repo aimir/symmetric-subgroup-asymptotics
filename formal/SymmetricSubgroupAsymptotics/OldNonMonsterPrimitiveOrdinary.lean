@@ -1,10 +1,14 @@
-import SymmetricSubgroupAsymptotics.PrimitiveOrdinaryLieCFSGReduction
-import SymmetricSubgroupAsymptotics.TraceyOrdinaryRetainedIndexResidual
-import SymmetricSubgroupAsymptotics.PrimitiveSocleTitsCompleteOrdinary
-import SymmetricSubgroupAsymptotics.PrimitiveSocleJFourCompleteOrdinary
-import SymmetricSubgroupAsymptotics.PrimitiveSocleYSectionOrdinaryFromSeventeen
-import SymmetricSubgroupAsymptotics.PrimitiveSocleYSectionSmallActionExclusion
-import SymmetricSubgroupAsymptotics.SporadicPairAllDegreeOrdinary
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveOrdinaryLieCFSGReduction
+public import SymmetricSubgroupAsymptotics.TraceyOrdinaryRetainedIndexResidual
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleTitsCompleteOrdinary
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleJFourCompleteOrdinary
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleYSectionOrdinaryFromSeventeen
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleYSectionSmallActionExclusion
+public import SymmetricSubgroupAsymptotics.SporadicPairAllDegreeOrdinary
+
+@[expose] public section
 
 /-! Actual per-model coarse primitive frontend extracted from the checked
 old-family consumers. There is NO old classification hypothesis. The retained
@@ -12,6 +16,7 @@ simple-index numerical input is the existing public residual input, not a new
 ordinary-rank/census callback. Its model is always selected by the explicit e.
 The historical old Monster label is excluded. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OldNonMonsterPrimitiveOrdinary
 open PrimitiveSocleRawStructure CFSGReduction TraceyStrictlySmallerTransitiveActions

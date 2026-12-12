@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalFieldBasis
-import SymmetricSubgroupAsymptotics.CFSGGTwoAxisCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalFieldBasis
+public import SymmetricSubgroupAsymptotics.CFSGGTwoAxisCoordinates
+
+@[expose] public section
 
 /-! A literal seven-coordinate quotient map from the SAME original G2
 integral tensor space onto the native axis hyperplane. The section is
@@ -14,7 +18,7 @@ open CFSG.Models.Chevalley CFSGGTwoSerreMatrices CFSGGTwoAxisCoordinates
 open CFSGGTwoOriginalFieldBasis CFSGGTwoOriginalMatrixCoordinates
 variable (K : Type) [Field K]
 
-private def coordinateProjection : (BasisIndex → K) →ₗ[K] axisHyperplane K where
+def coordinateProjection : (BasisIndex → K) →ₗ[K] axisHyperplane K where
   toFun c := ⟨Sum.elim
     (fun i => match i.val with
       | 0 => c (Sum.inl (false,5))
@@ -50,7 +54,7 @@ private def coordinateProjection : (BasisIndex → K) →ₗ[K] axisHyperplane K
 def sevenProjection : Space CartanMatrix.G₂ K →ₗ[K] axisHyperplane K :=
   (coordinateProjection K).comp (fieldCoordinates K)
 
-private def sectionCoefficients (v : axisHyperplane K) : BasisIndex → K :=
+def sectionCoefficients (v : axisHyperplane K) : BasisIndex → K :=
   Sum.elim (fun z => if z.1 then
     match z.2.val with
     | 1 => v.val (neg 2)

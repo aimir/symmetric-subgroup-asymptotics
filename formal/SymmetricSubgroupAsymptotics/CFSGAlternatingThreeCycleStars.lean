@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGAlternatingThreeCycleGeometry
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingThreeCycleGeometry
+
+@[expose] public section
 
 /-! Three compatible 3-cycles determine their common oriented edge.
 The tetrahedral support alternative is excluded by the actual product
 relations, including in degrees five and six. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -93,7 +98,7 @@ theorem third_normal_form [Fintype α] (a b c d : α) (hfour : [a,b,c,d].Nodup)
       subst z
       grind
     exact False.elim (incompatible_second_edge a b c d e hfour hea (by grind) (by grind)
-      (by simpa only [hr'] using hqr))
+      (by simpa only [hr'] using! hqr))
   · subst x
     have hy : y=a := by
       simp only [cycle,Perm.mul_apply,swap_apply_def] at hxy
@@ -109,6 +114,6 @@ theorem third_normal_form [Fintype α] (a b c d : α) (hfour : [a,b,c,d].Nodup)
       subst z
       grind
     exact False.elim (incompatible_third_edge a b c d e hfour (by grind) heb (by grind)
-      (by simpa only [hr'] using hqr))
+      (by simpa only [hr'] using! hqr))
 
 end SymmetricSubgroupAsymptotics.CFSGAlternatingThreeCycleStars

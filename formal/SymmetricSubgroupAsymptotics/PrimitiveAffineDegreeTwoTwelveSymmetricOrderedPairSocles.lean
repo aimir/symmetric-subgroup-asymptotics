@@ -11,6 +11,7 @@ handles every quotient at once, and a single original four-cycle gives
 three natural-module generators. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveSymmetricOrderedPairSocles
@@ -74,7 +75,7 @@ theorem generates : Subgroup.closure (Set.range generators) = ⊤ := by
       · exact ⟨1, rfl⟩
       · exact ⟨0, rfl⟩
   rw [hset]
-  simpa only [show finRotate 4 (0 : Fin 4) = 1 from rfl] using
+  simpa only [show finRotate 4 (0 : Fin 4) = 1 from rfl] using!
     Equiv.Perm.closure_cycle_adjacent_swap
       (isCycle_finRotate_of_le (by decide : 2 ≤ 4))
       (support_finRotate_of_le (by decide : 2 ≤ 4)) (0 : Fin 4)
@@ -88,9 +89,9 @@ theorem bindings (i : Fin 2) : literalAction (generators i) = row8Generators i :
 theorem original_quotientSocle (N : Subgroup Row8Top) [N.Normal] :
     SocleNormalGeneratorBound (Row8Top ⧸ N) 1 := by
   let q := GeneratedLiteralImage.toTop literalAction generators row8Generators
-    (Equiv.refl _) generates (by simpa using bindings)
+    (Equiv.refl _) generates (by simpa using! bindings)
   have hq : Function.Surjective q := GeneratedLiteralImage.toTop_surjective
-    literalAction generators row8Generators (Equiv.refl _) generates (by simpa using bindings)
+    literalAction generators row8Generators (Equiv.refl _) generates (by simpa using! bindings)
   exact quotientSocleNormalGeneratorBound_one_of_normal_total
     (normalSubgroups_total_of_surjective q hq NaturalFourNormalChains.symmetric_normal_total) N
 

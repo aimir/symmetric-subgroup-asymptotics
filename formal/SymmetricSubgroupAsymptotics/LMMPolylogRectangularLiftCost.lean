@@ -5,6 +5,9 @@ Power2 is the actual simple-kernel/top-rank contribution. The finite
 small-r window is bounded by a finite sum, without a uniform model
 capacity hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open Filter
@@ -25,7 +28,7 @@ theorem uniform_rectangle (C : ℝ) (hC : 0≤C) (d : ℕ) (ε : ℝ) (hε : 0<�
     ∃ N : ℕ, ∀ r t : ℕ, 2≤r → 2≤t → N≤r*t → polyRate C d r t ≤ ε := by
   have hlim : Tendsto (fun r : ℕ => C*((Real.logb 2 (r : ℝ))^d/(r : ℝ)))
       atTop (𝓝 0) := by
-    simpa only [one_mul,add_zero,mul_zero] using
+    simpa only [one_mul,add_zero,mul_zero] using!
       ((Real.tendsto_pow_logb_div_mul_add_atTop (b := 2) 1 0 d one_ne_zero).comp
         tendsto_natCast_atTop_atTop).const_mul C
   obtain ⟨R₀,hR⟩ := eventually_atTop.mp (hlim.eventually (eventually_lt_nhds hε))
@@ -45,7 +48,7 @@ theorem uniform_rectangle (C : ℝ) (hC : 0≤C) (d : ℕ) (ε : ℝ) (hε : 0<�
   have hlt : 1≤Real.logb 2 (t : ℝ) := by
     have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ)<2)
       (by norm_num : (0 : ℝ)<2) htR
-    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ)<2)] using hh
+    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ)<2)] using! hh
   have hs : 1≤Real.sqrt (Real.logb 2 (t : ℝ)) := Real.one_le_sqrt.mpr hlt
   have hspos : 0<Real.sqrt (Real.logb 2 (t : ℝ)) := by linarith only [hs]
   by_cases hlarge : R≤r
@@ -64,7 +67,7 @@ theorem uniform_rectangle (C : ℝ) (hC : 0≤C) (d : ℕ) (ε : ℝ) (hε : 0<�
       hT t ((le_max_right _ _).trans hlargeT)
     have hM : M/Real.sqrt (Real.logb 2 (t : ℝ))≤ε := by
       apply (div_le_iff₀ hspos).mpr
-      simpa only [mul_comm] using (div_le_iff₀ hε).mp hden
+      simpa only [mul_comm] using! (div_le_iff₀ hε).mp hden
     have hcoef : C*((Real.logb 2 (r : ℝ))^d/(r : ℝ))≤M :=
       term_le_sum_abs R (fun i : Fin R => C*((Real.logb 2 (i.val : ℝ))^d/(i.val : ℝ)))
         (⟨r,hsmall⟩ : Fin R)

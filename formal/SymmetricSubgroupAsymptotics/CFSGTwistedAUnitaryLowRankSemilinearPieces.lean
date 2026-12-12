@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPlaneSemilinearity
-import SymmetricSubgroupAsymptotics.CFSGHermitianLocalFieldCoherence
-import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalGallery
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPlaneSemilinearity
+public import SymmetricSubgroupAsymptotics.CFSGHermitianLocalFieldCoherence
+public import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalGallery
+
+@[expose] public section
 
 /-! The actual rank3/4 root-star reconstruction installs the SAME
 generic SemilinearPiece interface used by the higher-rank projective
 restriction engine. All maximal planes are included, with no supplied
 local fundamental-theorem premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization

@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryBinaryRankThreeFrattiniHead
-import SymmetricSubgroupAsymptotics.CFSGUnitaryCoprimeOuterCardinality
-import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorOrdinaryRecurrence
-import SymmetricSubgroupAsymptotics.PrimitiveSocleLeastIndexDegreeComparison
-import SymmetricSubgroupAsymptotics.SmallSharpOuterPairNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryBinaryRankThreeFrattiniHead
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryCoprimeOuterCardinality
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorOrdinaryRecurrence
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleLeastIndexDegreeComparison
+public import SymmetricSubgroupAsymptotics.SmallSharpOuterPairNumerics
+
+@[expose] public section
 
 /-! The SAME actual binary rank-three unitary model has ordinary head4,
 outer cardinal at most2, and actual minimum index at least8. Its literal
 one-factor primitive recurrence therefore pays every action degree.
 No generating-pair or new proper-index premise is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleUnitaryBinaryRankThreeOrdinary
 open PrimitiveSocleRawStructure
@@ -28,7 +33,7 @@ theorem genRank_le_ceiling (hk : D.factorCount = 1) (q : CFSG.PrimePower)
   have hm := CFSGReduction.leastProperIndex_of_mulEquiv e ell hell
   have hfield := CFSGTwistedAUnitaryCoordinates.twistedA_admissible_order_power_le_leastProperIndex
     3 (by omega) q (by omega) ell hm
-  have hell8 : 8 ≤ ell := by simpa only [hq] using hfield
+  have hell8 : 8 ≤ ell := by simpa only [hq] using! hfield
   have hn8 := hell8.trans (PrimitiveSocleLeastIndexDegreeComparison.least_index_le_degree D ell hell)
   have hhead : MarkedC4.genRank D.Simple ≤ 4 := by
     rw [CoprimeNilpotentProductGenerators.genRank_mulEquiv e]

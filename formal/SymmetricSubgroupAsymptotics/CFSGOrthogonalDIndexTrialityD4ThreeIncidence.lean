@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ThreeExtensions
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2LineIncidence
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ThreeExtensions
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2LineIncidence
+
+@[expose] public section
 
 /-! Each actual singular three-space above the original D4 root plane
 has precisely its displayed two maximal extensions. This is local
 incidence on the original quadratic space, not triality recognition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace
@@ -17,7 +22,7 @@ theorem extension_le_extension_iff (L N : Submodule K (Index 2 → K)) :
   constructor
   · intro h z hz
     have hh := h (twiceTail_mem_extension K L z hz)
-    simpa only [twiceTail_leftInverse] using hh.2.2
+    simpa only [twiceTail_leftInverse] using! hh.2.2
   · intro h x hx
     exact ⟨hx.1, hx.2.1, h hx.2.2⟩
 

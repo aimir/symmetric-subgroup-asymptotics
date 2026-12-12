@@ -9,6 +9,7 @@ chain spans all twelve coordinates, so every actual invariant subspace
 has one generator by the polynomial/PID theorem. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped MonoidAlgebra BigOperators
 

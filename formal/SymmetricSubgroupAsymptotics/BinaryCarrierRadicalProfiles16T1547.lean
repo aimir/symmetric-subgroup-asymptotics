@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalCenter16T1547
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalCenter16T1547
+
+@[expose] public section
 
 /-! Four exact order profiles cover EVERY whole-original-group normal
 subgroup inside the actual relative derived radical of 16T1547. They
 follow from the central order-two subgroup, exact relative radicals, and
 original quotient-center identities; no normal-plane menu is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement

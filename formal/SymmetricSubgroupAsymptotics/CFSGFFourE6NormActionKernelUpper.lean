@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormSimpleParameters
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormOppositeImages
-import SymmetricSubgroupAsymptotics.CFSGOpposedSimpleImageKernel
-import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedGeneratedGroup
-import SymmetricSubgroupAsymptotics.CFSGE6GeckOpposedImageKernel
-import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedPairNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormSimpleParameters
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormOppositeImages
+public import SymmetricSubgroupAsymptotics.CFSGOpposedSimpleImageKernel
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedGeneratedGroup
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckOpposedImageKernel
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedPairNormalizer
+
+@[expose] public section
 
 /-! The actual norm26 kernel lies in the same original Geck diagonal
 pair normalizer. The proof uses only nontrivial simple images and opposed
 image disjointness, never ordinary F4 simplicity or full-U faithfulness. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
@@ -115,7 +120,7 @@ theorem kernel_negative_normalizes [CharP K 2] (g:J) (hg:g∈(generatedNormActio
   let c:J:=w⁻¹*g*w
   have hcker:c∈(generatedNormAction K).ker := by
     have h:=(inferInstance:(generatedNormAction K).ker.Normal).conj_mem g hg w⁻¹
-    simpa only [inv_inv] using h
+    simpa only [inv_inv] using! h
   have hcpos:=kernel_positive_normalizes K c hcker
   have hN:(Subgroup.normalizer (signedFixed K (RingEquiv.refl K) false:Set (Matrix GeckIndex GeckIndex K)ˣ)).map
       (MulAut.conj (relativeOpposition K)).toMonoidHom=

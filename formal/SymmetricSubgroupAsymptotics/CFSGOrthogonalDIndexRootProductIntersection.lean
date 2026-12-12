@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootDisplacements
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootDisplacements
+
+@[expose] public section
 
 /-! Commuting nontrivial original D root elements whose product is an
 original root have intersecting original root planes. The mixed product
 is killed only in the disjoint-image contradiction branch. Consequently
 the proof is valid in characteristic two without cancelling two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootDisplacements

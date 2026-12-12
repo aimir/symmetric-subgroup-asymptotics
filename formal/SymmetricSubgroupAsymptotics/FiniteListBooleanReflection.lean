@@ -6,6 +6,7 @@ prove a single Bool equality, rather than constructing a Decidable proof tree
 for a finite universal proposition. Completeness and soundness are independent
 of any candidate count or group-theoretic capacity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.FiniteListBooleanReflection
 
 def subtypeList {α : Type*} (xs : List α) (p : α → Prop) [DecidablePred p] :
@@ -26,6 +27,6 @@ theorem not_beq_sound {α : Type*} [BEq α] [LawfulBEq α]
     (a b : α) (h : (!(a == b)) = true) : a ≠ b := by
   intro he
   subst b
-  simpa using h
+  simpa using! h
 
 end SymmetricSubgroupAsymptotics.FiniteListBooleanReflection

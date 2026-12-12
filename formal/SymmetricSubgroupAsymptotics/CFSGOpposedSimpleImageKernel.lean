@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOpposedSubgroupKernel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOpposedSubgroupKernel
+
+@[expose] public section
 
 /-! Opposed image recognition needs nontriviality only on the actual
 simple witnesses extracted from strict upper overgroups. Subsequent
 centrality needs injectivity only on a normalized generating root family,
 not on the whole positive subgroup. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGOpposedSimpleImageKernel
@@ -32,7 +37,7 @@ theorem normalizerPullback_le_upper_of_image_witness
   apply hne
   have h:=congrArg (fun z:Q=>(f n)⁻¹*z*f n) hzero
   simpa only [map_mul,map_inv,mul_assoc,inv_mul_cancel,mul_inv_cancel,
-    inv_mul_cancel_left,mul_inv_cancel_left,one_mul,mul_one] using h
+    inv_mul_cancel_left,mul_inv_cancel_left,one_mul,mul_one] using! h
 
 theorem kernel_le_upper_of_image_witness
     (f:G→*Q) (U V B:Subgroup G)
@@ -61,7 +66,7 @@ theorem kernel_le_center_of_normalizing_injective_family
     have he:f (k*t*k⁻¹)=f t := by
       rw [map_mul,map_mul,map_inv,show f k=1 from hk,one_mul,inv_one,mul_one]
     have hraw:=congrArg (fun z:G=>z*k) (hinj i hc ht he)
-    simpa only [mul_assoc,inv_mul_cancel,mul_one] using hraw
+    simpa only [mul_assoc,inv_mul_cancel,mul_one] using! hraw
   have hall:(⊤:Subgroup G)≤Subgroup.centralizer ({k}:Set G) := by
     rw [←hgen]
     exact iSup_le hcentralizes

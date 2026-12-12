@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.AbelianSemidirectSubgroupCentralizerBound
 all-subgroup class bound with one extra GM power. The projected kernel
 and complement remain those of the original subgroup throughout. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -35,7 +36,7 @@ theorem subgroup_class_card_le (hp : p = 2) (hN : Nat.card N = 32)
   have hproper (K : Subgroup N) (hK : K ≠ ⊤) : Nat.card K ≤ 16 :=
     BinaryFiveElementSemidirectClassBound.proper_subgroup_card_le_sixteen hN K hK
   have hcapacity : Nat.card N ≤ 16 * 43904 := by rw [hN]; decide
-  simpa only [show 16 * (43904 + 1) = 702480 by decide] using
+  simpa only [show 16 * (43904 + 1) = 702480 by decide] using!
     AbelianSemidirectSubgroupCentralizerBound.subgroup_class_card_le
       φ 16 43904 hfixed hcent hproper hcapacity L
 

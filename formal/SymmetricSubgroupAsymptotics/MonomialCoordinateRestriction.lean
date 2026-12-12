@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.MonomialActualCoefficients
+module
+
+public import SymmetricSubgroupAsymptotics.MonomialActualCoefficients
+
+@[expose] public section
 
 /-! Equivariant coordinate maps restrict the same actual monomial
 representation. The restricted coefficients satisfy the representation
 laws because they were extracted from the original operators. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MonomialCoordinateRestriction

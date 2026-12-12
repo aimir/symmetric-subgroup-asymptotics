@@ -1,17 +1,22 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierCommutatorWords16T1332
-import SymmetricSubgroupAsymptotics.BinaryCarrierDerived16T1332
-import SymmetricSubgroupAsymptotics.PrimeDerivedEvaluationPairing
-import SymmetricSubgroupAsymptotics.PrimeAbelianizationGeneratorCoordinates
-import SymmetricSubgroupAsymptotics.StarAlternatingSeparation
-import Mathlib.LinearAlgebra.StdBasis
-import Mathlib.Algebra.CharP.Two
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierCommutatorWords16T1332
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDerived16T1332
+public import SymmetricSubgroupAsymptotics.PrimeDerivedEvaluationPairing
+public import SymmetricSubgroupAsymptotics.PrimeAbelianizationGeneratorCoordinates
+public import SymmetricSubgroupAsymptotics.StarAlternatingSeparation
+public import Mathlib.LinearAlgebra.StdBasis
+public import Mathlib.Algebra.CharP.Two
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! The entire original 16T1332 commutator family is the four-parameter
 star family. Original generation proves the five-coordinate map onto;
 the full star family then proves it injective. No evaluation-space
 dimension or independence of the original evaluations is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -24,8 +29,8 @@ abbrev U := Fin 4 → ZMod 2
 abbrev Input := Fin 5 → ZMod 2
 abbrev V := PrimeAbelianization 2 Original
 
-private abbrev g := closureGenerators BinaryActionData16.node1332Generators
-private abbrev kernelIdentity := BinaryCarrierDerived16T1332.evaluationKernel_eq_commutator
+abbrev g := closureGenerators BinaryActionData16.node1332Generators
+abbrev kernelIdentity := BinaryCarrierDerived16T1332.evaluationKernel_eq_commutator
 
 /-- The last original generator is the distinguished star coordinate. -/
 def splitCoordinates : Input ≃ₗ[ZMod 2] U × ZMod 2 where
@@ -107,9 +112,12 @@ theorem pullback_form_apply (χ : Characters) (x y : Input) :
 
 /-- Full-family separation proves independence of the five original
 evaluations, rather than requiring it as a coordinate assumption. -/
-theorem generatorMap_injective : Function.Injective generatorMap :=
-  linearMap_injective_of_pullback_star generatorMap splitCoordinates characterEquiv
-    (derivedEvaluationBilinearMap 2 kernelIdentity) pullback_form_apply
+theorem generatorMap_injective : Function.Injective generatorMap := by
+  exact linearMap_injective_of_pullback_star
+    (k := ZMod 2) (U := Fin 4 → ZMod 2) (E := Fin 5 → ZMod 2)
+    (V := PrimeAbelianization 2 Original) (L := Characters)
+    generatorMap splitCoordinates characterEquiv
+    (derivedEvaluationBilinearMap 2 kernelIdentity) (fun χ x y => pullback_form_apply χ x y)
 
 def generatorEquiv : Input ≃ₗ[ZMod 2] V :=
   LinearEquiv.ofBijective generatorMap ⟨generatorMap_injective, generatorMap_surjective⟩

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixActions
-import SymmetricSubgroupAsymptotics.CFSGQuadraticRootExponential
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixActions
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticRootExponential
+
+@[expose] public section
 
 /-! Canonical elementary roots for any proved integral quadratic Serre
 matrix datum. The actual unit and its inverse use the integral polynomial,

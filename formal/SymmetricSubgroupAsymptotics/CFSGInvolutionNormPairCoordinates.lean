@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGInvolutionNormImageAction
-import Mathlib.Algebra.BigOperators.Pi
-import Mathlib.Algebra.CharP.Basic
-import Mathlib.Algebra.BigOperators.GroupWithZero.Action
-import Mathlib.Algebra.Module.Submodule.Equiv
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGInvolutionNormImageAction
+public import Mathlib.Algebra.BigOperators.Pi
+public import Mathlib.Algebra.CharP.Basic
+public import Mathlib.Algebra.BigOperators.GroupWithZero.Action
+public import Mathlib.Algebra.Module.Submodule.Equiv
+
+@[expose] public section
 
 /-! Disjoint two-cycle representatives give coordinates on the actual
 norm image in characteristic two. Fixed indices contribute zero.

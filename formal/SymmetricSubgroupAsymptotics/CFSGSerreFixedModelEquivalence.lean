@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreModelHomGraph
-import SymmetricSubgroupAsymptotics.CFSGCenterQuotientEquiv
-import Mathlib.GroupTheory.Commutator.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreModelHomGraph
+public import SymmetricSubgroupAsymptotics.CFSGCenterQuotientEquiv
+public import Mathlib.GroupTheory.Commutator.Basic
+
+@[expose] public section
 
 /-! Literal fixed groups, derived groups and central quotients can all be
 transported inside the original Model once its prescribed graph is realized.

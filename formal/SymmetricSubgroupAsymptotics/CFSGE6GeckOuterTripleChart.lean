@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckOrthogonalPairChart
-import Mathlib.GroupTheory.NoncommCoprod
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckOrthogonalPairChart
+public import Mathlib.GroupTheory.NoncommCoprod
+
+@[expose] public section
 
 /-! Three independent parameters on the orthogonal E6 simple nodes
 0,5,1. The chart is a genuine homomorphism, its image is the join of the
 root ranges, and the actual leading coordinates recover every parameter.
 No coefficient-field restriction or root census is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -21,7 +26,7 @@ local notation "hs" => CartanMatrix.E₆_transpose
 local notation "hp" => E6_positive_definite
 local notation "ho" => CartanMatrix.E₆_off_diag_nonpos
 
-private theorem pair_single_commute (K : Type) [Field K]
+theorem pair_single_commute (K : Type) [Field K]
     (a : Multiplicative K×Multiplicative K) (b : Multiplicative K) :
     Commute (rawPairHom K false 0 a) (rawSimpleHom K false 1 b) := by
   change Commute (canonicalRoot rawData K false 0 a.1.toAdd*
@@ -69,13 +74,13 @@ theorem triplePositive_injective (K : Type) [Field K] :
   apply Prod.ext
   · apply Prod.ext
     · apply (Multiplicative.toAdd : Multiplicative K≃K).injective
-      simpa [Pi.single_apply] using congrArg
+      simpa [Pi.single_apply] using! congrArg
         (fun z : Multiplicative (Fin 6→K)=>z.toAdd 0) hh
     · apply (Multiplicative.toAdd : Multiplicative K≃K).injective
-      simpa [Pi.single_apply] using congrArg
+      simpa [Pi.single_apply] using! congrArg
         (fun z : Multiplicative (Fin 6→K)=>z.toAdd 5) hh
   · apply (Multiplicative.toAdd : Multiplicative K≃K).injective
-    simpa [Pi.single_apply] using congrArg
+    simpa [Pi.single_apply] using! congrArg
       (fun z : Multiplicative (Fin 6→K)=>z.toAdd 1) hh
 
 theorem rawTripleHom_injective (K : Type) [Field K] :

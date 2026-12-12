@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentRoots
+
+@[expose] public section
 
 /-! The first two actual isotropic columns of the same C-Borel.
 These are literal upper-flag identities, before any form or order argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent
@@ -24,9 +29,9 @@ theorem borel_first_vector (r : ℕ) (g : borel K (r + 1)) :
         change 0 < i.val
         have hn : i.val ≠ 0 := fun h => hi (Fin.ext h)
         omega
-      simpa [Matrix.col_apply, Pi.single_apply, hi, Ne.symm hi] using g.property hflag
+      simpa [Matrix.col_apply, Pi.single_apply, hi, Ne.symm hi] using! g.property hflag
   | inr i =>
-    simpa [Matrix.col_apply, Pi.single_apply] using g.property (flag_pos_lt_neg (r + 1) 0 i)
+    simpa [Matrix.col_apply, Pi.single_apply] using! g.property (flag_pos_lt_neg (r + 1) 0 i)
 
 theorem borel_second_vector (r : ℕ) (hr : 0 < r) (g : borel K (r + 1)) :
     let k : Fin (r + 1) := ⟨1, by omega⟩
@@ -55,8 +60,8 @@ theorem borel_second_vector (r : ℕ) (hr : 0 < r) (g : borel K (r + 1)) :
           dsimp only [k]
           omega
         have hflag : flagEquiv (r + 1) (Sum.inl k) < flagEquiv (r + 1) (Sum.inl i) := hi
-        simpa [Pi.single_apply, hi0, hik, Ne.symm hi0, Ne.symm hik] using g.property hflag
+        simpa [Pi.single_apply, hi0, hik, Ne.symm hi0, Ne.symm hik] using! g.property hflag
   | inr i =>
-    simpa [Pi.single_apply] using g.property (flag_pos_lt_neg (r + 1) k i)
+    simpa [Pi.single_apply] using! g.property (flag_pos_lt_neg (r + 1) k i)
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent

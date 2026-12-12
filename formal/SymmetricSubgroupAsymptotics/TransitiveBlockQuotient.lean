@@ -1,7 +1,11 @@
-import Mathlib.GroupTheory.GroupAction.Primitive
-import Mathlib.Algebra.Group.Subgroup.Finite
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Order.Atoms.Finite
+module
+
+public import Mathlib.GroupTheory.GroupAction.Primitive
+public import Mathlib.Algebra.Group.Subgroup.Finite
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Order.Atoms.Finite
+
+@[expose] public section
 
 /-! A block quotient is constructed on the original transitive point set
 from an actual overgroup of its point stabilizer. No classification,

@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGOpposedSubgroupPeelingMembership
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylInvolutions
-import SymmetricSubgroupAsymptotics.CFSGReeFFourSimpleInversionBlocks
-import SymmetricSubgroupAsymptotics.CFSGReeFFourInversionSuffixSignPilot
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylRawWords
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOppositionFixedPositiveNegative
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOpposedSubgroupPeelingMembership
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylInvolutions
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourSimpleInversionBlocks
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourInversionSuffixSignPilot
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylRawWords
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOppositionFixedPositiveNegative
+
+@[expose] public section
 
 /-! Actual source words for alternating peels and inverse suffixes.
 All identities here are literal group/list identities; no lattice-action
 comparison is used to identify original elements. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -70,15 +75,12 @@ theorem fixedRawHom_inverseSuffix (m : ℕ) (head : Bool) (n k : ℕ) :
   induction n generalizing k with
   | zero =>
     simp only [inverseSuffix,suffixWord,map_one,wordUnit]
-    rfl
   | succ n ih =>
     cases k with
     | zero =>
       simp only [inverseSuffix,suffixWord,map_one,wordUnit]
-      rfl
     | succ k =>
       rw [inverseSuffix,step_inv,map_mul,ih,fixedRawHom_step,suffixWord,wordUnit_append]
-      rfl
 
 private theorem suffix_profile_certificate :
     ∀ head : Bool, ∀ n : Fin 8, ∀ k : Fin 8, k.val≤n.val →

@@ -5,6 +5,7 @@ import Mathlib.Tactic.FinCases
 has two independent free images. The exact successive capacities are
 q^3-q and q^3-q^2, without a matrix-group count. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -24,14 +25,14 @@ theorem card_le (hd : Module.finrank K W = 3) (w : W) (hw : w ≠ 0) :
   letI : Fintype I := Fintype.ofFinite I
   have hI : Nat.card I = 3 := by
     have hh := Module.finrank_eq_card_basis b
-    simpa only [hd, Nat.card_eq_fintype_card] using hh.symm
+    simpa only [hd, Nat.card_eq_fintype_card] using! hh.symm
   let J := {j : I // j ≠ i}
   letI : Fintype J := Fintype.ofFinite J
   have hJ : Fintype.card J = 2 := by
     have hh : Nat.card J = Nat.card I - 1 := by
       simp only [J, Nat.card_eq_fintype_card]
       simp [Fintype.card_subtype_compl]
-    simpa only [hI, Nat.card_eq_fintype_card] using hh
+    simpa only [hI, Nat.card_eq_fintype_card] using! hh
   let t : Fin 2 ≃ J := (Fintype.equivFinOfCardEq hJ).symm
   let j : I := (t 0).val
   let k : I := (t 1).val
@@ -54,7 +55,7 @@ theorem card_le (hd : Module.finrank K W = 3) (w : W) (hw : w ≠ 0) :
   have hfirst (f : E) : f.val (b j) ∉ Submodule.span K (Set.range ![w]) := by
     have hh := (hLI f).notMem_span_image (s := ({i} : Set I)) hji
     simpa only [Set.image_singleton, Function.comp_apply, hi, f.property.2,
-      Matrix.range_cons_empty] using hh
+      Matrix.range_cons_empty] using! hh
   have hsecond (f : E) : f.val (b k) ∉
       Submodule.span K (Set.range ![w, f.val (b j)]) := by
     have hk' : k ∉ ({i, j} : Set I) := by
@@ -62,7 +63,7 @@ theorem card_le (hd : Module.finrank K W = 3) (w : W) (hw : w ≠ 0) :
       exact ⟨hki, hkj⟩
     have hh := (hLI f).notMem_span_image hk'
     simpa only [Set.image_pair, Function.comp_apply, hi, f.property.2,
-      Matrix.range_cons_cons_empty] using hh
+      Matrix.range_cons_cons_empty] using! hh
   let U := {u : W // u ∉ Submodule.span K (Set.range ![w])}
   let s : U → Fin 2 → W := fun u => ![w, u.val]
   letI : Fintype W := Fintype.ofFinite W
@@ -70,7 +71,7 @@ theorem card_le (hd : Module.finrank K W = 3) (w : W) (hw : w ≠ 0) :
   letI (u : U) : Fintype {z : W // z ∉ Submodule.span K (Set.range (s u))} :=
     Fintype.ofFinite _
   have hwLI : LinearIndependent K ![w] := by
-    simpa only [linearIndependent_unique_iff, Matrix.cons_val_zero] using hw
+    simpa only [linearIndependent_unique_iff, Matrix.cons_val_zero] using! hw
   have hsLI (u : U) : LinearIndependent K (s u) := by
     have hh := hwLI.finSnoc u.property
     have heq : (Fin.snoc ![w] u.val : Fin 2 → W) = s u := by
@@ -93,10 +94,10 @@ theorem card_le (hd : Module.finrank K W = 3) (w : W) (hw : w ≠ 0) :
     intro l
     rcases hcover l with hl | hl | hl
     · rw [hl, hi, f.property.2, g.property.2]
-    · simpa only [hl] using hj
-    · simpa only [hl] using hk
+    · simpa only [hl] using! hj
+    · simpa only [hl] using! hk
   have hU : Nat.card U = Nat.card W - Nat.card K := by
-    simpa only [pow_one] using
+    simpa only [pow_one] using!
       IndependentSpanComplementCardinality.card_complement_span ![w] hwLI
   calc
     Nat.card E ≤ Nat.card ((u : U) × {z : W // z ∉ Submodule.span K (Set.range (s u))}) :=

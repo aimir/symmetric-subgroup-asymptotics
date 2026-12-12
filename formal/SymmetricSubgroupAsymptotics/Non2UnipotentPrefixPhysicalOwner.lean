@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.Non2UnipotentPrefixOwnerRecognition
-import SymmetricSubgroupAsymptotics.Non2UnipotentPrefixPhysicalCover
-import SymmetricSubgroupAsymptotics.FusionKernelAssembly
+module
+
+public import SymmetricSubgroupAsymptotics.Non2UnipotentPrefixOwnerRecognition
+public import SymmetricSubgroupAsymptotics.Non2UnipotentPrefixPhysicalCover
+public import SymmetricSubgroupAsymptotics.FusionKernelAssembly
+
+@[expose] public section
 
 /-!
 # The physical E7-UP-H/C owner
@@ -20,6 +24,7 @@ axis fibre is empty without an assumed semantic owner bridge.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -303,7 +308,6 @@ theorem e7UPResidualWidthCanonicalFamily_eq_empty
     non2FirstOwnerPredicate, non2FirstOwnerAction] at hempty ⊢
   rw [hempty]
   simp [FusionRelabelledFamily]
-  rfl
 
 /-- Complete selected-entry exhaustion: a noncritical physical subgroup that
 contains a historical eight-width selected UP pair orbit cannot be first-owned

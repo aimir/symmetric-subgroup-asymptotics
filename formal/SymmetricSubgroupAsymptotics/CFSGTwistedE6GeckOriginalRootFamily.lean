@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedPositiveProjection
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedRootFamilyCover
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
-import SymmetricSubgroupAsymptotics.CFSGExceptionalRootCountBound
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedPositiveProjection
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedRootFamilyCover
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalRootCountBound
+
+@[expose] public section
 
 /-! Genuine fixed root lines, restricted inside J, map to the ORIGINAL
 simple twisted E6 model. The actual finite relative-root menu and fixed
 upper conjugators survive this map without a source-faithfulness premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

@@ -8,6 +8,7 @@ proved pair and index packet internally. The target is the literal published
 sharp FLOOR, not only half degree. No current/smaller Tracey or MN hypothesis
 occurs, and no permutation action catalogue is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalNonaffinePrimeTopTinySharpStep
 open PrimitiveSocleRawStructure OriginalBlockOrdinaryCompressionState
@@ -46,12 +47,12 @@ variable {n : ℕ} (J : Subgroup (Equiv.Perm (Fin n)))
 private theorem top_rank (ht : Nat.card block.Points = 2 ∨ Nat.card block.Points = 3) :
     MarkedC4.genRank block.Top ≤ Nat.card block.Points - 1 := by
   have hcard : Nat.card block.Top ≤ (Nat.card block.Points).factorial := by
-    simpa only [Nat.card_perm] using Nat.card_le_card_of_injective
+    simpa only [Nat.card_perm] using! Nat.card_le_card_of_injective
       (MulAction.toPermHom block.Top block.Points) MulAction.toPerm_injective
   rcases ht with ht | ht
   · rw [ht] at hcard ⊢
     exact FiniteGroupBinaryOrderGenerators.genRank_le_of_card_le_two_pow block.Top 1
-      (by simpa using hcard)
+      (by simpa using! hcard)
   · rw [ht] at hcard ⊢
     norm_num only [Nat.factorial_succ,Nat.factorial_zero] at hcard
     by_contra hh
@@ -92,24 +93,24 @@ theorem genRank_le_sharpFloor
   change MarkedC4.genRank J ≤ MarkedC4.genRank D.Simple +
     ArithmeticFunction.cardFactors (Nat.card (Outer D.Simple)) + MarkedC4.genRank block.Top at hsource
   have hproduct : Nat.card block.Fibre * Nat.card block.Points = n := by
-    simpa only [Nat.card_fin] using block.degree_product
+    simpa only [Nat.card_fin] using! block.degree_product
   rcases hshape with ⟨hr,ht⟩ | ⟨hr,ht⟩ | ⟨hr,ht⟩
   · have hout2 := outer_cardFactors_le_two_of_degree_le_six D (by omega) ell hell houter
     have hg : MarkedC4.genRank J ≤ 5 := by omega
     have hn : n = 12 := by rw [hr,ht] at hproduct; omega
     have hf : 5 ≤ sharpFloor n := by
-      simpa only [hn] using TinyPrimeTopSharpFloorNumerics.five_le_sharpFloor_twelve
+      simpa only [hn] using! TinyPrimeTopSharpFloorNumerics.five_le_sharpFloor_twelve
     exact hg.trans hf
   · have hout2 := outer_cardFactors_le_two_of_degree_le_six D (by omega) ell hell houter
     have hg : MarkedC4.genRank J ≤ 6 := by omega
     have hn : n = 15 := by rw [hr,ht] at hproduct; omega
     have hf : 6 ≤ sharpFloor n := by
-      simpa only [hn] using TinyPrimeTopSharpFloorNumerics.six_le_sharpFloor_fifteen
+      simpa only [hn] using! TinyPrimeTopSharpFloorNumerics.six_le_sharpFloor_fifteen
     exact hg.trans hf
   · have hg : MarkedC4.genRank J ≤ 8 := by omega
     have hn : n = 21 := by rw [hr,ht] at hproduct; omega
     have hf : 8 ≤ sharpFloor n := by
-      simpa only [hn] using TinyPrimeTopSharpFloorNumerics.eight_le_sharpFloor_twenty_one
+      simpa only [hn] using! TinyPrimeTopSharpFloorNumerics.eight_le_sharpFloor_twenty_one
     exact hg.trans hf
 
 theorem genRank_le_sharpFloor_of_model {M : Type} [Group M]
@@ -133,7 +134,7 @@ theorem genRank_le_sharpFloor_of_model {M : Type} [Group M]
   obtain ⟨ell,hell⟩ := exists_leastProperIndex D.Simple
   have hm := hpacket ell (CFSGReduction.leastProperIndex_of_mulEquiv e ell hell)
   have horder : ell^2 < Nat.card D.Simple := by
-    simpa only [Nat.card_congr e.toEquiv] using hm.1
+    simpa only [Nat.card_congr e.toEquiv] using! hm.1
   have houter : SufficientOuterOrderBudget ell (Nat.card (Outer D.Simple)) := by
     rw [CFSGReduction.outer_card_congr e]
     exact hm.2

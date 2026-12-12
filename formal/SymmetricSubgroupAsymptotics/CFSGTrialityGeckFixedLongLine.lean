@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedDerivedMatrixLift
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionParameterRanges
-import SymmetricSubgroupAsymptotics.CFSGTrialityFixedField
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedDerivedMatrixLift
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionParameterRanges
+public import SymmetricSubgroupAsymptotics.CFSGTrialityFixedField
+
+@[expose] public section
 
 /-! The exact highest long line inside the genuine fixed matrix group
 has the literal fixed-field parameters, and its actual action belongs

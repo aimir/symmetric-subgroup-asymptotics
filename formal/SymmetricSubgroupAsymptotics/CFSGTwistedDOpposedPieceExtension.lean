@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticOpposedCrossScalar
-import SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTwistedDParameterSimilitudes
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticOpposedCrossScalar
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDParameterSimilitudes
+
+@[expose] public section
 
 /-! After simultaneous alignment of opposed maximal singular spaces,
 the two actual local linear representatives extend to one similitude
@@ -8,6 +12,7 @@ of the whole nonsplit space. A norm lift supplies the anisotropic-plane
 multiplier. This is an extension of the given maps, not a split-space
 replacement or a recognition assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDOpposedPieceExtension

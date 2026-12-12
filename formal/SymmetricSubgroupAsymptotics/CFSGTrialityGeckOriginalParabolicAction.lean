@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalMinimalParabolics
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalPairAlignment
-import SymmetricSubgroupAsymptotics.CFSGMinimalOvergroupAutomorphismAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalMinimalParabolics
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalPairAlignment
+public import SymmetricSubgroupAsymptotics.CFSGMinimalOvergroupAutomorphismAction
+
+@[expose] public section
 
 /-! Automorphisms of the ORIGINAL triality D4 group preserving its actual
 positive Sylow permute the two literal minimal parabolics. Every
 original automorphism admits an inner adjustment preserving the opposed
 Sylow pair and carrying this permutation. No source lift is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalParabolicAction

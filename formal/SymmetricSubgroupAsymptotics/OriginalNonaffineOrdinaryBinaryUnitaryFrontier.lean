@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.OriginalNonaffineOrdinaryUnitarySmallLocalFrontier
-import SymmetricSubgroupAsymptotics.OriginalNonaffineSmallUnitaryBlockOrdinaryStep
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalNonaffineOrdinaryUnitarySmallLocalFrontier
+public import SymmetricSubgroupAsymptotics.OriginalNonaffineSmallUnitaryBlockOrdinaryStep
+
+@[expose] public section
 
 /-! All original nonaffine block tags are supplied except literal
 Tits/sporadic tags and the precise binary rank-three unitary factor at
 actual local8..31. This reduction keeps the SAME model equivalence and
 original degree, and makes no global coarse permutation claim. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalNonaffineOrdinaryBinaryUnitaryFrontier
 open PrimitiveSocleRawStructure TraceyStrictlySmallerTransitiveActions
@@ -38,7 +43,7 @@ theorem genRank_le_ceiling_or_actual_remaining_model (hCFSG : CFSG.CFSGClassific
     · exact Or.inl h
     · have hr8 : 8 ≤ Nat.card block.Fibre := by
         norm_num [hr3,hq2] at hmin
-        simpa only [Fintype.card_eq_nat_card] using hmin
+        simpa only [Fintype.card_eq_nat_card] using! hmin
       exact Or.inr ⟨.twistedA rank q hr hs,Or.inr ⟨hr8,hsmall,hr3,hq2⟩,⟨e⟩⟩
 
 theorem exists_generating_finset_or_actual_remaining_model (hCFSG : CFSG.CFSGClassification)

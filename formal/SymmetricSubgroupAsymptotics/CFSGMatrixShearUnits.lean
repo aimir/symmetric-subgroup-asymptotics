@@ -1,5 +1,9 @@
-import Mathlib.Data.Matrix.Block
-import Mathlib.Algebra.Group.Subgroup.Basic
+module
+
+public import Mathlib.Data.Matrix.Block
+public import Mathlib.Algebra.Group.Subgroup.Basic
+
+@[expose] public section
 
 /-! Actual additive upper and lower block-shear subgroups. -/
 set_option autoImplicit false

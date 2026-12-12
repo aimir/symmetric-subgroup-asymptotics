@@ -9,6 +9,7 @@ original subgroup, and extend to two actual conjugate Sylow11 subgroups.
 The finite word certificates, rather than the diagnostic, supply every
 recovery and whole-permutation power identity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -68,8 +69,8 @@ private theorem zpowers_isPGroup_of_eleven_power {G : Type*} [Group G]
     rw [Nat.card_zpowers]
     exact orderOf_dvd_of_pow_eq_one hx
   rcases (show Nat.Prime 11 by decide).eq_one_or_self_of_dvd _ hd with h|h
-  · exact IsPGroup.of_card (n:=0) (by simpa only [pow_zero] using h)
-  · exact IsPGroup.of_card (n:=1) (by simpa only [pow_one] using h)
+  · exact IsPGroup.of_card (n:=0) (by simpa only [pow_zero] using! h)
+  · exact IsPGroup.of_card (n:=1) (by simpa only [pow_one] using! h)
 
 theorem two_conjugate_sylows :
     ∃ (P : Sylow 11 CFSG.Models.Mathieu22) (g : CFSG.Models.Mathieu22),

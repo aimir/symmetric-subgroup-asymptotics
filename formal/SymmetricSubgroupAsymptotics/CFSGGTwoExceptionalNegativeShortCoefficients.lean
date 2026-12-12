@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoExceptionalCoefficientPilot
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoExceptionalCoefficientPilot
+
+@[expose] public section
 
 /-! Constant prime-ring certificates for one signed original simple root
 on the actual fourteen-vector basis. Each certificate is a separate small

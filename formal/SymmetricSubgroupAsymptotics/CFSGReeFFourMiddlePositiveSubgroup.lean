@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleWordMultiplication
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleWordMultiplication
+
+@[expose] public section
 
 /-! The ordinary four-parameter middle cell is a genuine subgroup of
 the ambient positive E6 group. This is before imposing the Ree fixed
 condition. Its closure uses the checked SAME-source multiplication and
 inverse; membership retains an actual original middle-word witness. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourMiddlePositiveSubgroup
@@ -17,19 +22,19 @@ theorem matrixMiddleWord_mul (m : ℕ) (a b c d e f s t : Field m) :
       matrixMiddleWord (Field m) (a+e) (b+f) (c+s+e*b) (d+t+e^2*b) := by
   apply Subtype.ext
   have h := congrArg (rawHom (Field m)) (middleWord_mul m a b c d e f s t)
-  simpa only [map_mul, rawHom_middleWord, Subgroup.coe_mul] using h
+  simpa only [map_mul, rawHom_middleWord, Subgroup.coe_mul] using! h
 
 theorem matrixMiddleWord_zero (m : ℕ) : matrixMiddleWord (Field m) 0 0 0 0 = 1 := by
   apply Subtype.ext
   have h := congrArg (rawHom (Field m)) (middleWord_zero m)
-  simpa only [rawHom_middleWord, map_one, Subgroup.coe_one] using h
+  simpa only [rawHom_middleWord, map_one, Subgroup.coe_one] using! h
 
 theorem matrixMiddleWord_inv (m : ℕ) (a b c d : Field m) :
     (matrixMiddleWord (Field m) a b c d)⁻¹ =
       matrixMiddleWord (Field m) a b (c+a*b) (d+a^2*b) := by
   apply Subtype.ext
   have h := congrArg (rawHom (Field m)) (middleWord_inv m a b c d)
-  simpa only [map_inv, rawHom_middleWord, Subgroup.coe_inv] using h
+  simpa only [map_inv, rawHom_middleWord, Subgroup.coe_inv] using! h
 
 def middlePositiveSubgroup (m : ℕ) : Subgroup (Positive (Field m)) where
   carrier := {u | ∃ a b c d : Field m, matrixMiddleWord (Field m) a b c d = u}

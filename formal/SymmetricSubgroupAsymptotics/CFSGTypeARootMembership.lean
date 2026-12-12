@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAProjectiveTransvectionGeometry
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAProjectiveTransvectionGeometry
+
+@[expose] public section
 
 /-! Exact membership in the original projective point-root groups is
 recovered from the original centre line of a nonidentity transvection.
 Projective nontriviality follows from the actual root parameter injection. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeARootMembership
@@ -42,7 +47,7 @@ theorem pointRoot_mem_iff_centre (hn : 3≤Fintype.card n)
     obtain ⟨a,ha⟩ := Submodule.mem_span_singleton.mp hvspan
     have hform : (a • f) w=0 := by
       have hh : f (a • w)=0 := by rw [ha];exact hfv
-      simpa only [map_smul,LinearMap.smul_apply] using hh
+      simpa only [map_smul,LinearMap.smul_apply] using! hh
     let g : Multiplicative (pointForms w) := Multiplicative.ofAdd ⟨a • f,hform⟩
     refine ⟨g,?_⟩
     change projection (transvectionSL hform)=projection (transvectionSL hfv)

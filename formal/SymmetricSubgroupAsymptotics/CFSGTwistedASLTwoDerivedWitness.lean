@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeASLTwoWeyl
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeASLTwoWeyl
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! Two actual SL2 commutators whose commutator is nonscalar. The
 parameter condition is square !=1, valid for an actual multiplicative

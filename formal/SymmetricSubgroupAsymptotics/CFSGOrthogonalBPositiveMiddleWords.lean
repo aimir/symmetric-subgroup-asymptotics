@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPositiveRadicalWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPositiveRadicalWords
+
+@[expose] public section
 
 /-! Actual positive short-root words realize every middle-coordinate
 functional while preserving ALL negative coordinates and fixing V⁺
 pointwise. This applies to arbitrary vectors, not only negative-zero
 vectors, and supports literal opposed-space normalization. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators Matrix

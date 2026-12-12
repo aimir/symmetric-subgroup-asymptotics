@@ -4,6 +4,9 @@ import Mathlib.Data.Nat.Sqrt
 /-! A single multiplicity split pays all high simple rows from the exact
 prime-factor budget, without an independent worst-case count per row. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

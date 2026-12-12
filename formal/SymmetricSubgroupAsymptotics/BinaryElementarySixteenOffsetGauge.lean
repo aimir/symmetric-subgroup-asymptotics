@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.BinaryRegularEightSquareCarry
 elementary source. Every24-bit assignment with exact zero square and
 commutator offsets has an actual physical orientation removing all offsets. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 2000000
 noncomputable section

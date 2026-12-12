@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylHeightBlocks
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixConjugation
-import SymmetricSubgroupAsymptotics.CFSGComplementGradingFactor
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckComplementNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylHeightBlocks
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixConjugation
+public import SymmetricSubgroupAsymptotics.CFSGComplementGradingFactor
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckComplementNormalizer
+
+@[expose] public section
 
 /-! Detecting the actual positive complement and simple-root factor by
 a grading zero on that simple root and positive on the others. The

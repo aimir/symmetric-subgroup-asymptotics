@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGCentralCocyclePGroup
-import Mathlib.GroupTheory.Abelianization.Defs
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCentralCocyclePGroup
+public import Mathlib.GroupTheory.Abelianization.Defs
+
+@[expose] public section
 
 /-! Derived fixed elements admit actual fixed lifts through a central
 quotient. Arbitrary fixed elements need not lift fixed, and the kernel

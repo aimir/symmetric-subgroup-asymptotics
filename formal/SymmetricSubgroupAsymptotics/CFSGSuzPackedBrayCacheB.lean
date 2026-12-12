@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.Suz
 /-! One shared reduced cache in the EXACT selected Suz positive DAG.
 Digit and pack bindings are kernel obligations, not trusted metadata. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix BigOperators
@@ -1182,41 +1185,41 @@ theorem literal_column_binding (j i : Fin 64) :
   · let z : Fin 8 := ⟨j.val-0,by omega⟩
     have he : 0+z.val=j.val := by dsimp [z]; omega
     have hh := literal_column_block_00 z i
-    simpa only [he,Fin.eta] using hh
+    simpa only [he,Fin.eta] using! hh
   by_cases h01 : j.val<16
   · let z : Fin 8 := ⟨j.val-8,by omega⟩
     have he : 8+z.val=j.val := by dsimp [z]; omega
     have hh := literal_column_block_01 z i
-    simpa only [he,Fin.eta] using hh
+    simpa only [he,Fin.eta] using! hh
   by_cases h02 : j.val<24
   · let z : Fin 8 := ⟨j.val-16,by omega⟩
     have he : 16+z.val=j.val := by dsimp [z]; omega
     have hh := literal_column_block_02 z i
-    simpa only [he,Fin.eta] using hh
+    simpa only [he,Fin.eta] using! hh
   by_cases h03 : j.val<32
   · let z : Fin 8 := ⟨j.val-24,by omega⟩
     have he : 24+z.val=j.val := by dsimp [z]; omega
     have hh := literal_column_block_03 z i
-    simpa only [he,Fin.eta] using hh
+    simpa only [he,Fin.eta] using! hh
   by_cases h04 : j.val<40
   · let z : Fin 8 := ⟨j.val-32,by omega⟩
     have he : 32+z.val=j.val := by dsimp [z]; omega
     have hh := literal_column_block_04 z i
-    simpa only [he,Fin.eta] using hh
+    simpa only [he,Fin.eta] using! hh
   by_cases h05 : j.val<48
   · let z : Fin 8 := ⟨j.val-40,by omega⟩
     have he : 40+z.val=j.val := by dsimp [z]; omega
     have hh := literal_column_block_05 z i
-    simpa only [he,Fin.eta] using hh
+    simpa only [he,Fin.eta] using! hh
   by_cases h06 : j.val<56
   · let z : Fin 8 := ⟨j.val-48,by omega⟩
     have he : 48+z.val=j.val := by dsimp [z]; omega
     have hh := literal_column_block_06 z i
-    simpa only [he,Fin.eta] using hh
+    simpa only [he,Fin.eta] using! hh
   let z : Fin 8 := ⟨j.val-56,by omega⟩
   have he : 56+z.val=j.val := by dsimp [z]; omega
   have hh := literal_column_block_07 z i
-  simpa only [he,Fin.eta] using hh
+  simpa only [he,Fin.eta] using! hh
 
 theorem literal_source_binding :
     CFSG.Models.MatrixData.matrix 3 64 rows2=data.matrix 3 := by

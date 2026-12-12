@@ -1,6 +1,7 @@
 import SymmetricSubgroupAsymptotics.Row246OriginalAffineGeneratorCoordinates
 import SymmetricSubgroupAsymptotics.KleinParitySignedBinaryTop
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Row246OriginalSignedTop
 open Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer

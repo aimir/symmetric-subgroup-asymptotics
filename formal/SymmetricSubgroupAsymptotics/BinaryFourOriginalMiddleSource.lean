@@ -7,6 +7,7 @@ of a literal original invariant L. The source is constructed by the three
 Loewy cases; no split extension or capacity premise is used. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryFourBlockAugmentation

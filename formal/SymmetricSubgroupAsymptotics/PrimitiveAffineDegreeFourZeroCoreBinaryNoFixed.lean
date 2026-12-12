@@ -62,7 +62,7 @@ theorem degreeFourBinarySocle_coinvariants_eq_zero
       commutator_top_noncentralPrimeSoclePart P.p (G := Q)]
   have hrelative :
       Module.finrank (ZMod C.p) (primeRelativeCharacters C.p A) = 0 := by
-    simpa only [hCp] using
+    simpa only [hCp] using!
       (primeRelativeHead_eq_zero_of_mixedCommutator_eq P.p A hcomm)
   letI : FiniteDimensional (ZMod C.p) ARep := C.finiteDimensional
   letI : Module (ZMod C.p) W.toSubmodule := W.toSubmodule.module
@@ -104,7 +104,7 @@ theorem degreeFourBinarySocle_coinvariants_eq_zero
   have hsigmaCoinv : Module.finrank (ZMod C.p) sigma.Coinvariants = 0 := by
     rw [← representationHead_finrank_eq_coinvariants sigma]
     exact hsigmaHeadZero
-  simpa only [hCp] using hsigmaCoinv
+  simpa only [hCp] using! hsigmaCoinv
 
 omit [Nontrivial block.Fibre] in
 /-- Every simple row of the selected noncentral binary socle is nonfixed. -/
@@ -131,7 +131,7 @@ theorem degreeFourBinarySocle_simpleRow_not_fixed
   letI : IsSemisimpleModule
       (ZMod C.p)[DegreeFourRetainedQuotient N ⧸ DegreeFourBinarySocle block P N]
       C.quotientRepresentation.ρ.asModule := by
-    simpa only [hCp, C] using hsemiP
+    simpa only [hCp, C] using! hsemiP
   letI : FiniteDimensional (ZMod C.p) C.quotientRepresentation :=
     C.finiteDimensional
   let hsimpleP : IsSimpleModule
@@ -141,7 +141,7 @@ theorem degreeFourBinarySocle_simpleRow_not_fixed
   letI : IsSimpleModule
       (ZMod C.p)[DegreeFourRetainedQuotient N ⧸ DegreeFourBinarySocle block P N]
       S := by
-    simpa only [C] using hsimpleP
+    simpa only [C] using! hsimpleP
   exact not_representationSubmoduleFixed_of_semisimple_coinvariants_zero
     C.quotientRepresentation.ρ
     (degreeFourBinarySocle_coinvariants_eq_zero block P N) S

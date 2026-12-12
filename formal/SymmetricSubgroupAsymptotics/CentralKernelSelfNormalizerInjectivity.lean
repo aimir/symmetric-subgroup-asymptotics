@@ -1,10 +1,15 @@
-import Mathlib.Algebra.Group.Subgroup.Ker
-import Mathlib.GroupTheory.Subgroup.Centralizer
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Ker
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+
+@[expose] public section
 
 /-! A central kernel cannot survive when a self-normalizing subgroup
 already sees the homomorphism injectively. No ambient simplicity,
 subgroup recognition, order formula, or trivial-kernel premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CentralKernelSelfNormalizerInjectivity
 

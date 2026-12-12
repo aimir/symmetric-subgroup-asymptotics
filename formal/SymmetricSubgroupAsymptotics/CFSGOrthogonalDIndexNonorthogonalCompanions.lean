@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticNeighborPlane
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
-import SymmetricSubgroupAsymptotics.CFSGTwoDimensionalCompanion
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticNeighborPlane
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
+public import SymmetricSubgroupAsymptotics.CFSGTwoDimensionalCompanion
+
+@[expose] public section
 
 /-! Original intersecting singular planes with nonsingular sum have
 actual companions that pair nontrivially. This derives the transverse
 coefficient needed for normalization; it is not an extra R11 premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexNonorthogonalCompanions
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDIndexBundledQuadratic

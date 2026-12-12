@@ -7,6 +7,8 @@ contains the constant function one. Thus T not contained in A makes its
 actual pointwise annihilator modulo A zero. No convolution product is used. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
@@ -85,6 +87,6 @@ theorem permutationPointwiseAnnihilator_eq_bot_of_not_le
   apply hnot
   intro t ht
   have hm := hone t ht
-  simpa only [one_mul] using hm
+  simpa only [one_mul] using! hm
 
 end SymmetricSubgroupAsymptotics

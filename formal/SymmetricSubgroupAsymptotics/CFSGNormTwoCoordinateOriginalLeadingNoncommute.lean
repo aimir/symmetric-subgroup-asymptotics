@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalLeadingHom
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateAdjacentLeadingNoncommute
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalLeadingHom
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateAdjacentLeadingNoncommute
+
+@[expose] public section
 
 /-! The adjacent-axis commutation obstruction on the SAME original
 positive subgroup, transported by the proved actual positive-group
 isomorphism. No ambient automorphism is lifted to the matrix model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalLeadingNoncommute

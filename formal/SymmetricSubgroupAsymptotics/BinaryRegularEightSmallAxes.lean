@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryRegularEightNaturalRegistryHeads
 original four-dimensional radical. The complete47-state linear registry
 is used; no subgroup or extension-class census is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryRegularEightNaturalRegistry
 

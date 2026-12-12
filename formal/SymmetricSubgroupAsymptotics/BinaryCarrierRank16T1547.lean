@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.DerivedWordCentralizerCertificate
-import SymmetricSubgroupAsymptotics.PrimeNormalHeadCentralizer
-import SymmetricSubgroupAsymptotics.BinaryCarrierDerivedOrder16T1547
+module
+
+public import SymmetricSubgroupAsymptotics.DerivedWordCentralizerCertificate
+public import SymmetricSubgroupAsymptotics.PrimeNormalHeadCentralizer
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDerivedOrder16T1547
+
+@[expose] public section
 
 /-! A selected centralizer inside the actual derived subgroup bounds the
 relative heads of all original normal subgroups in that derived subgroup.
@@ -9,6 +13,7 @@ derived-word certificate supplies every actual derived row; the finite
 implication below covers every row commuting with that same conjugator.
 No normal subgroup enumeration or ambient-group table is imported. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

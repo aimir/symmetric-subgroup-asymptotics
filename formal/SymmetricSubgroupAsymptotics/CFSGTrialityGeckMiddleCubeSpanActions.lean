@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleSignedTensorBasis
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleSignedTensorBasis
+
+@[expose] public section
 
 /-! The actual outer conjugations are id+tN on the eight-root span.
 The edge operators commute because the original three outer root words

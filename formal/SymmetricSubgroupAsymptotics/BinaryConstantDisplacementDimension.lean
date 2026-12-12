@@ -12,6 +12,9 @@ form a space of dimension at most four unless squares fix every original
 point. Evaluation differences form an actual affine translation orbit;
 no permutation catalogue or group-order hypothesis is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryConstantDisplacementDimension
@@ -80,7 +83,9 @@ theorem finrank_le_four_of_not_squares_trivial
     linear_combination hx+h₀
   have hdual : Nat.card (Module.Dual Bit D)=Nat.card D := by
     rw [Module.natCard_eq_pow_finrank (K := Bit) (V := Module.Dual Bit D),
-      Module.natCard_eq_pow_finrank (K := Bit) (V := D),Subspace.dual_finrank_eq]
+      Module.natCard_eq_pow_finrank (K := Bit) (V := D)]
+    congr 1
+    convert (Subspace.dual_finrank_eq (K := Bit) (V := D)) using 2
   have hW := Nat.card_le_card_of_injective f hf
   rw [Nat.card_prod,hdual] at hW
   norm_num only [Bit,Nat.card_zmod] at hW

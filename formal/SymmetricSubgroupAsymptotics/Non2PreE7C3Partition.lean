@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7ResidualPairPartition
-import SymmetricSubgroupAsymptotics.C3HighAlignedRefinedExhaustion
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7ResidualPairPartition
+public import SymmetricSubgroupAsymptotics.C3HighAlignedRefinedExhaustion
+
+@[expose] public section
 
 /-!
 # Remove the closed regular-C3 sector from the pre-E7 frontier
@@ -12,6 +16,7 @@ so this introduces neither a pointing multiplicity nor overlapping ownership.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -46,7 +51,7 @@ private def c3CompleteOrdinaryPhysicalAtEquiv (n : ℕ) (hn : 3 ≤ n) :
     exact relabelSubgroup_symm (c3AmbientPointEquiv n hn) G.1
   right_inv G := by
     apply Subtype.ext
-    simpa only using relabelSubgroup_symm
+    simpa only [Equiv.symm_symm] using relabelSubgroup_symm
       (c3AmbientPointEquiv n hn).symm G.1
 
 theorem c3CompleteOrdinaryPhysicalAt_card (n : ℕ) (hn : 3 ≤ n) :

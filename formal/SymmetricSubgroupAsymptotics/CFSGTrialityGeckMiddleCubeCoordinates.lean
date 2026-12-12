@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFirstLayer
-import SymmetricSubgroupAsymptotics.CFSGFiniteCoproductAdditiveCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFirstLayer
+public import SymmetricSubgroupAsymptotics.CFSGFiniteCoproductAdditiveCoordinates
+
+@[expose] public section
 
 /-! Independent actual cube-root coordinates in the genuine quotient R/Z.
 The first-layer map reads their coefficients in eight distinct original
@@ -55,7 +59,7 @@ theorem cubeProduct_injective (K : Type) [Field K] :
     Function.Injective (cubeProductHom K) := by
   intro c d hcd
   have h := congrArg (fun x : MiddleQuotient K => (quotientFirstLayerHom K x).toAdd) hcd
-  dsimp only at h
+  dsimp -failIfUnchanged only at h
   rw [cubeProduct_firstLayer, cubeProduct_firstLayer] at h
   have hcoeff := cube_coefficients_unique K (fun a => (c a).toAdd) (fun a => (d a).toAdd) h
   funext a

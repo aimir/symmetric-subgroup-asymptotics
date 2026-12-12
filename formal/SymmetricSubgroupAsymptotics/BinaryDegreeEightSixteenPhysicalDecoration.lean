@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryDegreeEightPhysicalDecoration
-import SymmetricSubgroupAsymptotics.BinaryDegree16CarrierRouting
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryDegreeEightPhysicalDecoration
+public import SymmetricSubgroupAsymptotics.BinaryDegree16CarrierRouting
+
+@[expose] public section
 
 /-!
 # One bounded decoration for changed degree-eight and degree-sixteen blocks
@@ -22,6 +26,7 @@ the record stores its route tag and point chart, not a product replacement.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 
@@ -121,17 +126,17 @@ theorem Degree16BlockRecord.encode_injective {N : ℕ} :
   intro r s hrs
   have hleast : r.leastPoint = s.leastPoint := by
     apply pointSymbol_injective N
-    simpa [Degree16BlockRecord.encode] using
+    simpa [Degree16BlockRecord.encode] using!
       congrFun hrs (degree16FieldEquiv (.inl 0))
   have hroute : r.route = s.route := by
     apply degree16RouteSymbol_injective N
-    simpa [Degree16BlockRecord.encode] using
+    simpa [Degree16BlockRecord.encode] using!
       congrFun hrs (degree16FieldEquiv (.inr (.inl 0)))
   have hrepresentatives :
       r.targetRepresentative = s.targetRepresentative := by
     funext k
     apply pointSymbol_injective N
-    simpa [Degree16BlockRecord.encode] using
+    simpa [Degree16BlockRecord.encode] using!
       congrFun hrs (degree16FieldEquiv (.inr (.inr k)))
   cases r
   cases s
@@ -231,14 +236,14 @@ theorem MixedBlockRecord.encode_injective {N : ℕ} (hN : 4 ≤ N) :
           apply BinaryDegreeEightPhysicalDecoration.BlockRecord.encode_injective hN
           funext f
           let k : Fin 18 := Fin.castLE (by omega) f
-          have hk : k.val < 11 := by simpa [k] using f.isLt
+          have hk : k.val < 11 := by simpa [k] using! f.isLt
           have hf := congrFun hrs (mixedFieldEquiv (.inr k))
-          simpa [MixedBlockRecord.encode,degree8Payload,hk] using hf
+          simpa [MixedBlockRecord.encode,degree8Payload,hk] using! hf
       | degree16 s =>
           have hhead := congrFun hrs (mixedFieldEquiv (.inl 0))
           have hbad : (0 : Fin 2) = 1 := by
             apply blockKindSymbol_injective N
-            simpa [MixedBlockRecord.encode] using hhead
+            simpa [MixedBlockRecord.encode] using! hhead
           norm_num at hbad
   | degree16 r =>
       cases s with
@@ -246,13 +251,13 @@ theorem MixedBlockRecord.encode_injective {N : ℕ} (hN : 4 ≤ N) :
           have hhead := congrFun hrs (mixedFieldEquiv (.inl 0))
           have hbad : (1 : Fin 2) = 0 := by
             apply blockKindSymbol_injective N
-            simpa [MixedBlockRecord.encode] using hhead
+            simpa [MixedBlockRecord.encode] using! hhead
           norm_num at hbad
       | degree16 s =>
           apply congrArg MixedBlockRecord.degree16
           apply Degree16BlockRecord.encode_injective
           funext f
-          simpa [MixedBlockRecord.encode] using
+          simpa [MixedBlockRecord.encode] using!
             congrFun hrs (mixedFieldEquiv (.inr f))
 
 /-- `none` is represented by the old padding sentinel in all fields.  Every
@@ -322,7 +327,7 @@ theorem packMixedTable_injective {N Cold : ℕ} (hN : 4 ≤ N) :
   funext f
   let q : Fin (Cold * 19) := finProdFinEquiv (b,f)
   let z : Fin (10 * (2 * Cold)) := Fin.castLE (by omega) q
-  have hz : z.val < Cold * 19 := by simpa [z] using q.isLt
+  have hz : z.val < Cold * 19 := by simpa [z] using! q.isLt
   have hfield := congrFun hTU z
   have hbf : finProdFinEquiv.symm q = (b,f) :=
     finProdFinEquiv.symm_apply_apply (b,f)
@@ -332,7 +337,7 @@ theorem packMixedTable_injective {N Cold : ℕ} (hN : 4 ≤ N) :
       (T (finProdFinEquiv.symm q).1) (finProdFinEquiv.symm q).2 =
     optionalMixedBlockEncode hN
       (U (finProdFinEquiv.symm q).1) (finProdFinEquiv.symm q).2 at hfield
-  simpa [hbf] using hfield
+  simpa [hbf] using! hfield
 
 theorem mixedDecoration_symbol_length (N Cold : ℕ) :
     10 * (2 * Cold) = 20 * Cold := by omega

@@ -6,6 +6,7 @@ generating quotient tuple, provided every lift generates the original
 group. The full lift set, rather than the orbit of one tuple, gives actual
 cardinal divisibility. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

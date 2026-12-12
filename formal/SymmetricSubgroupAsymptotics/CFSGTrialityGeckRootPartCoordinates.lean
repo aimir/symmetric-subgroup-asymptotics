@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootGeneratedPGroup
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPositiveDerivedEquiv
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGoodSylow
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootGeneratedPGroup
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPositiveDerivedEquiv
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGoodSylow
+
+@[expose] public section
 
 /-! The positive part of literal J has exactly the genuine fixed
 positive coordinates. Its action maps onto the SAME named positive

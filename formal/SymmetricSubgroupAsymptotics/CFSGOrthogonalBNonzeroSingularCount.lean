@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularVectorCount
-import Mathlib.Data.Fintype.Card
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularVectorCount
+public import Mathlib.Data.Fintype.Card
+
+@[expose] public section
 
 /-! Nonzero singular vectors of the SAME original B Gram cone. Only
 its zero vector is removed from the checked exact vector count. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBNonzeroSingularCount
 open CFSGOrthogonalBSerreMatrices

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentCommutator
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentCommutator
+public import Mathlib.GroupTheory.Abelianization.Defs
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+@[expose] public section
 
 /-! Intrinsic characteristic layers of the literal Suzuki unipotent group.
 For the original positive parameter, its centre and derived subgroup are
 exactly the original zero-first-coordinate subgroup. The first-coordinate
 quotient is the additive group of the original field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical CharTwo commutatorElement
@@ -103,14 +108,14 @@ theorem center_le_centralParameters (m : ℕ) (hm : 1≤m) :
     exact hv
   have ha : a=0 ∨ a=1 := by
     apply (theta_add_self_eq_zero_iff m a).mp
-    simpa only [map_one,mul_one,one_mul] using hcomm 1
+    simpa only [map_one,mul_one,one_mul] using! hcomm 1
   rcases ha with ha|ha
   · rw [hg',coordinateElement_mem_centralParameters]
     exact ha
   · obtain ⟨t,ht⟩ := exists_twist_difference_ne_zero m hm
     have he := hcomm t
     rw [ha,map_one,one_mul,mul_one] at he
-    exact False.elim (ht (by simpa only [add_comm] using he))
+    exact False.elim (ht (by simpa only [add_comm] using! he))
 
 theorem center_eq_centralParameters (m : ℕ) (hm : 1≤m) :
     Subgroup.center (unipotentSubgroup m)=centralParameters m :=

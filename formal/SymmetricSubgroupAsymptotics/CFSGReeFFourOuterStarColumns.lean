@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckDiagramCovariance
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateChainStarStrings
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldRootSteps
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylCharTwoRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckDiagramCovariance
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateChainStarStrings
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldRootSteps
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylCharTwoRoots
+
+@[expose] public section
 
 /-! Four literal outer E6 root columns under the pinned middle A3 nodes.
 Positive simple units add the next column and actual Weyl units swap
 adjacent columns. This identifies one selected four-column slice, not
 the whole Ree-fixed head or any irreducible quotient module. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix

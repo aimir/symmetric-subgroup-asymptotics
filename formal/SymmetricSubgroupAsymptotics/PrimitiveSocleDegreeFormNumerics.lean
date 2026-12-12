@@ -1,9 +1,14 @@
-import Mathlib.Data.Nat.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.Nat.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-! Arithmetic of the two ordinary nonaffine primitive degree forms.
 This file assumes no classification, socle profile, or outer-group input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics
 
 /-- Product action, or diagonal/twisted-wreath degree with at most twice

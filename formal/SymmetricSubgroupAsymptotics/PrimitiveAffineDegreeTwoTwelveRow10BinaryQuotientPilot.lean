@@ -70,7 +70,7 @@ theorem modelAction_injective : Function.Injective modelAction := by
   apply Prod.ext
   · have hv := congrArg (fun p : Equiv.Perm Points ↦ (p (1, 0)).1) he
     change g.1 * 1 = h.1 * 1 at hv
-    simpa only [mul_one] using hv
+    simpa only [mul_one] using! hv
   · apply Equiv.ext
     intro i
     exact congrArg (fun p : Equiv.Perm Points ↦ (p (1, i)).2) he
@@ -206,7 +206,7 @@ theorem actualQuotient_prefix_two :
           (binaryKernelOmegaConjugationRepresentation χ)).toRepresentation ≤ 2 ∧
       Nonempty (BinaryKernelOmegaLinearOrbits χ 2) := by
   apply exists_binaryPrimaryPrefix_orbits_of_commutative actualQuotient_isPGroup 2
-  simpa only [actualQuotient_central_rank] using (show 3 ≤ 2 + 1 by decide)
+  simpa only [actualQuotient_central_rank] using! (show 3 ≤ 2 + 1 by decide)
 
 end PrimitiveAffineDegreeTwoTwelveRow10BinaryQuotientPilot
 end SymmetricSubgroupAsymptotics

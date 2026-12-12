@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryLeviNativeVectorCoordinates
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryShortLeviCentralAction
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryLongLeviCentralAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryLeviNativeVectorCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryShortLeviCentralAction
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryLongLeviCentralAction
+
+@[expose] public section
 
 /-! Native positive C3 point lifts match the SAME F4 central-coordinate
 shears, including the genuine long quadratic correction. This is a
 coordinate identity, without any assertion that the whole native C3
 has an actual F4 lift. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -14,7 +19,7 @@ namespace SymmetricSubgroupAsymptotics.CFSGFFourBinaryLeviNativePointCoordinates
 open CFSGFFourBinaryLeviNativeVectorCoordinates CFSGFFourBinaryShortLeviCentralAction
 open CFSGFFourBinaryLongLeviCentralAction CFSGSymplecticBinaryPointTailAction
 variable (K : Type) [Field K] [CharP K 2]
-private abbrev Raw := K × ((Fin 3 → K) × (Fin 3 → K))
+abbrev Raw := K × ((Fin 3 → K) × (Fin 3 → K))
 private theorem short_dot (n : Fin 2) (a : K) (u v : Fin 3 → K) :
     dotProduct (u+Pi.single n.succ (a*u n.castSucc))
       (v+Pi.single n.castSucc (a*v n.succ)) = dotProduct u v := by

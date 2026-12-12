@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FiniteConjugacyCover
-import Mathlib.Algebra.Group.Subgroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteConjugacyCover
+public import Mathlib.Algebra.Group.Subgroup.Basic
+
+@[expose] public section
 
 /-!
 # Sparse conjugacy coverage from class cardinalities
@@ -15,6 +19,7 @@ centralizer and never enumerate the carrier of the original group.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -49,7 +54,7 @@ theorem coverMap_injective :
   rcases x with ⟨i, x⟩
   rcases y with ⟨j, y⟩
   have hval : (x : G) = (y : G) := by
-    simpa only [coverMap] using hxy
+    simpa only [coverMap] using! hxy
   have hconj : IsConj (representative i) (representative j) := by
     have hy : IsConj (x : G) (representative j) := by
       rw [hval]
@@ -77,7 +82,7 @@ theorem coverMap_surjective :
       Fintype.card (Σ i : Fin c, {x : G // IsConj x (representative i)}) =
         Fintype.card G := by
     rw [Fintype.card_sigma]
-    simpa only [Nat.card_eq_fintype_card] using C.class_card_sum
+    simpa only [Nat.card_eq_fintype_card] using! C.class_card_sum
   exact (ne_of_lt hlt) heq
 
 /-- Every literal element is conjugate to exactly one selected label.  Only

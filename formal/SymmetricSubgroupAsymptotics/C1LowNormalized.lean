@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.C1LowCone
-import SymmetricSubgroupAsymptotics.FusionArbitraryWidth
+module
+
+public import SymmetricSubgroupAsymptotics.C1LowCone
+public import SymmetricSubgroupAsymptotics.FusionArbitraryWidth
+
+@[expose] public section
 
 /-! The low one-triple cone is an actual forward row with an original
 normalizer divisor six and a proved exponential decay in both parities. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 namespace SymmetricSubgroupAsymptotics

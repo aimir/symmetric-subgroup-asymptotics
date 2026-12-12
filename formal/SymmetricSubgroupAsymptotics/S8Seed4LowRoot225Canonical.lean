@@ -5,6 +5,7 @@ import Mathlib.Tactic.FinCases
 /-! One literal low-root point chart certified by ordinary words in both
 directions. No row order or finite-action classification enters the proof. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed4LowRoot225Canonical

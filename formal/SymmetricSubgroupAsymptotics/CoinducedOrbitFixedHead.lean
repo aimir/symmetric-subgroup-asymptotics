@@ -69,8 +69,8 @@ theorem evaluation_injective : Function.Injective (evaluation H P rho) := by
   funext x
   let q : DoubleCoset.Quotient (H : Set G) (P : Set G) := DoubleCoset.mk H P x
   have hq : DoubleCoset.mk H P q.out = DoubleCoset.mk H P x :=
-    DoubleCoset.out_eq' H P q
-  obtain ⟨h, hh, p, hp, hx⟩ := (DoubleCoset.eq H P q.out x).mp hq
+    DoubleCoset.out_eq' q
+  obtain ⟨h, hh, p, hp, hx⟩ := DoubleCoset.eq.mp hq
   have hv := congrArg
     (fun v : (∀ q : DoubleCoset.Quotient (H : Set G) (P : Set G),
       fibreFixedSpace H P rho q) => (v q : V)) he

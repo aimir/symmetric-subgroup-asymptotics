@@ -77,7 +77,7 @@ theorem actualChiefSeriesAbelianLength_le_cardFactors
         (s.subgroup i.castSucc).relIndex (s.subgroup i.succ) := by
     have h := Subgroup.relIndex_ker (s.subgroup i.succ)
       (QuotientGroup.mk' (s.subgroup i.castSucc))
-    simpa only [QuotientGroup.ker_mk', normalChainQuotient] using h.symm
+    simpa only [QuotientGroup.ker_mk', normalChainQuotient] using! h.symm
   calc
     actualChiefSeriesAbelianLength s ≤
         ∑ i : Fin s.length,
@@ -170,7 +170,7 @@ theorem actualChiefSeriesAbelianLength_le_quotient_cardFactors
         (s.subgroup i.castSucc).relIndex (s.subgroup i.succ) := by
     have h := Subgroup.relIndex_ker (s.subgroup i.succ)
       (QuotientGroup.mk' (s.subgroup i.castSucc))
-    simpa only [QuotientGroup.ker_mk', normalChainQuotient] using h.symm
+    simpa only [QuotientGroup.ker_mk', normalChainQuotient] using! h.symm
   have hsum :
       actualChiefSeriesAbelianLength s +
           ArithmeticFunction.cardFactors
@@ -203,7 +203,7 @@ theorem actualChiefSeriesAbelianLength_le_quotient_cardFactors
     have hfirstSum :
         (∑ i : Fin s.length, if i = i0 then firstFactor else 0) =
           firstFactor := by simp
-    simpa only [actualChiefSeriesAbelianLength, hfirstSum, firstFactor] using hall
+    simpa only [actualChiefSeriesAbelianLength, hfirstSum, firstFactor] using! hall
   have htotal := subgroupSeries_cardFactors_sum s.length s.subgroup hs
   have hbot : s.subgroup i0.castSucc = ⊥ := by
     have hi : i0.castSucc = (0 : Fin (s.length + 1)) := by ext; rfl

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootLineDiagonal
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeBruhatCover
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootLineDiagonal
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeBruhatCover
+
+@[expose] public section
 
 /-! Relative Bruhat coordinates with a tracked all-root-line normalizing
 diagonal factor. The stronger conclusion follows from the actual word
 ratio and torus factors, rather than all simultaneous U/V normalizers. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -44,7 +49,7 @@ theorem exists_rootLine_cell_of_commuting_word (K : Type) [Field K] [Finite K]
     have htn := torusGroup_normalizes A hd hs hp ho K false
       ((torusGroup A hs hp Base Index K).inv_mem ht)
     have hh := (Subgroup.mem_normalizer_iff.mp htn u).mp hu
-    simpa only [inv_inv] using hh
+    simpa only [inv_inv] using! hh
   have hct' : c = t*up := by
     rw [hct]
     dsimp only [up]

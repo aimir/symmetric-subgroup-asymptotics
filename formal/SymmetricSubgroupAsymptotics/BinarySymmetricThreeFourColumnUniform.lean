@@ -72,7 +72,7 @@ private theorem matrix_apply (i j : Fin 2) (v : Space) :
   funext r t
   have h := congrFun (scalar_matrix i j (fun s => v s t)) r
   fin_cases i <;> fin_cases j <;> fin_cases r <;>
-    simpa [scalarMatrix,matrixOperator,rho,operator,full,scalar,Pi.single_apply,add_assoc] using h
+    simpa [scalarMatrix,matrixOperator,rho,operator,full,scalar,Pi.single_apply,add_assoc] using! h
  theorem module_uniform (W : Submodule Bit[Top] rho.asModule) : ModuleGeneratedBy Bit[Top] W 2 := by
   let e : rho.asModule ≃ₗ[Bit] Space := rho.asModuleEquiv
   apply ModuleGeneratedBy.two_of_matrixUnits_two_by_four

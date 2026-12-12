@@ -6,6 +6,7 @@ on an invariant set and the actual kernel acting on its complement.
 This is an induction tool, not a proof of the sharp all-group theorem:
 its S3 exceptional factors still require generator sharing. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PermutationOrdinaryGeneratorSplit
 open PermutationCharacterRankSplit
@@ -18,7 +19,7 @@ private theorem rank_le_of_surjective {G H : Type} [Group G] [Finite G] [Group H
   have hT : Subgroup.closure (T:Set H)=⊤ := by
     have he := congrArg (Subgroup.map f) hgen
     simpa only [T,Finset.coe_image,MonoidHom.map_closure,
-      Subgroup.map_top_of_surjective f hf] using he
+      Subgroup.map_top_of_surjective f hf] using! he
   exact (MarkedC4.genRank_le hT).trans (Finset.card_image_le.trans hS.le)
 
 theorem genRank_le_image_add_kernel {G X : Type} [Group G] [Finite G] [MulAction G X]
@@ -39,7 +40,7 @@ theorem genRank_le_card_div {G X : Type} [Group G] [Finite G] [Finite X] [MulAct
     (hK : MarkedC4.genRank (Kernel S)≤Nat.card ↥(Sᶜ)/d) :
     MarkedC4.genRank G≤Nat.card X/d := by
   refine (genRank_le_image_add_kernel S).trans ((Nat.add_le_add hI hK).trans ?_)
-  simpa only [card_split S] using Nat.add_div_le_add_div (Nat.card S) (Nat.card ↥(Sᶜ)) d
+  simpa only [card_split S] using! Nat.add_div_le_add_div (Nat.card S) (Nat.card ↥(Sᶜ)) d
 
 theorem half_degree_of_smaller_actions {G X : Type} [Group G] [Finite G] [Finite X]
     [MulAction G X] [FaithfulSMul G X] (S : SubMulAction G X)

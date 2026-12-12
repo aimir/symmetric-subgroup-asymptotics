@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalRootIntersections
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalRootIntersections
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+
+@[expose] public section
 
 /-! The actual retained opposition square lies in D. Consequently it
 swaps the two positive/negative minimal families in both directions,
 and the SAME original negative intersections have cardinal q and q².
 No source-square identity or original automorphism lift is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeRootIntersections
@@ -80,7 +85,6 @@ theorem original_negative_inf_simpleParabolic (m : ℕ) (hm : 0<m) (b : Bool) :
     (fixedToOriginal_kernel_le_borel m hm).trans le_sup_left
   have h := congrArg (fun P : Subgroup (originalModelFixed m)=>P.map (fixedToOriginal m hm))
     (negative_inf_simpleParabolic_eq_opposition_inversion m b)
-  dsimp only at h
   rw [map_inf_eq_of_kernel_le_right (fixedToOriginal m hm) _ _ hk,map_conjugate] at h
   exact h
 

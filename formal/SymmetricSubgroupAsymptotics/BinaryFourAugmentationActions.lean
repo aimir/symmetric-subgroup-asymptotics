@@ -7,6 +7,7 @@ selects the five-dimensional submodule or the full six-dimensional one.
 No order or normal-subgroup census is used. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

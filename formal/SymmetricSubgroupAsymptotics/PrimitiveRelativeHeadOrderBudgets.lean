@@ -4,6 +4,7 @@ import Mathlib.GroupTheory.GroupAction.Quotient
 /-! Shared actual-order budgets for primitive relative heads. These lemmas
 separate the semantic action/socle proof from any bounded catalogue row. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -20,7 +21,7 @@ theorem primeRelativeHead_le_groupFactorization
         (Subgroup.card_subgroup_dvd_card N)
   have h := (Nat.factorization_le_iff_dvd
     (pow_ne_zero _ (Fact.out : p.Prime).ne_zero) Nat.card_pos.ne').mpr hdvd p
-  simpa only [Nat.factorization_pow_self (Fact.out : p.Prime)] using h
+  simpa only [Nat.factorization_pow_self (Fact.out : p.Prime)] using! h
 
 /-- Transitivity of the specified actual normal subgroup forces the action
 degree to divide that subgroup's order. -/

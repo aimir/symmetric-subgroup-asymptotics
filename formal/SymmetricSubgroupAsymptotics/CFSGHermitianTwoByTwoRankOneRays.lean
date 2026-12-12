@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoRootLines
-import SymmetricSubgroupAsymptotics.CFSGTwoCoordinateRays
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoRootLines
+public import SymmetricSubgroupAsymptotics.CFSGTwoCoordinateRays
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! A nonzero Hermitian rank-one coefficient determines its exact
 quadratic-field projective ray. The proof uses one nonzero coordinate
 of the displayed vector and two entries of the SAME matrix; it does
 not identify rays from determinants or a counting argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -23,7 +28,7 @@ theorem rankOneParameter_ne_zero (sigma : K ≃+* K)
     intro h
     apply hvk
     apply sigma.injective
-    simpa only [map_zero] using h
+    simpa only [map_zero] using! h
   intro h
   have he := congrArg (fun A : parameters sigma => A.val k k) h
   change a * v k * sigma (v k) = 0 at he
@@ -41,7 +46,7 @@ theorem span_eq_of_rankOneParameter_eq (sigma : K ≃+* K)
     intro h
     apply hvk
     apply sigma.injective
-    simpa only [map_zero] using h
+    simpa only [map_zero] using! h
   have h0 := congrArg (fun A : parameters sigma => A.val 0 k) he
   have h1 := congrArg (fun A : parameters sigma => A.val 1 k) he
   change a * v 0 * sigma (v k) = b * w 0 * sigma (w k) at h0
@@ -54,7 +59,7 @@ theorem span_eq_of_rankOneParameter_eq (sigma : K ≃+* K)
   have hc0 : c ≠ 0 := by
     intro h
     apply hv
-    simpa only [h, zero_smul] using hc
+    simpa only [h, zero_smul] using! hc
   rw [hc]
   exact Submodule.span_singleton_smul_eq (isUnit_iff_ne_zero.mpr hc0) w
 

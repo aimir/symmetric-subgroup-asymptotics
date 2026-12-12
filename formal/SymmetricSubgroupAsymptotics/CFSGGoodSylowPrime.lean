@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSylowNormalizerGeneration
-import Mathlib.Data.Nat.Find
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSylowNormalizerGeneration
+public import Mathlib.Data.Nat.Find
+
+@[expose] public section
 
 /-! Actual Sylow witnesses and their canonical prime. The property is
 transported through the original isomorphism, including both the actual
@@ -12,7 +16,7 @@ namespace SymmetricSubgroupAsymptotics.CFSGReduction
 
 def GoodSylowPrime (G : Type*) [Group G] (p : ℕ) : Prop :=
   p.Prime ∧ ∃ (P : Sylow p G) (g : G),
-    IsSolvable (Subgroup.normalizer (P : Set G)) ∧
+    Group.IsSolvable (Subgroup.normalizer (P : Set G)) ∧
       Subgroup.closure ((P : Set G) ∪
         (P : Subgroup G).map (MulAut.conj g).toMonoidHom) = ⊤
 
@@ -45,11 +49,11 @@ theorem goodSylowPrime_map {G H : Type*} [Group G] [Group H] [Finite G]
   let Q : Sylow p H := P.mapSurjective (f := e.toMonoidHom) e.surjective
   refine ⟨hprime, Q, e g, ?_, ?_⟩
   · let N := Subgroup.normalizer (P : Set G)
-    letI goodSylowPrime_map_normalizer : IsSolvable N := hsol
+    letI goodSylowPrime_map_normalizer : Group.IsSolvable N := hsol
     let a := N.equivMapOfInjective e.toMonoidHom e.injective
-    have hm : IsSolvable (N.map e.toMonoidHom) :=
-      solvable_of_solvable_injective (f := a.symm.toMonoidHom) a.symm.injective
-    change IsSolvable (Subgroup.normalizer
+    have hm : Group.IsSolvable (N.map e.toMonoidHom) :=
+      Group.isSolvable_of_isSolvable_injective (f := a.symm.toMonoidHom) a.symm.injective
+    change Group.IsSolvable (Subgroup.normalizer
       (((P : Subgroup G).map e.toMonoidHom) : Set H))
     rw [← Subgroup.map_equiv_normalizer_eq]
     exact hm

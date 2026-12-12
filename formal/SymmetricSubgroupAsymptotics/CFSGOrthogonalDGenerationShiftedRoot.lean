@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSignedRootConjugation
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationInitialRootMatrices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSignedRootConjugation
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationInitialRootMatrices
+
+@[expose] public section
 
 /-! The actual conjugated short root W*A*W^-1 is e2-e1. It is retained
 as an original D word, with its full parameter and both matrix entries. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationShiftedRoot

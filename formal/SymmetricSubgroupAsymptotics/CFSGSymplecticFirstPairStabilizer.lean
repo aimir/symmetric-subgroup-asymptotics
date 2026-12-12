@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticTailRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticTailRoots
+
+@[expose] public section
 
 /-! Restricting the original elementary hyperbolic-pair stabilizer is a
 faithful homomorphism. Its range contains every original elementary root

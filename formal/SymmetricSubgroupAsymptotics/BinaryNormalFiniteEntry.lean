@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryPhysicalPairCertificate
-import SymmetricSubgroupAsymptotics.BinaryNormalCharacterCriterion
-import SymmetricSubgroupAsymptotics.BinaryCheckedTransport
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPhysicalPairCertificate
+public import SymmetricSubgroupAsymptotics.BinaryNormalCharacterCriterion
+public import SymmetricSubgroupAsymptotics.BinaryCheckedTransport
+
+@[expose] public section
 
 /-! Exact alternatives for one original normal subgroup. The carrier menu
 is supplied literally on the same physical set; its auxiliary quotient
 degree is separate. This predicate makes no analytic counting claim. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

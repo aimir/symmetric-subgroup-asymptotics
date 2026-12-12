@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2HighestRootUnits
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2HighestRootUnits
+
+@[expose] public section
 
 /-! Trace-skew highest and opposite root parameters give verified fixed
 units, then actual elements of the ORIGINAL generated fixed subgroup.

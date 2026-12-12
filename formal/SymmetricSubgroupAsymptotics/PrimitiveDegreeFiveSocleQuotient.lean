@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveSocleRawOneFactor
 socle order60, and actual socle quotient order at most two. The proof uses
 the sign, Lagrange and the retained ordinary simple-index inequality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure
@@ -31,7 +32,7 @@ theorem NonaffineData.degreeFive_socle_card
     apply IsMulCommutative.of_comm
     intro a b
     have hh := congrArg e (hs.is_comm.comm (e.symm a) (e.symm b))
-    simpa only [map_mul,e.apply_symm_apply] using hh
+    simpa only [map_mul,e.apply_symm_apply] using! hh
   letI : Group.IsPerfect S := simple_perfect_of_nonabelian hnc
   let j := perfectPermutationToAlternating (MulAction.toPermHom S (Fin 5))
   have hj : Function.Injective j := perfectPermutationToAlternating_injective _
@@ -45,7 +46,7 @@ theorem NonaffineData.degreeFive_socle_card
     decide
   have hd : Nat.card S ∣ 60 := by
     have h := H.card_subgroup_dvd_card
-    simpa only [hH,hA] using h
+    simpa only [hH,hA] using! h
   obtain ⟨ell,hell⟩ := exists_leastProperIndex S
   have hf : 5 ≤ ell := nonabelianSimple_leastProperIndex_five_le
     (fun hc => hnc (isMulCommutative_iff.mpr hc)) hell.1
@@ -64,7 +65,7 @@ theorem NonaffineData.degreeFive_quotient_card_le_two
     have hi := Nat.card_le_card_of_injective (MulAction.toPermHom G (Fin 5))
       (show Function.Injective (MulAction.toPermHom G (Fin 5)) from
         MulAction.toPerm_injective)
-    simpa only [Nat.card_perm,Nat.card_fin] using hi
+    simpa only [Nat.card_perm,Nat.card_fin] using! hi
   have hm := (finiteGroupSocle G).card_mul_index
   rw [D.degreeFive_socle_card hindex,Subgroup.index_eq_card] at hm
   omega

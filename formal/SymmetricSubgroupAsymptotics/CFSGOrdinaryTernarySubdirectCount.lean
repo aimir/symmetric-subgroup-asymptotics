@@ -8,6 +8,8 @@ exceptional rank sector consists of active original three-point diagonals,
 whose equal density is proved internally before the actual menu is counted. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -49,7 +51,7 @@ theorem occupied_family_card_le (H : Family (fun i => U i)) (B : ℝ)
   have horder (i : Fin t) : Real.logb 2 (Nat.card (F i)) ≤ C*weight i := by
     have hh := log_order_le 3 (U i) (hU i)
     norm_num at hh
-    simpa [F,C,weight] using hh
+    simpa [F,C,weight] using! hh
   have hcancel (i : Fin t) : C*c i=ActualMenuCaseIRow.density F weight H i := by
     dsimp [c]
     field_simp [ne_of_gt hC]

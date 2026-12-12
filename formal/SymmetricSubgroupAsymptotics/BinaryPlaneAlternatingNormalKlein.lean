@@ -4,6 +4,7 @@ import Mathlib.Data.Fintype.Perm
 /-! The actual regular Klein lift is normalized by the whole linear image.
 The finite calculation is only normality of the literal regular V4 in S4. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneAlternatingNormalKlein

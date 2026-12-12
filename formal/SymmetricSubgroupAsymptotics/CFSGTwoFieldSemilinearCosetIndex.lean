@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGCosetDataIndex
-import Mathlib.Algebra.Ring.Aut
-import Mathlib.RingTheory.SimpleRing.Basic
-import Mathlib.GroupTheory.GroupAction.ConjAct
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCosetDataIndex
+public import Mathlib.Algebra.Ring.Aut
+public import Mathlib.RingTheory.SimpleRing.Basic
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Count a faithful action on two families of field parameters modulo
 an actually realized compatible scalar group. Compatible automorphisms
 of a subfield are determined by their action on the larger field, so
 the field factor is the automorphism count of that larger field alone. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwoFieldSemilinearCosetIndex

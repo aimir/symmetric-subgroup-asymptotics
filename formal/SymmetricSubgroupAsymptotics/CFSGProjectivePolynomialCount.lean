@@ -1,5 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGPolynomialZeroCardinality
-import Mathlib.LinearAlgebra.Projectivization.Cardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPolynomialZeroCardinality
+public import Mathlib.LinearAlgebra.Projectivization.Cardinality
+
+public import Mathlib.Algebra.GroupWithZero.Units.Fintype
+@[expose] public section
 
 /-! Literal projective representatives retain a full unit-scalar fibre.
 Combining their injection with the proved polynomial zero count gives a

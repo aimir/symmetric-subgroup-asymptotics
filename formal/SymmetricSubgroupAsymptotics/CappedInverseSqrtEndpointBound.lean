@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.MixedInverseSqrtEndpointBound
+module
+
+public import SymmetricSubgroupAsymptotics.MixedInverseSqrtEndpointBound
+
+@[expose] public section
 
 /-! The actual capped inverse-rate envelope is controlled by its cap
 switch and right endpoint. This retains the whole interval, including a
 switch outside it; it introduces no exponent cutoff or finite grid. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CappedInverseSqrtEndpointBound
 open MixedInverseSqrtEndpointBound
@@ -34,7 +39,7 @@ theorem le_switch_or_right (m u b c k r x : ℝ)
     exact hstep.trans (le_max_left _ _)
   · have hsx : 1/u ≤ x := le_of_lt (lt_of_not_ge hxs)
     have hcoef : m*min u (1/x)+b ≤ m/x+b := by
-      simpa only [div_eq_mul_inv,one_mul] using
+      simpa only [div_eq_mul_inv,one_mul] using!
         add_le_add (mul_le_mul_of_nonneg_left (min_le_right u (1/x)) hm) le_rfl
     have hstep : capped m u b c k x ≤ mixed m b c k x :=
       mul_le_mul_of_nonneg_right hcoef (Real.sqrt_nonneg _)

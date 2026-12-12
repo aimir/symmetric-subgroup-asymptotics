@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedField
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedField
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+
+@[expose] public section
 
 /-! Actual norm-one units in the literal quadratic extension. Their
 order is bounded directly by cyclic-unit power kernels, without a
 fixed-group or torus presentation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDNormOneUnits
@@ -27,7 +32,7 @@ theorem frobenius_eq_inv (q : CFSG.PrimePower) (u : normOneUnits q) :
   rw [pow_succ] at h
   have hs : definingFieldAutomorphism q 2 (u.val : q.Extension 2) *
       (u.val : q.Extension 2) = 1 := by
-    simpa only [definingFieldAutomorphism_apply] using h
+    simpa only [definingFieldAutomorphism_apply] using! h
   calc
     _ = definingFieldAutomorphism q 2 (u.val : q.Extension 2) *
         ((u.val : q.Extension 2) * (u.val : q.Extension 2)⁻¹) := by

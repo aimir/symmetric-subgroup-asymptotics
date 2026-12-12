@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryMenuCayley8T9
 identities on eight original points are reflected. This does not assert
 coverage of other transitive tops or normality of the regular subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option maxHeartbeats 400000
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryEightRegularTopCoverPilotNine

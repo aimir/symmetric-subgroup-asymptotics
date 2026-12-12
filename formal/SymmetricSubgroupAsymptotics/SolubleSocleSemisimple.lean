@@ -12,7 +12,7 @@ open scoped Classical IsMulCommutative MonoidAlgebra
 
 namespace SymmetricSubgroupAsymptotics.SolubleSocleConjugationModule
 
-variable {G : Type} [Group G] [Finite G] [IsSolvable G]
+variable {G : Type} [Group G] [Finite G] [Group.IsSolvable G]
 
 theorem minimalNormal_commutator_eq_bot (M K : Subgroup G)
     (hM : IsMinimalNormalSubgroup M) (hK : IsMinimalNormalSubgroup K) :
@@ -80,7 +80,10 @@ theorem semisimple_comp {A B V : Type} [Group A] [Group B]
     [IsSemisimpleModule ℤ[B] rho.asModule] :
     IsSemisimpleModule ℤ[A] (Representation.asModule (rho.comp f)) := by
   let phi := MonoidAlgebra.mapDomainRingHom ℤ f
-  letI : RingHomSurjective phi := ⟨Finsupp.mapDomain_surjective hf⟩
+  letI : RingHomSurjective phi := ⟨by
+    intro r
+    obtain ⟨s, hs⟩ := Finsupp.mapDomain_surjective hf r.coeff
+    exact ⟨MonoidAlgebra.ofCoeff s, MonoidAlgebra.coeff_injective hs⟩⟩
   let F : Representation.asModule (rho.comp f) →ₛₗ[phi] rho.asModule := {
     toFun := fun x => x
     map_add' := fun _ _ => rfl

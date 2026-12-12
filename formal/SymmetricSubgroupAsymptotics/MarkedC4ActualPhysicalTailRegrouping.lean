@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualMarkedCaseIIFibre
 Only physical coordinates are permuted; one global marker is preserved.
 This constructs the R/P geometry required by ordinary RDT4.6. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualPhysicalTailRegrouping

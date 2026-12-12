@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryBooleanFourKernelLeadingClosure
 A triangular displacement cannot have a nonconstant leading term: actual
 derivatives would then cancel another retained generator. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
@@ -38,12 +41,12 @@ theorem singleton_minimum_generator_displacements_constant
   have hpositive : 0 < b := by
     by_contra h
     have he : b = 0 := le_antisymm (le_of_not_gt h) (Fin.zero_le b)
-    have hba : b < a := by simpa only [he] using ha
+    have hba : b < a := by simpa only [he] using! ha
     exact hnonzero (hb.2 a hba)
   obtain ⟨j, hji, hsub⟩ := smaller_nonzero_has_other_variable i b hpositive hsmall
   obtain ⟨r, hr⟩ := exists_operator_leading_subset_of_leading_derivatives C hderivative
     (delta g • v i) b (variableIndex j) hb hsub
   apply hnocollision i j hji.symm (r * delta g)
-  simpa only [mul_smul] using hr
+  simpa only [mul_smul] using! hr
 
 end SymmetricSubgroupAsymptotics

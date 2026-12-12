@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalStabilizerParameters
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalProductTorusRoots
-import SymmetricSubgroupAsymptotics.CFSGSemilinearRootCosetIndex
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalStabilizerParameters
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalProductTorusRoots
+public import SymmetricSubgroupAsymptotics.CFSGSemilinearRootCosetIndex
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+
+@[expose] public section
 
 /-! The ACTUAL original inner product torus lands in the literal
 simple-line kernel and realizes the full Cartan monomial image. Actual
 parameter faithfulness and common-field recognition give its index bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalTorusStabilizer

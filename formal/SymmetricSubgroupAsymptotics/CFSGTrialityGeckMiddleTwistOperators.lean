@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeSpanActions
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortLowestCommutant
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticWeylConjugationTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeSpanActions
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortLowestCommutant
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticWeylConjugationTransport
+
+@[expose] public section
 
 /-! Literal diagram-field covariance for the three actual edge operators.
 The initial coefficient is fixed by comparison with the ORIGINAL middle
@@ -84,7 +88,7 @@ theorem zeroCube_coefficient_sign : ∃ epsilon : ℤ, (epsilon = 1 ∨ epsilon 
     change CFSGNormTwoCoordinateSelectedRootElement.selectedRootElement A hd hs hp ho K
       (cubeRoot zeroCube) 1 = _
     rw [hroot]
-    simpa only [mul_one] using hparam K 1
+    simpa only [mul_one] using! hparam K 1
   have hheight : CFSGIntegerHeightSign.height (cubeRoot zeroCube).val = 1 := by decide
   have hlead := (selected_root_cut_and_leading A hd hs hp ho K (cubeRoot zeroCube)
     (by rw [hheight]; norm_num) 1).2
@@ -93,7 +97,7 @@ theorem zeroCube_coefficient_sign : ∃ epsilon : ℤ, (epsilon = 1 ∨ epsilon 
       (cubeWord K zeroCube 1) = cubeCoefficient K zeroCube at hlead
   have he := congrArg (fun u : UnitsD4 K =>
     firstLayer (CFSGNormTwoCoordinateRootHeightLeading.heightWeight A hd hs hp ho) u) hword
-  dsimp only at he
+  dsimp -failIfUnchanged only at he
   rw [hlead, CFSGTrialityGeckShortLowestCommutant.simple_first_height] at he
   exact he
 
@@ -106,7 +110,7 @@ theorem matrixTwist_zeroCube (K : Type) [Field K] (sigma : K ≃+* K) :
       (sigma.toRingHom.mapMatrix (fieldRoot rawData K false 1)) = _
     rw [map_fieldRoot]
     have h := field_root_triality K false 1
-    simpa only [data, fieldRoot, transportSource_integerRoot] using h
+    simpa only [data, fieldRoot, transportSource_integerRoot] using! h
   rw [hvalue K, matrixTwist_smul, hfield, map_intCast]
 
 end SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleTwistOperators

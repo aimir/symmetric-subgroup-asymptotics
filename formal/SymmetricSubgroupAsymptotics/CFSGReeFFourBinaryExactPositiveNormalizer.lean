@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryDerivedNormalizerParabolic
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOuterSaving
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterParabolicCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryDerivedNormalizerParabolic
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOuterSaving
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterParabolicCardinality
+
+@[expose] public section
 
 /-! The checked 2048-element positive/derived intersection has exactly the
 full positive subgroup as normalizer in the ORIGINAL full fixed group.
@@ -8,6 +12,7 @@ Only the existing Bruhat cover, exact intersection count and literal
 outer three-word identity are used. No self-normalizing-Borel or BN-pair
 recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryExactPositiveNormalizer
@@ -19,7 +24,7 @@ open CFSGReeFFourFixedPositiveCardinality CFSGReeFFourFixedBorelCardinality
 open CFSGReeFFourRelativePositiveSubgroups CFSGReeFFourOuterThreeWord
 open CFSGReeFFourOuterParabolicCardinality CFSGReeFFourFixedBruhatCover
 
-private abbrev P := ambientDerivedPositive 0
+abbrev P := ambientDerivedPositive 0
 private instance fixedFinite : Finite (originalModelFixed 0) :=
   Finite.of_injective (fixedAmbientHom 0) (fixedAmbientHom_injective 0)
 
@@ -69,12 +74,12 @@ theorem middle_weyl_not_normalizer :
     middleFixedWeyl 0∉Subgroup.normalizer (P : Set (originalModelFixed 0)) := by
   intro hn
   have hle : P≤shortPositiveIntersection 0 (2 : Fin 16) := by
-    simpa only [shortPositiveIntersection,short_two] using
+    simpa only [shortPositiveIntersection,short_two] using!
       normalizer_le_intersection P (fixedPositive 0) inf_le_left (middleFixedWeyl 0) hn
   have hf := shortPositiveIntersection_card_factorization 0 (2 : Fin 16)
   have hw : inversionWeight (2 : Fin 16)=2 := by decide +kernel
   rw [fixedPositive_card,hw] at hf
-  norm_num at hf
+  change 4096 = Nat.card (shortPositiveIntersection 0 (2 : Fin 16)) * 4 at hf
   have hc := Subgroup.card_le_of_le hle
   have hp := positive_card_lower
   omega
@@ -121,7 +126,7 @@ theorem ambientDerivedPositive_normalizer_eq_positive :
         (le_of_eq CFSGReeFFourBinaryMiddleGenerators.fixedDiagonal_zero_eq_bot) d.property
       exact Subgroup.mem_bot.mp hb
     have he' : g=u.val*shortModelWord 0 i*v.val := by
-      simpa only [hd,mul_one] using he
+      simpa only [hd,mul_one] using! he
     have hw : shortModelWord 0 i∈N := by
       have hc : u.val⁻¹*g*v.val⁻¹=shortModelWord 0 i := by rw [he']; group
       exact hc ▸ N.mul_mem (N.mul_mem (N.inv_mem (hU u.property)) hg)
@@ -129,7 +134,7 @@ theorem ambientDerivedPositive_normalizer_eq_positive :
     have hi := normalizing_short_word_eq_zero i hw
     have hz : shortModelWord 0 i=1 :=
       (congrArg (shortModelWord 0) hi).trans (short_zero 0)
-    have hg' : g=u.val*v.val := by simpa only [hz,mul_one] using he'
+    have hg' : g=u.val*v.val := by simpa only [hz,mul_one] using! he'
     rw [hg']
     exact (fixedPositive 0).mul_mem u.property v.property
   · exact fixedPositive_le_normalizer_ambientDerivedPositive 0

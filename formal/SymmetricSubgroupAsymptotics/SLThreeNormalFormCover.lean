@@ -8,6 +8,7 @@ element in either noncyclic family. Unused keys need not be invertible;
 all keys actually selected by the theorem are literal conjugates of the
 original SL3 matrix. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SLThreeNormalFormCover
@@ -54,7 +55,7 @@ theorem exists_key_conjugator (A : Matrix.SpecialLinearGroup (Fin 3) K) :
   have hmin : (minpoly K A.val).natDegree ≤ 3 := by
     have hh := Polynomial.natDegree_le_of_dvd (Matrix.minpoly_dvd_charpoly A.val)
       (Matrix.charpoly_monic A.val).ne_zero
-    simpa only [Matrix.charpoly_natDegree_eq_dim, Fintype.card_fin] using hh
+    simpa only [Matrix.charpoly_natDegree_eq_dim, Fintype.card_fin] using! hh
   by_cases hc : (minpoly K A.val).natDegree = 3
   · obtain ⟨P, c, hP⟩ := FiniteThreeCyclicCompanion.exists_companion_conjugator A.val hc
     have hc0 : c 0 = 1 := by

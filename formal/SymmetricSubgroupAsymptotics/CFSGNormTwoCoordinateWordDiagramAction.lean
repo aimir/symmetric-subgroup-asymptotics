@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalizerDiagram
-import SymmetricSubgroupAsymptotics.CFSGCartanDiagramLinearAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalizerDiagram
+public import SymmetricSubgroupAsymptotics.CFSGCartanDiagramLinearAction
+
+@[expose] public section
 
 /-! The actual integral linear action of a positive-normalizing coordinate
 Weyl word is the permutation-linear action of its original Cartan diagram. -/

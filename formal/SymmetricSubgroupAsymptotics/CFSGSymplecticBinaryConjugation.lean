@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryCoxeterMatrix
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryCoxeterMatrix
+
+@[expose] public section
 
 /-! Literal binary Coxeter transport of the sparse long and short root
 arrays, retaining both the original matrix unit and paired coordinate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryConjugation
@@ -22,7 +27,7 @@ theorem conjugation_single (s : ℕ) (a b : Index (s+1)) :
       ((coxeterWeyl K s).val : Mat K (s+1))*Matrix.single a b 1*
         (↑((coxeterWeyl K s).val⁻¹) : Mat K (s+1))=
       1+Matrix.single (cyclePerm s a) (cyclePerm s b) 1 := by
-    simpa only [mul_add,add_mul,mul_one,one_mul,mul_assoc,Units.mul_inv] using hc
+    simpa only [mul_add,add_mul,mul_one,one_mul,mul_assoc,Units.mul_inv] using! hc
   exact add_left_cancel hh
 
 theorem conjugation_long (s : ℕ) (a : Index (s+1)) :
@@ -44,6 +49,6 @@ theorem inverse_conjugation_short (s : ℕ) (a b : Index (s+1)) :
   simp only [Equiv.apply_symm_apply] at hh
   have hc := congrArg (fun A : Mat K (s+1) =>
     (↑((coxeterWeyl K s).val⁻¹) : Mat K (s+1))*A*((coxeterWeyl K s).val : Mat K (s+1))) hh
-  simpa only [mul_assoc,Units.inv_mul_cancel_left,Units.inv_mul,Units.mul_inv,one_mul,mul_one] using hc.symm
+  simpa only [mul_assoc,Units.inv_mul_cancel_left,Units.inv_mul,Units.mul_inv,one_mul,mul_one] using! hc.symm
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryConjugation

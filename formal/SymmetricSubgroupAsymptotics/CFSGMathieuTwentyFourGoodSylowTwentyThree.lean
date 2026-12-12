@@ -7,6 +7,9 @@ faithful24-point action and singleton23-cycle product. Prime-square
 nondivisibility comes from the degree-factorial wrapper internally.
 No heavy actual-order certificate, recovery, or surjectivity is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -21,7 +24,7 @@ theorem pinnedX_square : pinnedX ^ 2 = 1 := by
   have h := PresentedGroup.one_of_mem
     (rels := {w | w ∈ relators}) (x := (FreeGroup.of (0 : Fin 2)) ^ 2)
     (by change _ ∈ relators; exact List.mem_cons_self)
-  simpa only [pinnedX, map_pow, PresentedGroup.of] using h
+  simpa only [pinnedX, map_pow, PresentedGroup.of] using! h
 
 theorem presentation_pair_closure : Subgroup.closure ({pinnedX, pinnedY} : Set Model) = ⊤ := by
   apply top_unique

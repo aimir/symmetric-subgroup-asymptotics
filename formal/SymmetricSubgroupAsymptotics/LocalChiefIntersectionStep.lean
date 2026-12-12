@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.LocalChiefSection
-import SymmetricSubgroupAsymptotics.ImprimitiveChiefCoordinates
-import SymmetricSubgroupAsymptotics.ChiefTernaryFiltration
+module
+
+public import SymmetricSubgroupAsymptotics.LocalChiefSection
+public import SymmetricSubgroupAsymptotics.ImprimitiveChiefCoordinates
+public import SymmetricSubgroupAsymptotics.ChiefTernaryFiltration
+
+@[expose] public section
 
 /-! An actual elementary section of the original local component
 installs the corresponding actual chief-intersection step. Its quotient

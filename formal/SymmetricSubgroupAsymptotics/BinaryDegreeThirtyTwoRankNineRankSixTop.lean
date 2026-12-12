@@ -9,6 +9,9 @@ at least six has uniform natural-module width seven. The five possible
 actual inner kernels are handled by their retained original actions;
 only the two width-four kernels need the sparse leading-label argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -68,8 +71,8 @@ theorem uniform_generatedBy_seven_of_rank_nine_rank_six_top
         rw [show (fun i => E.top (u i)) = BinaryMenuCayley8T3.generators from funext hu, ← hH]
       have hz := E.eq_reoriented_split_of_generated_conjugate u hgen a hconj
       apply F.uniform_generatedBy_seven_of_head_three_regular46 (E.reorient a) hz _ _ hhead
-      · simpa only [reorient_top] using hH
-      · simpa only [reorient_kernelSpace] using hk
+      · simpa only [reorient_top] using! hH
+      · simpa only [reorient_kernelSpace] using! hk
   · let E := E₀.reindex g
     change 2 ≤ MarkedC4.normalGen E.top.ker at hlarge
     rcases E.heisenberg_large_axis_models hTop E.top.ker le_rfl hH (by omega) with
@@ -95,7 +98,7 @@ theorem uniform_generatedBy_seven_of_rank_nine_rank_six_top
           BinaryHeisenbergEightSquareCarry.selected_closure_eq_original, ← hH]
       have hz := E.eq_reoriented_split_of_generated_conjugate u hgen a hconj
       apply F.uniform_generatedBy_seven_of_head_three_heisenberg14 (E.reorient a) hz _ _ hhead
-      · simpa only [reorient_top] using hH
-      · simpa only [reorient_kernelSpace] using hk
+      · simpa only [reorient_top] using! hH
+      · simpa only [reorient_kernelSpace] using! hk
 
 end SymmetricSubgroupAsymptotics.BinaryPairFrame

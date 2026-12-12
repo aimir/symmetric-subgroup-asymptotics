@@ -4,6 +4,9 @@ import Mathlib.GroupTheory.PGroup
 /-! A nonbinary original quotient cannot kill the kernel of a homomorphism
 into a binary group. No surjectivity to the ambient group is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

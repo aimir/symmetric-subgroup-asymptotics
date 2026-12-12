@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBEvenOrderRefinement
-import SymmetricSubgroupAsymptotics.CFSGGTwoModelEvenOrder
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBEvenOrderRefinement
+public import SymmetricSubgroupAsymptotics.CFSGGTwoModelEvenOrder
+
+@[expose] public section
 
 /-! Removes precisely the original untwisted G₂ branch from the remaining
 even-order obligations. No twisted or other exceptional case is included. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
@@ -35,7 +40,7 @@ namespace SymmetricSubgroupAsymptotics.CFSGReduction
     (hCFSG : CFSG.CFSGClassification)
     (remaining : ∀(i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
       ¬IsMulCommutative i.Model→RemainingEvenOrderModelAfterGTwo i→Even (Nat.card i.Model))
-    (G : Type) [Group G] [Finite G] (hG : Odd (Nat.card G)) : IsSolvable G := by
+    (G : Type) [Group G] [Finite G] (hG : Odd (Nat.card G)) : Group.IsSolvable G := by
   apply odd_order_solvable_of_cfsg_even_models hCFSG ?_ G hG
   intro i _ _ hn
   rcases evenOrder_model_or_remaining_after_gTwo i hn with h|h

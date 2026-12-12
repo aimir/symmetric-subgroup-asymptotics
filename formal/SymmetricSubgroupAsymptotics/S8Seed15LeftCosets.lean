@@ -7,6 +7,7 @@ import Mathlib.Tactic.FinCases
 /-! Selected1260-coset cover above original8T15. Three distinct signed
 ambient directions suffice; residues are existing original32-row codes. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.S8Seed15LeftCosets
@@ -79,7 +80,7 @@ def certificate : FiniteLeftCosetCover generators H 1260 where
   step_mem i j := by
     have h := step_mem i j.castSucc
     change representatives i * generators j * (representatives (nextSigned i j.castSucc))⁻¹ ∈ H
-    simpa only [signed_cast] using h
+    simpa only [signed_cast] using! h
   prev i j := nextSigned i (previousLetter j)
   inverse_step_mem i j := by
     rw [inverse_generators j]

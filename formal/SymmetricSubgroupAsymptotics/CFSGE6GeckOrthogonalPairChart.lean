@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckSignedSimpleParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckSignedSimpleParameters
+
+@[expose] public section
 
 /-! Unrestricted two-parameter charts for the two orthogonal E6 simple
 pairs. Their actual product homomorphism is injective and has range the
 join of the two literal root lines, over every field and for both signs. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
@@ -48,10 +53,10 @@ theorem rawPairHom_positive_injective (K : Type) [Field K] (j : Fin 2) :
   apply Prod.ext
   · have hc := congrArg (fun z : Multiplicative (Fin 6→K)=>z.toAdd (pairedNode j)) hh
     change a.1.toAdd=b.1.toAdd
-    simpa [Pi.single_apply,paired_nodes_distinct j,Ne.symm (paired_nodes_distinct j)] using hc
+    simpa [Pi.single_apply,paired_nodes_distinct j,Ne.symm (paired_nodes_distinct j)] using! hc
   · have hc := congrArg (fun z : Multiplicative (Fin 6→K)=>z.toAdd (pairedPartner j)) hh
     change a.2.toAdd=b.2.toAdd
-    simpa [Pi.single_apply,paired_nodes_distinct j,Ne.symm (paired_nodes_distinct j)] using hc
+    simpa [Pi.single_apply,paired_nodes_distinct j,Ne.symm (paired_nodes_distinct j)] using! hc
 
 theorem rawPairHom_injective (K : Type) [Field K] (neg : Bool) (j : Fin 2) :
     Function.Injective (rawPairHom K neg j) := by

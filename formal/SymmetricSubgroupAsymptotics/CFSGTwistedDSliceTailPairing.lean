@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDSliceTailConstancy
-import SymmetricSubgroupAsymptotics.CFSGHyperbolicPrescribedGramPair
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDSliceTailConstancy
+public import SymmetricSubgroupAsymptotics.CFSGHyperbolicPrescribedGramPair
+
+@[expose] public section
 
 /-! A common actual image tail on each nonzero norm slice preserves the
 anisotropic polar pairing. Two explicit hyperbolic coordinates prescribe
 the required source orthogonality; no additivity of the tail is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDSliceTailPairing

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylBlocks
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCartanDiagramWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylBlocks
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCartanDiagramWords
+
+@[expose] public section
 
 /-! Actual block-cell invariance under a Cartan diagram permutation
 forces the literal Weyl root action to commute with that diagram. -/
@@ -23,7 +27,7 @@ theorem block_equality_root_action (v w : List (Fin r))
   have hh := congrArg (fun e : Equiv.Perm (CFSGNormTwoRootSeparatingWeight.WeightBlock A)=>e (some k)) he
   change some (rootWordPermutation A hd hs hp ho v k)=
     some (rootWordPermutation A hd hs hp ho w k) at hh
-  simpa only [rootWordPermutation_apply] using Option.some.inj hh
+  simpa only [rootWordPermutation_apply] using! Option.some.inj hh
 
 theorem block_invariance_root_commutes (p : Equiv.Perm (Fin r))
     (hA : ∀i j,A (p i) (p j)=A i j) (w : List (Fin r))

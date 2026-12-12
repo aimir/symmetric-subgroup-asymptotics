@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleScalarColumnCertificate
-import SymmetricSubgroupAsymptotics.CFSGFFourMiddleWeylWordLists
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleScalarColumnCertificate
+public import SymmetricSubgroupAsymptotics.CFSGFFourMiddleWeylWordLists
+
+@[expose] public section
 
 /-! Literal signed-token bookkeeping for the one selected variable
 middle residual. Equality of these lists is not a Weyl-action argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGFFourMiddleScalarWordLists
 open CFSGFFourE6MiddleScalarPolynomialData CFSGFFourE6MiddleScalarColumnCertificate

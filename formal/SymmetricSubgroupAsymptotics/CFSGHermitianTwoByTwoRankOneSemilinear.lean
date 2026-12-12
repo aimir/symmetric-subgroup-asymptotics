@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoConeSemilinear
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoConeSemilinear
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! The normalized cone formulas act on rank-one POINT VECTORS by an
 actual quadratic-field semilinear diagonal map. This converts coefficient
 rigidity into the projective-line statement needed by polar gluing. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -32,7 +37,7 @@ theorem axis0_image_of_semilinear (sigma tau : K ≃+* K)
     E (axis0 sigma a ha) = axis0 sigma (tau a * alpha)
       (by rw [map_mul, automorphism_fixed_of_commute sigma tau hcomm a ha, halpha]) := by
   have hh := hscalar a ha (axis0 sigma 1 (map_one sigma))
-  simpa only [fixedScaleHom_axis0, mul_one, haxis] using hh
+  simpa only [fixedScaleHom_axis0, mul_one, haxis] using! hh
 
 theorem normalized_cone_entries (sigma tau : K ≃+* K)
     (hsigma : ∀ x, sigma (sigma x) = x) (hcomm : Function.Commute sigma tau)
@@ -57,14 +62,14 @@ theorem normalized_cone_entries (sigma tau : K ≃+* K)
   constructor
   · have h00 := congrArg (fun B : parameters sigma => B.val 0 0) he
     change (E A).val 0 0 = tau (A.val 0 0) * alpha + (E (offDiagonalHom sigma hsigma (A.val 0 1))).val 0 0 + 0 at h00
-    simpa only [hL, add_zero] using h00
+    simpa only [hL, add_zero] using! h00
   · constructor
     · have h01 := congrArg (fun B : parameters sigma => B.val 0 1) he
       change (E A).val 0 1 = 0 + (E (offDiagonalHom sigma hsigma (A.val 0 1))).val 0 1 + 0 at h01
-      simpa only [zero_add, add_zero] using h01
+      simpa only [zero_add, add_zero] using! h01
     · have h11 := congrArg (fun B : parameters sigma => B.val 1 1) he
       change (E A).val 1 1 = 0 + (E (offDiagonalHom sigma hsigma (A.val 0 1))).val 1 1 + tau (A.val 1 1) * beta at h11
-      simpa only [hM, zero_add] using h11
+      simpa only [hM, zero_add] using! h11
 
 theorem normalized_cone_rankOne_semilinear (sigma tau : K ≃+* K)
     (hsigma : ∀ x, sigma (sigma x) = x) (hcomm : Function.Commute sigma tau)

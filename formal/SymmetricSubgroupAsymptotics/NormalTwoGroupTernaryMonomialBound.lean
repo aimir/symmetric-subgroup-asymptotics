@@ -28,7 +28,7 @@ theorem card_le_fortyEight
     apply b.ext
     intro i
     have he : a n i=a n 0 := not_not.mp (not_exists.mp (not_exists.mp h n) i)
-    simpa only [LinearMap.smul_apply,Module.End.one_apply,he] using ha n i
+    simpa only [LinearMap.smul_apply,Module.End.one_apply,he] using! ha n i
   have hsep := RepeatedTernaryEigencharactersCentral.separated_of_nonscalar
     rho b N a ha hrho hn
   apply TernaryMonomialRepresentationCard.card_le_fortyEight rho hf b

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNormalizerMatrices
-import SymmetricSubgroupAsymptotics.CFSGUpperTriangularSoluble
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNormalizerMatrices
+public import SymmetricSubgroupAsymptotics.CFSGUpperTriangularSoluble
+
+@[expose] public section
 
 /-! The SAME original upper normalizer is soluble, via the genuine
 faithful natural-action pullback and the checked triangularity theorem.
 No abstract Borel recognition or ambient unitary order theorem is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -12,7 +17,7 @@ namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
 open CFSGTwistedANaturalMatrices CFSGTwistedAUpperUnipotent
 
 theorem originalUnipotent_normalizer_soluble (q : CFSG.PrimePower) (r : ℕ) (hr : 1 ≤ r) :
-    IsSolvable (Subgroup.normalizer (originalUnipotent r q : Set (Fixed r q))) := by
+    Group.IsSolvable (Subgroup.normalizer (originalUnipotent r q : Set (Fixed r q))) := by
   let N := Subgroup.normalizer (originalUnipotent r q : Set (Fixed r q))
   let P := N.comap (pullbackSource r q)
   let rho : P →* Mat (q.Extension 2) r :=
@@ -25,7 +30,7 @@ theorem originalUnipotent_normalizer_soluble (q : CFSG.PrimePower) (r : ℕ) (hr
     exact he
   have hupper (p : P) : (rho p).BlockTriangular id :=
     pullback_normalizer_upper q r hr p.val p.property
-  letI : IsSolvable P := CFSGUpperUnitriangular.soluble_of_faithful_upper_matrix
+  letI : Group.IsSolvable P := CFSGUpperUnitriangular.soluble_of_faithful_upper_matrix
     (q.Extension 2) (r + 1) P rho hinj hupper
   let f : P →* N :=
     { toFun := fun p => ⟨pullbackSource r q p.val, p.property⟩

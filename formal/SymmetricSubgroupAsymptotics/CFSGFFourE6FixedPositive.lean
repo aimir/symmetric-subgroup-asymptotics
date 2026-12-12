@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedHeightLifting
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedPositiveSourceImage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedHeightLifting
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedPositiveSourceImage
+
+@[expose] public section
 
 /-! The whole identity-diagram-fixed E6 upper group is EXACTLY the
 intersection of the same upper group with the actual folded F4 group.
 The proved same-field root sections are peeled through the finite height
 filtration; fixed-point surjectivity is a conclusion, not a premise. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

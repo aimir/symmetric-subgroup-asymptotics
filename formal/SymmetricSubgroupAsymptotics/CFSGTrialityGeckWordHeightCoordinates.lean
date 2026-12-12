@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionAdditiveParameters
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckHeightQuotientTwist
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeightLayerCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionAdditiveParameters
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckHeightQuotientTwist
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeightLayerCoordinates
+
+@[expose] public section
 
 /-! Genuine independent coordinates on each actual height image, using
 the literal word parameters of the fixed triality sections. The group
 equivalence is a proved reparameterization of the checked height chart. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

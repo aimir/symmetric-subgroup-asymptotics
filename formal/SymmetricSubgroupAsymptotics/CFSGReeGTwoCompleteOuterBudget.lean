@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalOuterBound
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPermutationDegree
-import SymmetricSubgroupAsymptotics.CFSGFFourOuterBudgetNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalOuterBound
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPermutationDegree
+public import SymmetricSubgroupAsymptotics.CFSGFFourOuterBudgetNumerics
+
+@[expose] public section
 
 /-! The original ReeG2 outer budget follows from its proved 2f bound and
 the defining-field lower bound for every proper permutation degree. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoCompleteOuterBudget

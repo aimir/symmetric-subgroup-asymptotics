@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7Sns2RankTailPhysical
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7Sns2RankTailPhysical
+
+@[expose] public section
 
 /-!
 # Uniform numerical gaps for SNS2
@@ -9,6 +13,7 @@ aggregation.  They retain the quotient rank `ℓ` until the single constraint
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

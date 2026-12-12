@@ -7,6 +7,7 @@ and quotient-socle capacity three from its actual dihedral pair image.
 This gives alternate profile (3,1) for its historical (2,1) joint record. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

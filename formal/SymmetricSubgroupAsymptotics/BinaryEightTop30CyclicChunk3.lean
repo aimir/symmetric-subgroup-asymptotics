@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.BinaryEightTop30NineStates
 /-! ONE bounded32-point orbit-span certificate for the actual30 action.
 No normal subgroup or extension class is enumerated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1000000

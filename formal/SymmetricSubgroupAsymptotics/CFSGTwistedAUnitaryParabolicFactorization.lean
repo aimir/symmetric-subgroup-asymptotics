@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryParabolicCompression
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperFactorization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryParabolicCompression
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperFactorization
+
+@[expose] public section
 
 /-! Every actual defining-fixed matrix fixing e0 factors as an ACTUAL
 upper element times the literal embedding of a smaller defining-fixed

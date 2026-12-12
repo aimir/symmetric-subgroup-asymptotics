@@ -1,4 +1,11 @@
-import SymmetricSubgroupAsymptotics.SaddleKernel
+module
+
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import SymmetricSubgroupAsymptotics.SaddleKernel
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+
+@[expose] public section
 
 /-!
 # A quantitative central-arc estimate
@@ -39,6 +46,8 @@ private theorem sin_remainder_bound (u : ℝ) :
     rw [he] at ht
     have hp : |u| ^ 4 ≤ |u| ^ 3 := by
       nlinarith [mul_nonneg (pow_nonneg (abs_nonneg u) 3) (sub_nonneg.mpr hu)]
+    have hp5 : |u| ^ 5 ≤ |u| ^ 4 := by
+      nlinarith [mul_nonneg (pow_nonneg (abs_nonneg u) 4) (sub_nonneg.mpr hu)]
     nlinarith [pow_nonneg (abs_nonneg u) 3]
   · have hu1 : 1 ≤ |u| := (lt_of_not_ge hu).le
     have hp : |u| ≤ |u| ^ 3 := by nlinarith [sq_nonneg (|u| - 1)]

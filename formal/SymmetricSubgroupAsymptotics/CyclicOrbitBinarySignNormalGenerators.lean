@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.LinearSemidirectUniformNormalGenerators
-import SymmetricSubgroupAsymptotics.PermutationPolynomialOrbitGenerators
-import SymmetricSubgroupAsymptotics.RepresentationDualSubquotientGenerators
-import SymmetricSubgroupAsymptotics.NormalGeneratorQuotientSocles
+module
+
+public import SymmetricSubgroupAsymptotics.LinearSemidirectUniformNormalGenerators
+public import SymmetricSubgroupAsymptotics.PermutationPolynomialOrbitGenerators
+public import SymmetricSubgroupAsymptotics.RepresentationDualSubquotientGenerators
+public import SymmetricSubgroupAsymptotics.NormalGeneratorQuotientSocles
+
+@[expose] public section
 
 /-! Binary sign modules inside a permutation module with one cyclic point
 orbit. Every invariant sign subspace is uniformly cyclic, including the

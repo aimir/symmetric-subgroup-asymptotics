@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.AbelianKernelOrdinaryGeneration
-import SymmetricSubgroupAsymptotics.LinearSemidirectUniformNormalGenerators
-import SymmetricSubgroupAsymptotics.RepresentationDualSubquotientGenerators
-import SymmetricSubgroupAsymptotics.InducedMinimumUniformCapacity
+module
+
+public import SymmetricSubgroupAsymptotics.AbelianKernelOrdinaryGeneration
+public import SymmetricSubgroupAsymptotics.LinearSemidirectUniformNormalGenerators
+public import SymmetricSubgroupAsymptotics.RepresentationDualSubquotientGenerators
+public import SymmetricSubgroupAsymptotics.InducedMinimumUniformCapacity
+
+@[expose] public section
 
 /-!
 # An independent ordinary-generation step for an actual elementary layer
@@ -14,6 +18,7 @@ abelian before its ambient normal generators are charged to ordinary
 generation. No extension splitting or minimal-normal hypothesis is used.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ElementaryInducedOrdinaryGeneratorStep
 

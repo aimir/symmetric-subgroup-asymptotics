@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeightDiameter
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateAnyNonrootDegreeZero
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLieForm
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckGramEntries
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeightDiameter
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateAnyNonrootDegreeZero
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLieForm
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckGramEntries
+
+@[expose] public section
 
 /-! A nonzero homogeneous element of the SAME coordinate Geck Lie
 algebra has zero or norm-two degree. Norm four/six use actual generated
@@ -20,7 +24,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
     [(rootPairing A hs hp).IsReduced] [(rootPairing A hs hp).IsIrreducible]
 
 local notation "b₀" => coordinateBase A hd hs hp ho
-private abbrev CoordMat := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) ℚ
+abbrev CoordMat := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) ℚ
 local notation "Mat" => CoordMat A hd hs hp ho
 local notation "ell" => latticeWeight A hs hp b₀
 

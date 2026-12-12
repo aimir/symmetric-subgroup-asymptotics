@@ -63,7 +63,7 @@ theorem irreducible_of_seed_orbit (R : Subgroup LinearGroup) (v : Vector)
     have hh := hS g⁻¹ (R.inv_mem hg) x hx
     rw [← hgv] at hh
     change g.symm (g v) ∈ S at hh
-    simpa only [LinearEquiv.symm_apply_apply] using hh
+    simpa only [LinearEquiv.symm_apply_apply] using! hh
   apply top_unique
   intro y _hy
   by_cases hy0 : y = 0

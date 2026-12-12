@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveOrbitFactors
-import SymmetricSubgroupAsymptotics.CFSGFFourOrbitCoordinateChart
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedHeightOrbitLifting
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveOrbitFactors
+public import SymmetricSubgroupAsymptotics.CFSGFFourOrbitCoordinateChart
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedHeightOrbitLifting
+
+@[expose] public section
 
 /-! The actual singleton/paired positive root factors have exactly the
 intrinsic orbit-coordinate classes in their OWN height quotient. This
 is the literal bridge needed for coset separation; no full ordered root
 normal-form or fixed-quotient lifting hypothesis is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -87,7 +92,7 @@ theorem rootOrbitFactor_heightClass (K : Type) [Field K] (h : ℤ) (hh : 0<h)
   by_cases hk : diagramRoot k.val.val=k.val.val
   · have hp := (heightRootPermutation_fixed_iff h k).mpr hk
     simpa only [rootOrbitFactor,if_pos hk,heightOrbitCoordinate,orbitCoordinate,if_pos hp]
-      using h1
+      using! h1
   · have hp : heightRootPermutation h k≠k := fun he=>hk
       ((heightRootPermutation_fixed_iff h k).mp he)
     simp only [rootOrbitFactor,if_neg hk,heightOrbitCoordinate,orbitCoordinate,if_neg hp]

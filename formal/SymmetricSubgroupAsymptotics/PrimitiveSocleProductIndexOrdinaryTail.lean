@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleProductIndexOrdinaryCost
-import SymmetricSubgroupAsymptotics.PrimitiveProductOrdinaryRealTail
-import SymmetricSubgroupAsymptotics.PrimitiveSocleLeastIndexDegreeComparison
-import SymmetricSubgroupAsymptotics.CFSGSufficientSimpleIndexBounds
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleProductIndexOrdinaryCost
+public import SymmetricSubgroupAsymptotics.PrimitiveProductOrdinaryRealTail
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleLeastIndexDegreeComparison
+public import SymmetricSubgroupAsymptotics.CFSGSufficientSimpleIndexBounds
+
+@[expose] public section
 
 /-! A genuine product-index primitive ordinary-generator tail. The
 actual full socle, simple type, and original faithful action are retained.
@@ -10,6 +14,7 @@ budget is the existing model-level sufficient budget, not a global
 permutation input. Regular/diagonal degree forms and the almost-simple
 minimum-degree branch are not asserted here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleProductIndexOrdinaryTail
 open PrimitiveSocleRawStructure TraceyStrictlySmallerTransitiveActions

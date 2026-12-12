@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryArrayMembership
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryArrayMembership
+
+@[expose] public section
 
 /-! The binary D pair recovers both first star roots, with the two
 possible last-coordinate signs. The argument is uniform in rank parity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryPairExtraction
@@ -70,7 +75,7 @@ theorem opposite_first_star_mem (s : ℕ) (H : Subgroup ((Mat K (s + 4))ˣ))
     HasArray H (rootArray (Sum.inr (lastIndex s)) (Sum.inl (firstIndex s))) := by
   have hp := hasArray_inverse_conjugate (s + 2) H hW _ _ (second_star_mem s H hx hW)
   have hfirst : cyclePerm (s + 2) (Sum.inl (firstIndex s)) = Sum.inl (secondIndex s) := by
-    simpa only [firstIndex, secondIndex, Bool.false_eq_true, if_false] using
+    simpa only [firstIndex, secondIndex, Bool.false_eq_true, if_false] using!
       cyclePerm_shift (s + 2) false 0 (by omega)
   have hlast : cyclePerm (s + 2) (Sum.inr (lastIndex s)) = Sum.inl (lastIndex s) :=
     cyclePerm_negative_last (s + 2)

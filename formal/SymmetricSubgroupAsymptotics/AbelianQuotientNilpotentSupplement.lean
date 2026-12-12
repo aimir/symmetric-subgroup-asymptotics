@@ -26,7 +26,7 @@ theorem exists_nilpotent_subgroup_surjective_abelian
     (p := good) (a := (⊤ : Subgroup G)) htop
   have hH : Function.Surjective (f.comp H.subtype) := hmin.1
   refine ⟨H, ?_, hH⟩
-  apply ((Group.isNilpotent_of_finite_tfae (G := H)).out 0 3).mpr
+  apply ((Group.isNilpotent_of_finite_tfae (G := H)).out 1 4).mpr
   intro p hp P
   letI : Fact p.Prime := hp
   let N : Subgroup H := Subgroup.normalizer (P : Set H)

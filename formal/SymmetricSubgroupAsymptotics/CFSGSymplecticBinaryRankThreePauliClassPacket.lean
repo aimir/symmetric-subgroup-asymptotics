@@ -7,6 +7,7 @@ symplectic scaled class packet. Classes96 and outer3 are independently
 proved on this SAME full elementary projective quotient. No census,
 GU order, low-index assumption or original-C simplicity is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryRankThreePauliClassPacket
@@ -28,7 +29,7 @@ theorem elementary_scaled_class_cube_le_proper_index (q : CFSG.PrimePower) (hq :
         (CFSGSymplecticSmallClassBounds.binary_rankThree q.Field (q.card_field.trans hq))
   have houter : Nat.card (Outer (elementaryProjective q.Field 3)) ≤ 3 := by
     simpa only [Nat.reduceAdd,CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q,hp.2,
-      Nat.mul_one] using
+      Nat.mul_one] using!
       CFSGSymplecticPointRootLabels.binary_outer_card_le (K := q.Field) 2 (by decide)
   exact ((Nat.mul_le_mul_left 25 (Nat.pow_le_pow_left (Nat.mul_le_mul hclasses houter) 3)).trans
     (by decide +kernel : 25*((96:ℕ)*3)^3 ≤ 3^27)).trans

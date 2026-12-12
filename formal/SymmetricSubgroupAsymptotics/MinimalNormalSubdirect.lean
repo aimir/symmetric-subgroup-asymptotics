@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.MinimalNormalSimpleQuotients
-import SymmetricSubgroupAsymptotics.PerfectSubdirect
+module
+
+public import SymmetricSubgroupAsymptotics.MinimalNormalSimpleQuotients
+public import SymmetricSubgroupAsymptotics.PerfectSubdirect
+
+@[expose] public section
 
 /-! Actual subdirect sources of a nonabelian minimal normal group are
 perfect. The simple quotient coordinates are constructed from minimal

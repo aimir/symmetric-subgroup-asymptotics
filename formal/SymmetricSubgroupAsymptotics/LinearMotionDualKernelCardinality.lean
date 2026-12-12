@@ -8,6 +8,7 @@ consisting of the SAME two invariant functionals. Rank/nullity gives
 its exact kernel cardinality, without a form, fixed-space estimate,
 or separate worst-case bound for either operator. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -39,14 +40,14 @@ theorem ker_motion_dualMap (g h : Module.End K V) :
       change φ (g v) - φ v = 0
       have hv := LinearMap.congr_fun hφ (0, v)
       change φ ((0 - h 0) - (v - g v)) = 0 at hv
-      simpa only [map_zero, sub_zero, zero_sub, map_neg, map_sub, neg_sub] using hv
+      simpa only [map_zero, sub_zero, zero_sub, map_neg, map_sub, neg_sub] using! hv
     · apply LinearMap.ext
       intro v
       change φ (h v) - φ v = 0
       have hv := LinearMap.congr_fun hφ (v, 0)
       change φ ((v - h v) - (0 - g 0)) = 0 at hv
       have hv' : φ v - φ (h v) = 0 := by
-        simpa only [map_zero, sub_zero, map_sub] using hv
+        simpa only [map_zero, sub_zero, map_sub] using! hv
       exact sub_eq_zero.mpr (sub_eq_zero.mp hv').symm
   · intro hφ
     change g.dualMap φ - φ = 0 ∧ h.dualMap φ - φ = 0 at hφ

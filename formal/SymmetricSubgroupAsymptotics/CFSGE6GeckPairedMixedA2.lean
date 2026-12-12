@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckMixedAdjacentCollecting
-import SymmetricSubgroupAsymptotics.CFSGE6GeckSignedSimpleParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckMixedAdjacentCollecting
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckSignedSimpleParameters
+
+@[expose] public section
 
 /-! The actual paired E6 A2 has the same coefficient-one opposite-simple
 incidence. Self-root conjugation and the Weyl-square sign are proved
 componentwise on its two orthogonal A2 blocks, retaining all parameters. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical commutatorElement
@@ -91,7 +96,7 @@ theorem paired_mixed_adjacent (K : Type) [Field K] (sigma : RingAut K)
     (fun t=>rawPairedHom K sigma false j (Multiplicative.ofAdd t))
     (fun t=>rawPairedHom K sigma true i (Multiplicative.ofAdd t)) (pairedMatrixWeyl K i)
   · intro t u
-    simpa only [mul_comm u t] using paired_adjacent_commutator K sigma i j hij t u
+    simpa only [mul_comm u t] using! paired_adjacent_commutator K sigma i j hij t u
   · exact paired_self_root K sigma i
   · exact paired_adjacent_square_sign K sigma i j hij
 

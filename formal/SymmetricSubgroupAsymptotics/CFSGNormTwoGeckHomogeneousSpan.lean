@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixHomogeneousLieSpan
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNegativeLatticeDegree
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalAdjointStrings
-import Mathlib.LinearAlgebra.Matrix.IsDiag
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixHomogeneousLieSpan
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNegativeLatticeDegree
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalAdjointStrings
+public import Mathlib.LinearAlgebra.Matrix.IsDiag
+
+@[expose] public section
 
 /-! The original rational Geck Lie algebra is linearly spanned by its
 own homogeneous matrices for the literal integer root-lattice grading.
@@ -11,6 +15,7 @@ set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoGeckHomogeneousSpan
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 open CFSGIntegerMatrixPairing CFSGNormTwoRootPairing
 open CFSGNormTwoGeckLatticeDegree CFSGNormTwoGeckNegativeLatticeDegree
 open CFSGNormTwoGeckRationalAdjointStrings CFSGGradedMatrixSupport

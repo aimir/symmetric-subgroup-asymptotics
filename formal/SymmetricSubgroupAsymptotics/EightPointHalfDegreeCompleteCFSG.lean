@@ -8,6 +8,7 @@ Only pinned CFSG is required (for the proved odd-order backend). No
 Tracey/MN input, named-model callback, independent local IH or finite
 classification premise is added. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.EightPointHalfDegreeCompleteCFSG
 open EightPointHalfDegreeFiniteModelReduction

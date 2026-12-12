@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.HyperbolicNormLevelSliceCardinality
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.HyperbolicNormLevelSliceCardinality
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! A binary quadratic refinement has many zero vectors. Transvection
 at each zero vector produces a distinct refinement. The count is a
 translated nonzero-dot fibre count, and does not classify quadratic
 forms or assume transitivity of any isometry group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -43,7 +48,7 @@ theorem zero_card_lower [Finite K] (a b : I → K) :
     ⟨(p.val.1.1-b,p.val.2-a), by
       rw [translated_refinement]
       have hp : dotProduct p.val.1.1 p.val.2 = dotProduct a b := by
-        simpa only [CFSGParabolicQuadricCount.dotDual, Q, add_zero] using p.property.2
+        simpa only [CFSGParabolicQuadricCount.dotDual, Q, add_zero] using! p.property.2
       exact sub_eq_zero.mpr hp⟩
   have hf : Function.Injective f := by
     intro p t he
@@ -61,14 +66,14 @@ theorem zero_card_lower [Finite K] (a b : I → K) :
     exact Prod.ext (Prod.ext hx (Subsingleton.elim _ _)) hy
   have hS : Nat.card S =
       (Nat.card K ^ Fintype.card I - 1) * Nat.card K ^ (Fintype.card I - 1) := by
-    simpa only [Nat.card_unique, mul_one] using
+    simpa only [Nat.card_unique, mul_one] using!
       (HyperbolicNormLevelSliceCardinality.card_levelSlice (I := I) Q (dotProduct a b))
   rw [← hS]
   exact Nat.card_le_card_of_injective f hf
 
 private theorem square_eq_self [Finite K] (hK : Nat.card K = 2) (x : K) : x^2=x := by
   letI : Fintype K := Fintype.ofFinite K
-  simpa only [← Nat.card_eq_fintype_card, hK] using FiniteField.pow_card x
+  simpa only [← Nat.card_eq_fintype_card, hK] using! FiniteField.pow_card x
 
 private theorem shifted_refinement (a b : I → K)
     (v x : Space (K := K) (I := I)) (t : K) :
@@ -104,9 +109,9 @@ theorem transvection_chart_injective [Finite K] (hK : Nat.card K = 2) (a b : I �
   apply Prod.ext
   · funext i
     simpa only [polar, dotProduct_zero, zero_dotProduct, dotProduct_single_one,
-      add_zero] using hpolar (0,Pi.single i 1)
+      add_zero] using! hpolar (0,Pi.single i 1)
   · funext i
     simpa only [polar, dotProduct_zero, zero_dotProduct, single_one_dotProduct,
-      zero_add] using hpolar (Pi.single i 1,0)
+      zero_add] using! hpolar (Pi.single i 1,0)
 
 end SymmetricSubgroupAsymptotics.BinaryQuadraticRefinementTransvections

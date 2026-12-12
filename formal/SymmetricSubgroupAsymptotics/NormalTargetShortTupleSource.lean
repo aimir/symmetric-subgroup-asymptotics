@@ -6,6 +6,9 @@ fixed tuple over every normal target subgroup. Its original top support
 is retained, and all maps in the prescribed tuple-value fibre are counted
 together through their actual projection kernels. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -39,7 +42,7 @@ theorem prescribed_tuple_fibre_card_le
     rw [MonoidHom.range_comp, V.range_subtype]
     dsimp [V]
     rw [MonoidHom.map_closure]
-    simpa only [Set.range_comp] using hgen
+    simpa only [Set.range_comp] using! hgen
   choose x hx using fun a : F => hV a.1
   let u : F → G := fun a => (x a : G)
   have hu (a : F) : u a ∈ V := (x a).property

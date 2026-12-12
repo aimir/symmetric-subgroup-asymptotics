@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAHyperplaneMembership
-import Mathlib.LinearAlgebra.Projectivization.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAHyperplaneMembership
+public import Mathlib.LinearAlgebra.Projectivization.Basic
+
+@[expose] public section
 
 /-! Faithful original projective point and hyperplane labels for root
 groups. Equality is detected by the actual centre line or form kernel,
 so arbitrary representatives introduce no extra group-model assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization

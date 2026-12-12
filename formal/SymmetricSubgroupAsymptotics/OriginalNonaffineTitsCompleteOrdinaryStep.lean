@@ -7,6 +7,7 @@ compression state, component, fibres and top remain literal. Only
 strict-smaller TRANSITIVE induction is retained; all Tits numerical and
 ordinary-generation facts are supplied internally. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.OriginalNonaffineTitsCompleteOrdinaryStep
@@ -56,9 +57,9 @@ theorem genRank_le_ceiling (i : block.Points)
   have htop : (MarkedC4.genRank block.Top : ℝ) ≤ traceyPermutationGeneratorCeiling t := by
     letI : MulAction.IsPretransitive block.Top block.Points := block.top_pretransitive
     exact_mod_cast rank_of_faithful_transitive_action n hbelow block.Top block.Points
-      block.degrees_ge_two.2 (by simpa only [Nat.card_fin] using block.degrees_lt.2)
+      block.degrees_ge_two.2 (by simpa only [Nat.card_fin] using! block.degrees_lt.2)
   have hI : 2 ≤ Fintype.card block.Points := by
-    simpa only [Fintype.card_eq_nat_card] using ht
+    simpa only [Fintype.card_eq_nat_card] using! ht
   have hsource := genRank_le_simple_add_outer_rate_of_one_factor (initialState J block) D i hI hk
   simp only [outerMultiplicity,hk,Nat.one_mul,Nat.factorial_one,
     ArithmeticFunction.cardFactors_one,Nat.add_zero,Fintype.card_eq_nat_card] at hsource
@@ -71,7 +72,7 @@ theorem genRank_le_ceiling (i : block.Points)
     r t hr hsmall ht (MarkedC4.genRank D.Simple) B (by positivity)
     (by exact_mod_cast hsimple) (by positivity) (by exact_mod_cast hb)
   have hreal := hcost.trans hnum
-  have hproduct : r*t=n := by simpa only [Nat.card_fin] using block.degree_product
+  have hproduct : r*t=n := by simpa only [Nat.card_fin] using! block.degree_product
   have hproductR : (r : ℝ)*(t : ℝ)=(n : ℝ) := by exact_mod_cast hproduct
   rw [hproductR] at hreal
   have hh := hreal.trans (Nat.le_ceil ((n : ℝ)/Real.sqrt (Real.logb 2 (n : ℝ))))

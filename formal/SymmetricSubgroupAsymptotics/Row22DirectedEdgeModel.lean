@@ -6,6 +6,7 @@ import Mathlib.Data.ZMod.Basic
 /-! Actual directed edges of the four vertices, with a separate central
 orientation reversal. No group-order label or generated-group census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Row22DirectedEdgeModel
 open Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer

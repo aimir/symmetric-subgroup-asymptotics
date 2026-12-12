@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveOrderedParameters
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySeedMiddleMatrix
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySeedOuterWeylMatrix
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySeedMiddleWeylMatrix
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveOrderedParameters
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySeedMiddleMatrix
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySeedOuterWeylMatrix
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySeedMiddleWeylMatrix
+
+@[expose] public section
 
 /-! Actual constant-root words for every ordered positive parameter.
 The inverse prefix is the REVERSED root list. This is an original-group
 identity, not a conclusion from equality of norm matrices. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedRootWords
@@ -86,16 +91,16 @@ theorem step_letters_value (m n : ℕ) :
     single_paired_word_val m (axis true n)
   rw [hs]
   by_cases hn : n%2=0
-  · simpa [stepLetters,axis,hn] using
+  · simpa [stepLetters,axis,hn] using!
       middle_weyl_letters_value m
-  · simpa [stepLetters,axis,hn] using
+  · simpa [stepLetters,axis,hn] using!
       outer_weyl_letters_value m
 
 theorem base_letters_value (m n : ℕ) :
     wordValue (Field m) (baseLetters n)=(baseElement m n).val := by
   by_cases hn : n%2=0
-  · simpa only [baseLetters,baseElement,hn,if_true] using fourCycleLetters_value m
-  · simpa only [baseLetters,baseElement,hn,if_false] using outerLetters_value m
+  · simpa only [baseLetters,baseElement,hn,if_true] using! fourCycleLetters_value m
+  · simpa only [baseLetters,baseElement,hn,if_false] using! outerLetters_value m
 
 def prefixLetters : ℕ → List Letter
   | 0 => []

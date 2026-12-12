@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixDistinctDegreeCoordinates
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixDistinctDegreeCoordinates
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Entrywise Cartan separation for literal graded matrices. Distinct
 INTEGRAL degrees are projected before coefficient reduction; a primitive
@@ -8,6 +12,7 @@ Cartan weight can therefore detect a root coordinate in every field. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGFFourGradedCartanAction
 open CFSGGradedMatrixSupport CFSGGradedMatrixSingleDegreeSpan
@@ -54,7 +59,7 @@ theorem homogeneous_coordinate_zero {J : Type*} [Fintype J] [DecidableEq J]
   have hx (j : J) : ⁅cartanDiagonal (K:=K) weight f,X j⁆ = (f (d j) : K) • X j :=
     diagonal_lie_homogeneous weight f (d j) (X j) (hX j)
   have hs : (∑j,(c j * (f (d j) : K)) • X j)=0 := by
-    simpa only [lie_sum,lie_smul,hx,smul_smul] using hc
+    simpa only [lie_sum,lie_smul,hx,smul_smul] using! hc
   have hp := congrArg (degreePart weight (d k)) hs
   rw [degreePart_sum weight d hd X hX (fun j=>c j * (f (d j) : K)) k,map_zero] at hp
   have hm : c k * (f (d k) : K)=0 := (smul_eq_zero.mp hp).resolve_right hk

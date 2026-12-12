@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGMathieuTwelveScalarRelationWords
 previously checked50 original transversal seed maps are used; no new row
 binding or finite group table occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwelveFiveTuplePackedCompletion
 open CFSG.Certificates.Mathieu12 CFSGMathieuTwelveFiveTransversalCover

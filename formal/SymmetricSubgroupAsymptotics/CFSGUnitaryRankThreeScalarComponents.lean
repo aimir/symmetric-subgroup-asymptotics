@@ -7,6 +7,7 @@ intersection forces the scalar ratio to be fixed. Binary fixed fields
 have only the nonzero scalar one; two nonfixed scalar components are
 disjoint in every field. No subgroup or norm-shell census is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -21,7 +22,7 @@ theorem rankOneFixedColumn_card (q : CFSG.PrimePower) :
   let V := Fin 2 → rankOneFixedField q
   letI : Fintype V := Fintype.ofFinite V
   have hc : Nat.card {x : V // x ≠ 0} = Nat.card V - 1 := by
-    simpa only [Nat.card_eq_fintype_card, Fintype.card_subtype_eq] using
+    simpa only [Nat.card_eq_fintype_card, Fintype.card_subtype_eq] using!
       (Fintype.card_subtype_compl (fun x : V => x = 0))
   have hF : Nat.card (rankOneFixedField q) = q.order := fixedField_card q
   change Nat.card {x : V // x ≠ 0} = _
@@ -94,7 +95,7 @@ private theorem field_card_two_nonzero_eq_one {F : Type*} [Field F] [Finite F]
     (hF : Nat.card F = 2) (x : F) (hx : x ≠ 0) : x = 1 := by
   letI : Fintype F := Fintype.ofFinite F
   have hs : x ^ 2 = x := by
-    simpa only [← Nat.card_eq_fintype_card, hF] using FiniteField.pow_card x
+    simpa only [← Nat.card_eq_fintype_card, hF] using! FiniteField.pow_card x
   have hp : x * (x - 1) = 0 := by linear_combination hs
   exact sub_eq_zero.mp ((mul_eq_zero.mp hp).resolve_left hx)
 
@@ -129,6 +130,6 @@ theorem binary_ratio_scalarColumn_injective (q : CFSG.PrimePower) (hq : q.order 
   apply Prod.ext hz
   apply rankOneScalarColumn_injective q ((p.1.val : q.Extension 2) * a)
     (mul_ne_zero (Units.ne_zero p.1.val) ha)
-  simpa only [hz] using he
+  simpa only [hz] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

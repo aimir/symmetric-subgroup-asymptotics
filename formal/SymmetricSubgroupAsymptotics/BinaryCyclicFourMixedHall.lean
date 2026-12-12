@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryPGroupExteriorComparison
-import SymmetricSubgroupAsymptotics.BinaryCyclicFourCount
-import SymmetricSubgroupAsymptotics.BinaryCyclicFourCountNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPGroupExteriorComparison
+public import SymmetricSubgroupAsymptotics.BinaryCyclicFourCount
+public import SymmetricSubgroupAsymptotics.BinaryCyclicFourCountNumerics
+
+@[expose] public section
 
 /-! An explicit Hall-mixture bound for actual C4^a × C2^R × B subgroups.
 Only B is replaced by an elementary abelian comparison group. The original
@@ -8,18 +12,19 @@ C4 coordinates are retained, and their square obstruction is counted by
 the proved two-column formula. There is no extra u²/4 term.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCyclicFourMixedHall
 
 open BinaryCyclicFourSquareObstruction
 
-private def binaryPairChart (R u : ℕ) :
+def binaryPairChart (R u : ℕ) :
     ((Fin R → ZMod 2) × (Fin u → ZMod 2)) ≃ₗ[ZMod 2] (Fin (R+u) → ZMod 2) :=
   LinearEquiv.ofFinrankEq _ _ (by
     simp only [Module.finrank_prod,Module.finrank_pi,Fintype.card_fin])
 
-private def binaryPairEquiv (R u : ℕ) :
+def binaryPairEquiv (R u : ℕ) :
     (Multiplicative (Fin R → ZMod 2) × Multiplicative (Fin u → ZMod 2)) ≃*
       Multiplicative (Fin (R+u) → ZMod 2) :=
   ((MulEquiv.prodMultiplicative (G := Fin R → ZMod 2)

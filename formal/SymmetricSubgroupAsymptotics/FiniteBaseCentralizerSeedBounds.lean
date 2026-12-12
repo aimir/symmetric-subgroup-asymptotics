@@ -7,6 +7,7 @@ import Mathlib.Data.Finset.Card
 All groups, permutations and powers remain literal. The finite assignment
 set is a proof-certificate interface, not a supplied numerical class bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.FiniteBaseCentralizerSeedBounds

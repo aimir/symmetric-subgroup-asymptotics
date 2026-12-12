@@ -39,6 +39,7 @@ import SymmetricSubgroupAsymptotics.S8Seed5LowRoot373Row
 a larger ACTUAL transitive binary subgroup. Finite joins of four atoms
 provide closure; no complete join table or numerical row matching is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed5OvergroupCoverage
@@ -825,9 +826,9 @@ theorem edge_property (j : Fin 3) (W : Subgroup Ambient) (hW : LowOrEscape W) :
     LowOrEscape (MulAut.conj (S8Seed5NormalizerRoots.edgeConjugator j) • W) := by
   fin_cases j
   · change LowOrEscape (MulAut.conj (1 : Ambient) • W)
-    simpa only [map_one, one_smul] using hW
+    simpa only [map_one, one_smul] using! hW
   · change LowOrEscape (MulAut.conj (1 : Ambient) • W)
-    simpa only [map_one, one_smul] using hW
+    simpa only [map_one, one_smul] using! hW
   · rcases hW with ⟨s, rfl⟩ | he
     · exact Or.inl ⟨s.image atomPermutation, conjugates_joined s⟩
     · exact Or.inr (PermutationPrimePowerSeedEscape.conjugate 2 8 _ W he)
@@ -869,7 +870,7 @@ theorem low_or_escape_of_conjugate (U Q : Subgroup Ambient) (hQU : Q ≤ U)
   · exact Or.inl ⟨i, c, hi⟩
   · right
     have h := PermutationPrimePowerSeedEscape.conjugate 2 8 c⁻¹ _ he
-    simpa only [map_inv, inv_smul_smul] using h
+    simpa only [map_inv, inv_smul_smul] using! h
 
 end SymmetricSubgroupAsymptotics.S8Seed5OvergroupCoverage
 end

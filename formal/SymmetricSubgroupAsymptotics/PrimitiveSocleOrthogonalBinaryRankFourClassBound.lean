@@ -16,6 +16,7 @@ binary rank-four split and twisted orthogonal models. Their SAME
 proper-index bounds and squared-index cardinality bounds pay every
 socle factor and both original degree forms, retaining subnormality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -47,7 +48,7 @@ theorem NonaffineData.subnormal_class_cube_le_of_typeD_binary_rank_four
         (CFSGOrthogonalDBinaryIsometryClassBound.projective_class_card_le q.Field
           (q.card_field.trans hq))
   have ho : Nat.card (Outer (CFSG.Models.D 4 q)) ≤ 6 := by
-    simpa only [CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q, hp.2, mul_one] using
+    simpa only [CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q, hp.2, mul_one] using!
       typeD_four_binary_outer_card_le q hp.1
   have hi (K : Subgroup (CFSG.Models.D 4 q)) (hK : K ≠ ⊤) : 24 ≤ K.index := by
     have h := typeD_point_radical_le_proper_index 4 (by decide) q K hK
@@ -76,7 +77,7 @@ theorem NonaffineData.subnormal_class_cube_le_of_typeTwistedD_binary_rank_four
   have hc : Nat.card (ConjClasses (CFSG.Models.TwistedD 4 q)) ≤ 3072 :=
     CFSGTwistedDBinaryIsometryClassBound.original_class_card_le q hq
   have ho : Nat.card (Outer (CFSG.Models.TwistedD 4 q)) ≤ 8 := by
-    simpa only [hp.2, mul_one] using
+    simpa only [hp.2, mul_one] using!
       CFSGTwistedDOuterCardinality.original_outer_card_le_eight_exponent 0 q hnc
   have hi (K : Subgroup (CFSG.Models.TwistedD 4 q)) (hK : K ≠ ⊤) : 24 ≤ K.index := by
     have h := typeTwistedD_point_radical_le_proper_index 4 (by decide) q K hK

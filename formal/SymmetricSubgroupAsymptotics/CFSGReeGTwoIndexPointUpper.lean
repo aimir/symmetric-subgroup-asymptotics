@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoDerivedCenter
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoDerivedCenter
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+
+@[expose] public section
 
 /-! An actual proper subgroup of the pinned original Ree group has
 index at most q^3+1. It is the pullback of the actual fixed Borel to the
@@ -7,6 +11,7 @@ actual derived group. The whole fixed-group coset action is faithful by
 the proved trivial normal core; no transitivity or model recognition is
 assumed for the original projective quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoIndexPointUpper

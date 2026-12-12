@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.Non2PreE7CharacterCertificateTemplate
 Kovács--Praeger binary quotient input in PreE7CharacterLiterature.
 No duplicate prime-bound or new column-capacity hypothesis is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualBinaryAbelianBudget
 

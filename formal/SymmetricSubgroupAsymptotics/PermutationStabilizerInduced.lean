@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.InducedOrbitDecomposition
-import SymmetricSubgroupAsymptotics.PermutationSubrepresentationHead
-import SymmetricSubgroupAsymptotics.RepresentationDualSubquotientGenerators
-import SymmetricSubgroupAsymptotics.RepresentationScalarBasisGenerators
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.InducedOrbitDecomposition
+public import SymmetricSubgroupAsymptotics.PermutationSubrepresentationHead
+public import SymmetricSubgroupAsymptotics.RepresentationDualSubquotientGenerators
+public import SymmetricSubgroupAsymptotics.RepresentationScalarBasisGenerators
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! The literal transitive permutation-function module embeds in induction
 of the trivial line from its actual point stabilizer. Evaluation after the
@@ -47,7 +51,7 @@ theorem toCoinduced_injective [MulAction.IsPretransitive G X] (x : X) :
   have hy : g⁻¹ • x = y := by rw [← hg, inv_smul_smul]
   have he := congrArg (fun z => z.1 g) h
   change f (g⁻¹ • x) = f' (g⁻¹ • x) at he
-  simpa only [hy] using he
+  simpa only [hy] using! he
 
 def toInduced [Finite G] (x : X) :
     (permutationFunctionRepresentation k G X).IntertwiningMap
@@ -71,7 +75,7 @@ theorem uniform_card [Finite X] :
   letI : Fintype X := Fintype.ofFinite X
   intro M
   apply representationGeneratedBy_of_scalar_finrank_le M.toRepresentation
-  simpa only [Module.finrank_fintype_fun_eq_card, ← Nat.card_eq_fintype_card] using
+  simpa only [Module.finrank_fintype_fun_eq_card, ← Nat.card_eq_fintype_card] using!
     M.toSubmodule.finrank_le
 
 end SymmetricSubgroupAsymptotics.PermutationStabilizerInduced

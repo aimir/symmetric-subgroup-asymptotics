@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.NormalQuotientOrderedTransversal
+module
+
+public import SymmetricSubgroupAsymptotics.NormalQuotientOrderedTransversal
+
+@[expose] public section
 
 /-! A normal p-subgroup gives an original-group triangular transversal
 for the point-stabilizer inclusion H≤HN. No subnormality of H in G is
 assumed, and the representatives all lie in the actual normal p-subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics

@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeEightActualComponentCap
 /-! The accepted degree8 capacity cells use actual degree8 facts only.
 All old numerical receipts and literal component towers remain unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -81,9 +82,9 @@ private theorem refinedBudget_eight_binary
   have h7 := traceyPrimaryRate_nonmatching_le s 2 e 7 8
     (by norm_num) hpow (by norm_num)
   have h3' : ActualWreathCompressionTower.traceyPrimaryRate s 2 e 3 ≤
-      (s : ℝ) / 8 := by simpa using h3
+      (s : ℝ) / 8 := by simpa using! h3
   have h7' : ActualWreathCompressionTower.traceyPrimaryRate s 2 e 7 ≤
-      (s : ℝ) / 8 := by simpa using h7
+      (s : ℝ) / 8 := by simpa using! h7
   have hgamma := fixedTargetCompositionGamma_lt_seventeen_thirtyTwo.le
   have hseven := logb_two_seven_div_seven_lt_three_sevenths.le
   have hr3 := ActualWreathCompressionTower.traceyPrimaryRate_nonneg s 2 e 3
@@ -114,16 +115,16 @@ private abbrev blocks := Nat.card block.Points
 noncomputable def of_degreeEight_threeBlocks
     (hr : Nat.card block.Fibre = 8) (hs : blocks block = 3) :
     ComponentSource hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P := by
-  by_cases hsolvable : IsSolvable (P.complement (origin block))
+  by_cases hsolvable : Group.IsSolvable (P.complement (origin block))
   · letI primitiveAffineDegreeEightActualAccepted_instance1 : Nontrivial block.Fibre :=
       Finite.one_lt_card_iff_nontrivial.mp block.degrees_ge_two.1
-    have hs' : Nat.card block.Points = 3 := by simpa only [blocks] using hs
+    have hs' : Nat.card block.Points = 3 := by simpa only [blocks] using! hs
     apply of_integralTraceyPrimePower hTraceyHalf hTraceyLog hTraceyRefined
       hTraceyPerm block P 3 1 168 (by norm_num) (by norm_num)
       (by rw [hs']; norm_num) (by norm_num)
       (_root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.DegreeEightActual.component_card_dvd_168_of_degreeEight_soluble block P hr hsolvable)
     apply smallAffine_even_budget_margin 8 (blocks block) w
-      (by simpa only [hr] using width_eq block)
+      (by simpa only [hr] using! width_eq block)
       (by
         have hw := width_eq block
         rw [hr, hs'] at hw
@@ -132,17 +133,17 @@ noncomputable def of_degreeEight_threeBlocks
       (41 / 50) _
     · unfold preE7CharacterRho
       norm_num
-    · simpa only [hs] using integralBudget_eight_three
+    · simpa only [hs] using! integralBudget_eight_three
   · exact _root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.DegreeEightActual.ComponentSource.of_degreeEight_nonsoluble hTraceyHalf hTraceyLog hTraceyRefined
       hTraceyPerm block P hr hsolvable
 
 noncomputable def of_degreeEight_twelveBlocks
     (hr : Nat.card block.Fibre = 8) (hs : blocks block = 12) :
     ComponentSource hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P := by
-  by_cases hsolvable : IsSolvable (P.complement (origin block))
+  by_cases hsolvable : Group.IsSolvable (P.complement (origin block))
   · letI primitiveAffineDegreeEightActualAccepted_instance2 : Nontrivial block.Fibre :=
       Finite.one_lt_card_iff_nontrivial.mp block.degrees_ge_two.1
-    have hs' : Nat.card block.Points = 12 := by simpa only [blocks] using hs
+    have hs' : Nat.card block.Points = 12 := by simpa only [blocks] using! hs
     apply of_twoTraceyPrimary hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
       block P 2 2 3 1 168 (by norm_num) (by norm_num)
       (by change 4 ∣ blocks block; rw [hs]; norm_num)
@@ -153,7 +154,7 @@ noncomputable def of_degreeEight_twelveBlocks
       (by norm_num)
       (_root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.DegreeEightActual.component_card_dvd_168_of_degreeEight_soluble block P hr hsolvable)
     apply smallAffine_even_budget_margin 8 (blocks block) w
-      (by simpa only [hr] using width_eq block)
+      (by simpa only [hr] using! width_eq block)
       (by
         have hw := width_eq block
         rw [hr, hs'] at hw
@@ -162,7 +163,7 @@ noncomputable def of_degreeEight_twelveBlocks
       (3 / 4) _
     · unfold preE7CharacterRho
       norm_num
-    · simpa only [blocks, hs, rateEightTwelve] using refinedBudget_eight_twelve
+    · simpa only [blocks, hs, rateEightTwelve] using! refinedBudget_eight_twelve
   · exact _root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.DegreeEightActual.ComponentSource.of_degreeEight_nonsoluble hTraceyHalf hTraceyLog hTraceyRefined
       hTraceyPerm block P hr hsolvable
 
@@ -172,14 +173,14 @@ noncomputable def of_degreeEight_primeTwo
     (hdiv : 2 ^ e ∣ blocks block)
     (hmax : ¬ 2 ^ (e + 1) ∣ blocks block) :
     ComponentSource hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P := by
-  by_cases hsolvable : IsSolvable (P.complement (origin block))
+  by_cases hsolvable : Group.IsSolvable (P.complement (origin block))
   · letI primitiveAffineDegreeEightActualAccepted_instance3 : Nontrivial block.Fibre :=
       Finite.one_lt_card_iff_nontrivial.mp block.degrees_ge_two.1
     apply of_traceyPrimary hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
       block P 2 e 168 (by norm_num) (by omega) hdiv hmax (by norm_num)
       (_root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.DegreeEightActual.component_card_dvd_168_of_degreeEight_soluble block P hr hsolvable)
     apply smallAffine_even_budget_margin 8 (blocks block) w
-      (by simpa only [hr] using width_eq block)
+      (by simpa only [hr] using! width_eq block)
       (by
         have hw := width_eq block
         rw [hr] at hw

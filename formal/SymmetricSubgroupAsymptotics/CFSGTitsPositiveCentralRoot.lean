@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryCentralWordProperties
-import SymmetricSubgroupAsymptotics.CFSGTitsPairStabilizerCentres
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryCentralWordProperties
+public import SymmetricSubgroupAsymptotics.CFSGTitsPairStabilizerCentres
+
+@[expose] public section
 
 /-! The actual nonidentity Tits positive-centre element and its original
 whole-word value, transported through the checked injective full-centre
 quotient on this SAME positive-derived subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTitsPositiveCentralRoot
@@ -13,7 +18,7 @@ open CFSGReeFFourBinarySylowNormalizerSolvable CFSGTitsPairStabilizerCentres
 open CFSGTitsAmbientPairAlignment CFSGReeFFourDerivedAmbientHom
 open CFSGReeFFourAllParameterDerivedPositive CFSGReeFFourOriginalPositiveSylow
 
-private theorem positive_range_eq_sylow : titsPositiveHom.range=
+theorem positive_range_eq_sylow : titsPositiveHom.range=
     (titsPositiveSylow : Subgroup CFSG.Models.Tits) := by
   have hr : titsPositiveHom.range=(derivedPositive 0).map (derivedReeHom 0) := by
     ext x
@@ -41,8 +46,12 @@ theorem positiveRoot_value : positiveRoot=
 
 theorem positiveCentre_ne_one : positiveCentre≠1 := by
   intro h
+  letI : MulOneClass (Subgroup.center (derivedPositive 0)) :=
+    (inferInstance : Group (Subgroup.center (derivedPositive 0))).toDivInvMonoid.toMonoid.toMulOneClass
+  letI : MulOneClass (Subgroup.center titsPositiveSylow) :=
+    (inferInstance : Group (Subgroup.center titsPositiveSylow)).toDivInvMonoid.toMonoid.toMulOneClass
   let e := Subgroup.centerCongr positiveEquiv
-  have he : e centralSource=e 1 := h.trans (map_one e).symm
+  have he : e centralSource=e 1 := h.trans (MulEquiv.map_one e).symm
   exact centralSource_ne_one (e.injective he)
 
 theorem positiveRoot_ne_one : positiveRoot≠1 := by

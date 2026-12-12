@@ -6,6 +6,7 @@ envelope. Klein acts trivially; the retained ternary and odd actions are
 kept simultaneously. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryFourBlockAugmentation

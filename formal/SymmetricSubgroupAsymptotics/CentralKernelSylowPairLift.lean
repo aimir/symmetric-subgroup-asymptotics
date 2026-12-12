@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGCentralKernelPSubgroups
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCentralKernelPSubgroups
+
+@[expose] public section
 
 /-! A disjoint ordered pair of quotient Sylows lifts to a disjoint ordered
 pair of source Sylows. Only the Sylows are lifted, never an automorphism.
 The central kernel is retained and actual injectivity on one source Sylow
 separates all p-subgroups by the previously proved p-element theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CentralKernelSylowPairLift

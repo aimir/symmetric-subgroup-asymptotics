@@ -8,6 +8,7 @@ import SymmetricSubgroupAsymptotics.PerfectSubdirect
 retained composition correspondence. No116-row socle locator is assumed.
 The original full socle and its original quotient remain literal. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure
@@ -44,11 +45,11 @@ theorem NonaffineData.oneFactor_small_quotient_ternaryBudget
     exact degree_dvd_card_of_transitive_normal (X := X) (finiteGroupSocle G)
   have hreceipt := primitiveComposition_twoAction_smallHead_receipt M.row T.row
     (Nat.card (G⧸finiteGroupSocle G)) Nat.card_pos hq hkind
-    (by simpa only [M.degree_eq] using hn)
+    (by simpa only [M.degree_eq] using! hn)
     (by rwa [ht]) (by rwa [ht,M.degree_eq])
     (by rw [←T.card_eq_row,←M.card_eq_row]; exact hfactor)
     (by rw [M.degree_eq,←T.card_eq_row]; exact hdiv)
-  simpa only [M.degree_eq] using hreceipt
+  simpa only [M.degree_eq] using! hreceipt
 
 theorem NonaffineData.oneFactor_ternaryHead_strict_from_composition
     (D : NonaffineData G X) (hk : D.factorCount=1)

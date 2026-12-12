@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.PermutationBinaryHead
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationBinaryHead
+
+@[expose] public section
 
 /-!
 # Actual trivial sections of a binary permutation module

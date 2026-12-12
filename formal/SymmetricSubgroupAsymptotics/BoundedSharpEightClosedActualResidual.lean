@@ -7,6 +7,7 @@ The original primitive sporadic D, independent global ten-point failure,
 and original nonaffine block D remain exactly those of the old wrapper.
 No replacement estimate, callback or weaker tag guard is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BoundedSharpEightClosedActualResidual

@@ -1,9 +1,14 @@
-import Mathlib.Data.Matrix.Block
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import Mathlib.Data.Matrix.Block
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+@[expose] public section
 
 /-! An actual opposite block cell with an invertible diagonal block.
 All three parameters are recovered from its literal matrix blocks. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGMatrixBlockCell
 variable {R : Type*} [CommRing R] {I : Type*} [Fintype I] [DecidableEq I]
 local notation "M" => Matrix I I R
@@ -39,10 +44,10 @@ theorem cell_injective : Function.Injective
   have hj : (A : M) * (↑(A⁻¹) : M) = 1 := Units.mul_inv A
   have hSS : S = S' := by
     have hh := congrArg (fun X : M => X * (A : M).transpose) hS
-    simpa only [mul_assoc, ← Matrix.transpose_mul, hj, Matrix.transpose_one, mul_one] using hh
+    simpa only [mul_assoc, ← Matrix.transpose_mul, hj, Matrix.transpose_one, mul_one] using! hh
   have hTT : T = T' := by
     have hh := congrArg (fun X : M => (A : M).transpose * X) hT
-    simpa only [← mul_assoc, ← Matrix.transpose_mul, hi, Matrix.transpose_one, one_mul] using hh
+    simpa only [← mul_assoc, ← Matrix.transpose_mul, hi, Matrix.transpose_one, one_mul] using! hh
   subst S'
   subst T'
   rfl

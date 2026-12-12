@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRootPlaneImage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRootPlaneImage
+
+@[expose] public section
 
 /-! A totally singular independent ordered pair in the actual fixed
 space realizes its literal fixed-field skew pair operator by an actual
 relative root word. The checked relative pair frame fixes both vectors
 exactly, so no extension-field conjugator or coefficient is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPairRootRealization
@@ -27,7 +32,7 @@ theorem exists_fixed_pair_frame (s : ℕ) (q : CFSG.PrimePower)
   have hvK := congrArg (fun a : fixedField q => (a : q.Extension 2)) hQv
   have hwK := congrArg (fun a : fixedField q => (a : q.Extension 2)) hQw
   have hpK := congrArg (fun a : fixedField q => (a : q.Extension 2)) hvw
-  dsimp only at hvK hwK hpK
+  dsimp -failIfUnchanged only at hvK hwK hpK
   rw [fixedQuadraticForm_apply] at hvK hwK
   rw [fixedQuadraticForm_polar, splitQuadraticForm_polar] at hpK
   obtain ⟨g, hgv, hgw⟩ := CFSGTwistedDSingularPairOrbit.exists_singular_pair_frame s q
@@ -56,11 +61,11 @@ theorem exists_root_pair_action (s : ℕ) (q : CFSG.PrimePower)
   have h0 : fixedLinearHom (s + 2) q g⁻¹ (firstVector s q) = v := by
     have he := congrArg (fixedLinearHom (s + 2) q g).symm hgv
     rw [LinearEquiv.symm_apply_apply] at he
-    simpa only [map_inv] using he.symm
+    simpa only [map_inv] using! he.symm
   have h1 : fixedLinearHom (s + 2) q g⁻¹ (secondVector s q) = w := by
     have he := congrArg (fixedLinearHom (s + 2) q g).symm hgw
     rw [LinearEquiv.symm_apply_apply] at he
-    simpa only [map_inv] using he.symm
+    simpa only [map_inv] using! he.symm
   refine ⟨g⁻¹, ?_, ?_⟩
   · rw [conjugateRootPlane_eq_span, h0, h1]
   · intro a z

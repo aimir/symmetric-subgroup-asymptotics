@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.BinaryThirtyTwoElementSemidirectClassGap
 Every subgroup retains its own translation intersection and projection;
 the full-kernel case uses its actual dual stabilizers. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -81,11 +82,11 @@ theorem subgroup_class_card_le_threeFiftyOneTwoForty (hp : p=2) (hN : Nat.card N
           ((AbelianSemidirectSubgroupCentralizerBound.kernel_card_le_intersection φ L).trans hsmall)
       have ht := projected_class_card_le hp hN ψ hψ
       exact (conjugacyClass_card_le_kernel_mul_range π).trans
-        (by simpa using Nat.mul_le_mul hk ht)
+        (by simpa using! Nat.mul_le_mul hk ht)
     · have hle : Nat.card K ≤ 16 := BinarySmallElementSemidirectClassBound.proper_subgroup_card_le
-        5 (by simpa using hN) K hK
+        5 (by simpa using! hN) K hK
       have hdiv : Nat.card K ∣ (2:ℕ)^5 := by
-        simpa only [hN,show (2:ℕ)^5=32 by decide] using K.card_subgroup_dvd_card
+        simpa only [hN,show (2:ℕ)^5=32 by decide] using! K.card_subgroup_dvd_card
       obtain ⟨i,hi,he⟩ := (Nat.dvd_prime_pow Nat.prime_two).mp hdiv
       have hilow : 4 ≤ i := by
         by_contra h

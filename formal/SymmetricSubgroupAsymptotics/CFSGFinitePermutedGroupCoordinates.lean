@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.NoncommPiCoprod
-import Mathlib.Algebra.Group.Equiv.Basic
+module
+
+public import Mathlib.GroupTheory.NoncommPiCoprod
+public import Mathlib.Algebra.Group.Equiv.Basic
+
+@[expose] public section
 
 /-! Intrinsic coordinate products intertwine any permutation of the
 factor labels and literal factor isomorphisms, as soon as their SINGLE

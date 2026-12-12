@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNegativeLatticeDegree
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPrimitiveRootEntry
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWordLatticeSupport
-import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixSupportTransport
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.Linarith
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNegativeLatticeDegree
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPrimitiveRootEntry
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWordLatticeSupport
+public import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixSupportTransport
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! Both actual coefficients of every negative simple root polynomial
 retain their literal integral lattice degrees in every characteristic.

@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.NormalFEquivalenceTransport
 isomorphism. The denominator, chosen normal subgroup, and both logarithmic
 invariants follow that same quotient equivalence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.NormalFEquivalenceTransport
 open MarkedC4.RDTNormalFInterface MarkedC4.ActualNormalFMarkedPeel
@@ -26,12 +29,12 @@ theorem quotient_packet_of_equiv (e : G ≃* H) (a b c : ℝ)
     apply hnonab
     intro x y
     apply q.injective
-    simpa only [map_mul] using hcomm (q x) (q y)
+    simpa only [map_mul] using! hcomm (q x) (q y)
   obtain ⟨F,hF,hcost,hcenter⟩ := hpacket M hH
   letI := hF
   refine ⟨F.map q.symm.toMonoidHom,
     Subgroup.Normal.map hF _ q.symm.surjective,?_,?_⟩
-  · simpa only [commutatorLog_map,centralLog_map] using hcost
-  · simpa only [centralLog_map] using hcenter
+  · simpa only [commutatorLog_map,centralLog_map] using! hcost
+  · simpa only [centralLog_map] using! hcenter
 
 end SymmetricSubgroupAsymptotics.NormalFEquivalenceTransport

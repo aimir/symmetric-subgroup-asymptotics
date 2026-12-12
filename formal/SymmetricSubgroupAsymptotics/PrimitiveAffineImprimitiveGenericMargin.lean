@@ -12,6 +12,7 @@ composition-length theorem.  No finite affine catalogue is used here.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -152,14 +153,14 @@ theorem margin_of_localDegree_ge_fortyFive
     Finite.one_lt_card_iff_nontrivial.mp block.degrees_ge_two.1
   have hv : (envelope hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P).v =
       Nat.card block.Points := by
-    simpa only [envelope, Fintype.card_eq_nat_card] using
+    simpa only [envelope, Fintype.card_eq_nat_card] using!
       ActualWreathCompressionTower.envelope_v
         (tower hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P)
   rw [hv]
   apply primitiveAffine_genericMargin_of_degree_ge_fortyFive
     (Nat.card block.Fibre) (Nat.card block.Points) w hr
     block.degrees_ge_two.2 (width_eq block)
-  simpa only [Fintype.card_eq_nat_card] using
+  simpa only [Fintype.card_eq_nat_card] using!
     envelope_eta_le_primitiveCompositionBound
       hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P hcomp
 
@@ -180,7 +181,7 @@ theorem margin_of_localDegree_twentyFive_to_fortyFour
   let r := Nat.card block.Fibre
   let s := Nat.card block.Points
   have hv : (envelope hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P).v = s := by
-    simpa only [envelope, s, Fintype.card_eq_nat_card] using
+    simpa only [envelope, s, Fintype.card_eq_nat_card] using!
       ActualWreathCompressionTower.envelope_v
         (tower hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P)
   rw [hv]
@@ -206,7 +207,7 @@ theorem margin_of_localDegree_twentyFive_to_fortyFour
         rw [show (32 : ℝ) = 2 ^ (5 : ℕ) by norm_num, Real.logb_pow,
           Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)]
         norm_num
-      simpa [h32] using h
+      simpa [h32] using! h
     have hlenR : (t.chain.length : ℝ) < 12 := by
       calc
         (t.chain.length : ℝ) ≤ (8 / 3 : ℝ) * Real.logb 2 r - 4 / 3 := ht
@@ -218,7 +219,7 @@ theorem margin_of_localDegree_twentyFive_to_fortyFour
     calc
       (envelope hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P).eta ≤
           fixedTargetCompositionGamma * ((s : ℝ) / 2) * t.chain.length := by
-        simpa only [Fintype.card_eq_nat_card, s] using htower
+        simpa only [Fintype.card_eq_nat_card, s] using! htower
       _ ≤ fixedTargetCompositionGamma * ((s : ℝ) / 2) * 11 :=
         mul_le_mul_of_nonneg_left (by exact_mod_cast hlenNat) hfactor
   · have hr32' : 32 ≤ r := by omega
@@ -232,7 +233,7 @@ theorem margin_of_localDegree_twentyFive_to_fortyFour
         rw [show (64 : ℝ) = 2 ^ (6 : ℕ) by norm_num, Real.logb_pow,
           Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)]
         norm_num
-      simpa [h64] using h
+      simpa [h64] using! h
     have hlenR : (t.chain.length : ℝ) < 15 := by
       calc
         (t.chain.length : ℝ) ≤ (8 / 3 : ℝ) * Real.logb 2 r - 4 / 3 := ht
@@ -244,7 +245,7 @@ theorem margin_of_localDegree_twentyFive_to_fortyFour
     calc
       (envelope hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P).eta ≤
           fixedTargetCompositionGamma * ((s : ℝ) / 2) * t.chain.length := by
-        simpa only [Fintype.card_eq_nat_card, s] using htower
+        simpa only [Fintype.card_eq_nat_card, s] using! htower
       _ ≤ fixedTargetCompositionGamma * ((s : ℝ) / 2) * 14 :=
         mul_le_mul_of_nonneg_left (by exact_mod_cast hlenNat) hfactor
 

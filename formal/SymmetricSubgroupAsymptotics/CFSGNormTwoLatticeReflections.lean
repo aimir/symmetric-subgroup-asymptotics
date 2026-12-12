@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.BilinearForm.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Abel
+module
+
+public import Mathlib.LinearAlgebra.BilinearForm.Basic
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! Actual integer norm-two vectors and their reflection permutations.
 This is the first algebraic part of a simply-laced lattice root system;

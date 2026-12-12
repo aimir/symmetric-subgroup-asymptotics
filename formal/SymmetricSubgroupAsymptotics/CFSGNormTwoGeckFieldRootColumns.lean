@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylUnits
-import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixColumnTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylUnits
+public import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixColumnTransport
+
+@[expose] public section
 
 /-! The same positive-root and quadratic-unit three-string columns over
 every coefficient ring. Rational columns recover integer identities first. -/

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticPositiveCollectingWord
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckCollectingPairCubes
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPositivePGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticPositiveCollectingWord
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckCollectingPairCubes
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPositivePGroup
+
+@[expose] public section
 
 /-! Actual adjacent positive collecting words over the rationals.
 Original Serre/Geck facts discharge every input; coefficient transport

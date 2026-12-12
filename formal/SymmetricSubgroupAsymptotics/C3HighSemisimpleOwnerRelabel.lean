@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.C3HighSemisimplePhysicalCover
 /-! Relabelling the complete physical subgroup retains the same actual
 semisimple orbit/chart and leaves the untouched complement unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics

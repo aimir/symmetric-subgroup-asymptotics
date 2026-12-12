@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.TransitiveBinaryPairFrame
-import SymmetricSubgroupAsymptotics.NormalSubgroupOrbitIndex
-import SymmetricSubgroupAsymptotics.FaithfulTransitiveCentralCard
-import SymmetricSubgroupAsymptotics.BinaryPairMaximalSection
+module
+
+public import SymmetricSubgroupAsymptotics.TransitiveBinaryPairFrame
+public import SymmetricSubgroupAsymptotics.NormalSubgroupOrbitIndex
+public import SymmetricSubgroupAsymptotics.FaithfulTransitiveCentralCard
+public import SymmetricSubgroupAsymptotics.BinaryPairMaximalSection
+
+@[expose] public section
 
 /-! The actual orbits of an original central subgroup of order two form
 a literal pair frame. This connects an original central involution to the
 maximal-section displacement calculation without assuming a selected
 pair system or replacing the original transitive action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 
@@ -38,7 +43,7 @@ theorem pointMap_surjective : Function.Surjective (pointMap U K x) := by
   unfold pointMap
   rw [Quotient.out_eq',ho]
 
-private theorem orbit_eq_iff_mem (i : Points U K x) (y : X) :
+theorem orbit_eq_iff_mem (i : Points U K x) (y : X) :
     MulAction.orbit K y=(i:Set X) ↔ y∈(i:Set X) := by
   obtain ⟨u,hu⟩ := i.property
   change u • MulAction.orbit K x=(i:Set X) at hu
@@ -104,19 +109,19 @@ theorem bits_one (hc : K≤Subgroup.center U) (hK : Nat.card K=2)
     apply hz
     apply central_evaluation_injective K.subtype Subtype.val_injective
       (fun g => hc g.property) y
-    simpa only [map_one,one_smul] using hy
+    simpa only [map_one,one_smul] using! hy
   have hbits : ∀ b : ZMod 2, b=0 ∨ b=1 := by decide +kernel
   rcases hbits (F.bits z' i) with hzero | hone
   · exfalso
     apply hfree (F.frame (i,0))
     have he := F.kernel_action_frame z' i 0
-    simpa only [hzero,zero_add] using he
+    simpa only [hzero,zero_add] using! he
   · exact hone
 
 theorem degree_product (hc : K≤Subgroup.center U) (hK : Nat.card K=2) :
     2*Nat.card (Points U K x)=Nat.card X := by
   have h := Nat.card_congr (frame U K x hc hK).frame
-  simpa only [Nat.card_prod,Nat.card_zmod,Nat.mul_comm] using h
+  simpa only [Nat.card_prod,Nat.card_zmod,Nat.mul_comm] using! h
 
 theorem points_card_four (hc : K≤Subgroup.center U) (hK : Nat.card K=2)
     (hX : Nat.card X=8) : Nat.card (Points U K x)=4 := by

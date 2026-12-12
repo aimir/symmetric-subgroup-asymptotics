@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierMasterMenu
-import SymmetricSubgroupAsymptotics.BinaryCarrierPairNormalRows16
-import SymmetricSubgroupAsymptotics.BinaryCarrierStarNormalRows16T1332
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierMasterMenu
+public import SymmetricSubgroupAsymptotics.BinaryCarrierPairNormalRows16
+public import SymmetricSubgroupAsymptotics.BinaryCarrierStarNormalRows16T1332
+
+@[expose] public section
 
 /-! Every original normal axis in each of the five literal masters has
 an effective upper envelope in the shared fourteen-label menu. The
@@ -8,6 +12,7 @@ original subgroup order is retained: only its feasible polygon budget is
 compared with the envelope. Multiple axes may receive the same label;
 no count, sum of weights, owner assertion or global recurrence follows. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

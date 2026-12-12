@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckAdjacentWeylSign
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckAdjacentWeylSign
+
+@[expose] public section
 
 /-! The adjacent negative root has the same genuine Weyl-square parity
 sign as its positive root. All calculations use the actual negative
@@ -29,7 +33,7 @@ theorem weyl_square_f_anticommute (i j : b.support)
     have hfj : fOperator A hs hp b j (RootPairing.GeckConstruction.u k)=
         (((|b.cartanMatrix j k|:ℤ):ℚ)) •
           RootPairing.GeckConstruction.v b (negativeIndex A hs hp j) := by
-      simpa only [Int.cast_smul_eq_zsmul] using F_u A hs hp b j k
+      simpa only [Int.cast_smul_eq_zsmul] using! F_u A hs hp b j k
     have hc : integerPairing A (i:Roots A).val (negativeIndex A hs hp j).val=1 := by
       rw [negative_val,map_neg,hij]
       norm_num
@@ -65,7 +69,7 @@ theorem weyl_square_f_anticommute (i j : b.support)
         have hsign : squareSign (integerPairing A (i:Roots A).val k.val+1)=
             -squareSign (integerPairing A (i:Roots A).val k.val) := by
           have hh := squareSign_shift (integerPairing A (i:Roots A).val k.val+1) hl'
-            (by simpa only [add_sub_cancel_right] using hk)
+            (by simpa only [add_sub_cancel_right] using! hk)
           simp only [add_sub_cancel_right] at hh
           omega
         rw [hfj,weyl_square_root,weyl_square_root,map_smul,hfj,hc,hsign,Int.cast_neg,neg_smul]

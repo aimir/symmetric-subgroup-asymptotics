@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeOppositionLattice
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareSelectedWordTransport
-import SymmetricSubgroupAsymptotics.CFSGReeFFourSignedOuterOddProduct
-import SymmetricSubgroupAsymptotics.CFSGTitsMiddleWeylRecovery
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeOppositionLattice
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareSelectedWordTransport
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourSignedOuterOddProduct
+public import SymmetricSubgroupAsymptotics.CFSGTitsMiddleWeylRecovery
+
+@[expose] public section
 
 /-! Actual opposition of the WHOLE parameter-one outer involution.
 The checked lattice opposition reverses the two outer E6 nodes; their
@@ -9,6 +13,7 @@ root units commute. Equality is first proved under the faithful original
 raw hom, then transported through the FULL derived-centre quotient.
 No finite matrix diagnostic or automorphism lift is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix
@@ -121,7 +126,7 @@ private theorem raw_opposition (m : ℕ) : fixedRawHom m (oppositionFixed m)=
 private theorem injective_conjugation {G H : Type*} [Group G] [Group H]
     (f : G→*H) (hf : Function.Injective f) (a b x : G)
     (h : f a*f x*(f a)⁻¹=f b*f x*(f b)⁻¹) : a*x*a⁻¹=b*x*b⁻¹ :=
-  hf (by simpa only [map_mul,map_inv] using h)
+  hf (by simpa only [map_mul,map_inv] using! h)
 
 private theorem raw_injective (m : ℕ) : Function.Injective (fixedRawHom m) := by
   intro a b h

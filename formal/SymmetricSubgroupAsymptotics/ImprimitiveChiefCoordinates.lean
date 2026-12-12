@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.ImprimitiveBlockEvaluation
-import SymmetricSubgroupAsymptotics.ChiefConjugateIntersections
+module
+
+public import SymmetricSubgroupAsymptotics.ImprimitiveBlockEvaluation
+public import SymmetricSubgroupAsymptotics.ChiefConjugateIntersections
+
+@[expose] public section
 
 /-! Original local-chief coordinates and their actual stabilizer
 conjugation law. The local series creates the actual ambient-normal

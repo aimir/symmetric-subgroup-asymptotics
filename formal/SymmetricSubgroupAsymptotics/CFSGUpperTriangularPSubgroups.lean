@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGUpperUnitriangular
-import Mathlib.Algebra.CharP.Reduced
-import Mathlib.GroupTheory.PGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUpperUnitriangular
+public import Mathlib.Algebra.CharP.Reduced
+public import Mathlib.GroupTheory.PGroup
+
+@[expose] public section
 
 /-! Actual defining-characteristic p-subgroups of an upper-triangular
 matrix group are unitriangular. Every diagonal cyclic factor is retained
@@ -29,7 +33,6 @@ theorem pSubgroup_le_upperUnitriangular {F : Type*} [Field F]
   obtain ⟨k,hk⟩ := hP ⟨g,hg⟩
   have hp : g.val^(p^k)=1 := congrArg (fun x : P => x.val.val) hk
   have he := congrArg (fun A : Matrix (Fin n) (Fin n) F => A i i) hp
-  dsimp only at he
   rw [upper_diag_pow htri,Matrix.one_apply_eq] at he
   apply iterateFrobenius_inj F p k
   simpa only [iterateFrobenius_def,one_pow] using he

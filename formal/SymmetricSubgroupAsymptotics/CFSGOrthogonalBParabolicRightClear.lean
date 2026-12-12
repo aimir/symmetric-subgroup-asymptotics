@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBParabolicColumn
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBParabolicColumn
+
+@[expose] public section
 
 /-! Right-hand middle-column clearing in the actual positive-space
 stabilizer. Surjectivity on that SAME space supplies the preimage; the
 word fixes the whole positive space and needs no normality assertion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -31,14 +36,14 @@ theorem exists_right_clear_middle (h2 : (2 : K) ≠ 0) (s : ℕ)
     change (gram K (s + 1)).toBilin' v v = _ at hh
     rw [gram_norm_dot] at hh
     have hz : CFSGOrthogonalBVectorCoordinates.negativePart K (s + 1) v = 0 := funext hn
-    simpa [hz, c, e, gram, middle, CFSGParabolicQuadricCount.dotDual] using hh
+    simpa [hz, c, e, gram, middle, CFSGParabolicQuadricCount.dotDual] using! hh
   have hc : c ≠ 0 := by intro hh; simp [hh] at hc2
   let u : Index (s + 1) → K := v - c • e
   have hu : u ∈ positiveSubspace K (s + 1) := by
     apply (mem_positiveSubspace K (s + 1) u).mpr
     constructor
     · intro i
-      simpa [u, e, middle, neg] using hn i
+      simpa [u, e, middle, neg] using! hn i
     · simp [u, c, e, middle]
   have hminus : -u ∈ (positiveSubspace K (s + 1)).map
       (Matrix.mulVecLin (g.val : Mat K (s + 1))) := by

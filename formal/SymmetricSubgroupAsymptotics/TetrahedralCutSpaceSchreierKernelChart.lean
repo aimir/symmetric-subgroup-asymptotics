@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.TetrahedralCutSpaceOriginalHeads
 relations and three actual kernel vectors. This does not identify the
 whole original group with a model or assume a split complement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TetrahedralCutSpaceSchreierKernelChart
 open OriginalKernelModuleChart
@@ -29,7 +30,7 @@ theorem range_eq : j.range=embedding.range := by
   · rintro _ ⟨v,rfl⟩
     have h := E.coordinates_mem_of_schreier j.toLinearMap embedding.range.toSubmodule
       g hg r hr hr1 hwords (E.equiv (Multiplicative.ofAdd v))
-    simpa only [MulEquiv.symm_apply_apply] using h
+    simpa only [MulEquiv.symm_apply_apply] using! h
   · intro i
     obtain ⟨x,hx⟩ := hbasis i
     exact ⟨(E.equiv.symm x).toAdd,hx⟩

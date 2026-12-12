@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineSingleDivisorCost
-import SymmetricSubgroupAsymptotics.LargestPrimePowerEntropy
-import SymmetricSubgroupAsymptotics.ReducedDominantPrimeCeilingAggregation
-import SymmetricSubgroupAsymptotics.TraceyElementarySeventeenQuarterEntropy
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineSingleDivisorCost
+public import SymmetricSubgroupAsymptotics.LargestPrimePowerEntropy
+public import SymmetricSubgroupAsymptotics.ReducedDominantPrimeCeilingAggregation
+public import SymmetricSubgroupAsymptotics.TraceyElementarySeventeenQuarterEntropy
+
+@[expose] public section
 
 /-! The sharpened exponent128 dominant-exponent tail for the ORIGINAL binary affine
 block action in dimensions one through six. The dominant prime belongs
@@ -9,6 +13,7 @@ to the actual top-degree factorization. Only the genuine smaller-top
 coarse ceiling is assumed. The empty complementary-prime case uses the
 checked single-divisor bound; no prime chart is invented. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineReducedDominantPrimeTail
 open OriginalAffineBlockCharacteristicHead OriginalBinaryAffineDominantDivisorCost
@@ -43,7 +48,7 @@ theorem genRank_le_ceiling_of_dominant_exponent (hp : P.p = 2)
   have haLarge : 128 ≤ a := ha
   have ha1 : 1 ≤ a := by omega
   have ht : 2 ≤ t := by
-    simpa only [t,Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [t,Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have hprime := Nat.prime_of_mem_primeFactors hq
   have hd1 : 1 ≤ d := by
     by_contra hh
@@ -97,7 +102,7 @@ theorem genRank_le_ceiling_of_dominant_exponent (hp : P.p = 2)
   have htopR : (MarkedC4.genRank block.Top : ℝ) ≤
       (traceyPermutationGeneratorCeiling t : ℝ) := by
     exact_mod_cast (show MarkedC4.genRank block.Top ≤ traceyPermutationGeneratorCeiling t by
-      simpa only [t,Fintype.card_eq_nat_card] using htop)
+      simpa only [t,Fintype.card_eq_nat_card] using! htop)
   change (MarkedC4.genRank block.Top : ℝ) ≤
     (⌈(t : ℝ)/Real.sqrt (Real.logb 2 (t : ℝ))⌉₊ : ℝ) at htopR
   have hcost' := hcost.trans (add_le_add le_rfl htopR)
@@ -109,7 +114,7 @@ theorem genRank_le_ceiling_of_dominant_exponent (hp : P.p = 2)
   have hn : n = 2^d*t := by
     calc
       n = Nat.card block.Fibre * Nat.card block.Points := by
-        simpa only [Nat.card_fin] using block.degree_product.symm
+        simpa only [Nat.card_fin] using! block.degree_product.symm
       _ = 2^d*t := by
         rw [fibre_card_eq_prime_pow_dimension J block P,hp]
         simp only [d,t,Fintype.card_eq_nat_card]

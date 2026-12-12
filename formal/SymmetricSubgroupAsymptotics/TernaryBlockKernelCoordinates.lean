@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.ActualBlockWreathEmbedding
-import SymmetricSubgroupAsymptotics.OddMarkerTernaryChart
-import SymmetricSubgroupAsymptotics.PermutationalWreathLinearRepresentation
-import SymmetricSubgroupAsymptotics.ElementaryNormalModuleGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.ActualBlockWreathEmbedding
+public import SymmetricSubgroupAsymptotics.OddMarkerTernaryChart
+public import SymmetricSubgroupAsymptotics.PermutationalWreathLinearRepresentation
+public import SymmetricSubgroupAsymptotics.ElementaryNormalModuleGenerators
+
+@[expose] public section
 
 /-! Actual correlated rotation coordinates for three-point blocks.
 The original wreath embedding is relabelled on its actual base fibre.
@@ -10,6 +14,7 @@ Its faithful ternary coordinates intertwine original conjugation with
 an arbitrary coordinate-dependent monomial action. No global scalar
 character, split extension or full product is substituted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.TernaryBlockKernelCoordinates
@@ -73,7 +78,7 @@ theorem evenKernel_isMulCommutative : IsMulCommutative (evenKernel b hb x₀ e) 
     simp only [map_mul]
     exact mul_comm _ _
 
-private def signRepresentation : Representation (ZMod 3) OddMarkerGroup (ZMod 3) where
+def signRepresentation : Representation (ZMod 3) OddMarkerGroup (ZMod 3) where
   toFun s := signScalar (oddMarkerSign s) • LinearMap.id
   map_one' := by
     apply LinearMap.ext

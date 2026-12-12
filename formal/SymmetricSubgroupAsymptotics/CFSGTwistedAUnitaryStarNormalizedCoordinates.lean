@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarStandardPlane
-import Mathlib.Algebra.Module.Submodule.Equiv
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarStandardPlane
+public import Mathlib.Algebra.Module.Submodule.Equiv
+
+@[expose] public section
 
 /-! Exact linear coordinates on a maximal plane normalized by an
 original natural word. The coordinate vector reconstructs the SAME
 normalized ambient vector, rather than just its projective line. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

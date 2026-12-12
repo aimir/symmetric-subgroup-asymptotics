@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoRootStrings
-import Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoRootStrings
+public import Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Basic
+
+@[expose] public section
 
 /-! Actual column transitions for Geck matrices of the norm-two lattice.
 The root-string coefficient is proved to be one when addition is possible. -/
@@ -21,7 +25,12 @@ theorem negative_val (i : Roots A) : (negativeIndex A hs hp i).val= -i.val := by
   have he : (rootPairing A hs hp).root (negativeIndex A hs hp i)= -(rootPairing A hs hp).root i := by
     unfold negativeIndex
     rw [RootPairing.root_reflectionPerm,RootPairing.reflection_apply_self]
-  simpa only [rootPairing,rootEmbedding,castVector,Pi.neg_apply,Int.cast_neg] using he
+  change castVector (negativeIndex A hs hp i).val = -castVector i.val at he
+  calc
+    castVector (negativeIndex A hs hp i).val = -castVector i.val := he
+    _ = castVector (-i.val) := by
+      funext j
+      simp only [castVector, Pi.neg_apply, Int.cast_neg]
 
 theorem E_v_negative (i : b.support) :
     RootPairing.GeckConstruction.e i *ᵥRootPairing.GeckConstruction.v b (negativeIndex A hs hp i)=

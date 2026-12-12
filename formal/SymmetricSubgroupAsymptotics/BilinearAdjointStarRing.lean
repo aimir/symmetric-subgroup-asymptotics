@@ -4,6 +4,7 @@ import Mathlib.LinearAlgebra.BilinearForm.Properties
 defines an involutive star ring on its endomorphisms. The algebra is
 built from the checked unique adjoint, with no adjoint or norm axiom. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

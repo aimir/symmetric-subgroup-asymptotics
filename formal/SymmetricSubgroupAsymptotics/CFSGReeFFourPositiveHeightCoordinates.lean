@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckHeightCoordinateHom
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveFamilies
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedPositiveSourceImage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckHeightCoordinateHom
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveFamilies
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedPositiveSourceImage
+
+@[expose] public section
 
 /-! The full actual ReeF4 positive subgroup inherits the genuine ambient
 E6 height filtration and exact coordinate homomorphisms. This uses its
 literal injective raw homomorphism, with no recognition by four simple
 coordinates and no fixed-coordinate section lifting. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

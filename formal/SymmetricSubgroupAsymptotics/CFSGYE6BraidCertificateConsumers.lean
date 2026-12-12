@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGYE6SelectedWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGYE6SelectedWords
+
+@[expose] public section
 
 /-! Short literal conjugation certificates imply the required original-Y
 commutations. The cube certificate gives the third actual derived cube.
 Certificate checks are explicit finite proof data, not model bounds.
 No independence, normalizer, Heisenberg or full-centre injection is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGYE6BraidCertificateConsumers
@@ -28,7 +33,7 @@ theorem conjugation_of_identity (arms : Arms) (i j : Fin 6)
   have hh : ((eval arms guideW)⁻¹ * generator arms i * eval arms guideW) *
       generator arms j = 1 := by
     simpa only [eval,value_append,hs,
-      value_reverse (generator arms) (generator_square arms) guideW,mul_assoc] using h
+      value_reverse (generator arms) (generator_square arms) guideW,mul_assoc] using! h
   have hj : (generator arms j)⁻¹ = generator arms j :=
     inv_eq_of_mul_eq_one_right (generator_square arms j)
   apply mul_inv_eq_one.mp
@@ -67,7 +72,7 @@ theorem conjugation_of_trace (arms : Arms) (i j : Fin 6)
   have hh : ((eval arms guideW)⁻¹ * generator arms i * eval arms guideW) *
       generator arms j = 1 := by
     simpa only [eval, value_append, hs,
-      value_reverse (generator arms) (generator_square arms) guideW, mul_assoc] using h
+      value_reverse (generator arms) (generator_square arms) guideW, mul_assoc] using! h
   have hj : (generator arms j)⁻¹ = generator arms j :=
     inv_eq_of_mul_eq_one_right (generator_square arms j)
   apply mul_inv_eq_one.mp
@@ -94,7 +99,7 @@ theorem third_cube_of_trace (arms : Arms) (steps : List (Step (Fin 6)))
   have h := checked_trace_identity arms _ steps hcheck
   apply Subtype.ext
   change eval arms wordC ^ 3 = 1
-  simpa only [eval, value_append, pow_succ, pow_zero, mul_one, mul_assoc] using h
+  simpa only [eval, value_append, pow_succ, pow_zero, mul_one, mul_assoc] using! h
 
 theorem derivedA_commutes_derivedB (arms : Arms) : Commute (derivedA arms) (derivedB arms) := by
   have h13 : Commute (generator arms 1) (generator arms 3) := generator_commute arms 1 3 rfl
@@ -106,6 +111,6 @@ theorem derivedA_commutes_derivedB (arms : Arms) : Commute (derivedA arms) (deri
   apply Subtype.ext
   change eval arms wordA * eval arms wordB = eval arms wordB * eval arms wordA
   simpa only [eval, wordA, wordB, value, List.map_cons, List.map_nil,
-    List.prod_cons, List.prod_nil, mul_one] using h
+    List.prod_cons, List.prod_nil, mul_one] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGYE6BraidCertificateConsumers

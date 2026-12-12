@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.PrimeDerivedMixedVanishing
-import SymmetricSubgroupAsymptotics.PrimeRelativeVanishingOrder
-import SymmetricSubgroupAsymptotics.PrimeDerivedVanishingCenter
-import SymmetricSubgroupAsymptotics.StarAlternatingExactDimensions
-import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalPresentation
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeDerivedMixedVanishing
+public import SymmetricSubgroupAsymptotics.PrimeRelativeVanishingOrder
+public import SymmetricSubgroupAsymptotics.PrimeDerivedVanishingCenter
+public import SymmetricSubgroupAsymptotics.StarAlternatingExactDimensions
+public import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalPresentation
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Uniform crossing bounds from the complete actual star family.
 The mixed commutator need not equal the derived intersection. Its complete
@@ -11,6 +15,7 @@ vanishing space and actual cardinality instead give a head upper bound;
 all original power contributions remain in the full relative radical.
 Original normal comparability is a separate genuine certificate input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 
@@ -62,13 +67,16 @@ theorem starDerived_mixedVanishing_finrank_add_image
       Module.finrank (ZMod p) U := by
   have hLB := derivedCharactersVanishingOn_ne_bot_of_lt p hG
     (N ⊓ commutator G) (derivedIntersection_lt_of_not_derived_le N hnotDN)
-  have hJ : linearJointAnnihilator (derivedEvaluationBilinearMap p hker)
+  have hJ : linearJointAnnihilator (k := ZMod p) (L := primeRelativeCharacters p (commutator G))
+        (V := PrimeAbelianization p G) (U := Module.Dual (ZMod p) (PrimeAbelianization p G)) (derivedEvaluationBilinearMap p hker)
       (primeDerivedImage p N) ≠ ⊥ := by
     intro hz
     exact hLB (le_antisymm
       ((derivedCharactersVanishingOn_le_joint p hker (N ⊓ commutator G) N le_rfl).trans hz.le)
       bot_le)
   have hd := linearJointAnnihilator_finrank_add_eq_of_star
+    (k := ZMod p) (L := primeRelativeCharacters p (commutator G))
+    (V := PrimeAbelianization p G) (U := U)
     (derivedEvaluationBilinearMap p hker) eChars eV hform (primeDerivedImage p N) hJ
   rwa [← derivedCharactersVanishingOn_mixedCommutator_eq_joint p hker N] at hd
 
@@ -150,12 +158,18 @@ theorem starDerived_vanishing_common_finrank_add
     (N : Subgroup G) [N.Normal] (hnotDN : ¬commutator G ≤ N) :
     Module.finrank (ZMod p) (derivedCharactersVanishingOn p (N ⊓ commutator G)) +
         Module.finrank (ZMod p) (derivedVanishingCommonRadical p hker (N ⊓ commutator G)) =
-      Module.finrank (ZMod p) U :=
-  linearFamilyCommonRadical_finrank_add_parameter_eq_of_star
+      Module.finrank (ZMod p) U := by
+  have h := linearFamilyCommonRadical_finrank_add_parameter_eq_of_star
+    (k := ZMod p) (L := primeRelativeCharacters p (commutator G))
+    (V := PrimeAbelianization p G) (U := U)
     (derivedEvaluationBilinearMap p hker) eChars eV hform
     (derivedCharactersVanishingOn p (N ⊓ commutator G))
     (derivedCharactersVanishingOn_ne_bot_of_lt p hG _
       (derivedIntersection_lt_of_not_derived_le N hnotDN))
+
+  unfold linearFamilyCommonRadical at h
+  unfold derivedVanishingCommonRadical
+  exact h
 
 /-- The center order keeps the same original N and complete parameter
 space. It is p^(dim U-w), independently of the parameter dimension. -/

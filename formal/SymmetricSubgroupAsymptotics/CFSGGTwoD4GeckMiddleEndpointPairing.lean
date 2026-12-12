@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleCurveTranslation
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleInitialPairing
-import SymmetricSubgroupAsymptotics.CFSGCubicTranslationInvariantPairing
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCommutatorParameter
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleCurveTranslation
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleInitialPairing
+public import SymmetricSubgroupAsymptotics.CFSGCubicTranslationInvariantPairing
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCommutatorParameter
+
+@[expose] public section
 
 /-! The actual middle commutator form in characteristic three factors
 through its two endpoint coordinates. Translation is proved from actual
 source words and the injected highest-root parameter, then cubic spanning
 extends the identity. The remaining central coordinates are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -34,9 +39,9 @@ theorem curve_commutator (K : Type) [Field K] (s t : K) :
     selectedRootElement A hd hs hp ho K (longRoot 2)
       (pairing K (monomialCurve K 4 s) (monomialCurve K 4 t)) = ⁅curveWord K 1 s,curveWord K 1 t⁆ := by
   have hs' : firstLayer middleWeight (curveWord K 1 s) = (fixedCubeEmbedding K (monomialCurve K 4 s)).val := by
-    simpa only [one_smul] using curveWord_firstLayer K 1 s
+    simpa only [one_smul] using! curveWord_firstLayer K 1 s
   have ht' : firstLayer middleWeight (curveWord K 1 t) = (fixedCubeEmbedding K (monomialCurve K 4 t)).val := by
-    simpa only [one_smul] using curveWord_firstLayer K 1 t
+    simpa only [one_smul] using! curveWord_firstLayer K 1 t
   exact middle_pairing_commutator K
     ⟨curveWord K 1 s,(curveWord_mem_fixedMiddle K 1 s).1⟩
     ⟨curveWord K 1 t,(curveWord_mem_fixedMiddle K 1 t).1⟩

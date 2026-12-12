@@ -16,6 +16,9 @@ ternary relative heads are exactly those of the existing proof. -/
 /-! The original literal degree9 inversion proof with the now-proved
 stability bound installed only at its actual three-point top. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -46,21 +49,21 @@ theorem degreeNine_minimalBlock_data_of_sufficientHead
   let s := Nat.card D.Points
   let T := originalNormalRange D.topMap N
   let t := Module.finrank (ZMod 3) (primeRelativeCharacters 3 T)
-  have hr : 2 ≤ r := by simpa only [r] using D.degrees_ge_two.1
-  have hs : 2 ≤ s := by simpa only [s] using D.degrees_ge_two.2
+  have hr : 2 ≤ r := by simpa only [r] using! D.degrees_ge_two.1
+  have hs : 2 ≤ s := by simpa only [s] using! D.degrees_ge_two.2
   have hrs : r * s = 9 := by
     have hproduct : r * s = Nat.card Ω := by
-      simpa only [r, s] using D.degree_product
+      simpa only [r, s] using! D.degree_product
     exact hproduct.trans hDegree
   have hr3 : r = 3 := by
     have hrdiv : r ∣ 9 := ⟨s, hrs.symm⟩
     have hrle : r ≤ 9 := Nat.le_of_dvd (by decide) hrdiv
     interval_cases r <;> norm_num at hrs ⊢ <;> omega
   have hs3 : s = 3 := by
-    have hrs' : 3 * s = 9 := by simpa only [hr3] using hrs
+    have hrs' : 3 * s = 9 := by simpa only [hr3] using! hrs
     omega
   letI : Nontrivial D.Fibre :=
-    Finite.one_lt_card_iff_nontrivial.mp (by simpa only [r] using hr)
+    Finite.one_lt_card_iff_nontrivial.mp (by change 1 < r; omega)
   letI : Finite D.Component :=
     Finite.of_surjective
       (originalBlockFibreAction D.map D.map_equivariant D.base).rangeRestrict
@@ -69,8 +72,8 @@ theorem degreeNine_minimalBlock_data_of_sufficientHead
   obtain ⟨c, hc⟩ := hChief D.Component D.Fibre
   let v := actualChiefSeriesTernaryWeight c
   have hv : v ≤ 1 := by
-    have hv' : v ≤ r / 3 := by simpa only [v, r] using hc
-    simpa only [hr3] using hv'
+    have hv' : v ≤ r / 3 := by simpa only [v, r] using! hc
+    simpa only [hr3] using! hv'
   letI : MulAction.IsPretransitive D.Top D.Points := D.top_pretransitive
   letI : FaithfulSMul D.Top D.Points := D.top_faithful
   letI : Finite D.Top := D.top_finite
@@ -79,15 +82,15 @@ theorem degreeNine_minimalBlock_data_of_sufficientHead
     have ht' := transitiveTernaryHead_stability_of_sufficientHead_of_ne_ten
       hChief  hindex published8 h18 (A := D.Top) (X := D.Points)
       (by change s≠10; omega) T
-    simpa only [t, s, hs3, ternaryStabilityBound_three] using ht'
+    simpa only [t, s, hs3, ternaryStabilityBound_three] using! ht'
   have hd := D.head_bound_nat N c
   have hd' : 2 ≤ v + t := by
     rw [hRank] at hd
-    simpa only [s, hs3, ternaryIndexWidth_three, mul_one, v, t, T] using hd
+    simpa only [s, hs3, ternaryIndexWidth_three, mul_one, v, t, T] using! hd
   have htExact : t = 1 := by omega
-  exact ⟨by simpa only [r] using hr3,
-    by simpa only [s] using hs3,
-    by simpa only [t, T] using htExact⟩
+  exact ⟨by simpa only [r] using! hr3,
+    by simpa only [s] using! hs3,
+    by simpa only [t, T] using! htExact⟩
 
 include D in
 /-- Every degree-nine rank-two normal pair enters the existing transitive
@@ -114,7 +117,7 @@ theorem degreeNine_rankTwo_isPGroup_of_sufficientHead
   letI : Nonempty D.Points := ⟨D.base⟩
   let T := originalNormalRange D.topMap N
   have hTopGroup : IsPGroup 3 D.Top :=
-    degreeThree_rankOne_isPGroup hPoints T (by simpa only [T] using hTop)
+    degreeThree_rankOne_isPGroup hPoints T (by simpa only [T] using! hTop)
   let e := D.ternaryFibreCharts hFibre
   by_cases hSigns :
       DegreeThreeBlockInversionHead.coordinateSigns D.map D.map_equivariant = 1
@@ -128,8 +131,10 @@ theorem degreeNine_rankTwo_isPGroup_of_sufficientHead
       apply MonoidHom.ext
       intro k
       funext x
-      simpa only [DegreeThreeBlockInversionHead.coordinateSigns,
-        MonoidHom.one_apply] using DFunLike.congr_fun (h x) k
+      have hx := DFunLike.congr_fun (h x) k
+      simp only [DegreeThreeBlockInversionHead.coordinateSigns,
+        MonoidHom.one_apply] at hx ⊢
+      exact hx
     obtain ⟨x₀, hx₀⟩ := hexists
     have hle :=
       DegreeThreeBlockInversionHead.originalNormal_primeRelativeHead_le_top
@@ -215,18 +220,18 @@ theorem highDegreeTwentySeven_minimalBlock_data_of_sufficientHead
   let d := Module.finrank (ZMod 3) (primeRelativeCharacters 3 N)
   let T := originalNormalRange D.topMap N
   let t := Module.finrank (ZMod 3) (primeRelativeCharacters 3 T)
-  have hr : 2 ≤ r := by simpa only [r] using D.degrees_ge_two.1
-  have hs : 2 ≤ s := by simpa only [s] using D.degrees_ge_two.2
+  have hr : 2 ≤ r := by simpa only [r] using! D.degrees_ge_two.1
+  have hs : 2 ≤ s := by simpa only [s] using! D.degrees_ge_two.2
   have hrs : r * s = 27 := by
     have hproduct : r * s = Nat.card Ω := by
-      simpa only [r, s] using D.degree_product
+      simpa only [r, s] using! D.degree_product
     exact hproduct.trans hDegree
   have hrdiv : r ∣ 27 := ⟨s, hrs.symm⟩
   have hrle : r ≤ 27 := Nat.le_of_dvd (by decide) hrdiv
   have hrCases : r = 3 ∨ r = 9 := by
     interval_cases r <;> norm_num at hrs ⊢ <;> omega
   letI : Nontrivial D.Fibre :=
-    Finite.one_lt_card_iff_nontrivial.mp (by simpa only [r] using hr)
+    Finite.one_lt_card_iff_nontrivial.mp (by change 1 < r; omega)
   letI : Finite D.Component :=
     Finite.of_surjective
       (originalBlockFibreAction D.map D.map_equivariant D.base).rangeRestrict
@@ -234,15 +239,15 @@ theorem highDegreeTwentySeven_minimalBlock_data_of_sufficientHead
   letI : MulAction.IsPreprimitive D.Component D.Fibre := D.component_preprimitive
   obtain ⟨c, hc⟩ := hChief D.Component D.Fibre
   let v := actualChiefSeriesTernaryWeight c
-  have hv : v ≤ r / 3 := by simpa only [v, r] using hc
+  have hv : v ≤ r / 3 := by simpa only [v, r] using! hc
   have hd : d ≤ v * ternaryIndexWidth s + t := by
-    simpa only [d, v, s, t, T] using D.head_bound_nat N c
+    simpa only [d, v, s, t, T] using! D.head_bound_nat N c
   letI : MulAction.IsPretransitive D.Top D.Points := D.top_pretransitive
   letI : FaithfulSMul D.Top D.Points := D.top_faithful
   letI : Finite D.Top := D.top_finite
   letI : Nonempty D.Points := ⟨D.base⟩
   have ht : t ≤ ternaryStabilityBound s := by
-    simpa only [t, s, T] using
+    simpa only [t, s, T] using!
       (transitiveTernaryHead_stability_of_sufficientHead_of_ne_ten
         hChief  hindex published8 h18 (by
           change s≠10
@@ -252,29 +257,29 @@ theorem highDegreeTwentySeven_minimalBlock_data_of_sufficientHead
   have hdle : d ≤ 5 := by
     have h := transitiveTernaryHead_stability_of_sufficientHead_of_ne_ten
       hChief  hindex published8 h18 (A := A) (X := Ω) (by omega) N
-    simpa only [d, hDegree, ternaryStabilityBound] using h
+    simpa only [d, hDegree, ternaryStabilityBound] using! h
   have hHigh' : 81 < 20 * d := by
-    simpa only [hDegree, d] using hHigh
+    simpa only [hDegree, d] using! hHigh
   have hdExact : d = 5 := by omega
   rcases hrCases with hr3 | hr9
-  · have hrs' : 3 * s = 27 := by simpa only [hr3] using hrs
+  · have hrs' : 3 * s = 27 := by simpa only [hr3] using! hrs
     have hs9 : s = 9 := by omega
-    have hv1 : v ≤ 1 := by simpa only [hr3] using hv
+    have hv1 : v ≤ 1 := by simpa only [hr3] using! hv
     have ht2 : t ≤ 2 := by
-      simpa only [hs9, ternaryStabilityBound_nine] using ht
+      simpa only [hs9, ternaryStabilityBound_nine] using! ht
     have hd' : d ≤ 3 * v + t := by
-      simpa only [hs9, ternaryIndexWidth_nine, Nat.mul_comm] using hd
+      simpa only [hs9, ternaryIndexWidth_nine, Nat.mul_comm] using! hd
     have htExact : t = 2 := by omega
-    exact ⟨by simpa only [r] using hr3,
-      by simpa only [s] using hs9,
-      by simpa only [t, T] using htExact⟩
-  · have hrs' : 9 * s = 27 := by simpa only [hr9] using hrs
+    exact ⟨by simpa only [r] using! hr3,
+      by simpa only [s] using! hs9,
+      by simpa only [t, T] using! htExact⟩
+  · have hrs' : 9 * s = 27 := by simpa only [hr9] using! hrs
     have hs3 : s = 3 := by omega
-    have hv3 : v ≤ 3 := by simpa only [hr9] using hv
+    have hv3 : v ≤ 3 := by simpa only [hr9] using! hv
     have ht1 : t ≤ 1 := by
-      simpa only [hs3, ternaryStabilityBound_three] using ht
+      simpa only [hs3, ternaryStabilityBound_three] using! ht
     have hd' : d ≤ v + t := by
-      simpa only [hs3, ternaryIndexWidth_three, mul_one] using hd
+      simpa only [hs3, ternaryIndexWidth_three, mul_one] using! hd
     omega
 
 include D in
@@ -304,7 +309,7 @@ theorem highDegreeTwentySeven_isPGroup_of_sufficientHead
   have hTopGroup : IsPGroup 3 D.Top :=
     SymmetricSubgroupAsymptotics.degreeNine_rankTwo_isPGroup_of_sufficientHead
       hChief  hindex published8 h18 T hPoints (by
-      simpa only [T] using hTop)
+      simpa only [T] using! hTop)
   apply D.degreeTwentySeven_high_isPGroup N hDegree hFibre hTopGroup
   · omega
   · exact hHigh
@@ -394,12 +399,12 @@ theorem degreeTwelve_high_imprimitive_minimalBlock_data_of_sufficientHead
     Classical.choice (originalMinimalBlock_nonempty ω₀ himprimitive)
   let r := Nat.card D.Fibre
   let s := Nat.card D.Points
-  have hr : 2 ≤ r := by simpa only [r] using D.degrees_ge_two.1
-  have hs : 2 ≤ s := by simpa only [s] using D.degrees_ge_two.2
+  have hr : 2 ≤ r := by simpa only [r] using! D.degrees_ge_two.1
+  have hs : 2 ≤ s := by simpa only [s] using! D.degrees_ge_two.2
   have hrs : r * s = 12 := by
     rw [D.degree_product, hDegree]
   letI : Nontrivial D.Fibre :=
-    Finite.one_lt_card_iff_nontrivial.mp (by simpa only [r] using hr)
+    Finite.one_lt_card_iff_nontrivial.mp (by change 1 < r; omega)
   letI : Finite D.Component :=
     Finite.of_surjective
       (originalBlockFibreAction D.map D.map_equivariant D.base).rangeRestrict
@@ -407,7 +412,7 @@ theorem degreeTwelve_high_imprimitive_minimalBlock_data_of_sufficientHead
   letI : MulAction.IsPreprimitive D.Component D.Fibre := D.component_preprimitive
   obtain ⟨c, hc⟩ := hChief D.Component D.Fibre
   let v := actualChiefSeriesTernaryWeight c
-  have hv : v ≤ r / 3 := by simpa only [v, r] using hc
+  have hv : v ≤ r / 3 := by simpa only [v, r] using! hc
   letI : MulAction.IsPretransitive D.Top D.Points := D.top_pretransitive
   letI : FaithfulSMul D.Top D.Points := D.top_faithful
   letI : Finite D.Top := D.top_finite
@@ -416,9 +421,9 @@ theorem degreeTwelve_high_imprimitive_minimalBlock_data_of_sufficientHead
   let t := Module.finrank (ZMod 3) (primeRelativeCharacters 3 T)
   let d := Module.finrank (ZMod 3) (primeRelativeCharacters 3 N)
   have hd : d ≤ v * ternaryIndexWidth s + t := by
-    simpa only [d, v, s, t, T] using D.head_bound_nat N c
+    simpa only [d, v, s, t, T] using! D.head_bound_nat N c
   have ht : t ≤ ternaryStabilityBound s := by
-    simpa only [t, s, T] using
+    simpa only [t, s, T] using!
       (transitiveTernaryHead_stability_of_sufficientHead_of_ne_ten
         hChief  hindex published8 h18 (by
           change s≠10
@@ -478,16 +483,16 @@ theorem degreeTwelve_high_imprimitive_minimalBlock_data_of_sufficientHead
       have hd1 : d ≤ 1 := by
         have := hd.trans (Nat.add_le_add_right
           (Nat.mul_le_mul_right (ternaryIndexWidth s) hv1) t)
-        simpa only [h62.2, ternaryIndexWidth_two, mul_one, ht0, add_zero] using this
+        simpa only [h62.2, ternaryIndexWidth_two, mul_one, ht0, add_zero] using! this
       omega
   have hv1 : v ≤ 1 := by
     rcases horient with h34 | h43
-    · simpa only [h34.1] using hv
-    · simpa only [h43.1] using hv
+    · simpa only [h34.1] using! hv
+    · simpa only [h43.1] using! hv
   have ht1 : t ≤ 1 := by
     rcases horient with h34 | h43
-    · simpa only [h34.2, ternaryStabilityBound_four] using ht
-    · simpa only [h43.2, ternaryStabilityBound_three] using ht
+    · simpa only [h34.2, ternaryStabilityBound_four] using! ht
+    · simpa only [h43.2, ternaryStabilityBound_three] using! ht
   have hwidth : ternaryIndexWidth s = 1 := by
     rcases horient with h34 | h43
     · simp only [h34.2, ternaryIndexWidth_four]
@@ -510,10 +515,10 @@ theorem degreeTwelve_high_imprimitive_minimalBlock_data_of_sufficientHead
     rw [hwidth, mul_one, ht0, add_zero, hdEq] at hd
     omega
   refine ⟨ω₀, D, c, ?_, ?_, ?_, ?_⟩
-  · simpa only [r, s] using horient
-  · simpa only [v] using hvEq
-  · simpa only [t, T] using htEq
-  · simpa only [d] using hdEq
+  · simpa only [r, s] using! horient
+  · simpa only [v] using! hvEq
+  · simpa only [t, T] using! htEq
+  · simpa only [d] using! hdEq
 
 end SymmetricSubgroupAsymptotics
 
@@ -563,7 +568,7 @@ theorem degreeTwelve_high_imprimitive_top_geometry_of_sufficientHead
   let T := originalNormalRange D.topMap N
   have hTRank : Module.finrank (ZMod 3)
       (primeRelativeCharacters 3 T) = 1 := by
-    simpa only [T] using ht
+    simpa only [T] using! ht
   refine ⟨ω₀, D, c, ?_, hv, ht, hd⟩
   rcases horient with h34 | h43
   · exact Or.inl ⟨h34.1, h34.2,

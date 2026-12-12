@@ -7,6 +7,7 @@ at their EXACT root-star dimensions t=r-1 or t=r-2. The separate C2 tail
 retains its smaller exponent19. All arithmetic seeds use small powers
 and power monotonicity; there is no group/action enumeration. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.WeakClassicalOrderCubeNumerics
 open QuadraticRankOrderCubeNumerics
 
@@ -132,7 +133,7 @@ private theorem c_two_dyadic (l : ℕ) (hl : 8 ≤ l) : 4 * 57 * (l + 1) + 9 ≤
 theorem symplectic_rank_two_order_cube (q : ℕ) (hq : 256 ≤ q) :
     q ^ 57 ≤ 5 ^ (q - 1) := by
   let l := Nat.log 2 q
-  have hl : 8 ≤ l := Nat.le_log_of_pow_le (by decide) (by simpa using hq)
+  have hl : 8 ≤ l := Nat.le_log_of_pow_le (by decide) (by simpa using! hq)
   have hu : q ≤ 2 ^ (l + 1) := (Nat.lt_pow_succ_log_self (by decide) q).le
   have hd : 2 ^ l ≤ q := Nat.pow_log_le_self 2 (by omega)
   have he := c_two_dyadic l hl

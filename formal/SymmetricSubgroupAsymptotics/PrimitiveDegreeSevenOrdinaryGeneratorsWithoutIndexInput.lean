@@ -8,6 +8,7 @@ Socle168 uses the ORIGINAL ambient normalizer coset action of degree8,
 including any outer extension; socle2520 gives actual A7≤imageG≤S7.
 The original group is never silently assumed simple or even. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveDegreeSevenOrdinaryGeneratorsWithoutIndexInput
 open PrimitiveSocleRawStructure
@@ -29,7 +30,7 @@ theorem genRank_le_three (hCFSG : CFSG.CFSGClassification)
     apply IsMulCommutative.of_comm
     intro a b
     have he := congrArg eS (hh.is_comm.comm (eS.symm a) (eS.symm b))
-    simpa only [map_mul,eS.apply_symm_apply] using he
+    simpa only [map_mul,eS.apply_symm_apply] using! he
   rcases SevenPointTransitiveSimpleOrderDichotomy.card_eq_168_or_2520 hCFSG hnS with h168 | h2520
   · let P : Sylow 7 S := Classical.choice inferInstance
     have hP : Nat.card P=7 := by rw [P.card_eq_multiplicity,h168]; decide +kernel

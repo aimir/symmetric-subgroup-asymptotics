@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryDegreeThirtyTwoHeisenbergCarryConclusi
 /-! Actual normal-intersection saturation feeds the elementary carry
 consumer on the same original source. No normal subgroup is enlarged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped commutatorElement
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -31,7 +34,7 @@ theorem heisenberg_phi_zero_normal_nine_genRank_ten
   have hwhole : (E.originalCoordinateSubrepresentation
       (F.axisNaturalSubrepresentation F.top.ker)).toSubmodule =
         (BinaryHeisenberg14GraphHeadRigidity.stateChart 0).space := by
-    simpa only [inf_eq_right.mpr hkN] using hS
+    simpa only [inf_eq_right.mpr hkN] using! hS
   have hAb := F.heisenberg_phi_zero_normal_abelianization_card E hU hzero hH hK N
     hS hB hindex hcomm hN
   exact F.heisenberg_phi_zero_genRank_ten_of_abelianization_card E hU hnon hzero hH hK hTopRank hwhole hAb

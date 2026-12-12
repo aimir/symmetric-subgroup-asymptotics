@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalSimpleParameters
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPairNormalizer
-import SymmetricSubgroupAsymptotics.CFSGCentralKernelPSubgroupReflection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalSimpleParameters
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPairNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGCentralKernelPSubgroupReflection
+
+@[expose] public section
 
 /-! The intrinsic simultaneous normalizer in the SAME original model
 pulls back exactly to the genuine fixed-pair normalizer in J. The

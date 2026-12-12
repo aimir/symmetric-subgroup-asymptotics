@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddlePositiveRemainderSupport
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleAssociatedQuotient
-import SymmetricSubgroupAsymptotics.CFSGReeFFourSimpleBlockPeelingGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddlePositiveRemainderSupport
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleAssociatedQuotient
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourSimpleBlockPeelingGeneration
+
+@[expose] public section
 
 /-! The checked SAME-group fixed sign factorization gives a genuinely
 Ree-fixed middle factor after the strict outside-height remainder is
@@ -8,6 +12,7 @@ removed. The associated-graded image of the actual fixed positive group
 is therefore covered by actual middle fixed parameters, without lifting
 fixed points through a quotient or recognizing an abstract Levi group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -36,7 +41,7 @@ private theorem middleWeight_eq :
 private theorem paired_middle_eq (m : ℕ) :
     fixedPairedWord m [true] = middleFixedWeyl m := by
   apply Subtype.ext
-  simpa only [if_true] using single_paired_word_val m true
+  simpa only [if_true] using! single_paired_word_val m true
 
 theorem fixedPositive_remainder_strict (m : ℕ) (p : originalModelFixed m)
     (hp : p ∈ fixedPositive m)
@@ -49,7 +54,7 @@ theorem fixedPositive_remainder_strict (m : ℕ) (p : originalModelFixed m)
   rw [map_mul,map_mul,map_inv,rawHom_middleRelativeWeyl] at hn
   apply middle_positive_remainder_le_strict (Field m)
   refine ⟨hp, ?_⟩
-  simpa only [blockWord,word_eq_canonicalWord] using hn
+  simpa only [blockWord,word_eq_canonicalWord] using! hn
 
 theorem exists_fixed_strict_middle_factor (m : ℕ) (u : originalModelFixed m)
     (hu : u ∈ fixedPositive m) :

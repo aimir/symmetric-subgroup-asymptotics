@@ -6,6 +6,7 @@ The quotient embedding, original group, action and normal subgroup are not
 replaced. These proofs use only the new budget's order-square component
 and actual outer-wreath embedding, never the stronger old logarithm. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure
@@ -29,7 +30,7 @@ theorem NonaffineData.oneFactor_sufficient_budget (D : NonaffineData G X)
     ∃ ell : ℕ, LeastProperIndex D.Simple ell ∧ 5 ≤ ell ∧ ell ≤ Nat.card X ∧
       SufficientOuterOrderBudget ell (Nat.card (G ⧸ finiteGroupSocle G)) := by
   obtain ⟨ell, hell, hf, hd, hb⟩ := D.sufficient_degree_lower hindex
-  have he : ell ≤ Nat.card X := by simpa only [hk, pow_one] using hd
+  have he : ell ≤ Nat.card X := by simpa only [hk, pow_one] using! hd
   have hw : Nat.card (Wreath (Outer D.Simple) D.factorCount) = Nat.card (Outer D.Simple) := by
     rw [hk]
     exact wreath_one_card (Outer D.Simple)
@@ -41,7 +42,7 @@ theorem NonaffineData.degree_five_le_of_sufficient (D : NonaffineData G X)
     (hindex : SufficientSimpleIndexBounds) : 5 ≤ Nat.card X := by
   obtain ⟨ell, _, hf, hd, _⟩ := D.sufficient_degree_lower hindex
   have hp : ell ≤ ell ^ D.factorCount := by
-    simpa only [pow_one] using (pow_le_pow_right₀ (by omega : 1 ≤ ell)
+    simpa only [pow_one] using! (pow_le_pow_right₀ (by omega : 1 ≤ ell)
       (show 1 ≤ D.factorCount by have := D.factorCount_pos; omega))
   omega
 

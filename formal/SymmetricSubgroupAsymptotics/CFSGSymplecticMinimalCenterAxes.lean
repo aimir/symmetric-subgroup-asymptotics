@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBorelCenterAxes
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBorelCenterAxes
+
+@[expose] public section
 
 /-! The only nontrivial minimal B-normalized subgroups of the actual
 characteristic-two unipotent centre are its two literal axes, for q>2.
 Minimality here quantifies over the actual ambient subgroups and their
 same B-normalizers; it is not a representation-classification premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent
 open CFSGSymplecticSerreMatrices

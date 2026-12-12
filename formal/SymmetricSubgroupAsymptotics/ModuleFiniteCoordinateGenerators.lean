@@ -6,6 +6,7 @@ import Mathlib.Algebra.BigOperators.Fin
 jointly injective family of original module coordinates. No splitting is
 assumed, even when the coefficient ring is not semisimple. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.ModuleGeneratedBy
@@ -50,7 +51,7 @@ theorem of_submodule_quotient (K : Submodule R M) {m n : ℕ}
     change K.mkQ (x-y)=0
     rw [map_sub,hxy,sub_self]
   have hm := P.add_mem (hKP hd) hy
-  simpa only [sub_add_cancel] using hm
+  simpa only [sub_add_cancel] using! hm
 
 /-- Coordinate bounds apply to arbitrary submodules of each actual
 coordinate, so they can be used at each kernel-filtration step. -/
@@ -83,7 +84,7 @@ theorem of_coordinate_bounds (n : ℕ) (V : Fin n → Type)
     have hq : ModuleGeneratedBy R (M⧸K) (b 0) :=
       congr (f 0).quotKerEquivRange.symm (hb 0 (LinearMap.range (f 0)))
     have h := of_submodule_quotient K hk hq
-    simpa only [Fin.sum_univ_succ,Nat.add_comm] using h
+    simpa only [Fin.sum_univ_succ,Nat.add_comm] using! h
 
 /-- Reindexing a finite family preserves the original maps and modules. -/
 theorem of_finite_coordinate_bounds {I : Type} [Fintype I]
@@ -100,6 +101,6 @@ theorem of_finite_coordinate_bounds {I : Type} [Fintype I]
     exact congrFun h j
   have h := of_coordinate_bounds (Fintype.card I) (fun j => V (e j))
     (fun j => b (e j)) (fun j => hb (e j)) (fun j => f (e j)) hi
-  simpa only [e.sum_comp] using h
+  simpa only [e.sum_comp] using! h
 
 end SymmetricSubgroupAsymptotics.ModuleGeneratedBy

@@ -405,7 +405,7 @@ private theorem logb_two_five_lt_seven_thirds :
   simp only [Real.logb_pow,
     Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2), mul_one] at hlog
   exact (lt_div_iff₀ (by norm_num : (0 : ℝ) < 3)).2 (by
-    simpa only [mul_comm] using hlog)
+    simpa only [mul_comm] using! hlog)
 
 /-- Two general positions fit well inside the exact width-32 character
 window. -/

@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGSLTwoPrimeIndexLower
 p cubed. Zero vector intersection forces its actual central intersection
 to be trivial; otherwise both actual index factors retain their p gain. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGHeisenbergPrimeFieldIndex
@@ -61,12 +62,12 @@ theorem prime_cube_le_index (p : ℕ) [Fact p.Prime] [CharP K p] (hK : Nat.card 
     rw [hfactor, hi]
     exact Nat.le_mul_of_pos_right _ (Nat.card_pos (α := SL2 (F := K) ⧸ L))
   · obtain ⟨g, hg, hne⟩ : ∃ g, g ∈ J ∧ coordinateVector g ≠ 0 := by
-      simpa only [not_forall, exists_prop] using hzero
+      simpa only [not_forall, exists_prop] using! hzero
     have hLproper : L ≠ ⊤ := projected_ne_top_of_nonzero_vector φ hφ M hcentre g hg hne
     have hL : p ≤ L.index := CFSGSLTwoPrimeIndexLower.prime_le_proper_index p L hLproper
     have hJ : p^2 ≤ J.index := by
       have h := CFSGHeisenbergFiniteFieldIndex.index_least p J hcentre
-      simpa only [hK, pow_one, ← pow_two] using h
+      simpa only [hK, pow_one, ← pow_two] using! h
     rw [hfactor]
     exact (Nat.mul_le_mul hJ hL).trans_eq (by ring)
 

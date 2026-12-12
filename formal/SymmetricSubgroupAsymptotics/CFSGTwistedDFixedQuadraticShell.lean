@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDSingularDimensionBound
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPlaneRootLine
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorParametrization
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2NormSurjectivity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDSingularDimensionBound
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPlaneRootLine
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorParametrization
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2NormSurjectivity
+
+@[expose] public section
 
 /-! Every shell of the actual fixed quadratic form pairs surjectively
 with a nonzero singular axis. The final anisotropic norm plane realizes
 any fixed-field quadratic value, so even the genuine rank-two base
 works over F2. No second split hyperbolic pair is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDFixedQuadraticShell
@@ -51,7 +56,7 @@ theorem exists_quadratic_polar_values (n : ℕ) (q : CFSG.PrimePower)
     ∃ z : fixedSpace n q, fixedQuadraticForm n q z = c ∧
       (fixedQuadraticForm n q).polarBilin v z = d := by
   have hvK := congrArg (fun a : fixedField q => (a : q.Extension 2)) hs
-  dsimp only at hvK
+  dsimp -failIfUnchanged only at hvK
   rw [fixedQuadraticForm_apply] at hvK
   obtain ⟨g, hg⟩ := CFSGTwistedDAllRankSingularOrbit.exists_normalize_all n q v.val v.property hvK
     (fun he => hv (Subtype.ext he))

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryTargetOrderEnvelope
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.GroupTheory.Coset.Card
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryTargetOrderEnvelope
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+public import Mathlib.GroupTheory.Coset.Card
+
+@[expose] public section
 
 /-! Counting actual homomorphisms that send an original subgroup into the
 actual target center. The quotient map is encoded on original left cosets;
@@ -9,6 +13,7 @@ For a binary target the only source-dependent exponential factor is the
 order of the actual target center raised to the original binary head rank.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 namespace SymmetricSubgroupAsymptotics

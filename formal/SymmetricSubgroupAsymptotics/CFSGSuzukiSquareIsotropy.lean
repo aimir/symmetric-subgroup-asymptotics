@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiAbsoluteTraceQuadratic
-import SymmetricSubgroupAsymptotics.CFSGSuzukiSubgroupPrimeFieldLayers
-import SymmetricSubgroupAsymptotics.QuadraticRadicalIsotropyCardinality
-import SymmetricSubgroupAsymptotics.InvariantAnnihilatorOrbitIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiAbsoluteTraceQuadratic
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiSubgroupPrimeFieldLayers
+public import SymmetricSubgroupAsymptotics.QuadraticRadicalIsotropyCardinality
+public import SymmetricSubgroupAsymptotics.InvariantAnnihilatorOrbitIndex
+
+@[expose] public section
 
 /-! The actual square map bounds the first-coordinate image of every
 centre-proper subgroup of Suzuki U. Arbitrary nonzero prime-field
 functionals are normalized using actual thetaProduct bijectivity; the
 subspace is never claimed linear over the Suzuki coefficient field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

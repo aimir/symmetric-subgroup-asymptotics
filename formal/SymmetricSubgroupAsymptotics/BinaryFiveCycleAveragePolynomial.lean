@@ -15,6 +15,7 @@ coordinate basis vectors and then applies the uniform polynomial/PID
 submodule theorem. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped MonoidAlgebra BigOperators
 

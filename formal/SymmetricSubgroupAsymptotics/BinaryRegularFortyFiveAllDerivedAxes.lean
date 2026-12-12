@@ -19,6 +19,9 @@ import SymmetricSubgroupAsymptotics.BinaryRegularFortyFiveFixedAxis44
 are covered through the already checked47-state invariant-axis registry.
 No original normal subgroup lattice is enumerated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryRegularFortyFiveAllDerivedAxes
 open BinaryRegularEightNaturalRegistry

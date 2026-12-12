@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryHeisenbergEightNaturalCarrySpaces
 Heisenberg action on the augmentation kernel modulo the radical of axis13;
 no subgroup census or multiplication table is generated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1000000
 noncomputable section
@@ -26,6 +29,6 @@ theorem top_kernel_augmentation_radical13_le_eight :
     (charts 12).2 (radicalCharts 13).2 _ rfl
   have hK : (charts 12).2.space = BinaryHeisenbergEightSquareCarry.K12 := kernel12_space
   have hb' := hb.trans pilot_rows
-  simpa only [hK, radical13_space] using hb'
+  simpa only [hK, radical13_space] using! hb'
 
 end SymmetricSubgroupAsymptotics.BinaryHeisenbergIntegralMixedPilot

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryMatrixCardinalityBounds
-import Mathlib.Data.Int.GCD
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryMatrixCardinalityBounds
+public import Mathlib.Data.Int.GCD
+
+@[expose] public section
 
 /-! Coprime natural dimension and extension-field unit order force the
 ACTUAL unitary projective cover kernel to be trivial. The proof uses its
 existing injection into the literal SL centre, not a centre formula. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGUnitaryCoprimeProjectiveKernel
 
@@ -29,7 +34,7 @@ theorem unitaryProjectiveCover_kernel_card_eq_one (q : CFSG.PrimePower) (s : ℕ
     Nat.card (CFSGTwistedAUnitaryCoordinates.unitaryProjectiveCover q s).ker = 1 := by
   have hc' : (Fintype.card (Fin (s+3+1))).Coprime (Nat.card (q.Extension 2)ˣ) := by
     simpa only [Fintype.card_fin,Nat.card_units,CFSGTwistedANaturalMatrices.extension_two_card]
-      using hc
+      using! hc
   have hcenter := specialLinear_center_card_eq_one (F := q.Extension 2) (I := Fin (s+3+1)) hc'
   have hh := Nat.card_le_card_of_injective
     (CFSGTwistedAUnitaryCoordinates.unitaryCoverKernelToSLCenter q s)

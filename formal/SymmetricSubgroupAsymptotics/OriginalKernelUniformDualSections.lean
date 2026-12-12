@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.RepresentationGeneratorRestrictionMaschke
 /-! Uniform generation on the original dual module controls the exact
 kernel section of every original normal quotient and its residual top. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalKernelModuleChart
 

@@ -8,6 +8,7 @@ import Mathlib.Tactic.NormNum
 translation subgroup to a larger actual transitive binary subgroup. This
 retains point actions and uses no subgroup-order classification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.BinaryThreeAffineBinaryExtensions
@@ -19,7 +20,7 @@ theorem translation_injective : Function.Injective translation := by
   intro v w h
   apply points.injective
   have he := Equiv.congr_fun h (points 1)
-  simpa only [translation_apply,mul_one] using he
+  simpa only [translation_apply,mul_one] using! he
 
 theorem card_translation : Nat.card H = 8 := by
   rw [←Nat.card_congr (MonoidHom.ofInjective translation_injective).toEquiv]
@@ -47,7 +48,7 @@ theorem linear_not_translation (c : Linear) (hc : c ≠ 1) : linear c ∉ H := b
   have hv1 : v = 1 := points.injective he
   apply hc
   apply GeneralThreeTwoPointAction.action_injective
-  simpa only [hv1,map_one] using hv.symm
+  simpa only [hv1,map_one] using! hv.symm
 
 theorem contains_above (K : Subgroup Linear) (c : Linear) (hcK : c ∈ K)
     (k : ℕ) (hpow : c ^ (2 ^ k) = 1) (hc : c ≠ 1) :

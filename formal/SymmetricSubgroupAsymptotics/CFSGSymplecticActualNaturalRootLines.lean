@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticTransvectionLines
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticTransvectionLines
+
+@[expose] public section
 
 /-! Natural root lines as actual subgroups of the original elementary
 C group. Chosen witnesses are unique by their faithful original matrix
 action; all group laws and labels are proved from that action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticTransvectionGeometry

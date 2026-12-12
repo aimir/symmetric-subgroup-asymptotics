@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryNormalCosets
-import Mathlib.GroupTheory.Subgroup.Centralizer
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryNormalCosets
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+
+@[expose] public section
 
 /-!
 # Complete normal registries from exact quotient rows

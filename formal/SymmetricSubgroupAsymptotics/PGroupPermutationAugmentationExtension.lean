@@ -5,6 +5,8 @@ augmentation, with every displacement of T already in A. Only this one
 interval is extended; no splitting of a group or module is asserted. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
@@ -32,7 +34,7 @@ def invariantSpanFixedLift
     have hd := invariant_span_fixed_lift_displacement rho A v hv g ha
     have hs : rho g a-a ∈ A.toSubmodule ⊔ Submodule.span k {v} :=
       (show A.toSubmodule ≤ A.toSubmodule ⊔ Submodule.span k {v} from le_sup_left) hd
-    simpa only [sub_add_cancel] using
+    simpa only [sub_add_cancel] using!
       (A.toSubmodule ⊔ Submodule.span k {v}).add_mem hs ha
 
 theorem invariantSpanFixedLift_displacement

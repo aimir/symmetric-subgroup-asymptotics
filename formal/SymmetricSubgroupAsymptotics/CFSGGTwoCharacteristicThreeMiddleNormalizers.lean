@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleCoordinateEquiv
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalSimpleWeylTransport
-import Mathlib.GroupTheory.Subgroup.Centralizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleCoordinateEquiv
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalSimpleWeylTransport
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+
+@[expose] public section
 
 /-! Genuine short-root and Weyl normalizers of the literal ordinary
 middle complement. Root transport proves Weyl normalization; no SL2
 recognition or ambient linear normalizer is substituted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleNormalizers

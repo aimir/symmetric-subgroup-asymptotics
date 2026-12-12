@@ -8,6 +8,7 @@ nonidentity additive-root fixed counts equal. Burnside's checked
 constant-fixed-count bound pays the full field order, rather than half
 of it, in every faithful proper coset action of simple PSL2. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -34,11 +35,11 @@ theorem field_card_le_of_root_movement {K G X : Type*}
       intro hz
       exact ha0 (by rw [ht,hz,zero_mul])
     let u : Kˣ := Units.mk0 t ht0
-    have hs : (u:K)^2=a.toAdd := by simpa only [u,Units.val_mk0,pow_two] using ht.symm
+    have hs : (u:K)^2=a.toAdd := by simpa only [u,Units.val_mk0,pow_two] using! ht.symm
     have he := Nat.card_congr (fixedByConjugateEquiv (X:=X)
       (root (Multiplicative.ofAdd 1)) (torus u))
     rw [hact,one_mul,hs] at he
-    simpa only [MulAction.fixedBy,MulAction.compHom_smul_def] using he.symm
+    simpa only [MulAction.fixedBy,MulAction.compHom_smul_def] using! he.symm
   · obtain ⟨x,hx⟩ := hmove
     exact ⟨Multiplicative.ofAdd 1,x,hx⟩
 
@@ -51,7 +52,7 @@ theorem field_card_le_proper_index (hchar : ringChar F=2)
   apply field_card_le_of_root_movement hchar (projectiveUpperHom (F:=F))
     (projectiveTorus (F:=F))
   · intro t a
-    simpa only [projectiveUpperHom_apply,mul_comm] using projective_torus_conjugation t a
+    simpa only [projectiveUpperHom_apply,mul_comm] using! projective_torus_conjugation t a
   · apply CFSGConjugateSubgroupDegree.exists_moved_coset_of_ne_one H hH
     intro he
     exact one_ne_zero (projectiveUpper_injective (F:=F) (he.trans projectiveUpper_zero.symm))

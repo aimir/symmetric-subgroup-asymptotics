@@ -12,6 +12,7 @@ uses the surviving ternary core to force at least sixteen elements.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Pointwise
 
@@ -97,7 +98,7 @@ theorem minimalNormal_retainedAveragingImage_is_active
         (S.retainedTernaryImage R N :
           Set (preE7PairAction 12 p ⧸ N.1)) := by
       rw [← Subgroup.commutator_eq_bot_iff_le_centralizer]
-      simpa only [Subgroup.commutator_comm] using hcommBot
+      simpa only [Subgroup.commutator_comm] using! hcommBot
     have hcomm : Commute (QuotientGroup.mk' N.1 g)
         (QuotientGroup.mk' N.1 u) := by
       rw [hu]
@@ -335,7 +336,7 @@ theorem activePairSpace_card_eq_of_le_retainedAveragingImage
     Nat.card M = Nat.card (S.activePairSpace R N M) := by
   have hMP : M ≤ S.retainedPairKernel R N :=
     hME.trans (S.retainedAveragingImage_le_retainedPairKernel R N)
-  simpa only [inf_eq_left.mpr hMP] using
+  simpa only [inf_eq_left.mpr hMP] using!
     S.activePairIntersection_card_eq_activePairSpace R N M
 
 /-! ## The surviving ternary-core action -/
@@ -513,7 +514,7 @@ theorem activeCoreKernel_eq_bot
   letI : K.Normal := inferInstance
   have hKC : K ≤ S.core := inf_le_right
   have hKne : K ≠ ⊥ := by
-    simpa only [K] using hK
+    simpa only [K] using! hK
   obtain ⟨m, hmne⟩ := Subgroup.ne_bot_iff_exists_ne_one.mp hM.2.1
   obtain ⟨u, huA, hu⟩ := hME m.2
   have hutop : R.frame.top u = 1 :=

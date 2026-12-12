@@ -10,6 +10,7 @@ six-point image. The same actual elementary kernel chart gives quotient
 socle bound two. Its correlations and affine offsets are unrestricted. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -42,7 +43,7 @@ theorem uniform (g : U) (hg : F.top g = cycle) :
 theorem symmetric_range (g s : U) (hg : F.top g = cycle) (hs : F.top s = swap) :
     F.top.range = ⊤ := by
   have hgen : Subgroup.closure ({cycle,swap} : Set (Equiv.Perm (Fin 6))) = ⊤ := by
-    simpa only [cycle,swap,show finRotate 6 (0 : Fin 6) = 1 from rfl] using
+    simpa only [cycle,swap,show finRotate 6 (0 : Fin 6) = 1 from rfl] using!
       Equiv.Perm.closure_cycle_adjacent_swap
         (isCycle_finRotate_of_le (by decide : 2 ≤ 6))
         (support_finRotate_of_le (by decide : 2 ≤ 6)) (0 : Fin 6)

@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckFoldedWeights
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckImageRealization
-import SymmetricSubgroupAsymptotics.CFSGFFourGradedCartanAction
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLatticeDegree
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckFoldedWeights
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckImageRealization
+public import SymmetricSubgroupAsymptotics.CFSGFFourGradedCartanAction
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLatticeDegree
+
+@[expose] public section
 
 /-! The TWO actual original G2 Cartan generators are the displayed D4
 lattice-weight diagonals. A kernel element of the SAME cubic integral
 image action commutes with both, by evaluating on original H tensors.
 This lemma makes no representation-faithfulness assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical TensorProduct
@@ -75,6 +80,6 @@ theorem image_kernel_commutes_cartan (K : Type) [Field K] (g : foldedGroup K)
   change (g.val : Matrix GeckIndex GeckIndex K)*y.val*(↑(g.val⁻¹):Matrix GeckIndex GeckIndex K)=y.val at hh
   rw [hy] at hh
   have hm := congrArg (fun M : Matrix GeckIndex GeckIndex K=>M*(g.val : Matrix GeckIndex GeckIndex K)) hh
-  simpa only [mul_assoc,Units.inv_mul,mul_one] using hm
+  simpa only [mul_assoc,Units.inv_mul,mul_one] using! hm
 
 end SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckCartanDiagonals

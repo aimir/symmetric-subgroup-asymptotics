@@ -3,6 +3,7 @@ import Mathlib.Tactic.FinCases
 
 /-! Actual OLD Co2 prime23 divisor; no order/recognition premise remains. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix BigOperators

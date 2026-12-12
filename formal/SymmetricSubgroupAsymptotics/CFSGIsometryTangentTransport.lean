@@ -1,9 +1,14 @@
-import Mathlib.LinearAlgebra.BilinearForm.Basic
+module
+
+public import Mathlib.LinearAlgebra.BilinearForm.Basic
+
+@[expose] public section
 
 /-! An actual isometry transports the literal singular tangent cone.
 This preserves both quadratic and mixed equations, rather than only the
 ambient cardinality of the vector space. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGIsometryTangentTransport
 variable {K V : Type*} [CommRing K] [AddCommGroup V] [Module K V]

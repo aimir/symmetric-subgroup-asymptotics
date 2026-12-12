@@ -10,6 +10,9 @@ import Mathlib.Algebra.Field.ZMod
 row actions are literal affine formulas; completeness is a separate
 bijective original-row hypothesis supplied by the full-model bridge. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 2000000
@@ -244,7 +247,7 @@ private theorem kill_basis_rows (n : Fin 176) : killBasisRow n := by
 theorem kill_basis (i : Fin 16) (j : Fin 11) :
     rowAction i (state.inclusion (Pi.single j 1)) - state.inclusion (Pi.single j 1) ∈ radical.space := by
   have h := kill_basis_rows (finProdFinEquiv (i, j))
-  simpa only [killBasisRow, Equiv.symm_apply_apply] using h
+  simpa only [killBasisRow, Equiv.symm_apply_apply] using! h
 private theorem quotient_coordinates_surjective :
     Function.Surjective (fun n : Fin 32 => binaryVectorOfMask 5 n.val) := by
   change ∀ c : Fin 5 → ZMod 2, ∃ n : Fin 32, binaryVectorOfMask 5 n.val = c

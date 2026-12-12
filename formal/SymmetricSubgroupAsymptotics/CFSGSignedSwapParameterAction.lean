@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGAdditiveParameterConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGAdditiveParameterConjugation
+
+@[expose] public section
 
 /-! A signed coordinate swap conjugates a forward elementary row into
 the reverse row, after an explicit invertible scalar change. The signs
 on the other coordinates are unrestricted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSignedSwapParameterAction
 open CFSGAdditiveParameterConjugation CFSGTypeAElementaryMatrices

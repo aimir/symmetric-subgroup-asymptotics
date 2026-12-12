@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryFourPairIntrinsicTarget
-import SymmetricSubgroupAsymptotics.OrbitProfilePairMarks
-import SymmetricSubgroupAsymptotics.SmallOriginalOrbitCharts
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryFourPairIntrinsicTarget
+public import SymmetricSubgroupAsymptotics.OrbitProfilePairMarks
+public import SymmetricSubgroupAsymptotics.SmallOriginalOrbitCharts
+
+@[expose] public section
 
 /-!
 # Exhaustive intrinsic coverage for the four-pair Hall incidence
@@ -12,6 +16,7 @@ at least four C2 occurrences, which can be peeled off for the Hall source.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 attribute [local instance] Fintype.ofFinite

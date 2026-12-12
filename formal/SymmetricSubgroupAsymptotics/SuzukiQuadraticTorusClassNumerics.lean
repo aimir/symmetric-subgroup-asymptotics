@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.RankOneSharpOrderCubeNumerics
 bound. This uses one exact smallest-parameter seed and one polynomial
 tail; no conjugacy-class or finite action table is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.SuzukiQuadraticTorusClassNumerics
 
 def fieldOrder (m : ℕ) : ℕ := 2^(2*m+1)
@@ -63,6 +64,6 @@ theorem component_order_cube (m : ℕ) (hm : 1 ≤ m) :
         have h := RankOneSharpOrderCubeNumerics.polynomial_tail 1 18 5 64
           (by decide) (by decide +kernel) (by decide +kernel)
           (indexBound m) (index_ge_sixtyFour m hm2)
-        simpa only [one_mul] using h
+        simpa only [one_mul] using! h
 
 end SymmetricSubgroupAsymptotics.SuzukiQuadraticTorusClassNumerics

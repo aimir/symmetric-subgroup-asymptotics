@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryReversalWeyl
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalReversal
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryEndpointPair
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryReversalWeyl
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalReversal
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryEndpointPair
+
+@[expose] public section
 
 /-! The SAME signed reversal exchanges positive and negative natural
 root units with the exact minus sign and reversed node. The endpoint
@@ -19,11 +23,15 @@ theorem signedReversal_rootMatrix (K : Type) [Field K] (r : ℕ)
     (signedReversalUnit K r : Mat K r) * rootMatrix K r neg i *
       (↑((signedReversalUnit K r)⁻¹) : Mat K r) = -rootMatrix K r (!neg) i.rev := by
   cases neg
-  · have h := matrixDiagram_negative K r i
+  · change (signedReversalUnit K r : Mat K r) * positive K r i *
+      (↑((signedReversalUnit K r)⁻¹) : Mat K r) = -negative K r i.rev
+    have h := matrixDiagram_negative K r i
     change (signedReversalUnit K r : Mat K r) * (-positive K r i) *
       (↑((signedReversalUnit K r)⁻¹) : Mat K r) = negative K r i.rev at h
     simpa only [mul_neg, neg_mul, neg_neg] using congrArg Neg.neg h
-  · have h := matrixDiagram_positive K r i
+  · change (signedReversalUnit K r : Mat K r) * negative K r i *
+      (↑((signedReversalUnit K r)⁻¹) : Mat K r) = -positive K r i.rev
+    have h := matrixDiagram_positive K r i
     change (signedReversalUnit K r : Mat K r) * (-negative K r i) *
       (↑((signedReversalUnit K r)⁻¹) : Mat K r) = positive K r i.rev at h
     simpa only [mul_neg, neg_mul, neg_neg] using congrArg Neg.neg h

@@ -5,6 +5,8 @@ coordinate retains NILPOTENCE, odd order, and the SAME original orbit
 cutoff. It is never enlarged to all subgroups of a symmetric group. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -58,7 +60,7 @@ theorem code_injective : Function.Injective (code (b := b) hC) := by
   apply Prod.ext
   · apply BoundedNilpotentTargetConvolution.canonicalMap_injective C b
     have hh := congrArg (fun z : Canonical C b × PhysicalGridLabels.Code b => forget z.1) he
-    simpa only [code,forget_actualCanonical] using hh
+    simpa only [code,forget_actualCanonical] using! hh
   · change NilpotentOriginalLabels.code K.val=NilpotentOriginalLabels.code L.val
     exact congrArg (fun z : Canonical C b × PhysicalGridLabels.Code b => z.2) he
 
@@ -84,7 +86,7 @@ theorem cardinal_le_code_target : Nat.card (NilpotentFamily C b) ≤
   have h : Nat.card (NilpotentFamily C b) ≤
       Nat.card (Canonical C b × PhysicalGridLabels.Code b) :=
     Nat.card_le_card_of_injective f hf
-  simpa only [Nat.card_prod] using h
+  simpa only [Nat.card_prod] using! h
 
 /-- The finite physical convolution retains both original prime sectors,
 with only the already-proved original-label alphabet as overhead. -/

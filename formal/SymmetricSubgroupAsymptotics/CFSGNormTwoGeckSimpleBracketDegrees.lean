@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSimpleRootCoordinates
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylCollectingCoefficient
-import SymmetricSubgroupAsymptotics.CFSGAlgebraConjugationAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSimpleRootCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylCollectingCoefficient
+public import SymmetricSubgroupAsymptotics.CFSGAlgebraConjugationAction
+
+@[expose] public section
 
 /-! The original simple brackets have their literal sum degree; an
 adjacent bracket is nonzero over EVERY field because it is actual Weyl
 conjugation of a primitive simple operator. No structure constant is
 cancelled after reduction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSimpleBracketDegrees
@@ -53,10 +58,10 @@ theorem adjacent_bracket_ne_zero (K : Type) [Field K] (i j : Fin r)
   have hE : fieldRoot D K false j=0 := by
     apply (CFSGAlgebraConjugationAction.action K
       (Matrix (b.support⊕Roots A) (b.support⊕Roots A) K) (canonicalWeyl D K i)).injective
-    simpa only [CFSGAlgebraConjugationAction.action_apply,map_zero] using hconj
+    simpa only [CFSGAlgebraConjugationAction.action_apply,map_zero] using! hconj
   have he := congrArg (fun M : Matrix (b.support⊕Roots A) (b.support⊕Roots A) K=>
     M (Sum.inl (s j)) (Sum.inr (CFSGNormTwoGeckColumns.negativeIndex A hs hp (s j)))) hE
-  dsimp only at he
+  dsimp -failIfUnchanged only at he
   rw [field_E_unit_entry] at he
   exact one_ne_zero he
 

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentCommutator
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentCommutator
+
+@[expose] public section
 
 /-! An actual subgroup containing one unipotent at every first parameter
 contains the whole original U. The second parameters may be arbitrary:
 actual commutators recover every central parameter. A primitive scaling
 then makes one nonzero first parameter sufficient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical CharTwo commutatorElement
@@ -32,7 +37,7 @@ theorem unipotent_le_of_first_surjective (m : ℕ) (hm : 1≤m)
   rw [unipotentElement_mul] at hh
   have he : d+(b+d)+theta m a*0=b := by
     rw [mul_zero,add_zero,add_comm b d,←add_assoc,CharTwo.add_self_eq_zero,zero_add]
-  simpa only [add_zero,he] using hh
+  simpa only [add_zero,he] using! hh
 
 /-- This uses the original conjugation relation, not a surrogate cyclic
 module or an ordinary-rank substitute. -/
@@ -47,11 +52,11 @@ theorem first_surjective_of_primitive_scaling (m : ℕ)
   have hpow : ∀ k : ℕ,unipotentElement m ((l : Field m)^k*a) (u^k*b)∈H := by
     intro k
     induction k with
-    | zero => simpa only [pow_zero,one_mul] using hab
+    | zero => simpa only [pow_zero,one_mul] using! hab
     | succ k ih =>
       have hk := H.mul_mem (H.mul_mem hh ih) (H.inv_mem hh)
       rw [hscale] at hk
-      simpa only [pow_succ',mul_assoc] using hk
+      simpa only [pow_succ',mul_assoc] using! hk
   intro c
   by_cases hc : c=0
   · subst c
@@ -60,7 +65,7 @@ theorem first_surjective_of_primitive_scaling (m : ℕ)
   obtain ⟨k,hk⟩ := mem_powers_iff_mem_zpowers.mpr (hl d)
   have he : (l : Field m)^k=c/a := by
     have hv := congrArg (fun x : (Field m)ˣ => (x : Field m)) hk
-    simpa only [Units.val_pow_eq_pow_val,Units.val_mk0,d] using hv
+    simpa only [Units.val_pow_eq_pow_val,Units.val_mk0,d] using! hv
   refine ⟨u^k*b,?_⟩
   have hka := hpow k
   rw [he,div_mul_cancel₀ c ha] at hka

@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.CFSGONSelectedSecondFourthRowPilot
 caches. Future finite certificates need only packed-Nat transpose and dot
 checks; no fresh native154-squared string checks or model transfer occur. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGONCachedColumnRowVectorBinding

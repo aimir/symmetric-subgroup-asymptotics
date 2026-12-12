@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.CFSGMathieuTwelveActualEquivalence
 The proof repeats the existing checked generation argument without importing
 all twelve automorphism-incidence capacity modules. No simplicity is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwelveConjugacyOrbitGenerators

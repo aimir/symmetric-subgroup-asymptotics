@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGYE6ActualHeisenberg
-import SymmetricSubgroupAsymptotics.CFSGYE6FourierFirstConjugationBraidCertificate
-import SymmetricSubgroupAsymptotics.CFSGYE6FourierSecondConjugationBraidCertificate
-import SymmetricSubgroupAsymptotics.TernaryHeisenbergGeneratorNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGYE6ActualHeisenberg
+public import SymmetricSubgroupAsymptotics.CFSGYE6FourierFirstConjugationBraidCertificate
+public import SymmetricSubgroupAsymptotics.CFSGYE6FourierSecondConjugationBraidCertificate
+public import SymmetricSubgroupAsymptotics.TernaryHeisenbergGeneratorNormalizer
+
+@[expose] public section
 
 /-! Compatible rotation and shear in the SAME actual full derived-centre
 Y quotient. Both Fourier conjugations are literal braid certificates;
@@ -11,6 +15,7 @@ index27 retains only inherited finiteness and simplicity. There is no
 recognition, order, independence or normalization callback. This concerns
 the full Y section, not the Monster derived involution-centralizer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGYE6ActualNormalizerIndex
@@ -55,11 +60,11 @@ theorem derived_fourier_second (arms : Arms) :
 
 theorem fourier_first (arms : Arms) : q arms*x arms*(q arms)⁻¹=r arms := by
   have h := congrArg (quotient arms) (derived_fourier_first arms)
-  simpa only [map_mul,map_inv] using h
+  simpa only [map_mul,map_inv] using! h
 
 theorem fourier_second (arms : Arms) : q arms*r arms*(q arms)⁻¹=(x arms)⁻¹ := by
   have h := congrArg (quotient arms) (derived_fourier_second arms)
-  simpa only [map_mul,map_inv] using h
+  simpa only [map_mul,map_inv] using! h
 
 theorem fourier_third (arms : Arms) : q arms*z arms*(q arms)⁻¹=z arms :=
   TernaryHeisenbergGeneratorNormalizer.central_fixed_of_fourier (x arms) (r arms) (z arms)
@@ -113,18 +118,18 @@ theorem rotation_normalizes (arms : Arms) : ∀ h,
       CFSGYE6ActualHeisenberg.hom arms
         (QuaternaryPauliFourierPhaseNormalization.rotation h) := by
   apply TernaryHeisenbergGeneratorNormalizer.rotation_normalizes
-  · simpa only [hom_first,hom_second] using fourier_first arms
-  · simpa only [hom_first,hom_second] using fourier_second arms
-  · simpa only [hom_third] using fourier_third arms
+  · simpa only [hom_first,hom_second] using! fourier_first arms
+  · simpa only [hom_first,hom_second] using! fourier_second arms
+  · simpa only [hom_third] using! fourier_third arms
 
 theorem shear_normalizes (arms : Arms) : ∀ h,
     lower arms*CFSGYE6ActualHeisenberg.hom arms h*(lower arms)⁻¹=
       CFSGYE6ActualHeisenberg.hom arms
         (QuaternaryPauliFourierPhaseNormalization.shear h) := by
   apply TernaryHeisenbergGeneratorNormalizer.shear_normalizes
-  · simpa only [hom_first,hom_second] using lower_first arms
-  · simpa only [hom_second] using lower_second arms
-  · simpa only [hom_third] using lower_third arms
+  · simpa only [hom_first,hom_second] using! lower_first arms
+  · simpa only [hom_second] using! lower_second arms
+  · simpa only [hom_third] using! lower_third arms
 
 /-- Every proper subgroup of the actual full derived-centre Y quotient
 has index at least27. No expected Fischer identification is used. -/
@@ -134,12 +139,12 @@ theorem proper_index_ge_twentySeven (arms : Arms) [Finite (SimpleSection arms)]
   apply TernaryHeisenbergGeneratorNormalizer.proper_index_ge_twentySeven
     (CFSGYE6ActualHeisenberg.hom arms) (CFSGYE6ActualHeisenberg.hom_injective arms hn)
     (q arms) (lower arms)
-  · simpa only [hom_first,hom_second] using fourier_first arms
-  · simpa only [hom_first,hom_second] using fourier_second arms
-  · simpa only [hom_third] using fourier_third arms
-  · simpa only [hom_first,hom_second] using lower_first arms
-  · simpa only [hom_second] using lower_second arms
-  · simpa only [hom_third] using lower_third arms
+  · simpa only [hom_first,hom_second] using! fourier_first arms
+  · simpa only [hom_first,hom_second] using! fourier_second arms
+  · simpa only [hom_third] using! fourier_third arms
+  · simpa only [hom_first,hom_second] using! lower_first arms
+  · simpa only [hom_second] using! lower_second arms
+  · simpa only [hom_third] using! lower_third arms
   · exact hJ
 
 end SymmetricSubgroupAsymptotics.CFSGYE6ActualNormalizerIndex

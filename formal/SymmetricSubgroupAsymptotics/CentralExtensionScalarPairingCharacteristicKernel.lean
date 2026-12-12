@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.CentralExtensionScalarPairingCentre
 intrinsic centre. Its invariance under every automorphism is derived
 from the existing centre theorem, without a new quotient-action premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CentralExtensionScalarPairingCharacteristicKernel

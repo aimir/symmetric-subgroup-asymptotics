@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ComponentColor
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ExtensionParity
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootComponents
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ComponentColor
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ExtensionParity
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootComponents
+
+@[expose] public section
 
 /-! Literal elementary D4 transport preserves the genuine component
 colour of maximal singular extensions relative to any original
 maximal extension. No determinant-only surrogate is used in char2. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

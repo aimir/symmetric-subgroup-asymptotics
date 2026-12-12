@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPairTorusEquivariance
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPairRestrictionFaithful
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoSquaredTorusRigidity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPairTorusEquivariance
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPairRestrictionFaithful
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoSquaredTorusRigidity
+
+@[expose] public section
 
 /-! The actual opposed-pair stabilizer embeds faithfully into the
 square-scalar normalizer on the central field axis. Intrinsic positive
 rigidity and the faithful actual Sylow action discharge both kernels. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoAlignedCentreFaithful

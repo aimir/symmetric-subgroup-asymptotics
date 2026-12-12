@@ -25,11 +25,11 @@ def orbitSpan (v : V) : Subrepresentation rho where
         change rho (g*h) v=rho g (rho h v)
         rw [map_mul]
         rfl
-    | zero => simpa only [map_zero] using
+    | zero => simpa only [map_zero] using!
         (Submodule.span k (Set.range (fun g : G => rho g v))).zero_mem
-    | add x y _ _ hx hy => simpa only [map_add] using
+    | add x y _ _ hx hy => simpa only [map_add] using!
         (Submodule.span k (Set.range (fun g : G => rho g v))).add_mem hx hy
-    | smul a x _ hx => simpa only [map_smul] using
+    | smul a x _ hx => simpa only [map_smul] using!
         (Submodule.span k (Set.range (fun g : G => rho g v))).smul_mem a hx
 
 theorem orbit_span_eq_top (hrho : Representation.IsIrreducible rho)
@@ -58,7 +58,7 @@ theorem exists_eigenbasis_three
       ∀ (n : N) (i : Fin 3),∃ a : k,rho n.val (b i)=a • b i := by
   have hconj (n : N) (g : G) : ∃ a : k,rho n.val (rho g v)=a • rho g v := by
     let m : N := ⟨g⁻¹*n.val*g,by
-      simpa only [inv_inv] using Subgroup.Normal.conj_mem
+      simpa only [inv_inv] using! Subgroup.Normal.conj_mem
         (inferInstance : N.Normal) n.val n.property g⁻¹⟩
     obtain ⟨a,ha⟩ := hline m
     refine ⟨a,?_⟩
@@ -73,13 +73,13 @@ theorem exists_eigenbasis_three
   have htop := orbit_span_eq_top rho hrho v hv
   have hsp : ⊤ ≤ Submodule.span k (Set.range (Subtype.val : s → V)) := by
     simpa only [Subtype.range_coe_subtype,Set.setOf_mem_eq,hspan,htop]
-      using (le_refl (⊤ : Submodule k V))
+      using! (le_refl (⊤ : Submodule k V))
   let b : Module.Basis s k V := Module.Basis.mk hli hsp
   have hb (i : s) : b i=i.val := Module.Basis.mk_apply hli hsp i
   letI : Fintype s := Fintype.ofFinite s
   have hsCard : Nat.card s=3 := by
     have hc := Module.finrank_eq_card_basis b
-    simpa only [hdim,Fintype.card_eq_nat_card] using hc.symm
+    simpa only [hdim,Fintype.card_eq_nat_card] using! hc.symm
   let e : s ≃ Fin 3 := Finite.equivFinOfCardEq hsCard
   refine ⟨b.reindex e,?_⟩
   intro n i

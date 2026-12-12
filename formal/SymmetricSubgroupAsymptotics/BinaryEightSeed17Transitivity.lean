@@ -7,6 +7,7 @@ import Mathlib.Tactic.FinCases
 /-! Eight original point-orbit words establish transitivity for literal8T17.
 No group-order or abstract action classification is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryEightSeed17Transitivity
 

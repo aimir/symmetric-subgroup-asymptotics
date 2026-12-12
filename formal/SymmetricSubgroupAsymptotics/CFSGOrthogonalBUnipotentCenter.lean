@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotentCenterSupport
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBHighestRootCoordinates
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.GroupTheory.PGroup
-import Mathlib.Tactic.FieldSimp
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotentCenterSupport
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBHighestRootCoordinates
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+public import Mathlib.GroupTheory.PGroup
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-! The actual odd-B unipotent centre is its original highest long-root
 group in rank at least three. Necessity is a literal matrix calculation;
 sufficiency uses the nontrivial centre of the SAME finite p-group and
 its actual normalizer's transitive scalar action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotent

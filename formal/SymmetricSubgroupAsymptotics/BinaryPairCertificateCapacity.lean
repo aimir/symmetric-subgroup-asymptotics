@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.BinaryPairCertificateTransport
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairCertificateTransport
+
+@[expose] public section
 
 /-! Install a finite pair certificate on its literal physical frame. The
 cut dimension and fixed capacity follow from checked original subgroup
 orders. The strict physical gap additionally requires the width binding. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

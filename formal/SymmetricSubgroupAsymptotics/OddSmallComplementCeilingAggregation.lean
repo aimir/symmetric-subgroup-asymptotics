@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryAffineOddSmallComplementEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryAffineOddSmallComplementEnvelope
+
+@[expose] public section
 
 /-! Exact original-degree ceiling normalization for an odd dominant
 primary power with small complementary factorization. All coefficients,
 primary powers and top ceiling remain literal; the scalar conclusion is
 proved by the shared odd-dominant envelope rather than assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OddSmallComplementCeilingAggregation
 open BinaryAffineDominantPrimeSwitchNumerics
@@ -29,7 +34,7 @@ theorem aggregate_le (q a d t : ℕ) (hq : 3 ≤ q) (ha : 1 ≤ a)
   have hMtR : M ≤ (t : ℝ) := by dsimp only [M]; exact_mod_cast hMt
   have hlower : A ≤ L := by
     have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2) hM0 hMtR
-    simpa only [M,A,L,Real.logb_pow] using hh
+    simpa only [M,A,L,Real.logb_pow] using! hh
   have hd0 : (0 : ℝ) ≤ d := by positivity
   have hsub : 0 ≤ C-m := sub_nonneg.mpr hmC
   have hB0 : 0 ≤ B+1/M := by
@@ -56,12 +61,12 @@ theorem aggregate_le (q a d t : ℕ) (hq : 3 ≤ q) (ha : 1 ≤ a)
     have hh := add_le_add hfirst hratio_le
     rw [heq] at hh ⊢
     apply hh.trans
-    simpa only [M,A,add_assoc] using
+    simpa only [M,A,add_assoc] using!
       BinaryAffineOddSmallComplementEnvelope.envelope_le
         q a d hq ha hM hd1 hd6 C m hm0 hmC hC hmPred
   have hceil : (⌈(t : ℝ)/Real.sqrt L⌉₊ : ℝ) ≤ (t : ℝ)/Real.sqrt L+1 :=
     (Nat.ceil_lt_add_one (div_nonneg ht0.le (Real.sqrt_nonneg _))).le
-  have hunit : (1 : ℝ) ≤ (t : ℝ)/M := (le_div_iff₀ hM0).mpr (by simpa using hMtR)
+  have hunit : (1 : ℝ) ≤ (t : ℝ)/M := (le_div_iff₀ hM0).mpr (by simpa using! hMtR)
   have hg : g ≤ (t : ℝ)*B+(t : ℝ)/Real.sqrt L+(t : ℝ)/M := by
     change g ≤ (t : ℝ)*B+(⌈(t : ℝ)/Real.sqrt L⌉₊ : ℝ) at hcost
     linarith only [hcost,hceil,hunit]

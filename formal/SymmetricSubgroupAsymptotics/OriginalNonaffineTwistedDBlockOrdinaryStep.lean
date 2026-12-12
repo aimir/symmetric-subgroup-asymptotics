@@ -1,10 +1,14 @@
-import SymmetricSubgroupAsymptotics.OriginalNonaffineThirtyTwoOrdinaryStep
-import SymmetricSubgroupAsymptotics.NonaffineEightGeneratorSmallDegreeOrdinaryAggregate
-import SymmetricSubgroupAsymptotics.TwistedDPointRadicalSmallDegreeParameters
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPointRadicalIndex
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.CFSGTwistedDOuterCardinality
-import SymmetricSubgroupAsymptotics.ClassicalClassEquationSmallParameters
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalNonaffineThirtyTwoOrdinaryStep
+public import SymmetricSubgroupAsymptotics.NonaffineEightGeneratorSmallDegreeOrdinaryAggregate
+public import SymmetricSubgroupAsymptotics.TwistedDPointRadicalSmallDegreeParameters
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPointRadicalIndex
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDOuterCardinality
+public import SymmetricSubgroupAsymptotics.ClassicalClassEquationSmallParameters
+
+@[expose] public section
 
 /-! Whole original nonsplit-D imprimitive ordinary induction. Above local
 32 the strict-coset packet is used. Below32 the actual point-radical
@@ -12,6 +16,7 @@ index forces rank4 and the binary field; SAME-model root generation and
 outer cardinality pay a genuine eight-generator head. No pair premise,
 finite action catalogue or current-degree permutation bound is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalNonaffineTwistedDBlockOrdinaryStep
 open PrimitiveSocleRawStructure TraceyStrictlySmallerTransitiveActions
@@ -48,14 +53,14 @@ private theorem small_degree_cost (i : block.Points)
   have hb : (B : ℝ) ≤ 3 := by
     dsimp only [B]
     simpa only [hk,Nat.one_mul,Nat.factorial_one,ArithmeticFunction.cardFactors_one,Nat.add_zero]
-      using (show (ArithmeticFunction.cardFactors (Nat.card (Outer D.Simple)) : ℝ) ≤ 3 by exact_mod_cast hout)
+      using! (show (ArithmeticFunction.cardFactors (Nat.card (Outer D.Simple)) : ℝ) ≤ 3 by exact_mod_cast hout)
   have htop : (MarkedC4.genRank block.Top : ℝ) ≤ traceyPermutationGeneratorCeiling t := by
     letI : MulAction.IsPretransitive block.Top block.Points := block.top_pretransitive
     have hh := rank_of_faithful_transitive_action n hbelow block.Top block.Points
-      block.degrees_ge_two.2 (by simpa only [Nat.card_fin] using block.degrees_lt.2)
+      block.degrees_ge_two.2 (by simpa only [Nat.card_fin] using! block.degrees_lt.2)
     exact_mod_cast hh
   have hI : 2 ≤ Fintype.card block.Points := by
-    simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have hsource := genRank_le_simple_add_outer_rate_of_one_factor (initialState J block) D i hI hk
   simp only [Fintype.card_eq_nat_card] at hsource
   change (MarkedC4.genRank J : ℝ) ≤ (MarkedC4.genRank D.Simple : ℝ)+
@@ -65,7 +70,7 @@ private theorem small_degree_cost (i : block.Points)
     linarith only [hsource,hs,htop]
   have hreal := hcost.trans (NonaffineEightGeneratorSmallDegreeOrdinaryAggregate.eight_generator_cost_le
     r t hr hsmall block.degrees_ge_two.2 8 B (by norm_num) (le_refl _) (by positivity) hb)
-  have hproduct : r*t = n := by simpa only [Nat.card_fin] using block.degree_product
+  have hproduct : r*t = n := by simpa only [Nat.card_fin] using! block.degree_product
   have hproductR : (r : ℝ)*(t : ℝ) = (n : ℝ) := by exact_mod_cast hproduct
   simp only [hproductR] at hreal
   have hh := hreal.trans (Nat.le_ceil ((n : ℝ)/Real.sqrt (Real.logb 2 (n : ℝ))))
@@ -88,7 +93,7 @@ theorem genRank_le_ceiling (r : ℕ) (hr : 4 ≤ r) (q : CFSG.PrimePower)
   obtain ⟨ell,hell⟩ := exists_leastProperIndex D.Simple
   have hm := CFSGReduction.leastProperIndex_of_mulEquiv e ell hell
   have horder : ell^2 < Nat.card D.Simple := by
-    simpa only [Nat.card_congr e.toEquiv] using
+    simpa only [Nat.card_congr e.toEquiv] using!
       CFSGReduction.typeTwistedD_leastProperIndex_square_lt_card (s+4) q (by omega) ell hm
   have houter : SufficientOuterOrderBudget ell (Nat.card (Outer D.Simple)) := by
     rw [CFSGReduction.outer_card_congr e]
@@ -102,7 +107,7 @@ theorem genRank_le_ceiling (r : ℕ) (hr : 4 ≤ r) (q : CFSG.PrimePower)
     (s+4) (by omega) q ell hm
   have hslice : (q.order^(s+2)-1)*q.order^(s+3) ≤ Nat.card block.Fibre := by
     have hh := hrad.trans hellr
-    simpa only [show s+4-2 = s+2 by omega,show s+4-1 = s+3 by omega] using hh
+    simpa only [show s+4-2 = s+2 by omega,show s+4-1 = s+3 by omega] using! hh
   obtain ⟨hs,hq,hr24⟩ := TwistedDPointRadicalSmallDegreeParameters.parameters
     s q.order (Nat.card block.Fibre) (CFSGTwistedAQuadraticTrace.order_two_le q) hslice hsmall
   subst s
@@ -128,13 +133,13 @@ theorem genRank_le_ceiling (r : ℕ) (hr : 4 ≤ r) (q : CFSG.PrimePower)
     change Subgroup.closure (e.symm.toMonoidHom '' (S : Set _)) = ⊤
     rw [← MonoidHom.map_closure,hS]
     exact Subgroup.map_top_of_surjective e.symm.toMonoidHom e.symm.surjective
-  have hcard8 : S.card ≤ 8 := by simpa only [he] using hcard
+  have hcard8 : S.card ≤ 8 := by simpa only [he] using! hcard
   have hhead : MarkedC4.genRank D.Simple ≤ 8 :=
     (MarkedC4.genRank_le hU).trans (Finset.card_image_le.trans hcard8)
   have hout := CFSGTwistedDOuterCardinality.original_outer_card_le_eight_exponent 0 q hn
   have hout8 : Nat.card (Outer D.Simple) ≤ 8 := by
     rw [CFSGReduction.outer_card_congr e]
-    simpa only [he,Nat.mul_one] using hout
+    simpa only [he,Nat.mul_one] using! hout
   have hOmega : ArithmeticFunction.cardFactors (Nat.card (Outer D.Simple)) ≤ 3 :=
     SmallSharpOuterPairNumerics.cardFactors_le_of_lt_pow _ 3 Nat.card_pos (by omega)
   exact small_degree_cost J block D i hr24 hsmall hk hhead hOmega hbelow

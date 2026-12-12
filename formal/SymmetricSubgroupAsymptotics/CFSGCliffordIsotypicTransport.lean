@@ -5,6 +5,8 @@ normal restriction. This supplies the canonical block permutation without
 choosing invariant complements or changing the original module. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra
 
@@ -49,7 +51,7 @@ theorem conjugation_preserves_isomorphism (g : G)
   let W := e.symm T
   have hUW : Nonempty (U.asSubmodule ≃ₗ[k[H]] W.asSubmodule) := by
     change Nonempty (e (e.symm S) ≃ₗ[k[H]] e (e.symm T))
-    simpa only [e.apply_symm_apply] using h
+    simpa only [e.apply_symm_apply] using! h
   obtain ⟨f⟩ :=
     (Theory.Representation.isaacs_6_5_nonempty_repEquiv_iff_asSubmodule_linearEquiv U W).mpr hUW
   change Nonempty ((Theory.Representation.conjugateSubrepresentationOrderIso rho H g U).asSubmodule ≃ₗ[k[H]]

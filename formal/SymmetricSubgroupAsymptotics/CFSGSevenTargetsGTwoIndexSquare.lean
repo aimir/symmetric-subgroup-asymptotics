@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGGTwoIndexSquareSufficientSimpleIndex
 CFSG and two explicit residual model callbacks remain; the G2 payload
 now asks only for the outer-order budget. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu

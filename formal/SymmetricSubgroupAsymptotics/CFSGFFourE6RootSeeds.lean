@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6RelativeWords
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSectionRootParameters
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSectionDiagramLabels
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6RelativeWords
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSectionRootParameters
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSectionDiagramLabels
+
+@[expose] public section
 
 /-! Both kinds of diagram-orbit seed are literal folded F4 roots. Their
 relative-word conjugators also lie in F4, over the SAME coefficient field.
 These are matrix subgroup witnesses, without original-source injectivity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -84,7 +89,7 @@ theorem sectionTransport_eq_word (K : Type) [Field K] (k : PositiveRoot) :
     sectionTransport K k = canonicalWord e6Data K (sectionWord k) := by
   have hi := wordUnit_inverseWord CartanMatrix.E₆ CartanMatrix.E₆_transpose E6_positive_definite
     E6Base E6Index K (expandRelative (sectionRelative k))
-  simpa only [sectionTransport,sectionWord,word_eq_canonicalWord] using hi.symm
+  simpa only [sectionTransport,sectionWord,word_eq_canonicalWord] using! hi.symm
 
 theorem conjugated_seed_eq_parameter (K : Type) [Field K] (k : PositiveRoot) (t : K) :
     sectionTransport K k * canonicalRoot e6Data K true (sectionNode k) t *

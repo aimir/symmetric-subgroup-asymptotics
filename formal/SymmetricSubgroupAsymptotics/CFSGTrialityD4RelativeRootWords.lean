@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4PositiveRootOrbits
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordDegree
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4PositiveRootOrbits
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordDegree
+
+@[expose] public section
 
 /-! The two relative triality reflection words reach every displayed
 positive root orbit. Computation is on the original integer lattice and
 is identified with the actual based root-pairing word. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

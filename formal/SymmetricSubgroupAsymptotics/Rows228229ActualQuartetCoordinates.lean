@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveDiagonalAltern
 /-! Two actual opposite-Singer three-quartet actions. All coordinates,
 projector words, and finite local orbit witnesses retain original points. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.Rows228229ActualQuartetCoordinates

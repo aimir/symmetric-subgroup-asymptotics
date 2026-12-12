@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CocycleLifts
+module
+
+public import SymmetricSubgroupAsymptotics.CocycleLifts
+
+@[expose] public section
 
 /-!
 # Actual section subgroups and homomorphic sections
@@ -11,6 +15,7 @@ or finiteness hypothesis. Both parameter spaces may be empty.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

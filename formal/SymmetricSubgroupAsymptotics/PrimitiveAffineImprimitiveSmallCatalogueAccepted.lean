@@ -12,6 +12,7 @@ three blocks the integer floor on the ternary capacity is essential.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -39,7 +40,9 @@ private theorem integralBudget_eight_three :
       (41 / 50 : ℝ) * 3 := by
   rw [integralRefinedWeightedFactorBudget_oneSixtyEight]
   simp only [ActualWreathCompressionTower.traceyPrimePowerRate]
-  norm_num [Nat.choose]
+  have hfloor : ⌊(3 / 2 : ℝ)⌋₊ = 1 :=
+    (Nat.floor_eq_iff (by norm_num)).2 ⟨by norm_num, by norm_num⟩
+  norm_num [Nat.choose, hfloor]
   have hgamma := fixedTargetCompositionGamma_lt_seventeen_thirtyTwo.le
   have hseven := logb_two_seven_div_seven_lt_three_sevenths.le
   nlinarith
@@ -91,9 +94,9 @@ private theorem refinedBudget_eight_binary
   have h7 := traceyPrimaryRate_nonmatching_le s 2 e 7 8
     (by norm_num) hpow (by norm_num)
   have h3' : ActualWreathCompressionTower.traceyPrimaryRate s 2 e 3 ≤
-      (s : ℝ) / 8 := by simpa using h3
+      (s : ℝ) / 8 := by simpa using! h3
   have h7' : ActualWreathCompressionTower.traceyPrimaryRate s 2 e 7 ≤
-      (s : ℝ) / 8 := by simpa using h7
+      (s : ℝ) / 8 := by simpa using! h7
   have hgamma := fixedTargetCompositionGamma_lt_seventeen_thirtyTwo.le
   have hseven := logb_two_seven_div_seven_lt_three_sevenths.le
   have hr3 := ActualWreathCompressionTower.traceyPrimaryRate_nonneg s 2 e 3
@@ -299,9 +302,9 @@ private theorem refinedBudget_sixteen_binary
   have h5 := traceyPrimaryRate_nonmatching_le s 2 e 5 32
     (by norm_num) hpow (by norm_num)
   have h3' : ActualWreathCompressionTower.traceyPrimaryRate s 2 e 3 ≤
-      (s : ℝ) / 32 := by simpa using h3
+      (s : ℝ) / 32 := by simpa using! h3
   have h5' : ActualWreathCompressionTower.traceyPrimaryRate s 2 e 5 ≤
-      (s : ℝ) / 32 := by simpa using h5
+      (s : ℝ) / 32 := by simpa using! h5
   have hgamma := fixedTargetCompositionGamma_lt_seventeen_thirtyTwo.le
   have hfive := logb_two_five_div_five_lt_seven_fifteenths.le
   have hr3 := ActualWreathCompressionTower.traceyPrimaryRate_nonneg s 2 e 3
@@ -335,16 +338,16 @@ noncomputable def of_degreeEight_threeBlocks
     (D : PublishedPrimitiveAffineSmallCatalogueData)
     (hr : Nat.card block.Fibre = 8) (hs : blocks block = 3) :
     ComponentSource hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P := by
-  by_cases hsolvable : IsSolvable (P.complement (origin block))
+  by_cases hsolvable : Group.IsSolvable (P.complement (origin block))
   · letI : Nontrivial block.Fibre :=
       Finite.one_lt_card_iff_nontrivial.mp block.degrees_ge_two.1
-    have hs' : Nat.card block.Points = 3 := by simpa only [blocks] using hs
+    have hs' : Nat.card block.Points = 3 := by simpa only [blocks] using! hs
     apply of_integralTraceyPrimePower hTraceyHalf hTraceyLog hTraceyRefined
       hTraceyPerm block P 3 1 168 (by norm_num) (by norm_num)
       (by rw [hs']; norm_num) (by norm_num)
       (component_card_dvd_168_of_degreeEight_soluble D block P hr hsolvable)
     apply smallAffine_even_budget_margin 8 (blocks block) w
-      (by simpa only [hr] using width_eq block)
+      (by simpa only [hr] using! width_eq block)
       (by
         have hw := width_eq block
         rw [hr, hs'] at hw
@@ -353,7 +356,7 @@ noncomputable def of_degreeEight_threeBlocks
       (41 / 50) _
     · unfold preE7CharacterRho
       norm_num
-    · simpa only [hs] using integralBudget_eight_three
+    · simpa only [hs] using! integralBudget_eight_three
   · exact of_degreeEight_nonsoluble hTraceyHalf hTraceyLog hTraceyRefined
       hTraceyPerm block P D hr hsolvable
 
@@ -361,10 +364,10 @@ noncomputable def of_degreeEight_twelveBlocks
     (D : PublishedPrimitiveAffineSmallCatalogueData)
     (hr : Nat.card block.Fibre = 8) (hs : blocks block = 12) :
     ComponentSource hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P := by
-  by_cases hsolvable : IsSolvable (P.complement (origin block))
+  by_cases hsolvable : Group.IsSolvable (P.complement (origin block))
   · letI : Nontrivial block.Fibre :=
       Finite.one_lt_card_iff_nontrivial.mp block.degrees_ge_two.1
-    have hs' : Nat.card block.Points = 12 := by simpa only [blocks] using hs
+    have hs' : Nat.card block.Points = 12 := by simpa only [blocks] using! hs
     apply of_twoTraceyPrimary hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
       block P 2 2 3 1 168 (by norm_num) (by norm_num)
       (by change 4 ∣ blocks block; rw [hs]; norm_num)
@@ -375,7 +378,7 @@ noncomputable def of_degreeEight_twelveBlocks
       (by norm_num)
       (component_card_dvd_168_of_degreeEight_soluble D block P hr hsolvable)
     apply smallAffine_even_budget_margin 8 (blocks block) w
-      (by simpa only [hr] using width_eq block)
+      (by simpa only [hr] using! width_eq block)
       (by
         have hw := width_eq block
         rw [hr, hs'] at hw
@@ -384,7 +387,7 @@ noncomputable def of_degreeEight_twelveBlocks
       (3 / 4) _
     · unfold preE7CharacterRho
       norm_num
-    · simpa only [blocks, hs, rateEightTwelve] using refinedBudget_eight_twelve
+    · simpa only [blocks, hs, rateEightTwelve] using! refinedBudget_eight_twelve
   · exact of_degreeEight_nonsoluble hTraceyHalf hTraceyLog hTraceyRefined
       hTraceyPerm block P D hr hsolvable
 
@@ -397,14 +400,14 @@ noncomputable def of_degreeEight_primeTwo
     (hdiv : 2 ^ e ∣ blocks block)
     (hmax : ¬ 2 ^ (e + 1) ∣ blocks block) :
     ComponentSource hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P := by
-  by_cases hsolvable : IsSolvable (P.complement (origin block))
+  by_cases hsolvable : Group.IsSolvable (P.complement (origin block))
   · letI : Nontrivial block.Fibre :=
       Finite.one_lt_card_iff_nontrivial.mp block.degrees_ge_two.1
     apply of_traceyPrimary hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
       block P 2 e 168 (by norm_num) (by omega) hdiv hmax (by norm_num)
       (component_card_dvd_168_of_degreeEight_soluble D block P hr hsolvable)
     apply smallAffine_even_budget_margin 8 (blocks block) w
-      (by simpa only [hr] using width_eq block)
+      (by simpa only [hr] using! width_eq block)
       (by
         have hw := width_eq block
         rw [hr] at hw
@@ -426,15 +429,15 @@ private noncomputable def degreeSixteen_primePower
         (ActualWreathCompressionTower.traceyPrimePowerRate q e) 5760 ≤
       (37 / 20 : ℝ) * s) :
     ComponentSource hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P := by
-  by_cases hsolvable : IsSolvable (P.complement (origin block))
+  by_cases hsolvable : Group.IsSolvable (P.complement (origin block))
   · letI : Nontrivial block.Fibre :=
       Finite.one_lt_card_iff_nontrivial.mp block.degrees_ge_two.1
-    have hs' : Nat.card block.Points = s := by simpa only [blocks] using hs
+    have hs' : Nat.card block.Points = s := by simpa only [blocks] using! hs
     apply of_traceyPrimePower hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
       block P q e 5760 hq he (by rw [hs', hspp]) (by norm_num)
       (component_card_dvd_5760_of_degreeSixteen_soluble D block P hr hsolvable)
     apply smallAffine_even_budget_margin 16 (blocks block) w
-      (by simpa only [hr] using width_eq block)
+      (by simpa only [hr] using! width_eq block)
       (by
         have hw := width_eq block
         rw [hr, hs'] at hw
@@ -443,7 +446,7 @@ private noncomputable def degreeSixteen_primePower
       (37 / 20) _
     · unfold preE7CharacterRho
       norm_num
-    · simpa only [hs] using hbudget
+    · simpa only [hs] using! hbudget
   · exact of_degreeSixteen_nonsoluble hTraceyHalf hTraceyLog hTraceyRefined
       hTraceyPerm block P D hr hsolvable
 
@@ -460,21 +463,21 @@ private noncomputable def degreeSixteen_twoPrimary
     (hbudget : refinedWeightedFactorBudget rate 5760 ≤
       (37 / 20 : ℝ) * s) :
     ComponentSource hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P := by
-  by_cases hsolvable : IsSolvable (P.complement (origin block))
+  by_cases hsolvable : Group.IsSolvable (P.complement (origin block))
   · letI : Nontrivial block.Fibre :=
       Finite.one_lt_card_iff_nontrivial.mp block.degrees_ge_two.1
-    have hs' : Nat.card block.Points = s := by simpa only [blocks] using hs
+    have hs' : Nat.card block.Points = s := by simpa only [blocks] using! hs
     apply of_twoTraceyPrimary hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
       block P 2 a 3 1 5760 (by norm_num) ha
-      (by simpa only [hs] using h2div)
-      (by simpa only [hs] using h2max)
+      (by simpa only [hs] using! h2div)
+      (by simpa only [hs] using! h2max)
       (by norm_num) (by norm_num)
-      (by simpa only [hs] using h3div)
-      (by simpa only [hs] using h3max)
+      (by simpa only [hs] using! h3div)
+      (by simpa only [hs] using! h3max)
       (by norm_num)
       (component_card_dvd_5760_of_degreeSixteen_soluble D block P hr hsolvable)
     apply smallAffine_even_budget_margin 16 (blocks block) w
-      (by simpa only [hr] using width_eq block)
+      (by simpa only [hr] using! width_eq block)
       (by
         have hw := width_eq block
         rw [hr, hs'] at hw
@@ -484,7 +487,7 @@ private noncomputable def degreeSixteen_twoPrimary
     · unfold preE7CharacterRho
       norm_num
     · rw [hrate] at hbudget
-      simpa only [hs] using hbudget
+      simpa only [hs] using! hbudget
   · exact of_degreeSixteen_nonsoluble hTraceyHalf hTraceyLog hTraceyRefined
       hTraceyPerm block P D hr hsolvable
 
@@ -555,14 +558,14 @@ noncomputable def of_degreeSixteen_primeTwo
     (hdiv : 2 ^ e ∣ blocks block)
     (hmax : ¬ 2 ^ (e + 1) ∣ blocks block) :
     ComponentSource hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P := by
-  by_cases hsolvable : IsSolvable (P.complement (origin block))
+  by_cases hsolvable : Group.IsSolvable (P.complement (origin block))
   · letI : Nontrivial block.Fibre :=
       Finite.one_lt_card_iff_nontrivial.mp block.degrees_ge_two.1
     apply of_traceyPrimary hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
       block P 2 e 5760 (by norm_num) (by omega) hdiv hmax (by norm_num)
       (component_card_dvd_5760_of_degreeSixteen_soluble D block P hr hsolvable)
     apply smallAffine_even_budget_margin 16 (blocks block) w
-      (by simpa only [hr] using width_eq block)
+      (by simpa only [hr] using! width_eq block)
       (by
         have hw := width_eq block
         rw [hr] at hw

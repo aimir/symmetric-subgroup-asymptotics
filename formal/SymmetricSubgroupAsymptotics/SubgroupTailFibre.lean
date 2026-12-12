@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.SubdirectTailImage
+module
+
+public import SymmetricSubgroupAsymptotics.SubdirectTailImage
+
+@[expose] public section
 
 /-! Exact decomposition by the literal second-coordinate image. There is
 no fullness requirement on the first group. Conditions on its individual
@@ -6,6 +10,7 @@ coordinates, and all survival predicates, are retained on the decoded
 original subgroup. No counting estimate or physical weight is an input.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

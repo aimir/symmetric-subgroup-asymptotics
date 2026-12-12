@@ -1,12 +1,17 @@
-import Mathlib.Algebra.Field.Defs
-import Mathlib.Algebra.Ring.Equiv
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.Field.Defs
+public import Mathlib.Algebra.Ring.Equiv
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! A characteristic-free rigidity step for the Hermitian root-star
 centroid. Fixed-field coefficients in the crossed equation L(y)x+L(x)y=0
 must vanish. No linearity over the fixed field, involution hypothesis,
 or division by two is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 
 namespace SymmetricSubgroupAsymptotics.CFSGFixedScalarCrossRigidity
@@ -18,7 +23,7 @@ theorem zero_of_cross (sigma : K ≃+* K) (hnonfixed : ∃ t, sigma t ≠ t)
   obtain ⟨t, ht⟩ := hnonfixed
   intro x
   by_cases hx : x = 0
-  · simpa only [hx] using hzero
+  · simpa only [hx] using! hzero
   have h1 : L (x * t) + L x * t = 0 := by
     apply (mul_eq_zero.mp (show x * (L (x * t) + L x * t) = 0 from by
       calc
@@ -26,7 +31,7 @@ theorem zero_of_cross (sigma : K ≃+* K) (hnonfixed : ∃ t, sigma t ≠ t)
         _ = 0 := hcross x (x * t))).resolve_left hx
   have h2 := congrArg sigma h1
   have h2' : L (x * t) + L x * sigma t = 0 := by
-    simpa only [map_add, map_mul, hfixed, map_zero] using h2
+    simpa only [map_add, map_mul, hfixed, map_zero] using! h2
   have he : L x * (t - sigma t) = 0 := by
     calc
       _ = (L (x * t) + L x * t) - (L (x * t) + L x * sigma t) := by ring

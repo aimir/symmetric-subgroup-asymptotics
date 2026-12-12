@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.BinaryKleinTernaryNormalChain
 its literal Klein subgroup. Only the retained small action is inspected. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryFourSymmetricKleinNormalCover

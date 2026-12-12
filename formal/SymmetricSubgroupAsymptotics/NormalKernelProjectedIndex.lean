@@ -5,6 +5,9 @@ import Mathlib.GroupTheory.QuotientGroup.Basic
 whole normal subgroup is charged by its top image and its literal kernel
 fibre together. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.NormalKernelProjectedIndex
@@ -23,7 +26,7 @@ theorem quotient_card_eq (D : Subgroup G) [D.Normal]
   have hED : E ≤ D := inf_le_left
   calc
     Nat.card (D.map (QuotientGroup.mk' H)) = H.relIndex D := by
-      simpa only [QuotientGroup.ker_mk'] using
+      simpa only [QuotientGroup.ker_mk'] using!
         (D.relIndex_ker (QuotientGroup.mk' H)).symm
     _ = H.relIndex E * E.relIndex D :=
       (Subgroup.relIndex_mul_relIndex H E D hHE hED).symm

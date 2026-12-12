@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedSimpleTests
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNegativeSimpleWord
-import SymmetricSubgroupAsymptotics.CFSGFixedSubgroupConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedSimpleTests
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNegativeSimpleWord
+public import SymmetricSubgroupAsymptotics.CFSGFixedSubgroupConjugation
+
+@[expose] public section
 
 /-! Disjointness of the literal fixed positive groups detects opposition
 of an actual relative Weyl word. Paired simple roots are tested by their
@@ -8,6 +12,7 @@ whole fixed orbit product, rather than by incorrectly fixed individual
 root elements. All coefficient automorphisms and characteristics occur. -/
 set_option autoImplicit false
 set_option Elab.async false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedWordSimpleSigns

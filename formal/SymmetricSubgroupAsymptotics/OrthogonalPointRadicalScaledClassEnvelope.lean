@@ -6,6 +6,7 @@ point-radical index. Two seeds and field/rank inductions cover every
 odd field from rank four and the binary family from rank five. The
 binary rank-four head is deliberately outside the shared statement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.OrthogonalPointRadicalScaledClassEnvelope
 open OrthogonalPointRadicalOrderCubeNumerics

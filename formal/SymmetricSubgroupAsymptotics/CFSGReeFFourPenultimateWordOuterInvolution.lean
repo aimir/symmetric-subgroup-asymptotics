@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourShortMenuPeeling
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareSelectedWordTransport
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareOriginalWords
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalWeyl
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourShortMenuPeeling
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareSelectedWordTransport
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareOriginalWords
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalWeyl
+
+@[expose] public section
 
 /-! The sole non-opposite binary relative position whose full positive
 intersection can have order two retains the WHOLE actual outer involution.
@@ -9,6 +13,7 @@ The integral word exchanges its E6 end-node parameters and fixes the third.
 All coefficient-field and original fixed-group statements retain abstract m;
 no individual E6 parameter is asserted exceptional-fixed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

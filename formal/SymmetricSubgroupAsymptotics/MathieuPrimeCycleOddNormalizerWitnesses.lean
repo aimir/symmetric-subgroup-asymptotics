@@ -11,6 +11,9 @@ supplies DATA ONLY. Each inverse identity, whole-permutation conjugacy,
 and sign is independently a kernel proof on the already bound small
 presentation-generator images. No hash or diagnostic count is a premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.MathieuPrimeCycleOddNormalizerWitnesses
 open AmbientCyclePowerNormalizerWitness

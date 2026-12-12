@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineTwentySevenConsumerConsequenc
 small-affine coverage. Degree27 uses direct proved consequences of the
 retained broader composition correspondence; no full degree27 locator is built. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
 
@@ -15,7 +18,7 @@ def publishedPrimitiveAffineFiniteInput_of_binary_and_compositionCatalogue
     (degreeEightyOne : ∀ (U : PreE7NonPairActionClass 81)
       (P : PrimitiveAffineProfile (preE7NonPairAction 81 U) (Fin 81))
       (_hp : MulAction.IsPreprimitive (preE7NonPairAction 81 U) (Fin 81))
-      (x : Fin 81), IsSolvable (P.complement x) → Nat.card (P.complement x) ≤ 81^3)
+      (x : Fin 81), Group.IsSolvable (P.complement x) → Nat.card (P.complement x) ≤ 81^3)
     (degreeFive : ∀ (U : PreE7NonPairActionClass 5)
       (_P : PrimitiveAffineProfile (preE7NonPairAction 5 U) (Fin 5))
       (_hp : MulAction.IsPreprimitive (preE7NonPairAction 5 U) (Fin 5)),

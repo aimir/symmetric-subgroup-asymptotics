@@ -10,6 +10,9 @@ has natural-module width seven. The intermediate top-rank-five case uses
 its actual triangular tower and original head-four axis, rather than an
 assumed elementary subgroup or a replacement split action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

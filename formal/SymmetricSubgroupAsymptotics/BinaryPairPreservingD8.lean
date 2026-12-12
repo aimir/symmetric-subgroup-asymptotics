@@ -13,6 +13,7 @@ action therefore upgrades to an isomorphism.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -96,7 +97,7 @@ theorem d8PairActionOnFrame_preserves {X : Type*}
     Preserves frame (d8PairActionOnFrame frame g)
       (binaryBlockAction g.right) := by
   intro x
-  simpa [d8PairActionOnFrame] using
+  simpa [d8PairActionOnFrame] using!
       d8PairAction_preserves g x
 
 /-- The standard dihedral action, codomain-restricted to the full group

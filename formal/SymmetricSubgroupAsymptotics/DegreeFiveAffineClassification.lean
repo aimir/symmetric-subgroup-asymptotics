@@ -13,6 +13,9 @@ module does not assert an inhabitant of the published classification.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -25,7 +28,7 @@ variable {L : Type} [Group L] [Finite L] [MulAction L (Fin 5)]
 omit [FaithfulSMul L (Fin 5)] in
 /-- At degree five the regular translation subgroup has order five. -/
 theorem degreeFive_translation_card (x : Fin 5) : Nat.card P.V = 5 := by
-  simpa only [Nat.card_fin] using P.card_eq x
+  simpa only [Nat.card_fin] using! P.card_eq x
 
 /-- The faithful point stabilizer embeds into the four-element automorphism
 group of the cyclic translation subgroup. No primitive classification is
@@ -39,7 +42,7 @@ theorem degreeFive_complement_card_dvd_four (x : Fin 5) :
   have hAut : Nat.card (MulAut P.V) = 4 := by
     rw [IsCyclic.card_mulAut, P.degreeFive_translation_card x,
       Nat.totient_prime (by norm_num : Nat.Prime 5)]
-  simpa only [hAut] using hdiv
+  simpa only [hAut] using! hdiv
 
 /-- These are the complete possible orders of the actual point stabilizer. -/
 theorem degreeFive_complement_card_cases (x : Fin 5) :
@@ -69,11 +72,11 @@ theorem degreeFive_card_cases (x : Fin 5) :
   rw [P.degreeFive_translation_card x] at hfactor
   rcases P.degreeFive_complement_card_cases x with h | h | h
   · left
-    simpa only [h, mul_one] using hfactor.symm
+    simpa only [h, mul_one] using! hfactor.symm
   · right; left
-    simpa only [h] using hfactor.symm
+    simpa only [h] using! hfactor.symm
   · right; right
-    simpa only [h] using hfactor.symm
+    simpa only [h] using! hfactor.symm
 
 /-- The cyclic degree-five model can be constructed solely from the ambient
 order; it carries no new group-theoretic premise. -/

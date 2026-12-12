@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BlockKernelClassBound
-import Mathlib.GroupTheory.IsSubnormal
+module
+
+public import SymmetricSubgroupAsymptotics.BlockKernelClassBound
+public import Mathlib.GroupTheory.IsSubnormal
+
+@[expose] public section
 
 /-! Coordinate class budgets need only subnormal component groups when
 the actual coordinate images are subnormal. The proof retains every
@@ -7,6 +11,7 @@ successive coordinate kernel as a NORMAL subgroup of the ORIGINAL
 source. It never treats arbitrary subgroups of the ambient coordinates
 as subnormal, and never assumes independent coordinate factors. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.SubnormalCoordinateClassBound
@@ -17,7 +22,7 @@ theorem map_normal_isSubnormal_of_range {H V : Type*} [Group H] [Group V]
   have hs : (N.map f.rangeRestrict).IsSubnormal :=
     hN.isSubnormal.map f.rangeRestrict_surjective
   have ht := hs.trans' himage
-  simpa only [Subgroup.map_map] using ht
+  simpa only [Subgroup.map_map] using! ht
 
 theorem normal_subgroup_class_card_le_coordinate_bounds
     {H : Type*} [Group H] [Finite H] (n : ℕ)
@@ -31,7 +36,7 @@ theorem normal_subgroup_class_card_le_coordinate_bounds
   | zero =>
     letI : Subsingleton L := ⟨fun x y=>hinj (funext (fun i=>Fin.elim0 i))⟩
     have hh := Nat.card_le_card_of_surjective (@ConjClasses.mk L _) ConjClasses.mk_surjective
-    simpa only [Nat.card_unique,Fin.prod_univ_zero] using hh
+    simpa only [Nat.card_unique,Fin.prod_univ_zero] using! hh
   | succ n ih =>
     letI : L.Normal := hL
     let K : Subgroup H := L⊓(f 0).ker

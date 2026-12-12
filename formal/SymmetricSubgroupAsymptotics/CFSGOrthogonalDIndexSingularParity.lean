@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTriangleKernelDimension
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTriangleKernelDimension
+
+@[expose] public section
 
 /-! The intersection-parity identity for three genuine maximal totally
 singular subspaces. The proof computes the dimension and actual radical

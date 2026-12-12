@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOppositionSignedGroups
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalNegativeRootIntersection
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOppositionSignedGroups
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalNegativeRootIntersection
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+
+@[expose] public section
 
 /-! Literal relative opposition transports the SAME original opposed
 pair in both directions and the intrinsic negative axes onto the full
@@ -60,7 +64,7 @@ theorem original_positive_opposition_map (q : CFSG.PrimePower)
   have hh := congrArg (fun S : Subgroup
       (fixedRootGenerated (q.Extension 3) (definingFieldAutomorphism q 3))=>
         S.map (generatedToOriginal q)) (rootPart_opposition_map q false)
-  dsimp only at hh
+  dsimp -failIfUnchanged only at hh
   simp only [Bool.not_false,Bool.not_true] at hh
   rw [map_conjugate,rootPart_positive_original_image,rootPart_negative_original_image] at hh
   exact hh
@@ -72,7 +76,7 @@ theorem original_negative_opposition_map (q : CFSG.PrimePower)
   have hh := congrArg (fun S : Subgroup
       (fixedRootGenerated (q.Extension 3) (definingFieldAutomorphism q 3))=>
         S.map (generatedToOriginal q)) (rootPart_opposition_map q true)
-  dsimp only at hh
+  dsimp -failIfUnchanged only at hh
   simp only [Bool.not_false,Bool.not_true] at hh
   rw [map_conjugate,rootPart_negative_original_image,rootPart_positive_original_image] at hh
   exact hh
@@ -104,7 +108,7 @@ theorem original_negative_axis_opposition_map (q : CFSG.PrimePower)
   have hh := congrArg (fun S : Subgroup
       (fixedRootGenerated (q.Extension 3) (definingFieldAutomorphism q 3))=>
         S.map (generatedToOriginal q)) (negativeOrbitRootGenerated_opposition_map q a)
-  dsimp only at hh
+  dsimp -failIfUnchanged only at hh
   rw [map_conjugate] at hh
   exact hh
 

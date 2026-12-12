@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNormPlaneLift
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNormIsometryParameters
-import SymmetricSubgroupAsymptotics.CFSGTwistedDResidualDiagonal
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNormPlaneLift
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNormIsometryParameters
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDResidualDiagonal
+
+@[expose] public section
 
 /-! The residual norm-plane parameter homomorphism is actual, and
 every retained rotation is the SAME literal paired-torus root word.
 This binds the parameter index to the original relative-root image. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

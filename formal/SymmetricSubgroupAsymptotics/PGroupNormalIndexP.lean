@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCoverage
-import SymmetricSubgroupAsymptotics.PrimeRelativeCharacters
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCoverage
+public import SymmetricSubgroupAsymptotics.PrimeRelativeCharacters
+
+@[expose] public section
 
 /-! Original ambient-normal index-p steps and their invariant-character
 certificates. The p-group hypothesis makes a normal section of order p
@@ -7,6 +11,7 @@ central in the original quotient ambient group. Each such section is the
 kernel of a nonzero character invariant under all original conjugations.
 No monotonicity of subgroup generator rank is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

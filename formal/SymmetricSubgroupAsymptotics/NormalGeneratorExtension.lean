@@ -7,6 +7,7 @@ the intersection with any normal subgroup of the original group. No finite,
 split, cyclic, or centrality assumption is needed. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -43,19 +44,19 @@ theorem normal_generating_tuples_of_kernel_and_image
   have hxL (i : Fin a) : ι (x i) ∈ L := by
     have hh := Subgroup.subset_normalClosure
       (Set.mem_range_self (f := u) (i.castAdd b))
-    simpa only [u, Fin.addCases_left] using hh
+    simpa only [u, Fin.addCases_left] using! hh
   have hzL (i : Fin b) : z i ∈ L := by
     have hh := Subgroup.subset_normalClosure
       (Set.mem_range_self (f := u) (i.natAdd a))
-    simpa only [u, Fin.addCases_right] using hh
+    simpa only [u, Fin.addCases_right] using! hh
   have hLN : L ≤ N := by
     apply Subgroup.normalClosure_le_normal
     rintro _ ⟨i, rfl⟩
     refine Fin.addCases ?_ ?_ i
     · intro j
-      simpa only [u, Fin.addCases_left] using hxK j
+      simpa only [u, Fin.addCases_left] using! hxK j
     · intro j
-      simpa only [u, Fin.addCases_right] using hzN j
+      simpa only [u, Fin.addCases_right] using! hzN j
   have hKL : K ≤ L.comap ι := by
     letI : (L.comap ι).Normal := (inferInstance : L.Normal).comap ι
     rw [← hx]
@@ -76,7 +77,7 @@ theorem normal_generating_tuples_of_kernel_and_image
   have hk : (⟨n * l⁻¹, hker⟩ : f.ker) ∈ K :=
     N.mul_mem hn (N.inv_mem (hLN hl))
   have hd : n * l⁻¹ ∈ L := hKL hk
-  simpa only [inv_mul_cancel_right] using L.mul_mem hd hl
+  simpa only [inv_mul_cancel_right] using! L.mul_mem hd hl
 
 theorem quotientSocle_of_kernel_and_image
     {G Q : Type} [Group G] [Group Q]

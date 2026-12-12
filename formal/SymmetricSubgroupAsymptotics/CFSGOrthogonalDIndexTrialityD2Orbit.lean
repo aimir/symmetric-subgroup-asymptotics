@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2Coordinates
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularVectorOrbit
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveSpace
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2Coordinates
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularVectorOrbit
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveSpace
+
+@[expose] public section
 
 /-! Every literal maximal Q-singular residual D2 plane is taken by
 an ACTUAL original elementary word to one of the two standard directions.
 This is proved from the coordinate normalizer of a singular vector and
 the actual quadratic equation, not an identification with a named group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

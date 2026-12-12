@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootDisplacements
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootDisplacements
+
+@[expose] public section
 
 /-! A chosen original basis of an original root plane expresses the
 SAME original root displacement by a nonzero actual scalar. This is a
 basis-change calculation, not a replacement group or action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

@@ -5,6 +5,7 @@ scalar-rich action has cardinality at most the SAME subgroup index.
 The proof uses its punctured dual annihilator; arbitrary action elements
 need not be linear over the larger field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ScalarInvariantSubspaceCardIndex

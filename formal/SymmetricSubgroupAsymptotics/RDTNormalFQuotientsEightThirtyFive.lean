@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.GeneratedCarrierNormal8T35.QuotientProfiles
 has its retained excess-one normal-F packet. No quotient table or
 classification premise is imported. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped commutatorElement
 namespace SymmetricSubgroupAsymptotics.RDTNormalFQuotientsEightThirtyFive
@@ -32,7 +35,7 @@ theorem nonzero_state_top_bounds (i : Fin 28) (hi : i≠0)
     apply commutatorElement_eq_one_iff_mul_comm.mp
     have hm := Subgroup.commutator_mem_commutator (Subgroup.mem_top x) (Subgroup.mem_top y)
     change ⁅x,y⁆∈commutator (Source ⧸ (states i).kernel) at hm
-    simpa only [hb,Subgroup.mem_bot] using hm
+    simpa only [hb,Subgroup.mem_bot] using! hm
   have hc : commutatorLog (⊤ : Subgroup (Source ⧸ (states i).kernel))=(derivedLog i : ℝ) := by
     change Real.logb 2 (Nat.card (commutator (Source ⧸ (states i).kernel)) : ℝ)=_
     rw [source_quotient_derived_card,Nat.cast_pow]
@@ -54,9 +57,9 @@ theorem quotient_packet (N : Subgroup Source) [N.Normal]
     let F := N12.kernel.map e.toMonoidHom
     refine ⟨F,Subgroup.Normal.map inferInstance e.toMonoidHom e.surjective,?_,?_⟩
     · simpa only [F,NormalFEquivalenceTransport.commutatorLog_map,
-        NormalFEquivalenceTransport.centralLog_map] using
+        NormalFEquivalenceTransport.centralLog_map] using!
         RDTNormalFSelectedEightThirtyFive.retained_log_bounds.1
-    · simpa only [F,NormalFEquivalenceTransport.centralLog_map] using
+    · simpa only [F,NormalFEquivalenceTransport.centralLog_map] using!
         RDTNormalFSelectedEightThirtyFive.retained_log_bounds.2
   · obtain ⟨i,hi⟩ := complete N
     have hi0 : i≠0 := by

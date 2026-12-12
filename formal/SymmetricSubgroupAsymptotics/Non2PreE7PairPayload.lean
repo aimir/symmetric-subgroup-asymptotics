@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7PhysicalFrontier
-import SymmetricSubgroupAsymptotics.Non2OriginalFusionFaithfulCover
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7PhysicalFrontier
+public import SymmetricSubgroupAsymptotics.Non2OriginalFusionFaithfulCover
+
+@[expose] public section
 
 /-!
 # Universal pair payloads on the pre-E7 frontier
@@ -13,6 +17,7 @@ the original action or normal axis is made.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

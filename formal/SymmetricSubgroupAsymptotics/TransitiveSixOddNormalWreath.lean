@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.ActualThreeByTwoWreathCard
-import SymmetricSubgroupAsymptotics.NormalSubgroupOrbitIndex
-import SymmetricSubgroupAsymptotics.PermutationBinaryLargeSection
+module
+
+public import SymmetricSubgroupAsymptotics.ActualThreeByTwoWreathCard
+public import SymmetricSubgroupAsymptotics.NormalSubgroupOrbitIndex
+public import SymmetricSubgroupAsymptotics.PermutationBinaryLargeSection
+
+@[expose] public section
 
 /-! A nontrivial odd-order normal subgroup of an actual faithful
 transitive six-point group has two three-point orbits. Its ORIGINAL
 ambient group consequently embeds in the actual three-by-two wreath. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics
@@ -27,7 +32,7 @@ theorem transitiveSix_odd_normal_orbit_card
     Nat.card (MulAction.orbit N (0 : Fin 6)) = 3 := by
   have hp := normal_orbit_card_mul_classes N (0 : Fin 6)
   have hd : Nat.card (MulAction.orbit N (0 : Fin 6)) ∣ 6 := by
-    exact ⟨Nat.card (MulAction.orbitRel.Quotient N (Fin 6)),by simpa only [Nat.card_fin] using hp.symm⟩
+    exact ⟨Nat.card (MulAction.orbitRel.Quotient N (Fin 6)),by simpa only [Nat.card_fin] using! hp.symm⟩
   have hdiv : Nat.card (MulAction.orbit N (0 : Fin 6)) ∣ Nat.card N := by
     rw [Nat.card_coe_set_eq,← MulAction.index_stabilizer]
     exact (MulAction.stabilizer N (0 : Fin 6)).index_dvd_card

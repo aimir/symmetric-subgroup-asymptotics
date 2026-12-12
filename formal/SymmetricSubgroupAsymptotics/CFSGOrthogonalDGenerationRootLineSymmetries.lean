@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationRootLineTransport
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSignedRootConjugation
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationRootArrays
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationRootLineTransport
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSignedRootConjugation
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationRootArrays
+
+@[expose] public section
 
 /-! Parameter-sensitive paired-root symmetry. Reversing the paired
 entries negates the parameter; full root lines retain this sign exactly. -/

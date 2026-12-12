@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiCentralPermutationDegree
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsBounds
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiCentralPermutationDegree
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsBounds
+
+@[expose] public section
 
 /-! Numerical consequences of the actual central-root permutation bound.
 The extension exponent is at most log₂ of the actual least proper index.
 The final assembler still takes the separate outer-cardinality theorem;
 it does not assert that automorphism reconstruction is already complete. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSuzukiIndexNumerics
 open CFSGSuzukiFieldParameters CFSGSuzukiCentralPermutationDegree
@@ -20,7 +25,7 @@ theorem extensionDegree_le_logb_leastProperIndex (m ell : ℕ)
   have hr : (2 : ℝ)^(2*m+1)≤(ell : ℝ) := by exact_mod_cast hn
   have hl := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ)<2)
     (by positivity : (0 : ℝ)<(2 : ℝ)^(2*m+1)) hr
-  simpa only [Real.logb_pow,Real.logb_self_eq_one (by norm_num : (1 : ℝ)<2),mul_one] using hl
+  simpa only [Real.logb_pow,Real.logb_self_eq_one (by norm_num : (1 : ℝ)<2),mul_one] using! hl
 
 theorem simpleIndexBounds_of_outer_card (m : ℕ) (hm : 1≤m)
     [IsSimpleGroup (CFSG.Models.Suzuki m)]

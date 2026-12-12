@@ -11,6 +11,7 @@ The passage through the PreE7 index is an actual point conjugacy. There is
 no new degree-twelve classification, finite row data, or desired rank input. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Pointwise
 

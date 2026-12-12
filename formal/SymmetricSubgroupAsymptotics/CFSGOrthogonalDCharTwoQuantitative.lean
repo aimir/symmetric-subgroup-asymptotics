@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDCenterCardinality
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexCharTwo
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDProjectiveSimilitudes
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDCenterCardinality
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexCharTwo
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDProjectiveSimilitudes
+
+@[expose] public section
 
 /-! Actual characteristic-two sharpening needed for D4 triality
 bookkeeping. The SAME elementary centre is trivial, E equals the genuine
@@ -8,6 +12,7 @@ even component, and the natural similitude point image has order at most
 TWO times the SAME projective elementary group. No automorphism lifting,
 triality action, or permutation-degree hypothesis is added. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDCharTwoQuantitative

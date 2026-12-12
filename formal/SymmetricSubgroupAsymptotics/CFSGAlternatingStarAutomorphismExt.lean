@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGAlternatingStarReconstruction
-import Mathlib.GroupTheory.GroupAction.ConjAct
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingStarReconstruction
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+
+@[expose] public section
 
 /-! Equality of automorphisms from the actual oriented star generators. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

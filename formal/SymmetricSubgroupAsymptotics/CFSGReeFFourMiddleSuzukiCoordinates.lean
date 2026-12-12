@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFixedLaw
-import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentCharacteristicLayers
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFixedLaw
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentCharacteristicLayers
+
+@[expose] public section
 
 /-! An actual multiplicative coordinate equivalence from the literal
 middle fixed root group to the already-constructed Suzuki unipotent
@@ -7,6 +11,7 @@ group. Only the two original parameter charts and their proved laws are
 used. This makes no claim about a whole rank-one subgroup or its Bruhat
 presentation, and does not use ordinary F4 simplicity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSuzukiCoordinates

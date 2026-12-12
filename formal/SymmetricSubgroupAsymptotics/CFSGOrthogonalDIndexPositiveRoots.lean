@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexUnipotent
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveCentralizer
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticShears
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexUnipotent
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveCentralizer
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticShears
+
+@[expose] public section
 
 /-! Actual paired positive-root test elements in D-unipotent U, and
 the first intrinsic centre reduction. Every central U matrix is an
 upper shear with zero diagonal and skew paired coefficients, including
 characteristic two. No C diagonal-long root is inserted into D. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -17,7 +22,7 @@ open CFSGOrthogonalDIndexQuadraticForm CFSGOrthogonalDIndexRootLines CFSGMatrixS
 open CFSGOrthogonalDGenerationRootArrays CFSGOrthogonalDGenerationRootLineSymmetries
 variable (K : Type) [Field K]
 
-private theorem pair_upper_val (s : ℕ) (i j : Fin (s + 4)) (a : K) :
+theorem pair_upper_val (s : ℕ) (i j : Fin (s + 4)) (a : K) :
     (upper (Matrix.single i j a - Matrix.single j i a) : Mat K (s + 4)) = plusArray i j a := by
   ext x y
   cases x <;> cases y <;>

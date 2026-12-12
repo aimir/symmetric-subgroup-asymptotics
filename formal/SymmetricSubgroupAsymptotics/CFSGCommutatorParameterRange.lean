@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGRootParameterAutomorphism
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGRootParameterAutomorphism
+
+@[expose] public section
 
 /-! A coefficient-one commutator parametrization makes the third root
 image intrinsic to the first two. No finiteness or injectivity is needed:
@@ -34,7 +38,7 @@ theorem commutator_range_map
       _ = f (u a * v (Multiplicative.ofAdd 1) *
           (u a)⁻¹ * (v (Multiplicative.ofAdd 1))⁻¹) := by
         rw [map_mul, map_mul, map_mul, map_inv, map_inv, hb, hc]
-      _ = f (w a) := congrArg f (by simpa only [mul_one] using hcomm a.toAdd 1)
+      _ = f (w a) := congrArg f (by simpa only [mul_one, ofAdd_toAdd] using hcomm a.toAdd 1)
   · rintro y ⟨a, rfl⟩
     have hua : u a ∈ u.range.map f := by
       rw [hfu]
@@ -52,6 +56,6 @@ theorem commutator_range_map
       _ = u a * v (Multiplicative.ofAdd 1) *
           (u a)⁻¹ * (v (Multiplicative.ofAdd 1))⁻¹ := by
         rw [map_mul, map_mul, map_mul, map_inv, map_inv, hb, hc]
-      _ = w a := by simpa only [mul_one] using hcomm a.toAdd 1
+      _ = w a := by simpa only [mul_one, ofAdd_toAdd] using hcomm a.toAdd 1
 
 end SymmetricSubgroupAsymptotics.CFSGCommutatorParameterRange

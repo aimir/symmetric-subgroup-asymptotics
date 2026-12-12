@@ -8,6 +8,7 @@ of its actual affine tail quotient. This uses its actual kernel, whose
 cardinality is at most q, and the proved surjective homomorphism. The
 rank-one base follows from the same kernel argument at tail rank zero. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

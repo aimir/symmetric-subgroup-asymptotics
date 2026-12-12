@@ -7,6 +7,7 @@ group of their natural bilinear form. Fixed-free general-linear fusion
 therefore holds in the SAME original elementary group, including in
 characteristic two. No matrix-group recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -67,6 +68,6 @@ theorem isConj_of_fixedFree [Finite K] [CharP K 2] (r : ℕ) (hr : 0 < r)
       (e g) (e h) hfixed hconj
   have hh := e.symm.toMonoidHom.map_isConj hc
   change IsConj (e.symm (e g)) (e.symm (e h)) at hh
-  simpa only [e.symm_apply_apply] using hh
+  simpa only [e.symm_apply_apply] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticPolarEquivalence

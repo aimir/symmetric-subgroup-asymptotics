@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalCommonField
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalParameterFaithfulness
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalPairAlignment
-import SymmetricSubgroupAsymptotics.CFSGOuterCardinalityNormalizedLabels
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsBounds
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalCommonField
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalParameterFaithfulness
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalPairAlignment
+public import SymmetricSubgroupAsymptotics.CFSGOuterCardinalityNormalizedLabels
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsBounds
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Actual original triality outer automorphisms have order at most the
 literal cubic-field automorphism group. Both alignment steps are inner;

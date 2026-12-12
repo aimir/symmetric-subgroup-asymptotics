@@ -7,6 +7,9 @@ The invariant section is a trivial quotient of its actual preimage in the
 natural module. Thus the nonelementary quarter bound applies without
 asserting that the section itself embeds in the natural module. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 
@@ -101,7 +104,7 @@ theorem large_eight_section_center_card_le_four
     Nat.card (Subgroup.center (U ⧸ N)) =
         Nat.card (F.sectionRepresentation N).invariants := hc.symm
     _ = 2 ^ Module.finrank (ZMod 2) (F.sectionRepresentation N).invariants := by
-      simpa only [Nat.card_zmod] using
+      simpa only [Nat.card_zmod] using!
         (Module.natCard_eq_pow_finrank (K := ZMod 2)
           (V := (F.sectionRepresentation N).invariants))
     _ ≤ 2 ^ 2 := Nat.pow_le_pow_right (by decide : 0 < (2 : ℕ)) (by omega)

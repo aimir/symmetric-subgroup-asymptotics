@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentRoots
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCoordinateShortRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentRoots
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCoordinateShortRoots
+
+@[expose] public section
 
 /-! Every actual positive GL short-root word lies in the same U. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent
 open CFSGSymplecticSerreMatrices

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoA2ReflectionCube
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldWeylCartan
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalColumns
-import SymmetricSubgroupAsymptotics.CFSGLinearA2ReflectionCube
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoA2ReflectionCube
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldWeylCartan
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalColumns
+public import SymmetricSubgroupAsymptotics.CFSGLinearA2ReflectionCube
+
+@[expose] public section
 
 /-! The actual adjacent Geck Weyl words satisfy the A2 braid cube in
 characteristic two. Every root and Cartan column is proved directly. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -44,18 +49,18 @@ theorem cartan_cube (K : Type*) [CommRing K] (i j : Fin r)
   have hqx : q x=x-a • u := weyl_cartan_general A hs hp b s K i k
   have htx : t x=x-c • v := weyl_cartan_general A hs hp b s K j k
   have hqu' : q u=u-(2:K) • u := by
-    simpa only [RootPairing.Base.cartanMatrix_apply_same,habs2,Int.cast_ofNat] using
+    simpa only [RootPairing.Base.cartanMatrix_apply_same,habs2,Int.cast_ofNat] using!
       weyl_cartan_general A hs hp b s K i (s i)
   have hqu : q u= -u := by rw [hqu'];module
   have htv' : t v=v-(2:K) • v := by
-    simpa only [RootPairing.Base.cartanMatrix_apply_same,habs2,Int.cast_ofNat] using
+    simpa only [RootPairing.Base.cartanMatrix_apply_same,habs2,Int.cast_ofNat] using!
       weyl_cartan_general A hs hp b s K j (s j)
   have htv : t v= -v := by rw [htv'];module
   have hqv : q v=v-u := by
-    simpa only [hcij,habs1,Int.cast_one,one_smul] using
+    simpa only [hcij,habs1,Int.cast_one,one_smul] using!
       weyl_cartan_general A hs hp b s K i (s j)
   have htu : t u=u-v := by
-    simpa only [hcji,habs1,Int.cast_one,one_smul] using
+    simpa only [hcji,habs1,Int.cast_one,one_smul] using!
       weyl_cartan_general A hs hp b s K j (s i)
   have hh := CFSGLinearA2ReflectionCube.cube q t x u v a c hqx hqu hqv htx htu htv
   have he : Matrix.toLinAlgEquiv'

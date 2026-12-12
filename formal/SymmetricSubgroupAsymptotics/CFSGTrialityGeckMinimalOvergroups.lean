@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckIntermediateOvergroup
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSimpleOrbitFlags
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckIntermediateOvergroup
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSimpleOrbitFlags
+
+@[expose] public section
 
 /-! The two actual triality rank-one overgroups are exactly the minimal
 strict overgroups of the intrinsic upper normalizer, in every actual group
 J<=L<=fixedRaw. Integral flags rule out the other simple Weyl representative;
 actual overgroup extraction proves minimality without a BN-pair premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -50,7 +55,7 @@ theorem simpleParabolic_le_intermediate (K : Type) [Field K] (sigma : K≃+*K)
   apply (Subgroup.closure_le _).mpr
   apply Set.singleton_subset_iff.mpr
   apply hJL
-  simpa only [word_eq_canonicalWord,← orbitWord_eq_expand] using
+  simpa only [word_eq_canonicalWord,← orbitWord_eq_expand] using!
     relativeWord_mem_generated K sigma [a]
 
 theorem simpleParabolic_minimal (K : Type) [Field K] [Finite K] (sigma : K≃+*K)

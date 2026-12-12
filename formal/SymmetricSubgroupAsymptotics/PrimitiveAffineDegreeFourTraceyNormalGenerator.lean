@@ -104,8 +104,17 @@ private theorem degreeFourTraceyLiteralInduced_uniform_half
         block P hTraceyPerm i)
       (Nat.card block.Points / 2) := by
   simpa only [degreeFourTraceyLiteralInducedRepresentation,
-    degreeFourTraceyLiteralLocalRepresentation] using
+    degreeFourTraceyLiteralLocalRepresentation] using!
     degreeFourCoreInduced_uniform_half block P hTraceyPerm hr hs hD i
+
+private theorem uniformGeneratorBound_mono
+    {k G V : Type} [Field k] [Group G]
+    [AddCommGroup V] [Module k V]
+    {rho : Representation k G V} {n H : ℕ}
+    (h : UniformSubrepresentationGeneratorBound rho n) (hnH : n ≤ H) :
+    UniformSubrepresentationGeneratorBound rho H := by
+  intro M
+  exact representationGeneratedBy_mono M.toRepresentation hnH (h M)
 
 /- Every translation-carried retained normal subgroup, and hence the
 translation-selected socle part, inherits the sharp slot budget. -/
@@ -149,18 +158,14 @@ theorem degreeFourTranslationCarried_normalGen_le_sharp
       hinduced.of_injective f
         (degreeFourTraceyLiteralIntertwiner_injective
           block P hTraceyPerm i0)
-    have hMhalf : RepresentationGeneratedBy M.toRepresentation
-        (Nat.card block.Points / 2) :=
-      htransport M
-    have hM := representationGeneratedBy_mono M.toRepresentation
-      (degreeFour_half_le_socleSlots (Nat.card block.Points) hs)
-      hMhalf
+    have hM := uniformGeneratorBound_mono htransport
+      (degreeFour_half_le_socleSlots (Nat.card block.Points) hs) M
     simpa only [ActualWreathAffineCapacity.ambientRepresentation,
       initialState, localTranslationChart, elementaryChart,
       ActualWreathAffineCapacity.E,
       PermutationalWreathProduct.Compression.kernelElementaryChart,
       M, M0, sigma, degreeFourTraceyLiteralAmbientRepresentation,
-      DegreeFourTraceyTranslationModule] using hM
+      DegreeFourTraceyTranslationModule] using! hM
   rw [← degreeFiveTranslationPreimage_map_eq block P N H hH]
   exact (MarkedC4.normalGen_map_le (QuotientGroup.mk' N.1)
     (QuotientGroup.mk'_surjective N.1) L).trans hLgen

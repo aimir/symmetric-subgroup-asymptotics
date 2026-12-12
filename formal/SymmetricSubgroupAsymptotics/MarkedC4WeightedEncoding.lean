@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.MarkedC4GenerationExtension
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4GenerationExtension
+
+@[expose] public section
 
 /-!
 # Weighted finite encodings for the marked `C4` moment
@@ -11,6 +15,7 @@ together before summing over encoded objects.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -36,7 +41,7 @@ theorem sum_le_uniformFiber_mul_sum
       intro b hb
       apply Finset.sum_le_sum
       intro a ha
-      simpa [a.2] using hpoint a.1
+      simpa [a.2] using! hpoint a.1
     _ = ∑ b, (Fintype.card {a : A // code a = b} : ℝ) *
           (C * targetWeight b) := by
       apply Finset.sum_congr rfl

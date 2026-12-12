@@ -6,6 +6,7 @@ conjugator pay the ordinary rank of ONE local factor above the original
 normal quotient. The normalizer condition is proved inside the SAME
 normal subgroup. No normal-generation-to-ordinary shortcut is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.TwoCoordinateAxisOrdinaryGenerators

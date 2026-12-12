@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryTwistedQuartetLoewyAugmentations
 top span the ENTIRE middle layer. Only its two-coordinate nonzero top
 is considered in the finite spanning fact. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 namespace SymmetricSubgroupAsymptotics.BinaryTwistedQuartetAugmentationMiddle
 open BinaryTwistedQuartetPolynomial (Bit Plane cubic)
 open BinaryTwistedQuartetLoewyCoordinates

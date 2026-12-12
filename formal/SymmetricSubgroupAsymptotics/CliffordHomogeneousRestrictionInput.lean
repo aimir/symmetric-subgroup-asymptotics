@@ -30,6 +30,7 @@ and nontriviality of every displayed coordinate from their actual action.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -219,12 +220,12 @@ theorem quotientNormalSubrepresentation_ne_bot
       hcoordKer k).2 hm
   rw [hbot] at hkW
   have hzero : (C.kernelCoordinates q secRep k).toAdd = 0 := by
-    simpa using hkW
+    simpa using! hkW
   have hcoordOne : C.kernelCoordinates q secRep k = 1 := by
-    simpa using congrArg Multiplicative.ofAdd hzero
+    simpa using! congrArg Multiplicative.ofAdd hzero
   have hkone : k = 1 := by
     apply C.equiv.symm.injective
-    simpa only [map_one] using hcoordOne
+    simpa only [map_one] using! hcoordOne
   exact congrArg Subtype.val hkone
 
 /-- The constituent belonging to a nontrivial normal subgroup carried by
@@ -343,7 +344,7 @@ theorem constituentLinearKernelRepresentation_eq_one_of_commutator_eq_bot
   have hgcore : g ∈ corePreimage S phi := by
     change QuotientGroup.mk' (elementaryKernel S phi) g ∈
       linearBlockKernel S phi
-    simpa only [hg] using k.2
+    simpa only [hg] using! k.2
   have hgretained : QuotientGroup.mk' N g ∈ retainedCoreImage S phi N :=
     ⟨g, hgcore, rfl⟩
   let m : q.ker := quotientChart.equiv (Multiplicative.ofAdd v.1)
@@ -472,7 +473,7 @@ theorem Input.commutator_eq_of_minimalNormal_le_retainedElementary
     rintro y ⟨k, rfl⟩
     have hk : k = 1 := by
       apply Subtype.ext
-      exact Subgroup.mem_bot.mp (by simpa only [hKbot] using k.2)
+      exact Subgroup.mem_bot.mp (by simpa only [hKbot] using! k.2)
     subst k
     simp
 
@@ -494,7 +495,7 @@ theorem Input.inf_corePreimage_eq_inf_elementaryKernel
     apply hretained
     have hle := (Subgroup.map_eq_bot_iff
       (H := elementaryKernel S phi) (f := QuotientGroup.mk' N)).mp hbot
-    simpa only [QuotientGroup.ker_mk'] using hle
+    simpa only [QuotientGroup.ker_mk'] using! hle
   let M := retainedElementaryImage S phi N
   let W := retainedNormalConstituent S phi C N M
   have hW : W ≠ ⊥ := retainedNormalConstituent_ne_bot
@@ -518,7 +519,7 @@ theorem Input.inf_corePreimage_eq_inf_elementaryKernel
       exact (QuotientGroup.eq_one_iff _).mpr (Subgroup.mem_sup_right hbN)
     have hk : k = 1 := hfaithful (by
       have hrep := congrArg W.toRepresentation htop
-      simpa only [map_one] using hrep)
+      simpa only [map_one] using! hrep)
     exact (QuotientGroup.eq_one_iff _).mp
       (congrArg Subtype.val hk)
   · exact inf_le_inf le_rfl (by
@@ -557,7 +558,7 @@ theorem Input.minimalNormal_le_retainedCore_iff_le_retainedElementary
       apply hretained
       have hle := (Subgroup.map_eq_bot_iff
         (H := elementaryKernel S phi) (f := QuotientGroup.mk' N)).mp hbot
-      simpa only [QuotientGroup.ker_mk'] using hle
+      simpa only [QuotientGroup.ker_mk'] using! hle
     have hEL : ¬ elementaryKernel S phi ≤ L := by
       intro hle
       have hEbarM : retainedElementaryImage S phi N ≤ M := by
@@ -577,7 +578,7 @@ theorem Input.minimalNormal_le_retainedCore_iff_le_retainedElementary
     obtain ⟨b, hbcore, hbm⟩ := hMD hm
     have hbL : b ∈ L := by
       change QuotientGroup.mk' N b ∈ M
-      simpa only [hbm] using hm
+      simpa only [hbm] using! hm
     have hbInf : b ∈ L ⊓ corePreimage S phi := ⟨hbL, hbcore⟩
     rw [hInf] at hbInf
     have hmE : m ∈ retainedElementaryImage S phi N :=
@@ -628,7 +629,7 @@ theorem Input.commutator_eq_bot_of_minimalNormal_not_le_retainedElementary
       apply hretained
       have hle := (Subgroup.map_eq_bot_iff
         (H := elementaryKernel S phi) (f := QuotientGroup.mk' N)).mp hbot
-      simpa only [QuotientGroup.ker_mk'] using hle
+      simpa only [QuotientGroup.ker_mk'] using! hle
     have hEL : ¬ elementaryKernel S phi ≤ L := by
       intro hle
       have hEbarM : retainedElementaryImage S phi N ≤ M := by
@@ -658,7 +659,7 @@ theorem Input.commutator_eq_bot_of_minimalNormal_not_le_retainedElementary
     obtain ⟨b, hbcore, hbm⟩ := hMD hm
     have hbL : b ∈ L := by
       change QuotientGroup.mk' N b ∈ M
-      simpa only [hbm] using hm
+      simpa only [hbm] using! hm
     have hbInf : b ∈ L ⊓ corePreimage S phi := ⟨hbL, hbcore⟩
     rw [hInf] at hbInf
     have hmE : m ∈ retainedElementaryImage S phi N := by

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSesquilinearKernelRigidity
-import Mathlib.LinearAlgebra.Basis.Defs
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSesquilinearKernelRigidity
+public import Mathlib.LinearAlgebra.Basis.Defs
+
+@[expose] public section
 
 /-! A semilinear equivalence preserving all zero-pairing tests of a
 nondegenerate sesquilinear duality has a single nonzero multiplier.
@@ -7,6 +11,7 @@ Its field automorphism commutes with the duality's field automorphism;
 this compatibility is proved, rather than assumed. Signed Hermitian
 forms are included without choosing a skew-Hermitian normalization. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSesquilinearSimilitudeRigidity
@@ -74,7 +79,7 @@ theorem exists_multiplier_and_field_commute (sigma tau : K ≃+* K)
   · intro v w
     have hh := congrArg (fun f : Module.Dual K (I → K) => tau (f w)) (hform v)
     change tau (tau.symm (D (e v) (e w))) = tau (c * D v w) at hh
-    simpa only [tau.apply_symm_apply, map_mul] using hh
+    simpa only [tau.apply_symm_apply, map_mul] using! hh
   · intro a
     have hh := congrArg (fun s : K ≃+* K => tau (s a)) hfield
     change tau (sigma a) = tau (tau.symm (sigma (tau a))) at hh

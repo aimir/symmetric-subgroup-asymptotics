@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.ActualLocalChiefSteps
+module
+
+public import SymmetricSubgroupAsymptotics.ActualLocalChiefSteps
+
+@[expose] public section
 
 /-! The actual local-chief recurrence. Every local factor and every
 ambient intersection is constructed from the original evaluation. The

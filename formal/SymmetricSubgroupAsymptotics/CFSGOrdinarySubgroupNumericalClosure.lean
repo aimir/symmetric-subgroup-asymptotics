@@ -9,6 +9,9 @@ bounded nilpotent family. The soluble cover is constructed unconditionally.
 The relative tuple price uses the fixed rate 1/32 and is paid by the loss
 in the smaller physical degree's quadratic term. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -131,7 +134,7 @@ theorem convolution_term_le (C K n : ℕ) (hn : 2 ≤ n) (A D : ℝ) (hA : 0 ≤
   have herr := small_degree_log_error_le A D hA n (n - m.val) (Nat.sub_le _ _) hD
   have hs : 1 ≤ Real.sqrt (n : ℝ) := by
     have h := Real.sqrt_le_sqrt (show (1 : ℝ) ≤ n by exact_mod_cast (by omega : 1 ≤ n))
-    simpa using h
+    simpa using! h
   have hlinear : (3 : ℝ) * n ≤ 3 * n * Real.sqrt n := by
     exact le_mul_of_one_le_right (by positivity) hs
   have ht : (((2 ^ (2 * n)) ^
@@ -182,7 +185,7 @@ theorem convolution_le (C K n : ℕ) (hn : 2 ≤ n) (A D : ℝ) (hA : 0 ≤ A)
     exact_mod_cast Nat.succ_le_of_lt n.lt_two_pow_self
   have hs : 1 ≤ Real.sqrt (n : ℝ) := by
     have h := Real.sqrt_le_sqrt (show (1 : ℝ) ≤ n by exact_mod_cast (by omega : 1 ≤ n))
-    simpa using h
+    simpa using! h
   have hlinear : (n : ℝ) ≤ n * Real.sqrt n :=
     le_mul_of_one_le_right (Nat.cast_nonneg n) hs
   rw [Nat.cast_sum]

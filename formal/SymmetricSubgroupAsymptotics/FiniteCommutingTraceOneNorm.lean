@@ -9,6 +9,7 @@ the trace-one element and the selfadjoint unit. The ambient ring may be
 noncommutative. The constructed norm root retains every common
 centralizer, so it can be used for actual intertwining operators. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped IsMulCommutative
@@ -28,10 +29,10 @@ theorem exists_unit_norm_commuting (u : E) (hu : u+star u=1)
     intro x hx y hy
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx hy
     rcases hx with rfl|rfl <;> rcases hy with rfl|rfl
-    · rfl
-    · exact hcomm.eq
-    · exact hcomm.eq.symm
-    · rfl)
+    · exact fun _ => Commute.refl _
+    · exact fun _ => hcomm
+    · exact fun _ => hcomm.symm
+    · exact fun _ => Commute.refl _)
   letI : CommRing C := inferInstance
   have hstable (x:E) (hx:x∈C) : star x∈C := by
     induction hx using Subring.closure_induction with
@@ -62,7 +63,7 @@ theorem exists_unit_norm_commuting (u : E) (hu : u+star u=1)
     have hh := congrArg (fun z:C => (↑(s⁻¹):E)*(z:E)) he
     apply Subtype.ext
     change (↑(s⁻¹):E)*((s:E)*(x:E))=(↑(s⁻¹):E)*((s:E)*(y:E)) at hh
-    simpa only [←mul_assoc, Units.inv_mul, one_mul] using hh
+    simpa only [←mul_assoc, Units.inv_mul, one_mul] using! hh
   have hunit : IsUnit sC :=
     IsUnit.isUnit_iff_mulLeft_bijective.mpr (Finite.injective_iff_bijective.mp hinj)
   obtain ⟨sUnit,hsUnit⟩ := hunit

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixPowerHom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixPowerHom
+
+@[expose] public section
 
 /-! A checked integer Smith certificate with a single nontrivial diagonal
 factor bounds the index of the literal monomial image over any finite field.
 Only a right inverse for the change of variables is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGCartanPowerIndex
@@ -33,7 +38,7 @@ theorem kernel_coordinate (x : (powerHom A : (I → G) →* (I → G)).ker) (j :
   have h : powerHom (Matrix.diagonal (fun j => if j = i then (d : ℤ) else 1))
       (powerHom S.rightInv x.val) = 1 := by
     rw [← S.diagonalization, powerHom_mul, powerHom_mul, hrv, hx, map_one]
-  simpa only [powerHom_diagonal, Pi.one_apply] using congrFun h j
+  simpa only [powerHom_diagonal, Pi.one_apply] using! congrFun h j
 
 variable (K : Type*) [Field K]
 
@@ -41,7 +46,7 @@ variable (K : Type*) [Field K]
 the remaining coordinate is a literal root of unity. -/
 def kernelRoot (x : (powerHom A : (I → Kˣ) →* (I → Kˣ)).ker) : rootsOfUnity d K :=
   ⟨powerHom S.rightInv x.val i, (mem_rootsOfUnity d _).mpr (by
-    simpa only [ite_true, zpow_natCast] using kernel_coordinate S x i)⟩
+    simpa only [ite_true, zpow_natCast] using! kernel_coordinate S x i)⟩
 
 theorem kernelRoot_injective : Function.Injective (kernelRoot S K) := by
   intro x y hxy
@@ -71,7 +76,6 @@ theorem range_index_le [Finite K] [NeZero d] :
   calc
     Nat.card (powerHom A : (I → Kˣ) →* (I → Kˣ)).ker ≤ Nat.card (rootsOfUnity d K) :=
       Nat.card_le_card_of_injective (kernelRoot S K) (kernelRoot_injective S K)
-    _ = Fintype.card (rootsOfUnity d K) := Nat.card_eq_fintype_card
     _ ≤ d := card_rootsOfUnity (R := K) (k := d)
 
 end SymmetricSubgroupAsymptotics.CFSGCartanPowerIndex

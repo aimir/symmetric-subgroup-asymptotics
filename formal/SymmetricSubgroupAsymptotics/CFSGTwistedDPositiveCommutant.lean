@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGPairedSquareZeroCommutant
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeSignedGroups
-import SymmetricSubgroupAsymptotics.CFSGTwistedAQuadraticTrace
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDTerminalRootCommutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPairedSquareZeroCommutant
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeSignedGroups
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAQuadraticTrace
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDTerminalRootCommutation
+
+@[expose] public section
 
 /-! Commuting with the actual relative positive subgroup forces
 commutation with every ambient positive simple-root direction. The
 quadratic term of the paired terminal word is separated first, so
 the argument remains valid in characteristic two and at q=2. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDPositiveCommutant
@@ -28,8 +33,8 @@ theorem terminal_directions (n : ℕ) (q : CFSG.PrimePower)
   apply CFSGPairedSquareZeroCommutant.commute_of_paired_words
     (positive (q.Extension 2) (n + 2) (pen n))
     (positive (q.Extension 2) (n + 2) (last n)) A
-    (by simpa only [pow_two] using positive_sq_zero (q.Extension 2) (n + 2) (pen n))
-    (by simpa only [pow_two] using positive_sq_zero (q.Extension 2) (n + 2) (last n))
+    (by simpa only [pow_two] using! positive_sq_zero (q.Extension 2) (n + 2) (pen n))
+    (by simpa only [pow_two] using! positive_sq_zero (q.Extension 2) (n + 2) (last n))
     (CFSGOrthogonalDTerminalRootCommutation.rootMatrix_commute (q.Extension 2) n false false).eq
     (definingFieldAutomorphism q 2) θ hθ
     (CFSGPairedSquareZeroCommutant.trace_pair_exists _ θ hθ)
@@ -46,9 +51,9 @@ theorem positive_directions (n : ℕ) (q : CFSG.PrimePower)
     hA _ (Subgroup.subset_closure (Or.inr ⟨a, rfl⟩)))
   intro i
   by_cases hil : i = last n
-  · simpa only [hil] using hp.2
+  · simpa only [hil] using! hp.2
   by_cases hip : i = pen n
-  · simpa only [hip] using hp.1
+  · simpa only [hip] using! hp.1
   have hiv : i.val < n := by
     have hb := i.isLt
     have hl : i.val ≠ n + 1 := fun h => hil (Fin.ext h)

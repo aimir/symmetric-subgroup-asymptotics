@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationForkTorus
-import SymmetricSubgroupAsymptotics.CFSGSerreForkDiagram
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationForkTorus
+public import SymmetricSubgroupAsymptotics.CFSGSerreForkDiagram
+
+@[expose] public section
 
 /-! The pinned D-fork diagram acts on the literal natural matrices by
 interchanging the final positive/negative coordinate pair. This is a
 matrix identity, not a recognition of a twisted fixed or derived group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalFork
@@ -76,12 +81,12 @@ theorem positive_all (s : ℕ) (i : Fin (s + 2)) :
     intro h
     apply hil
     apply Fin.ext
-    simpa [last] using h
+    simpa [last] using! h
   have hipval : i.val ≠ s := by
     intro h
     apply hip
     apply Fin.ext
-    simpa [pen] using h
+    simpa [pen] using! h
   have hi : i.val + 1 < s + 2 := by have hb := i.isLt; omega
   let j : Fin (s + 2) := ⟨i.val + 1, hi⟩
   have hjl : j ≠ last s := by

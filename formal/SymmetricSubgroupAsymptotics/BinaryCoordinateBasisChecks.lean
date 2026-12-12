@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.BinaryBitmaskCoordinates
 only basis vectors. No quantification over all binary vectors is needed. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

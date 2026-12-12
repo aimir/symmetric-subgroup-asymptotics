@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.FusionKernelAssembly
-import SymmetricSubgroupAsymptotics.FusionOrbitDeletion
-import SymmetricSubgroupAsymptotics.FusionContinuationRow
+module
+
+public import SymmetricSubgroupAsymptotics.FusionKernelAssembly
+public import SymmetricSubgroupAsymptotics.FusionOrbitDeletion
+public import SymmetricSubgroupAsymptotics.FusionContinuationRow
+
+@[expose] public section
 
 /-!
 # Canonical physical finite menus
@@ -134,8 +138,14 @@ theorem fusionPhysicalUnion_recurrence
         fusionColdKernel (n-2*h i) (h i) (D i N) (fusionPhysicalMenuDivisor h U i) (16*e i N) *
           ((subgroupCount (n-2*h i) : ℝ)/exactBenchmark (n-2*h i))) := by
     rw [fusionCanonicalFamily_card]
+    have hfin : Fintype.ofFinite (Subgroup (Equiv.Perm (Fin (n-2*h i)))) =
+        (inferInstance : Fintype (Subgroup (Equiv.Perm (Fin (n-2*h i))))) :=
+      Subsingleton.elim _ _
+    have haxes : Fintype.ofFinite (Subgroup (U i)) =
+        (inferInstance : Fintype (Subgroup (U i))) := Subsingleton.elim _ _
     have hx := fusionPhysical_kernel_bound (U i) (n-2*h i) (P i) (hP i)
-      (v i) (D i) (e i) (Φ i) (hD i) (he i) (hΦ i) (henvelope i) (hmoment i)
+      (v i) (D i) (e i) (Φ i) (hD i) (he i) (hΦ i) (henvelope i) (by rw [hfin]; exact hmoment i)
+    rw [haxes] at hx
     simpa only [Nat.sub_add_cancel (hn i),fusionPhysicalMenuDivisor] using hx
   calc
     _ ≤ (∑ i, (Nat.card (FusionCanonicalFamily (U i) (hn i) (P i)) : ℝ))/

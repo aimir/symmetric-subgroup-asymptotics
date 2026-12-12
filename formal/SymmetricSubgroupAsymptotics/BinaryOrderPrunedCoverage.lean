@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryTargetOrderFusion
-import SymmetricSubgroupAsymptotics.BinarySylowCoverage
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryTargetOrderFusion
+public import SymmetricSubgroupAsymptotics.BinarySylowCoverage
+
+@[expose] public section
 
 /-! Order bounds accept entire downward classes of original actions.
 
@@ -11,6 +15,7 @@ Neither result asserts coverage of the remaining high-order records.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 
@@ -23,7 +28,7 @@ def certificateOfQuotientCard {w a : ℕ}
     (hcard : Nat.card (U ⧸ N) ≤ 2^a) (hgap : 2*a < w) :
     BinaryTargetOrderCertificate U N := by
   have hlog : Nat.log 2 (Nat.card (U ⧸ N)) ≤ a := by
-    simpa only [Nat.log_pow (by decide : 1 < 2)] using
+    simpa only [Nat.log_pow (by decide : 1 < 2)] using!
       (Nat.log_mono_right (b := 2) hcard)
   exact ⟨(Nat.mul_le_mul_left 2 hlog).trans_lt hgap⟩
 
@@ -145,7 +150,7 @@ theorem normal_registry_complete_above_index
     rcases hN.2 with hsmall | hregistered
     · apply Or.inl
       have hle : N ≤ (Subgroup.zpowers z).comap (QuotientGroup.mk' N) := by
-        simpa only [QuotientGroup.ker_mk'] using
+        simpa only [QuotientGroup.ker_mk'] using!
           (Subgroup.ker_le_comap (QuotientGroup.mk' N) (Subgroup.zpowers z))
       exact (Subgroup.index_antitone hle).trans hsmall
     · exact hchildren N hregistered hnormalN z hzc hzp

@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGTwoDimensionalCompanion
-import Mathlib.LinearAlgebra.BilinearForm.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwoDimensionalCompanion
+public import Mathlib.LinearAlgebra.BilinearForm.Basic
+
+@[expose] public section
 
 /-! Dimension and bilinear singularity of the span of a literal pair. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSingularPairSpan
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexR11LowerCount
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexDisjointCommonNeighbors
-import SymmetricSubgroupAsymptotics.CFSGTwoPlaneIntersectionPartition
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexR11LowerCount
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexDisjointCommonNeighbors
+public import SymmetricSubgroupAsymptotics.CFSGTwoPlaneIntersectionPartition
+
+@[expose] public section
 
 /-! For the actual original quadratic D plane geometry in rank>=5,
 the R11 relation is recognized by nonadjacency and the proved common-
 neighbour count. Rank four remains outside this theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexR11Recognition
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDIndexBundledQuadratic

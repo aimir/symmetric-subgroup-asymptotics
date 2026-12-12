@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.RepresentationElementHead
-import SymmetricSubgroupAsymptotics.PGroupSemiregularElement
-import Mathlib.LinearAlgebra.Dimension.Constructions
+module
+
+public import SymmetricSubgroupAsymptotics.RepresentationElementHead
+public import SymmetricSubgroupAsymptotics.PGroupSemiregularElement
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+
+@[expose] public section
 
 /-!
 # Heads of actual permutation subrepresentations

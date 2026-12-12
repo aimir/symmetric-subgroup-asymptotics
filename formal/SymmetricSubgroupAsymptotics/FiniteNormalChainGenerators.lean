@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.NormalGeneratorQuotientSocles
-import Mathlib.Algebra.Group.Subgroup.Finite
-import Mathlib.Data.Finset.Max
+module
+
+public import SymmetricSubgroupAsymptotics.NormalGeneratorQuotientSocles
+public import Mathlib.Algebra.Group.Subgroup.Finite
+public import Mathlib.Data.Finset.Max
+
+@[expose] public section
 
 /-!
 # Every normal subgroup in a finite normal chain is normally cyclic
@@ -12,6 +16,7 @@ bound to a uniform bound for all original normal subgroups.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

@@ -10,6 +10,7 @@ embed that quotient in `S2`, a contradiction.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -42,7 +43,7 @@ theorem degreeFourZeroCore_twoBlocks_impossible
     have hcard : Nat.card (LocalQuotient block P) =
         Nat.card (P.complement (origin block)) :=
       Nat.card_congr (degreeFiveLocalComplementEquiv block P).symm.toEquiv
-    simpa only [hcard] using degreeFour_complement_card_eq_three_or_six block P hr
+    simpa only [hcard] using! degreeFour_complement_card_eq_three_or_six block P hr
   have hlow : Nat.card (LocalQuotient block P) ≤
       Nat.card (DegreeFourComplementQuotient block P) :=
     Nat.card_le_card_of_surjective _ hcoord

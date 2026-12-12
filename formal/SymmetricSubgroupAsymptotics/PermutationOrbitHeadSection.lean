@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.PermutationBinaryOrbitSection
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationBinaryOrbitSection
+
+@[expose] public section
 
 /-!
 # Orbit filtration from arbitrary local head bounds
@@ -11,6 +15,7 @@ gives the same weighted bound for every trivial quotient.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 attribute [local instance] Fintype.ofFinite

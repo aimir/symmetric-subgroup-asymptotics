@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.IrreducibleAbelianSemidirectNormalGenerators
 translation contains an irreducible abelian semidirect product. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -25,7 +26,7 @@ theorem mem_of_complement_and_translation (hirr : Irreducible phi)
     change (inl (phi r w) : V ⋊[phi] R) ∈ K
     rw [inl_aut]
     exact K.mul_mem (K.mul_mem (hcomplement r) hw)
-      (by simpa only [map_inv] using K.inv_mem (hcomplement r))
+      (by simpa only [map_inv] using! K.inv_mem (hcomplement r))
   have hne : S ≠ ⊥ := by
     intro hb
     exact hv (Subgroup.mem_bot.mp (hb ▸ (show v ∈ S from htranslation)))

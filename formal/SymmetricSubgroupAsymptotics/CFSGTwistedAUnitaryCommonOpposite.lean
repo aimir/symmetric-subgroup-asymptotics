@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeadCommonOpposite
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarStandardPlane
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryIsotropicPointCoverage
-import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalGallery
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeadCommonOpposite
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarStandardPlane
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryIsotropicPointCoverage
+public import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalGallery
+
+@[expose] public section
 
 /-! Any two actual singular planes with a common point in natural
 dimensions4/5 have a literal common opposite. The shared point is
 normalized by an original root word, the checked head-case witness is
 used, and the SAME inverse natural matrix transports it back. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -35,7 +40,7 @@ theorem unitary_maximal_plane_finrank_two (q : CFSG.PrimePower) (s : ℕ) (hs : 
   obtain ⟨g, hg⟩ := exists_normalize_maximal_to_starPlane q s hs R hR
   have hh := congrArg (fun S : Submodule (q.Extension 2) (Fin (s + 4) → q.Extension 2) =>
     Module.finrank (q.Extension 2) S) hg
-  simpa only [unitarySubspaceImage_finrank, starPlane_finrank] using hh
+  simpa only [unitarySubspaceImage_finrank, starPlane_finrank] using! hh
 
 theorem exists_unitary_planes_common_opposite_of_shared_vector (q : CFSG.PrimePower)
     (s : ℕ) (hs : s ≤ 1)
@@ -58,7 +63,7 @@ theorem exists_unitary_planes_common_opposite_of_shared_vector (q : CFSG.PrimePo
     have hm : a • Pi.single (0 : Fin (s + 4)) 1 ∈ unitarySubspaceImage q (s + 3) g U :=
       ⟨x, hxU, haxis⟩
     have hh := (unitarySubspaceImage q (s + 3) g U).smul_mem a⁻¹ hm
-    simpa only [smul_smul, inv_mul_cancel₀ ha, one_smul] using hh
+    simpa only [smul_smul, inv_mul_cancel₀ ha, one_smul] using! hh
   have hA := unitarySubspaceImage_pair_zero q (s + 3) g S hS
   have hB := unitarySubspaceImage_pair_zero q (s + 3) g T hT
   have hdA : Module.finrank (q.Extension 2) A = 2 :=

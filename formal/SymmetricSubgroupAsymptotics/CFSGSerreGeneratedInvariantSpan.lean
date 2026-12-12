@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRelations
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRelations
+
+@[expose] public section
 
 /-! A linear subspace containing the actual E/F generators and stable
 under their actual adjoints is the entire original rational quotient.

@@ -8,6 +8,7 @@ and class-equation proof. No class census, supplied capacity or group
 recognition is used. The scalar table is applied only after its three
 ceilings have been proved for the same original projective model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGUnitaryTenHeadScaledClassPacket
@@ -29,7 +30,7 @@ theorem scaled_class_cube_le_proper_index (j : Fin 10) (q : CFSG.PrimePower)
       (parameters j).1 hp.1 q hsmall
     rw [Nat.mul_comm] at hh
     have hdiv := (Nat.le_div_iff_mul_le (by omega : 0<q.order+1)).mpr hh
-    simpa only [orderCeiling,hq] using hdiv
+    simpa only [orderCeiling,hq] using! hdiv
   have hz : Subgroup.center (CFSG.Models.TwistedA (parameters j).1 q)=⊥ := by
     rcases (inferInstance :
       (Subgroup.center (CFSG.Models.TwistedA (parameters j).1 q)).Normal).eq_bot_or_eq_top with h | h

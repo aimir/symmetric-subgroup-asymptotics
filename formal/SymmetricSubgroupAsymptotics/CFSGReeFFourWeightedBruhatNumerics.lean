@@ -1,13 +1,18 @@
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! Numerical budget for the sixteen alternating relative Weyl words.
 The two simple inversion weights are q and q². This module proves only
 the polynomial identity and its torus-weighted budget; it assumes no
 Bruhat-cell parametrization or group-order conclusion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourWeightedBruhatNumerics
 

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.OriginalNonaffineOrdinaryBinaryUnitaryFrontier
-import SymmetricSubgroupAsymptotics.OriginalNonaffineUnitaryBlockOrdinaryStep
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalNonaffineOrdinaryBinaryUnitaryFrontier
+public import SymmetricSubgroupAsymptotics.OriginalNonaffineUnitaryBlockOrdinaryStep
+
+@[expose] public section
 
 /-! Original nonaffine imprimitive ordinary induction through CFSG:
 every alternating/Lie tag is supplied by its actual model and source
 construction. Only literal Tits/sporadic tags remain. This is a strictly
 smaller TRANSITIVE induction step, not the global Tracey theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalNonaffineOrdinaryLieCFSGReduction
 open PrimitiveSocleRawStructure TraceyStrictlySmallerTransitiveActions

@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Group.Subgroup.Ker
-import Mathlib.Algebra.Group.Even
-import Mathlib.Tactic.Group
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Ker
+public import Mathlib.Algebra.Group.Even
+public import Mathlib.Tactic.Group
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Surjectivity of the two scalar coordinates of a cubic-norm torus.
 The norm-one correction is essential: choosing the two initial scalars
@@ -9,6 +13,7 @@ alone does not give the requested first coordinate. This group-algebra
 lemma does not assume that the literal torus acts by these formulas;
 each model must establish its own action before applying it. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGCubicNormTorusScalars
 variable {K F : Type*} [CommGroup K] [CommGroup F]

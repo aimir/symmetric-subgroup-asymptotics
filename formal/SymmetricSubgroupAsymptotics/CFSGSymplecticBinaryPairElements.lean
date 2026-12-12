@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryConjugation
-import SymmetricSubgroupAsymptotics.CFSGSymplecticRootParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryConjugation
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticRootParameters
+
+@[expose] public section
 
 /-! The actual binary generating pair inside the literal elementary C
 subgroup. The first element combines a disjoint order-three rotation and
 short root; the second is the original checked Coxeter word. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped CharTwo

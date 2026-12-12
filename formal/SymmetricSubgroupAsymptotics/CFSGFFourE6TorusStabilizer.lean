@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6StabilizerParameters
-import SymmetricSubgroupAsymptotics.CFSGFFourE6ProductTorusAction
-import SymmetricSubgroupAsymptotics.CFSGFFourE6ProductTorusNormalizer
-import SymmetricSubgroupAsymptotics.CFSGSemilinearRootCosetIndex
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6StabilizerParameters
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6ProductTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6ProductTorusNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGSemilinearRootCosetIndex
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+
+@[expose] public section
 
 /-! The actual original product tori realize all four scalar coordinates
 inside the signed simple-label kernel. Their inner action has index at
 most the actual field-automorphism count, since the relative Cartan map
 is surjective on units over every field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourE6TorusStabilizer
@@ -55,6 +60,6 @@ theorem product_torus_index_le :
     (simpleStabilizerAction K p) (parameters_faithful K p) (semilinear_parameters K p)
     (productTorusSimpleHom K p) (powerHom (G := Kˣ) relativeCartan)
     (product_torus_lift_action K p)
-  simpa only [range_index_eq_one,one_mul] using hindex
+  simpa only [range_index_eq_one,one_mul] using! hindex
 
 end SymmetricSubgroupAsymptotics.CFSGFFourE6TorusStabilizer

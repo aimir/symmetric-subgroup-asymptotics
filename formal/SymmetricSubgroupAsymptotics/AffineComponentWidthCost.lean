@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Data.Nat.Log
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Data.Nat.Log
+
+@[expose] public section
 
 /-!
 # The standard imprimitive-affine width cost
@@ -9,6 +13,7 @@ tower and the global menu package use literally the same function.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

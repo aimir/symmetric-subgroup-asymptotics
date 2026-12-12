@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordAlgebra
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylLatticeLinear
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordAlgebra
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylLatticeLinear
+
+@[expose] public section
 
 /-! The actual paired matrix/lattice Weyl-word subgroup. Its definition
 retains a literal common word witness, so it requires no claim that the

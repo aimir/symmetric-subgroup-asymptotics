@@ -5,6 +5,7 @@ import Mathlib.GroupTheory.SemidirectProduct
 Their actual conjugation gives a hom from the literal semidirect product
 into the literal elementary group and its central quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDDerivedPairedRoots
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNegativeTorusAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDDerivedPairedRoots
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNegativeTorusAction
+
+@[expose] public section
 
 /-! Explicit ORIGINAL Fixed commutators supply every negative paired
 natural root in the SAME Derived image. No source rank-one identity or
 source transpose symmetry is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -66,13 +71,13 @@ theorem paired_negative_mem_derived_preimage (s : ℕ) (q : CFSG.PrimePower) (t 
       (Nat.le_self_pow (Nat.ne_of_gt q.exponent_pos) q.prime)
     nlinarith
   have hd : ((c : q.Extension 2)⁻¹)^2 - 1 ≠ 0 := sub_ne_zero.mpr
-    (by simpa only [Units.val_inv_eq_inv_val] using
+    (by simpa only [Units.val_inv_eq_inv_val] using!
       CFSGTypeAPrimitiveUnitSquare.inverse_square_ne_one hcard c hc)
   let a := t / (((c : q.Extension 2)⁻¹)^2 - 1)
   have ha : (((c : q.Extension 2)⁻¹)^2 - 1) * a = t := by
     dsimp only [a]
     exact mul_div_cancel₀ t hd
   refine ⟨negativeDerivedWord s q c a, ?_⟩
-  simpa only [ha] using negativeDerivedWord_image s q c a
+  simpa only [ha] using! negativeDerivedWord_image s q c a
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedDDerivedNegativePairedRoots

@@ -1,7 +1,11 @@
-import Mathlib.Algebra.MvPolynomial.SchwartzZippel
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Algebra.MvPolynomial.SchwartzZippel
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! A fraction-free finite-field zero-count consequence of mathlib's
 proved Schwartz--Zippel theorem. This is an elementary shared counting

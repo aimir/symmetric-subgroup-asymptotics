@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexParabolicFactor
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexLastDiagonal
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexParabolicFactor
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexLastDiagonal
+
+@[expose] public section
 
 /-! The actual Q-positive parabolic has a one-sided determinant coset
 factorization. The elementary factor contains the SAME shear and actual
 SL lift. No normality of the elementary subgroup is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

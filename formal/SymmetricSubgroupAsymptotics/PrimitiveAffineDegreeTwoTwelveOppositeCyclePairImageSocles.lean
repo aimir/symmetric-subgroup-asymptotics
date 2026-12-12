@@ -8,6 +8,7 @@ structure. Two charts merely relabel the six original physical pairs.
 Socle capacity two is exact for89,91,143 and alternate for60. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

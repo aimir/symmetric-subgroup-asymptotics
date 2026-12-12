@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourSignedBlockWeylGeneration
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedOppositeGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourSignedBlockWeylGeneration
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedOppositeGeneration
+
+@[expose] public section
 
 /-! The actual four signed simple blocks generate the whole literal
 fixed group. Weyl membership comes from original constant words; eight
 opposed peels give U, actual opposition gives V, and the already-proved
 U/V generation concludes. No simple-root generation premise is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourSignedBlockGeneration

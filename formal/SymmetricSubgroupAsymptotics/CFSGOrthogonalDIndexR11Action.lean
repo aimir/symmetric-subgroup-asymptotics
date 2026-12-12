@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAdjacencyAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexR11Recognition
-import SymmetricSubgroupAsymptotics.CFSGCommonNeighbourRecognition
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAdjacencyAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexR11Recognition
+public import SymmetricSubgroupAsymptotics.CFSGCommonNeighbourRecognition
+
+@[expose] public section
 
 /-! The proved R11 count criterion is bound to the SAME original
 singular-plane carrier and its actual projective automorphism action.
 This yields R11 preservation in ranks>=5, with no count hypothesis or
 automorphism-lifting premise. Rank-four triality remains outside it. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPlaneFamilyAction

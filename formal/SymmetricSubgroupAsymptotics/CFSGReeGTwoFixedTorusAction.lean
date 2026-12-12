@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveTorusAction
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalTorus
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalPositiveSubgroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalTorus
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalPositiveSubgroup
+
+@[expose] public section
 
 /-! The original fixed torus acts diagonally on the three free positive
 coordinates. Fixed-word uniqueness supplies the other three coordinates;
 no fixed-point lifting or ordinary G2 simplicity is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedTorusAction

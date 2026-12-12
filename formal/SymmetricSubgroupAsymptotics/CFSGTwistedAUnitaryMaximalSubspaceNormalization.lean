@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryIsotropicSubspaceNormalization
-import SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryIsotropicSubspaceNormalization
+public import SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+
+@[expose] public section
 
 /-! Actual maximal-singular-space transitivity, deduced from recursive
 literal normalization. Standard-space maximality follows by dimension
 comparison under an actual invertible word, rather than a supplied Witt
 index. All ranks and field characteristics remain in the statements. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -60,7 +65,7 @@ theorem exists_unitary_maximal_subspace_normalization (q : CFSG.PrimePower) (r :
     let x := (unitaryNaturalLinearEquiv q r g).symm y
     have hxT : x ∈ T := by
       change unitaryNaturalLinearEquiv q r g ((unitaryNaturalLinearEquiv q r g).symm y) ∈ W
-      simpa only [LinearEquiv.apply_symm_apply] using hy
+      simpa only [LinearEquiv.apply_symm_apply] using! hy
     have hxS : x ∈ S := he ▸ hxT
     exact ⟨x, hxS, (unitaryNaturalLinearEquiv q r g).apply_symm_apply y⟩
 

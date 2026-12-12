@@ -9,6 +9,8 @@ import SymmetricSubgroupAsymptotics.BinaryPairRankFiveResidualTop
 order through its SAME inner flip kernel. No quotient-axis loss occurs. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 variable {X : Type} [Finite X] {U : Subgroup (Equiv.Perm X)}
@@ -37,7 +39,7 @@ private theorem nonelementary_head_cap_two (hU : IsPGroup 2 U)
   letI wideModuleSourceCard_topTransitive : MulAction.IsPretransitive E.top.range (Fin 8) := E.top_pretransitive
   have hh := twoGroup_faithful_permutationSubrepresentationHead_le_quarter (E.top_isPGroup hU) hnon A
   rw [representationHead_finrank_eq_coinvariants] at hh
-  simpa only [Nat.card_fin] using hh
+  simpa only [Nat.card_fin] using! hh
 
 theorem inner_top_not_elementary_of_card_thirty_two (hU : IsPGroup 2 U)
     (hcard : Nat.card E.top.range = 32) : ¬ ∀ t : E.top.range, t ^ 2 = 1 := by
@@ -57,7 +59,7 @@ theorem source_card_le_of_kernel_dimension_and_top_card (j t : ℕ)
     Nat.card U ≤ 2 ^ j * t := by
   have hj : Nat.card E.kernelSpace ≤ 2 ^ j := by
     have hc : Nat.card E.kernelSpace = 2 ^ Module.finrank (ZMod 2) E.kernelSpace := by
-      simpa only [Nat.card_zmod] using
+      simpa only [Nat.card_zmod] using!
         (Module.natCard_eq_pow_finrank (K := ZMod 2) (V := E.kernelSpace))
     rw [hc]
     exact Nat.pow_le_pow_right (by decide : 0 < (2 : ℕ)) hJ

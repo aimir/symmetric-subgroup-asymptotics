@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticAllNaturalTransvections
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticAllNaturalTransvections
+
+@[expose] public section
 
 /-! Actual elementary words move the second vector of a hyperbolic
 pair while fixing its first vector. This is the first stabilizer step

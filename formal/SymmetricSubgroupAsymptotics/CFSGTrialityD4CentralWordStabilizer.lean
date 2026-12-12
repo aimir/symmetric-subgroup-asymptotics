@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4WordDiscriminant
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4WordDiscriminant
+
+@[expose] public section
 
 /-! A genuine word in the original D4 reflections, commuting with
 triality and fixing the central simple root, has just two possible
 outer-simple-root images. The mod-two and pairing conditions of the
 finite pilot are proved from that same word, not supplied as assumptions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

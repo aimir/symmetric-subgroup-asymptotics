@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveHeightPartition
-import Mathlib.Logic.Equiv.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveHeightPartition
+public import Mathlib.Logic.Equiv.Basic
+
+@[expose] public section
 
 /-! The SAME independent positive-root parameters can be indexed either
 by roots or by all natural height layers. No parameters occur beyond
@@ -20,7 +24,7 @@ def allHeightRootEquiv :
     · rintro ⟨n,k⟩ ⟨m,l⟩ he
       have hnm : n=m := by
         have hh := congrArg (fun t : PositiveRoot A=>height t.val.val) he
-        dsimp only at hh
+        dsimp (config := { failIfUnchanged := false }) only at hh
         rw [k.property,l.property] at hh
         omega
       cases hnm

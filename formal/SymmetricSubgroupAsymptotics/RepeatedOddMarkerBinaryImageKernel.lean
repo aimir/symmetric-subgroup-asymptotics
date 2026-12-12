@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.RepeatedOddMarkerImage
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedOddMarkerImage
+
+@[expose] public section
 
 /-!
 # Full ternary coordinates from the actual binary contraction image
@@ -10,6 +14,7 @@ kernel condition used in the exact admissible-state sum.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.RepeatedOddMarkerBinaryImageKernel

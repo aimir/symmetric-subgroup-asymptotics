@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOrthogonalAdjoint
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOrthogonalAdjoint
+
+@[expose] public section
 
 /-! The adjoint cube of a single actual norm-two root-degree element
 vanishes on the SAME generated rational Geck Lie algebra. Homogeneous
@@ -8,6 +12,7 @@ set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSingleRootAdjoint
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 open CFSGIntegerMatrixPairing CFSGNormTwoRootPairing CFSGNormTwoPairingBounds
 open CFSGNormTwoGeckLatticeDegree CFSGGradedMatrixSupport CFSGGradedMatrixLieDegree
 open CFSGGradedMatrixHomogeneousLieSpan CFSGNormTwoCoordinateHomogeneousDegrees
@@ -19,7 +24,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
     [(rootPairing A hs hp).IsReduced] [(rootPairing A hs hp).IsIrreducible]
 
 local notation "b₀" => coordinateBase A hd hs hp ho
-private abbrev CoordMat := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) ℚ
+abbrev CoordMat := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) ℚ
 local notation "Mat" => CoordMat A hd hs hp ho
 local notation "ell" => latticeWeight A hs hp b₀
 local notation "L" => RootPairing.GeckConstruction.lieAlgebra b₀

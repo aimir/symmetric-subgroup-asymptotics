@@ -6,6 +6,8 @@ import SymmetricSubgroupAsymptotics.BinaryMenuCayley8T19
 action. Only128 seven-coordinate binary functionals are considered. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryEightTop19AugmentationHead
 abbrev H := Subgroup.closure (Set.range BinaryMenuCayley8T19.generators)

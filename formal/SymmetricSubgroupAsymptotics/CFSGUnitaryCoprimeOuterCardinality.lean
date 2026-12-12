@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryCoprimeProjectiveKernel
-import SymmetricSubgroupAsymptotics.CFSGUnitaryCompleteOuterBudget
-import SymmetricSubgroupAsymptotics.ClassicalClassEquationSmallParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryCoprimeProjectiveKernel
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryCompleteOuterBudget
+public import SymmetricSubgroupAsymptotics.ClassicalClassEquationSmallParameters
+
+@[expose] public section
 
 /-! Actual semilinear reconstruction with the genuine coprime cover
 kernel gives the outer bound2f. No extra automorphism-recognition or
 centre formula is supplied. Binary ranks3/4 are direct arithmetic uses. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGUnitaryCoprimeOuterCardinality
 open PrimitiveSocleRawStructure CFSGTwistedAUpperUnipotent
@@ -31,7 +36,7 @@ theorem outer_card_le_twice_exponent (q : CFSG.PrimePower) (s : ℕ)
   have hAut := unitary_card_aut_le_of_field_linear_factor q s (unitary_exists_field_linear_factor q s)
   rw [hcard] at hAut
   exact CFSGOuterCardinalityCancellation.outer_card_le_of_automorphism_bound hn (2*q.exponent)
-    (by simpa only [Nat.mul_comm] using hAut)
+    (by simpa only [Nat.mul_comm] using! hAut)
 
 theorem binary_rank_three_or_four_outer_card_le_two (q : CFSG.PrimePower) (hq : q.order = 2)
     (s : ℕ) (hs : s = 0 ∨ s = 1) [IsSimpleGroup (CFSG.Models.TwistedA (s+3) q)]
@@ -40,6 +45,6 @@ theorem binary_rank_three_or_four_outer_card_le_two (q : CFSG.PrimePower) (hq : 
   have he := ClassicalClassEquationCapacity.exponent_eq_one_of_prime_order q (by rw [hq]; decide)
   have hc : (s+4).Coprime (q.order^2-1) := by
     rcases hs with rfl | rfl <;> norm_num [hq]
-  simpa only [he,Nat.mul_one] using outer_card_le_twice_exponent q s hn hc
+  simpa only [he,Nat.mul_one] using! outer_card_le_twice_exponent q s hn hc
 
 end SymmetricSubgroupAsymptotics.CFSGUnitaryCoprimeOuterCardinality

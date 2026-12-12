@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.SmallPrimaryLargeComplementOneMargin
+module
+
+public import SymmetricSubgroupAsymptotics.SmallPrimaryLargeComplementOneMargin
+
+@[expose] public section
 
 /-! Small structural arithmetic for two distinct actual primary divisors.
 Coprimality excludes the fake dominant values five and six when the
 complementary divisor is at least five. The odd endpoint interval is
 extended as one whole interval, not by top-degree enumeration. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SmallPrimaryLargeComplementArithmetic
 open MixedInverseSqrtEndpointBound
@@ -47,7 +52,7 @@ private theorem odd_mixed_le (v : ℝ) (hv : 5 ≤ v) (hv15 : v ≤ 15) :
       (hsq : ((8/7 : ℝ)/x+3/7)^2*(6+(3/2)*x) ≤ (11/4 : ℝ)^2) :
       mixed (8/7) (3/7) 6 (3/2) x ≤ (11/4 : ℝ) := by
     apply (sq_le_sq₀ (by unfold mixed; positivity) (by norm_num)).mp
-    simpa only [mixed,mul_pow,Real.sq_sqrt (by positivity : (0 : ℝ) ≤ 6+(3/2)*x)] using hsq
+    simpa only [mixed,mul_pow,Real.sq_sqrt (by positivity : (0 : ℝ) ≤ 6+(3/2)*x)] using! hsq
   exact hh.trans (max_le (endpoint 5 (by norm_num) (by norm_num))
     (endpoint 15 (by norm_num) (by norm_num)))
 

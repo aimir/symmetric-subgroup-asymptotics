@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGMatrixFlagPowerDiagonal
-import SymmetricSubgroupAsymptotics.CFSGMatrixFlagSoluble
-import Mathlib.LinearAlgebra.Matrix.IsDiag
-import Mathlib.GroupTheory.PGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMatrixFlagPowerDiagonal
+public import SymmetricSubgroupAsymptotics.CFSGMatrixFlagSoluble
+public import Mathlib.LinearAlgebra.Matrix.IsDiag
+public import Mathlib.GroupTheory.PGroup
+
+@[expose] public section
 
 /-! An actual unitriangular subgroup extended by arbitrary diagonal units.
 The extension is soluble and every defining-characteristic power element
@@ -50,16 +54,16 @@ theorem power_element_mem (e : I≃Fin m) (U : Subgroup ((Matrix I I K)ˣ))
 theorem subgroup_soluble (e : I≃Fin m) (N U : Subgroup ((Matrix I I K)ˣ))
     (hU : U≤CFSGMatrixFlagSubgroups.unipotentUnits e)
     (hfactor : ∀g∈N,∃u∈U,∃d : (Matrix I I K)ˣ,(d : Matrix I I K).IsDiag ∧ g=u*d) :
-    IsSolvable N := by
+    Group.IsSolvable N := by
   have hN : N≤CFSGMatrixFlagSubgroups.borelUnits e := by
     intro g hg
     obtain ⟨u,hu,d,hd,he⟩ := hfactor g hg
     change (g : Matrix I I K).BlockTriangular e
     rw [he,Units.val_mul]
     exact (hU hu).1.mul (triangular_of_isDiag e d hd)
-  letI : IsSolvable (CFSGMatrixFlagSubgroups.borelUnits (K:=K) e) :=
+  letI : Group.IsSolvable (CFSGMatrixFlagSubgroups.borelUnits (K:=K) e) :=
     CFSGMatrixFlagSubgroups.borelUnits_soluble (K:=K) e
-  exact solvable_of_solvable_injective (f:=Subgroup.inclusion hN)
+  exact Group.isSolvable_of_isSolvable_injective (f:=Subgroup.inclusion hN)
     (Subgroup.inclusion_injective hN)
 
 theorem pSubgroup_le (e : I≃Fin m) (N U P : Subgroup ((Matrix I I K)ˣ))

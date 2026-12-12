@@ -15,6 +15,7 @@ literal construction previously specialized to the four-block split.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -52,7 +53,7 @@ private theorem coordinateSignFunction_top
     coordinateSignFunction F (F.top u i) =
       fun k => coordinateSignFunction F i (MulAut.conjNormal u⁻¹ k) := by
   funext k
-  simpa only [coordinateSignFunction, map_inv, inv_inv] using
+  simpa only [coordinateSignFunction, map_inv, inv_inv] using!
     (F.bits_conjNormal u⁻¹ k i).symm
 
 private theorem coordinateSign_top_imp
@@ -78,7 +79,7 @@ theorem coordinateSign_top_eq_iff
   · intro h
     have h' := coordinateSign_top_imp F u⁻¹
       (F.top u i) (F.top u j) h
-    simpa using h'
+    simpa using! h'
   · exact coordinateSign_top_imp F u i j
 
 /-- A top element gives an equivalence between the corresponding literal
@@ -91,7 +92,7 @@ def coordinateSignFiberEquiv
     (coordinateSign_top_eq_iff F u j.1 i).2 j.2⟩
   invFun j := ⟨(F.top u)⁻¹ j,
     (coordinateSign_top_eq_iff F u ((F.top u)⁻¹ j.1) i).1 (by
-      simpa using j.2)⟩
+      simpa using! j.2)⟩
   left_inv j := by
     apply Subtype.ext
     exact (F.top u).symm_apply_apply j
@@ -113,8 +114,8 @@ theorem coordinateSign_fibre_card_eq
   letI : MulAction.IsPretransitive F.top.range I := F.top_pretransitive
   obtain ⟨t, ht⟩ := MulAction.exists_smul_eq F.top.range i j
   obtain ⟨u, rfl⟩ := F.top.rangeRestrict_surjective t
-  have htop : F.top u i = j := by simpa using ht
-  simpa only [htop] using
+  have htop : F.top u i = j := by simpa using! ht
+  simpa only [htop] using!
     Nat.card_congr (coordinateSignFiberEquiv F u i)
 
 attribute [local instance] Fintype.ofFinite

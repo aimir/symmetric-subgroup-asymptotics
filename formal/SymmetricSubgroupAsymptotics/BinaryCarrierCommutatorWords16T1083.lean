@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierDerivedCharacters16T1083
-import SymmetricSubgroupAsymptotics.PrimeDerivedCommutatorPairing
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDerivedCharacters16T1083
+public import SymmetricSubgroupAsymptotics.PrimeDerivedCommutatorPairing
+
+@[expose] public section
 
 /-! Full original-generator commutator values for the literal 16T1083
 action. The words reuse the checked original derived-row certificate.
@@ -7,6 +11,7 @@ All seven original ambient generators are retained. Scalar values follow
 from the actual whole-group invariant character chart, not from a
 substituted numerical matrix or a reduced ambient generating family. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -17,10 +22,10 @@ open BinaryCarrierDerivedCharacters16T1083
 
 private abbrev g := BinaryActionData16.node1083Generators
 private abbrev words := BinaryCarrierDerivedOrder16T1083.basisWords
-private abbrev C := BinaryCarrierDerivedOrder16T1083.certificate
+abbrev C := BinaryCarrierDerivedOrder16T1083.certificate
 
 /-- The full original commutator row, expressed in the checked derived basis. -/
-private def commutatorWords (i j : Fin 7) : List (Fin 4) :=
+def commutatorWords (i j : Fin 7) : List (Fin 4) :=
   C.cayley.words (C.commutatorRow i j)
 
 /-- Character values retain the full seven-generator order. The chart

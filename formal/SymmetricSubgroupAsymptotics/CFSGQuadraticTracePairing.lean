@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAQuadraticTrace
-import Mathlib.LinearAlgebra.BilinearForm.Properties
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.LinearAlgebra.Dimension.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAQuadraticTrace
+public import Mathlib.LinearAlgebra.BilinearForm.Properties
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.LinearAlgebra.Dimension.Finite
+
+@[expose] public section
 
 /-! The nondegenerate trace pairing over the literal Frobenius-fixed
 subfield of the quadratic coefficient field.  The trace-one witness
 works in characteristic two as well.  Both coordinate equivalences are
 over that same fixed subfield; no abstract field identification is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -117,6 +122,6 @@ theorem pairing_eq_coordinate_sum (q : CFSG.PrimePower) (x y : q.Extension 2) :
     pairing q x y = pairing q y x := (pairing_symm q).eq x y
     _ = _ := by
       simpa only [map_sum, map_smul, smul_eq_mul, firstCoordinates, secondCoordinates,
-        Basis.equivFun_apply, LinearMap.BilinForm.dualBasis_repr_apply] using h.symm
+        Basis.equivFun_apply, LinearMap.BilinForm.dualBasis_repr_apply] using! h.symm
 
 end SymmetricSubgroupAsymptotics.CFSGQuadraticTracePairing

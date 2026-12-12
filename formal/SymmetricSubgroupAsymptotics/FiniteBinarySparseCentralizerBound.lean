@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.LinearCentralizerSparseEvaluation
 nonscalar. The existing sparse evaluation chart therefore applies in
 every dimension, with no operator classification or matrix census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteBinarySparseCentralizerBound
@@ -21,13 +22,13 @@ theorem centralizer_card_le (hK : Nat.card K=2) (e : V ≃ₗ[K] V) (he : e≠1)
       obtain ⟨v,hv⟩ := exists_ne (0 : V)
       have hz' : e v=0 := by
         have hh := DFunLike.congr_fun hc v
-        simpa only [hz,zero_smul,LinearMap.zero_apply] using hh
+        simpa only [hz,zero_smul,LinearMap.zero_apply] using! hh
       exact hv (e.injective (hz'.trans (map_zero e).symm))
     obtain ⟨a,ha,huniq⟩ := (Nat.card_eq_two_iff' (0 : K)).mp hK
     have hc1 : c=1 := (huniq c hc0).trans (huniq 1 one_ne_zero).symm
     apply he
     apply LinearEquiv.toLinearMap_injective
-    simpa only [hc1,one_smul] using hc
+    simpa only [hc1,one_smul] using! hc
   exact LinearCentralizerSparseEvaluation.card_le_of_nonscalar e hnon
 
 end SymmetricSubgroupAsymptotics.FiniteBinarySparseCentralizerBound

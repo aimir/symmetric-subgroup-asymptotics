@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotentRoots
 /-! The SAME actual B opposition sends each positive defining root line
 onto its negative line. All polynomial short-root coefficients are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

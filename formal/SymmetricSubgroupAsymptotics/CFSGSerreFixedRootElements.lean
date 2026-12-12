@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreModelRootGeneration
-import Mathlib.GroupTheory.Commutator.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreModelRootGeneration
+public import Mathlib.GroupTheory.Commutator.Basic
+
+@[expose] public section
 
 /-! Literal fixed-root witnesses in the original generated twist graph.
 This is membership in the fixed subgroup only: membership in its derived

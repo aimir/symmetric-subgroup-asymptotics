@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGExceptionalChainStarData
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRaisedRoot
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordDegree
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalChainStarData
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRaisedRoot
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordDegree
+
+@[expose] public section
 
 /-! Exact adjacent root strings in the selected exceptional A-chain star.
 The actual coordinate simple reflection swaps the adjacent two star
 roots and fixes all others. These are integral root-label equalities;
 parameter signs are supplied by the proved Weyl-word transport. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateChainStarStrings

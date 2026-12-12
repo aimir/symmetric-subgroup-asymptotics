@@ -2,6 +2,7 @@ import SymmetricSubgroupAsymptotics.PrimeSectionalCharacterRank
 import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.Data.ZMod.Basic
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneAugmentationTranslations
 abbrev Plane := Fin 2 → ZMod 2
@@ -55,8 +56,8 @@ theorem hom_injective : Function.Injective hom := by
   funext i
   have he (j : Fin 3) := congrArg (fun p : Equiv.Perm Point => (p (0,j)).1) h
   fin_cases i
-  · simpa [hom,translation,shift] using he 0
-  · simpa [hom,translation,shift] using he 1
+  · simpa [hom,translation,shift] using! he 0
+  · simpa [hom,translation,shift] using! he 1
 
 def action (e : Point ≃ Fin 12) : Model →* Equiv.Perm (Fin 12) :=
   e.permCongrHom.toMonoidHom.comp hom

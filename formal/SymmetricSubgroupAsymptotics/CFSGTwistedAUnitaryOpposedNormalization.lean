@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedPointAlignment
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPointFactorComposition
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedFixedRealization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedPointAlignment
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPointFactorComposition
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedFixedRealization
+
+@[expose] public section
 
 /-! Normalize arbitrary actual target ranges to pointwise fixation of
 the two ORIGINAL coordinate halves, transporting all local linear
 pieces and orthogonality explicitly. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

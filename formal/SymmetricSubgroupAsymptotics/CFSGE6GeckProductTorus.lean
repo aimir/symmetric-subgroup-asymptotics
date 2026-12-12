@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckRelativeScalarCoordinates
-import SymmetricSubgroupAsymptotics.CFSGE6GeckPairedParameterizedWeyl
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckTorusHom
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckTorusConjugation
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelEnvelope
-import SymmetricSubgroupAsymptotics.CFSGProductTorusAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckRelativeScalarCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckPairedParameterizedWeyl
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckTorusHom
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckTorusConjugation
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelEnvelope
+public import SymmetricSubgroupAsymptotics.CFSGProductTorusAction
+
+@[expose] public section
 
 /-! The literal product of the six E6 rank-one tori, with its exact
 Cartan scaling action and its four-orbit decomposition on compatible
 field-diagram tuples. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -81,7 +86,7 @@ theorem rawProductTorus_simple_action (x : Fin 6→Kˣ) (j : Fin 6) (a : K) :
     (parameterTorusHom CartanMatrix.E₆ CartanMatrix.E₆_transpose E6_positive_definite
       E6Base E6Index K i t)⁻¹=_
   rw [parameterTorusHom_apply]
-  simpa only [hp] using torus_conjugate_positive CartanMatrix.E₆ CartanMatrix.E₆_transpose
+  simpa only [hp] using! torus_conjugate_positive CartanMatrix.E₆ CartanMatrix.E₆_transpose
     E6_positive_definite E6Base E6Index K i k t b
 
 theorem rawProductTorus_orbit_factors (sigma : RingAut K) (x : relativeScalars K sigma) :

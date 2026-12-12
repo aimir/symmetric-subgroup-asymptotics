@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBCoordinateTangentCount
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularVectorOrbit
-import SymmetricSubgroupAsymptotics.CFSGIsometryTangentTransport
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBCoordinateTangentCount
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularVectorOrbit
+public import SymmetricSubgroupAsymptotics.CFSGIsometryTangentTransport
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+
+@[expose] public section
 
 /-! Every original nonzero singular vector has the same exact tangent
 count, by the previously proved actual root-word normalization. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularVectorCount

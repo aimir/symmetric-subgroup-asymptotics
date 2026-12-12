@@ -7,6 +7,8 @@ primitive normal-generator, primitive composition-length, and refined
 Tracey induced-module inputs.  Every orbit is the original point orbit. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical BigOperators
 attribute [local instance] Fintype.ofFinite
@@ -40,7 +42,7 @@ theorem original_orbit_generator_bound
     (hgen : PrimitiveNormalGeneratorInput)
     (hTracey : TraceyRefinedInducedModuleInput)
     (hcomp : PrimitiveCompositionLengthInput)
-    [Finite G] [Finite X] [FaithfulSMul G X] [IsSolvable G]
+    [Finite G] [Finite X] [FaithfulSMul G X] [Group.IsSolvable G]
     [Fintype (OrbitIndex G X)] :
     (genRank G : ℝ) ≤
       128 * ∑ o : OrbitIndex G X, orbitWeight (Nat.card o.orbit) := by
@@ -104,7 +106,7 @@ theorem publishedProposition62_of_retained_inputs
       rw [← hc] at hbound
       exact hcutoff _ hbound
   have hcard : (∑ o : O, Nat.card o.orbit) = Fintype.card X := by
-    simpa only [Nat.card_eq_fintype_card, Fintype.card_sigma] using
+    simpa only [Nat.card_eq_fintype_card, Fintype.card_sigma] using!
       (Nat.card_congr (MulAction.selfEquivSigmaOrbits' H X)).symm
   have hcardR : (∑ o : O, (Nat.card o.orbit : ℝ)) = Fintype.card X := by
     exact_mod_cast hcard

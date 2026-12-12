@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckGeneratedParabolics
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalCentralKernel
-import SymmetricSubgroupAsymptotics.CoprimeTernaryCentralizerLift
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckGeneratedParabolics
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalCentralKernel
+public import SymmetricSubgroupAsymptotics.CoprimeTernaryCentralizerLift
+
+@[expose] public section
 
 /-! The intrinsic upper normalizer of J maps onto the literal ORIGINAL
 positive Sylow normalizer. The original kernel is contained in this
 upper normalizer, so the subgroup correspondence applies to all its
 overgroups. No original automorphism is lifted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalUpperNormalizer

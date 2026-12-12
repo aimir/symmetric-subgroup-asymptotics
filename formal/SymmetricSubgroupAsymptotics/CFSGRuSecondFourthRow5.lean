@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.CFSGRuSelectedSecondFourthRowPilot
 /-! ONE selected row5 of the original B^4;
 no other power row or generated-group conclusion is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 open scoped Matrix BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGRuSecondFourthRow5

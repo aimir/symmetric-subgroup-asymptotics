@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBorelCenterWeights
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCoordinateLongRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBorelCenterWeights
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCoordinateLongRoots
+
+@[expose] public section
 
 /-! Actual coordinate-torus words supply the two independent centre
 weights. Every conjugator lies in the same original Borel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent
 open CFSGSymplecticSerreMatrices
@@ -43,14 +48,14 @@ theorem secondTorus_center_action (r : ℕ) (hr : 0 < r) (u : Kˣ) (a b : K) :
     omega
   have h0 : ((coordinateTorusInB r k u).val.val : Mat K (r + 1))
       (Sum.inl 0) (Sum.inl 0) = 1 := by
-    simpa only [if_neg hk] using coordinateTorusInB_positive_diagonal r k 0 u
+    simpa only [if_neg hk] using! coordinateTorusInB_positive_diagonal r k 0 u
   have h1 : ((coordinateTorusInB r k u).val.val : Mat K (r + 1))
       (Sum.inl k) (Sum.inl k) = (u : K) := by
-    simpa only [if_pos rfl] using coordinateTorusInB_positive_diagonal r k k u
+    simpa only [if_pos rfl] using! coordinateTorusInB_positive_diagonal r k k u
   have h1' : ((coordinateTorusInB r k u).val.val : Mat K (r + 1))
       (Sum.inl (⟨1, by omega⟩ : Fin (r + 1))) (Sum.inl (⟨1, by omega⟩ : Fin (r + 1))) =
       (u : K) := h1
-  simpa only [h0, h1', one_pow, mul_one] using
+  simpa only [h0, h1', one_pow, mul_one] using!
     borel_centerParameter_conjugation r hr (coordinateTorusInB r k u) a b
 
 def leftWeightTorus (r : ℕ) (hr : 0 < r) (u : Kˣ) : borel K (r + 1) :=
@@ -85,6 +90,6 @@ theorem leftWeightTorus_center_action (r : ℕ) (hr : 0 < r) (u : Kˣ) (a b : K)
       (Sum.inl (⟨1, by omega⟩ : Fin (r + 1))) (Sum.inl (⟨1, by omega⟩ : Fin (r + 1))) =
       ((u : K)⁻¹) := h1
   have h := borel_centerParameter_conjugation r hr (leftWeightTorus r hr u) a b
-  simpa only [h0, h1', mul_assoc, mul_inv_cancel₀ (Units.ne_zero u), mul_one] using h
+  simpa only [h0, h1', mul_assoc, mul_inv_cancel₀ (Units.ne_zero u), mul_one] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent

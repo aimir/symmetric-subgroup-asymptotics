@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalStructure16T1547
-import SymmetricSubgroupAsymptotics.NormalSubgroupSaturationCenter
-import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalSaturation16T1547
-import SymmetricSubgroupAsymptotics.BinaryCarrierFormTransport16T1547
-import SymmetricSubgroupAsymptotics.PrimeDerivedIntersectionForms
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalStructure16T1547
+public import SymmetricSubgroupAsymptotics.NormalSubgroupSaturationCenter
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalSaturation16T1547
+public import SymmetricSubgroupAsymptotics.BinaryCarrierFormTransport16T1547
+public import SymmetricSubgroupAsymptotics.PrimeDerivedIntersectionForms
+
+@[expose] public section
 
 /-! Exact original quotient-center preimages throughout the small
 relative radical of 16T1547. The original form family excludes directions
 outside D; the original commutator saturation excludes D\R when M<R.
 No enumeration of original normal subgroups or normal planes is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -25,6 +30,9 @@ private abbrev ambient := closureGenerators g
 private abbrev rows := BinaryCarrierDerivedRadical16T1547.elements
 private abbrev ambientRows := BinaryCarrierDerivedRadical16T1547.ambientRows
 
+local instance centerDerivedCharacterAddCommGroup :
+    AddCommGroup (primeRelativeCharacters 2 (commutator Original)) := Submodule.addCommGroup _
+
 /-- Every original derived character vanishes on M≤R. The actual
 independent-pair radical bound therefore forces its entire quotient-center
 image to be zero in the original evaluation quotient. -/
@@ -37,8 +45,12 @@ theorem centerPreimage_le_derived (M : Subgroup Original) [M.Normal] (hM : M ≤
   rw [derivedCharactersVanishingOn_eq_top_of_le_radical 2 M hM,
     finrank_top, BinaryCarrierDerivedRadical16T1547.relative_character_rank] at hle
   have hone := linearJointAnnihilator_finrank_le_one
+    (k := ZMod 2) (L := primeRelativeCharacters 2 (commutator Original))
+    (V := PrimeAbelianization 2 Original)
+    (U := Module.Dual (ZMod 2) (PrimeAbelianization 2 Original))
     (derivedEvaluationBilinearMap 2 hker) (primeDerivedImage 2 (quotientCenterPreimage M))
     BinaryCarrierFormTransport16T1547.actual_form_ker_inf_eq_bot_of_independent hW
+  have hc : (3 : ℕ) ≤ 1 := hle.trans hone
   omega
 
 theorem centerPreimage_le_radical (M : Subgroup Original) [M.Normal]

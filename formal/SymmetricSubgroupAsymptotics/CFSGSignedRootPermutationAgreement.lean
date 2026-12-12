@@ -1,11 +1,16 @@
-import Mathlib.GroupTheory.GroupAction.ConjAct
-import Mathlib.Algebra.Group.Subgroup.Map
-import Mathlib.Algebra.Group.Commute.Hom
+module
+
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+public import Mathlib.Algebra.Group.Subgroup.Map
+public import Mathlib.Algebra.Group.Commute.Hom
+
+@[expose] public section
 
 /-! Opposite simple-root permutations are the same whenever distinct
 indices commute and equal indices have a noncommuting witness. This is
 a group-theoretic consumer of the actual signed-root relations. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSignedRootPermutationAgreement
 variable {G I P : Type*} [Group G] [Group P]
@@ -35,6 +40,6 @@ theorem permutations_agree (u v : I → P →* G)
   rcases hvb with ⟨y, ⟨b', rfl⟩, hb⟩
   apply hab
   have he := (hcross i j hij a' b').map f.toMonoidHom
-  simpa only [ha, hb] using he
+  simpa only [ha, hb] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGSignedRootPermutationAgreement

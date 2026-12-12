@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterPositiveRemainderSupport
-import SymmetricSubgroupAsymptotics.CFSGReeFFourSimpleBlockPeelingGeneration
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckArbitraryHeightSupport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterPositiveRemainderSupport
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourSimpleBlockPeelingGeneration
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckArbitraryHeightSupport
+
+@[expose] public section
 
 /-! The SAME original Ree-fixed sign factorization leaves an actual
 outer fixed parameter after removing the strict inside-height remainder.
 Thus the associated image of the actual positive group is covered by
 actual outer parameters, with no fixed-quotient lifting premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -42,7 +47,7 @@ theorem fixedPositive_remainder_strict (m : ℕ) (p : originalModelFixed m)
   rw [map_mul, map_mul, map_inv, rawHom_outerRelativeWeyl] at hn
   apply outer_positive_remainder_le_strict (Field m)
   refine ⟨hpositive, ?_⟩
-  simpa only [CFSGReeFFourOuterInversionRoots.blockWord, word_eq_canonicalWord] using hn
+  simpa only [CFSGReeFFourOuterInversionRoots.blockWord, word_eq_canonicalWord] using! hn
 
 theorem exists_fixed_strict_outer_factor (m : ℕ) (u : originalModelFixed m)
     (hu : u ∈ fixedPositive m) :

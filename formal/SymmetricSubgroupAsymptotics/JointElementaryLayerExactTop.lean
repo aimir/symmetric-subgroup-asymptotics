@@ -16,6 +16,8 @@ only regrouping is the exact finite fibre of `elementaryLayerTopAxis`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] Fintype.ofFinite
 noncomputable section
 open scoped BigOperators Classical
 
@@ -50,7 +52,7 @@ private def exactTopQuotientEquivOfKernelLe {U R : Type*}
     · rintro ⟨n, hn, hnx⟩
       have hx : n⁻¹ * x ∈ f.ker := by
         rw [MonoidHom.mem_ker, map_mul, map_inv, hnx, inv_mul_cancel]
-      simpa using N.mul_mem hn (hker hx)
+      simpa using! N.mul_mem hn (hker hx)
     · intro hx
       exact ⟨x, hx, rfl⟩
   exact (QuotientGroup.quotientMulEquivOfEq hqker.symm).trans
@@ -104,7 +106,7 @@ theorem elementaryLayer_axis_epi_le_exact_top_exactCapacity
     fusionGroupEpimorphism_card_congr (MulEquiv.refl J) e
   rw [htop] at hlift
   simpa only [elementaryLayerExactAxisFactor,
-    elementaryLayerAxisCoefficient, mul_assoc] using hlift
+    elementaryLayerAxisCoefficient, mul_assoc] using! hlift
 
 /-- The exact annihilator-aware contribution over one literal top normal.
 This is the quantity which has to be paired with the direct entry or carrier
@@ -188,7 +190,7 @@ theorem completeQuotientWeight_le_exactTopContributions
               (B ⧸ (elementaryLayerTopAxis π hπ N.1).1)) : ℝ) *
             elementaryLayerExactAxisFactor p π A E N.1 b := by
       symm
-      simpa only [Subtype.forall, Subtype.coe_eta] using
+      simpa only [Subtype.forall, Subtype.coe_eta] using!
         (Fintype.sum_fiberwise
           (elementaryLayerTopAxis π hπ)
           (fun N : {N : Subgroup G // N.Normal} ↦

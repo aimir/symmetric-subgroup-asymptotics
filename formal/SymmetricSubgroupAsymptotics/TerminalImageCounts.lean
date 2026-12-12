@@ -1,7 +1,12 @@
-import SymmetricSubgroupAsymptotics.TerminalRecordFibreWeights
+module
+
+public import SymmetricSubgroupAsymptotics.TerminalRecordFibreWeights
+
+@[expose] public section
 
 /-! Actual terminal subgroups and their complete original quotient images. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 namespace SymmetricSubgroupAsymptotics

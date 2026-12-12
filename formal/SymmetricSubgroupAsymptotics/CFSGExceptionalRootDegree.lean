@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalRootDegree
-import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalRootDegree
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
+
+@[expose] public section
 
 /-! Field-size lower bounds for proper subgroup indices in the exact
 original and classifier E6/E7/E8 models. All coordinate Cartan transport
 is explicit. No published minimum-index formula is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGExceptionalRootDegree
@@ -47,7 +52,7 @@ theorem typeE6_field_order_le_index (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.E6 q)] (H : Subgroup (CFSG.Models.E6 q)) (hH : H ≠ ⊤) :
     q.order ≤ H.index := by
   letI : Fact q.prime.Prime := ⟨q.prime_isPrime⟩
-  simpa only [q.card_field] using serreTypeE6_field_card_le_index q.Field q.prime H hH
+  simpa only [q.card_field] using! serreTypeE6_field_card_le_index q.Field q.prime H hH
 
 theorem serreTypeE7_field_card_le_index (K : Type) [Field K] [Finite K]
     (p : ℕ) [Fact p.Prime] [CharP K p] [IsSimpleGroup (Projective CartanMatrix.E₇ K)]
@@ -65,7 +70,7 @@ theorem typeE7_field_order_le_index (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.E7 q)] (H : Subgroup (CFSG.Models.E7 q)) (hH : H ≠ ⊤) :
     q.order ≤ H.index := by
   letI : Fact q.prime.Prime := ⟨q.prime_isPrime⟩
-  simpa only [q.card_field] using serreTypeE7_field_card_le_index q.Field q.prime H hH
+  simpa only [q.card_field] using! serreTypeE7_field_card_le_index q.Field q.prime H hH
 
 theorem serreTypeE8_field_card_le_index (K : Type) [Field K] [Finite K]
     (p : ℕ) [Fact p.Prime] [CharP K p] [IsSimpleGroup (Projective CartanMatrix.E₈ K)]
@@ -83,6 +88,6 @@ theorem typeE8_field_order_le_index (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.E8 q)] (H : Subgroup (CFSG.Models.E8 q)) (hH : H ≠ ⊤) :
     q.order ≤ H.index := by
   letI : Fact q.prime.Prime := ⟨q.prime_isPrime⟩
-  simpa only [q.card_field] using serreTypeE8_field_card_le_index q.Field q.prime H hH
+  simpa only [q.card_field] using! serreTypeE8_field_card_le_index q.Field q.prime H hH
 
 end SymmetricSubgroupAsymptotics.CFSGExceptionalRootDegree

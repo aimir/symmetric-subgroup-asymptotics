@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalUpperNormalizer
-import SymmetricSubgroupAsymptotics.CFSGSurjectiveMinimalOvergroups
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalUpperNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGSurjectiveMinimalOvergroups
+
+@[expose] public section
 
 /-! The four displayed parabolics are exactly the minimal overgroups of
 the literal positive Sylow normalizer in the ORIGINAL twisted E6 group.
 The actual original central-kernel theorem justifies the subgroup
 correspondence; no automorphism of the original group is lifted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalMinimalParabolics
@@ -49,7 +54,7 @@ theorem original_minimal_overgroup_eq_simpleParabolic (q : CFSG.PrimePower)
     exact ⟨a,(hminimal _ (upperGenerated_lt_parabolicGenerated
       (q.Extension 2) (definingFieldAutomorphism q 2) a) ha).symm⟩
   · rwa [upperGenerated_map_original]
-  · simpa only [upperGenerated_map_original] using hmin
+  · simpa only [upperGenerated_map_original] using! hmin
 
 theorem originalSimpleParabolic_injective (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.TwistedE6 q)] : Function.Injective (originalSimpleParabolic q) :=

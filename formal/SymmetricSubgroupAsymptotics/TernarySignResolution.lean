@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.TernarySignCocycles
+module
+
+public import SymmetricSubgroupAsymptotics.TernarySignCocycles
+
+@[expose] public section
 
 /-!
 # Exact cocycles from a finite resolution by original sign components
@@ -14,6 +18,7 @@ one may use the distinct-sign projections on an invariant quotient.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

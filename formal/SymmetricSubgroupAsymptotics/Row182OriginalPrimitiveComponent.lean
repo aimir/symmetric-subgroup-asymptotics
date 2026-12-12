@@ -2,6 +2,7 @@ import SymmetricSubgroupAsymptotics.Row182OriginalBlockKernel
 import Mathlib.GroupTheory.GroupAction.MultipleTransitivity
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Row182OriginalBlockKernel
@@ -53,8 +54,8 @@ theorem component_two_pretransitive : MulAction.IsMultiplyPretransitive componen
     exact hj1
   have hpa : p⁻¹ • a = (0 : Fin 6) := by rw [← hp0]; simp
   have hpb : p⁻¹ • b = (1 : Fin 6) := by rw [← hp1]; simp
-  exact ⟨q * p⁻¹, by simpa only [mul_smul, hpa] using hq0,
-    by simpa only [mul_smul, hpb] using hq1⟩
+  exact ⟨q * p⁻¹, by simpa only [mul_smul, hpa] using! hq0,
+    by simpa only [mul_smul, hpb] using! hq1⟩
 
 instance component_primitive : MulAction.IsPreprimitive component (Fin 6) :=
   MulAction.isPreprimitive_of_is_two_pretransitive component_two_pretransitive

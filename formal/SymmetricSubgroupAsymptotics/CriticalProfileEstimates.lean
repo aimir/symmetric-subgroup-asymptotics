@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CriticalProductTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CriticalProductTransport
+
+@[expose] public section
 
 /-! Actual canonical/noncanonical critical-model families and their estimates. -/
 

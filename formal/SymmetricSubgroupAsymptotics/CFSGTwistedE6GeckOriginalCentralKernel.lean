@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGPGeneratedCentralKernel
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckGeneratedPositiveSylow
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalOppositeAlignment
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPGeneratedCentralKernel
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckGeneratedPositiveSylow
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalOppositeAlignment
+
+@[expose] public section
 
 /-! The literal map from J to the ORIGINAL twisted E6 projective group
 has central kernel. The original action kernel is central, while the
@@ -8,6 +12,7 @@ second central-quotient layer is controlled by actual p-group generation
 and the injective positive Sylow. No perfectness or whole-source
 faithfulness is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

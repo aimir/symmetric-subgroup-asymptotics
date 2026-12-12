@@ -6,6 +6,9 @@ import Mathlib.GroupTheory.SpecificGroups.Alternating
 isomorphism, and through a literal finite point relabeling. Normalizer
 solubility is neither required nor inferred by this generation transport. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

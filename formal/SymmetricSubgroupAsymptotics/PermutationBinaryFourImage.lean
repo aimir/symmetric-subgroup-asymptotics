@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.PermutationBinaryFourRegular
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationBinaryFourRegular
+
+@[expose] public section
 
 /-! The extremal fixed-quotient conclusion for a possibly nonfaithful
 original action. The complete displacement evaluation kernel equals
@@ -7,6 +11,7 @@ actual permutation image, rather than a replacement acting group, that
 has the physical degree's cardinality.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite
@@ -38,7 +43,7 @@ theorem displacementEvaluation_ker_eq_permutation_ker_of_maximal_fixed_quotient
     rw [retainedStabilizerVanishing_eq_top,finrank_top,
       displacementSlice_invariants_finrank,hdim,Nat.sub_self,pow_zero] at ho
     have hy : Fintype.card (MulAction.orbit (displacementEvaluation (G := G) x).ker y)=1 := by
-      simpa only [Fintype.card_eq_nat_card] using ho
+      simpa only [Fintype.card_eq_nat_card] using! ho
     have hfixed := MulAction.mem_fixedPoints_iff_card_orbit_eq_one.mpr hy
     exact MulAction.mem_fixedPoints.mp hfixed ⟨g,hg⟩
   · intro g hg

@@ -6,6 +6,8 @@ with regular V4 block image. Reindexing the two involution orbits is the
 only point chart; actual local transport maps remain unrestricted. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

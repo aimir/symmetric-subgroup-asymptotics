@@ -6,6 +6,7 @@ import Mathlib.Tactic.Ring
 The finite-field gcd is retained in the input, and the exponential tail
 is proved by one polynomial induction, not by field enumeration. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.RankTwoClassCubeNumerics
 
 theorem twice_exponent_le_prime_power (p e:ℕ) (hp:2≤p) (he:0<e) : 2*e≤p^e := by

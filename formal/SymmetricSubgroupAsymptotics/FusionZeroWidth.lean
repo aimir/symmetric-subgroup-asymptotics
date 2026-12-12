@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.FusionNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.FusionNumerics
+
+@[expose] public section
 
 /-!
 # The zero-prefix-width fusion endpoint

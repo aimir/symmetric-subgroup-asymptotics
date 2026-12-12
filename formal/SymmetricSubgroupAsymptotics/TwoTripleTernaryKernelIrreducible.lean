@@ -5,6 +5,7 @@ import Mathlib.Algebra.Group.Subgroup.Basic
 translation subgroup full. The only finite checks are scalar arithmetic
 on F3 and two coordinate identities. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TwoTripleTernaryKernelIrreducible
 abbrev Vector := ZMod 3 × ZMod 3

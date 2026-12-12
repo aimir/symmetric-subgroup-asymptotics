@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.MonomialCoordinateRestriction
-import SymmetricSubgroupAsymptotics.RepresentationUniformJointCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.MonomialCoordinateRestriction
+public import SymmetricSubgroupAsymptotics.RepresentationUniformJointCoordinates
+
+@[expose] public section
 
 /-! Two actual nontrivial monomial orbits contribute their separate
 cyclic capacities through jointly injective restrictions. The original
 invariant subspace need not be a product of its coordinate images. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MonomialTwoOrbitUniform

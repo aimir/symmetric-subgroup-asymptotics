@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveOuterOrderNumerics
 margin, using the actual full socle and actual quotient action. The old
 half-degree bound and116-row correspondence are not asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure
@@ -24,7 +25,7 @@ theorem NonaffineData.degree_five_le_of_simpleIndex
   have horder := (hindex D.Simple D.noncommutative ell hell).1
   have hdegree := primitiveSocle_power_le_degree hf horder (D.degreeForm hell)
   have hp : ell≤ell^D.factorCount := by
-    simpa only [pow_one] using (pow_le_pow_right₀ (by omega : 1≤ell)
+    simpa only [pow_one] using! (pow_le_pow_right₀ (by omega : 1≤ell)
       (show 1≤D.factorCount by have := D.factorCount_pos; omega))
   omega
 

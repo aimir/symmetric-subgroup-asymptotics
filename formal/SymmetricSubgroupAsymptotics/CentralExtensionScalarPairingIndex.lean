@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGHeisenbergFiniteFieldIsotropy
-import SymmetricSubgroupAsymptotics.ExactHomSubgroupCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHeisenbergFiniteFieldIsotropy
+public import SymmetricSubgroupAsymptotics.ExactHomSubgroupCardinality
+
+@[expose] public section
 
 /-! A central extension with an actual nondegenerate scalar commutator
 pairing has the same sharp centre-proper index bound as a Heisenberg
@@ -7,6 +11,7 @@ group. No recognition isomorphism is needed. The central intersection
 and vector image belong to the same literal subgroup, and are restricted
 only to the prime field, never assumed linear over the full field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -83,7 +88,7 @@ theorem vectorImage_card_le [Finite F] [Finite V]
   have hs : Nat.card W^2 ≤ Nat.card V := by
     rw [hW,hV,←pow_mul]
     exact Nat.pow_le_pow_right (Fact.out : p.Prime).pos
-      (by simpa only [Nat.mul_comm] using hd)
+      (by simpa only [Nat.mul_comm] using! hd)
   have hv : Nat.card V = (Nat.card F^m)^2 := by
     rw [Module.natCard_eq_pow_finrank (K := F),hdim,←pow_mul]
     congr 1

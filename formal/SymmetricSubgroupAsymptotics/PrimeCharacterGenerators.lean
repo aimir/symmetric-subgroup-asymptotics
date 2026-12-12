@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.PrimeRelativeCharacters
-import Mathlib.GroupTheory.Rank
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeRelativeCharacters
+public import Mathlib.GroupTheory.Rank
+
+@[expose] public section
 
 /-! Evaluation on an actual generating set bounds the whole prime
 character space, hence every relative head, by the group generator rank. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics

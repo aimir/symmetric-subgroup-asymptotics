@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDLinearParameters
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAnisotropicNormForm
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankFixedPairFrame
-import Mathlib.LinearAlgebra.Pi
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDLinearParameters
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAnisotropicNormForm
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankFixedPairFrame
+public import Mathlib.LinearAlgebra.Pi
+
+@[expose] public section
 
 /-! The natural-rank-two fixed space is its literal first hyperbolic
 pair plus the anisotropic quadratic-extension norm plane. These are
 coordinates on the actual carrier, not a split-form replacement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDBasePoleCoordinates

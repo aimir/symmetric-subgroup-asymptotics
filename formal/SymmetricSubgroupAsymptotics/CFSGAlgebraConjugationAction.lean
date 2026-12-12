@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Module.Equiv.Basic
-import Mathlib.Algebra.Group.Units.Basic
-import Mathlib.Algebra.Algebra.Basic
+module
+
+public import Mathlib.Algebra.Module.Equiv.Basic
+public import Mathlib.Algebra.Group.Units.Basic
+public import Mathlib.Algebra.Algebra.Basic
+
+@[expose] public section
 
 /-! Literal conjugation by algebra units, as an actual linear group
 homomorphism. This is independent of a source presentation. -/

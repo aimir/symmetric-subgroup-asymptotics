@@ -11,6 +11,7 @@ import Mathlib.Tactic.IntervalCases
 small prime rank. These are vector-rank cases, not a group or action
 census. The full original subgroup of the literal holomorph is kept. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -40,11 +41,11 @@ private theorem permutationHom_injective (N : Type) [Group N] :
     change permutationHom N g n=n
     rw [hg]
     rfl
-  have hl : g.left=1 := by simpa only [map_one,mul_one] using hpoint 1
+  have hl : g.left=1 := by simpa only [map_one,mul_one] using! hpoint 1
   have hr : g.right=1 := by
     apply MulEquiv.ext
     intro n
-    simpa only [hl,one_mul,MulAut.one_apply] using hpoint n
+    simpa only [hl,one_mul,MulAut.one_apply] using! hpoint n
   exact SemidirectProduct.ext hl hr
 
 private theorem small_subgroup_bound (N : Type) [Group N] [Finite N]
@@ -64,7 +65,7 @@ private theorem small_subgroup_bound (N : Type) [Group N] [Finite N]
     exact (Nat.card_le_card_of_surjective ConjClasses.mk ConjClasses.mk_surjective).trans
       (f.range.card_le_card_group.trans (by
         rw [Nat.card_perm]
-        simpa using Nat.factorial_le h1))
+        simpa using! Nat.factorial_le h1))
   · simp only [if_neg h1]
     by_cases h2 : Nat.card N≤2
     · simp only [if_pos h2]
@@ -106,33 +107,33 @@ theorem binary_subgroup_class_card_le [Module (ZMod 2) (Additive N)]
     (H : Subgroup (N ⋊[MonoidHom.id (MulAut N)] MulAut N)) :
     Nat.card (ConjClasses H)≤binaryBudget r := by
   interval_cases r
-  · simpa [hcard,binaryBudget] using small_subgroup_bound N
+  · simpa [hcard,binaryBudget] using! small_subgroup_bound N
       (by rw [hcard]; decide) H
-  · simpa [hcard,binaryBudget] using small_subgroup_bound N
+  · simpa [hcard,binaryBudget] using! small_subgroup_bound N
       (by rw [hcard]; decide) H
-  · simpa [hcard,binaryBudget] using small_subgroup_bound N
+  · simpa [hcard,binaryBudget] using! small_subgroup_bound N
       (by rw [hcard]; decide) H
   · exact BinaryEightElementSemidirectClassBound.subgroup_class_card_le_twentyFour
-      rfl (by simpa using hcard) (MonoidHom.id _) Function.injective_id H
+      rfl (by simpa using! hcard) (MonoidHom.id _) Function.injective_id H
   · exact BinarySixteenParabolicSubgroupClassBound.subgroup_class_card_le_sevenSeventyTwo
-      rfl (by simpa using hcard) (MonoidHom.id _) Function.injective_id H
+      rfl (by simpa using! hcard) (MonoidHom.id _) Function.injective_id H
   · exact BinaryThirtyTwoParabolicSubgroupClassBound.subgroup_class_card_le_threeFiftyOneTwoForty
-      rfl (by simpa using hcard) (MonoidHom.id _) Function.injective_id H
+      rfl (by simpa using! hcard) (MonoidHom.id _) Function.injective_id H
   · exact BinarySixtyFourElementSemidirectClassBound.subgroup_class_card_le
-      rfl (by simpa using hcard) (MonoidHom.id _) Function.injective_id H
+      rfl (by simpa using! hcard) (MonoidHom.id _) Function.injective_id H
 
 theorem ternary_subgroup_class_card_le [Module (ZMod 3) (Additive N)]
     (r : ℕ) (hr : r≤3) (hcard : Nat.card N=3^r)
     (H : Subgroup (N ⋊[MonoidHom.id (MulAut N)] MulAut N)) :
     Nat.card (ConjClasses H)≤ternaryBudget r := by
   interval_cases r
-  · simpa [hcard,ternaryBudget] using small_subgroup_bound N
+  · simpa [hcard,ternaryBudget] using! small_subgroup_bound N
       (by rw [hcard]; decide) H
-  · simpa [hcard,ternaryBudget] using small_subgroup_bound N
+  · simpa [hcard,ternaryBudget] using! small_subgroup_bound N
       (by rw [hcard]; decide) H
   · exact NineElementSemidirectSubgroupClassGap.subgroup_class_card_le_thirtyNine
-      (by simpa using hcard) (MonoidHom.id _) Function.injective_id H
+      (by simpa using! hcard) (MonoidHom.id _) Function.injective_id H
   · exact TernaryTwentySevenParabolicSubgroupClassBound.subgroup_class_card_le_twelveTwoFortySeven
-      (by simpa using hcard) (MonoidHom.id _) Function.injective_id H
+      (by simpa using! hcard) (MonoidHom.id _) Function.injective_id H
 
 end SymmetricSubgroupAsymptotics.ElementaryPrimeHolomorphClassBound

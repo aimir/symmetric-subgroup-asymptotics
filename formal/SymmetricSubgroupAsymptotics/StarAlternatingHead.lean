@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.LinearJointAnnihilator
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.Prod
-import Mathlib.Algebra.Module.Submodule.Equiv
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.LinearJointAnnihilator
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.Prod
+public import Mathlib.Algebra.Module.Submodule.Equiv
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! The complete star family of alternating forms on U × k has a
 uniform joint-annihilator bound for every actual subspace. A vector with
@@ -11,6 +15,7 @@ Otherwise the problem is exactly the ordinary dual annihilator in U.
 No enumeration of subspaces or independent character tuples is used.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

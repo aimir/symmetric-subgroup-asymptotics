@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PrimeCharacterSubgroupCapacity
-import Mathlib.LinearAlgebra.LinearIndependent.Defs
-import Mathlib.LinearAlgebra.Pi
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeCharacterSubgroupCapacity
+public import Mathlib.LinearAlgebra.LinearIndependent.Defs
+public import Mathlib.LinearAlgebra.Pi
+
+@[expose] public section
 
 /-!
 # Joint coordinates of independent original characters
@@ -13,6 +17,7 @@ fullness from individual nontrivial characters.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

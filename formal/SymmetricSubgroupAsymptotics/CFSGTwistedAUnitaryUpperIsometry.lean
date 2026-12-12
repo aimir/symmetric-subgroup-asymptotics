@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperArrays
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperArrays
+
+@[expose] public section
 
 /-! The actual three-block form calculation for upper radical arrays.
 The hypotheses are the three displayed scalar cross-term equations;

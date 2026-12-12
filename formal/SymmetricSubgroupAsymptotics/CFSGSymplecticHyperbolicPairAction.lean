@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticFirstPairTailEquiv
-import Mathlib.GroupTheory.GroupAction.Quotient
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticFirstPairTailEquiv
+public import Mathlib.GroupTheory.GroupAction.Quotient
+
+@[expose] public section
 
 /-! The same elementary group acts transitively on actual ordered
 hyperbolic pairs. Its actual stabilizer is the smaller elementary group,
 so orbit-stabilizer supplies an exact order recurrence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticStabilizerCoordinates

@@ -1,9 +1,14 @@
-import Mathlib.GroupTheory.PGroup
+module
+
+public import Mathlib.GroupTheory.PGroup
+
+@[expose] public section
 
 /-! The original transitive action of a p-group has prime-power degree.
 The action need not be faithful and the group need not be finite. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

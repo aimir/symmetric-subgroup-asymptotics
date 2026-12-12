@@ -12,6 +12,7 @@ comparison or an enumeration of the top group.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -88,7 +89,7 @@ theorem basis_translation_mem (r : Fin 8) (i : Fin 4) :
     (Subgroup.inv_mem _ (coordinateConjugator_mem r i))
 
 def translationGroup (H : Subgroup Affine) : AddSubgroup Vector where
-  carrier := fun v => TernarySignedBlockCoordinates.translate v ∈ H
+  carrier := {v | TernarySignedBlockCoordinates.translate v ∈ H}
   zero_mem' := H.one_mem
   add_mem' := by
     intro v w hv hw

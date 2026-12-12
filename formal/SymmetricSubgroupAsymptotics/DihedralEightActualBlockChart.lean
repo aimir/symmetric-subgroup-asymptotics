@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.PermutationConjugateTopChart
 /-! Exact D8 group and physical block charts for every actual order-eight
 four-point top. Both charts come from the same Sylow conjugator. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.DihedralEightActualBlockChart
 open DihedralEightRegularKleinBlockModel DihedralEightFourPointImage

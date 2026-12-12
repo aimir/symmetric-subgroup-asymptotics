@@ -1,13 +1,18 @@
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.GroupTheory.GroupAction.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.GroupTheory.GroupAction.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! A rotation and ONE unit shear in an actual action on F3^2 give
 transitivity on the nonzero quotient vectors. The proof uses powers of
 that same shear and field row reduction. No action table, group-order,
 SL2 recognition, or splitting assumption is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.TernaryPlaneRotationShearTransitivity
 abbrev V := ZMod 3 × ZMod 3
@@ -30,7 +35,7 @@ theorem shear_pow (d : G) (hD : ∀ v : V, d • v=(v.1,v.2+v.1))
 
 theorem shear_parameter (d : G) (hD : ∀ v : V, d • v=(v.1,v.2+v.1))
     (t : ZMod 3) (v : V) : d^t.val • v=(v.1,v.2+t*v.1) := by
-  simpa only [ZMod.natCast_zmod_val] using shear_pow d hD t.val v
+  simpa only [ZMod.natCast_zmod_val] using! shear_pow d hD t.val v
 
 private theorem first_nonzero_to_unit (f d : G)
     (hF : ∀ v : V, f • v=(-v.2,v.1))
@@ -42,7 +47,7 @@ private theorem first_nonzero_to_unit (f d : G)
     rw [div_mul_cancel₀ _ ha,add_neg_cancel]
   have he : d^t.val • v=(v.1,0) := by rw [shear_parameter d hD,hs]
   rcases nonzero_scalar v.1 ha with h1 | hm
-  · exact ⟨d^t.val,by simpa only [h1] using he⟩
+  · exact ⟨d^t.val,by simpa only [h1] using! he⟩
   · refine ⟨f^2*d^t.val,?_⟩
     rw [mul_smul,he,pow_two,mul_smul,hF,hF]
     simpa only [hm,neg_zero,neg_neg]

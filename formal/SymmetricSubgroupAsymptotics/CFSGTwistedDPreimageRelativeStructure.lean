@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedElementaryIndex
-import SymmetricSubgroupAsymptotics.CFSGTwistedDDerivedFixed
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRetainedRelativeGroup
-import SymmetricSubgroupAsymptotics.CFSGCentralCocyclePGroup
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDCenterCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedElementaryIndex
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDDerivedFixed
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRetainedRelativeGroup
+public import SymmetricSubgroupAsymptotics.CFSGCentralCocyclePGroup
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDCenterCardinality
+
+@[expose] public section
 
 /-! The actual natural preimage of the original Fixed action is kept
 separate from its literal-fixed kernel. Both index-at-most-two layers
 are transported on the same original carriers. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDPreimageRelativeStructure

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalWeylTorusAction
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalOpposition
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalTorus
-import Mathlib.GroupTheory.Commutator.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalWeylTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalOpposition
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalTorus
+public import Mathlib.GroupTheory.Commutator.Basic
+
+@[expose] public section
 
 /-! The genuine fixed opposition inverts the genuine fixed torus.
 Consequently every torus square is an explicit commutator in the
 original fixed group, before taking its full central quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix commutatorElement
@@ -57,7 +62,7 @@ theorem longestWord_torusPair (K : Type) [Field K] (t : Kˣ × Kˣ) :
   apply Subtype.ext
   apply Units.ext
   simpa only [map_mul,Subgroup.coe_mul,Units.val_mul,longestWord_native,torusPair_native]
-    using longest_torus_matrix K t
+    using! longest_torus_matrix K t
 
 theorem fixedOpposition_fixedTorus (m : ℕ) (t : (Field m)ˣ) :
     fixedOpposition m*fixedTorusHom m t*(fixedOpposition m)⁻¹=

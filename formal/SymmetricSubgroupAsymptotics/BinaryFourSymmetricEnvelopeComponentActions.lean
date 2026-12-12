@@ -6,6 +6,7 @@ three-dimensional component is inflated from the odd quotient, whereas
 the active component retains a two-copy C3 action. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryFourBlockAugmentation

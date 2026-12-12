@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.BinaryPlaneFaithfulOriginalOddSocles
 /-! A literal elementary-binary extension of A4 has one cubic order
 factor, so the nonbinary part of every original quotient socle costs one. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.AlternatingEdgeOriginalOddSocles
 open AlternatingEdgeOriginalSocleCoinvariance (Top)
@@ -31,16 +32,16 @@ theorem normalGen_le_one {G : Type} [Group G] [Finite G]
     (E : OriginalKernelModuleChart pi A) (N : Subgroup G) [N.Normal] :
     MarkedC4.normalGen
       (minimalNormalSoclePart (G ⧸ N) (fun M => ¬ IsPGroup 2 M)) ≤ 1 := by
-  letI : IsSolvable (Equiv.Perm (Fin 4)) := naturalS4_isSolvable
-  letI : IsSolvable Top := solvable_of_solvable_injective
+  letI : Group.IsSolvable (Equiv.Perm (Fin 4)) := naturalS4_isSolvable
+  letI : Group.IsSolvable Top := solvable_of_solvable_injective
     (show Function.Injective (alternatingGroup (Fin 4)).subtype from fun _ _ h => Subtype.ext h)
-  letI : IsSolvable pi.ker := isSolvable_of_comm (fun x y =>
+  letI : Group.IsSolvable pi.ker := Group.isSolvable_of_comm (fun x y =>
     E.equiv.symm.injective (by rw [map_mul,map_mul,mul_comm]))
-  letI : IsSolvable G := solvable_of_ker_le_range pi.ker.subtype pi
+  letI : Group.IsSolvable G := solvable_of_ker_le_range pi.ker.subtype pi
     (by rw [Subgroup.range_subtype])
   obtain ⟨k,hG⟩ := exists_single_cubic_order pi hpi A E
   have hdiv : Nat.card (G ⧸ N) ∣ 2^k*3 := by
-    simpa only [hG,Nat.mul_comm] using Subgroup.card_quotient_dvd_card N
+    simpa only [hG,Nat.mul_comm] using! Subgroup.card_quotient_dvd_card N
   exact nonbinarySocle_normalGen_le_one_of_isSolvable_ternaryOddPart hdiv
 
 end SymmetricSubgroupAsymptotics.AlternatingEdgeOriginalOddSocles

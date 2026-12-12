@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeElementaryGroup
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryElements
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDTerminalRootCommutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeElementaryGroup
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryElements
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDTerminalRootCommutation
+
+@[expose] public section
 
 /-! Each actual relative-root generator has defining-prime power one.
 This follows from literal root additivity and terminal commutation; no
 p-subgroup or Sylow identification is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeRootOrders
@@ -23,7 +28,7 @@ theorem rootTransvection_pow_char (K : Type) [CommRing K] (p : ℕ) [CharP K p]
     (rootTransvection K r neg i a) ^ p = 1 := by
   have hp : p • a = 0 := by rw [nsmul_eq_mul, CharP.cast_eq_zero K p, zero_mul]
   have h := congrArg Subtype.val (rootElement_pow K r neg i a p)
-  simpa only [Subgroup.coe_pow, hp, rootElement_zero, Subgroup.coe_one] using h
+  simpa only [Subgroup.coe_pow, hp, rootElement_zero, Subgroup.coe_one] using! h
 
 theorem pairedRoot_pow_prime (n : ℕ) (q : CFSG.PrimePower) (neg : Bool)
     (a : q.Extension 2) : (pairedRoot n q neg a) ^ q.prime = 1 := by

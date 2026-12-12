@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentFieldActions
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentFieldActions
+
+@[expose] public section
 
 /-! A scalar times a field map on the actual first coordinate determines
 the entire torus-normalizing automorphism of the native Suzuki
 unipotent group.  No whole rank-one recognition is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

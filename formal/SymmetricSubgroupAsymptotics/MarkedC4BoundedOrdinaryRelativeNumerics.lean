@@ -6,6 +6,7 @@ symmetric-alphabet cost is O_C(b^(3/2) log b). These numerical proofs finish
 the constructed relative-generator reduction from ordinary published
 Theorem 7, Lemma 8.5, and Kovács--Praeger. No marked counting input occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped Classical
@@ -45,7 +46,7 @@ theorem eventually_sqrt_le_linear {δ : ℝ} (hδ : 0 < δ) :
     (Nat.le_ceil _).trans (by exact_mod_cast hb)
   have hsq : 0 < δ^2 := sq_pos_of_pos hδ
   have hmul : 1 ≤ δ^2*(b : ℝ) := by
-    simpa only [mul_comm] using (div_le_iff₀ hsq).mp hlarge
+    simpa only [mul_comm] using! (div_le_iff₀ hsq).mp hlarge
   have hm := mul_le_mul_of_nonneg_right hmul hb0
   apply Real.sqrt_le_iff.mpr
   exact ⟨by positivity,by nlinarith⟩

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGPSLTwoGoodSylow
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPSLTwoGoodSylow
+
+@[expose] public section
 
 /-! Literal root coordinates in the original PSL2 central quotient. The
 upper root map remains injective, and the actual determinant-one torus
@@ -35,7 +39,6 @@ theorem projectiveUpperHom_injective : Function.Injective (projectiveUpperHom (F
   have he := congrArg (fun M : Matrix (Fin 2) (Fin 2) F => M 0 1) hs
   have hl : Matrix.scalar (Fin 2) ((upper a.toAdd).val 0 0) 0 1=0 := by
     simp only [Matrix.scalar_apply,Matrix.diagonal_apply_ne _ (by decide : (0 : Fin 2)≠1)]
-  dsimp only at he
   rw [hl,upper_entry01] at he
   exact congrArg Multiplicative.ofAdd he.symm
 
@@ -84,6 +87,7 @@ theorem projective_weyl_upper (a : F) :
   rw [←map_inv,←map_mul,←map_mul,weyl_upper]
 
 theorem sl_weyl_coe : (weyl (F:=F)).val=!![0,1;-1,0] := by
+  change (upper (1:F)).val * (lower (-1:F)).val * (upper (1:F)).val=!![0,1;-1,0]
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [weyl,upper,lower,CFSGTypeAElementaryMatrices.elementary,

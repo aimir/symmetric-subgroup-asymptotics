@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.BinaryCommonEightShearCoordinates
 /-! Common shear monomials belong to the same original invariant kernel,
 via the explicit original-point labels and reversible coordinate map. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 
@@ -33,7 +36,7 @@ theorem originalPointMonomial_mem_of_coordinate_mem
       (F.originalCoordinateSubrepresentation W).toSubmodule := by
     rwa [F.originalPointMonomial_coordinates]
   have hm' := (F.mem_originalCoordinateSubrepresentation_iff W _).mp hm
-  simpa only [LinearEquiv.symm_apply_apply] using hm'
+  simpa only [LinearEquiv.symm_apply_apply] using! hm'
 
 theorem regular_zero_originalPointMonomial_mem
     (W : Subrepresentation (permutationFunctionRepresentation (ZMod 2) U X))

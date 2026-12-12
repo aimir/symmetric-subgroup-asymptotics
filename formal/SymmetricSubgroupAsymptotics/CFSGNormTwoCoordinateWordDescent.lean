@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateInversionCount
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateInversionCount
+
+@[expose] public section
 
 /-! Finite inversion drops telescope along a literal word whose successive
 simple images are negative. The hypothesis records the actual prefixes,
 without a Coxeter presentation or enumeration of the Weyl group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -25,12 +30,12 @@ theorem inversionCount_append_of_prefix_negative (w v : List (Fin r))
   | nil=>simp only [List.append_nil,List.length_nil,add_zero]
   | cons i v ih=>
     have hfirst := inversionCount_append_simple A hd hs hp ho w i
-      (by simpa only [List.append_nil] using hneg [] i v rfl)
+      (by simpa only [List.append_nil] using! hneg [] i v rfl)
     have hrest : ∀u j t,v=u++j::t→
         ∀k,(wordRoot A hs hp b₀ s₀ ((w++[i])++u) (s₀ j)).val k≤0 := by
       intro u j t he
       have hpref : i::v=(i::u)++j::t := by rw [he]; rfl
-      simpa only [List.append_assoc,List.singleton_append] using hneg (i::u) j t hpref
+      simpa only [List.append_assoc,List.singleton_append] using! hneg (i::u) j t hpref
     have htail := ih (w++[i]) hrest
     have he : (w++[i])++v=w++(i::v) := by
       simp only [List.append_assoc,List.singleton_append]

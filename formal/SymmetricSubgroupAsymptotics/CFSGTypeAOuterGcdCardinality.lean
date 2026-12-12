@@ -8,6 +8,7 @@ finite-field bound 2*gcd(q-1,n)*|Aut(F)|. The original root geometry and
 oriented collineation theorem are unchanged; only their central scalar
 count is sharpened. No abstract automorphism lifting premise is added. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeAOuterGcdCardinality
 open PrimitiveSocleRawStructure
@@ -55,7 +56,7 @@ theorem typeA_higher_outer_card_le_gcd (r:ℕ) (hr:2≤r) (q:CFSG.PrimePower)
     Nat.card (Outer (CFSG.Models.A r q)) ≤
       2*((q.order-1).gcd (r+1))*q.exponent := by
   letI : Fact q.prime.Prime := ⟨q.prime_isPrime⟩
-  simpa only [q.card_field,CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q] using
+  simpa only [q.card_field,CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q] using!
     outer_card_le_gcd (F:=q.Field) q.prime (by omega : 3≤r+1)
 
 end SymmetricSubgroupAsymptotics.CFSGTypeAOuterGcdCardinality

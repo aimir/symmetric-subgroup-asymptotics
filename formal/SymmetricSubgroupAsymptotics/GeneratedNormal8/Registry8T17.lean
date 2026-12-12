@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.GeneratedNormal8.States8T17
+module
+
+public import SymmetricSubgroupAsymptotics.GeneratedNormal8.States8T17
+
+@[expose] public section
 
 /-! All original normal subgroups of 8T17, by checked central-involution
 closure in the complete literal quotient rows. Acceptance is separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 set_option linter.unusedVariables false
@@ -10,7 +15,7 @@ noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryNormal8T17
 local instance : Group Source := BinaryMenuCayley8T17.group
 
-private def child0 (z : N0.state.Row) : Fin 12 :=
+def child0 (z : N0.state.Row) : Fin 12 :=
   ((if z.index.val < 16 then (if z.index.val < 8 then (if z.index.val < 4 then (if z.index.val < 2 then (if z.index.val < 1 then 0 else 0) else (if z.index.val < 3 then 0 else 0)) else (if z.index.val < 6 then (if z.index.val < 5 then 0 else 0) else (if z.index.val < 7 then 0 else 0))) else (if z.index.val < 12 then (if z.index.val < 10 then (if z.index.val < 9 then 0 else 0) else (if z.index.val < 11 then 0 else 0)) else (if z.index.val < 14 then (if z.index.val < 13 then 0 else 0) else (if z.index.val < 15 then 0 else 0)))) else (if z.index.val < 24 then (if z.index.val < 20 then (if z.index.val < 18 then (if z.index.val < 17 then 0 else 0) else (if z.index.val < 19 then 0 else 0)) else (if z.index.val < 22 then (if z.index.val < 21 then 0 else 0) else (if z.index.val < 23 then 0 else 0))) else (if z.index.val < 28 then (if z.index.val < 26 then (if z.index.val < 25 then 0 else 0) else (if z.index.val < 27 then 1 else 0)) else (if z.index.val < 30 then (if z.index.val < 29 then 0 else 0) else (if z.index.val < 31 then 0 else 0))))) : Fin 12)
 
 private theorem child0_generator_mem (z : N0.state.Row)
@@ -229,7 +234,7 @@ private theorem child0_card (z : N0.state.Row)
   · have hf : ¬N0.state.centralRowTests generators_full ⟨(31 : Fin 32)⟩ := by unfold BinaryNormalState.centralRowTests; decide +kernel
     exact False.elim (hf ht)
 
-private def child1 (z : N1.state.Row) : Fin 12 :=
+def child1 (z : N1.state.Row) : Fin 12 :=
   ((if z.index.val < 8 then (if z.index.val < 4 then (if z.index.val < 2 then (if z.index.val < 1 then 0 else 0) else (if z.index.val < 3 then 0 else 6)) else (if z.index.val < 6 then (if z.index.val < 5 then 0 else 0) else (if z.index.val < 7 then 0 else 0))) else (if z.index.val < 12 then (if z.index.val < 10 then (if z.index.val < 9 then 0 else 0) else (if z.index.val < 11 then 0 else 0)) else (if z.index.val < 14 then (if z.index.val < 13 then 2 else 0) else (if z.index.val < 15 then 0 else 3)))) : Fin 12)
 
 private theorem child1_generator_mem (z : N1.state.Row)
@@ -370,7 +375,7 @@ private theorem child1_card (z : N1.state.Row)
   · change Nat.card N3.kernel=Nat.card N1.kernel*2
     rw [N3.kernel_card,N1.kernel_card]
 
-private def child2 (z : N2.state.Row) : Fin 12 :=
+def child2 (z : N2.state.Row) : Fin 12 :=
   ((if z.index.val < 4 then (if z.index.val < 2 then (if z.index.val < 1 then 0 else 0) else (if z.index.val < 3 then 0 else 7)) else (if z.index.val < 6 then (if z.index.val < 5 then 0 else 0) else (if z.index.val < 7 then 0 else 0))) : Fin 12)
 
 private theorem child2_generator_mem (z : N2.state.Row)
@@ -449,7 +454,7 @@ private theorem child2_card (z : N2.state.Row)
   · have hf : ¬N2.state.centralRowTests generators_full ⟨(7 : Fin 8)⟩ := by unfold BinaryNormalState.centralRowTests; decide +kernel
     exact False.elim (hf ht)
 
-private def child3 (z : N3.state.Row) : Fin 12 :=
+def child3 (z : N3.state.Row) : Fin 12 :=
   ((if z.index.val < 4 then (if z.index.val < 2 then (if z.index.val < 1 then 0 else 0) else (if z.index.val < 3 then 5 else 7)) else (if z.index.val < 6 then (if z.index.val < 5 then 0 else 0) else (if z.index.val < 7 then 4 else 0))) : Fin 12)
 
 private theorem child3_generator_mem (z : N3.state.Row)
@@ -542,7 +547,7 @@ private theorem child3_card (z : N3.state.Row)
   · have hf : ¬N3.state.centralRowTests generators_full ⟨(7 : Fin 8)⟩ := by unfold BinaryNormalState.centralRowTests; decide +kernel
     exact False.elim (hf ht)
 
-private def child4 (z : N4.state.Row) : Fin 12 :=
+def child4 (z : N4.state.Row) : Fin 12 :=
   ((if z.index.val < 2 then (if z.index.val < 1 then 0 else 0) else (if z.index.val < 3 then 9 else 0)) : Fin 12)
 
 private theorem child4_generator_mem (z : N4.state.Row)
@@ -597,7 +602,7 @@ private theorem child4_card (z : N4.state.Row)
   · have hf : ¬N4.state.centralRowTests generators_full ⟨(3 : Fin 4)⟩ := by unfold BinaryNormalState.centralRowTests; decide +kernel
     exact False.elim (hf ht)
 
-private def child5 (z : N5.state.Row) : Fin 12 :=
+def child5 (z : N5.state.Row) : Fin 12 :=
   ((if z.index.val < 2 then (if z.index.val < 1 then 0 else 0) else (if z.index.val < 3 then 9 else 0)) : Fin 12)
 
 private theorem child5_generator_mem (z : N5.state.Row)
@@ -652,7 +657,7 @@ private theorem child5_card (z : N5.state.Row)
   · have hf : ¬N5.state.centralRowTests generators_full ⟨(3 : Fin 4)⟩ := by unfold BinaryNormalState.centralRowTests; decide +kernel
     exact False.elim (hf ht)
 
-private def child6 (z : N6.state.Row) : Fin 12 :=
+def child6 (z : N6.state.Row) : Fin 12 :=
   ((if z.index.val < 4 then (if z.index.val < 2 then (if z.index.val < 1 then 0 else 0) else (if z.index.val < 3 then 0 else 0)) else (if z.index.val < 6 then (if z.index.val < 5 then 0 else 0) else (if z.index.val < 7 then 0 else 7))) : Fin 12)
 
 private theorem child6_generator_mem (z : N6.state.Row)
@@ -731,7 +736,7 @@ private theorem child6_card (z : N6.state.Row)
   · change Nat.card N7.kernel=Nat.card N6.kernel*2
     rw [N7.kernel_card,N6.kernel_card]
 
-private def child7 (z : N7.state.Row) : Fin 12 :=
+def child7 (z : N7.state.Row) : Fin 12 :=
   ((if z.index.val < 2 then (if z.index.val < 1 then 0 else 10) else (if z.index.val < 3 then 9 else 8)) : Fin 12)
 
 private theorem child7_generator_mem (z : N7.state.Row)
@@ -800,7 +805,7 @@ private theorem child7_card (z : N7.state.Row)
   · change Nat.card N8.kernel=Nat.card N7.kernel*2
     rw [N8.kernel_card,N7.kernel_card]
 
-private def child8 (z : N8.state.Row) : Fin 12 :=
+def child8 (z : N8.state.Row) : Fin 12 :=
   ((if z.index.val < 1 then 0 else 11) : Fin 12)
 
 private theorem child8_generator_mem (z : N8.state.Row)
@@ -843,7 +848,7 @@ private theorem child8_card (z : N8.state.Row)
   · change Nat.card N11.kernel=Nat.card N8.kernel*2
     rw [N11.kernel_card,N8.kernel_card]
 
-private def child9 (z : N9.state.Row) : Fin 12 :=
+def child9 (z : N9.state.Row) : Fin 12 :=
   ((if z.index.val < 1 then 0 else 11) : Fin 12)
 
 private theorem child9_generator_mem (z : N9.state.Row)
@@ -886,7 +891,7 @@ private theorem child9_card (z : N9.state.Row)
   · change Nat.card N11.kernel=Nat.card N9.kernel*2
     rw [N11.kernel_card,N9.kernel_card]
 
-private def child10 (z : N10.state.Row) : Fin 12 :=
+def child10 (z : N10.state.Row) : Fin 12 :=
   ((if z.index.val < 1 then 0 else 11) : Fin 12)
 
 private theorem child10_generator_mem (z : N10.state.Row)
@@ -929,7 +934,7 @@ private theorem child10_card (z : N10.state.Row)
   · change Nat.card N11.kernel=Nat.card N10.kernel*2
     rw [N11.kernel_card,N10.kernel_card]
 
-private def child11 (z : N11.state.Row) : Fin 12 :=
+def child11 (z : N11.state.Row) : Fin 12 :=
   (0 : Fin 12)
 
 private theorem child11_generator_mem (z : N11.state.Row)
@@ -959,7 +964,7 @@ private theorem child11_card (z : N11.state.Row)
   · have hf : ¬N11.state.centralRowTests generators_full ⟨(0 : Fin 1)⟩ := by unfold BinaryNormalState.centralRowTests; decide +kernel
     exact False.elim (hf ht)
 
-private def child : (i : Fin 12) → (states i).Row → Fin 12 :=
+def child : (i : Fin 12) → (states i).Row → Fin 12 :=
   (Fin.cases child0 (Fin.cases child1 (Fin.cases child2 (Fin.cases child3 (Fin.cases child4 (Fin.cases child5 (Fin.cases child6 (Fin.cases child7 (Fin.cases child8 (Fin.cases child9 (Fin.cases child10 (Fin.cases child11 (fun i => Fin.elim0 i)))))))))))))
 
 def registry : BinaryNormalRegistry generators generators_full states where

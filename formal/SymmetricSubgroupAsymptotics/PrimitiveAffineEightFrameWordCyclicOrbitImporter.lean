@@ -11,6 +11,7 @@ table indexed only by distinct cyclic invariant submodules.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

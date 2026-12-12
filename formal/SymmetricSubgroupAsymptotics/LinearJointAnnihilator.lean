@@ -1,4 +1,8 @@
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+module
+
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+
+@[expose] public section
 
 /-! Uniform joint-annihilator dimensions from actual single and pair
 kernel bounds. A linear family F of maps defines the parameters vanishing
@@ -6,6 +10,7 @@ on an arbitrary subspace W. No enumeration of W is needed. For bilinear
 forms, take the target U to be the dual of their original vector space;
 alternation is not required by these purely linear implications. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.ModuleUniformProjectorSharing
 /-! The projector is an actual element of the retained S4 group algebra. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped MonoidAlgebra
 

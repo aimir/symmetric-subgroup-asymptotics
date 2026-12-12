@@ -5,6 +5,7 @@ All diagonal normal ranks are in the actual physical quotient factors. This
 allows ordinary local rank results to descend from original transitive
 factors without assigning invented transitive actions to their quotients. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualNormalSubdirectFiltration
@@ -19,7 +20,8 @@ instance layerNormal (m : ℕ) : (layer F G U m).Normal := inferInstanceAs (U �
 def diagonal (i : Fin t) : Subgroup (F i) :=
   (layer F G U (i.val+1)).map (coordinate F G i)
 
-instance diagonalNormal (i : Fin t) : (diagonal F G U i).Normal :=
+include hsurj in
+theorem diagonalNormal (i : Fin t) : (diagonal F G U i).Normal :=
   Subgroup.Normal.map inferInstance (coordinate F G i) (hsurj i)
 
 theorem layer_zero : layer F G U 0=⊥ := by simp [layer,prefix_zero]
@@ -47,7 +49,7 @@ theorem generators_spec (m : ℕ) (hm : m<t) :
       (generators F G U hsurj m : Set G)⊆layer F G U (m+1) ∧
       layer F G U (m+1)≤Subgroup.normalClosure (generators F G U hsurj m : Set G) ⊔
         layer F G U m := by
-  simpa only [generators,dif_pos hm] using
+  simpa only [generators,dif_pos hm] using!
     Classical.choose_spec (exists_generators F G U hsurj ⟨m,hm⟩)
 
 include hsurj in
@@ -67,7 +69,7 @@ theorem normalGen_le_sum_diagonal : normalGen U≤∑ i : Fin t,normalGen (diago
     · intro i hi; simp only [dif_pos i.isLt]]
   apply Finset.sum_le_sum
   intro m hm
-  simpa only [dif_pos (Finset.mem_range.mp hm)] using
+  simpa only [dif_pos (Finset.mem_range.mp hm)] using!
     (generators_spec F G U hsurj m (Finset.mem_range.mp hm)).1
 
 include hsurj in

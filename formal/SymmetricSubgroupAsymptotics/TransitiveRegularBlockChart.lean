@@ -5,6 +5,9 @@ import Mathlib.Data.Fintype.EquivFin
 actual regular chart. Any group isomorphism then transports it to the
 regular canonical top, without searching for a permutation conjugator. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TransitiveRegularBlockChart
 variable {Q R I : Type} [Group Q] [Group R] [MulAction Q I]

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoCompleteOuterBudget
-import SymmetricSubgroupAsymptotics.CFSGGTwoIndexSquareSufficientSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCompleteOuterBudget
+public import SymmetricSubgroupAsymptotics.CFSGGTwoIndexSquareSufficientSimpleIndex
+
+@[expose] public section
 
 /-! The original G2 branch is discharged completely from the remaining
 sufficient-simple-index model callback. All other residuals are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

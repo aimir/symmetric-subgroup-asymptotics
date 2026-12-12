@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryStructuredEpiPolynomial
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryStructuredEpiPolynomial
+
+@[expose] public section
 
 /-! Uniform polynomial losses for actual structured epimorphism counts.
 The source-order bound concerns the same original source. A common bound
@@ -6,6 +10,7 @@ on the explicit target constants suffices for a fixed finite alphabet;
 the center and derived slopes are not enlarged or discarded.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 
@@ -56,7 +61,7 @@ theorem binaryStructured_polynomial_prod_le_uniform
         (C*(s+2)^C)^I.card := by
   calc
     _ ≤ ∏ _i ∈ I, C*(s+2)^C :=
-      Finset.prod_le_prod (fun _ _ => Nat.zero_le _) (fun i hi =>
+      Finset.prod_le_prod₀ (fun _ _ => Nat.zero_le _) (fun i hi =>
         binaryStructured_polynomial_le_uniform (Q i) (d i) s C (hd i hi) (hC i hi))
     _ = _ := by simp
 

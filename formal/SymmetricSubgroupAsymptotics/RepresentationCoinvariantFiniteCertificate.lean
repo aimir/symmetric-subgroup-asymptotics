@@ -11,6 +11,7 @@ head.  This file is the generic Lean consumer of that finite calculation.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -62,11 +63,11 @@ theorem representationCoinvariantsKer_apply_mem
         change (rho g⁻¹ * rho g) x = x
         rw [← map_mul, inv_mul_cancel, map_one]
         rfl]
-  | zero => simpa only [map_zero] using
+  | zero => simpa only [map_zero] using!
       (Representation.Coinvariants.ker rho).zero_mem
-  | add x y _ _ hx hy => simpa only [map_add] using
+  | add x y _ _ hx hy => simpa only [map_add] using!
       (Representation.Coinvariants.ker rho).add_mem hx hy
-  | smul a x _ hx => simpa only [map_smul] using
+  | smul a x _ hx => simpa only [map_smul] using!
       (Representation.Coinvariants.ker rho).smul_mem a hx
 
 /-- If the displayed tuple generates the acting group, its literal

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.Suz
-import SymmetricSubgroupAsymptotics.MatrixNaturalRowDotReflection
+module
+
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.Suz
+public import SymmetricSubgroupAsymptotics.MatrixNaturalRowDotReflection
+
+@[expose] public section
 
 /-! ONE selected Suz ROW0 / COLUMN0 scalar pilot. The128 selected literal
 digits and packed codes are UNTRUSTED DATA until the four binding proofs
@@ -7,6 +11,7 @@ and one scalar Nat-mod proof below pass. No full vector-return, matrix
 square, parity or other-row assertion is made. Original source SHAf38e6896561efb319e20bb19b296784ef2b349b7d0d5768be37d64feee6ac3db.
 No resource option is raised. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGSuzPackedRowZeroPilot
@@ -157,10 +162,12 @@ def columnCode : ℕ := 85577187065045653950764877966807221606
 
 theorem raw_row_binding : ∀ j : Fin 64,
     rawDigit CFSG.Models.MatrixGroups.Suz.rows1 0 j.val = rowDigit j.val := by
+  simp only [rawDigit, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem raw_column_binding : ∀ j : Fin 64,
     rawDigit CFSG.Models.MatrixGroups.Suz.rows1 j.val 0 = columnDigit j.val := by
+  simp only [rawDigit, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem packed_row_binding : ∀ j : Fin 64,

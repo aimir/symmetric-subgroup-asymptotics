@@ -81,7 +81,7 @@ theorem m11a_centralizer_le_alternating :
   constructor
   · intro c hc
     have hc11 : c = 11 := by
-      simpa using hc
+      simpa using! hc
     subst c
     exact ⟨5, rfl⟩
   · constructor
@@ -102,7 +102,7 @@ theorem rep11A_rep11B_not_isConj :
   rcases isConj_iff.mp h with ⟨g, hg⟩
   have hperm0 := congrArg (fun z : M11 => (z : Perm11)) hg
   have hperm : g.1 * m11a * g.1⁻¹ = rep11BPerm := by
-    simpa [representativeM11_rep11AIndex_val, rep11BM11_val] using hperm0
+    simpa [representativeM11_rep11AIndex_val, rep11BM11_val] using! hperm0
   have hcback : rep11ABOddConjugator⁻¹ * rep11BPerm * rep11ABOddConjugator = m11a := by
     rw [← rep11ABOddConjugator_conj]
     simp [mul_assoc]
@@ -122,7 +122,7 @@ theorem rep11A_rep11B_not_isConj :
     rw [Subgroup.mem_centralizer_singleton_iff]
     have hzmul :=
       congrArg (fun z : Perm11 => z * (rep11ABOddConjugator⁻¹ * g.1)) hzconj
-    simpa [mul_assoc] using hzmul
+    simpa [mul_assoc] using! hzmul
   have hzAlt : rep11ABOddConjugator⁻¹ * g.1 ∈ alternatingGroup (Fin 11) :=
     m11a_centralizer_le_alternating hzcent
   have hzsign1 : Equiv.Perm.sign (rep11ABOddConjugator⁻¹ * g.1) = 1 :=
@@ -205,7 +205,7 @@ theorem rep8ABConjugator_eq_of_conj_of_images (g : Perm11)
       g (representativePerm rep8AIndex x) = representativePerm rep8BIndex (g x) := by
     intro x
     have happly := congrArg (fun p : Perm11 => p (g x)) hconj
-    simpa using happly
+    simpa using! happly
   have h0 : g (0 : Fin 11) = rep8ABConjugator k s (0 : Fin 11) := by
     have hg0 : g (0 : Fin 11) = 0 := by
       have hfix := hstep (0 : Fin 11)
@@ -296,7 +296,7 @@ theorem rep8_conj_maps_zero (g : Perm11)
       g (representativePerm rep8AIndex x) = representativePerm rep8BIndex (g x) := by
     intro x
     have happly := congrArg (fun p : Perm11 => p (g x)) hconj
-    simpa using happly
+    simpa using! happly
   have hfix := hstep (0 : Fin 11)
   change g (0 : Fin 11) = representativePerm rep8BIndex (g (0 : Fin 11)) at hfix
   generalize h0v : g (0 : Fin 11) = y at hfix ⊢
@@ -313,7 +313,7 @@ theorem rep8_conj_maps_one_or_two (g : Perm11)
       g (representativePerm rep8AIndex x) = representativePerm rep8BIndex (g x) := by
     intro x
     have happly := congrArg (fun p : Perm11 => p (g x)) hconj
-    simpa using happly
+    simpa using! happly
   have h12 := hstep (1 : Fin 11)
   have h21 := hstep (2 : Fin 11)
   change g (2 : Fin 11) = representativePerm rep8BIndex (g (1 : Fin 11)) at h12
@@ -354,7 +354,7 @@ theorem rep8ABConjugator_exists_of_conj (g : Perm11)
       g (representativePerm rep8AIndex x) = representativePerm rep8BIndex (g x) := by
     intro x
     have happly := congrArg (fun p : Perm11 => p (g x)) hconj
-    simpa using happly
+    simpa using! happly
   have h0 := rep8_conj_maps_zero g hconj
   rcases rep8_conj_maps_one_or_two g hconj with h1 | h1
   · have h2 : g (2 : Fin 11) = 2 := by
@@ -460,7 +460,7 @@ theorem rep8A_rep8B_not_isConj :
   rcases isConj_iff.mp h with ⟨g, hg⟩
   have hperm0 := congrArg (fun z : M11 => (z : Perm11)) hg
   have hperm : g.1 * representativePerm rep8AIndex * g.1⁻¹ = representativePerm rep8BIndex := by
-    simpa [representativeM11_val] using hperm0
+    simpa [representativeM11_val] using! hperm0
   rcases rep8ABConjugator_exists_of_conj g.1 hperm with ⟨k, s, hgks⟩
   have hpres : WittDesign.PreservesWittBlocks (rep8ABConjugator k s) := by
     rw [← hgks]
@@ -476,9 +476,9 @@ theorem classOrbit_disjoint_of_not_isConj {i j : Fin 10}
   rw [Set.disjoint_left]
   intro x hxi hxj
   have hxi' : IsConj x (representativeM11 i) := by
-    simpa [classOrbit] using (ConjAct.mem_orbit_conjAct.mp hxi)
+    simpa [classOrbit] using! (ConjAct.mem_orbit_conjAct.mp hxi)
   have hxj' : IsConj x (representativeM11 j) := by
-    simpa [classOrbit] using (ConjAct.mem_orbit_conjAct.mp hxj)
+    simpa [classOrbit] using! (ConjAct.mem_orbit_conjAct.mp hxj)
   exact hnot (hxi'.symm.trans hxj')
 
 /-- The `11A` and `11B` conjugacy orbits are disjoint. -/

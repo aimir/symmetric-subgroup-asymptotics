@@ -11,6 +11,7 @@ only composite top is4, where the same-source binary prime-multiplicity
 cost is five. No induction, global Tracey/MN, action catalogue, local
 capacity certificate, or finite-model generator assumption occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalAffineFiveSevenBoundedSharpStep
 open PrimitiveSocleRawStructure OriginalBlockOrdinaryCompressionState
@@ -42,12 +43,12 @@ private theorem component_cardFactors_le_three
 private theorem prime_top_rank (ht : Nat.card block.Points = 2 ∨ Nat.card block.Points = 3) :
     MarkedC4.genRank block.Top ≤ Nat.card block.Points-1 := by
   have hcard : Nat.card block.Top ≤ (Nat.card block.Points).factorial := by
-    simpa only [Nat.card_perm] using Nat.card_le_card_of_injective
+    simpa only [Nat.card_perm] using! Nat.card_le_card_of_injective
       (MulAction.toPermHom block.Top block.Points) MulAction.toPerm_injective
   rcases ht with ht | ht
   · rw [ht] at hcard ⊢
     exact FiniteGroupBinaryOrderGenerators.genRank_le_of_card_le_two_pow block.Top 1
-      (by simpa only [Nat.factorial_succ,Nat.factorial_zero] using hcard)
+      (by simpa only [Nat.factorial_succ,Nat.factorial_zero] using! hcard)
   · rw [ht] at hcard ⊢
     norm_num only [Nat.factorial_succ,Nat.factorial_zero] at hcard
     by_contra hh
@@ -61,7 +62,7 @@ theorem genRank_le_sharpFloor
     (hr : Nat.card block.Fibre = 5 ∨ Nat.card block.Fibre = 7) (hsmall : n < 22) :
     MarkedC4.genRank J ≤ sharpFloor n := by
   have hproduct : Nat.card block.Fibre*Nat.card block.Points = n := by
-    simpa only [Nat.card_fin] using block.degree_product
+    simpa only [Nat.card_fin] using! block.degree_product
   have ht2 := block.degrees_ge_two.2
   have hr5 : 5 ≤ Nat.card block.Fibre := by rcases hr with h | h <;> omega
   have ht4 : Nat.card block.Points ≤ 4 := by nlinarith only [hproduct,hr5,hsmall]
@@ -69,7 +70,7 @@ theorem genRank_le_sharpFloor
       Nat.card block.Points = 4 := by omega
   have hOmega := component_cardFactors_le_three J block P hr
   have hI : 2 ≤ Fintype.card block.Points := by
-    simpa only [Fintype.card_eq_nat_card] using ht2
+    simpa only [Fintype.card_eq_nat_card] using! ht2
   rcases htcases with ht | ht | ht
   · have hprime : (Fintype.card block.Points).Prime := by
       rw [Fintype.card_eq_nat_card,ht]; decide
@@ -81,7 +82,7 @@ theorem genRank_le_sharpFloor
     have hg : MarkedC4.genRank J ≤ 4 := by omega
     rcases hr with hr | hr
     · have hn : n = 10 := by rw [hr,ht] at hproduct; omega
-      exact hg.trans (by simpa only [hn] using
+      exact hg.trans (by simpa only [hn] using!
         SmallPrimeTopSharpFloorCertificates.four_le_sharpFloor_ten)
     · have hn : n = 14 := by rw [hr,ht] at hproduct; omega
       exact hg.trans ((by decide : 4 ≤ 6).trans
@@ -117,7 +118,7 @@ theorem genRank_le_sharpFloor
     have htop := SmallFourPointOrdinaryGenerators.genRank_le_two
       (G := block.Top) (X := block.Points) ht
     have hg : MarkedC4.genRank J ≤ 7 := by omega
-    exact hg.trans ((by decide : 7 ≤ 8).trans (by simpa only [hn] using
+    exact hg.trans ((by decide : 7 ≤ 8).trans (by simpa only [hn] using!
       SmallPrimeTopSharpFloorCertificates.eight_le_sharpFloor_twenty))
 
 include P in

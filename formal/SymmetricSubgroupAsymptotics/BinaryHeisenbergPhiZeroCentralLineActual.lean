@@ -9,6 +9,9 @@ import SymmetricSubgroupAsymptotics.NormalOrderTwo
 original denominator and kernel. Only the inner zero model is used to
 identify original generators; every outer lift offset is retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -66,7 +69,7 @@ theorem original_central_capacity_le
     have hh := congrArg c he
     change c g.val.val*generators i=generators i*c g.val.val
     rw [←hu]
-    simpa only [map_mul] using hh
+    simpa only [map_mul] using! hh
   choose index hindex using hchoose
   let t : binaryCentralTrivialDisplacements E.originalCoordinateRepresentation K.space line.space → Allowed := fun g =>
     ⟨index g,by
@@ -129,7 +132,7 @@ theorem central_axis_le_line [MulAction.IsPretransitive U X]
   have he : (fun j => F.bits k (E.canonicalPointLabels.symm j))=
       c • (fun _ : Fin 16 => (1 : ZMod 2)) := by
     funext j
-    simpa only [Pi.smul_apply,smul_eq_mul,mul_one] using
+    simpa only [Pi.smul_apply,smul_eq_mul,mul_one] using!
       F.central_kernel_bits_constant k (hNc hk) (E.canonicalPointLabels.symm j) (0 : Fin 16)
   rw [he,map_smul,canonical_constant_one_eq_line]
   exact line.space.smul_mem c ⟨_,rfl⟩

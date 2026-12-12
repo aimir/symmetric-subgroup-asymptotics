@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareBracketRootData
-import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergRootRelations
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootPairCommute
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareBracketRootData
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergRootRelations
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootPairCommute
+
+@[expose] public section
 
 /-! Actual selected-root relations for the three central factors in the
 middle-square commutator. Integral Chevalley signs are removed only under
 an explicit characteristic-two assumption. No matrix diagnostic is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement Classical

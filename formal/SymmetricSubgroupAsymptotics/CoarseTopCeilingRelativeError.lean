@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+public import Mathlib.Analysis.Complex.ExponentialBounds
+
+@[expose] public section
 
 /-! Relative rounding errors for the literal coarse top ceiling. The
 bounds are uniform intervals, not a census of integer top degrees. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CoarseTopCeilingRelativeError
 
@@ -38,12 +43,12 @@ private theorem ceil_le_of_sqrt_le (t : ℕ) (k : ℝ) (ht : 2 ≤ t) (hk : 0 < 
   have hunit : k ≤ (t : ℝ)/Real.sqrt (Real.logb 2 (t : ℝ)) := by
     apply (le_div_iff₀ hroot).mpr
     have hh := (le_div_iff₀ hk).mp hs
-    simpa only [mul_comm] using hh
+    simpa only [mul_comm] using! hh
   have hceil : (⌈(t : ℝ)/Real.sqrt (Real.logb 2 (t : ℝ))⌉₊ : ℝ) ≤
       (t : ℝ)/Real.sqrt (Real.logb 2 (t : ℝ))+1 :=
     (Nat.ceil_lt_add_one (by positivity)).le
   have herror : (1 : ℝ) ≤ ((t : ℝ)/Real.sqrt (Real.logb 2 (t : ℝ)))/k :=
-    (le_div_iff₀ hk).mpr (by simpa only [one_mul] using hunit)
+    (le_div_iff₀ hk).mpr (by simpa only [one_mul] using! hunit)
   calc
     (⌈(t : ℝ)/Real.sqrt (Real.logb 2 (t : ℝ))⌉₊ : ℝ) ≤
         (t : ℝ)/Real.sqrt (Real.logb 2 (t : ℝ))+1 := hceil
@@ -60,7 +65,7 @@ theorem ceil_le_three_halves (t : ℕ) (ht : 2 ≤ t) :
     apply (Real.sqrt_le_iff).mpr ⟨by positivity,?_⟩
     nlinarith only [hlog,sq_nonneg ((t : ℝ)-2)]
   have he : (1+1/(2 : ℝ)) = 3/2 := by norm_num
-  simpa only [he] using ceil_le_of_sqrt_le t 2 ht (by norm_num) hroot
+  simpa only [he] using! ceil_le_of_sqrt_le t 2 ht (by norm_num) hroot
 
 theorem ceil_le_nine_eighths (t : ℕ) (ht : 16 ≤ t) :
     (⌈(t : ℝ)/Real.sqrt (Real.logb 2 (t : ℝ))⌉₊ : ℝ) ≤
@@ -73,6 +78,6 @@ theorem ceil_le_nine_eighths (t : ℕ) (ht : 16 ≤ t) :
       (by linarith only [htR])
     nlinarith only [hlog,hp]
   have he : (1+1/(8 : ℝ)) = 9/8 := by norm_num
-  simpa only [he] using ceil_le_of_sqrt_le t 8 (by omega) (by norm_num) hroot
+  simpa only [he] using! ceil_le_of_sqrt_le t 8 (by omega) (by norm_num) hroot
 
 end SymmetricSubgroupAsymptotics.CoarseTopCeilingRelativeError

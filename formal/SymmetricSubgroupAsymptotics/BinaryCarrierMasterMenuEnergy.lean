@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierMasterMenu
-import SymmetricSubgroupAsymptotics.BinaryCarrierStarIntermediateEnvelope
-import SymmetricSubgroupAsymptotics.BinaryCarrierDisplayedPairs
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierMasterMenu
+public import SymmetricSubgroupAsymptotics.BinaryCarrierStarIntermediateEnvelope
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDisplayedPairs
+
+@[expose] public section
 
 /-! Numerical energy certificates for the fourteen master-envelope labels.
 Every label has physical mass eight. All pair comparisons include the two
@@ -8,6 +12,7 @@ additional star labels and retain the original displayed colors on H16.
 This module concerns scalar labels only: it does not count original normal
 subgroups or assign their individual weights. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierMasterMenuEnergy

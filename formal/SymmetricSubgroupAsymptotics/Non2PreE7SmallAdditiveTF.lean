@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7TwoFourDiagonalG
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveLin
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7TwoFourDiagonalG
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveLin
+
+@[expose] public section
 
 /-!
 # TF: the three named diagonal two-block classes (D0391)
@@ -19,6 +23,7 @@ comparator, and `|Epi(J, X)| ≤ |Aut X| · 2^(b/2)`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

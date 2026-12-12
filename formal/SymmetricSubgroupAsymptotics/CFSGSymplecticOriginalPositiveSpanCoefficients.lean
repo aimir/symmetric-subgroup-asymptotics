@@ -7,6 +7,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticOriginalPositiveSpanCoefficients
+attribute [local instance 100] LieRing.ofAssociativeRing
 open CFSG.Models.Chevalley CFSGSerreDiagram CFSGSerreSignedRootWeights
 open CFSGSymplecticSerreMatrices CFSGSymplecticOriginalRootCandidates
 open CFSGSymplecticUniformPositiveProfile CFSGSymplecticUniformPositiveTables
@@ -50,6 +51,6 @@ theorem lowering_of_mem (i : Fin r) (j : PositiveIndex r)
   have h:=source_eq_combination_of_mem r _ hmem
   simpa only [oppositeVector,LieHom.map_lie,
     rationalRepresentation_rootVector,
-    source_image,rootMatrix,Bool.false_eq_true,if_true,lowering] using h
+    source_image,rootMatrix,Bool.not_false,Bool.false_eq_true,if_true,lowering] using h
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticOriginalPositiveSpanCoefficients

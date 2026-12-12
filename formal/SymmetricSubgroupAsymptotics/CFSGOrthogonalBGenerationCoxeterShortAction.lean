@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCoxeterCoordinates
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationMonomialShortAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCoxeterCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationMonomialShortAction
+
+@[expose] public section
 
 /-! Full quadratic short-root transport by the actual B Coxeter word.
 The middle-coordinate minus sign is retained in the parameter; opposite
 signed coordinates have equal column signs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCoxeterShortAction
@@ -76,10 +81,10 @@ theorem full_short_line_transfer (r : ℕ) (H : Subgroup (Mat K (r + 1))ˣ)
   intro a
   let l := -coxeterSign K r (Sum.inl b)
   have hll : l * l = 1 := by
-    simpa only [l, neg_mul_neg] using coxeterSign_mul_self K r (Sum.inl b)
+    simpa only [l, neg_mul_neg] using! coxeterSign_mul_self K r (Sum.inl b)
   have hh := H.mul_mem (H.mul_mem hW (hB (l * a))) (H.inv_mem hW)
   rw [coxeter_short_conjugation] at hh
   have he : l * (l * a) = a := by rw [← mul_assoc, hll, one_mul]
-  simpa only [show (-coxeterSign K r (Sum.inl b)) * (l * a) = a from he] using hh
+  simpa only [show (-coxeterSign K r (Sum.inl b)) * (l * a) = a from he] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCoxeterShortAction

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryConjugacyClassTable8
-import SymmetricSubgroupAsymptotics.BinaryActionCoverage8
-import SymmetricSubgroupAsymptotics.BinarySmallConjugacyClassBase
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryConjugacyClassTable8
+public import SymmetricSubgroupAsymptotics.BinaryActionCoverage8
+public import SymmetricSubgroupAsymptotics.BinarySmallConjugacyClassBase
+
+@[expose] public section
 
 /-! The binary permutation class bound with its actual finite base installed.
 Original-point degree-eight coverage supplies the remaining finite input;
@@ -10,6 +14,7 @@ not assert the separate 38/25 bound for arbitrary nilpotent groups.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryPermutationClassBound

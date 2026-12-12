@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.RepresentationSchurRows
-import Mathlib.Tactic.FieldSimp
+module
+
+public import SymmetricSubgroupAsymptotics.RepresentationSchurRows
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-!
 # Exact numerical profile of one nonfixed Schur row

@@ -5,6 +5,8 @@ import SymmetricSubgroupAsymptotics.SolubleSocleModuleCard
 membership in its original ambient centralizer. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical IsMulCommutative MonoidAlgebra
 namespace SymmetricSubgroupAsymptotics.SolubleSocleConjugationModule
@@ -28,7 +30,7 @@ theorem scalar_identity_iff_mem_centralizer
     change g*s*g⁻¹=s at hconj
     have hm := congrArg (fun y : G => y*g) hconj
     have hcomm : g*s=s*g := by
-      simpa only [mul_assoc,inv_mul_cancel,mul_one] using hm
+      simpa only [mul_assoc,inv_mul_cancel,mul_one] using! hm
     exact hcomm.symm
   · intro h x hx
     have hs : (x.toMul : G) ∈ submoduleGroup N S :=

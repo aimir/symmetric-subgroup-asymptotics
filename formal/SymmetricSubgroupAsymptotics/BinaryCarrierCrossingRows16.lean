@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierCrossingCapacity16
-import SymmetricSubgroupAsymptotics.BinaryCarrierWordHistory
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierCrossingCapacity16
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWordHistory
+
+@[expose] public section
 
 /-! Exact rows for every crossing normal of the four original pair-family
 masters. The same literal normal supplies all six fields. This is crossing
 coverage only, not coverage of all normals or a bound on their weights. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

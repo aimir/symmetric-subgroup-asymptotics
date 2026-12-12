@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBR11CommonNeighbourCount
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPointActionFromCount
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneActionFaithful
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBR11CommonNeighbourCount
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPointActionFromCount
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneActionFaithful
+
+@[expose] public section
 
 /-! The actual original projective B automorphism action on singular
 points, with the R11 count proved internally. No point-recognition,
@@ -8,6 +12,7 @@ count, arbitrary automorphism-lifting, or semilinear premise is retained.
 Faithfulness uses the exact simplicity property of the classified model;
 the quantitative outer-automorphism bound is still a separate theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneFamilyAction
 open CFSGOrthogonalBSerreMatrices CFSGIncidenceStarReconstruction

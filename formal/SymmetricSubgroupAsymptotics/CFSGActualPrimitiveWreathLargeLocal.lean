@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.PrimitiveSocleRawONanScottProof
 The source action and actual full-component subgroup family are unchanged
 through both branches of the original primitive structure theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGActualPrimitiveWreathLargeLocal
 open PrimitiveSocleRawStructure

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7F20MarkedC4Numerics
-import SymmetricSubgroupAsymptotics.JointSourceGraphs
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7F20MarkedC4Numerics
+public import SymmetricSubgroupAsymptotics.JointSourceGraphs
+
+@[expose] public section
 
 /-!
 # Exact graph model of the global marked `C4` moment
@@ -12,6 +16,7 @@ bounded-word RDT argument.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -25,7 +30,6 @@ theorem markedC4JointSourceMaps_card (b r : ℕ) :
     Nat.card (MarkedC4JointSourceMaps b r) =
       ∑ J : Subgroup (Equiv.Perm (Fin b)),
         Nat.card (J →* Multiplicative (ZMod 4)) ^ r := by
-  letI : Fintype (Subgroup (Equiv.Perm (Fin b))) := Fintype.ofFinite _
   letI (J : Subgroup (Equiv.Perm (Fin b))) : Finite
       (J →* Multiplicative (ZMod 4)) :=
     Finite.of_injective (fun f : J →* Multiplicative (ZMod 4) =>

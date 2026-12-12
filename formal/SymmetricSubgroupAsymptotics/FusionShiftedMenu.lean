@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.FusionCold
-import SymmetricSubgroupAsymptotics.FusionHot
-import Mathlib.Data.Finset.Max
+module
+
+public import SymmetricSubgroupAsymptotics.FusionCold
+public import SymmetricSubgroupAsymptotics.FusionHot
+public import Mathlib.Data.Finset.Max
+
+@[expose] public section
 
 /-! Finite original-weight menus are evaluated at their different complete
 complement degrees `n - 2*h`, with one ambient exponential decay rate. -/

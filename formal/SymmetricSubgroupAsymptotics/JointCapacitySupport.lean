@@ -1,13 +1,18 @@
-import Mathlib.Data.Finset.Lattice.Fold
-import Mathlib.Data.Finset.Prod
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Finite support functions for the coupled retained-character/normal-head
 polygon. The first weight may be negative, as it is after subtracting the
 terminal cohomology mark. All maxima range over the same coupled polygon. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

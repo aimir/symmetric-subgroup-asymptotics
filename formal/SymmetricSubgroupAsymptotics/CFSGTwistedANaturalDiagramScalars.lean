@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalMatrixInvolution
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalMatrixInvolution
+
+@[expose] public section
 
 /-! The literal signed anti-diagonal diagram map commutes with changing
 the coefficient ring. This is needed before integral/tensor descent;

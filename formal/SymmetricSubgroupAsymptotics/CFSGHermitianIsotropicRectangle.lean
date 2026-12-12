@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianPlanePairingValues
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianPlanePairingValues
+
+@[expose] public section
 
 /-! A literal isotropic rectangle above two independent opposed
 coordinates. Original cross-pairing realizes the dual vectors, and their
 mixed cross-value is chosen to cancel the signed Hermitian transpose.
 All characteristics, including two, are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

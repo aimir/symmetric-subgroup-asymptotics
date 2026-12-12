@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryPairLargeSectionCharacter
-import SymmetricSubgroupAsymptotics.PermutationBinaryRankTwoOrbits
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairLargeSectionCharacter
+public import SymmetricSubgroupAsymptotics.PermutationBinaryRankTwoOrbits
+
+@[expose] public section
 
 /-! Residual sections on the actual original top range.
 
@@ -11,6 +15,7 @@ section-action kernel. Only proved faithfulness can force that image to
 vanish.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

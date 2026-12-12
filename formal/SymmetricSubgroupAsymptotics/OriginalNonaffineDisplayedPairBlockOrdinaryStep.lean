@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.OriginalNonaffineLargeFibreOrdinaryStep
-import SymmetricSubgroupAsymptotics.PrimitiveSocleSmallDegreeOuterMultiplicity
-import SymmetricSubgroupAsymptotics.NonaffineDisplayedPairsOrdinaryAggregate
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalNonaffineLargeFibreOrdinaryStep
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleSmallDegreeOuterMultiplicity
+public import SymmetricSubgroupAsymptotics.NonaffineDisplayedPairsOrdinaryAggregate
+
+@[expose] public section
 
 /-! Original imprimitive actions with an actual pair in the simple factor.
 The local socle and its original quotient stay correlated. For local
@@ -8,6 +12,7 @@ sizes 25 through 1023 the actual outer multiplicity has a twice-log bound;
 larger sizes reuse strict-coset induction. Only the strictly smaller
 TRANSITIVE induction hypothesis is used, never global Tracey or MN. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalNonaffineDisplayedPairBlockOrdinaryStep
 open PrimitiveSocleRawStructure TraceyStrictlySmallerTransitiveActions
@@ -38,7 +43,7 @@ theorem genRank_le_ceiling_of_small_degree (i : block.Points)
   have htop : (MarkedC4.genRank block.Top : ℝ) ≤ traceyPermutationGeneratorCeiling t := by
     letI : MulAction.IsPretransitive block.Top block.Points := block.top_pretransitive
     have hh := rank_of_faithful_transitive_action n hbelow block.Top block.Points
-      block.degrees_ge_two.2 (by simpa only [Nat.card_fin] using block.degrees_lt.2)
+      block.degrees_ge_two.2 (by simpa only [Nat.card_fin] using! block.degrees_lt.2)
     exact_mod_cast hh
   have hsource := source_genRank_le_socle_cost J block D i
   change (MarkedC4.genRank J : ℝ) ≤ 2*(MarkedC4.genRank D.Simple : ℝ)+
@@ -51,7 +56,7 @@ theorem genRank_le_ceiling_of_small_degree (i : block.Points)
     linarith only [hsource,hs,htop]
   have hreal := hcost.trans (NonaffineDisplayedPairsOrdinaryAggregate.two_pair_cost_le
     r t hr ht B (by positivity) hb)
-  have hproduct : r*t = n := by simpa only [Nat.card_fin] using block.degree_product
+  have hproduct : r*t = n := by simpa only [Nat.card_fin] using! block.degree_product
   have hproductR : (r : ℝ)*(t : ℝ) = (n : ℝ) := by exact_mod_cast hproduct
   simp only [hproductR] at hreal
   have hh := hreal.trans (Nat.le_ceil ((n : ℝ)/Real.sqrt (Real.logb 2 (n : ℝ))))
@@ -106,7 +111,7 @@ theorem genRank_le_ceiling_of_model {M : Type} [Group M] (e : D.Simple ≃* M)
   obtain ⟨ell,hell⟩ := exists_leastProperIndex D.Simple
   have hm := hpacket ell (CFSGReduction.leastProperIndex_of_mulEquiv e ell hell)
   have horder : ell^2 < Nat.card D.Simple := by
-    simpa only [Nat.card_congr e.toEquiv] using hm.1
+    simpa only [Nat.card_congr e.toEquiv] using! hm.1
   have houter : SufficientOuterOrderBudget ell (Nat.card (Outer D.Simple)) := by
     rw [CFSGReduction.outer_card_congr e]
     exact hm.2

@@ -7,6 +7,9 @@ The existing bundle constructor retains the literal degree-three exception
 and uses the already proved degree-at-least-22 and intransitive reductions.
 No global sharp bound is assumed, and no additional published input is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TraceyPublished2018BoundedSharpCFSG

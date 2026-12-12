@@ -1,9 +1,13 @@
-import Mathlib.Data.Nat.Choose.Central
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Data.Nat.Choose.Central
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Elementary decay of the Boolean antichain width divided by the
 whole Boolean cube. The bound follows from the exact central-binomial
@@ -25,7 +29,6 @@ theorem centralBinom_square_bound (n : ℕ) :
     have he : (n+1)^2*(Nat.centralBinom (n+1))^2 =
         (2*(2*n+1))^2*(Nat.centralBinom n)^2 := by
       have hs := congrArg (fun t : ℕ => t^2) (Nat.succ_mul_centralBinom_succ n)
-      dsimp only at hs
       simpa only [mul_pow] using hs
     have hc : (n+2)*(2*(2*n+1))^2 ≤ 16*(n+1)^3 := by nlinarith
     apply Nat.le_of_mul_le_mul_left _ (pow_pos (Nat.succ_pos n) 2)
@@ -91,7 +94,7 @@ theorem binary_middle_normalized_tendsto_zero :
     tendsto_const_nhds.div_atTop
       (tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds)
   have ht' : Tendsto (fun n : ℕ => Real.sqrt ((2:ℝ)/((n:ℝ)+1))) atTop (𝓝 0) := by
-    simpa only [Real.sqrt_zero] using (Real.continuous_sqrt.tendsto 0).comp ht
+    simpa only [Real.sqrt_zero, Function.comp_def] using (Real.continuous_sqrt.tendsto 0).comp ht
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ht'
   · intro n; positivity
   · intro n

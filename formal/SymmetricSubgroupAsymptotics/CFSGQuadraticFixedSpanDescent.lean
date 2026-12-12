@@ -1,13 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticFixedCoefficients
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.Algebra.Algebra.Tower
-import Mathlib.Tactic.Abel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticFixedCoefficients
+public import Mathlib.LinearAlgebra.Span.Basic
+public import Mathlib.Algebra.Algebra.Tower
+public import Mathlib.Algebra.Module.Torsion.Field
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! Literal scalar extension of subspaces of defining-fixed vectors
 reflects membership and preserves intersections. The proof descends
 actual vectors through the nonfixed quadratic coordinate; it does not
 identify base- and extension-field spans by assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGQuadraticFixedSpanDescent
@@ -24,7 +30,7 @@ theorem fixed_pair_eq_zero (T : V →ₛₗ[sigma.toRingHom] V)
   have he : sigma theta • y = theta • y := add_left_cancel (hh.trans h.symm)
   have hz : (sigma theta - theta) • y = 0 := by rw [sub_smul, he, sub_self]
   have hy0 : y = 0 := (smul_eq_zero.mp hz).resolve_left (sub_ne_zero.mpr htheta)
-  exact ⟨by simpa only [hy0, smul_zero, add_zero] using h, hy0⟩
+  exact ⟨by simpa only [hy0, smul_zero, add_zero] using! h, hy0⟩
 
 variable (F : Subfield K)
 
@@ -72,7 +78,7 @@ theorem fixed_mem_span_iff (hsigma : ∀ a, sigma (sigma a) = a)
     have hs : sigma theta • y = theta • y := add_left_cancel (hh.symm.trans he)
     have hzero : (sigma theta - theta) • y = 0 := by rw [sub_smul, hs, sub_self]
     have hy0 : y = 0 := (smul_eq_zero.mp hzero).resolve_left (sub_ne_zero.mpr htheta)
-    simpa only [he, hy0, smul_zero, add_zero] using hx
+    simpa only [he, hy0, smul_zero, add_zero] using! hx
   · intro h
     exact Submodule.subset_span h
 

@@ -5,6 +5,7 @@ of the largest allowed part. The natural-number program counts via
 this recurrence, not by enumerating partitions or compositions. Only
 the selected mass-sixteen reduction is included in this first pilot. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.RestrictedPartitionCardinalityRecurrence
 
@@ -106,7 +107,7 @@ theorem card_recurrence (n k : ℕ) :
   by_cases h : k+1≤n
   · rw [if_pos h]
     have hh := card_add_largest (n-(k+1)) k
-    simpa only [Nat.sub_add_cancel h] using hh
+    simpa only [Nat.sub_add_cancel h] using! hh
   · rw [if_neg h,Nat.add_zero]
     exact Nat.card_congr (lowerEquiv n k (by omega))
 
@@ -122,10 +123,10 @@ theorem card_eq_count (n k : ℕ) : Nat.card (Restricted n k)=count n k := by
   induction n using Nat.strong_induction_on generalizing k with
   | h n ihn =>
     cases n with
-    | zero => simpa only [count] using card_zero k
+    | zero => simpa only [count] using! card_zero k
     | succ n =>
       induction k with
-      | zero => simpa only [count] using card_zero_bound n
+      | zero => simpa only [count] using! card_zero_bound n
       | succ k ihk =>
         rw [card_recurrence,count,ihk]
         split_ifs with h

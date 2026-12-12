@@ -2,6 +2,7 @@ import SymmetricSubgroupAsymptotics.S8Seed9LowModels
 
 /-! Actual ordinary words prove both selected-normalizer interchanges. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed9LowRelations
@@ -74,11 +75,11 @@ theorem normalizer_four : MulAut.conj S8Seed9NormalizerRoots.normalizer • rows
 
 theorem inverse_normalizer_three : MulAut.conj (S8Seed9NormalizerRoots.normalizer⁻¹) • rows 3 = rows 1 := by
   have h:=congrArg (fun W : Subgroup Ambient => MulAut.conj (S8Seed9NormalizerRoots.normalizer⁻¹) • W) normalizer_one
-  simpa only [map_inv,inv_smul_smul] using h.symm
+  simpa only [map_inv,inv_smul_smul] using! h.symm
 
 theorem inverse_normalizer_four : MulAut.conj (S8Seed9NormalizerRoots.normalizer⁻¹) • rows 4 = rows 2 := by
   have h:=congrArg (fun W : Subgroup Ambient => MulAut.conj (S8Seed9NormalizerRoots.normalizer⁻¹) • W) normalizer_two
-  simpa only [map_inv,inv_smul_smul] using h.symm
+  simpa only [map_inv,inv_smul_smul] using! h.symm
 
 end SymmetricSubgroupAsymptotics.S8Seed9LowRelations
 end

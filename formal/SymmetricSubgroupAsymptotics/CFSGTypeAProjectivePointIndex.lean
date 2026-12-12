@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAGeneralLinearCardBound
-import Mathlib.LinearAlgebra.Projectivization.Action
-import Mathlib.LinearAlgebra.Projectivization.Cardinality
-import Mathlib.Tactic.Linarith
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAGeneralLinearCardBound
+public import Mathlib.LinearAlgebra.Projectivization.Action
+public import Mathlib.LinearAlgebra.Projectivization.Cardinality
+public import Mathlib.Tactic.Linarith
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Actual projective point stabilizers in SL descend to proper subgroups
 of the original PSL quotient, retaining their exact index. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical LinearAlgebra.Projectivization
@@ -20,7 +25,7 @@ abbrev PSL (F : Type*) [Field F] (n : ℕ) := Matrix.ProjectiveSpecialLinearGrou
 
 theorem points_card_mul_units (n : ℕ) :
     Nat.card (Points F n)*(Nat.card F-1)=Nat.card F^n-1 := by
-  simpa only [Nat.card_fun,Nat.card_fin] using (Projectivization.card F (Fin n→F)).symm
+  simpa only [Nat.card_fun,Nat.card_fin] using! (Projectivization.card F (Fin n→F)).symm
 
 theorem points_card_gt_one (n : ℕ) (hn : 2≤n) : 1<Nat.card (Points F n) := by
   have hq : 2≤Nat.card F := Finite.one_lt_card

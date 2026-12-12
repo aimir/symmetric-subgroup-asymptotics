@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.ScalarFourHeadCount
-import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailSource
-import SymmetricSubgroupAsymptotics.IndexThreeRankHotDefinition
-import SymmetricSubgroupAsymptotics.PermutationThreeGroupRank
+module
+
+public import SymmetricSubgroupAsymptotics.ScalarFourHeadCount
+public import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailSource
+public import SymmetricSubgroupAsymptotics.IndexThreeRankHotDefinition
+public import SymmetricSubgroupAsymptotics.PermutationThreeGroupRank
+
+@[expose] public section
 
 /-!
 # Y1: the cold and full-fibre package for repeated natural-`A₄` heads
@@ -29,6 +33,7 @@ historical class is not assumed as census data.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

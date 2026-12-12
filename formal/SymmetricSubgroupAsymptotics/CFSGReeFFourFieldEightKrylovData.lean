@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightCertificateField
-import Mathlib.Algebra.Polynomial.BigOperators
-import Mathlib.Algebra.BigOperators.Fin
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightCertificateField
+public import Mathlib.Algebra.Polynomial.BigOperators
+public import Mathlib.Algebra.BigOperators.Fin
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! One selected Krylov data packet. The polynomial factorization and
 coordinate linear relation are checked here. The root-word action on
 these vectors is a separate obligation; no period is asserted here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightKrylovData
 open CFSGReeFFourFieldEightCertificateField Polynomial

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.ChebyshevThreeQuarterLogBound
+module
+
+public import SymmetricSubgroupAsymptotics.ChebyshevThreeQuarterLogBound
+
+@[expose] public section
 
 /-! The sharper entropy bound on the ACTUAL integer factorization.
 The prime-to part divides its literal lcm; the already proved17/4
 Chebyshev bound is then transported without an asymptotic hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TraceyElementarySeventeenQuarterEntropy
 

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreDividedPowers
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.GroupTheory.Solvable
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreDividedPowers
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+public import Mathlib.GroupTheory.Solvable
+
+@[expose] public section
 
 /-! Every literal simple-root direction in the pinned construction is
 commutative. This uses the actual operators and their common divided
@@ -19,7 +23,12 @@ theorem baseChangedIntegralOperator_commute (negative : Bool) (i : Fin n) (k l :
   have h := congrArg (fun f : Module.End ℤ (integralLattice A) =>
       (Module.End.baseChangeHom ℤ K (integralLattice A)) f)
     (integralOperator_commute A negative i k l).eq
-  simpa only [map_mul] using h
+  simp only [map_mul] at h
+  change (integralOperator A negative i k).baseChange K *
+      (integralOperator A negative i l).baseChange K =
+      (integralOperator A negative i l).baseChange K *
+        (integralOperator A negative i k).baseChange K at h
+  exact h
 
 theorem rootOperator_commute (negative : Bool) (i : Fin n) (a b : K) :
     Commute (rootOperator A K negative i a) (rootOperator A K negative i b) := by
@@ -49,8 +58,8 @@ def rootDirection (negative : Bool) (i : Fin n) : Subgroup (Ambient A K) :=
 theorem rootDirection_commutative (negative : Bool) (i : Fin n) :
     IsMulCommutative (rootDirection A K negative i) := by
   apply Subgroup.isMulCommutative_closure
-  rintro g ⟨a, ha⟩ h ⟨b, hb⟩
-  exact (rootElements_commute A K negative i a b g h ha hb).eq
+  rintro g ⟨a, ha⟩ h ⟨b, hb⟩ _
+  exact rootElements_commute A K negative i a b g h ha hb
 
 theorem rootDirection_soluble (negative : Bool) (i : Fin n) :
     IsSolvable (rootDirection A K negative i) := by

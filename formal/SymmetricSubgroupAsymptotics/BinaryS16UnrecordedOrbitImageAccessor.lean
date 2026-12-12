@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryS16UnrecordedOrbitCell
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16UnrecordedOrbitCell
+
+@[expose] public section
 
 /-!
 # Exact target restriction images on unrecorded S16 cells
@@ -16,6 +20,7 @@ same certificate.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 open scoped Classical
@@ -67,7 +72,7 @@ def blockOrbitEquiv
     rw [← BinaryS16RecordedBlockRecovery.orbit_eq_block_of_transitive
       hG htrans j x]
     exact (MulAction.orbitRel.Quotient.orbit_mk z).symm
-  (Equiv.ofInjective f hinj).trans (Equiv.setCongr hb)
+  (Equiv.ofInjective f hinj).trans (Set.equivOfEq hb)
 
 @[simp] theorem blockOrbitEquiv_val
     {ι X : Type*} {Omega : ι → Type*} {m : ι → ℕ}
@@ -115,7 +120,7 @@ theorem blockOrbitEquiv_image
       (g : Equiv.Perm X) (q : X)
     rw [hc, ← hu]
     have hq : e ⟨i,j,c.symm q⟩ = (q : X) := by
-      simpa only [c] using congrArg Subtype.val (c.apply_symm_apply q)
+      simpa only [c] using! congrArg Subtype.val (c.apply_symm_apply q)
     exact congrArg (g : Equiv.Perm X) hq
   ext v
   change v ∈ (U i).map c.permCongrHom.toMonoidHom ↔
@@ -169,7 +174,7 @@ theorem targetOrbitImage_eq_sourceBlockAction_of_uniqueCell
     ∃ z : Fin (2 * N), ∃ hz :
         MulAction.orbit G z = q.1.orbit,
       ∃ chart : mixturePoints ((RouteSlot H hH q).color c) ≃ q.1.orbit,
-        relabelSubgroup (Equiv.setCongr hz)
+        relabelSubgroup (Set.equivOfEq hz)
             (OrbitProfileFromOrbits.orbitImage G (Quotient.mk'' z)) =
           relabelSubgroup chart
             (mixtureAction ((RouteSlot H hH q).color c)) ∧
@@ -222,11 +227,11 @@ theorem targetOrbitImage_eq_sourceBlockAction_of_uniqueCell
         · rintro ⟨y,rfl⟩
           obtain ⟨y,rfl⟩ := castPoint.surjective y
           refine ⟨y,?_⟩
-          simpa only [d,a,castPoint,cellColor] using
+          simpa only [d,a,castPoint,cellColor] using!
             (cellPointChart_apply H hH d y).symm
         · rintro ⟨y,rfl⟩
           refine ⟨castPoint y,?_⟩
-          simpa only [d,a,castPoint,cellColor] using
+          simpa only [d,a,castPoint,cellColor] using!
             cellPointChart_apply H hH d y
       _ = Set.range (fun y : BinaryS16JointOrbitData.Points H hH q.1 ↦
             BinaryS16FusionNaturalPointChart.assemble H hH ⟨q,y⟩) := by
@@ -244,7 +249,7 @@ theorem targetOrbitImage_eq_sourceBlockAction_of_uniqueCell
   let targetChart : mixturePoints a.1 ≃ p.orbit :=
     blockOrbitEquiv hfull htransSubtype a.2 (castPoint x)
   let sourceChartA : mixturePoints a.1 ≃ q.1.orbit :=
-    targetChart.trans (Equiv.setCongr hz)
+    targetChart.trans (Set.equivOfEq hz)
   let sourceChart : mixturePoints ((RouteSlot H hH q).color c) ≃ q.1.orbit :=
     castPoint.trans sourceChartA
   have hcastAction :
@@ -257,14 +262,14 @@ theorem targetOrbitImage_eq_sourceBlockAction_of_uniqueCell
         (cellColor H hH) d).symm
   refine ⟨z,hz,sourceChart,?_,?_⟩
   · calc
-      relabelSubgroup (Equiv.setCongr hz)
+      relabelSubgroup (Set.equivOfEq hz)
           (OrbitProfileFromOrbits.orbitImage G p) =
-          relabelSubgroup (Equiv.setCongr hz)
+          relabelSubgroup (Set.equivOfEq hz)
             (relabelSubgroup targetChart (mixtureAction a.1)) := by
               rw [blockOrbitEquiv_image hfull htransSubtype
                 a.2 (castPoint x)]
       _ = relabelSubgroup sourceChartA (mixtureAction a.1) := by
-            exact relabelSubgroup_trans targetChart (Equiv.setCongr hz)
+            exact relabelSubgroup_trans targetChart (Set.equivOfEq hz)
               (mixtureAction a.1)
       _ = relabelSubgroup sourceChart
           (mixtureAction ((RouteSlot H hH q).color c)) := by
@@ -275,7 +280,7 @@ theorem targetOrbitImage_eq_sourceBlockAction_of_uniqueCell
     change ((sourceChartA (castPoint y) : q.1.orbit) : Fin (2 * N)) = _
     change ((targetChart (castPoint y) : p.orbit) : Fin (2 * N)) = _
     rw [blockOrbitEquiv_val]
-    simpa only [d,a,castPoint,cellColor] using cellPointChart_apply H hH d y
+    simpa only [d,a,castPoint,cellColor] using! cellPointChart_apply H hH d y
 
 end SymmetricSubgroupAsymptotics.BinaryS16UnrecordedOrbitImageAccessor
 

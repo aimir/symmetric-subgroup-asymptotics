@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.TraceyBinaryOrbitInput
-import SymmetricSubgroupAsymptotics.TraceyTernaryEnvelope
-import SymmetricSubgroupAsymptotics.BinaryCentralCutNumerics
-import SymmetricSubgroupAsymptotics.PermutationBinaryLargeSection
-import Mathlib.RepresentationTheory.Invariants
+module
+
+public import SymmetricSubgroupAsymptotics.TraceyBinaryOrbitInput
+public import SymmetricSubgroupAsymptotics.TraceyTernaryEnvelope
+public import SymmetricSubgroupAsymptotics.BinaryCentralCutNumerics
+public import SymmetricSubgroupAsymptotics.PermutationBinaryLargeSection
+public import Mathlib.RepresentationTheory.Invariants
+
+@[expose] public section
 
 /-!
 # The retained binary Tracey formula

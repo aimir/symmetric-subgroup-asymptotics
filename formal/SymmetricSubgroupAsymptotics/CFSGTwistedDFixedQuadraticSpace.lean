@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPoleCharts
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPoleCharts
+
+@[expose] public section
 
 /-! The actual defining-fixed vectors form a vector space over the
 literal Frobenius-fixed field. The original split quadratic form takes
 values in that field and restricts to a bundled quadratic form, retaining
 Q itself in characteristic two. No Witt-index assertion is built in. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDFixedQuadraticSpace

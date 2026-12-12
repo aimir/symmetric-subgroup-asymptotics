@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRoots
+
+@[expose] public section
 
 /-! An actual quadratic root unit fixes its own root matrix by conjugation. -/
 set_option autoImplicit false

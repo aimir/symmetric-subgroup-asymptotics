@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGMatrixFlagSubgroups
-import Mathlib.Algebra.Group.Subgroup.Pointwise
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMatrixFlagSubgroups
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+
+@[expose] public section
 
 /-! A complete flag is intrinsic to an actual unipotent action once
 its original sparse words test every upper entry. This generic engine

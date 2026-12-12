@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FusionCompleteSourceEnvelope
-import SymmetricSubgroupAsymptotics.FusionEpimorphismTransport
+module
+
+public import SymmetricSubgroupAsymptotics.FusionCompleteSourceEnvelope
+public import SymmetricSubgroupAsymptotics.FusionEpimorphismTransport
+
+@[expose] public section
 
 /-!
 # Literal quotient comparators for one original normal axis
@@ -12,6 +16,7 @@ introduced.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -49,6 +54,7 @@ theorem fusionSurvivingEpiCount_le_completeQuotientWeight_of_comparator
   have haxis :
       Nat.card (GroupEpimorphism J (R ⧸ C.axis.1)) ≤
         completeQuotientCount (R := R) J := by
+    letI : Fintype (Subgroup R) := Fintype.ofFinite _
     unfold completeQuotientCount
     exact Finset.single_le_sum
       (fun M _ => Nat.zero_le

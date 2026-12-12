@@ -1,11 +1,16 @@
-import Mathlib.Algebra.Module.ZMod
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+module
+
+public import Mathlib.Algebra.Module.ZMod
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+
+@[expose] public section
 
 /-! Actual automorphisms of an elementary abelian group are linear in
 every specified ZMod coordinate chart. The equivalence retains the pointwise
 action, rather than just identifying the abstract automorphism groups. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 

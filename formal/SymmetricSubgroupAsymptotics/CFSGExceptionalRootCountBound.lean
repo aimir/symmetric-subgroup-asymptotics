@@ -1,10 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegralGramParityRootCount
-import SymmetricSubgroupAsymptotics.CFSGExceptionalNormTwoFinite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegralGramParityRootCount
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalNormTwoFinite
+
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+@[expose] public section
 
 /-! A uniform crude root-count bound for the literal pinned E6/E7/E8
 norm-two lattices. Only the already-checked rectangular Gram matrices
 and their explicitly displayed parity entries are used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGExceptionalRootCountBound

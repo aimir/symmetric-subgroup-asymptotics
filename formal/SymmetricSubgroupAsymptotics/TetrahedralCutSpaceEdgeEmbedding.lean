@@ -1,6 +1,7 @@
 import SymmetricSubgroupAsymptotics.TetrahedralCutSpaceRepresentation
 import SymmetricSubgroupAsymptotics.RepresentationHeadExact
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TetrahedralCutSpaceEdgeEmbedding
 open AlternatingEdgeOriginalProjectorHeads (Top)

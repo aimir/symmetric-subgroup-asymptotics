@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
-import SymmetricSubgroupAsymptotics.CFSGPSLTwoInnerTorus
-import SymmetricSubgroupAsymptotics.CFSGPSLTwoTorusCardinality
-import SymmetricSubgroupAsymptotics.CFSGOuterCardinalityAlignment
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsParameters
+module
+
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
+public import SymmetricSubgroupAsymptotics.CFSGPSLTwoInnerTorus
+public import SymmetricSubgroupAsymptotics.CFSGPSLTwoTorusCardinality
+public import SymmetricSubgroupAsymptotics.CFSGOuterCardinalityAlignment
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsParameters
+
+@[expose] public section
 
 /-! The literal PSL2 outer bound. The opposite-pair stabilizer embeds in
 the square-scalar normalizer of its actual root group. Its size is at most
 (q-1)f, while the same stabilizer contains the faithful actual inner torus
 with q-1<=2|T|. Thus |Out(PSL2)|<=2f, including odd characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPSLTwoOuterBound
@@ -33,7 +38,7 @@ theorem outer_card_le : Nat.card (Outer (PSL (F:=F)))≤2*Nat.card (F ≃+* F) :
 theorem typeA_rank_one_outer_card (q : CFSG.PrimePower) :
     Nat.card (Outer (CFSG.Models.A 1 q))≤2*q.exponent := by
   change Nat.card (Outer (PSL (F:=q.Field)))≤2*q.exponent
-  simpa only [CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q] using
+  simpa only [CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q] using!
     (outer_card_le (F:=q.Field))
 
 end SymmetricSubgroupAsymptotics.CFSGPSLTwoOuterBound

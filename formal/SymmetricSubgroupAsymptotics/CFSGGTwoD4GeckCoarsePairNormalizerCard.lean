@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckTorusStabilizer
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalPairNormalizer
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawChart
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckTorusStabilizer
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalPairNormalizer
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawChart
+
+@[expose] public section
 
 /-! A coarse but actual opposed-pair normalizer count for original G2.
 The original centreless group embeds by inner action into its already
@@ -8,6 +12,7 @@ proved opposed-pair automorphism stabilizer. Its actual torus range and
 the two checked indices supply the cardinality; no model order formula
 or extra automorphism description is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckCoarsePairNormalizerCard
@@ -31,7 +36,7 @@ theorem pairStabilizer_card_le :
     have h := Nat.card_le_card_of_surjective
       ((productTorusSimpleHom K p).rangeRestrict)
       (productTorusSimpleHom K p).rangeRestrict_surjective
-    simpa only [Nat.card_fun,Nat.card_fin] using h
+    simpa only [Nat.card_fun,Nat.card_fin] using! h
   have hs : Nat.card (simpleStabilizer K p)≤Nat.card (Kˣ)^2*Nat.card (RingAut K) := by
     rw [←(productTorusSimpleHom K p).range.card_mul_index]
     exact Nat.mul_le_mul htorus (product_torus_index_le K p)
@@ -59,7 +64,7 @@ theorem originalPairNormalizer_card_le
     have he : x*y*x⁻¹=y := congrArg
       (fun f : MulAut (Projective CartanMatrix.G₂ K)=>f y) hx
     have hh := congrArg (fun z=>z*x) he
-    simpa only [mul_assoc,inv_mul_cancel,mul_one] using hh
+    simpa only [mul_assoc,inv_mul_cancel,mul_one] using! hh
   let encode (d : originalPairNormalizer K p) : pairStabilizer K p :=
     ⟨MulAut.conj d.val,by
       intro neg

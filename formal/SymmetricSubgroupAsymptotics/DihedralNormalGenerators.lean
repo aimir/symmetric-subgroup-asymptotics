@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.MetacyclicNormalGenerators
-import Mathlib.GroupTheory.SpecificGroups.Dihedral
+module
+
+public import SymmetricSubgroupAsymptotics.MetacyclicNormalGenerators
+public import Mathlib.GroupTheory.SpecificGroups.Dihedral
+
+@[expose] public section
 
 /-!
 # Two normal generators for finite dihedral groups and affine images
@@ -11,6 +15,7 @@ the order-eight dihedral base needed below irreducible affine extensions.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

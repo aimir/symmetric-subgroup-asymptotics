@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalFixedSpace
 arbitrary vector with nonzero last coordinate. The vector is not assumed
 singular, so its remaining first coordinate is retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

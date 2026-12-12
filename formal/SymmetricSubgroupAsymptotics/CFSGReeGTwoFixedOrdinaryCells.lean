@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalFiniteBruhatCover
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalWeylMonomials
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoOrdinaryBorelTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalFiniteBruhatCover
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalWeylMonomials
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoOrdinaryBorelTwist
+
+@[expose] public section
 
 /-! Only the ordinary identity and longest Bruhat cells can contain an
 actual original Ree-fixed element. This is proved by native permutation
 uniqueness and the twelve-label finite calculation. Individual fixed
 factor descent is deliberately not inferred from this statement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedOrdinaryCells
@@ -42,7 +47,7 @@ theorem fixed_ordinary_two_cells (m : ℕ) (g : originalModelFixed m) :
   · left
     rw [he]
     change b*1*c∈borel (Field m)
-    simpa only [mul_one] using (borel (Field m)).mul_mem hb hc
+    simpa only [mul_one] using! (borel (Field m)).mul_mem hb hc
   · right
     have hn : n=longestWord (Field m) := by
       simp [n,w,menuWord,wordValue,simpleWeyl,longestWord,pow_succ,mul_assoc]

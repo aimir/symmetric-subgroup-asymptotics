@@ -8,6 +8,7 @@ Only the actual order360 cases can require an outer order four; their
 SAME socle quotient is paid by the original source-order obstruction.
 No simple two-generation premise or action catalogue is added. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSoclePairedDegreeEightOrdinary
 open PrimitiveSocleRawStructure PrimitiveSocleLargeOneFactorOrdinaryCFSGReduction
@@ -48,7 +49,7 @@ theorem genRank_le_three_of_pair_family (j : CFSG.Index) (hj : PairFamily j)
   have hellM := CFSGReduction.leastProperIndex_of_mulEquiv e ell hell
   have hm := hpacket ell hellM
   have horder : ell^2 < Nat.card D.Simple := by
-    simpa only [Nat.card_congr e.toEquiv] using hm.1
+    simpa only [Nat.card_congr e.toEquiv] using! hm.1
   have houter : SufficientOuterOrderBudget ell (Nat.card (Outer D.Simple)) := by
     rw [CFSGReduction.outer_card_congr e]
     exact hm.2
@@ -82,10 +83,10 @@ theorem genRank_le_three_of_pair_family (j : CFSG.Index) (hj : PairFamily j)
         rcases CFSGTypeARankOneDegreeEightOuterAlternative.outer_le_three_or_order_three_sixty
           q ell hellM (by omega) with ho | ⟨hT,ho⟩
         · have hactual : Nat.card (Outer D.Simple) ≤ 3 := by
-            simpa only [CFSGReduction.outer_card_congr e] using ho
+            simpa only [CFSGReduction.outer_card_congr e] using! ho
           exact genRank_le_three_of_outer_le_three D hk hhead hactual
         · have hactual : Nat.card (Outer D.Simple) ≤ 4 := by
-            simpa only [CFSGReduction.outer_card_congr e] using ho
+            simpa only [CFSGReduction.outer_card_congr e] using! ho
           have hcardT : Nat.card D.Simple = 360 := (Nat.card_congr e.toEquiv).trans hT
           have hfour : 4 ∣ Nat.card D.Simple := by rw [hcardT]; decide
           exact PrimitiveSocleFourDivisorOuterFourOrdinary.genRank_le_three
@@ -93,7 +94,7 @@ theorem genRank_le_three_of_pair_family (j : CFSG.Index) (hj : PairFamily j)
       · have ho := CFSGTypeASmallDegreeOuterBudget.higher_outer_card_le_two r (by omega)
           q ell hellM (by omega)
         have hactual : Nat.card (Outer D.Simple) ≤ 2 := by
-          simpa only [CFSGReduction.outer_card_congr e] using ho
+          simpa only [CFSGReduction.outer_card_congr e] using! ho
         exact PrimitiveSocleSmallOuterOrdinaryBudgets.genRank_le_three_of_outer_le_two D hk hhead hactual
   | B r q hr =>
       letI : IsSimpleGroup (CFSG.Models.B r q) := e.symm.isSimpleGroup

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.JointCapacityHistory
+module
+
+public import SymmetricSubgroupAsymptotics.JointCapacityHistory
+
+@[expose] public section
 
 /-! Safe upper envelopes for actual coupled-capacity rows. Enlarging the
 feasible polygon is valid even for negative first marks. Quotient slopes
 are enlarged only in their stated direction, never subtracted from a bound.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAOrientedCollineation
-import SymmetricSubgroupAsymptotics.CFSGProjectiveCollineationCardinality
-import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearCardComparison
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAOrientedCollineation
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveCollineationCardinality
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearCardComparison
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! The actual outer group of PSL_n(F) has order at most
 2*n*|RingAut(F)| for n>=3. Both the geometry and collineation count are
 proved on the original matrix quotient; no automorphism lifting or
 semilinear-classification premise is retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeAOuterCardinality
 open PrimitiveSocleRawStructure

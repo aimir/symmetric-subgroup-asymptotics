@@ -7,6 +7,7 @@ The newly relaxed least-index range starts at27, where valuation at most
 three is already enough. Smaller indices retain the old sharp arithmetic;
 no original chief series or normal subgroup is replaced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure
@@ -77,7 +78,7 @@ theorem NonaffineData.small_ternaryChiefWeight_threeTenths_of_sufficient
   by_cases hsmall : ell < 27
   · have houter := hbudget.log_three_of_small hsmall
     rcases factorCount_one_or_two_small hf D.factorCount_pos hs hdegree with hk|⟨hk,he,h25⟩
-    · have he' : ell ≤ Nat.card X := by simpa only [hk, pow_one] using hdegree
+    · have he' : ell ≤ Nat.card X := by simpa only [hk, pow_one] using! hdegree
       have hqOut := oneFactor_quotient_le_outer D hk
       have hlog : (Nat.card (G ⧸ finiteGroupSocle G) : ℝ) ≤ 3 * Real.logb 2 ell :=
         (by exact_mod_cast hqOut : (Nat.card (G ⧸ finiteGroupSocle G) : ℝ) ≤
@@ -121,7 +122,7 @@ theorem NonaffineData.small_ternaryChiefWeight_threeTenths_of_sufficient
       rcases factorCount_one_or_two_small hf D.factorCount_pos hs hdegree with hk | hk
       · exact hk
       · omega
-    have he : ell ≤ Nat.card X := by simpa only [hk, pow_one] using hdegree
+    have he : ell ≤ Nat.card X := by simpa only [hk, pow_one] using! hdegree
     have hbudgetQ := hbudget.mono (oneFactor_quotient_le_outer D hk)
     exact CFSGSufficientSimpleIndexNumerics.threeTenths_weight (by omega) (by omega)
       (hbudgetQ.log_six_of_le (by omega) he) hw
@@ -152,7 +153,7 @@ theorem NonaffineData.ternaryHead_strict_fourteenToThirtyThree_of_sufficient
     have := D.factorCount_pos
     omega
   rcases hk with hk | hk
-  · have he : ell ≤ Nat.card X := by simpa only [hk, pow_one] using hd
+  · have he : ell ≤ Nat.card X := by simpa only [hk, pow_one] using! hd
     have hbQ := hb.mono (oneFactor_quotient_le_outer D hk)
     by_cases hs : ell < 27
     · have hlog := hbQ.log_three_of_small hs
@@ -174,7 +175,7 @@ theorem NonaffineData.ternaryHead_strict_fourteenToThirtyThree_of_sufficient
         _ = ell ^ D.factorCount := by rw [hk]
         _ ≤ Nat.card X := hd
       omega
-    have h25 : 25 ≤ Nat.card X := by simpa only [he5, hk] using hd
+    have h25 : 25 ≤ Nat.card X := by simpa only [he5, hk] using! hd
     have houter := hb.log_three_of_small (by omega)
     have ho : Nat.card (Outer D.Simple) < 7 :=
       nat_lt_of_log_cube_bound (by omega) (by rw [he5]; decide) houter

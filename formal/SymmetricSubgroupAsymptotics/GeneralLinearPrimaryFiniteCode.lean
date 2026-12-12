@@ -9,6 +9,7 @@ be used only on the desired subset of operators: no fallback element,
 nonemptiness, canonical chart, or conjugacy-invariant chart choice is
 needed. Equal chosen codes construct an actual conjugator. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

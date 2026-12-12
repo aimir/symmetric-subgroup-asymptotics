@@ -11,6 +11,9 @@ membership of the original outer involution in that actual derived group.
 Opposition is used as an ambient automorphism, never assumed to belong
 to the derived group. The exact original Sylows and full group are kept. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryDerivedOppositeGeneration
@@ -73,6 +76,6 @@ theorem positive_sup_negative_eq_top
     ((fixedNegative 0).comap D.subtype).map D.subtype = (⊤ : Subgroup D).map D.subtype
   rw [Subgroup.map_comap_eq, Subgroup.map_comap_eq, ← MonoidHom.range_eq_map,
     Subgroup.range_subtype]
-  simpa only [inf_comm] using positive_inf_derived_sup_negative_inf_derived hxD
+  simpa only [inf_comm] using! positive_inf_derived_sup_negative_inf_derived hxD
 
 end SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryDerivedOppositeGeneration

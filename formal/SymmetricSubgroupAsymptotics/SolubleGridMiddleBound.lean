@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.FiniteChainGridMiddleBound
-import SymmetricSubgroupAsymptotics.SolubleGridSymmetricChains
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteChainGridMiddleBound
+public import SymmetricSubgroupAsymptotics.SolubleGridSymmetricChains
+
+@[expose] public section
 
 /-! The exact binomial width estimate for the original soluble coset
 shape, transported through actual rank-preserving point equivalences. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -11,7 +16,7 @@ namespace SymmetricSubgroupAsymptotics
 def chainGridAppend : (l h : List ℕ) →
     FiniteChainGrid (l++h) ≃ (FiniteChainGrid l×FiniteChainGrid h)
   | [],h => by
-    simpa only [List.nil_append,FiniteChainGrid] using (Equiv.uniqueProd (FiniteChainGrid h) Unit).symm
+    simpa only [List.nil_append,FiniteChainGrid] using! (Equiv.uniqueProd (FiniteChainGrid h) Unit).symm
   | n::l,h => (Equiv.prodCongr (Equiv.refl (Fin n)) (chainGridAppend l h)).trans
       (Equiv.prodAssoc _ _ _).symm
 
@@ -122,8 +127,8 @@ theorem SolubleCosetShape.middleWidth_binomial (s : SolubleCosetShape) (hp : s.P
       (fun a => FiniteChainGrid.rank s.chainLengths a.1+primeGridRank 2 0 a.2) he (s.maxRank/2)
     rw [←s.chainLengths_maxRank] at hr
     simpa only [chainBinaryMiddle,SolubleCosetShape.middleWidth,Nat.add_zero,
-      s.chainLengths_maxRank] using hr.symm
+      s.chainLengths_maxRank] using! hr.symm
   rw [hwidth,s.chainLengths_maxRank,s.chainLengths_prod] at h
-  simpa only [Nat.add_zero] using h
+  simpa only [Nat.add_zero] using! h
 
 end SymmetricSubgroupAsymptotics

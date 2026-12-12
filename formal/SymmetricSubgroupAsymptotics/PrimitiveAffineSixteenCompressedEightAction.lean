@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.GeneralFourTwoAlternatingEquiv
 component by the proved faithful eight-point GL4(2) action. The compressed
 group is the original quotient by its actual correlated translation kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics

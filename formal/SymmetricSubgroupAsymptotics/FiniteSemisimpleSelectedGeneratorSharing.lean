@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.FiniteSemisimpleGeneratorSharing
 /-! The same packed generator bound for a selected sum of fully invariant
 summands. The containing module need not be exhausted by the selection. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics

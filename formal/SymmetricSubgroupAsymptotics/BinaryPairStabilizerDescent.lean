@@ -13,6 +13,7 @@ extension to the original pair stabilizer retain the original local target.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

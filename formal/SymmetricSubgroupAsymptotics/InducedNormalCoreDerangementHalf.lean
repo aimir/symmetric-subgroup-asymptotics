@@ -39,7 +39,7 @@ theorem induced_normalCore_derangement_uniform_half
     have hfix : (q.out*(z : G)*q.out⁻¹) • i=i := hmem
     have h := congrArg (fun x : I => q.out⁻¹ • x) hfix
     have hzfix : z • (q.out⁻¹ • i)=q.out⁻¹ • i := by
-      simpa only [mul_smul,inv_smul_smul] using h
+      simpa only [mul_smul,inv_smul_smul] using! h
     exact hz _ hzfix
   have hcount : Fintype.card Q≤H.index/2 := by
     apply (Nat.le_div_iff_mul_le (by decide : 0<2)).mpr
@@ -50,6 +50,6 @@ theorem induced_normalCore_derangement_uniform_half
       _ = H.index := inducedMackey_index_sum H N
   have hgen := induced_normalCore_cyclic_orbit_uniform H N B hBH hBN rho hchi
   apply hgen.mono
-  simpa only [H,MulAction.index_stabilizer_of_transitive] using hcount
+  simpa only [H,MulAction.index_stabilizer_of_transitive] using! hcount
 
 end SymmetricSubgroupAsymptotics

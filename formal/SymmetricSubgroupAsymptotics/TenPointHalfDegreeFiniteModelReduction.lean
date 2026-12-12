@@ -9,6 +9,7 @@ failure retains the precise minimal primitive sporadic action; this witness
 is global, not asserted to be a subquotient of the original input group.
 No new model-order/generator hypothesis or global permutation bound occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.TenPointHalfDegreeFiniteModelReduction
@@ -24,7 +25,7 @@ private theorem half_degree_of_imprimitive_small (n : ℕ) (hn : 4 ≤ n) (hsmal
     2*MarkedC4.genRank J ≤ n := by
   letI : MulAction.IsPretransitive J (Fin n) := ht
   letI : Nontrivial (Fin n) := Finite.one_lt_card_iff_nontrivial.mp
-    (by simpa only [Nat.card_fin] using (show 1 < n by omega))
+    (by simpa only [Nat.card_fin] using! (show 1 < n by omega))
   let x : Fin n := ⟨0,by omega⟩
   obtain ⟨block⟩ := originalMinimalBlock_nonempty (A := J) x hp
   letI : Fintype block.Points := Fintype.ofFinite _
@@ -49,12 +50,12 @@ private theorem half_degree_of_imprimitive_small (n : ℕ) (hn : 4 ≤ n) (hsmal
       n J x block h4 hbelow
     exact (Nat.mul_le_mul_left 2 (MarkedC4.genRank_le hgen)).trans hcard
   · have hb : SmallerActionBound (Nat.card (Fin n)) := by
-      simpa only [Nat.card_fin] using smallerActionBound_of_subgroup_generators n hbelow
+      simpa only [Nat.card_fin] using! smallerActionBound_of_subgroup_generators n hbelow
     have hthree : Nat.card block.Points ≠ 3 := by rw [h5] at hprod; omega
     have hh := OddBlockOrdinaryGeneratorInduction.half_degree_of_odd_fibres
       block.map block.map_equivariant block.base (by rw [h5]; decide)
       (by change 5 ≤ Nat.card block.Fibre; omega) block.degrees_ge_two.2 hthree hb
-    simpa only [Nat.card_fin] using hh
+    simpa only [Nat.card_fin] using! hh
 
 theorem exists_minimal_primitive_sporadic_counterexample
     (hCFSG : CFSG.CFSGClassification) (n : ℕ) (hn : n ≤ 10)
@@ -86,7 +87,7 @@ theorem exists_minimal_primitive_sporadic_counterexample
     obtain ⟨S,hcard,hgen⟩ := MarkedC4.genRank_spec (G := L)
     exact ⟨S,hgen,by rw [hcard]; exact hmin k hk L hL⟩
   have hb : SmallerActionBound (Nat.card (Fin m)) := by
-    simpa only [Nat.card_fin] using smallerActionBound_of_subgroup_generators m hbelow
+    simpa only [Nat.card_fin] using! smallerActionBound_of_subgroup_generators m hbelow
   have ht : MulAction.IsPretransitive K (Fin m) := by
     by_contra hh
     have hhalf := IntransitiveOrdinaryGeneratorInduction.half_degree_of_intransitive hh hb
@@ -106,7 +107,7 @@ theorem exists_minimal_primitive_sporadic_counterexample
   · cases j <;> try exact hj.elim
     case tits =>
       exact (PrimitiveSocleElevenPointTitsExclusion.not_tits_of_degree_le_eleven D
-        (by simpa only [Nat.card_fin] using (show m ≤ 11 by omega)) e).elim
+        (by simpa only [Nat.card_fin] using! (show m ≤ 11 by omega)) e).elim
     case sporadic s =>
       exact ⟨⟨m,hm4,hmn,K,ht,hp,hKbad,hmin,D,s,e⟩⟩
 
@@ -134,7 +135,7 @@ theorem two_mul_genRank_le_card_or_sporadic_counterexample
   rcases half_degree_or_sporadic_counterexample hCFSG (Nat.card X) hsmall
     rho.range (fun h => (hthree h).elim) with hpaid | hbad
   · exact Or.inl (by
-      simpa only [← CoprimeNilpotentProductGenerators.genRank_mulEquiv f] using hpaid)
+      simpa only [← CoprimeNilpotentProductGenerators.genRank_mulEquiv f] using! hpaid)
   · exact Or.inr (EightPointFaithfulActionHalfDegreeReduction.counterexample_mono hsmall hbad)
 
 end SymmetricSubgroupAsymptotics.TenPointHalfDegreeFiniteModelReduction

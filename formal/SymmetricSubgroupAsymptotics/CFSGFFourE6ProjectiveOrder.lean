@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveActionInjective
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OppositeActionImages
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OppositeSylow
-import SymmetricSubgroupAsymptotics.CFSGFFourE6SimpleParameters
-import SymmetricSubgroupAsymptotics.CFSGDisjointSylowProjectiveOrderStrict
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveActionInjective
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OppositeActionImages
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OppositeSylow
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6SimpleParameters
+public import SymmetricSubgroupAsymptotics.CFSGDisjointSylowProjectiveOrderStrict
+
+@[expose] public section
 
 /-! A strict double-Sylow order bound for the ORIGINAL F4 projective
 model. Only its actual projective simplicity is used in descent. The

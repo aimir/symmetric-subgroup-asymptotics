@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrderedSimpleFactor
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSimpleRootCoordinates
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeight
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrderedSimpleFactor
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSimpleRootCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeight
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartan
+
+@[expose] public section
 
 /-! The first ordered positive-root layer for the ORIGINAL coordinate
 model, with no supplied height chart or leading-term hypothesis. Its
@@ -58,7 +62,7 @@ theorem positive_firstLayer_eq_coordinates (K : Type) [Field K]
     funext i
     have hh := congrArg (fun M : Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K=>
       M (Sum.inl (s₀ i)) (Sum.inr (negativeIndex A hs hp (s₀ i)))) hc
-    dsimp only at hh
+    dsimp (config := { failIfUnchanged := false }) only at hh
     rw [simple_sum_coordinate,firstLayer_entry] at hh
     exact hh
   simpa only [hcoords] using hc.symm

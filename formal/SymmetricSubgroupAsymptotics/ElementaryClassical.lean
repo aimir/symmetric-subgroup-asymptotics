@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.GaussianAsymptotics
-import SymmetricSubgroupAsymptotics.AsymptoticTransfer
-import Mathlib.Analysis.SpecialFunctions.Stirling
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+
+public import SymmetricSubgroupAsymptotics.GaussianAsymptotics
+public import SymmetricSubgroupAsymptotics.AsymptoticTransfer
+public import Mathlib.Analysis.SpecialFunctions.Stirling
+public import Mathlib.Analysis.SpecificLimits.Normed
+
+@[expose] public section
 
 /-! Quantitative classical contributions to the elementary benchmark. -/
 
@@ -51,7 +55,7 @@ theorem log_factorial_stirling_error (n : ℕ) (hn : 0 < n) :
         1 / (12 * (n : ℝ)) := by
   have hlim : Tendsto (fun m : ℕ ↦ Real.log (Stirling.stirlingSeq (n + m)))
       atTop (𝓝 (Real.log (Real.sqrt Real.pi))) := by
-    simpa only [Nat.add_comm] using
+    simpa only [Nat.add_comm, Function.comp_def] using
       (Stirling.tendsto_stirlingSeq_sqrt_pi.log (by positivity)).comp (tendsto_add_atTop_nat n)
   have hupper := le_of_tendsto (tendsto_const_nhds.sub hlim)
     (Eventually.of_forall (log_stirlingSeq_tail n hn))

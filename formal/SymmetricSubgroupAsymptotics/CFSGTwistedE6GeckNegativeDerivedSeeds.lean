@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSingletonDerivedSeeds
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPairedDerivedSeeds
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSignedPairedMatrixActions
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSingletonDerivedSeeds
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPairedDerivedSeeds
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSignedPairedMatrixActions
+
+@[expose] public section
 
 /-! Every negative singleton and paired seed has a literal original
 Derived action witness. Original fixed Weyl conjugation transports the
 proved positive seed witnesses, uniformly in q and characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -31,7 +36,7 @@ theorem singleton_negative_action_mem_derived (q : CFSG.PrimePower) (j : Fin 2)
       canonicalRoot rawData (q.Extension 2) false (node j) (-t)*
         (canonicalWeyl rawData (q.Extension 2) (node j))⁻¹=
       canonicalRoot rawData (q.Extension 2) true (node j) t
-    simpa only [neg_neg] using self_root_word CartanMatrix.E₆ CartanMatrix.E₆_transpose
+    simpa only [neg_neg] using! self_root_word CartanMatrix.E₆ CartanMatrix.E₆_transpose
       E6_positive_definite E6Base E6Index (q.Extension 2) (node j) (-t)
   have he : imageAction q (weyl q j)*imageAction q (root q false j (-t) hnt)*
       (imageAction q (weyl q j))⁻¹=imageAction q (root q true j t ht) := by

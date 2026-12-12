@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckTruncation
-import SymmetricSubgroupAsymptotics.CFSGGeckOppositionAlgEquiv
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckTruncation
+public import SymmetricSubgroupAsymptotics.CFSGGeckOppositionAlgEquiv
+
+@[expose] public section
 
 /-! The same quadratic identities for negative Geck roots, transported
 through the actual integral-permutation opposition. -/

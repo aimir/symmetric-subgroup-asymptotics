@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveRectangularCommutator
-import SymmetricSubgroupAsymptotics.ExactHomSubgroupCardinality
-import SymmetricSubgroupAsymptotics.FiniteFieldMultiplicationOrthogonality
-import SymmetricSubgroupAsymptotics.CFSGHeisenbergFiniteFieldIsotropy
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveRectangularCommutator
+public import SymmetricSubgroupAsymptotics.ExactHomSubgroupCardinality
+public import SymmetricSubgroupAsymptotics.FiniteFieldMultiplicationOrthogonality
+public import SymmetricSubgroupAsymptotics.CFSGHeisenbergFiniteFieldIsotropy
+
+@[expose] public section
 
 /-! Three layers of the SAME arbitrary subgroup of the literal positive Ree
 group. Only additive prime-field subspaces are used. The first image pairs
 with the middle image of the first-kernel intersection, rather than with a
 putative abelian two-coordinate quotient of the whole positive group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -152,7 +157,7 @@ theorem three_field_card_le_index (m : ℕ) (L : Subgroup (fixedPositiveGroup m)
       Nat.card (Field m) ^ 2 * L.index := by
     calc
       _ = 3 * (Nat.card L * L.index) := by rw [hc]; ring
-      _ ≤ _ := by simpa only [Nat.mul_assoc] using hb
+      _ ≤ _ := by simpa only [Nat.mul_assoc] using! hb
   exact Nat.le_of_mul_le_mul_left hprod hq
 
 end SymmetricSubgroupAsymptotics.CFSGReeGTwoSubgroupCoordinateLayers

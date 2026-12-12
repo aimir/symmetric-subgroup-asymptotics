@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedRootFramePilot
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedRootFramePilot
+
+@[expose] public section
 
 /-! Bounded local orthogonality fibres in the fixed 24-root menu.
 The triple pilot fixes the first root; it is not a Weyl group census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGFFourE6RootFrameFibresPilot
 open CFSGFFourE6FixedRootFramePilot CFSGIntegerMatrixPairing

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNonrootDegreeZero
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckCartanDegreeAction
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalWeylCollecting
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixLieDegree
-import SymmetricSubgroupAsymptotics.CFSGIntegerNegativeSimpleStep
-import SymmetricSubgroupAsymptotics.CFSGSlTwoUnitString
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNonrootDegreeZero
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckCartanDegreeAction
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalWeylCollecting
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixLieDegree
+public import SymmetricSubgroupAsymptotics.CFSGIntegerNegativeSimpleStep
+public import SymmetricSubgroupAsymptotics.CFSGSlTwoUnitString
+public import Mathlib.Algebra.Lie.OfAssociative
+
+@[expose] public section
 
 /-! The actual rational length-one string through a positive original
 root. Norm-six degree vanishing and the original Cartan diagonal prove
@@ -11,6 +16,7 @@ the lowering relation and Jacobi identity; neither is assumed. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootString
 open CFSGIntegerMatrixPairing CFSGNormTwoRootPairing CFSGSerreQuadraticMatrix
 open CFSGNormTwoGeckIntegralRealization CFSGNormTwoGeckLatticeDegree
@@ -27,7 +33,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
 local notation "D" => realizationData A hs hp b₀ s₀
-private abbrev CoordMat := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) ℚ
+abbrev CoordMat := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) ℚ
 local notation "Mat" => CoordMat A hd hs hp ho
 local notation "ell" => latticeWeight A hs hp b₀
 
@@ -49,6 +55,8 @@ theorem lower_root_bracket_zero (k : Roots A) (hk : ∀t,0≤k.val t) (i : Fin r
     exact RootPairing.GeckConstruction.f_mem_lieAlgebra (s₀ i)
   have hFdeg : Supported ell (fun v=>v+ -a) (fieldRoot D ℚ true i) := by
     rw [rational_F_eq]
+    change Supported ell (fun v => v + -(s₀ i : Roots A).val)
+      (RootPairing.GeckConstruction.f (s₀ i))
     simpa only [sub_eq_add_neg] using rational_F_lattice_support A hs hp b₀ (s₀ i)
   have hNmem := (RootPairing.GeckConstruction.lieAlgebra b₀).lie_mem hFmem hM
   have hNdeg : Supported ell (fun v=>v+(k.val-a)) ⁅fieldRoot D ℚ true i,M⁆ := by

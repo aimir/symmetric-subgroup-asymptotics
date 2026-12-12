@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexParameters
+
+@[expose] public section
 
 /-! The checked strict-upper coordinate chart covers every actual
 alternating matrix, in every characteristic. Diagonal zero is retained
 explicitly; skew symmetry alone is not substituted in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGAlternatingMatrixParameters
 open CFSGOrthogonalDIndexParameters

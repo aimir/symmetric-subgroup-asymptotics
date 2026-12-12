@@ -9,6 +9,7 @@ asserted to be a subquotient of the affine group. This is a finite-model
 reduction, not an unconditional affine16 sharp theorem. No new generator
 hypothesis, finite catalogue, or current-degree Tracey/MN input occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineSixteenEightPointSharpReduction
@@ -50,14 +51,14 @@ theorem genRank_le_five_or_sporadic_counterexample
     (fun v : C.V => C.equiv.symm (Multiplicative.ofAdd v)) C.equiv.symm.injective
   have hpow : P.p^C.d = 16 := by
     have he := P.degree_eq_prime_pow_finrank C.equiv x
-    simpa only [PrimitiveAffineProfile.ElementaryChart.d,hdegree] using he.symm
+    simpa only [PrimitiveAffineProfile.ElementaryChart.d,hdegree] using! he.symm
   have hpdiv : P.p ∣ 2^4 := by
     change P.p ∣ 16
     rw [← hpow]
     exact dvd_pow_self _ C.d_pos.ne'
   have hp : P.p = 2 := Nat.prime_eq_prime_of_dvd_pow P.p_prime (by decide) hpdiv
   have hd : C.d = 4 := Nat.pow_right_injective (by decide : 2 ≤ 2)
-    (by simpa only [hp] using hpow)
+    (by simpa only [hp] using! hpow)
   let f0 : P.complement x →* Matrix.GeneralLinearGroup (Fin C.d) (ZMod P.p) :=
     FaithfulFiniteLinearRepresentationOrder.matrixHom
       (P.complementRepresentationCore hprimitive C x).ρ
@@ -76,7 +77,7 @@ theorem genRank_le_sharpFloor_or_sporadic_counterexample
   rcases genRank_le_five_or_sporadic_counterexample P hCFSG hprimitive hdegree with hp | hbad
   · have hnum := PrimitiveBoundedSharpElevenToTwentyOneCFSGReduction.five_le_sharpFloor_of_band
       16 (by decide) (by decide)
-    exact Or.inl (hp.trans (by simpa only [hdegree] using hnum))
+    exact Or.inl (hp.trans (by simpa only [hdegree] using! hnum))
   · exact Or.inr hbad
 
 include P in

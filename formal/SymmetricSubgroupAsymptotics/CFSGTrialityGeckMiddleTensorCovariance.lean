@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleOrderedTensor
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleTwistOperators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleOrderedTensor
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleTwistOperators
+
+@[expose] public section
 
 /-! The actual triality-field twist permutes the signed tensor basis
 without additional signs: its initial root coefficient is fixed and
@@ -80,7 +84,7 @@ theorem matrixTwist_tensorCoordinates (K : Type) [Field K] (sigma : K ≃+* K)
   change matrixTwist K sigma (∑ i : Fin 8, c i • actualTensor K i) =
     ∑ i : Fin 8, sigma (c (tensorCycle.symm i)) • actualTensor K i
   simp only [map_sum, matrixTwist_smul, matrixTwist_actualTensor]
-  simpa only [Equiv.symm_apply_apply] using
+  simpa only [Equiv.symm_apply_apply] using!
     Equiv.sum_comp tensorCycle (fun i => sigma (c (tensorCycle.symm i)) • actualTensor K i)
 
 theorem fixed_tensorCoordinates (K : Type) [Field K] (sigma : K ≃+* K)
@@ -91,7 +95,7 @@ theorem fixed_tensorCoordinates (K : Type) [Field K] (sigma : K ≃+* K)
   have he := tensorCoordinates_injective K hc
   intro i
   have hi := congrFun he (tensorCycle i)
-  simpa only [Equiv.symm_apply_apply] using hi.symm
+  simpa only [Equiv.symm_apply_apply] using! hi.symm
 
 theorem fixed_tensorCoordinate_conditions (K : Type) [Field K] (sigma : K ≃+* K)
     (c : Fin 8 → K)

@@ -1,8 +1,13 @@
-import Mathlib.GroupTheory.Index
+module
+
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! An actual one-sided coset cover by a homomorphism computes the
 subgroup index through its literal comap. No normality is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGIndexFromCosetCover
 variable {A G : Type*} [Group A] [Group G]

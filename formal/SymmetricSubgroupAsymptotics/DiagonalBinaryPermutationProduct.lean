@@ -15,6 +15,7 @@ generators in the original permutation group.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -63,7 +64,7 @@ theorem productAction_injective [Nonempty X] :
   · obtain ⟨x⟩ := ‹Nonempty X›
     have hc := congrArg (fun p : Equiv.Perm (X × Binary) ↦ (p (x, 1)).2) he
     change g.2 * 1 = h.2 * 1 at hc
-    simpa only [mul_one] using hc
+    simpa only [mul_one] using! hc
 
 theorem action_injective [Nonempty X]
     (L : Subgroup (Equiv.Perm X)) (e : P ≃ X × Binary) :
@@ -112,7 +113,7 @@ theorem action_range_eq {ι κ : Type}
   · rintro _ ⟨⟨g, c⟩, rfl⟩
     have hg : diagonal e (g : Equiv.Perm X) ∈ T := hd g.property
     rcases binary_cases c with rfl | rfl
-    · simpa only [action_one] using hg
+    · simpa only [action_one] using! hg
     · rw [action_bit]
       exact T.mul_mem hg toggle_mem
   · apply (Subgroup.closure_le _).mpr

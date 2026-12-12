@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalHighestRootLine
-import SymmetricSubgroupAsymptotics.CFSGFFourE6QuadraticCentralizerCapacity
-import SymmetricSubgroupAsymptotics.CFSGHomRootFamilyCoverCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalHighestRootLine
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6QuadraticCentralizerCapacity
+public import SymmetricSubgroupAsymptotics.CFSGHomRootFamilyCoverCardinality
+
+@[expose] public section
 
 /-! Least-index square for the ORIGINAL simple twisted E6 model.
 The fixed-upper cardinal stays symbolic. Nine actual base-field root
 parameters centralize every seed line, including all extension-field
 points, and absorb the common 512-element menu even at q=2. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalIndexSquare

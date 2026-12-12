@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDIntegralDiagramIntertwining
-import SymmetricSubgroupAsymptotics.CFSGSerreMatrixFieldIntertwining
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDIntegralDiagramIntertwining
+public import SymmetricSubgroupAsymptotics.CFSGSerreMatrixFieldIntertwining
+
+@[expose] public section
 
 /-! The combined original diagram--field action intertwines the actual
 natural D realization, with the original lattice/tensor carrier retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDFieldDiagramIntertwining

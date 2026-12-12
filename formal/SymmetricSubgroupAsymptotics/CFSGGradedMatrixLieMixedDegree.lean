@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixLieFirstLayer
-import Mathlib.LinearAlgebra.Matrix.IsDiag
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixLieFirstLayer
+public import Mathlib.LinearAlgebra.Matrix.IsDiag
+
+@[expose] public section
 
 /-! Weak height support is preserved by actual Lie generation. A
 homogeneous matrix in a triangular decomposition vanishes if its literal
@@ -8,6 +12,7 @@ set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGradedMatrixLieMixedDegree
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 open CFSGGradedMatrixSupport
 variable {I J K : Type*} [Fintype I] [DecidableEq I] [CommRing K]
 

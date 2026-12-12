@@ -2,6 +2,7 @@ import SymmetricSubgroupAsymptotics.FunctionBlockOrbitUniform
 import Mathlib.GroupTheory.Perm.Fin
 import Mathlib.Algebra.Field.ZMod
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryThreeBlockSignShearUniform
 abbrev Bit := ZMod 2

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOutsideBypass
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOutsideBypass
+
+@[expose] public section
 
 /-! The literal singular vectors outside the four-dimensional half-sum
 form one connected orthogonality graph. The proportional-projection case
 is bypassed inside the original standard plane, including q2. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

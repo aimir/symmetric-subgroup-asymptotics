@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexHighestRoot
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexHighestRoot
+
+@[expose] public section
 
 /-! The exact original centre of D flag-unipotent U is the additive
 field, through its literal highest-root matrices. This supplies the
 actual field layer for later automorphism restriction; it makes no
 Sylow or global automorphism-recognition assertion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexUnipotentCenter
@@ -17,10 +22,10 @@ theorem highestInU_injective (s : ℕ) : Function.Injective (highestInU K s) := 
   intro a b h
   have he := congrArg (fun u : unipotent K (s + 4) =>
     (u.val.val : Mat K (s + 4)) (Sum.inl 0) (Sum.inr (secondIndex s))) h
-  dsimp only at he
+  dsimp -failIfUnchanged only at he
   rw [highestInU_val_plus, highestInU_val_plus] at he
   simpa [plusArray, Matrix.one_apply, Matrix.single_apply,
-    zero_ne_second, Ne.symm (zero_ne_second s)] using he
+    zero_ne_second, Ne.symm (zero_ne_second s)] using! he
 
 theorem highestInU_zero (s : ℕ) : highestInU K s 0 = 1 := by
   apply Subtype.ext

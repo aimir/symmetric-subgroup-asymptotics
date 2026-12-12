@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualAbelianPhysicalBlockRank
 /-! Original nonabelian physical words plus an actual abelian physical
 block supply the Case-II source-rank inequality, with one global marker. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualOriginalWordAbelianMarkedRank

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.JointCapacityPolygonBudget
-import SymmetricSubgroupAsymptotics.BinaryCarrierStarEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.JointCapacityPolygonBudget
+public import SymmetricSubgroupAsymptotics.BinaryCarrierStarEnvelope
+
+@[expose] public section
 
 /-! One bounded row of the displayed scalar pair table. Row 1 is the
 literal H16 row (1,1,1,1,2,5), whose coupled order constraint is active.
 The proof checks its 41 original columns, with original physical scales
 and colors. It does not assert full pair-table or actual group coverage. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierDisplayedPairTable

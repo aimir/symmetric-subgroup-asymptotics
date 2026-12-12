@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleWeylColumnInstaller
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleWeylColumnInstaller
+
+@[expose] public section
 
 /-! Faithfulness converts a complete family of 26 sparse kernel
 certificates into equality of the literal original Model words. No
 ordinary F4 simplicity and no original-automorphism lift is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix

@@ -1,4 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGProjectivePolynomialCount
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGProjectivePolynomialCount
+
+public import Mathlib.Algebra.GroupWithZero.Units.Fintype
+@[expose] public section
 
 /-! A projective carrier retains all nonzero scalar representatives,
 while an origin in the vector carrier is omitted by those fibres.

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBR11FrameNormalization
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBR11CountNumerics
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIntersectionRecognition
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBThreeTangents
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBR11FrameNormalization
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBR11CountNumerics
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIntersectionRecognition
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBThreeTangents
+
+@[expose] public section
 
 /-! The actual R11 count gap, with no geometric/count input. Original
 pair words, literal residual vectors, and at-most-q proportional fibres
 suffice; exact projective cone cardinalities are not required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneFamilyAction

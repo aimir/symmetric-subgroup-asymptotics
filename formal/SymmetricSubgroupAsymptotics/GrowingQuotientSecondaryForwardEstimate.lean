@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.GrowingQuotientAdditiveExceptional
+module
+
+public import SymmetricSubgroupAsymptotics.GrowingQuotientAdditiveExceptional
+
+@[expose] public section
 
 /-!
 # Direct secondary estimates in the growing quotient transfer
@@ -16,6 +20,7 @@ row continues to use the reusable growing-quotient theorem unchanged.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical

@@ -70,6 +70,7 @@ import SymmetricSubgroupAsymptotics.S8Seed18Root65BinaryExtension
 models or contains an actual larger transitive binary subgroup. Two-atom
 join closure and selected-edge invariance account for all low cases. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed18OvergroupCoverage
@@ -284,7 +285,7 @@ theorem complete_of_conjugate (U Q : Subgroup Ambient) (hQU : Q ≤ U)
   · exact Or.inl ⟨i, c, hi⟩
   · right
     have h := PermutationPrimePowerSeedEscape.conjugate 2 32 c⁻¹ _ he
-    simpa only [map_inv, inv_smul_smul] using h
+    simpa only [map_inv, inv_smul_smul] using! h
 
 theorem seed_isPGroup : IsPGroup 2 H :=
   IsPGroup.of_card (n := 5) BinaryMenuCayley8T18.exact_card

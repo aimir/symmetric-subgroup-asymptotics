@@ -6,6 +6,9 @@ import Mathlib.Data.Fin.VecNotation
 is `4−x`, the cross swap is `(1 A)(3 B)`, and the central matching is
 `(1 3)(A B)`. Their genuine dihedral two-group relations precede Sylow selection. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

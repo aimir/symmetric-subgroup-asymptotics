@@ -6,6 +6,7 @@ original D/block witnesses, adding the actual Monster index27 exclusion.
 Only degree/fibre<27 is used; no whole-Monster generation claim or new
 model/numerical callback occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BoundedSharpMonsterExcludedActualResidual
@@ -42,7 +43,7 @@ theorem refine_primitive (hhi : n ≤ 21)
   intro hs
   subst s
   exact PrimitiveSocleMonsterSmallActionExclusion.not_monster_of_degree_lt_twentySeven
-    D e (by simpa only [Nat.card_fin] using (show n < 27 by omega))
+    D e (by simpa only [Nat.card_fin] using! (show n < 27 by omega))
 
 theorem refine_original_nonaffine
     (h : BoundedSharpLargePrimePairsExcludedActualResidual.OriginalNonaffineSporadicResidual J) :

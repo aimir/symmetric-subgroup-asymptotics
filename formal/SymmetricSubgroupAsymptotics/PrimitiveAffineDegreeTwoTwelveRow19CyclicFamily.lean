@@ -11,6 +11,7 @@ these exact tops. The inclusions make no assertion about quotient socles.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

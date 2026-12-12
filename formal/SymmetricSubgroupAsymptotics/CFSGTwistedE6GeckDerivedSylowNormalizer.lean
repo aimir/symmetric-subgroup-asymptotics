@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedDerivedMatrixLift
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedPositiveDerivedImage
-import SymmetricSubgroupAsymptotics.CFSGSylowIntermediateNormalizer
-import SymmetricSubgroupAsymptotics.CFSGSolubleSylowNormalizerSurjective
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedDerivedMatrixLift
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedPositiveDerivedImage
+public import SymmetricSubgroupAsymptotics.CFSGSylowIntermediateNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGSolubleSylowNormalizerSurjective
+
+@[expose] public section
 
 /-! The SAME original twisted-E6 Derived action range has an actual
 defining-prime Sylow with soluble normalizer. Its genuine fixed matrix
 preimage contains the full fixed upper Sylow and surjects by central lift.
 Two-Sylow generation remains a separate requirement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -40,7 +45,7 @@ theorem fixed_upper_le_preimage (q : CFSG.PrimePower) :
   have hv : positiveTwist (q.Extension 2) (definingFieldAutomorphism q 2) v=v := by
     apply Subtype.ext
     have hh := congrArg (fun g : MatrixGroup (q.Extension 2)=>g.val) u.property
-    dsimp only at hh
+    dsimp -failIfUnchanged only at hh
     change unitTwist (q.Extension 2) (definingFieldAutomorphism q 2) u.val.val=u.val.val at hh
     exact hh
   have hy := exists_original_derived_positive_action q v hv
@@ -65,18 +70,18 @@ def preimageSylow (q : CFSG.PrimePower) : Sylow q.prime (naturalDerivedPreimage 
     exact fixed_upper_le_preimage q)
 
 theorem preimage_sylow_normalizer_soluble (q : CFSG.PrimePower) :
-    IsSolvable (Subgroup.normalizer (preimageSylow q : Set (naturalDerivedPreimage q))) := by
+    Group.IsSolvable (Subgroup.normalizer (preimageSylow q : Set (naturalDerivedPreimage q))) := by
   have hPR : (fixedPositiveSylow q : Subgroup (MatrixFixed q))≤naturalDerivedPreimage q := by
     rw [fixedPositiveSylow_coe]
     exact fixed_upper_le_preimage q
   exact CFSGSylowIntermediateNormalizer.normalizer_soluble_subtype
     (fixedPositiveSylow q) (naturalDerivedPreimage q) hPR (by
-      change IsSolvable (Subgroup.normalizer (FixedUpper q : Set (MatrixFixed q)))
+      change Group.IsSolvable (Subgroup.normalizer (FixedUpper q : Set (MatrixFixed q)))
       exact fixed_upper_normalizer_soluble q)
 
 theorem exists_image_sylow_soluble_normalizer (q : CFSG.PrimePower) :
     ∃P : Sylow q.prime (derivedImageAction q).range,
-      IsSolvable (Subgroup.normalizer (P : Set (derivedImageAction q).range)) :=
+      Group.IsSolvable (Subgroup.normalizer (P : Set (derivedImageAction q).range)) :=
   CFSGSolubleSylowNormalizerSurjective.exists_sylow_soluble_normalizer_map
     (preimageToImage q) (preimageToImage_surjective q)
     ⟨preimageSylow q,preimage_sylow_normalizer_soluble q⟩

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperNormalClosure
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperNormalClosure
+
+@[expose] public section
 
 /-! The WHOLE literal upper-unitriangular defining-fixed subgroup lies
 in the SAME ORIGINAL fixed source's derived subgroup in every rank at

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarSecondAxis
-import SymmetricSubgroupAsymptotics.CFSGTwoPlaneShearArrays
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarSecondAxis
+public import SymmetricSubgroupAsymptotics.CFSGTwoPlaneShearArrays
+
+@[expose] public section
 
 /-! The full literal two-plane shear subgroup of the SAME natural fixed
 group. Its four base-field dimensions are actual parameters: two central
@@ -7,6 +11,7 @@ trace-kernel coordinates and one unrestricted quadratic-field coordinate.
 Membership comes from displayed actual radical and conjugated-root words.
 No unitary recognition or assumed root-star equality is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -110,7 +115,7 @@ theorem starFixed_injective (q : CFSG.PrimePower) (s : ℕ) : Function.Injective
     (starPositive_injective s) (starNegative_injective s) (star_coordinates_disjoint s)
   apply Units.ext
   have he := congrArg (fun g : naturalFixed (s + 3) q => (g.val.val : Mat (q.Extension 2) (s + 3))) h
-  simpa only [starFixed_matrix] using he
+  simpa only [starFixed_matrix] using! he
 
 def starParameterHom (q : CFSG.PrimePower) (s : ℕ) :
     Multiplicative (StarParameters q s) →* naturalFixed (s + 3) q where

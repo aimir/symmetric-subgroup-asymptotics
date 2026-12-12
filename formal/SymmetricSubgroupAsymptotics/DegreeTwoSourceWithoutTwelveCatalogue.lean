@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoClosedSourceAssembly
 from the degree-two source factory. All original finite records and the
 larger sixteen-pair endpoint are imported unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
 open PrimitiveAffineImprimitiveBlockTransfer

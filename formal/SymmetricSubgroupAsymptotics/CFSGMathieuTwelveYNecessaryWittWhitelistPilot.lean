@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.CFSGMathieuTwelveYCentralizerFiniteEncoding
 The whitelist can contain false positives. The literal count is NOT an
 original centralizer bound until all1944 necessary witnesses are checked. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwelveYNecessaryWittWhitelistPilot

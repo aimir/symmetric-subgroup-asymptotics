@@ -1,7 +1,11 @@
-import Mathlib.GroupTheory.PGroup
-import Mathlib.GroupTheory.GroupAction.ConjAct
-import Mathlib.GroupTheory.Subgroup.Center
-import Mathlib.Tactic.Group
+module
+
+public import Mathlib.GroupTheory.PGroup
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+public import Mathlib.GroupTheory.Subgroup.Center
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! A nontrivial normal subgroup of a finite p-group meets its actual
 centre nontrivially. The proof uses the original conjugation action on

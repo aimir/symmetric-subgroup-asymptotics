@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalOppositeParabolics
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalPairAlignment
-import SymmetricSubgroupAsymptotics.CFSGMinimalOvergroupAutomorphismAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalOppositeParabolics
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalPairAlignment
+public import SymmetricSubgroupAsymptotics.CFSGMinimalOvergroupAutomorphismAction
+
+@[expose] public section
 
 /-! Preserving the ORIGINAL opposed Sylow pair forces a permutation of
 the actual four positive singleton/paired root charts. They are recovered
 as intersections with intrinsic opposite minimal parabolics. No original
 automorphism is lifted, and no folded abelianization is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRootAction

@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.PrimeCoordinateRanks
-import SymmetricSubgroupAsymptotics.PrimeCharacterGenerators
-import SymmetricSubgroupAsymptotics.PrimeCharacterSubgroupCapacity
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeCoordinateRanks
+public import SymmetricSubgroupAsymptotics.PrimeCharacterGenerators
+public import SymmetricSubgroupAsymptotics.PrimeCharacterSubgroupCapacity
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+
+@[expose] public section
 
 /-! Bounds on prime characters of every actual subgroup. The product step
 uses the original projection kernel and image, with no fullness hypothesis.
 For finite p-groups these are sectional generator-rank bounds; the character
 statements themselves require neither commutativity nor p-group structure. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

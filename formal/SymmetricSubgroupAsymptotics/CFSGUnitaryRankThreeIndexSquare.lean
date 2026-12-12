@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryIsotropicFirstOrbit
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveOrderStrict
-import SymmetricSubgroupAsymptotics.CFSGQuotientOrbitIndex
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryIsotropicFirstOrbit
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveOrderStrict
+public import SymmetricSubgroupAsymptotics.CFSGQuotientOrbitIndex
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+
+@[expose] public section
 
 /-! The rank-three original unitary index square, all q including two.
 The actual first-point orbit has at most q^6 points; the actual central
 quotient has order strictly greater than q^12. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization

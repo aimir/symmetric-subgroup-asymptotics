@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.SchurMultiplicity
-import SymmetricSubgroupAsymptotics.SchurMultiplicityTargetEquiv
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import SymmetricSubgroupAsymptotics.SchurMultiplicity
+public import SymmetricSubgroupAsymptotics.SchurMultiplicityTargetEquiv
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+@[expose] public section
 
 /-!
 # Schur multiplicities across an actual target extension

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCoordinateShortRoots
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCoordinateWeyl
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCoordinateShortRoots
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCoordinateWeyl
+
+@[expose] public section
 
 /-! Every individual off-diagonal symmetric upper or lower shear is
 an actual root line in the same elementary C model. No factor two is

@@ -7,6 +7,9 @@ import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 subquadratic count needed for the literal soluble-container menu. No
 conjugacy-class estimate for maximal soluble groups is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open Filter
 open scoped Classical BigOperators
@@ -68,7 +71,7 @@ theorem local_menu_product_bound
   calc
     _ ≤ ∏ i : X, (B * (2 : ℝ) ^
         (ε * (Fintype.card (Fiber label i) : ℝ) ^ 2)) :=
-      Finset.prod_le_prod (fun _ _ => Nat.cast_nonneg _) (fun i _ => hlocal i)
+      Finset.prod_le_prod₀ (fun _ _ => Nat.cast_nonneg _) (fun i _ => hlocal i)
     _ = B ^ Fintype.card X * (2 : ℝ) ^
         (ε * ∑ i : X, (Fintype.card (Fiber label i) : ℝ) ^ 2) := by
       rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ,
@@ -94,7 +97,7 @@ theorem index_card_bound
         (2 : ℝ) ^ (ε * (Fintype.card X : ℝ) ^ 2)) := by
       apply Finset.sum_le_sum
       intro label _
-      simpa only [Nat.card_eq_fintype_card, Fintype.card_pi, Nat.cast_prod] using
+      simpa only [Nat.card_eq_fintype_card, Fintype.card_pi, Nat.cast_prod] using!
         local_menu_product_bound X ε B hε hB hcount label
     _ = _ := by simp
 
@@ -132,13 +135,13 @@ theorem index_eventually_exp_bound
   filter_upwards [boundedWordError_negligible (A := (⌈B⌉₊ : ℝ))
     (Nat.cast_nonneg _) (ε / 2) (by positivity) 0] with b hb
   have herr : boundedWordError (⌈B⌉₊ : ℝ) b 0 ≤ (ε / 2) * (b : ℝ) ^ 2 := by
-    simpa only [Nat.cast_zero, add_zero] using hb 0 (by simp)
+    simpa only [Nat.cast_zero, add_zero] using! hb 0 (by simp)
   have hc := index_card_bound (Fin b) (ε / 2) B (by positivity) hB hcount
   simp only [Fintype.card_fin] at hc
   calc
     (Nat.card (Index (Fin b)) : ℝ) ≤
         ((b : ℝ) ^ b * B ^ b) * (2 : ℝ) ^ ((ε / 2) * (b : ℝ) ^ 2) := by
-      simpa only [mul_assoc] using hc
+      simpa only [mul_assoc] using! hc
     _ ≤ (2 : ℝ) ^ boundedWordError (⌈B⌉₊ : ℝ) b 0 *
         (2 : ℝ) ^ ((ε / 2) * (b : ℝ) ^ 2) :=
       mul_le_mul_of_nonneg_right (coefficient_label_cost B hB b) (by positivity)

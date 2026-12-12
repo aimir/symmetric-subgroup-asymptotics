@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSelfWeylString
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalWeylCollecting
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRationalRootValues
-import SymmetricSubgroupAsymptotics.CFSGUnitConjugationPolynomial
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCollectingTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSelfWeylString
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalWeylCollecting
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRationalRootValues
+public import SymmetricSubgroupAsymptotics.CFSGUnitConjugationPolynomial
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCollectingTransport
+
+@[expose] public section
 
 /-! The original norm-two self-root Weyl identity. Its actual sl₂
 brackets are proved first over the rationals; integer parameter-word

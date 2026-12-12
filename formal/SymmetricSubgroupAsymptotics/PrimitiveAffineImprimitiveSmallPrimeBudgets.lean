@@ -10,6 +10,7 @@ counts divisible by `5`, `7`, `3^2`, or by the indicated binary power.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianSpecialIsometryCardinality
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNormOneUnits
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianSpecialIsometryCardinality
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNormOneUnits
+
+@[expose] public section
 
 /-! Both scalar factors in the actual quadratic-field Hermitian count
 are bounded on the pinned field types. No unitary order formula or
 similitude splitting is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGUnitaryHermitianScalarCardinality
@@ -27,7 +32,7 @@ theorem fixedUnitEmbedding_injective (q : CFSG.PrimePower) :
 theorem fixedUnits_card_le (q : CFSG.PrimePower) :
     Nat.card (fixedUnits (definingFieldAutomorphism q 2)) ≤ q.order - 1 := by
   have hh := Nat.card_le_card_of_injective (fixedUnitEmbedding q) (fixedUnitEmbedding_injective q)
-  simpa only [Nat.card_units, fixedField_card] using hh
+  simpa only [Nat.card_units, fixedField_card] using! hh
 
 theorem normOneUnits_eq (q : CFSG.PrimePower) :
     normOneUnits (definingFieldAutomorphism q 2) = CFSGTwistedDNormOneUnits.normOneUnits q := by
@@ -38,13 +43,13 @@ theorem normOneUnits_eq (q : CFSG.PrimePower) :
     have hh := congrArg (fun u : (q.Extension 2)ˣ => (u : q.Extension 2)) hz
     change definingFieldAutomorphism q 2 (z : q.Extension 2) * (z : q.Extension 2) = 1 at hh
     change (z : q.Extension 2) ^ (q.order + 1) = 1
-    simpa only [pow_succ, definingFieldAutomorphism_apply] using hh
+    simpa only [pow_succ, definingFieldAutomorphism_apply] using! hh
   · intro hz
     apply Units.ext
     have hh := congrArg (fun u : (q.Extension 2)ˣ => (u : q.Extension 2)) hz
     change (z : q.Extension 2) ^ (q.order + 1) = 1 at hh
     change definingFieldAutomorphism q 2 (z : q.Extension 2) * (z : q.Extension 2) = 1
-    simpa only [pow_succ, definingFieldAutomorphism_apply] using hh
+    simpa only [pow_succ, definingFieldAutomorphism_apply] using! hh
 
 theorem normOneUnits_card_le (q : CFSG.PrimePower) :
     Nat.card (normOneUnits (definingFieldAutomorphism q 2)) ≤ q.order + 1 := by

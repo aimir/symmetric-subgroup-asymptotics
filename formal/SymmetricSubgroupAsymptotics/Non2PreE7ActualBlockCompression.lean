@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.ActualBlockWreathEmbedding
-import SymmetricSubgroupAsymptotics.Non2PreE7ExactBlockCompression
-import SymmetricSubgroupAsymptotics.OriginalMinimalBlock
-import SymmetricSubgroupAsymptotics.PermutationalWreathProduct
+module
+
+public import SymmetricSubgroupAsymptotics.ActualBlockWreathEmbedding
+public import SymmetricSubgroupAsymptotics.Non2PreE7ExactBlockCompression
+public import SymmetricSubgroupAsymptotics.OriginalMinimalBlock
+public import SymmetricSubgroupAsymptotics.PermutationalWreathProduct
+
+@[expose] public section
 
 /-!
 # Actual block systems enter semisimple compression
@@ -18,6 +22,7 @@ and sufficiently small faithful degree.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -149,7 +154,7 @@ noncomputable def toAbstractBlockWreathData :
   localDegree := C.localDegree
   localDegree_pos := C.localDegree_pos
   width_eq := by
-    simpa using C.block.degree_product.symm
+    simpa using! C.block.degree_product.symm
   localQuotient := C.localQuotient
   localMap := C.localMap
   localChart := C.localChart

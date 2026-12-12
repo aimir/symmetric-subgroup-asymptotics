@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalSignDuality
-import SymmetricSubgroupAsymptotics.CFSGGTwoSimpleBruhatComplement
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalSignDuality
+public import SymmetricSubgroupAsymptotics.CFSGGTwoSimpleBruhatComplement
+
+@[expose] public section
 
 /-! The complete twelve-direction Weyl action, retaining the root sign
 and the parameter sign. The negative half is derived by the actual
 whole-model sign-duality, not inferred from unsigned root labels. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoOriginalSignedWeylTransport
@@ -87,6 +92,6 @@ theorem signed_transport (i : Fin 2) (neg : Bool) (j : Fin 6) (t : K) :
       neg_neg,mul_neg] at he
     rw [show targetSign i true j=!(targetSign i false j) from
       targetSign_complement i false j]
-    simpa only [neg_neg] using he
+    simpa only [neg_neg] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGGTwoOriginalSignedWeylTransport

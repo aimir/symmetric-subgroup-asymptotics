@@ -1,11 +1,15 @@
-import SymmetricSubgroupAsymptotics.AllLifts
-import SymmetricSubgroupAsymptotics.BinaryC3CyclicModule
-import SymmetricSubgroupAsymptotics.BinaryPairInvariantAxes
-import SymmetricSubgroupAsymptotics.C1FiniteOwnerTransport
-import SymmetricSubgroupAsymptotics.DegreeSixTernaryBlockOwner
-import SymmetricSubgroupAsymptotics.OriginalNormalChiefHead
-import SymmetricSubgroupAsymptotics.TernaryDegreeNineClosure
-import Mathlib.GroupTheory.SchurZassenhaus
+module
+
+public import SymmetricSubgroupAsymptotics.AllLifts
+public import SymmetricSubgroupAsymptotics.BinaryC3CyclicModule
+public import SymmetricSubgroupAsymptotics.BinaryPairInvariantAxes
+public import SymmetricSubgroupAsymptotics.C1FiniteOwnerTransport
+public import SymmetricSubgroupAsymptotics.DegreeSixTernaryBlockOwner
+public import SymmetricSubgroupAsymptotics.OriginalNormalChiefHead
+public import SymmetricSubgroupAsymptotics.TernaryDegreeNineClosure
+public import Mathlib.GroupTheory.SchurZassenhaus
+
+@[expose] public section
 
 /-!
 # The two-by-three degree-six owner
@@ -19,6 +23,7 @@ vector and its conjugate words.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

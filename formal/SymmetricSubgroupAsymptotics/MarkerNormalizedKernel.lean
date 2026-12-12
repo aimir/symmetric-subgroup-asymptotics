@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.MarkerGeometry
-import SymmetricSubgroupAsymptotics.MarkerQuadraticDeficit
-import SymmetricSubgroupAsymptotics.MarkerPairFactorial
-import SymmetricSubgroupAsymptotics.RepeatedMarkerProfileBound
-import SymmetricSubgroupAsymptotics.FusionPointingRatio
+module
+
+public import SymmetricSubgroupAsymptotics.MarkerGeometry
+public import SymmetricSubgroupAsymptotics.MarkerQuadraticDeficit
+public import SymmetricSubgroupAsymptotics.MarkerPairFactorial
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerProfileBound
+public import SymmetricSubgroupAsymptotics.FusionPointingRatio
+
+@[expose] public section
 
 /-!
 # The explicit normalized marker presentation kernel
@@ -14,6 +18,7 @@ as a counting premise. Physical coverage remains a separate application.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 attribute [local instance] Fintype.ofFinite

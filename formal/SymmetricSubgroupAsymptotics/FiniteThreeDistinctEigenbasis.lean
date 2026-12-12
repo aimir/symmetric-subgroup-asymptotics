@@ -10,6 +10,7 @@ import Mathlib.Data.Fintype.EquivFin
 complementary eigenspaces and an actual eigenbasis over the original field.
 This is a polynomial Bezout decomposition, valid in every characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteThreeDistinctEigenbasis
@@ -24,15 +25,15 @@ theorem eigenspaces_isCompl (A : Module.End K V) (a b : K) (hab : a ≠ b)
     Polynomial.isCoprime_X_sub_C_of_isUnit_sub (sub_ne_zero.mpr hab).isUnit
   have heval : aeval A ((X - C a) * (X - C b)) = 0 := by
     simpa only [map_mul, aeval_sub, aeval_X, aeval_C,
-      Algebra.algebraMap_eq_smul_one] using hz
+      Algebra.algebraMap_eq_smul_one] using! hz
   refine ⟨?_, codisjoint_iff.mpr ?_⟩
   · simpa only [Module.End.eigenspace_def, aeval_sub, aeval_X, aeval_C,
-      Algebra.algebraMap_eq_smul_one] using
+      Algebra.algebraMap_eq_smul_one] using!
       Polynomial.disjoint_ker_aeval_of_isCoprime A hco
   · have hh := Polynomial.sup_ker_aeval_eq_ker_aeval_mul_of_coprime A hco
     rw [heval, LinearMap.ker_zero] at hh
     simpa only [Module.End.eigenspace_def, aeval_sub, aeval_X, aeval_C,
-      Algebra.algebraMap_eq_smul_one] using hh
+      Algebra.algebraMap_eq_smul_one] using! hh
 
 theorem exists_eigenbasis [Module.Finite K V] (A : Module.End K V)
     (hd : Module.finrank K V = 3) (a b : K) (hab : a ≠ b)
@@ -77,6 +78,6 @@ theorem exists_eigenbasis [Module.Finite K V] (A : Module.End K V)
     exact (Submodule.finrank_add_eq_of_isCompl hc).trans hd
   let e : I ≃ Fin 3 := Fintype.equivFinOfCardEq hI
   refine ⟨B.reindex e, fun i => ?_⟩
-  simpa only [Module.Basis.reindex_apply] using hB (e.symm i)
+  simpa only [Module.Basis.reindex_apply] using! hB (e.symm i)
 
 end SymmetricSubgroupAsymptotics.FiniteThreeDistinctEigenbasis

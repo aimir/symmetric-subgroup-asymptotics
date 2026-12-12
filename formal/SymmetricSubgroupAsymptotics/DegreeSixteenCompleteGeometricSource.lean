@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.OriginalMinimalBlockProductFrame
 original thirty-two-point pair source. No incomplete finite sixteen-point
 locator, per-row source certificate or module estimate is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.DegreeSixteenCompleteGeometricSource
 open Non2UnipotentPrefixFiniteMenu

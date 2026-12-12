@@ -25,6 +25,7 @@ therefore the whole local product.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -112,7 +113,7 @@ theorem degreeThreeFourBlockTranslationScalar_injective
         signScalar (Multiplicative.ofAdd (C.frame.bits k j)) := by
     have := congrArg (degreeThreeScalarFieldEquiv block P hr) hk
     simpa only [degreeThreeFourBlockTranslationScalar,
-      RingEquiv.apply_symm_apply, C] using this
+      RingEquiv.apply_symm_apply, C] using! this
   exact congrArg Multiplicative.toAdd
     (signScalar_injective hsignScalar)
 
@@ -161,7 +162,7 @@ noncomputable def stable :
     (elementaryChart block P).quotientRepresentation.ρ
       (C.sourceEquiv.symm k.1) t
   refine ⟨t'.1, t'.2, ?_⟩
-  simpa only [C, e, t, t'] using A.diagonal_action k t
+  simpa only [C, e, t, t'] using! A.diagonal_action k t
 
 /-- The reindexed translation submodule projects onto every local
 translation coordinate. -/

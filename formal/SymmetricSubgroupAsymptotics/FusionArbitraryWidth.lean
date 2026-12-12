@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FusionCold
-import SymmetricSubgroupAsymptotics.FusionShiftedMenu
+module
+
+public import SymmetricSubgroupAsymptotics.FusionCold
+public import SymmetricSubgroupAsymptotics.FusionShiftedMenu
+
+@[expose] public section
 
 /-!
 # Original benchmark normalization for arbitrary deleted widths

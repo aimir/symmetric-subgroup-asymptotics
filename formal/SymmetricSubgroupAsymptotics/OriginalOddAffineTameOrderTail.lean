@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.OriginalAffineTameUniformCost
-import SymmetricSubgroupAsymptotics.OddAffineTameOrderRealTail
-import SymmetricSubgroupAsymptotics.TraceyStrictlySmallerTransitiveActions
-import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalAffineTameUniformCost
+public import SymmetricSubgroupAsymptotics.OddAffineTameOrderRealTail
+public import SymmetricSubgroupAsymptotics.TraceyStrictlySmallerTransitiveActions
+public import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+
+@[expose] public section
 
 /-! The independent original odd-affine block step in every local
 degree at least128, for arbitrary actual top degree. The translation
@@ -9,6 +13,7 @@ head and actual complement quotient are charged separately. The top
 ceiling is supplied only at its genuine strictly-smaller degree; the
 last theorem derives it from the literal transitive subgroup IH. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalOddAffineTameOrderTail
 open OriginalAffineBlockCharacteristicHead TraceyStrictlySmallerTransitiveActions
@@ -44,7 +49,7 @@ theorem genRank_le_ceiling_of_local_degree_ge_128 (hp : P.p ≠ 2)
     have hpow := Nat.pow_le_pow_left hp3 2
     have hh := IntegerLogSquareRootCeilingCertificate.log_lower P.p 2 3
       P.p_prime.pos (by decide) ((by decide : 2^3 ≤ 3^2).trans hpow)
-    simpa only [Nat.cast_ofNat] using hh
+    simpa only [Nat.cast_ofNat] using! hh
   have hrR : (r : ℝ) = (P.p : ℝ)^d := by
     exact_mod_cast fibre_card_eq_prime_pow_dimension J block P
   have hsDegree : s = (d : ℝ)*Real.logb 2 (P.p : ℝ) := by
@@ -57,13 +62,13 @@ theorem genRank_le_ceiling_of_local_degree_ge_128 (hp : P.p ≠ 2)
     rw [← hsDegree] at hh
     linarith only [hh]
   have hk7 : 7 ≤ k := Nat.le_log_of_pow_le (by decide : 1 < 2)
-    (show 2^7 ≤ r by simpa only [show (2 : ℕ)^7 = 128 by decide] using hr128')
+    (show 2^7 ≤ r by simpa only [show (2 : ℕ)^7 = 128 by decide] using! hr128')
   have hR : (2 : ℝ)^k ≤ (r : ℝ) := by exact_mod_cast Nat.pow_log_le_self 2 hr0
   have hsK : s ≤ (k : ℝ)+1 := by
     have hpow : r ≤ 2^(k+1) := (Nat.lt_pow_succ_log_self (by decide : 1 < 2) r).le
     have hh := IntegerLogSquareRootCeilingCertificate.log_upper r 1 (k+1)
-      (by omega) (by decide) (by simpa only [pow_one] using hpow)
-    simpa only [s,Nat.cast_add,Nat.cast_one,div_one] using hh
+      (by omega) (by decide) (by simpa only [pow_one] using! hpow)
+    simpa only [s,Nat.cast_add,Nat.cast_one,div_one] using! hh
   have hcoef : (d : ℝ)*(1+s) ≤ OddAffineTameOrderRealTail.tameCost k := by
     have hfirst := mul_le_mul_of_nonneg_right hdBound (show 0 ≤ 1+s by linarith only [hs0])
     have hprod := mul_le_mul hsK (add_le_add_left hsK 1)
@@ -73,7 +78,7 @@ theorem genRank_le_ceiling_of_local_degree_ge_128 (hp : P.p ≠ 2)
       (d : ℝ)*(1+s) ≤ ((2/3)*s)*(1+s) := hfirst
       _ = (2/3)*(s*(1+s)) := by ring
       _ ≤ (2/3)*(((k : ℝ)+1)*(1+((k : ℝ)+1))) := by
-        simpa only [add_comm] using hlast
+        simpa only [add_comm] using! hlast
       _ = OddAffineTameOrderRealTail.tameCost k := by
         dsimp only [OddAffineTameOrderRealTail.tameCost]
         ring
@@ -104,7 +109,7 @@ theorem genRank_le_ceiling_of_local_degree_ge_128 (hp : P.p ≠ 2)
     exact hl.trans (add_le_add hcmp htopR)
   have hreal := OddAffineTameOrderRealTail.aggregate_le k hk7 s (r : ℝ) (t : ℝ)
     (MarkedC4.genRank J : ℝ) hs0 hsK hR htR hhalf hlog
-  have hn : n = r*t := by simpa only [Nat.card_fin] using block.degree_product.symm
+  have hn : n = r*t := by simpa only [Nat.card_fin] using! block.degree_product.symm
   have hnR : (n : ℝ) = (r : ℝ)*(t : ℝ) := by exact_mod_cast hn
   have hlogn : Real.logb 2 (n : ℝ) = s+Real.logb 2 (t : ℝ) := by
     rw [hnR,Real.logb_mul (by exact_mod_cast hr0) (by exact_mod_cast ht0)]
@@ -126,7 +131,7 @@ theorem exists_generating_finset_of_smaller_subgroups (hp : P.p ≠ 2)
   letI : MulAction.IsPretransitive block.Top block.Points := block.top_pretransitive
   have htop := rank_of_faithful_transitive_action n (of_subgroup_generators n hbelow)
     block.Top block.Points block.degrees_ge_two.2
-    (by simpa only [Nat.card_fin] using block.degrees_lt.2)
+    (by simpa only [Nat.card_fin] using! block.degrees_lt.2)
   have hh := genRank_le_ceiling_of_local_degree_ge_128 J block P hp hr128 i htop
   obtain ⟨S,hS,hgen⟩ := MarkedC4.genRank_spec (G := J)
   exact ⟨S,hgen,hS.le.trans hh⟩

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixActions
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixActions
+
+@[expose] public section
 
 /-! Injectivity of the SAME original tensor map makes its induced image
 action faithful. This is a source-level statement, not a simplicity

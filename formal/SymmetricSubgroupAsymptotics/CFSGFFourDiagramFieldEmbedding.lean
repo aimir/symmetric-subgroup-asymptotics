@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticDiagramFieldTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticDiagramFieldTwist
+
+@[expose] public section
 
 /-! Literal entrywise field embeddings intertwine diagram twists.
 An identity-field diagram-fixed matrix over F maps to a genuinely
@@ -6,6 +10,7 @@ sigma-diagram-fixed matrix over K when sigma fixes the image of F.
 This assertion concerns matrices and injective maps, not recognition of
 fixed groups or extension of finite-field centralizer identities. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourDiagramFieldEmbedding
 open CFSGSerreQuadraticDiagramFieldTwist

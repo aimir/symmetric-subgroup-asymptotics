@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalSimpleRootRanges
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalMinimalParabolics
-import SymmetricSubgroupAsymptotics.CFSGE6GeckNegativeParabolicRootIntersection
-import SymmetricSubgroupAsymptotics.CFSGMinimalOvergroupAutomorphismAction
-import SymmetricSubgroupAsymptotics.CFSGKernelControlledIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalSimpleRootRanges
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalMinimalParabolics
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckNegativeParabolicRootIntersection
+public import SymmetricSubgroupAsymptotics.CFSGMinimalOvergroupAutomorphismAction
+public import SymmetricSubgroupAsymptotics.CFSGKernelControlledIntersection
+
+@[expose] public section
 
 /-! The actual negative native F4 root charts are recovered as
 intersections with intrinsic positive minimal parabolics in ORIGINAL F4.
 An automorphism preserving the opposed Sylows consequently permutes
 this negative family, without a source lift or a length assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -40,7 +45,7 @@ theorem original_negative_inf_simpleParabolic (K : Type) [Field K] [Finite K]
   have hh := congrArg (fun S : Subgroup (fixedRootGenerated K (RingEquiv.refl K)) =>
     S.map (generatedToOriginal K))
     (negative_rootPart_inf_parabolicGenerated K (RingEquiv.refl K) (fun _ => rfl) a)
-  dsimp only at hh
+  dsimp -failIfUnchanged only at hh
   rw [map_inf_eq_of_kernel_le_right (generatedToOriginal K) _ _ hk,
     rootPart_negative_original_image, negativeOrbitRootGenerated_map_original] at hh
   exact hh

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckLongRootFamilyCover
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedDerivedMatrixLift
-import SymmetricSubgroupAsymptotics.CFSGSimpleConjugateFamilyIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckLongRootFamilyCover
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedDerivedMatrixLift
+public import SymmetricSubgroupAsymptotics.CFSGSimpleConjugateFamilyIndex
+
+@[expose] public section
 
 /-! The full ambient highest-root family under genuinely fixed D4
 matrices has weighted size M*q^3 <= 6*q^12. It therefore has square less
@@ -48,7 +52,7 @@ theorem fixed_root_family_card_le_sum (q : CFSG.PrimePower) :
     apply Subtype.ext
     have hh := congrArg (fun z : (k : Bool × Fin 3) × longRootOrbit q k.1 k.2 => z.2.val) he
     change (term x).val = (term y).val at hh
-    rwa [hterm,hterm] at hh
+    exact (hterm x).symm.trans (hh.trans (hterm y))
   calc
     _ ≤ Nat.card ((k : Bool × Fin 3) × longRootOrbit q k.1 k.2) :=
       Nat.card_le_card_of_injective enc hinj

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryRankDispatch
-import SymmetricSubgroupAsymptotics.CFSGSuzukiModelGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryRankDispatch
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiModelGeneration
+
+@[expose] public section
 
 /-! Exact refinement of the concrete simple-generation residual after
 proving the original binary C family. All nonbinary C tags and all other
 previously open tags remain explicit. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

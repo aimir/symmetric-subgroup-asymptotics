@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianMixedLinearRatio
-import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalExchange
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianMixedLinearRatio
+public import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalExchange
+
+@[expose] public section
 
 /-! The mixed-ray ratio is obtained from an actual maximal extension of
 the perpendicular hyperplane and the outside singular vector. All
 linear representatives are those on the same literal singular spaces. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan

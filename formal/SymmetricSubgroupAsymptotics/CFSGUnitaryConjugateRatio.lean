@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedField
 import Mathlib.GroupTheory.Index
-import Mathlib.Data.Finite.Card
+import Mathlib.SetTheory.Cardinal.NatCard
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 
@@ -9,6 +9,7 @@ Its kernel consists of the literal fixed-subfield units, and every
 ratio has norm one. No cyclic-generator choice or Hilbert-90 callback
 is needed for this image count. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

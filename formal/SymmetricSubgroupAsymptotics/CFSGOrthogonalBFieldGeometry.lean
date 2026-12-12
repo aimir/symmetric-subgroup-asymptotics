@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBOriginalGlobalField
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldSemilinearDimension
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBOriginalGlobalField
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldSemilinearDimension
+
+@[expose] public section
 
 /-! Coordinate field automorphisms act on the SAME original B singular
 points and planes. The Gram pairing is transported by the literal field
 map, and dimensions by an actual finite-field cardinal bijection. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBFieldGeometry
 open CFSGOrthogonalBSerreMatrices CFSGPolarSubspacePoints CFSGSingularPlaneTriangle

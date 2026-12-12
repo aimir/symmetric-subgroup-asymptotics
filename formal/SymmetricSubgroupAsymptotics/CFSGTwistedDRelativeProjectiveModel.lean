@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGPGeneratedCentralLift
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeCenter
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeDerivedImage
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeRootOrders
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDCenterPrimeCoprime
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPGeneratedCentralLift
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeCenter
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeDerivedImage
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeRootOrders
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDCenterPrimeCoprime
+
+@[expose] public section
 
 /-! The SAME original twisted-D model is the literal relative-root
 group modulo its full centre. The actual action kernel is central;
 p-torsion generation and the proved p-prime scalar centre prevent a
 second central quotient from losing additional elements. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeProjectiveModel

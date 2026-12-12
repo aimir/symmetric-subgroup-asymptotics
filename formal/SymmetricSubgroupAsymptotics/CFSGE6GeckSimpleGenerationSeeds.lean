@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedSimpleParameters
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSectionRootParameters
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeWordTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedSimpleParameters
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSectionRootParameters
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeWordTwist
+
+@[expose] public section
 
 /-! Every literal signed simple fixed seed and every relative section
 conjugator lies in a subgroup containing the four displayed signed
 simple charts. Reversed paired seeds use sigma squared equals one and
 actual orthogonal root commutation, including in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -105,7 +110,7 @@ theorem sectionConjugator_eq_word (k : PositiveRoot) :
     sectionConjugator K k=canonicalWord rawData K (sectionWord k) := by
   have hi := wordUnit_inverseWord CartanMatrix.E₆ CartanMatrix.E₆_transpose E6_positive_definite
     E6Base E6Index K (expandRelative (sectionRelative k))
-  simpa only [sectionConjugator,sectionWord,word_eq_canonicalWord] using hi.symm
+  simpa only [sectionConjugator,sectionWord,word_eq_canonicalWord] using! hi.symm
 
 include hsingle hpair in
 theorem sectionConjugator_mem (k : PositiveRoot) : sectionConjugator K k∈S :=

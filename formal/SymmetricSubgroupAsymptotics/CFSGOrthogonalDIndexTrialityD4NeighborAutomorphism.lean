@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4TwinQuotient
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAdjacencyAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4TwinQuotient
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAdjacencyAction
+
+@[expose] public section
 
 /-! The stabilizer of the original root plane in the ACTUAL original
 projective D4 automorphism action acts on the original neighbours and
 preserves their true twins. No automorphism lift or triality action is
 supplied as a hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

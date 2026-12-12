@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.RepresentationCommonKernelSubquotient
 augmentation plane, placed in the common middle active support. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryFourBlockAugmentation
@@ -46,7 +47,7 @@ theorem originalWholeEnvelopeMap_kernel_le
   let e := originalAmbientEquiv gamma L
   have haug : fullAugmentationLinear x.1 = 0 := by
     apply canonicalLocalMiddleInclusion_injective
-    simpa only [map_zero] using hx
+    simpa only [map_zero] using! hx
   have hzero : ambientAugmentation (e x) = 0 := by
     change fullDecode x.1 0 + fullDecode x.1 1 + fullDecode x.1 2 + fullDecode x.1 3 = 0
     rw [fullDecode_augmentation]

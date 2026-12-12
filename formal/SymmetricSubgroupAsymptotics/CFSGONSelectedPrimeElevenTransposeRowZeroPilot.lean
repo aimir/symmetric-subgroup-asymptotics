@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.CFSGONCachedColumnRowVectorBinding
 Original source coefficients enter exclusively via old checked column
 bindings. No fresh string proof, full vector period or order is claimed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGONSelectedPrimeElevenTransposeRowZeroPilot

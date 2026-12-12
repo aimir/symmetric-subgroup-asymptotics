@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDOpposedSpaces
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDOpposedSpaces
+
+@[expose] public section
 
 /-! In the original split quadratic space, negative dilation is an actual
 similitude for EVERY nonzero scalar. There is no anisotropic middle
 coordinate or square obstruction. Linear pieces fixing both coordinate
 halves therefore give this SAME dilation on every original singular ray. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDNegativeDilation
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDIndexPositiveSpace
@@ -67,7 +72,7 @@ theorem exists_dilation (s : ℕ)
   have hemap : map K (s+3) t v=x+t•y := map_decompose K (s+3) t v
   let R := ray q v hv0 hv
   by_cases hx0 : x=0
-  · have hvy : v=y := by simpa only [hx0,zero_add] using he
+  · have hvy : v=y := by simpa only [hx0,zero_add] using! he
     have hRy : R.val≤negativeSpace K (s+3) := by
       apply (Submodule.span_singleton_le_iff_mem _ _).mpr
       rw [hvy]
@@ -77,7 +82,7 @@ theorem exists_dilation (s : ℕ)
     rw [hemap,hx0,zero_add,←hvy]
     exact (Submodule.span_singleton_smul_eq (isUnit_iff_ne_zero.mpr ht) v).symm
   by_cases hy0 : y=0
-  · have hvx : v=x := by simpa only [hy0,add_zero] using he
+  · have hvx : v=x := by simpa only [hy0,add_zero] using! he
     have hRx : R.val≤positiveSpace K (s+3) :=
       (Submodule.span_singleton_le_iff_mem _ _).mpr (hvx ▸ hx)
     rw [hfixP R hRx]

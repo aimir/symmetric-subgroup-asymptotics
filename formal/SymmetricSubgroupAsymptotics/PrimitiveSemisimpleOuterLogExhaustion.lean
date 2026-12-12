@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7PrimitiveBlockExhaustion
-import SymmetricSubgroupAsymptotics.PrimitiveOuterLogProfileConversion
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7PrimitiveBlockExhaustion
+public import SymmetricSubgroupAsymptotics.PrimitiveOuterLogProfileConversion
+
+@[expose] public section
 
 /-!
 # Exhausting a primitive semisimple outer-log profile
@@ -13,6 +17,7 @@ exact remaining almost-simple range `ell < 30`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

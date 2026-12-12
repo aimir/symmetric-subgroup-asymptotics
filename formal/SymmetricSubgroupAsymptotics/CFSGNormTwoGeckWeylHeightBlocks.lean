@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckArbitraryHeightSupport
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSignedRootColumns
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldWeylCartan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckArbitraryHeightSupport
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSignedRootColumns
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldWeylCartan
+
+@[expose] public section
 
 /-! If the reflected simple root has height zero, the original Weyl
 unit preserves EVERY block of that integral grading. The proof uses its

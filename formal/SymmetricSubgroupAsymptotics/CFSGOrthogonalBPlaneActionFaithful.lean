@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularPlaneAction
-import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyFaithfulness
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularPlaneAction
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyFaithfulness
+
+@[expose] public section
 
 /-! Faithfulness of the SAME original projective B automorphism action
 on singular planes. Nontriviality and properness of a literal root label
 are proved using its additive parameters and the checked trivial centre.
 Simplicity is exactly the model property transported from classification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneFamilyAction
 open CFSGOrthogonalBSerreMatrices CFSGOrthogonalBUnipotent CFSGOrthogonalBIntrinsicLongRoots

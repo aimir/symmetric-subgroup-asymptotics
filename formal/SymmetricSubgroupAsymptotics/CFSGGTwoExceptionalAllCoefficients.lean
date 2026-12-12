@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoExceptionalPositiveShortCoefficients
-import SymmetricSubgroupAsymptotics.CFSGGTwoExceptionalNegativeShortCoefficients
-import SymmetricSubgroupAsymptotics.CFSGGTwoExceptionalPositiveLongCoefficients
-import SymmetricSubgroupAsymptotics.CFSGGTwoExceptionalNegativeLongCoefficients
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoExceptionalPositiveShortCoefficients
+public import SymmetricSubgroupAsymptotics.CFSGGTwoExceptionalNegativeShortCoefficients
+public import SymmetricSubgroupAsymptotics.CFSGGTwoExceptionalPositiveLongCoefficients
+public import SymmetricSubgroupAsymptotics.CFSGGTwoExceptionalNegativeLongCoefficients
+
+@[expose] public section
 
 /-! All four signed divided-power coefficient identities on the actual
 fourteen basis vectors, transported from the explicit prime-ring tables.

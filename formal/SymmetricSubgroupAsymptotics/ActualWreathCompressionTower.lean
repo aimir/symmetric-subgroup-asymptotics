@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.RelativeCompleteSourceEnvelope
-import SymmetricSubgroupAsymptotics.PermutationalWreathElementaryCompression
-import SymmetricSubgroupAsymptotics.PrimeSectionalCharacterRank
-import SymmetricSubgroupAsymptotics.TraceyRefinedAffineInput
+module
+
+public import SymmetricSubgroupAsymptotics.RelativeCompleteSourceEnvelope
+public import SymmetricSubgroupAsymptotics.PermutationalWreathElementaryCompression
+public import SymmetricSubgroupAsymptotics.PrimeSectionalCharacterRank
+public import SymmetricSubgroupAsymptotics.TraceyRefinedAffineInput
+
+@[expose] public section
 
 /-!
 # Iterated compression of an actual wreath embedding
@@ -20,6 +24,7 @@ incidence; semisimple factors use the proved Scott/subdirect chart.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
@@ -87,7 +92,7 @@ theorem topPointStabilizer_index
   rw [topPointStabilizer,
     Subgroup.index_comap_of_surjective _ S.top_surjective]
   letI : MulAction.IsPretransitive Q I := S.top_pretransitive
-  simpa only [Fintype.card_eq_nat_card] using
+  simpa only [Fintype.card_eq_nat_card] using!
     MulAction.index_stabilizer_of_transitive Q i
 
 /-- The next literal state after a surjective local compression. -/
@@ -275,13 +280,13 @@ theorem envelope_v :
       letI : Group D' := groupD'
       letI : Finite D' := finiteD'
       simpa only [envelope, RelativeCompleteSourceEnvelope.elementaryStep]
-        using envelope_v next
+        using! envelope_v next
   | _, @ActualWreathCompressionTower.semisimple _ _ _ _ _ _ _ _ D'
       groupD' finiteD' phi hphi C next => by
       letI : Group D' := groupD'
       letI : Finite D' := finiteD'
       simpa only [envelope, RelativeCompleteSourceEnvelope.semisimpleStep]
-        using envelope_v next
+        using! envelope_v next
 
 /-- Every actual local-chief tower has nonnegative source exponent.  This is
 derived from the literal elementary capacities and is therefore not part of
@@ -303,13 +308,13 @@ theorem envelope_eta_nonneg :
       have hterm : 0 ≤ Real.logb 2 C.p / C.p * H.capacity := by
         exact mul_nonneg (div_nonneg hlog (by positivity)) H.capacity_nonneg
       simpa only [envelope, RelativeCompleteSourceEnvelope.elementaryStep]
-        using add_nonneg hterm (envelope_eta_nonneg next)
+        using! add_nonneg hterm (envelope_eta_nonneg next)
   | _, @ActualWreathCompressionTower.semisimple _ _ _ _ _ _ _ _ D'
       groupD' finiteD' phi hphi C next => by
       letI : Group D' := groupD'
       letI : Finite D' := finiteD'
       simpa only [envelope, RelativeCompleteSourceEnvelope.semisimpleStep]
-        using envelope_eta_nonneg next
+        using! envelope_eta_nonneg next
 
 end ActualWreathCompressionTower
 end SymmetricSubgroupAsymptotics

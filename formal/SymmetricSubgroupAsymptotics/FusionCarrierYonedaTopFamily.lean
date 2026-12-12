@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FusionCarrierAnnihilatorYonedaIncidence
-import SymmetricSubgroupAsymptotics.FusionCarrierWeightedIncidence
+module
+
+public import SymmetricSubgroupAsymptotics.FusionCarrierAnnihilatorYonedaIncidence
+public import SymmetricSubgroupAsymptotics.FusionCarrierWeightedIncidence
+
+@[expose] public section
 
 /-!
 # Finite families of Yoneda tops on one reversible carrier
@@ -17,6 +21,7 @@ tops is multiplied by a worst-case capacity.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 
@@ -107,7 +112,7 @@ theorem cell_fibre_card_le
             ⟨t, (F.tower t).tower.flag J γ.1.1.1⟩)
         have hg : g (select γ.1) = g s := congrArg g hs
         have hc : g (select γ.1) = (d, ⟨s, a⟩) := by
-          simpa only [g, cell] using γ.2
+          simpa only [g, cell] using! γ.2
         exact hg.symm.trans hc⟩ : Y)) (by
           intro γ δ hγδ
           apply Subtype.ext
@@ -163,7 +168,7 @@ theorem sum_fibreCost_le_capacity
       ∑ s : F.Index, (F.tower s).tower.capacity J := by
   rw [F.sum_fibreCost_eq K R J]
   exact Finset.sum_le_sum (fun s _ ↦ by
-    simpa only [Nat.card_eq_fintype_card] using
+    simpa only [Nat.card_eq_fintype_card] using!
       (F.tower s).tower.card_flag_mul_bound_le_capacity J)
 
 /-- Incidence for a finite family of epimorphism-selected tops.  The family is

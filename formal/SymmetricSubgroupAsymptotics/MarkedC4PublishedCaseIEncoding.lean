@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.MarkedC4HallSpliceCount
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4HallSpliceCount
+
+@[expose] public section
 
 /-!
 # Literal Case-I Hall encoding
@@ -11,6 +15,7 @@ the actual groups.  In particular the two occurrences of the auxiliary rank
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -25,7 +30,7 @@ theorem hasExp2_two_of_hasExp2_one
   intro x
   calc
     x ^ (2 ^ 2) = (x ^ (2 ^ 1)) ^ 2 := by
-      simpa using (pow_mul x 2 2)
+      simpa using! (pow_mul x 2 2)
     _ = 1 := by rw [hA x, one_pow]
 
 /-- An elementary abelian `2`-group has no second binary column. -/

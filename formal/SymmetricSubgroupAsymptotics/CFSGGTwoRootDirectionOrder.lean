@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveDirections
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveDirections
+
+@[expose] public section
 
 /-! Only finite coordinate inequalities for the six literal positive
 root directions. Each of the six checks concerns the eight D4 coordinates;
 no field elements or group elements are enumerated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

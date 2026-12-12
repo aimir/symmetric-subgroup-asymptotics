@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGMathieuTwentyFourFixedProductRelations
 M22 packed tail maps extended by two fixed points. Only the six genuine
 M24 frame/x/product rows are new finite data. No capacity is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyFourRawNecessaryRelations
 open CFSGMathieuTwentyFourPackedFrameRows

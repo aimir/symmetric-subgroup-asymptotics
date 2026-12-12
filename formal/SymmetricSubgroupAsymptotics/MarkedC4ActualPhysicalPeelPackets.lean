@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualProjectionHallFibre
 actual isolated normal subgroup in the removed original factor, and an
 actual isolated-free epimorphism fibre. Every original subgroup is recovered. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualPhysicalPeelPackets

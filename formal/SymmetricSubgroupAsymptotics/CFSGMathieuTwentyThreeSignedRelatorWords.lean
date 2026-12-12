@@ -6,6 +6,9 @@ seventh and ninth words are unexponentiated. This binds necessary raw
 point checks to the pinned presentation; it supplies no presentation
 converse and no finite acceptance/capacity assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyThreeSignedRelatorWords
 open SignedPermutationWordPointEvaluation SignedPermutationWordPointEvaluation.Letter

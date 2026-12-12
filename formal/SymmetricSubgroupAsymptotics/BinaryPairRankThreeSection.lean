@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryPairMaximalExactSequence
-import SymmetricSubgroupAsymptotics.PermutationBinaryFourSection
-import SymmetricSubgroupAsymptotics.RepresentationFixedExact
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairMaximalExactSequence
+public import SymmetricSubgroupAsymptotics.PermutationBinaryFourSection
+public import SymmetricSubgroupAsymptotics.RepresentationFixedExact
+
+@[expose] public section
 
 /-! The rank-three boundary for an actual four-pair maximal section.
 The original denominator becomes the original constant line, and a fixed
 quotient vector lifting its nonzero displacement is constructed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 attribute [local instance] Fintype.ofFinite
 
@@ -83,7 +88,7 @@ theorem pair_rank_three_denominator_eq_constants [MulAction.IsPretransitive U X]
     apply congrArg F.pairConstant
     have hu := hsa u
     change (fun j => a (u⁻¹ • j))=a at hu
-    simpa only [hact,map_inv] using hu
+    simpa only [hact,map_inv] using! hu
   apply Submodule.eq_of_le_of_finrank_le hle
   rw [PermutationBinaryFourSection.invariants_finrank x,hd]
 

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorTenOrdinaryTail
-import SymmetricSubgroupAsymptotics.TraceyCoarseCeilingMonotonicity
-import SymmetricSubgroupAsymptotics.SmallSharpOuterPairNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorTenOrdinaryTail
+public import SymmetricSubgroupAsymptotics.TraceyCoarseCeilingMonotonicity
+public import SymmetricSubgroupAsymptotics.SmallSharpOuterPairNumerics
+
+@[expose] public section
 
 /-! Ten genuine generators of the SAME simple factor pay a one-factor
 primitive action from degree32. The bounded band retains the actual
@@ -9,6 +13,7 @@ so the source rank is at most15, paid by the genuine rounded ceiling
 at32. The existing real tail is reused from64. No model, classification,
 Tracey/MN input or fitted endpoint is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorTenOrdinaryFromThirtyTwo
 open PrimitiveSocleRawStructure

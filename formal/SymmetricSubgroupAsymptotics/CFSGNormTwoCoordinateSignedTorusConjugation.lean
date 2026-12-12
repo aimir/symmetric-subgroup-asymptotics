@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordTorusScaling
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateA2ReflectionLabels
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSelfRootConjugation
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckTorusConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordTorusScaling
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateA2ReflectionLabels
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSelfRootConjugation
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckTorusConjugation
+
+@[expose] public section
 
 /-! Actual torus scaling on both signs of the canonical simple roots.
 The negative formula follows from the literal self-root Weyl reflection
 and the integral degree of its reflected positive-word chart. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSignedTorusConjugation
@@ -41,7 +46,7 @@ theorem torus_conjugate_negative (K : Type) [Field K] (i j : Fin r) (t : Kˣ) (a
     exact map_neg (integerPairing A (s₀ i : Roots A).val) (s₀ j : Roots A).val
   have he := torus_conjugate_positive_word A hd hs hp ho K i t [j] j (-a)
   rw [hdegree,hchart,hchart] at he
-  simpa only [neg_neg,neg_mul] using he
+  simpa only [neg_neg,neg_mul] using! he
 
 theorem torus_conjugate_signed (K : Type) [Field K] (i j : Fin r) (t : Kˣ) (neg : Bool) (a : K) :
     parameterTorus A hs hp b₀ s₀ K i t*canonicalRoot D K neg j a*

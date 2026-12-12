@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.RepeatedMarkerOwnerBound
-import SymmetricSubgroupAsymptotics.OddMarkerCoefficientBounds
-import SymmetricSubgroupAsymptotics.ElementaryBenchmarkEstimates
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerOwnerBound
+public import SymmetricSubgroupAsymptotics.OddMarkerCoefficientBounds
+public import SymmetricSubgroupAsymptotics.ElementaryBenchmarkEstimates
+
+@[expose] public section
 
 /-!
 # Final closure of the ordinary frontier
@@ -14,6 +18,7 @@ recurrence theorem derives it from eventual contraction.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators
@@ -77,7 +82,7 @@ theorem ordinaryRemainderRatio_le_frontier (n : ℕ) (hn : 3 ≤ n) :
       rw [heven, Nat.add_zero] at h
       exact h
     have h := even_remainder_frontier (halfDegree n)
-    simpa only [outsideFrontierRatio, binaryFrontierRatio, heven, if_pos,
+    simpa only [outsideFrontierRatio, binaryFrontierRatio, heven, ↓reduceIte,
       hdegree] using h
   · have hdegree : 2 * halfDegree n + 1 = n := by
       have h := MarkerDegreeForwardRow.degree_identity n
@@ -85,7 +90,7 @@ theorem ordinaryRemainderRatio_le_frontier (n : ℕ) (hn : 3 ≤ n) :
     have hhalf : 1 ≤ halfDegree n := by omega
     have h := odd_remainder_frontier (halfDegree n) hhalf
     simpa only [outsideFrontierRatio, binaryFrontierRatio, hodd,
-      zero_ne_one, if_false, hdegree] using h
+      one_ne_zero, ↓reduceIte, hdegree] using h
 
 def finalScalar
     (O : ExponentialForwardEstimate outsideFrontierRatio)

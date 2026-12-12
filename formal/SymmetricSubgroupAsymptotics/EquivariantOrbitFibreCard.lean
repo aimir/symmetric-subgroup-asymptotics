@@ -7,6 +7,7 @@ uses chosen transporters, so no splitting, complement, or full base group
 is required. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -56,7 +57,7 @@ theorem orbit_card_ge_block_mul_fibre [Finite X] [Finite I]
     (hK : ∀ k : K, (k : G) • b x = b x) :
     Nat.card (MulAction.orbit G (b x)) * Nat.card (MulAction.orbit K x) ≤
       Nat.card (MulAction.orbit G x) := by
-  simpa only [Nat.card_prod] using Nat.card_le_card_of_injective
+  simpa only [Nat.card_prod] using! Nat.card_le_card_of_injective
     (orbitFibreInjection b K x) (orbitFibreInjection_injective b hb K x hK)
 
 end SymmetricSubgroupAsymptotics

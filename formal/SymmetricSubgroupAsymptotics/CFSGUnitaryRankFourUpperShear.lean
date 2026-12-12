@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRadicalFrattiniOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralRoot
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankThreeUpperShear
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRadicalFrattiniOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralRoot
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankThreeUpperShear
+
+@[expose] public section
 
 /-! A literal central transvection in the actual binary rank-two middle
 upper group shears the three-coordinate rank-four radical. The SAME
 upper factorization and actual ambient Frattini kernel are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix commutatorElement
 namespace SymmetricSubgroupAsymptotics.CFSGUnitaryRankFourUpperShear
@@ -22,9 +27,9 @@ theorem central_one_condition (q : CFSG.PrimePower) (hq : q.order = 2) :
     have hlo := q.prime_isPrime.two_le
     omega
   have htwo : (2 : q.Extension 2) = 0 := by
-    simpa only [hp] using (CharP.cast_eq_zero (q.Extension 2) q.prime)
+    simpa only [hp] using! (CharP.cast_eq_zero (q.Extension 2) q.prime)
   apply (centralCondition_iff q 0 1).mpr
-  simpa only [map_one,CFSGTwistedAUnitaryNaturalRadical.parity,pow_zero,one_mul,one_add_one_eq_two] using htwo
+  simpa only [map_one,CFSGTwistedAUnitaryNaturalRadical.parity,pow_zero,one_mul,one_add_one_eq_two] using! htwo
 
 def middleShear (q : CFSG.PrimePower) (hq : q.order = 2) : naturalUnipotent 2 q :=
   radicalUpperHom q 0 (centralRadicalElement q 0

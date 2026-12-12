@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGInvolutionOrder
-import SymmetricSubgroupAsymptotics.CFSGJ4Generation
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.Mathieu22
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGInvolutionOrder
+public import SymmetricSubgroupAsymptotics.CFSGJ4Generation
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.Mathieu22
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! Further literal even-order witnesses: the three-generator J4
 presentation and the actual 22-point permutation construction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -27,7 +32,7 @@ theorem j4t_sq : j4t ^ 2 = 1 := by
         (List.mem_cons_of_mem _ (List.mem_cons_of_mem _
         (List.mem_cons_of_mem _ (List.mem_cons_of_mem _
         (List.mem_cons_of_mem _ List.mem_cons_self)))))))
-  simpa only [map_pow, PresentedGroup.of] using h
+  simpa only [map_pow, PresentedGroup.of] using! h
 
 theorem j4_even_card
     (hn : ¬ IsMulCommutative CFSG.Models.Presentations.J4.Model) :
@@ -72,7 +77,7 @@ private theorem mathieu22B_fourth_ne : mathieu22B ^ 4 ≠ 1 := by
 
 theorem mathieu22_even_card : Even (Nat.card CFSG.Models.Mathieu22) := by
   apply even_of_nontrivial_involution (mathieu22B ^ 4)
-  · simpa only [← pow_mul] using mathieu22B_eighth
+  · simpa only [← pow_mul] using! mathieu22B_eighth
   · exact mathieu22B_fourth_ne
 
 end SymmetricSubgroupAsymptotics.CFSGReduction

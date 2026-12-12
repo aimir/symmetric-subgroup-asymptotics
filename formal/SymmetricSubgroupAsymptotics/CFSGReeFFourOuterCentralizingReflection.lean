@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourWholeOuterMiddleRelation
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareCommutator
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourWholeOuterMiddleRelation
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareCommutator
+
+@[expose] public section
 
 /-! A whole-word reflection centralizing the actual outer involution.
 The calculation uses the checked y/r conjugation on the WHOLE outer
 word, not just its first matrix layer. All parameters remain abstract. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOuterCentralizingReflection

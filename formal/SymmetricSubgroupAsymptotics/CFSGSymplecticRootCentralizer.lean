@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGMatrixCyclicCentralizer
-import SymmetricSubgroupAsymptotics.CFSGSymplecticRootBasisAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMatrixCyclicCentralizer
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticRootBasisAction
+
+@[expose] public section
 
 /-! The common centralizer of the literal simple symplectic root matrices
 is scalar. This remains valid in characteristic two and does not use a

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralPointAction
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveOrderLower
-import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyFaithfulness
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralPointAction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveOrderLower
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyFaithfulness
+
+@[expose] public section
 
 /-! The actual central-point action of original unitary automorphisms
 is faithful under the original simple-model hypothesis. The labelled
 subgroup is nontrivial and proper by its proved q-element centre and
 the actual Sylow/order comparison. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

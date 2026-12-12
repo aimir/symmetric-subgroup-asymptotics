@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckOppositeParabolicRootIntersection
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRootGeneratedPGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckOppositeParabolicRootIntersection
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRootGeneratedPGroup
+
+@[expose] public section
 
 /-! The opposite-parabolic intersection is retained inside the actual
 fixed-root generated group J. The root chart is the image of its literal
 fixed parameter subgroup under inclusion, not a chosen quotient lift. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

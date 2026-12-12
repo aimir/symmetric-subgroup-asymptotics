@@ -13,6 +13,7 @@ six-point cycles, and rows161/203 contain its literal generating tuple.
 All embeddings retain the original point chart and stored capacities. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

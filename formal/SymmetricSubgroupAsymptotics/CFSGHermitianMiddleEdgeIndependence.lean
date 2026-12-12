@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
+public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! Two distinct normalized outside vectors on a singular generator
 line have independent half-projections. The anisotropic half-norm
 excludes the otherwise possible proportional-projection obstruction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
@@ -24,17 +29,17 @@ theorem hermitian_middle_edge_independent (sigma : K ≃+* K) (H : Matrix I I K)
   intro c hc
   have hn' : hermitianPair sigma H p p + hermitianPair sigma H h h = 0 := by
     rw [hermitianPair_add_left, hermitianPair_add_right, hermitianPair_add_right, hph, hhp] at hn
-    simpa only [add_zero, zero_add] using hn
+    simpa only [add_zero, zero_add] using! hn
   have hpc := hermitianPair_smul sigma H 1 c p p
   have hhcp := hermitianPair_smul sigma H 1 c h p
   simp only [one_smul, map_one, one_mul] at hpc hhcp
   have he' : c * hermitianPair sigma H p p + hermitianPair sigma H h h = 0 := by
     rw [←hc, hermitianPair_add_left, hermitianPair_add_right, hermitianPair_add_right,
       hpc, hhcp, hph, hhp, mul_zero] at he
-    simpa only [add_zero, zero_add] using he
+    simpa only [add_zero, zero_add] using! he
   have hprod : (c - 1) * hermitianPair sigma H p p = 0 := by
     linear_combination he' - hn'
   have hc1 : c = 1 := sub_eq_zero.mp ((mul_eq_zero.mp hprod).resolve_right hp)
-  exact hpq (by simpa only [hc1, one_smul] using hc)
+  exact hpq (by simpa only [hc1, one_smul] using! hc)
 
 end SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan

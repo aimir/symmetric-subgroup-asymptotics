@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourRelativeScalarIndex
-import SymmetricSubgroupAsymptotics.CFSGFFourE6ScalarTuple
-import SymmetricSubgroupAsymptotics.CFSGFFourE6RelativeTorus
-import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourRelativeScalarIndex
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6ScalarTuple
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6RelativeTorus
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorus
+
+@[expose] public section
 
 /-! The four native F4 torus coordinates give an actual homomorphism
 into J. Its literal six-node E6 value realizes exactly the determinant
 one relative Cartan exponent map. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix

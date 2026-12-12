@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.ScalarFourHeadDefinitions
-import Mathlib.GroupTheory.SpecificGroups.Alternating.KleinFour
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.GroupTheory.Abelianization.Defs
+module
+
+public import SymmetricSubgroupAsymptotics.ScalarFourHeadDefinitions
+public import Mathlib.GroupTheory.SpecificGroups.Alternating.KleinFour
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.GroupTheory.Abelianization.Defs
+
+@[expose] public section
 
 /-!
 # The natural A4 action as one scalar-F4 head
@@ -14,6 +18,7 @@ permutations.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -21,12 +26,12 @@ namespace NaturalA4ScalarFourHead
 
 open Equiv
 
-private def c1 : Perm (Fin 4) := swap 0 1 * swap 2 3
-private def c2 : Perm (Fin 4) := swap 0 2 * swap 1 3
+def c1 : Perm (Fin 4) := swap 0 1 * swap 2 3
+def c2 : Perm (Fin 4) := swap 0 2 * swap 1 3
 
 abbrev G := alternatingGroup (Fin 4)
 
-private def topValue (g : Perm (Fin 4)) : ZMod 3 :=
+def topValue (g : Perm (Fin 4)) : ZMod 3 :=
   if g * c1 * g⁻¹ = c1 then 0
   else if g * c1 * g⁻¹ = c2 then 1
   else 2
@@ -97,7 +102,7 @@ theorem normal_subgroup_trichotomy :
     alternatingGroup.card_of_card_eq_four (by simp)
   have hpos : 0 < Nat.card N := Nat.card_pos
   have hdvd : Nat.card N ∣ 12 := by
-    simpa only [hcardG] using N.card_subgroup_dvd_card
+    simpa only [hcardG] using! N.card_subgroup_dvd_card
   have hcases : Nat.card N = 1 ∨ Nat.card N = 2 ∨ Nat.card N = 3 ∨
       Nat.card N = 4 ∨ Nat.card N = 6 ∨ Nat.card N = 12 := by
     obtain ⟨c, hc⟩ := hdvd
@@ -113,7 +118,7 @@ theorem normal_subgroup_trichotomy :
   · have hcenter : N ≤ Subgroup.center G := normal_card_two_le_center N hN
     have hcenterBot : Subgroup.center G = ⊥ :=
       alternatingGroup.center_eq_bot (by simp)
-    have hbot : N = ⊥ := le_antisymm (by simpa only [hcenterBot] using hcenter) bot_le
+    have hbot : N = ⊥ := le_antisymm (by simpa only [hcenterBot] using! hcenter) bot_le
     rw [hbot] at hN
     norm_num at hN
   · have hmul := Subgroup.card_eq_card_quotient_mul_card_subgroup N
@@ -121,7 +126,7 @@ theorem normal_subgroup_trichotomy :
     have hqcard : Nat.card (G ⧸ N) = 4 := by omega
     have hcommQ : IsMulCommutative (G ⧸ N) :=
       ⟨⟨fun a b => IsPGroup.commutative_of_card_eq_prime_sq (p := 2)
-        (by simpa using hqcard) a b⟩⟩
+        (by simpa using! hqcard) a b⟩⟩
     have hcomm : commutator G ≤ N :=
       Subgroup.Normal.quotient_commutative_iff_commutator_le.mp hcommQ
     have hKN : alternatingGroup.kleinFour (Fin 4) ≤ N := by
@@ -161,7 +166,7 @@ theorem normal_subgroup_trichotomy :
     norm_num at hdiv
   · exact Or.inr (Or.inr (N.eq_top_of_card_eq (hN.trans hcardG.symm)))
 
-private def coordValue (g : Perm (Fin 4)) : ZMod 2 × ZMod 2 :=
+def coordValue (g : Perm (Fin 4)) : ZMod 2 × ZMod 2 :=
   if g = 1 then (0, 0)
   else if g = c1 then (1, 0)
   else if g = c2 then (0, 1)
@@ -173,7 +178,7 @@ def coord : top.ker →* ScalarFour where
   map_one' := by decide
   map_mul' := by decide
 
-private theorem coord_twisted_finite : ∀ (q : G) (p : top.ker),
+theorem coord_twisted_finite : ∀ (q : G) (p : top.ker),
     coord (MulAut.conjNormal q p) =
       scalarFourTwist (Multiplicative.toAdd (top q)) (coord p) := by
   decide
@@ -199,7 +204,7 @@ def headed : ScalarFourHeadedQuotient G where
     intro p hp
     rw [Subgroup.mem_bot]
     apply coord_bijective.injective
-    simpa using hp 0
+    simpa using! hp 0
   coord_twisted := by
     intro q p _
     exact coord_twisted_finite q p

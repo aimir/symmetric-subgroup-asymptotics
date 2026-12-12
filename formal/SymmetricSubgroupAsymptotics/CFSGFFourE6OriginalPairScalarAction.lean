@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6PairNormalizerScalars
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalRootIntersection
-import SymmetricSubgroupAsymptotics.CFSGCentralKernelPSubgroupReflection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6PairNormalizerScalars
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalRootIntersection
+public import SymmetricSubgroupAsymptotics.CFSGCentralKernelPSubgroupReflection
+
+@[expose] public section
 
 /-! Scalar actions of the actual ORIGINAL F4 opposed-pair normalizer.
 Reflection across the SAME central quotient retains the literal J and
@@ -92,7 +96,7 @@ theorem originalPairNormalizer_positive_scalars (K:Type) [Field K] [Finite K]
   have he : g*simpleInGenerated K false i (Multiplicative.ofAdd t)*g⁻¹=
       simpleInGenerated K false i (Multiplicative.ofAdd ((c i:K)*t)) := by
     apply Subtype.ext
-    simpa only [Subgroup.coe_mul,Subgroup.coe_inv,simpleInGenerated_val] using hc i t
-  simpa only [map_mul,map_inv,simpleInGenerated_original] using congrArg (generatedToOriginal K) he
+    simpa only [Subgroup.coe_mul,Subgroup.coe_inv,simpleInGenerated_val] using! hc i t
+  simpa only [map_mul,map_inv,simpleInGenerated_original] using! congrArg (generatedToOriginal K) he
 
 end SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalPairScalarAction

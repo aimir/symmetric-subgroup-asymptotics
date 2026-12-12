@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSignedParameters
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateA2ReflectionLabels
-import SymmetricSubgroupAsymptotics.CFSGCommutatorParameterRigidity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSignedParameters
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateA2ReflectionLabels
+public import SymmetricSubgroupAsymptotics.CFSGCommutatorParameterRigidity
+
+@[expose] public section
 
 /-! Actual mixed-sign A2 incidence forces the negative simple parameter
 once positive adjacent parameters are fixed. The mixed commutator is a
 proved Weyl conjugate of the original positive relation in every field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalMixedA2Rigidity
@@ -91,7 +96,8 @@ def negativeParameterHom [IsSimpleGroup (Projective (cartan b₀ s₀) K)] (i j 
       (simpleParameterHom A hd hs hp ho K i j (Multiplicative.ofAdd ((ε : K) * a)))⁻¹ *
       (simpleParameterHom A hd hs hp ho K i k (Multiplicative.ofAdd 1))⁻¹ =
       sumParameterHom A hd hs hp ho K i j k hjk (Multiplicative.ofAdd a) := by
-    simpa only [wordRoot, harg] using he ((ε : K) * a) 1
+    simpa only [wordRoot, harg, rootParameterHom_simple_apply, sumParameterHom,
+      simplePairSum] using he ((ε : K) * a) 1
   calc
     _ = f (simpleParameterHom A hd hs hp ho K i j (Multiplicative.ofAdd ((ε : K) * a)) *
         simpleParameterHom A hd hs hp ho K i k (Multiplicative.ofAdd 1) *

@@ -1,4 +1,9 @@
-import SymmetricSubgroupAsymptotics.Coefficients
+module
+
+public import SymmetricSubgroupAsymptotics.Coefficients
+public import Mathlib.RingTheory.PowerSeries.Exp
+
+@[expose] public section
 
 /-!
 # The critical exponential generating function
@@ -31,7 +36,7 @@ theorem criticalFormalPolynomial_hasSubst : PowerSeries.HasSubst criticalFormalP
   PowerSeries.HasSubst.of_constantCoeff_zero' criticalFormalPolynomial_constantCoeff
 
 private theorem derivative_polynomial :
-    PowerSeries.derivative ℚ criticalFormalPolynomial = slope := by
+    PowerSeries.derivative criticalFormalPolynomial = slope := by
   ext n
   simp only [PowerSeries.coeff_derivative, criticalFormalPolynomial, slope, map_add,
     PowerSeries.coeff_C_mul, PowerSeries.coeff_X, PowerSeries.coeff_X_pow, PowerSeries.coeff_C]
@@ -67,9 +72,9 @@ theorem criticalCoefficient_eq_exp_coeff (n : ℕ) :
     · simp
     · intro j hj
       simp [zero_pow hj]
-  have hd : PowerSeries.derivative ℚ f = f * slope := by
+  have hd : PowerSeries.derivative f = f * slope := by
     dsimp [f]
-    rw [PowerSeries.derivative_subst ℚ criticalFormalPolynomial_hasSubst,
+    rw [PowerSeries.derivative_subst criticalFormalPolynomial_hasSubst,
       PowerSeries.derivative_exp, derivative_polynomial]
   have hrec : ∀ m, ((m + 1 : ℕ) : ℚ) * PowerSeries.coeff (m + 1) f =
       PowerSeries.coeff m f / 2 +

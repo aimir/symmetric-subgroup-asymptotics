@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.WidthThirtyTwoBinaryRankTailResidual
 affine16 exceptional translation cells. No action or subgroup enumeration
 is part of these numerical bounds. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
 namespace FixedAffineSixteenColdNumerics

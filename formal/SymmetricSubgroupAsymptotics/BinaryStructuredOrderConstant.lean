@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryStructuredPolynomialBound
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryStructuredPolynomialBound
+
+@[expose] public section
 
 /-! A common structured-counting constant from the actual target order.
 One bound on the carrier orders controls all of their normal quotients.
 The exponential center and derived slopes retain their original values.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

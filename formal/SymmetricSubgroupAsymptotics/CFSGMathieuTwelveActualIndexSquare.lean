@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
 index at most12. Exact pinned order95040 from the certified equivalence
 therefore supplies the strict least-index square. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -25,7 +26,7 @@ theorem least_index_le_twelve [Finite Model] (ell : ℕ) (hell : LeastProperInde
     rw [permutationRepresentation_of_one] at he
     exact hmove he
   have hi : K.index ≤ 12 := by
-    simpa only [Nat.card_fin] using
+    simpa only [Nat.card_fin] using!
       (MulAction.index_stabilizer Model (0 : Fin 12)).trans_le (Set.ncard_le_card _)
   exact (hell.2 K hK).trans hi
 

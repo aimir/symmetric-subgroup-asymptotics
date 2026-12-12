@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.GrowingQuotientHotKernel
+module
+
+public import SymmetricSubgroupAsymptotics.GrowingQuotientHotKernel
+
+@[expose] public section
 
 /-!
 # The trivial complete comparator
@@ -10,6 +14,7 @@ enters the cold row directly and never divides by a comparator degree.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

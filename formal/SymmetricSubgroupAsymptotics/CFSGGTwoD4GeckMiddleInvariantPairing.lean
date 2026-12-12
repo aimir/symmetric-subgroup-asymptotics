@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleDiagramAction
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckHighestDiagramFixed
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleScalarPairing
-import SymmetricSubgroupAsymptotics.CFSGFiniteOrderInvariantPairing
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleDiagramAction
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckHighestDiagramFixed
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleScalarPairing
+public import SymmetricSubgroupAsymptotics.CFSGFiniteOrderInvariantPairing
+
+@[expose] public section
 
 /-! The actual highest-root scalar pairing is invariant under the
 identity-field D4 diagram action. Its actual fixed subspace has a
 nondegenerate restricted pairing when three is nonzero in the field.
 Characteristic three is deliberately excluded from this conclusion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

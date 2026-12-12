@@ -7,6 +7,7 @@ Sylow subgroup. Extend a Sylow subgroup of a point stabilizer, then compare
 the exact stabilizer indices by Sylow cardinalities. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

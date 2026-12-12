@@ -1,14 +1,19 @@
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! The complementary large-fibre scalar wedge for binary affine
 ordinary costs. This estimate pays the genuine half-order coefficient
 and a displayed allowance of two top-sized terms. No permutation group
 bound, characteristic profile, or induction hypothesis is assumed here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryAffineLargeDimensionWedgeNumerics
 
@@ -54,6 +59,6 @@ theorem half_order_wedge (d e : ℕ) (hd : 10 ≤ d) (he : e ≤ 12*d) :
       (2 : ℝ)^(d+e) := by
   have hh := mul_le_mul_of_nonneg_right (coefficient_mul_sqrt_le d e hd he)
     (show 0 ≤ (2 : ℝ)^e by positivity)
-  simpa only [pow_add, mul_right_comm] using hh
+  simpa only [pow_add, mul_right_comm] using! hh
 
 end SymmetricSubgroupAsymptotics.BinaryAffineLargeDimensionWedgeNumerics

@@ -1,22 +1,27 @@
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_000
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_001
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_002
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_003
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_004
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_005
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_006
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_007
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_008
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_009
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_010
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_011
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_012
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_013
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_014
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_015
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_016
+module
+
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_000
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_001
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_002
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_003
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_004
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_005
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_006
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_007
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_008
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_009
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_010
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_011
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_012
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_013
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_014
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_015
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin097_016
+
+@[expose] public section
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 set_option linter.unusedVariables false
@@ -24,7 +29,7 @@ noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryKernelAxes097
 local instance pilotRegistryGroup : Group Source := BinaryTopSource056.group
 
-private def child (i : Fin 17) (a : Fin 6 → ZMod 2) : Fin 17 :=
+def child (i : Fin 17) (a : Fin 6 → ZMod 2) : Fin 17 :=
   (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then PilotJoin000.child a else PilotJoin001.child a) else (if i.val < 3 then PilotJoin002.child a else PilotJoin003.child a)) else (if i.val < 6 then (if i.val < 5 then PilotJoin004.child a else PilotJoin005.child a) else (if i.val < 7 then PilotJoin006.child a else PilotJoin007.child a))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then PilotJoin008.child a else PilotJoin009.child a) else (if i.val < 11 then PilotJoin010.child a else PilotJoin011.child a)) else (if i.val < 14 then (if i.val < 13 then PilotJoin012.child a else PilotJoin013.child a) else (if i.val < 15 then PilotJoin014.child a else (if i.val < 16 then PilotJoin015.child a else PilotJoin016.child a)))))
 private theorem le_kernel_basis : ∀ i j,
     (charts i).2.inclusion (Pi.single j 1)∈kernelChart.space := by

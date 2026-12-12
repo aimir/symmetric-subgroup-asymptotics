@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.FiniteQuotientInvariantCertificates
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteQuotientInvariantCertificates
+
+@[expose] public section
 
 /-! Actual quotient invariants reduce to the intersection of the original
 normal subgroup with the original derived subgroup. The quotient center
 preimages are literally equal subgroups of G. Cardinal identities use the
 actual restricted quotient map, without assuming N is contained in G′. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGCoThreeSelectedTraceTransitions
-import SymmetricSubgroupAsymptotics.LinearMapSelectedKrylovPeriod
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCoThreeSelectedTraceTransitions
+public import SymmetricSubgroupAsymptotics.LinearMapSelectedKrylovPeriod
+
+@[expose] public section
 
 /-! All fourteen checked consecutive actions concern the SAME original
 literal two-matrix word. They prove a return at14 and nonreturns at2,7 on
 the selected e0 vector. No whole-matrix power identity is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGCoThreeSelectedTraceAction

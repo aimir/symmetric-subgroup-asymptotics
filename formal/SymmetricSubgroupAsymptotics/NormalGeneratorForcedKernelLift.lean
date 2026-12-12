@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeNineSocleGenerators
 The force condition is structural and concerns actual normal subgroups;
 there is no splitting hypothesis on the original quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -26,7 +27,7 @@ namespace SymmetricSubgroupAsymptotics
   have hclosure : Subgroup.normalClosure (c : Set G) = N :=
     le_antisymm (Subgroup.normalClosure_le_normal hcSub)
       (hcStep.trans (sup_le le_rfl hD))
-  simpa only [q] using (MarkedC4.normalGen_le hcSub hclosure).trans
+  simpa only [q] using! (MarkedC4.normalGen_le hcSub hclosure).trans
     (hcCard.trans hbCard.le)
 
 /-- Small actual normal subgroups have short ambient normal tuples. -/
@@ -52,7 +53,7 @@ theorem normalGen_le_of_card_le_eight
       · intro hx
         exact ⟨⟨x,hx⟩,Subgroup.mem_top _,rfl⟩
     rw [hS,htop] at h
-    simpa only [T,Finset.coe_image] using h.symm
+    simpa only [T,Finset.coe_image] using! h.symm
   have hncl : Subgroup.normalClosure (T : Set G) = N :=
     le_antisymm (Subgroup.normalClosure_le_normal hTS)
       (hcl ▸ Subgroup.closure_le_normalClosure)

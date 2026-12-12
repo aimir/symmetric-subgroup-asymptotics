@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.C3PhysicalOwnerAlignedContinuation
-import SymmetricSubgroupAsymptotics.C3C1PatternAlignedCoverage
-import SymmetricSubgroupAsymptotics.C1DegreeNineSourcePatternRelabel
+module
+
+public import SymmetricSubgroupAsymptotics.C3PhysicalOwnerAlignedContinuation
+public import SymmetricSubgroupAsymptotics.C3C1PatternAlignedCoverage
+public import SymmetricSubgroupAsymptotics.C1DegreeNineSourcePatternRelabel
+
+@[expose] public section
 
 /-!
 # The aligned high-C3 continuation without the degree-three ternary cell
@@ -18,6 +22,7 @@ forward-estimate assembly are rebuilt on it.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -127,10 +132,11 @@ theorem c3PhysicalStructuralOwner_refinedAlignedCover
     c3PatternStructuralBranchMenu c3PatternStructuralBranchMenu_natural
       H hd.symm e hordinary' owner howner' i eO himage
   refine ⟨⟨j, hexcluded⟩, ?_⟩
-  simpa only [j, j0, c3HighAlignedFirstOwnerAction,
+  simp only [j, j0, c3HighAlignedFirstOwnerAction,
     c3HighAlignedFirstOwnerWidth, c3HighAlignedFirstOwnerPredicate,
     c3HighFirstOwnerAction, c3HighFirstOwnerWidth,
-    c3HighFirstOwnerPredicate, hphysical] using hmem
+    c3HighFirstOwnerPredicate, hphysical] at hmem ⊢
+  exact hmem
 
 /-- Pointwise estimates for the refined cells assemble at the literal
 deleted complement degree. -/

@@ -54,7 +54,7 @@ theorem nestedQuotient_capacity_le_one
       (permutationFunctionRepresentation (ZMod 2) D.top (Fin t)))
     (hAB : A ≤ B) :
     representationSchurCapacity (nestedQuotientRepresentation A B hAB) ≤ 1 := by
-  simpa only [Nat.cast_one] using representationSchurCapacity_le_of_dual_generated _ 1
+  simpa only [Nat.cast_one] using! representationSchurCapacity_le_of_dual_generated _ 1
     (nestedQuotient_dual_generated uniform A B hAB)
 
 variable {p : PreE7PairActionClass s}
@@ -91,7 +91,7 @@ theorem outerNestedQuotient_capacity_le_two
       (R.outerConstantQuotientEquiv N) 1
     rw [representationSchurCapacity_comp R.outerTopToLiteral
       R.outerTopToLiteral_surjective]
-    simpa only [Nat.cast_one] using nestedQuotient_capacity_le_one uniform
+    simpa only [Nat.cast_one] using! nestedQuotient_capacity_le_one uniform
       (R.outerNormalConstantAxis N) (R.outerOmegaConstantAxis N)
       (R.outerNormalConstantAxis_le_outerOmegaConstantAxis N)
   have hT : representationSchurCapacity T ≤ (1 : ℕ) := by
@@ -99,13 +99,13 @@ theorem outerNestedQuotient_capacity_le_two
       (R.outerPairSumQuotientEquiv N) 1
     rw [representationSchurCapacity_comp R.outerTopToLiteral
       R.outerTopToLiteral_surjective]
-    simpa only [Nat.cast_one] using nestedQuotient_capacity_le_one uniform
+    simpa only [Nat.cast_one] using! nestedQuotient_capacity_le_one uniform
       (R.outerNormalPairSumAxis N) (R.outerOmegaPairSumAxis N)
       (R.outerNormalPairSumAxis_le_outerOmegaPairSumAxis N)
   have hker : representationSchurCapacity q.ker.toRepresentation ≤ (1 : ℕ) :=
     representationSchurCapacity_le_of_equiv _ K
       (R.outerNestedQuotientPairSumKernelEquiv N).symm 1 hK
-  simpa using representationSchurCapacity_le_kernel_add_target rho T q
+  simpa using! representationSchurCapacity_le_kernel_add_target rho T q
     (R.outerNestedQuotientPairSumMap_surjective N) 1 1 hker hT
 
 include uniform in
@@ -119,12 +119,12 @@ theorem innerOmega_capacity_le_one
   have h := representationSchurCapacity_le_of_equiv _ _
     (R.innerNestedQuotientEquivInnerOmegaInflation N).symm 1
     (by
-      simpa only [Nat.cast_one] using nestedQuotient_capacity_le_one uniform
+      simpa only [Nat.cast_one] using! nestedQuotient_capacity_le_one uniform
         (R.moduleAxis N) (R.innerOmegaNaturalAxis N)
         (R.moduleAxis_le_innerOmegaNaturalAxis N))
   rw [representationSchurCapacity_comp (QuotientGroup.mk' (R.topNormal N.1))
     (QuotientGroup.mk'_surjective _)] at h
-  simpa only [Nat.cast_one] using h
+  simpa only [Nat.cast_one] using! h
 
 include uniform in
 theorem outerOmega_capacity_le_two
@@ -138,26 +138,26 @@ theorem outerOmega_capacity_le_two
           R.frame.top.rangeRestrict) ≤ (2 : ℕ) := by
     rw [representationSchurCapacity_comp R.frame.top.rangeRestrict
       R.frame.top.rangeRestrict_surjective]
-    simpa using outerNestedQuotient_capacity_le_two uniform R N
+    simpa using! outerNestedQuotient_capacity_le_two uniform R N
   have h := representationSchurCapacity_le_of_equiv _ _
     (R.rawKernelOmegaOuterInflationEquivNestedQuotient N) 2 htop
   rw [representationSchurCapacity_comp (QuotientGroup.mk' N.1)
     (QuotientGroup.mk'_surjective _)] at h
-  simpa using h
+  simpa using! h
 
 include uniform in
 theorem rawKernelOmega_capacity_le_three
     (N : {N : Subgroup (preE7PairAction s p) // N.Normal}) :
     representationSchurCapacity
       (binaryKernelOmegaConjugationRepresentation (R.rawQuotientMap N)) ≤ 3 := by
-  simpa using representationSchurCapacity_le_kernel_add_target
+  simpa using! representationSchurCapacity_le_kernel_add_target
     (binaryKernelOmegaConjugationRepresentation (R.rawQuotientMap N))
     (inflatedRepresentation (R.rawQuotientMap N)
       (R.innerOmegaSubrepresentation N).toRepresentation)
     (R.rawKernelOmegaInnerImageIntertwiner N)
     (R.rawKernelOmegaInnerImageIntertwiner_surjective N) 2 1
-    (by simpa using outerOmega_capacity_le_two uniform R N)
-    (by simpa only [Nat.cast_one] using innerOmega_capacity_le_one uniform R N)
+    (by simpa using! outerOmega_capacity_le_two uniform R N)
+    (by simpa only [Nat.cast_one] using! innerOmega_capacity_le_one uniform R N)
 
 include uniform in
 theorem omegaSocle_capacity_le_three
@@ -170,9 +170,9 @@ theorem omegaSocle_capacity_le_three
   let i : S.toRepresentation.IntertwiningMap rho :=
     { toLinearMap := S.toSubmodule.subtype
       isIntertwining' _ := rfl }
-  simpa using representationSchurCapacity_le_of_injective S.toRepresentation rho i
+  simpa using! representationSchurCapacity_le_of_injective S.toRepresentation rho i
     S.toSubmodule.injective_subtype 3
-    (by simpa using rawKernelOmega_capacity_le_three uniform R N)
+    (by simpa using! rawKernelOmega_capacity_le_three uniform R N)
 
 end DegreeTwoPairTowerCyclicCapacity
 end PrimitiveAffineImprimitiveBlockTransfer

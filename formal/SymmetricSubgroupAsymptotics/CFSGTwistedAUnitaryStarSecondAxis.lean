@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarRadicalLine
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPairedMonomial
-import SymmetricSubgroupAsymptotics.CFSGMonomialUnitRootAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarRadicalLine
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPairedMonomial
+public import SymmetricSubgroupAsymptotics.CFSGMonomialUnitRootAction
+
+@[expose] public section
 
 /-! The fourth two-plane-star entry is a conjugate of the SAME actual
 central root by the checked endpoint-paired Weyl word. Its minus sign
 is retained explicitly, uniformly including the rank-three middle SL2
 case and characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -31,7 +36,7 @@ theorem endpointPairWeyl_star_monomial (q : CFSG.PrimePower) (s : ℕ) :
     simp only [endpointNode, Fin.val_succ, Fin.val_rev, starNegative,
       starPositive, CFSGTwistedAFirstBlock.head]
     omega
-  simpa only [hp, hq, hr, ht] using endpointPairWeyl_monomial q s
+  simpa only [hp, hq, hr, ht] using! endpointPairWeyl_monomial q s
 
 def starSecondAxisFixed (q : CFSG.PrimePower) (s : ℕ)
     (c : centralParameters q (s + 1)) : naturalFixed (s + 3) q :=
@@ -85,6 +90,6 @@ theorem starSecondAxisFixed_matrix (q : CFSG.PrimePower) (s : ℕ)
       (↑((endpointPairWeyl q s).val.val⁻¹) : Mat (q.Extension 2) (s + 3))) = _
   rw [hc]
   simpa only [Units.val_mul, transvectionUnit_val, hesP, hesW, hdT, hdV,
-    one_mul, neg_div_neg_eq, div_one, Matrix.transvection] using hm
+    one_mul, neg_div_neg_eq, div_one, Matrix.transvection] using! hm
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

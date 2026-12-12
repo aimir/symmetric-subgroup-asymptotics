@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualExcessOneQuotientRank
 of order at most32 and every rank-preserving nonabelian normal quotient.
 The group, denominator and source rank remain literal throughout. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.RDTNormalFSmallEight
 open MarkedC4 MarkedC4.RDTExcessStructure MarkedC4.ActualNormalFMarkedPeel
@@ -42,7 +45,7 @@ open MarkedC4 MarkedC4.RDTExcessStructure MarkedC4.ActualNormalFMarkedPeel
     intro a b
     obtain ⟨x,rfl⟩ := QuotientGroup.mk'_surjective N a
     obtain ⟨y,rfl⟩ := QuotientGroup.mk'_surjective N b
-    simpa only [map_mul] using congrArg (QuotientGroup.mk' N) (hcomm x y)
+    simpa only [map_mul] using! congrArg (QuotientGroup.mk' N) (hcomm x y)
   have hcenter : Nat.card (Subgroup.center G)≤4 :=
     SmallBinaryNormalFBounds.transitive_eight_center_card_le_four
       (X := Fin 8) hG (by simp only [Nat.card_fin]) hnonabG

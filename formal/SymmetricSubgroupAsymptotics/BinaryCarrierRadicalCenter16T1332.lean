@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalStructure16T1332
-import SymmetricSubgroupAsymptotics.NormalSubgroupSaturationCenter
-import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalSaturation16T1332
-import SymmetricSubgroupAsymptotics.BinaryCarrierStarTransport16T1332
-import SymmetricSubgroupAsymptotics.PrimeDerivedFullSeparationCenter
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalStructure16T1332
+public import SymmetricSubgroupAsymptotics.NormalSubgroupSaturationCenter
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalSaturation16T1332
+public import SymmetricSubgroupAsymptotics.BinaryCarrierStarTransport16T1332
+public import SymmetricSubgroupAsymptotics.PrimeDerivedFullSeparationCenter
+
+@[expose] public section
 
 /-! Exact original quotient-center preimages throughout the small
 relative radical of 16T1332. The original form family excludes directions
 outside D; the original commutator saturation excludes D\R when M<R.
 No enumeration of original normal subgroups or normal planes is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -19,7 +24,7 @@ abbrev Original := BinaryCarrierRadicalStructure16T1332.Original
 abbrev D := commutator Original
 abbrev R := primeRelativeRadical 2 D
 abbrev Z := BinaryCarrierRadicalStructure16T1332.Z
-private abbrev hker := BinaryCarrierDerived16T1332.evaluationKernel_eq_commutator
+abbrev hker := BinaryCarrierDerived16T1332.evaluationKernel_eq_commutator
 private abbrev g := BinaryActionData16.node1332Generators
 private abbrev ambient := closureGenerators g
 private abbrev rows := BinaryCarrierDerivedRadical16T1332.elements

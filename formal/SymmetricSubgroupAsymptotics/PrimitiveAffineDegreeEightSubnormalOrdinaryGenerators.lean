@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeEightConjugatedCoordinates
-import SymmetricSubgroupAsymptotics.BinaryTripleModelSubnormalAction
-import SymmetricSubgroupAsymptotics.SubnormalSemidirectTranslation
-import SymmetricSubgroupAsymptotics.PrimitiveAffineOrdinaryGeneratorRank
-import SymmetricSubgroupAsymptotics.BlockSubnormalOrdinaryGeneratorInduction
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeEightConjugatedCoordinates
+public import SymmetricSubgroupAsymptotics.BinaryTripleModelSubnormalAction
+public import SymmetricSubgroupAsymptotics.SubnormalSemidirectTranslation
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineOrdinaryGeneratorRank
+public import SymmetricSubgroupAsymptotics.BlockSubnormalOrdinaryGeneratorInduction
+
+@[expose] public section
 
 /-! Every actual subnormal subgroup of a primitive affine group of
 degree eight has at most three ordinary generators. The actual coordinate
@@ -12,6 +16,7 @@ forces all translations, and costs one translation plus two image
 generators. The original minimal-block installer has no local certificate
 or current-degree MN premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative Matrix
 

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryRootCoverage
-import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryRootCoverage
+public import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
+
+@[expose] public section
 
 /-! A uniform literal generating pair for the elementary symplectic
 group over the two-element field, in every rank at least three. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -37,7 +42,7 @@ theorem elementary_genRank_le_two [Finite K] (hcard : Nat.card K=2) (s : ℕ) :
   have hc : Subgroup.closure
       (({binaryFirst K s,binarySecond K s} : Finset (elementaryRootGroup K (s+3))) :
         Set (elementaryRootGroup K (s+3)))=⊤ := by
-    simpa only [Finset.coe_insert,Finset.coe_singleton] using binary_pair_generate hcard s
+    simpa only [Finset.coe_insert,Finset.coe_singleton] using! binary_pair_generate hcard s
   exact (MarkedC4.genRank_le hc).trans Finset.card_le_two
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryGeneration

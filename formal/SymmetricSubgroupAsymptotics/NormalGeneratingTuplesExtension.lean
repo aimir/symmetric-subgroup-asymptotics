@@ -9,6 +9,7 @@ this is stronger than the ambient bound required in the conclusion. The
 proof lifts original image generators and retains the original kernel. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -43,18 +44,18 @@ theorem normal_generating_tuples_extension
   letI : C.Normal := by dsimp [C]; infer_instance
   have hxC (i : Fin a) : (x i : G) ∈ C := by
     have h := Subgroup.subset_normalClosure (Set.mem_range_self (f := z) (i.castAdd b))
-    simpa only [z, Fin.addCases_left] using h
+    simpa only [z, Fin.addCases_left] using! h
   have hyC (i : Fin b) : y' i ∈ C := by
     have h := Subgroup.subset_normalClosure (Set.mem_range_self (f := z) (i.natAdd a))
-    simpa only [z, Fin.addCases_right] using h
+    simpa only [z, Fin.addCases_right] using! h
   have hCN : C ≤ N := by
     apply Subgroup.normalClosure_le_normal
     rintro _ ⟨i, rfl⟩
     refine Fin.addCases ?_ ?_ i
     · intro j
-      simpa only [z, Fin.addCases_left] using hxN j
+      simpa only [z, Fin.addCases_left] using! hxN j
     · intro j
-      simpa only [z, Fin.addCases_right] using hyN j
+      simpa only [z, Fin.addCases_right] using! hyN j
   have hkernel : N.comap pi.ker.subtype ≤ C.comap pi.ker.subtype := by
     rw [← hx]
     apply Subgroup.normalClosure_le_normal
@@ -75,7 +76,7 @@ theorem normal_generating_tuples_extension
   have hd : n * c⁻¹ ∈ C :=
     hkernel (show (⟨n * c⁻¹, hker⟩ : pi.ker) ∈ N.comap pi.ker.subtype from
       N.mul_mem hn (N.inv_mem (hCN hc)))
-  simpa only [inv_mul_cancel_right] using C.mul_mem hd hc
+  simpa only [inv_mul_cancel_right] using! C.mul_mem hd hc
 
 /-- A finite cyclic quotient costs one extra ambient normal generator. -/
 theorem normal_generating_tuples_cyclic_extension

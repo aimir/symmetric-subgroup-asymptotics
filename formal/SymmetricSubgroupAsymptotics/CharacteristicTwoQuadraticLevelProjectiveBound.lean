@@ -6,6 +6,7 @@ import Mathlib.Algebra.CharP.Two
 each projective ray in at most one vector. This gives q+1 for every
 binary quadratic level, without a conic classification or census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization
@@ -77,7 +78,7 @@ theorem binary_level_card_le_card_add_one [Finite K] [CharP K 2]
   have h := level_card_le_projective_card
     (BinaryQuadraticLevelCardinality.eval a b c) h0 hscale t ht
   have hp : Nat.card (ℙ K (K × K)) = Nat.card K + 1 := by
-    simpa [Finset.sum_range_succ, add_comm] using
+    simpa [Finset.sum_range_succ, add_comm] using!
       (Projectivization.card_of_finrank K (K × K) (n := 2) (by simp))
   exact h.trans_eq hp
 

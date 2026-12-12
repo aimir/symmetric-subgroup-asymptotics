@@ -1,9 +1,14 @@
-import Mathlib.Algebra.Group.Subgroup.Basic
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Basic
+
+@[expose] public section
 
 /-! A normalizing torus inverted by a word already in a subgroup enters
 that subgroup whenever its parameter group has surjective squaring.
 This is a group argument, independent of any matrix model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.NormalizerInversionSquareExtraction
 variable {G A : Type*} [Group G] [Group A]
 
@@ -12,7 +17,7 @@ theorem square_mem_of_inverts (S : Subgroup G) (w t : G) (hw : w ∈ S)
     t^2 ∈ S := by
   have hc : t*w*t⁻¹ ∈ S := (Subgroup.mem_normalizer_iff.mp ht w).mp hw
   have hci : w*t⁻¹*w⁻¹ = t := by
-    simpa only [mul_inv_rev, inv_inv, mul_assoc] using congrArg Inv.inv hinv
+    simpa only [mul_inv_rev, inv_inv, mul_assoc] using! congrArg Inv.inv hinv
   have he : (t*w*t⁻¹)*w⁻¹ = t^2 := by
     calc
       _ = t*(w*t⁻¹*w⁻¹) := by simp only [mul_assoc]

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.ActualWreathSixOrderDivisorCost
-import SymmetricSubgroupAsymptotics.PrimeMultiplicityTwoRateBound
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathSixOrderDivisorCost
+public import SymmetricSubgroupAsymptotics.PrimeMultiplicityTwoRateBound
+
+@[expose] public section
 
 /-! An exact integer cut for any primary divisor, on a fixed actual
 ordinary chief trace. Literal local-order divisibility is the only local
 arithmetic input. The cut is the floor of the genuine weighted cost;
 no rounding of its individual characteristic terms is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.ActualWreathBoundedOrderDivisorCost
@@ -19,7 +24,7 @@ private theorem factorization_le_total (N q : ℕ) :
   · have hh := Finset.single_le_sum
       (fun j (_ : j ∈ N.factorization.support) => Nat.zero_le (N.factorization j))
       (Finsupp.mem_support_iff.mpr hz)
-    simpa only [ArithmeticFunction.cardFactors_eq_sum_factorization,Finsupp.sum] using hh
+    simpa only [ArithmeticFunction.cardFactors_eq_sum_factorization,Finsupp.sum] using! hh
 
 def numerator (t N q a : ℕ) : ℕ :=
   t*(N.factorization q*(a*(q-1)).choose ((a*(q-1))/2)*q^a+
@@ -46,9 +51,9 @@ theorem cost_le_integerCut (hc : ActualWreathOrdinaryChiefRecurrence.ChiefCost i
   have hw (p : ℕ) : W p ≤ divisorRate t q a p :=
     divisorWeight_le_divisorRate t q a p (by omega) hq hdiv
   have hprimary : W q ≤ (t : ℝ)*primaryRate q a := by
-    simpa only [divisorRate,if_pos rfl] using hw q
+    simpa only [divisorRate,if_pos rfl] using! hw q
   have hother (p : ℕ) (hp : p ≠ q) : W p ≤ (t : ℝ)/(q : ℝ)^a := by
-    simpa only [divisorRate,if_neg hp] using hw p
+    simpa only [divisorRate,if_neg hp] using! hw p
   have htwo := PrimeMultiplicityTwoRateBound.weightedOrder_le_two_rates W N q
     ((t : ℝ)*primaryRate q a) ((t : ℝ)/(q : ℝ)^a) hprimary hother
   have hraw : (c : ℝ) ≤ (numerator t N q a : ℝ)/(denominator q a : ℝ) := by

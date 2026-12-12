@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailSource
 /-! A bounded finite top preserves the quadratic binary-rank deficit after
 multiplying by the entire literal target fibre, on the same complete source. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu

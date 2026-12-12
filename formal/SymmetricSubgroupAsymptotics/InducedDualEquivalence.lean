@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.RepresentationHeadExact
-import Mathlib.RepresentationTheory.FiniteIndex
+module
+
+public import SymmetricSubgroupAsymptotics.RepresentationHeadExact
+public import Mathlib.RepresentationTheory.FiniteIndex
+
+@[expose] public section
 
 /-!
 # Duality for finite-index induced representations
@@ -27,12 +31,13 @@ namespace InducedDualEquivalence
 variable (H : Subgroup G) (rho : Representation k H V)
 
 /-- Pair a coinduced dual vector with the raw tensor model of induction. -/
-private def rawPair
+def rawPair
     (f : Representation.coindV H.subtype rho.dual) :
-    TensorProduct k (G →₀ k) V →ₗ[k] k :=
-  TensorProduct.lift (Finsupp.linearCombination k (fun g ↦ f.1 g))
+    TensorProduct k (MonoidAlgebra k G) V →ₗ[k] k :=
+  TensorProduct.lift ((Finsupp.linearCombination k (fun g ↦ f.1 g)).comp
+    (MonoidAlgebra.coeffLinearEquiv k).toLinearMap)
 
-private theorem rawPair_invariant
+theorem rawPair_invariant
     (f : Representation.coindV H.subtype rho.dual) (h : H) :
     rawPair H rho f ∘ₗ
         (Representation.tprod
@@ -40,20 +45,24 @@ private theorem rawPair_invariant
       rawPair H rho f := by
   apply TensorProduct.ext'
   intro x v
+  rcases x with ⟨x⟩
   induction x using Finsupp.induction with
   | zero => simp [rawPair]
   | single_add g a x hg ha hx =>
-      simp only [TensorProduct.add_tmul, map_add]
+      simp only [MonoidAlgebra.ofCoeff_add, MonoidAlgebra.ofCoeff_single,
+        TensorProduct.add_tmul, map_add]
       rw [hx]
       congr 1
       simp only [LinearMap.comp_apply, Representation.tprod_apply,
         TensorProduct.map_tmul, rawPair, TensorProduct.lift.tmul]
       rw [show
         (((Representation.leftRegular k G).comp H.subtype) h)
-            (Finsupp.single g a) =
-          Finsupp.single ((h : G) * g) a by
+            (MonoidAlgebra.single g a) =
+          MonoidAlgebra.single ((h : G) * g) a by
             exact Representation.ofMulAction_single (h : G) g a]
-      simp only [Finsupp.linearCombination_single]
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+        MonoidAlgebra.coeffLinearEquiv_apply, MonoidAlgebra.coeff_single,
+        Finsupp.linearCombination_single]
       change (a • f.1 ((h : G) * g)) (rho h v) = (a • f.1 g) v
       simp only [LinearMap.smul_apply, RingHom.id_apply]
       congr 1
@@ -67,7 +76,7 @@ private theorem rawPair_invariant
 
 /-- The perfect finite-index pairing from coinduced dual vectors to linear
 forms on the induced module. -/
-private def coindDualToIndDualLinear :
+def coindDualToIndDualLinear :
     Representation.coindV H.subtype rho.dual →ₗ[k]
       Module.Dual k (Representation.IndV H.subtype rho) where
   toFun f := Representation.Coinvariants.lift _ (rawPair H rho f)
@@ -85,18 +94,18 @@ private def coindDualToIndDualLinear :
     intro v
     simp [rawPair]
 
-private theorem coindDualToIndDualLinear_mk
+theorem coindDualToIndDualLinear_mk
     (f : Representation.coindV H.subtype rho.dual) (g : G) (v : V) :
     coindDualToIndDualLinear H rho f
         (Representation.IndV.mk H.subtype rho g v) = f.1 g v := by
   rw [show Representation.IndV.mk H.subtype rho g v =
       Representation.Coinvariants.mk _
-        (Finsupp.single g 1 ⊗ₜ[k] v) by rfl]
+        (MonoidAlgebra.single g (1 : k) ⊗ₜ[k] v) by rfl]
   simp [coindDualToIndDualLinear, rawPair]
 
 /-- Recover a coinduced dual vector by evaluating an induced linear form on
 the literal induced generators. -/
-private def indDualToCoindDualLinear :
+def indDualToCoindDualLinear :
     Module.Dual k (Representation.IndV H.subtype rho) →ₗ[k]
       Representation.coindV H.subtype rho.dual where
   toFun l := ⟨fun g ↦ l.comp (Representation.IndV.mk H.subtype rho g), by
@@ -107,13 +116,13 @@ private def indDualToCoindDualLinear :
       l (Representation.IndV.mk H.subtype rho g (rho h⁻¹ v))
     apply congrArg l
     change Representation.Coinvariants.mk _
-        (Finsupp.single ((h : G) * g) 1 ⊗ₜ[k] v) =
+        (MonoidAlgebra.single ((h : G) * g) (1 : k) ⊗ₜ[k] v) =
       Representation.Coinvariants.mk _
-        (Finsupp.single g 1 ⊗ₜ[k] rho h⁻¹ v)
-    simpa using
+        (MonoidAlgebra.single g (1 : k) ⊗ₜ[k] rho h⁻¹ v)
+    simpa using!
       (Representation.Coinvariants.mk_inv_tmul
         ((Representation.leftRegular k G).comp H.subtype) rho
-        (Finsupp.single g 1) v h⁻¹)
+        (MonoidAlgebra.single g (1 : k)) v h⁻¹)
       |>.symm⟩
   map_add' _ _ := by
     apply Subtype.ext
@@ -128,7 +137,7 @@ private def indDualToCoindDualLinear :
     intro v
     rfl
 
-private theorem coindDualToIndDualLinear_left_inv
+theorem coindDualToIndDualLinear_left_inv
     (f : Representation.coindV H.subtype rho.dual) :
     indDualToCoindDualLinear H rho (coindDualToIndDualLinear H rho f) = f := by
   apply Subtype.ext
@@ -137,7 +146,7 @@ private theorem coindDualToIndDualLinear_left_inv
   intro v
   exact coindDualToIndDualLinear_mk H rho f g v
 
-private theorem coindDualToIndDualLinear_right_inv
+theorem coindDualToIndDualLinear_right_inv
     (l : Module.Dual k (Representation.IndV H.subtype rho)) :
     coindDualToIndDualLinear H rho (indDualToCoindDualLinear H rho l) = l := by
   apply Representation.IndV.hom_ext
@@ -149,7 +158,7 @@ private theorem coindDualToIndDualLinear_right_inv
 
 /-- Linear equivalence between the coinduced dual and the dual induced
 module. -/
-private def coindDualIndDualLinearEquiv :
+def coindDualIndDualLinearEquiv :
     Representation.coindV H.subtype rho.dual ≃ₗ[k]
       Module.Dual k (Representation.IndV H.subtype rho) :=
   { toFun := coindDualToIndDualLinear H rho
@@ -161,7 +170,7 @@ private def coindDualIndDualLinearEquiv :
 
 /-- The pairing is equivariant for the right-translation convention used by
 both induced and coinduced representations. -/
-private def coindDualIndDualEquiv :
+def coindDualIndDualEquiv :
     (Representation.coind H.subtype rho.dual).Equiv
       (Representation.ind H.subtype rho).dual :=
   Representation.Equiv.mk (coindDualIndDualLinearEquiv H rho) (fun g ↦ by

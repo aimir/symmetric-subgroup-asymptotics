@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBZeroMiddleProbes
-import SymmetricSubgroupAsymptotics.CFSGPolarPointFunctionals
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBZeroMiddleProbes
+public import SymmetricSubgroupAsymptotics.CFSGPolarPointFunctionals
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! Fixing the actual zero-middle singular points forces ONE common
 nonzero scalar on both paired projections of an image representative.
 The scalars are coupled on a genuine original mixed singular plane. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBZeroMiddleScalarCoupling

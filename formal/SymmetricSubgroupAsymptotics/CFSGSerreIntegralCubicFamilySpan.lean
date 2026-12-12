@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreDiagramLattice
-import Mathlib.Tactic.NormNum
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreDiagramLattice
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! Exact integral spanning from cubic adjoint tables. An integral
 half-square certificate, rather than rational invariance alone, proves

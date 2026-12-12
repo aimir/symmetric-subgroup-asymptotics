@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationInitialElements
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationInitialElements
+
+@[expose] public section
 
 /-! The initial negative chain root commutes with the terminal short
 root and the required negative-coordinate orbit. Four actual sparse
 products vanish; the quadratic coefficient is included explicitly. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationInitialCommutation

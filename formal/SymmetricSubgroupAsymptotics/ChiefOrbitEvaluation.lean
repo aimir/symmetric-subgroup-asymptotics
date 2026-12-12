@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.InducedTernaryWidthEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.InducedTernaryWidthEnvelope
+
+@[expose] public section
 
 /-! A local elementary evaluation on the original finite group produces
 an actual induced quotient layer. Its kernel is the intersection of

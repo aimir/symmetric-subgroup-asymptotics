@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PrimitiveBoundedIndexCatalogueBridge
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallWidthMenu
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveBoundedIndexCatalogueBridge
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallWidthMenu
+
+@[expose] public section
 
 /-!
 # Separating primitive catalogue matching from the affine remainder
@@ -20,6 +24,7 @@ blanket action-exhaustion hypothesis.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

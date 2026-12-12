@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.TerminalRecordAssembly
-import SymmetricSubgroupAsymptotics.BinaryRankSums
+module
+
+public import SymmetricSubgroupAsymptotics.TerminalRecordAssembly
+public import SymmetricSubgroupAsymptotics.BinaryRankSums
+
+@[expose] public section
 
 /-! Exact original-record multiplicities with a fixed vertical rank. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -41,13 +46,13 @@ theorem terminalRankRecordMaps_card [Finite A] [Finite V] (u : ℕ)
   subst u
   exact terminalRecordMaps_card U f
 
-private def terminalRankRecordsForget (u : ℕ) :
+def terminalRankRecordsForget (u : ℕ) :
     (Σ U : {U : Submodule (ZMod 2) V // Module.finrank (ZMod 2) U=u},
       Σ f : A →ₗ[ZMod 2] V ⧸ U.1, TerminalRankRecordMaps u U.1 f) →
         TerminalOrderedMaps (A := A) (V := V) u :=
   fun z => ⟨z.2.2.1,z.2.2.2.1⟩
 
-private theorem terminalRankRecordsForget_bijective (u : ℕ) :
+theorem terminalRankRecordsForget_bijective (u : ℕ) :
     Function.Bijective (terminalRankRecordsForget (A := A) (V := V) u) := by
   constructor
   · rintro ⟨U,f,p⟩ ⟨U',f',p'⟩ h

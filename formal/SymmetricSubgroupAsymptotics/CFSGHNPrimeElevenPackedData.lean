@@ -2,6 +2,7 @@ import SymmetricSubgroupAsymptotics.CFSGHNSelectedPrimeElevenRowZeroPilot
 
 /-! SAME selected HN11 packed data. No new numerical experiment. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

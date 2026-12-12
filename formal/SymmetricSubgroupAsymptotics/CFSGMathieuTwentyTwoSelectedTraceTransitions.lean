@@ -8,6 +8,7 @@ the literal pinned cycle, or fixes a point outside that cycle. The first
 transition is imported from the checked pilot. No new trajectory, other
 word, whole-action table or permutation-power decision is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyTwoSelectedTraceTransitions
 open CFSG.Models.Mathieu22Construction CFSGMathieuTwentyTwoSelectedTraceFirstStep

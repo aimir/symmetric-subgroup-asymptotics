@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveCoordinateKernels
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveCoordinateKernels
+
+@[expose] public section
 
 /-! Five-coordinate words cover the literal ordinary simple complement
 in every characteristic-three field, including the field with three
 elements. Their law is inherited from actual six-word collection; no
 cubic-curve spanning or abstract radical recognition is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleFiveCoordinates

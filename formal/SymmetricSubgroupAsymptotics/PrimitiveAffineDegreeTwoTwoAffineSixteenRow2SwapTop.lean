@@ -136,7 +136,7 @@ theorem action_range : literalAction.range = Top := by
     have h := K.mul_mem (hfirst v.1) (hsecond v.2)
     change (inl (v.1, 1) : Model) * inl (1, v.2) ∈ K at h
     rw [← map_mul] at h
-    simpa only [Prod.mk_mul_mk, mul_one, one_mul, Prod.eta] using h
+    simpa only [Prod.mk_mul_mk, mul_one, one_mul, Prod.eta] using! h
   have hcomplement (r : R × BinaryDiagonalSwap.Binary) : (inr r : Model) ∈ K := by
     rcases r with ⟨r, c⟩
     rcases C2Wreath.cases c with rfl | rfl
@@ -144,7 +144,7 @@ theorem action_range : literalAction.range = Top := by
     · have h := K.mul_mem (hlinear r) hswap
       change (inr (r, 1) : Model) * inr (1, C2Wreath.gen) ∈ K at h
       rw [← map_mul] at h
-      simpa only [Prod.mk_mul_mk, mul_one, one_mul] using h
+      simpa only [Prod.mk_mul_mk, mul_one, one_mul] using! h
   apply le_antisymm
   · rintro _ ⟨g, rfl⟩
     change g ∈ K

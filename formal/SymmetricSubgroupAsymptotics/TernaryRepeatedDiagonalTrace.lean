@@ -6,6 +6,7 @@ import Mathlib.Algebra.BigOperators.Fin
 diagonal coordinates leave only four invertible diagonals. Trace
 distinguishes both nonscalar ones from each other and from the scalars. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.TernaryRepeatedDiagonalTrace
 open scoped BigOperators
 

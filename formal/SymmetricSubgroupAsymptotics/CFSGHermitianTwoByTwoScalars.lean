@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoRays
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoRays
+
+@[expose] public section
 
 /-! Fixed scalars on the actual additive Hermitian coefficient carrier.
 No linear structure over a supplied field is imposed on an automorphism:
 these are literal scalar endomorphisms whose common centroid will be
 recovered from the rank-one root lines. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

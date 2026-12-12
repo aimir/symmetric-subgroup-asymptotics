@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveSocleRawONanScottProof
 an exact vanishing statement. Its actual outer quotient has order below15
 by the ordinary retained simple-index bound, which suffices directly. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics

@@ -1,13 +1,20 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoSerreMatrices
-import SymmetricSubgroupAsymptotics.CFSGQuadraticRootDividedPowers
-import SymmetricSubgroupAsymptotics.CFSGSquareZeroAdjoint
-import Mathlib.Data.Matrix.Cartan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoSerreMatrices
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticRootDividedPowers
+public import SymmetricSubgroupAsymptotics.CFSGSquareZeroAdjoint
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+public import Mathlib.Algebra.Lie.OfAssociative
+
+@[expose] public section
 
 /-! The two actual folded Serre powers. The length-four relation retains
 its true quadratic fourth coefficient and proves that coefficient zero
 on the other simple root matrix. -/
 set_option autoImplicit false
 set_option Elab.async false
+noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoSerreMatrices
 variable (R : Type*) [CommRing R]
 

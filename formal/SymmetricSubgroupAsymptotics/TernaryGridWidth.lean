@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.TernaryCubeAntichain
-import SymmetricSubgroupAsymptotics.TernaryLocalWidth
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryCubeAntichain
+public import SymmetricSubgroupAsymptotics.TernaryLocalWidth
+
+@[expose] public section
 
 /-! All ternary grid dimensions, including zero, one and two, with
 arbitrary finite fibre copies. The antichain hypothesis remains explicit. -/

@@ -13,6 +13,7 @@ in a two-element field have seven literal interior coefficient words.
 The proof uses the root1 obstruction and the single remaining reducible
 square, rather than an enumeration of linear maps or group elements. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open Polynomial

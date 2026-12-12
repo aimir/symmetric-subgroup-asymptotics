@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHeisenbergCoordinateGroup
-import SymmetricSubgroupAsymptotics.CFSGSymplecticStabilizerCoordinates
-import SymmetricSubgroupAsymptotics.CFSGSymplecticTransvectionActualRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHeisenbergCoordinateGroup
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticStabilizerCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticTransvectionActualRoots
+
+@[expose] public section
 
 /-! The actual coordinate Heisenberg law has the alternating shear
 cocycle after the literal substitution v=(b,-a), z=dot(a,b)-2c.
 The identities are dimension-uniform and use no division. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

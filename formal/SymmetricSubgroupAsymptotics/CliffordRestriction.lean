@@ -12,6 +12,8 @@ In particular no characteristic-zero or Maschke hypothesis is introduced.
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped MonoidAlgebra
 
@@ -58,7 +60,7 @@ def proved : Input where
       exact hsimple i
     letI : IsSimpleModule k[H] T.asSubmodule := simple_asSubmodule _ _ hT
     have hs : sSup s = ⊤ := by
-      simpa [s, sSup_range] using hinternal.submodule_iSup_eq_top
+      simpa [s, sSup_range] using! hinternal.submodule_iSup_eq_top
     obtain ⟨M, ⟨i, rfl⟩, he⟩ := T.asSubmodule.linearEquiv_of_sSup_eq_top s hs
     have hrep :=
       (Theory.Representation.isaacs_6_5_nonempty_repEquiv_iff_asSubmodule_linearEquiv

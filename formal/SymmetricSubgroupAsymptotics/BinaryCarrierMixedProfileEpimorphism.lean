@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierMixedProfile
-import SymmetricSubgroupAsymptotics.CarrierEpimorphismPullback
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierMixedProfile
+public import SymmetricSubgroupAsymptotics.CarrierEpimorphismPullback
+
+@[expose] public section
 
 /-! Original mixed profiles may be counted through fixed epimorphisms from
 certified carrier masters. The exterior is the complete original critical
@@ -9,6 +13,7 @@ physical points, normalizers and multiplicity factorials concern only the
 original target actions. No equality of those physical weights is assumed.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierMixedProfileEpimorphism
@@ -152,7 +157,7 @@ theorem modelEmbeddingCover_reconstruct
 
 /-- Forget only the extra decoded survival restriction when applying the
 universal source-word count. All original critical and carrier fullness stays. -/
-private def forgetCover
+def forgetCover
     (P : Subgroup (Equiv.Perm (BinaryCarrierMixedProfile.ModelPoints Ω p m)) → Prop) :
     MasterCoverFamily Ω U F β hβ p m P ↪
       CarrierEpimorphismPullback.OriginalFamily (criticalFull p)

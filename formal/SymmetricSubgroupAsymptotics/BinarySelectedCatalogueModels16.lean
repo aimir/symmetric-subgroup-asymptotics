@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.BinaryCoordinateSplitAction
-import SymmetricSubgroupAsymptotics.BinaryPairSplitRecognition
-import SymmetricSubgroupAsymptotics.BinarySelectedAxisAugmentation
-import SymmetricSubgroupAsymptotics.GeneratedPairBindings.PilotBinding16T1086
-import SymmetricSubgroupAsymptotics.GeneratedPairBindings.PilotBinding16T1098
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCoordinateSplitAction
+public import SymmetricSubgroupAsymptotics.BinaryPairSplitRecognition
+public import SymmetricSubgroupAsymptotics.BinarySelectedAxisAugmentation
+public import SymmetricSubgroupAsymptotics.GeneratedPairBindings.PilotBinding16T1086
+public import SymmetricSubgroupAsymptotics.GeneratedPairBindings.PilotBinding16T1098
+
+@[expose] public section
 
 /-!
 # The first two selected coordinate models in the degree-sixteen catalogue
@@ -13,6 +17,7 @@ vectors and the two selected orbit-sum equations.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 

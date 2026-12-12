@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGSemisimpleSolubleGeneration
 actual soluble Sylow normalizers. The original GoodSylow assembler is
 unchanged. Its cross-isomorphism Sylow routing is reused verbatim. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical Pointwise
 namespace SymmetricSubgroupAsymptotics.SolubleSylowNormalizerGeneration
@@ -17,7 +20,7 @@ def chosenSolubleNormalizer (G : Type*) [Group G] (h : ∃ p, SolubleSylowNormal
     Subgroup G := Subgroup.normalizer (chosenGoodSylow G h : Set G)
 
 theorem chosenSolubleNormalizer_soluble (G : Type*) [Group G]
-    (h : ∃ p, SolubleSylowNormalizerPrime G p) : IsSolvable (chosenSolubleNormalizer G h) := by
+    (h : ∃ p, SolubleSylowNormalizerPrime G p) : Group.IsSolvable (chosenSolubleNormalizer G h) := by
   obtain ⟨g, hsol, _⟩ := Classical.choose_spec (leastPrime_good G h).2
   exact hsol
 
@@ -70,7 +73,7 @@ theorem semisimple_soluble_generation {I : Type*} [Fintype I]
     (hsimple : ∀ i, IsSimpleGroup (S i)) (hZ : ∀ i, IsCenterless (S i))
     (hgood : ∀ i, ∃ p, SolubleSylowNormalizerPrime (S i) p) :
     ∃ (H : Subgroup (∀ i, S i)) (g : ∀ i, S i),
-      IsSolvable H ∧ Intravariant H ∧ Subgroup.normalizer (H : Set (∀ i, S i)) = H ∧
+      Group.IsSolvable H ∧ Intravariant H ∧ Subgroup.normalizer (H : Set (∀ i, S i)) = H ∧
         Subgroup.closure ((H : Set (∀ i, S i)) ∪ H.map (MulAut.conj g).toMonoidHom) = ⊤ := by
   let H : ∀ i, Subgroup (S i) := fun i => chosenSolubleNormalizer (S i) (hgood i)
   choose g hg using fun i => chosenSolubleNormalizer_two_conjugates (S i) (hgood i)
@@ -90,12 +93,12 @@ theorem semisimple_soluble_generation_of_equiv {I : Type*} [Fintype I]
     (hgood : ∀ i, ∃ p, SolubleSylowNormalizerPrime (S i) p)
     {G : Type*} [Group G] (e : (∀ i, S i) ≃* G) :
     ∃ (H : Subgroup G) (g : G),
-      IsSolvable H ∧ Intravariant H ∧ Subgroup.normalizer (H : Set G) = H ∧
+      Group.IsSolvable H ∧ Intravariant H ∧ Subgroup.normalizer (H : Set G) = H ∧
         Subgroup.closure ((H : Set G) ∪ H.map (MulAut.conj g).toMonoidHom) = ⊤ := by
   obtain ⟨H, g, hsol, hinv, hself, hgen⟩ := semisimple_soluble_generation S hsimple hZ hgood
-  letI semisimpleGeneration_originalSoluble : IsSolvable H := hsol
+  letI semisimpleGeneration_originalSoluble : Group.IsSolvable H := hsol
   let a := H.equivMapOfInjective e.toMonoidHom e.injective
-  have hmapSol : IsSolvable (H.map e.toMonoidHom) :=
+  have hmapSol : Group.IsSolvable (H.map e.toMonoidHom) :=
     solvable_of_solvable_injective (f := a.symm.toMonoidHom) a.symm.injective
   refine ⟨H.map e.toMonoidHom, e g, hmapSol, intravariant_map_equiv e H hinv, ?_,
     two_conjugates_generate_map e H g hgen⟩

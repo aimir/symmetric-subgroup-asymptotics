@@ -2,6 +2,9 @@ import SymmetricSubgroupAsymptotics.BinaryElementaryPairMonomialWidth
 
 /-! One selected pair of missing quadratic leading shears;32 labels only. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.BinaryFourQuadraticAdjacentWidth
 open BinaryElementaryPairMonomialWidth

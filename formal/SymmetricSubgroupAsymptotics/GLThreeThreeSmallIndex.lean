@@ -7,6 +7,7 @@ import Mathlib.Data.Fintype.Perm
 SL3(F3). Its simple determinant kernel cannot act nontrivially on fewer
 than thirteen cosets, since its order is divisible by thirteen. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.GLThreeThreeSmallIndex

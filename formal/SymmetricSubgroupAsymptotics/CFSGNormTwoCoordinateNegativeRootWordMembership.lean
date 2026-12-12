@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylRootMembership
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSelfRootConjugation
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordAlgebra
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylRootMembership
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSelfRootConjugation
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordAlgebra
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! An actual Weyl word carrying a simple root into the negative cone
 carries its NEGATIVE simple parameter into the positive subgroup. This

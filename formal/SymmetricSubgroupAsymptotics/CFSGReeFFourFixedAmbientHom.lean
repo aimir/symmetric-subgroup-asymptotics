@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRegularFixedPositive
-import SymmetricSubgroupAsymptotics.CFSGFFourE6AmbientPositiveSylow
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRegularFixedPositive
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6AmbientPositiveSylow
+
+@[expose] public section
 
 /-! The actual original ReeF4 fixed group embeds in the literal E6
 elementary group. Its positive preimage contains the constructed regular
 fixed element. Ambient uniqueness is established by its six nonzero
 leading coordinates, not by recognition of the entire positive group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

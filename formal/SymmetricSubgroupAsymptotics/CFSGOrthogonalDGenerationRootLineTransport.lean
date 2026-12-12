@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationMonomialAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationMonomialAction
+
+@[expose] public section
 
 /-! Full-parameter sparse root-line transport inside the SAME subgroup
 of actual matrix units. In the cleaned-word variant W itself need not

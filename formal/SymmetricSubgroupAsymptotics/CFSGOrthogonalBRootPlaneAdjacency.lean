@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBAdjacentRootProducts
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootProductIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBAdjacentRootProducts
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootProductIntersection
+
+@[expose] public section
 
 /-! Exact intrinsic adjacency: two distinct original B root subgroups
 admit commuting nonidentity elements with long-root product if and only
 if their SAME natural two-planes meet in a point and have singular sum.
 This includes rank three and assumes no polar graph reconstruction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBIntrinsicLongRoots

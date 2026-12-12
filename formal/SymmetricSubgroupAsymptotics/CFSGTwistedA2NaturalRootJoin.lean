@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2OppositeUnipotent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2OppositeUnipotent
+
+@[expose] public section
 
 /-! Literal natural two-root join and its comparison with the SAME
 original fixed-source join. Every natural word has an actual original

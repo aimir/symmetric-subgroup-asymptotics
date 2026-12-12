@@ -6,6 +6,7 @@ each actual permutation container. Its sole group-generation input counts
 ordinary generators of that projection's actual image. Container counting
 and the asymptotic ordinary generator estimate remain separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualLargeOrbitRelative
@@ -13,7 +14,7 @@ namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualLargeOrbitRelative
 open ActualLargeOrbitKernel
 variable {b l : ℕ} (D : Subgroup (PermutationGroup b)) (C : ℕ)
 
-abbrev Source := {G : Subgroup (PermutationGroup b) // IsSolvable G ∧ G ≤ D}
+abbrev Source := {G : Subgroup (PermutationGroup b) // Group.IsSolvable G ∧ G ≤ D}
 
 def sourceCount (r : ℕ) : ℝ :=
   ∑ G : Source D, (Nat.card (G.1 →* Multiplicative (ZMod 4)) : ℝ)^r
@@ -27,8 +28,8 @@ theorem exists_relative_tuple (G : Subgroup (PermutationGroup b))
       Subgroup.closure (Set.range t ∪ (projection G C).ker) = ⊤ := by
   obtain ⟨S, hcard, hgen⟩ := hordinary
   obtain ⟨a, ha⟩ := NilpotentGenerationRelative.exists_padded_generating_tuple
-    (⊥ : Subgroup (projection G C).range) S hcard (by simpa using hgen)
-  have ha' : Subgroup.closure (Set.range a) = ⊤ := by simpa using ha
+    (⊥ : Subgroup (projection G C).range) S hcard (by simpa using! hgen)
+  have ha' : Subgroup.closure (Set.range a) = ⊤ := by simpa using! ha
   obtain ⟨t, _, ht⟩ := RelativeProjectionGeneratorLifts.exists_lifts
     (projection G C) a ha'
   exact ⟨t, ht⟩
@@ -46,14 +47,14 @@ def row (hC : 2 ≤ C)
     exists_relative_tuple C G.1 (hordinary G)
   let K : ∀ G : Source D, Subgroup G.1 := fun G => (projection G.1 C).ker
   have htarget (G : Source D) :
-      IsSolvable ((K G).map G.1.subtype) ∧
+      Group.IsSolvable ((K G).map G.1.subtype) ∧
         OrbitCutoffFamilies.OrbitCutoff C ((K G).map G.1.subtype) := by
-    letI : IsSolvable G.1 := G.2.1
+    letI : Group.IsSolvable G.1 := G.2.1
     exact (solubleTarget G.1 C hC).property
   let R := RelativeGenerationLiteral.row D
     (fun G : Source D => G.1) Subtype.val_injective (fun G => G.2.2)
     K tuple htuple
-    (fun J => IsSolvable J ∧ OrbitCutoffFamilies.OrbitCutoff C J) htarget q hcost
+    (fun J => Group.IsSolvable J ∧ OrbitCutoffFamilies.OrbitCutoff C J) htarget q hcost
   exact {
     A := R.A
     B := R.B

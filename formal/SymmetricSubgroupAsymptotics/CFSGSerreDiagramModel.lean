@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreDiagramRootConjugacy
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreDiagramRootConjugacy
+
+@[expose] public section
 
 /-! The diagram action restricts to an automorphism of the original
 root-generated group, without replacing its ambient representation. -/

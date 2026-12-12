@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientCoefficientPilot
-import Mathlib.Data.ZMod.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientCoefficientPilot
+public import Mathlib.Data.ZMod.Basic
+
+@[expose] public section
 
 /-! Selected column-zero arithmetic pilot for the actual norm26 middle
 Weyl word. Every sparse transition is checked modulo two; this finite
 certificate alone makes no assertion about a group representation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleWeylColumnPilot

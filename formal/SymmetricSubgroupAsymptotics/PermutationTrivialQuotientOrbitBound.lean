@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.PermutationSubrepresentationHead
-import SymmetricSubgroupAsymptotics.RepresentationCoinvariantHead
-import SymmetricSubgroupAsymptotics.OriginalEquivariantQuotientEmbedding
-import Mathlib.RepresentationTheory.Invariants
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationSubrepresentationHead
+public import SymmetricSubgroupAsymptotics.RepresentationCoinvariantHead
+public import SymmetricSubgroupAsymptotics.OriginalEquivariantQuotientEmbedding
+public import Mathlib.RepresentationTheory.Invariants
+
+@[expose] public section
 
 /-! A trivial quotient of an actual permutation subrepresentation is
 bounded by the orbits of any one original acting element. The quotient
 need not embed in the ambient permutation module. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -48,7 +53,7 @@ def permutationInvariantsOrbitEval :
     obtain ⟨a,ha⟩ := h
     rw [← ha]
     have hf := congrFun (f.2 a⁻¹) y
-    simpa only [permutationFunctionRepresentation_apply,inv_inv] using hf)
+    simpa only [permutationFunctionRepresentation_apply,inv_inv] using! hf)
   map_add' f f' := by
     funext x
     refine Quotient.inductionOn x ?_
@@ -122,7 +127,7 @@ theorem permutation_trivial_quotient_finrank_le_orbits
     exact permutationInvariantsOrbitEval_injective (k := k) (G := G) (X := X)
       (show permutationInvariantsOrbitEval (j x) = permutationInvariantsOrbitEval (j y) from h)
   have hd := he.finrank_le_finrank_of_injective hinj
-  simpa only [Module.finrank_pi,Nat.card_eq_fintype_card] using hd
+  simpa only [Module.finrank_pi,Nat.card_eq_fintype_card] using! hd
 
 end SymmetricSubgroupAsymptotics
 end

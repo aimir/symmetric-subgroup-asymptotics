@@ -1,10 +1,15 @@
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Data.Finset.Card
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+@[expose] public section
 
 /-! Four-coordinate frame counting by bounded successive fibres.
 The relation need not be classified or supplied as a permutation group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.FiniteOrthogonalFrameCardinality
@@ -44,6 +49,6 @@ theorem card_subtype_filter {I:Type*} [DecidableEq I] (s:Finset I)
     invFun x:=⟨⟨x.val,(Finset.mem_filter.mp x.property).1⟩,(Finset.mem_filter.mp x.property).2⟩
     left_inv _:=rfl
     right_inv _:=rfl }
-  simpa only [Nat.card_eq_fintype_card,Fintype.card_coe] using Nat.card_congr e
+  simpa only [Nat.card_eq_fintype_card,Fintype.card_coe] using! Nat.card_congr e
 
 end SymmetricSubgroupAsymptotics.FiniteOrthogonalFrameCardinality

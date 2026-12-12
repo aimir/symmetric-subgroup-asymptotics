@@ -6,6 +6,8 @@ head of an actual binary submodule. It checks only its coordinate linear
 functionals and literal generator equations; no group table is built. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics
@@ -83,7 +85,7 @@ theorem head_finrank_le_one
     have hc := hcertificate (headCoordinates rho C W hW (a - b))
       (headCoordinates_compatible rho generators C W hW (a - b)) hz
     have hh : headCoordinates rho C W hW (a - b) = headCoordinates rho C W hW 0 := by
-      simpa only [map_zero] using hc
+      simpa only [map_zero] using! hc
     exact sub_eq_zero.mp (headCoordinates_injective rho C W hW hh)
   have hb := ev.finrank_le_finrank_of_injective hev
   rw [representationHead_finrank_eq_coinvariants] at hb

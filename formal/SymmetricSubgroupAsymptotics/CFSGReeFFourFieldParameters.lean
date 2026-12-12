@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGExceptionalOddFieldPowers
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalOddFieldPowers
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
+
+@[expose] public section
 
 /-! The literal two field powers prescribed by ORIGINAL ReeF4, including
 m=0 for Tits. These arithmetic maps use the common odd-degree Frobenius
 certificate; no fixed-group or quotient lifting claim is made here. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

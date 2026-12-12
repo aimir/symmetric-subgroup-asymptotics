@@ -1,12 +1,17 @@
-import Mathlib.Data.Nat.Log
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! A uniform class-count budget for the logarithmic-square order
 ceiling occurring in the regular/diagonal socle degree form. The finite
 threshold is proved by one dyadic induction, without a numerical menu. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.LogSquareOrderClassNumerics
 
 theorem dyadic_exponent_le (l : ℕ) (hl : 10 ≤ l) :
@@ -22,7 +27,7 @@ theorem dyadic_exponent_le (l : ℕ) (hl : 10 ≤ l) :
 theorem order_cube_le_garonziMaroti (n : ℕ) (hn : 1024 ≤ n) :
     (n^(4*Nat.log 2 n+2))^3 ≤ 5^(n-1) := by
   let l := Nat.log 2 n
-  have hl : 10 ≤ l := Nat.le_log_of_pow_le (by decide : 1 < 2) (by simpa using hn)
+  have hl : 10 ≤ l := Nat.le_log_of_pow_le (by decide : 1 < 2) (by simpa using! hn)
   have hnupper : n ≤ 2^(l+1) :=
     (Nat.lt_pow_succ_log_self (by decide : 1 < 2) n).le
   have hlower : 2^l ≤ n := Nat.pow_log_le_self 2 (by omega)

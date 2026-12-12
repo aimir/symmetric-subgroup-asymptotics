@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGLinearFunctionalFibres
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGLinearFunctionalFibres
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Exact vector count for the literal split odd-dimensional quadratic
 equation. Counting affine functional fibres also covers the zero first
 coordinate; no orthogonal-group order or transitivity formula is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGParabolicQuadricCount
@@ -40,7 +45,7 @@ def zeroFibreEquiv : Fibre (0:I→K) ≃ (I→K) where
     have hp := p.property
     change (∑i:I,(0:K)*p.val.2 i)+p.val.1^2=0 at hp
     have hh : p.val.1^2=0 := by
-      simpa only [zero_mul,Finset.sum_const_zero,zero_add] using hp
+      simpa only [zero_mul,Finset.sum_const_zero,zero_add] using! hp
     have hz : p.val.1=0 := eq_zero_of_pow_eq_zero hh
     exact Subtype.ext (Prod.ext hz.symm rfl)
   right_inv _ := rfl
@@ -64,7 +69,7 @@ theorem fibre_card [Finite K] (x:I→K) : Nat.card (Fibre x)=Nat.card K^Fintype.
   letI : Fintype K := Fintype.ofFinite K
   by_cases hx:x=0
   · subst x
-    simpa only [Nat.card_fun,Nat.card_eq_fintype_card (α:=I)] using
+    simpa only [Nat.card_fun,Nat.card_eq_fintype_card (α:=I)] using!
       Nat.card_congr (zeroFibreEquiv (K:=K) (I:=I))
   · have hI : 0<Fintype.card I := by
       by_contra hn

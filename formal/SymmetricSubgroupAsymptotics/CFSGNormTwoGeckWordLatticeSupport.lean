@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylLatticeLinear
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylDegreeTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylLatticeLinear
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylDegreeTransport
+
+@[expose] public section
 
 /-! Actual matrix support of a full original Weyl word is its literal
 integral lattice action. This assertion does not infer degrees from

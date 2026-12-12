@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveCommonCentralizer
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySylowNormalizerSolvable
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveCommonCentralizer
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySylowNormalizerSolvable
+
+@[expose] public section
 
 /-! The literal derived-positive group has centre of order two. Only the
 three proved positive/derived probes are used, with no claim that they
 generate the group. The original Tits Sylow result transports through the
 already checked injective full-centre quotient map on this SAME subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveCentre
@@ -22,7 +27,7 @@ private instance fixedFinite : Finite (originalModelFixed 0) :=
 private def positiveProbe (i : Fin 4) : derivedPositive 0 :=
   ⟨derivedProbe 0 i,derivedProbe_mem_positive 0 i⟩
 
-private theorem center_commute_probe (z : Subgroup.center (derivedPositive 0)) (i : Fin 4) :
+theorem center_commute_probe (z : Subgroup.center (derivedPositive 0)) (i : Fin 4) :
     Commute z.val.val.val (probes 0 i) := by
   have hh := congrArg (fun a : derivedPositive 0 => a.val.val)
     (Subgroup.mem_center_iff.mp z.property (positiveProbe i))

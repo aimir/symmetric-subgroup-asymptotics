@@ -35,7 +35,7 @@ theorem invariants_eq_bot_of_card_three
       intro hzero
       apply x.2
       have hz := congrArg (rho g⁻¹) hzero
-      simpa only [rho.inv_self_apply, map_zero] using hz⟩
+      simpa only [rho.inv_self_apply, map_zero] using! hz⟩
     one_smul := by
       intro x
       apply Subtype.ext

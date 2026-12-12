@@ -43,7 +43,7 @@ theorem mem_of_delta_and_base {R : Type} [Group R] (p : R →* Equiv.Perm (Fin 2
   have hdelta1 : (inl (delta 1) : Model p) ∈ D := by
     rw [← delta_action p g hg, inl_aut]
     exact D.mul_mem (D.mul_mem (hbase g) hdelta)
-      (by simpa only [map_inv] using D.inv_mem (hbase g))
+      (by simpa only [map_inv] using! D.inv_mem (hbase g))
   have hleft (w : Multiplicative Vector) : (inl w : Model p) ∈ D := by
     rw [← translation_decomposition w, map_mul, map_pow, map_pow]
     exact D.mul_mem (D.pow_mem hdelta _) (D.pow_mem hdelta1 _)

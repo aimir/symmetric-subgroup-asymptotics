@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckQuadratic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckQuadratic
+
+@[expose] public section
 
 /-! Actual cubic and quadratic-coefficient annihilation for norm-two Geck
 roots. These are matrix identities on the specified representation, prior

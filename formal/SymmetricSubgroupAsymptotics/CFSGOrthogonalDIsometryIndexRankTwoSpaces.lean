@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexCrossingSpaces
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2Orbit
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexCrossingSpaces
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2Orbit
+
+@[expose] public section
 
 /-! The two actual D2 plane directions are the literal positive and
 one-pair-crossed spaces used in the general-rank induction. The original
 elementary word, not a larger isometry, performs the normalization. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexRankTwoSpaces

@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryBooleanFourLargeQuadraticSet
 support. Actual downward-leading operators therefore supply the smaller
 shears even when the original top lifts have triangular errors. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryBooleanFourPolynomialCoordinates
 open BinaryElementaryPairMonomialWidth

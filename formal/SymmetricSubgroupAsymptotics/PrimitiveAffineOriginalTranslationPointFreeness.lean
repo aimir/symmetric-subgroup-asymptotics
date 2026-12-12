@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineImprimitiveBlockTransfer
 This binds the regular-translation lemma to the actual wreath embedding,
 before any local point relabelling or normal quotient is selected. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryFrameEstimates
-import SymmetricSubgroupAsymptotics.QuadraticIncidence
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryFrameEstimates
+public import SymmetricSubgroupAsymptotics.QuadraticIncidence
+
+@[expose] public section
 
 /-!
 # Retained quadratic incidences for actual subspaces

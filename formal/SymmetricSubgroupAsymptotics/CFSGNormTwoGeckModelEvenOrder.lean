@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckImageWeylWitness
-import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckImageWeylWitness
+public import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+
+@[expose] public section
 
 /-! Simplicity of the ORIGINAL projective Serre model identifies it with
 its nontrivial actual image modulo centre. No Lie injectivity or named

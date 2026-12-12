@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.SemisimpleOuterFibre
-import SymmetricSubgroupAsymptotics.Non2PreE7NoPairNoC3EarlierComparators
-import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailSource
-import SymmetricSubgroupAsymptotics.TrivialQuotientComparator
+module
+
+public import SymmetricSubgroupAsymptotics.SemisimpleOuterFibre
+public import SymmetricSubgroupAsymptotics.Non2PreE7NoPairNoC3EarlierComparators
+public import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailSource
+public import SymmetricSubgroupAsymptotics.TrivialQuotientComparator
+
+@[expose] public section
 
 /-!
 # Comparator certificates from a semisimple normal layer
@@ -14,6 +18,7 @@ same literal `E`, quotient, normal axes, and source subgroup are retained.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -82,6 +87,8 @@ theorem broad_axis_envelope (b : ℕ)
         (Nat.card (GroupEpimorphism J (U ⧸ M.1)) : ℝ))
       (fun M _ => Nat.cast_nonneg _) (Finset.mem_univ N)
   have houter := D.chart.outerSum_le (J := J)
+  rw [show Fintype.ofFinite (Subgroup U) =
+      (inferInstance : Fintype (Subgroup U)) from Subsingleton.elim _ _] at houter
   have hfactor := D.outer_bound b J
   have hweight : 0 ≤ completeQuotientWeight
       (R := U ⧸ D.E) J := completeQuotientWeight_nonneg J
@@ -94,7 +101,7 @@ theorem broad_axis_envelope (b : ℕ)
     _ ≤ completeQuotientWeight (R := U ⧸ D.E) J *
           D.chart.outerFactor (Real.logb 2 (Nat.card J)) := by
       simpa only [U, completeQuotientWeight, completeQuotientCount,
-        Nat.cast_sum] using houter
+        Nat.cast_sum] using! houter
     _ ≤ completeQuotientWeight (R := U ⧸ D.E) J *
           (D.coefficient b * (2 : ℝ) ^ (D.eta * b)) :=
       mul_le_mul_of_nonneg_left hfactor hweight
@@ -123,7 +130,7 @@ noncomputable def certificate :
   tail_nonneg := fun _ _ => le_rfl
   broad_axis_envelope := by
     intro b N J
-    simpa only [zero_mul, add_zero] using D.broad_axis_envelope b N J
+    simpa only [zero_mul, add_zero] using! D.broad_axis_envelope b N J
 
 end PreE7SemisimpleOuterSourceData
 
@@ -204,6 +211,8 @@ noncomputable def certificate :
           (Nat.card (GroupEpimorphism J (U ⧸ M.1)) : ℝ))
         (fun M _ => Nat.cast_nonneg _) (Finset.mem_univ N)
     have houter := D.chart.outerSum_le (J := J)
+    rw [show Fintype.ofFinite (Subgroup U) =
+        (inferInstance : Fintype (Subgroup U)) from Subsingleton.elim _ _] at houter
     have hcombined := D.combined_bound b J
     calc
       fusionSurvivingEpiCount U
@@ -214,7 +223,7 @@ noncomputable def certificate :
       _ ≤ completeQuotientWeight (R := U ⧸ D.E) J *
             D.chart.outerFactor (Real.logb 2 (Nat.card J)) := by
         simpa only [U, completeQuotientWeight, completeQuotientCount,
-          Nat.cast_sum] using houter
+          Nat.cast_sum] using! houter
       _ ≤ D.coefficient b * (2 : ℝ) ^ (D.eta * b) := hcombined
       _ = (D.coefficient b * (2 : ℝ) ^ (D.eta * b)) * 1 +
           0 * (2 : ℝ) ^ (D.theta * b) := by ring

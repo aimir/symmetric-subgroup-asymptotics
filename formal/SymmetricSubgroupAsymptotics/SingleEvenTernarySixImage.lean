@@ -1,5 +1,6 @@
 import SymmetricSubgroupAsymptotics.TwoAxisSixActualUpper
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SingleEvenTernarySixImage
 open SemidirectProduct
@@ -33,9 +34,9 @@ theorem range_le : action.range≤SixPointTernaryAxesNormalGenerators.literalAct
   exact ⟨embed g,rfl⟩
 
 theorem subgroup_card (P : Subgroup (Equiv.Perm (Fin 6))) (hle : P≤action.range) : Nat.card P∣18 := by
-  simpa only [range_card] using Subgroup.card_dvd_of_le hle
+  simpa only [range_card] using! Subgroup.card_dvd_of_le hle
 
-theorem isSolvable (P : Subgroup (Equiv.Perm (Fin 6))) (hle : P≤action.range) : IsSolvable P := by
+theorem isSolvable (P : Subgroup (Equiv.Perm (Fin 6))) (hle : P≤action.range) : Group.IsSolvable P := by
   let beta := TwoAxisSixActualUpper.projection P (hle.trans range_le)
   have hodd : IsPGroup 3 beta.ker := TwoAxisSixActualUpper.kernel_isPGroup P (hle.trans range_le)
   letI : Group.IsNilpotent beta.ker := hodd.isNilpotent

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryDisplacementCentralCut
-import SymmetricSubgroupAsymptotics.BinaryCentralCutNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryDisplacementCentralCut
+public import SymmetricSubgroupAsymptotics.BinaryCentralCutNumerics
+
+@[expose] public section
 
 /-! The ordinary evaluation separator gives a strict actual central-cut
 cost for every small original binary permutation section of power degree
 at least sixteen. There is no exceptional finite action list. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

@@ -8,6 +8,7 @@ These identities apply to invariant subspaces without choosing complements
 inside an original group extension. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryFourBlockAugmentation
@@ -54,8 +55,8 @@ theorem envelope_projector_mem
   have ht : envelopeTrace x ∈ E :=
     E.add_mem (E.add_mem hx (hc x hx)) (hc _ (hc x hx))
   constructor
-  · simpa only [envelopeTrace_eq] using ht
-  · simpa only [envelopeTrace_complement] using E.sub_mem hx ht
+  · simpa only [envelopeTrace_eq] using! ht
+  · simpa only [envelopeTrace_complement] using! E.sub_mem hx ht
 
 /-- The first component retains the exact canonical odd action on the
 middle trivial pair, together with the additional sign-type top slot. -/

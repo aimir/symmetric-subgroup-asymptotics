@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeLinearEdges
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeLinearEdges
+
+@[expose] public section
 
 /-! Integral signed cube edge operators extracted from the actual outer
 conjugations. Every zero-bit edge has coefficient ±1 over the original
@@ -34,7 +38,7 @@ theorem outerLinear_cube (K : Type) [Field K] (a : Cube) (j : Fin 3) (t : K) :
       ((edgeSign a j : K)*t) • cubeCoefficient K (Function.update a j 1) := by
   by_cases h0 : a j = 0
   · have h := (Classical.choose_spec (zero_bit_linear_sign a j h0)).2 K t
-    simpa only [edgeSign, dif_pos h0] using h
+    simpa only [edgeSign, dif_pos h0] using! h
   · have hval : (a j).val ≠ 0 := fun h => h0 (Fin.ext h)
     have h1 : a j = 1 := by
       apply Fin.ext

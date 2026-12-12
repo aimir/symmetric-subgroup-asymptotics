@@ -9,6 +9,7 @@ star ring is an actual norm when a trace-one element exists. Odd powers
 and the checked nilpotent norm lift give the construction. No norm
 surjectivity or classification theorem is a hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -28,12 +29,12 @@ theorem exists_norm_of_odd_power_order (u : R) (hu : u+star u=1)
     change ((s^m)⁻¹)^(2^k)=1
     rw [inv_pow, ←pow_mul, Nat.mul_comm m (2^k), horder, inv_one]
   have hUv : (U:R)^(2^k)=1 := by
-    simpa only [Units.val_pow_eq_pow_val, Units.val_one] using
+    simpa only [Units.val_pow_eq_pow_val, Units.val_one] using!
       congrArg (fun a : Rˣ => (a:R)) hU
   have hUs : star (U:R)=(U:R) := by
     have hsu : star s=s := Units.ext hs
     have he : star U=U := by simp only [U, star_inv, star_pow, hsu]
-    simpa only [Units.coe_star] using congrArg (fun a : Rˣ => (a:R)) he
+    simpa only [Units.coe_star] using! congrArg (fun a : Rˣ => (a:R)) he
   let z : R := (U:R)-1
   have hzs : star z=z := by simp only [z, star_sub, hUs, star_one]
   have hzn : z^(2^k)=0 := by
@@ -55,7 +56,7 @@ theorem exists_norm_of_odd_power_order (u : R) (hu : u+star u=1)
     _ = (a*a)*(T*star T) := by rw [star_mul, ha]; ring
     _ = (a*a)*(U:R) := congrArg (fun x:R => (a*a)*x) hT'
     _ = (s:R) := by
-      simpa only [a, Units.val_mul, Units.val_pow_eq_pow_val] using
+      simpa only [a, Units.val_mul, Units.val_pow_eq_pow_val] using!
         congrArg (fun a:Rˣ => (a:R)) hmul
 
 theorem exists_unit_norm [Finite R] (u : R) (hu : u+star u=1)

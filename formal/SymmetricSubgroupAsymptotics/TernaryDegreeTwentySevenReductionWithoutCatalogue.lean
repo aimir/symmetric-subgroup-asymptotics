@@ -10,6 +10,7 @@ ternary relative rank two.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -43,18 +44,18 @@ theorem highDegreeTwentySeven_minimalBlock_data_without_catalogue
   let d := Module.finrank (ZMod 3) (primeRelativeCharacters 3 N)
   let T := originalNormalRange D.topMap N
   let t := Module.finrank (ZMod 3) (primeRelativeCharacters 3 T)
-  have hr : 2 ≤ r := by simpa only [r] using D.degrees_ge_two.1
-  have hs : 2 ≤ s := by simpa only [s] using D.degrees_ge_two.2
+  have hr : 2 ≤ r := by simpa only [r] using! D.degrees_ge_two.1
+  have hs : 2 ≤ s := by simpa only [s] using! D.degrees_ge_two.2
   have hrs : r * s = 27 := by
     have hproduct : r * s = Nat.card Ω := by
-      simpa only [r, s] using D.degree_product
+      simpa only [r, s] using! D.degree_product
     exact hproduct.trans hDegree
   have hrdiv : r ∣ 27 := ⟨s, hrs.symm⟩
   have hrle : r ≤ 27 := Nat.le_of_dvd (by decide) hrdiv
   have hrCases : r = 3 ∨ r = 9 := by
     interval_cases r <;> norm_num at hrs ⊢ <;> omega
   letI : Nontrivial D.Fibre :=
-    Finite.one_lt_card_iff_nontrivial.mp (by simpa only [r] using hr)
+    Finite.one_lt_card_iff_nontrivial.mp (by change 1 < r; omega)
   letI : Finite D.Component :=
     Finite.of_surjective
       (originalBlockFibreAction D.map D.map_equivariant D.base).rangeRestrict
@@ -62,15 +63,15 @@ theorem highDegreeTwentySeven_minimalBlock_data_without_catalogue
   letI : MulAction.IsPreprimitive D.Component D.Fibre := D.component_preprimitive
   obtain ⟨c, hc⟩ := hChief D.Component D.Fibre
   let v := actualChiefSeriesTernaryWeight c
-  have hv : v ≤ r / 3 := by simpa only [v, r] using hc
+  have hv : v ≤ r / 3 := by simpa only [v, r] using! hc
   have hd : d ≤ v * ternaryIndexWidth s + t := by
-    simpa only [d, v, s, t, T] using D.head_bound_nat N c
+    simpa only [d, v, s, t, T] using! D.head_bound_nat N c
   letI : MulAction.IsPretransitive D.Top D.Points := D.top_pretransitive
   letI : FaithfulSMul D.Top D.Points := D.top_faithful
   letI : Finite D.Top := D.top_finite
   letI : Nonempty D.Points := ⟨D.base⟩
   have ht : t ≤ ternaryStabilityBound s := by
-    simpa only [t, s, T] using
+    simpa only [t, s, T] using!
       (transitiveTernaryHead_stability_without_catalogue_of_ne_ten
         hChief hgen hindex published8 h18 (by
           change s≠10
@@ -80,29 +81,29 @@ theorem highDegreeTwentySeven_minimalBlock_data_without_catalogue
   have hdle : d ≤ 5 := by
     have h := transitiveTernaryHead_stability_without_catalogue_of_ne_ten
       hChief hgen hindex published8 h18 (A := A) (X := Ω) (by omega) N
-    simpa only [d, hDegree, ternaryStabilityBound] using h
+    simpa only [d, hDegree, ternaryStabilityBound] using! h
   have hHigh' : 81 < 20 * d := by
-    simpa only [hDegree, d] using hHigh
+    simpa only [hDegree, d] using! hHigh
   have hdExact : d = 5 := by omega
   rcases hrCases with hr3 | hr9
-  · have hrs' : 3 * s = 27 := by simpa only [hr3] using hrs
+  · have hrs' : 3 * s = 27 := by simpa only [hr3] using! hrs
     have hs9 : s = 9 := by omega
-    have hv1 : v ≤ 1 := by simpa only [hr3] using hv
+    have hv1 : v ≤ 1 := by simpa only [hr3] using! hv
     have ht2 : t ≤ 2 := by
-      simpa only [hs9, ternaryStabilityBound_nine] using ht
+      simpa only [hs9, ternaryStabilityBound_nine] using! ht
     have hd' : d ≤ 3 * v + t := by
-      simpa only [hs9, ternaryIndexWidth_nine, Nat.mul_comm] using hd
+      simpa only [hs9, ternaryIndexWidth_nine, Nat.mul_comm] using! hd
     have htExact : t = 2 := by omega
-    exact ⟨by simpa only [r] using hr3,
-      by simpa only [s] using hs9,
-      by simpa only [t, T] using htExact⟩
-  · have hrs' : 9 * s = 27 := by simpa only [hr9] using hrs
+    exact ⟨by simpa only [r] using! hr3,
+      by simpa only [s] using! hs9,
+      by simpa only [t, T] using! htExact⟩
+  · have hrs' : 9 * s = 27 := by simpa only [hr9] using! hrs
     have hs3 : s = 3 := by omega
-    have hv3 : v ≤ 3 := by simpa only [hr9] using hv
+    have hv3 : v ≤ 3 := by simpa only [hr9] using! hv
     have ht1 : t ≤ 1 := by
-      simpa only [hs3, ternaryStabilityBound_three] using ht
+      simpa only [hs3, ternaryStabilityBound_three] using! ht
     have hd' : d ≤ v + t := by
-      simpa only [hs3, ternaryIndexWidth_three, mul_one] using hd
+      simpa only [hs3, ternaryIndexWidth_three, mul_one] using! hd
     omega
 
 include D in
@@ -132,7 +133,7 @@ theorem highDegreeTwentySeven_isPGroup_without_catalogue
   have hTopGroup : IsPGroup 3 D.Top :=
     SymmetricSubgroupAsymptotics.degreeNine_rankTwo_isPGroup_without_catalogue
       hChief hgen hindex published8 h18 T hPoints (by
-      simpa only [T] using hTop)
+      simpa only [T] using! hTop)
   apply D.degreeTwentySeven_high_isPGroup N hDegree hFibre hTopGroup
   · omega
   · exact hHigh

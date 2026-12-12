@@ -6,6 +6,7 @@ import Mathlib.Logic.Equiv.Sum
 are retained, and each remaining fibre uses the nonsplit central/active
 restriction bound. The sum over different top maps is not discarded. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.ScalarFourCentralTopCoordinates
@@ -97,5 +98,5 @@ theorem fixed_top_card_le (theta : J →* T) (htheta : Function.Surjective theta
       rw [Nat.card_of_isEmpty]
       exact Nat.zero_le _
   have h := card_le_fibres eval _ hfibre
-  simpa only [Nat.card_fun] using h
+  simpa only [Nat.card_fun] using! h
 end SymmetricSubgroupAsymptotics.ScalarFourCentralTopCoordinates

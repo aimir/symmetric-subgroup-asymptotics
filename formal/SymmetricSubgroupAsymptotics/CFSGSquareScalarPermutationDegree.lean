@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldSignedSquares
-import SymmetricSubgroupAsymptotics.CFSGEqualClassPermutationDegree
-import SymmetricSubgroupAsymptotics.CFSGUniformCosetSum
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Algebra.Group.TypeTags.Finite
-import Mathlib.Data.Fintype.Units
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldSignedSquares
+public import SymmetricSubgroupAsymptotics.CFSGEqualClassPermutationDegree
+public import SymmetricSubgroupAsymptotics.CFSGUniformCosetSum
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Algebra.Group.TypeTags.Finite
+public import Mathlib.Data.Fintype.Units
+
+@[expose] public section
 
 /-! Burnside's weighted average for the two square-scalar classes of a
 finite field. The fixed counts belong to the original additive action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -36,7 +41,7 @@ private theorem degree_le_coset_index_mul {P A X : Type*}
     have hh := Finset.sum_lt_sum_of_nonempty (Finset.univ_nonempty :
         (Finset.univ : Finset (A ⧸ H)).Nonempty) (fun q _ => hfix q.out)
     simpa only [S,Finset.sum_const,Finset.card_univ,smul_eq_mul,
-      ←Nat.card_eq_fintype_card] using hh
+      ←Nat.card_eq_fintype_card] using! hh
   have hcos : (∑ a : A,f a)=Fintype.card H*S :=
     CFSGUniformCosetSum.sum_eq_card_subgroup_mul_sum_quotient H f hinv
   have hcard : H.index*Fintype.card H=Fintype.card P-1 := by
@@ -69,7 +74,7 @@ theorem card_le_twice_of_square_fixedBy
     obtain ⟨c,hc⟩ := h.property
     have hc' : c^2=(h : Fˣ) := hc
     rw [←hc']
-    simpa only [f,Units.val_mul,Units.val_pow_eq_pow_val,Nat.card_eq_fintype_card] using hsquare a c
+    simpa only [f,Units.val_mul,Units.val_pow_eq_pow_val,Nat.card_eq_fintype_card] using! hsquare a c
   have hk : H.index≤2 := by
     change (powMonoidHom 2 : Fˣ→*Fˣ).range.index≤2
     rw [IsCyclic.index_powMonoidHom_range]
@@ -146,7 +151,7 @@ theorem field_card_le_of_root_movement {K G X : Type*}
           exact congrArg (fun z:K=>root (Multiplicative.ofAdd z)) ht
         rw [heq,fixedBy_inv]
         exact he.symm
-    simpa only [MulAction.fixedBy,MulAction.compHom_smul_def] using hf
+    simpa only [MulAction.fixedBy,MulAction.compHom_smul_def] using! hf
   · obtain ⟨x,hx⟩ := hmove
     exact ⟨Multiplicative.ofAdd 1,x,hx⟩
 

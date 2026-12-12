@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.CFSGOrthogonalBCharTwoGoodSylowReduction
 characteristic uses the literal quadratic roots and actual opposition;
 characteristic two uses the already-proved original B/C equivalence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
@@ -31,7 +34,7 @@ theorem typeB_goodSylowPrime (r : ℕ) (hr : 3≤r) (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.B r q)] :
     GoodSylowPrime (CFSG.Models.B r q) q.prime := by
   by_cases hq : q.prime=2
-  · simpa only [hq] using typeB_charTwo_goodSylowPrime r hr q hq
+  · simpa only [hq] using! typeB_charTwo_goodSylowPrime r hr q hq
   · have h2 : (2:q.Field)≠0 := by
       intro he
       have hd : q.prime ∣ 2 := (CharP.cast_eq_zero_iff q.Field q.prime 2).mp he

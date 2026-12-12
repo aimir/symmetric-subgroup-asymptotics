@@ -7,6 +7,8 @@ flip kernel and original point submodule. No split lifts or independent
 choices of their two pair layers are introduced. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 local instance wideHeadJointDimensionPrimeTwo : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourInversionPeeling
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedSubgroupPeeling
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourInversionPeeling
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedSubgroupPeeling
+
+@[expose] public section
 
 /-! Exact q^12 cardinality of the actual original exceptional-fixed
 positive subgroup, obtained from eight genuine opposed peels. This
 concerns the full fixed group, including m=0, and does not identify the
 Tits derived subgroup or its Sylow subgroup with the full fixed group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveCardinality

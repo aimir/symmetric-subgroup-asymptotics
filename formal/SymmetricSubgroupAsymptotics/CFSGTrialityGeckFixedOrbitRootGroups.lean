@@ -1,10 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOrbitZeroFunctionalGroup
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedShortComplementFactor
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortCentralizerCardinality
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionParameterRanges
-import SymmetricSubgroupAsymptotics.CFSGTrialityFixedField
-import SymmetricSubgroupAsymptotics.CFSGCentralTwistedCommutatorLift
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOuterParameterChart
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOrbitZeroFunctionalGroup
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedShortComplementFactor
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortCentralizerCardinality
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionParameterRanges
+public import SymmetricSubgroupAsymptotics.CFSGTrialityFixedField
+public import SymmetricSubgroupAsymptotics.CFSGCentralTwistedCommutatorLift
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOuterParameterChart
+
+@[expose] public section
 
 /-! Exact parameters of the two actual fixed positive orbit root groups.
 The outer orbit retains the cubic extension, whereas the middle root
@@ -31,7 +35,7 @@ theorem canonical_middle_injective (K : Type) [Field K] [Finite K] :
   apply (longParameter_bijective K 0).1
   apply Subtype.ext
   simpa only [longParameter,longSection,longTransport,Matrix.cons_val_zero,
-    one_mul,inv_one,mul_one] using he
+    one_mul,inv_one,mul_one] using! he
 
 def fixedOrbitRootGroup (q : CFSG.PrimePower) (a : Bool) :
     Subgroup (Matrix GeckIndex GeckIndex (q.Extension 3))ˣ :=

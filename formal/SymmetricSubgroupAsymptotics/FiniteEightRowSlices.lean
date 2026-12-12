@@ -4,6 +4,9 @@ import Lean.Elab.Tactic.Omega
 /-! Reassemble separately checked blocks of at most eight finite rows.
 The dispatcher has no access to the contents of any row. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 namespace SymmetricSubgroupAsymptotics.FiniteEightRowSlices
 
 theorem apply {n : ℕ} (P : Fin n → Prop)
@@ -19,6 +22,6 @@ theorem apply {n : ℕ} (P : Fin n → Prop)
     apply Fin.ext
     dsimp only [q, r]
     omega
-  simpa only [he] using h q r hr
+  simpa only [he] using! h q r hr
 
 end SymmetricSubgroupAsymptotics.FiniteEightRowSlices

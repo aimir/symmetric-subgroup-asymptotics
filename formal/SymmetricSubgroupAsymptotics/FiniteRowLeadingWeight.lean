@@ -7,6 +7,7 @@ import Mathlib.Data.Finset.Lattice.Fold
 module generators. Zero has weight zero, so cancellation may delete a
 generator without requiring the new vector to remain nonzero. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.FiniteRowLeadingWeight
@@ -61,7 +62,7 @@ theorem weight_le_of_zero_above (f : Fin n → V) (a : Fin n)
   have hba : b<a := by
     rcases lt_trichotomy b a with h|h|h
     · exact h
-    · exact False.elim (hbn (by simpa only [h] using ha))
+    · exact False.elim (hbn (by simpa only [h] using! ha))
     · exact False.elim (hbn (habove b h))
   exact Nat.succ_le_of_lt hba
 

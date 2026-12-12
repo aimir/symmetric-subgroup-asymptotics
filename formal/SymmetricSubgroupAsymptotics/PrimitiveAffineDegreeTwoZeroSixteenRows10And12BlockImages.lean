@@ -5,6 +5,7 @@ Squares and commutators of the retained lifts generate their full
 translation kernels. Only the resulting words on sixteen points are checked. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

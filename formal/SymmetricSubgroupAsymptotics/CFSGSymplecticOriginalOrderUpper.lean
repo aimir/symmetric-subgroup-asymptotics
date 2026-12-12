@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveRealization
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveRealization
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
+
+@[expose] public section
 
 /-! A generic matrix-unit subgroup central quotient is no larger than
 its full matrix space. The actual original type-C model is then bounded
 through its proved elementary projective realization, without a full
 symplectic-group identification or group order formula. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.MatrixUnitSubgroupOrderUpper
@@ -43,6 +48,6 @@ theorem typeC_order_le_matrix_power (r : ℕ) (hr : 2 ≤ r) (q : CFSG.PrimePowe
   have hI : Nat.card (Index (s+2))=2*(s+2) := by
     simp only [Index,Nat.card_sum,Nat.card_fin,two_mul]
   simpa only [hI,q.card_field,
-    show 2*(s+2)*(2*(s+2))=4*(s+2)^2 by ring] using hc
+    show 2*(s+2)*(2*(s+2))=4*(s+2)^2 by ring] using! hc
 
 end SymmetricSubgroupAsymptotics.CFSGReduction

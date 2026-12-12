@@ -7,6 +7,7 @@ Both source capacities are DERIVED from its same diagonal tuple. The only
 quarter-rank condition is the indispensable local Case-I/nonexcess condition;
 no assertion of quarter rank for arbitrary physical factors is made. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualCaseIColumnBridge
@@ -50,7 +51,7 @@ include hsurj in
 theorem rankAt_le_order (m : ℕ) (hm : m<t) :
     rankAt F H m ≤ Nat.clog 2 (layerOrder F H m) := by
   letI : (diagonal F H ⟨m,hm⟩).Normal := diagonalNormal F H hsurj ⟨m,hm⟩
-  simpa only [rankAt,layerOrder,dif_pos hm] using
+  simpa only [rankAt,layerOrder,dif_pos hm] using!
     ActualNormalGeneratorDensity.normalGen_le_clog_card (diagonal F H ⟨m,hm⟩)
 
 include hsurj in

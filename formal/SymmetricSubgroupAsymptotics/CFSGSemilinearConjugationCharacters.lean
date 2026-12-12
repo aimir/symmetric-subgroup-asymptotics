@@ -1,11 +1,16 @@
-import Mathlib.Algebra.Group.Equiv.Basic
-import Mathlib.Algebra.Group.End
-import Mathlib.Algebra.Ring.Hom.Defs
+module
+
+public import Mathlib.Algebra.Group.Equiv.Basic
+public import Mathlib.Algebra.Group.End
+public import Mathlib.Algebra.Ring.Hom.Defs
+
+@[expose] public section
 
 /-! A scalar character of a conjugation action is transported by the
 field map on any nonzero first-layer coordinate. This does not require
 that the whole coordinate object be a one-dimensional root group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGSemilinearConjugationCharacters
 
@@ -27,6 +32,6 @@ theorem character_eq_of_semilinear_conjugation {G C K : Type*} [Group G] [Semiri
       _=F d*i (A x)*(F d)⁻¹ := by rw [←hF]
       _=i (R' (A x)) := (hR' (A x)).symm
   have hh := congrArg p he
-  simpa only [hA,hpR,hpR',hx,mul_one,map_one] using hh.symm
+  simpa only [hA,hpR,hpR',hx,mul_one,map_one] using! hh.symm
 
 end SymmetricSubgroupAsymptotics.CFSGSemilinearConjugationCharacters

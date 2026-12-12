@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalLeadingHom
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSimpleLeadingImages
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalLeadingHom
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSimpleLeadingImages
+
+@[expose] public section
 
 /-! In the ORIGINAL positive group, a positive root piece has nonzero
 abelianized image exactly when its lattice root is simple. Its full

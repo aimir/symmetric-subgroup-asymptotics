@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualQuotientTableauMenus
 They increase in each ORIGINAL factor, so all normalization changes across
 the recursive peel occupy one finite monotone-chain menu, independent of r. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualPeelNormalChains

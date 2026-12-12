@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.NormalGeneratorTypeSharing
-import SymmetricSubgroupAsymptotics.PrimeFrattiniGenerators
-import Mathlib.GroupTheory.PGroup
+module
+
+public import SymmetricSubgroupAsymptotics.NormalGeneratorTypeSharing
+public import SymmetricSubgroupAsymptotics.PrimeFrattiniGenerators
+public import Mathlib.GroupTheory.PGroup
+
+@[expose] public section
 
 /-!
 # Prime-primary socle types share normal-generator slots
@@ -18,6 +22,7 @@ quotient either all of `M` or trivial.  The latter alternative would embed
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -77,7 +82,9 @@ private theorem finset_sup_isPGroup_of_normal
     (hS : ∀ M ∈ S, M.Normal ∧ IsPGroup p M) :
     IsPGroup p ((S.sup (fun M : Subgroup G => M) : Subgroup G)) := by
   induction S using Finset.induction_on with
-  | empty => simpa using (IsPGroup.of_bot (p := p) (G := G))
+  | empty =>
+      rw [Finset.sup_empty]
+      exact IsPGroup.of_bot
   | @insert M S hMS ih =>
       have hM := hS M (Finset.mem_insert_self M S)
       letI : M.Normal := hM.1

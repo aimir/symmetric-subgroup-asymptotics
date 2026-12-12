@@ -8,6 +8,8 @@ case has actual order dividing 930; the nonsoluble case uses its actual
 self-centralizing simple normal subgroup. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical IsMulCommutative
 
@@ -19,7 +21,7 @@ variable {G V : Type} [Group G] [Finite G] [AddCommGroup V]
 
 theorem soluble_card_dvd_nineHundredThirty
     (hrho : Representation.IsIrreducible rho) (hf : Function.Injective rho)
-    (hd : Module.finrank (ZMod 2) V = 5) [IsSolvable G] : Nat.card G ∣ 930 := by
+    (hd : Module.finrank (ZMod 2) V = 5) [Group.IsSolvable G] : Nat.card G ∣ 930 := by
   by_cases hG : Subsingleton G
   · have hc : Nat.card G = 1 := Nat.card_eq_one_iff_unique.mpr ⟨hG, ⟨1⟩⟩
     rw [hc]
@@ -30,7 +32,7 @@ theorem soluble_card_dvd_nineHundredThirty
   have hzero : ⁅N, N⁆ = ⊥ := by
     by_contra hh
     have he := hN.2.2 ⁅N, N⁆ inferInstance hh (Subgroup.commutator_le_self N)
-    have hlt : ⁅N, N⁆ < N := IsSolvable.commutator_lt_of_ne_bot hN.2.1
+    have hlt : ⁅N, N⁆ < N := Group.IsSolvable.commutator_lt_of_ne_bot hN.2.1
     exact hlt.ne he
   letI : IsMulCommutative N := ⟨⟨fun x y => by
     apply Subtype.ext
@@ -44,8 +46,8 @@ theorem chief_abelianLength_le_four
     (hrho : Representation.IsIrreducible rho) (hf : Function.Injective rho)
     (hd : Module.finrank (ZMod 2) V = 5) (c : ActualChiefSeries G) :
     actualChiefSeriesAbelianLength c ≤ 4 := by
-  by_cases hs : IsSolvable G
-  · letI : IsSolvable G := hs
+  by_cases hs : Group.IsSolvable G
+  · letI : Group.IsSolvable G := hs
     have horder := soluble_card_dvd_nineHundredThirty rho hrho hf hd
     have hsmall := CFSGChiefPrimeFactorBudget.cardFactors_mono
       (by decide : 930 ≠ 0) horder

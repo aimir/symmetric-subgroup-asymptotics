@@ -20,6 +20,7 @@ pointed-marker embedding is neither imported nor assumed.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

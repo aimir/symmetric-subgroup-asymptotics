@@ -1,10 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixPowerHom
-import Mathlib.GroupTheory.NoncommPiCoprod
-import Mathlib.Algebra.BigOperators.Pi
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixPowerHom
+public import Mathlib.GroupTheory.NoncommPiCoprod
+public import Mathlib.Algebra.BigOperators.Pi
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! A commuting family of actual rank-one tori realizes the literal
 Cartan power map on the same root parameters. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGProductTorusAction
@@ -53,6 +59,6 @@ theorem product_action (A : Matrix I I ℤ) (root : I → Multiplicative K →* 
     change MonoidHom.noncommPiCoprod torus hc (Pi.mulSingle j t) * _ *
       (MonoidHom.noncommPiCoprod torus hc (Pi.mulSingle j t))⁻¹ = _
     rw [MonoidHom.noncommPiCoprod_mulSingle, powerHom_mulSingle]
-    simpa only [Units.val_zpow_eq_zpow_val] using hact j t i a
+    simpa only [Units.val_zpow_eq_zpow_val] using! hact j t i a
 
 end SymmetricSubgroupAsymptotics.CFSGProductTorusAction

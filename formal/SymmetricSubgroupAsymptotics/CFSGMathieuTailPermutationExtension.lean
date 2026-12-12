@@ -10,6 +10,9 @@ of any pinned presentation model. Only the two original generators are
 checked at each target degree; every certificate word then follows by
 homomorphism naturality. No new seed point tables or capacity occur. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTailPermutationExtension
 

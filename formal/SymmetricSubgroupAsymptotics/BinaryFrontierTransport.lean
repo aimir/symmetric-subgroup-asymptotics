@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.OrdinaryFrontierClosure
+module
+
+public import SymmetricSubgroupAsymptotics.OrdinaryFrontierClosure
+
+@[expose] public section
 
 /-!
 # Transport of a native binary recurrence to the final ambient frontier
@@ -12,6 +16,7 @@ proved in `OddMarkerCoefficientBounds` preserve exponential decay.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators
@@ -68,7 +73,7 @@ theorem paddedKernel_sum_mul_eq {limit n : ℕ} (hlimit : limit ≤ n)
       apply Finset.sum_subset (Finset.range_mono hlimit)
       intro m hm hnot
       have hge : limit ≤ m := by
-        simpa only [Finset.mem_range, not_lt] using hnot
+        simpa only [Finset.mem_range, not_lt] using! hnot
       simp only [paddedKernel, if_neg (not_lt.mpr hge), zero_mul]
     _ = ∑ m ∈ Finset.range limit, k m * a m := by
       apply Finset.sum_congr rfl
@@ -79,7 +84,7 @@ theorem paddedKernel_sum_eq {limit n : ℕ} (hlimit : limit ≤ n)
     (k : ℕ → ℝ) :
     (∑ m ∈ Finset.range n, paddedKernel limit k m) =
       ∑ m ∈ Finset.range limit, k m := by
-  simpa only [mul_one] using paddedKernel_sum_mul_eq hlimit k (fun _ => 1)
+  simpa only [mul_one] using! paddedKernel_sum_mul_eq hlimit k (fun _ => 1)
 
 def ambientScalar (B : RankForwardEstimate) (n : ℕ) : ℝ :=
   if parity n = 0 then B.scalar (halfDegree n)
@@ -98,7 +103,7 @@ def ambientKernel (B : RankForwardEstimate) (n m : ℕ) : ℝ :=
         paddedKernel (2 * (halfDegree n - 1))
           (B.kernel (halfDegree n - 1)) m
 
-private theorem halfDegree_ge_of_degree_ge (R n : ℕ) (hn : 2 * R ≤ n) :
+theorem halfDegree_ge_of_degree_ge (R n : ℕ) (hn : 2 * R ≤ n) :
     R ≤ halfDegree n := by
   have hdegree := MarkerDegreeForwardRow.degree_identity n
   have hp := parity_lt_two n
@@ -136,10 +141,10 @@ theorem binaryFrontier_recurrence (B : RankForwardEstimate) (n : ℕ)
       (B.kernel (halfDegree n)) ordinarySubgroupRatio
     rw [← hpad] at hrec
     simpa only [binaryFrontierRatio, ambientScalar, ambientKernel, heven,
-      if_pos, hdegree] using hrec
+      if_pos, hdegree] using! hrec
   · have hdegree : 2 * halfDegree n + 1 = n := by
       have h := MarkerDegreeForwardRow.degree_identity n
-      simpa only [hodd] using h
+      simpa only [hodd] using! h
     have hcur := B.recurrence (halfDegree n) hbase
     have hpre := B.recurrence (halfDegree n - 1) hpred
     have hpadCur := paddedKernel_sum_mul_eq
@@ -178,15 +183,15 @@ theorem binaryFrontier_recurrence (B : RankForwardEstimate) (n : ℕ)
           add_mul, mul_add, Finset.sum_add_distrib, Finset.mul_sum]
         ring
 
-private def transportFactor (B : RankForwardEstimate) : ℝ :=
+def transportFactor (B : RankForwardEstimate) : ℝ :=
   9 + 16 * eulerProduct⁻¹ ^ 2 * (2 : ℝ) ^ B.rate
 
-private theorem transportFactor_pos (B : RankForwardEstimate) :
+theorem transportFactor_pos (B : RankForwardEstimate) :
     0 < transportFactor B := by
   unfold transportFactor
   positivity
 
-private theorem shifted_exponential (B : RankForwardEstimate) (N : ℕ)
+theorem shifted_exponential (B : RankForwardEstimate) (N : ℕ)
     (hN : 1 ≤ N) :
     (2 : ℝ) ^ (-B.rate * (((N - 1 : ℕ) : ℝ))) =
       (2 : ℝ) ^ B.rate * (2 : ℝ) ^ (-B.rate * (N : ℝ)) := by
@@ -197,7 +202,7 @@ private theorem shifted_exponential (B : RankForwardEstimate) (N : ℕ)
   congr 1
   ring
 
-private theorem rank_decay_le_degree_decay (B : RankForwardEstimate)
+theorem rank_decay_le_degree_decay (B : RankForwardEstimate)
     (n : ℕ) (hr : 1 ≤ halfDegree n) :
     (2 : ℝ) ^ (-(B.rate / 2) * (halfDegree n : ℝ)) ≤
       (2 : ℝ) ^ (-(B.rate / 8) * (n : ℝ)) := by
@@ -241,18 +246,18 @@ def toAmbientEstimate (B : RankForwardEstimate) :
   · intro n hn m hm
     have hR0 : R0 ≤ halfDegree n := by
       apply halfDegree_ge_of_degree_ge R0 n
-      simpa only [N0] using hn
+      simpa only [N0] using! hn
     exact ambientKernel_nonneg B (R := max NC NP)
       (by dsimp [R0] at hR0 ⊢; omega) m
   · intro n hn
     apply binaryFrontier_recurrence B n
     have hR0 : B.threshold + 1 ≤ R0 := by dsimp [R0]; omega
-    have : 2 * R0 ≤ n := by simpa only [N0] using hn
+    have : 2 * R0 ≤ n := by simpa only [N0] using! hn
     omega
   · intro n hn
     have hR0 : R0 ≤ halfDegree n := by
       apply halfDegree_ge_of_degree_ge R0 n
-      simpa only [N0] using hn
+      simpa only [N0] using! hn
     have hbase : B.threshold ≤ halfDegree n := by dsimp [R0] at hR0; omega
     have hpred : B.threshold ≤ halfDegree n - 1 := by dsimp [R0] at hR0; omega
     have hcurOn : NC ≤ halfDegree n := by dsimp [R0] at hR0; omega
@@ -361,7 +366,7 @@ def toAmbientEstimate (B : RankForwardEstimate) :
   · intro n hn
     have hR0 : R0 ≤ halfDegree n := by
       apply halfDegree_ge_of_degree_ge R0 n
-      simpa only [N0] using hn
+      simpa only [N0] using! hn
     have hbase : B.threshold ≤ halfDegree n := by dsimp [R0] at hR0; omega
     have hpred : B.threshold ≤ halfDegree n - 1 := by dsimp [R0] at hR0; omega
     have hcurOn : NC ≤ halfDegree n := by dsimp [R0] at hR0; omega

@@ -7,6 +7,7 @@ All original normal axes, top maps and hot fibres are summed internally.
 The only classification input is the existing published degree-eight
 action catalogue; no 527-action source table is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.PairedEightActualKernelSource
@@ -95,7 +96,7 @@ def sourceData (i : PreE7NonPairActionClass 16)
       intro J _
       unfold fusionCompleteSourceSum completeQuotientWeight completeQuotientCount
       rw [Nat.cast_sum]
-      exact Finset.sum_le_sum (fun N _ =>
+      convert Finset.sum_le_sum (s := Finset.univ) (fun N _ =>
         fusionSurvivingEpiCount_le_groupEpimorphism_card (preE7NonPairAction 16 i) P N J)
     exact hphysical.trans (complete_sum_le F j e coords hact hZmud lit b)
 

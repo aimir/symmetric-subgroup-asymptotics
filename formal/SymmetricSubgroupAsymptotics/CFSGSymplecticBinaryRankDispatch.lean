@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryModelGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryModelGeneration
+
+@[expose] public section
 
 /-! Exact binary type-C rank dispatch with the original excluded C2(2)
 guard, retaining the original CFSG model and transferred simplicity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

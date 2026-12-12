@@ -10,6 +10,7 @@ its normal core cannot contain A₆. Its image is a point stabilizer,
 and hence is S₅. No finite multiplication table is used. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 open Equiv Subgroup MulAction

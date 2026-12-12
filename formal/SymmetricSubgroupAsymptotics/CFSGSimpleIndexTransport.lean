@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGClassificationTransport
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGClassificationTransport
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! The two quantitative simple-index conclusions use literal subgroup indices
 and the literal quotient of automorphisms by inner automorphisms. This file
 transports those objects along actual group isomorphisms, so concrete-family
 proofs can be reused without postulating numerical labels for abstract groups. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
@@ -70,7 +75,7 @@ theorem simpleIndexBounds_of_mulEquiv {G H : Type} [Group G] [Group H]
       ell ^ 2 < Nat.card G ∧ (Nat.card (Outer G) : ℝ) ≤ 3 * Real.logb 2 ell := by
   intro ell hell
   have h := hH ell (leastProperIndex_of_mulEquiv e ell hell)
-  simpa only [Nat.card_congr e.toEquiv, outer_card_congr e] using h
+  simpa only [Nat.card_congr e.toEquiv, outer_card_congr e] using! h
 
 /-- Reducing this published input to CFSG leaves only concrete-family
 inequalities. Those inequalities are not supplied by classification itself. -/

@@ -43,10 +43,10 @@ theorem quotientSocle {U : Subgroup (Equiv.Perm (Fin 12))}
   have hK : IsMulCommutative pi.ker := isMulCommutative_iff.mpr
     (fun x y => E.equiv.symm.injective (by rw [map_mul,map_mul,mul_comm]))
   letI : Group.IsNilpotent beta.ker := hodd.isNilpotent
-  letI : IsSolvable F.top.range := solvable_of_ker_le_range beta.ker.subtype beta
+  letI : Group.IsSolvable F.top.range := solvable_of_ker_le_range beta.ker.subtype beta
     (by rw [Subgroup.range_subtype])
   letI : Group.IsNilpotent pi.ker := htwo.isNilpotent
-  letI : IsSolvable U := solvable_of_ker_le_range pi.ker.subtype pi
+  letI : Group.IsSolvable U := solvable_of_ker_le_range pi.ker.subtype pi
     (by rw [Subgroup.range_subtype])
   have hhead := BinaryKernelProperTopRelativeHeads.relative_head_le_two
     (TwoAxisSixActualUpper.proper_head F.top.range hle hinv hswap)

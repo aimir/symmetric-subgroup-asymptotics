@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.ActualBlockWreathEmbedding
-import SymmetricSubgroupAsymptotics.BinaryPlaneOddKernelMultiplicityUniform
+module
+
+public import SymmetricSubgroupAsymptotics.ActualBlockWreathEmbedding
+public import SymmetricSubgroupAsymptotics.BinaryPlaneOddKernelMultiplicityUniform
+
+@[expose] public section
 
 /-! Every actual four-point block action has its faithful literal affine
 wreath coordinates. The linear image is the actual image, not a supplied
 split complement. No primitive-group or field-recognition premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.FourPointBlockAffineCoordinates

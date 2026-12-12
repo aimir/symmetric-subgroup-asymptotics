@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveSocleLargePrimePairBoundedSharp
 certificate in the SAME actual D. No period, capacity, whole-word order or
 new-model identification is an endpoint premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleCoOnePrimeElevenBoundedSharp

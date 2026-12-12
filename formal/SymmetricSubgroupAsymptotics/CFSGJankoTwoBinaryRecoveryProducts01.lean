@@ -10,6 +10,7 @@ import Mathlib.Tactic.FinCases
 
 /-! Selected14/F5 whole products, one bounded14-column check per row. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix BigOperators

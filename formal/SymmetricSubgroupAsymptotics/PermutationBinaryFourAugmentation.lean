@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PermutationBinaryFourSection
-import SymmetricSubgroupAsymptotics.PermutationBinaryOrbitSection
-import SymmetricSubgroupAsymptotics.SchurPGroupCapacity
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationBinaryFourSection
+public import SymmetricSubgroupAsymptotics.PermutationBinaryOrbitSection
+public import SymmetricSubgroupAsymptotics.SchurPGroupCapacity
+
+@[expose] public section
 
 /-! The actual augmentation hyperplane at four original points.
 
@@ -11,6 +15,7 @@ the original coordinate sum. No regular-coordinate chart, list of
 submodules, or splitting of a correlated module is used.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 attribute [local instance] Fintype.ofFinite

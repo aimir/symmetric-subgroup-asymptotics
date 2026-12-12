@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PermutationalWreathQuotient
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationalWreathQuotient
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+@[expose] public section
 
 /-! Successive LOCAL quotient maps induce the same quotient of the original
 correlated wreath source as their composite. The equivalence retains the
 actual quotient classes of source elements; no independence of coordinates
 or splitting of the original extension is inferred. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.WreathCompressionQuotientComposition

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.OddAffineTameOrderTailNumerics
-import SymmetricSubgroupAsymptotics.LargeOrbitGeneratorNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.OddAffineTameOrderTailNumerics
+public import SymmetricSubgroupAsymptotics.LargeOrbitGeneratorNumerics
+
+@[expose] public section
 
 /-! Two-regime tame-affine ceiling aggregation, with one literal binary
 window for the local degree. The order coefficient is derived later from
 the actual affine action. All numerical regimes here are proved uniformly
 in k>=7; no scalar-fit field or top-degree enumeration is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OddAffineTameOrderRealTail
 
@@ -37,7 +42,7 @@ theorem aggregate_le (k : ℕ) (hk : 7 ≤ k) (s R t g : ℝ)
   have hL1 : 1 ≤ L := by
     have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
       (by norm_num : (0 : ℝ) < 2) ht
-    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using hh
+    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using! hh
   have hL : 0 < L := by linarith only [hL1]
   have hrootL : 0 < Real.sqrt L := Real.sqrt_pos.mpr hL
   have hrootS : 0 < Real.sqrt (s+L) := Real.sqrt_pos.mpr (by linarith only [hs0,hL])
@@ -45,10 +50,10 @@ theorem aggregate_le (k : ℕ) (hk : 7 ≤ k) (s R t g : ℝ)
   have hSsq : (Real.sqrt (s+L))^2 = s+L := Real.sq_sqrt (by linarith only [hs0,hL])
   have hs1 : 1 ≤ Real.sqrt L := by
     have hh := Real.sqrt_le_sqrt hL1
-    simpa only [Real.sqrt_one] using hh
+    simpa only [Real.sqrt_one] using! hh
   have hsle : Real.sqrt L ≤ t :=
     (Real.sqrt_le_iff).mpr ⟨ht0,LargeOrbitGeneratorNumerics.logb_le_square ht⟩
-  have hunit : (1 : ℝ) ≤ t/Real.sqrt L := (le_div_iff₀ hrootL).mpr (by simpa using hsle)
+  have hunit : (1 : ℝ) ≤ t/Real.sqrt L := (le_div_iff₀ hrootL).mpr (by simpa using! hsle)
   have hceil : (⌈t/Real.sqrt L⌉₊ : ℝ) ≤ t/Real.sqrt L+1 :=
     (Nat.ceil_lt_add_one (div_nonneg ht0 hrootL.le)).le
   change g ≤ B*t/2+(⌈t/Real.sqrt L⌉₊ : ℝ) at hhalf
@@ -80,7 +85,7 @@ theorem aggregate_le (k : ℕ) (hk : 7 ≤ k) (s R t g : ℝ)
     have hcoef : (B/2+2)*Real.sqrt (s+L) ≤ R :=
       (sq_le_sq₀ (mul_nonneg (by positivity) hrootS.le) hR0).mp hcoefSq
     have hdiv : t/Real.sqrt L ≤ t := (div_le_iff₀ hrootL).mpr
-      (by simpa only [mul_one] using mul_le_mul_of_nonneg_left hs1 ht0)
+      (by simpa only [mul_one] using! mul_le_mul_of_nonneg_left hs1 ht0)
     have hg : g ≤ (B/2+2)*t := by nlinarith only [hhalf,hceil,hdiv,ht]
     apply (le_div_iff₀ hrootS).mpr
     calc

@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6RelativeTorus
-import SymmetricSubgroupAsymptotics.CFSGE6GeckPairedTorusEdge
-import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6RelativeTorus
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckPairedTorusEdge
+public import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+
+@[expose] public section
 
 /-! The first native ORIGINAL F4 root line has all its nonidentity
 elements conjugate under the actual second native torus. Thus its field
 cardinality is a lower bound for every proper subgroup index. This uses
 the literal paired E6 edge at sigma=id, with no order formula. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -38,7 +43,7 @@ theorem original_torus_edge (K : Type) [Field K] [Finite K]
         rawPairedHom K (RingEquiv.refl K) false 0 (Multiplicative.ofAdd (a * (t : K)⁻¹))
     rw [torusInGenerated_paired_val]
     exact pairedTorus_second_on_first K (RingEquiv.refl K) t a
-  simpa only [map_mul, map_inv, simpleInGenerated_original] using congrArg (generatedToOriginal K) hh
+  simpa only [map_mul, map_inv, simpleInGenerated_original] using! congrArg (generatedToOriginal K) hh
 
 theorem field_card_le_of_root_movement (K : Type) [Field K] [Finite K]
     [IsSimpleGroup (Projective CartanMatrix.F₄ K)] {X : Type*} [Finite X]
@@ -59,7 +64,7 @@ theorem field_card_le_of_root_movement (K : Type) [Field K] [Finite K]
     have ht : (1 : K) * (t : K)⁻¹ = a.toAdd := by
       simp only [t, Units.val_inv_eq_inv_val, Units.val_mk0, inv_inv, one_mul]
     rw [ht] at he
-    simpa only [MulAction.fixedBy, MulAction.compHom_smul_def] using he.symm
+    simpa only [MulAction.fixedBy, MulAction.compHom_smul_def] using! he.symm
   · obtain ⟨x, hx⟩ := hmove
     exact ⟨Multiplicative.ofAdd 1, x, hx⟩
 

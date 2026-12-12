@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryAffineDominantPrimeEnvelope
-import SymmetricSubgroupAsymptotics.BinaryAffineReducedDominantPrimeNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryAffineDominantPrimeEnvelope
+public import SymmetricSubgroupAsymptotics.BinaryAffineReducedDominantPrimeNumerics
+
+@[expose] public section
 
 /-! The exponent128 scalar envelope with sharper17/4 entropy. The SAME
 order coefficients, exact top ratio and natural-ceiling error are all
 retained; no remaining finite window is declared paid by assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryAffineReducedDominantPrimeEnvelope
 open BinaryAffineDominantPrimeSwitchNumerics BinaryAffineDominantPrimeRemainderNumerics
@@ -42,7 +47,7 @@ theorem envelope_le (q a d : ℕ) (hq : q.Prime) (ha : 128 ≤ a)
   have hlog1 : (1 : ℝ) ≤ Real.logb 2 (q : ℝ) := by
     have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
       (by norm_num : (0 : ℝ) < 2) hqR
-    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using hh
+    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using! hh
   have hL : (128 : ℝ) ≤ (a : ℝ)*Real.logb 2 (q : ℝ) := by
     have hh := mul_le_mul_of_nonneg_left hlog1 (show (0 : ℝ) ≤ a by positivity)
     nlinarith only [hh,haR]
@@ -53,9 +58,9 @@ theorem envelope_le (q a d : ℕ) (hq : q.Prime) (ha : 128 ≤ a)
   have hunit : 1 ≤ (M : ℝ)*u := by
     have hh := ActualDivisorWeightRateBounds.one_le_divisorRate M q a q
       (by omega : 2 ≤ M) hq (by omega : 1 ≤ a) (dvd_refl _)
-    simpa only [ActualWreathChiefDivisorWeights.divisorRate,if_pos rfl,rate,u] using hh
+    simpa only [ActualWreathChiefDivisorWeights.divisorRate,if_pos rfl,rate,u] using! hh
   have hsM : 1/u ≤ (M : ℝ) :=
-    (div_le_iff₀ hu).mpr (by simpa only [one_mul,mul_comm] using hunit)
+    (div_le_iff₀ hu).mpr (by simpa only [one_mul,mul_comm] using! hunit)
   have herror (B x : ℝ) (hB0 : 0 ≤ B) (hB37 : B ≤ 37) (hx0 : 0 ≤ x) (hxM : x ≤ M) :
       (B/(M : ℝ))*Real.sqrt (c+(17/4)*x) ≤ 1/1024 := by
     have hh := other_endpoint_le M hM (d : ℝ) B x hd0 hdR6 hB0 hB37 hx0 hxM
@@ -66,7 +71,7 @@ theorem envelope_le (q a d : ℕ) (hq : q.Prime) (ha : 128 ≤ a)
   have hswitchError := herror (C-m+1) (1/u) (by linarith) (by linarith)
     (one_div_pos.mpr hu).le hsM
   have hswitchPrimary : u*Real.sqrt (c+(17/4)*(1/u)) ≤ R := by
-    simpa only [u,c,R,div_eq_mul_inv,one_mul] using
+    simpa only [u,c,R,div_eq_mul_inv,one_mul] using!
       BinaryAffineReducedDominantPrimeNumerics.primary_switch_le q a hq.two_le ha (d : ℝ) hd0
   have hswitch : (m*u+b)*Real.sqrt (c+(17/4)*(1/u)) ≤ m*R+1/1024 := by
     have hh := add_le_add (mul_le_mul_of_nonneg_left hswitchPrimary hm0) hswitchError
@@ -79,7 +84,7 @@ theorem envelope_le (q a d : ℕ) (hq : q.Prime) (ha : 128 ≤ a)
     exact hrightError.trans (by nlinarith only [mul_nonneg hm0 hR0])
   have hcap := CappedInverseSqrtEndpointBound.le_switch_or_right
     m u b c (17/4) (M : ℝ) v hm0 hu hb hc (by norm_num) hv
-      (by simpa only [M,Nat.cast_pow] using hvM)
+      (by simpa only [M,Nat.cast_pow] using! hvM)
   have hcap' : CappedInverseSqrtEndpointBound.capped m u b c (17/4) v ≤ m*R+1/1024 :=
     hcap.trans (max_le hswitch hright)
   have htop : Real.sqrt (1+(d : ℝ)/((a : ℝ)*Real.logb 2 (q : ℝ))) ≤ 1+(d : ℝ)/256 := by

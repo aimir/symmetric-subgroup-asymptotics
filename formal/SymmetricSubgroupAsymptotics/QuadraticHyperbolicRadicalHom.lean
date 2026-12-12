@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticHyperbolicShear
-import Mathlib.LinearAlgebra.Prod
-import Mathlib.Algebra.Group.TypeTags.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticHyperbolicShear
+public import Mathlib.LinearAlgebra.Prod
+public import Mathlib.Algebra.Group.TypeTags.Basic
+
+@[expose] public section
 
 /-! The quadratic hyperbolic shear is an injective additive-parameter
 group, normalized by actual isometries of its tail. No recognition of
 an ambient classical group is involved. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -36,7 +41,7 @@ theorem parameterHom_injective (Q : QuadraticForm K W) :
   have ht := congrArg (fun e : (K × (W × K)) ≃ₗ[K] (K × (W × K)) =>
     (e (0, (0, 1))).2.1) he
   change (0 : W) + (1 : K) • z.toAdd = 0 + (1 : K) • t.toAdd at ht
-  have hz : z.toAdd = t.toAdd := by simpa only [one_smul, zero_add] using ht
+  have hz : z.toAdd = t.toAdd := by simpa only [one_smul, zero_add] using! ht
   exact congrArg Multiplicative.ofAdd hz
 
 /-- Extend the given actual tail equivalence, fixing both hyperbolic coordinates. -/

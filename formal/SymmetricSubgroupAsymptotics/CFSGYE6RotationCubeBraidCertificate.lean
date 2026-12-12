@@ -1,7 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGYE6RotationFirstConjugationBraidPilot
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGYE6RotationFirstConjugationBraidPilot
+
+@[expose] public section
 
 /-! ONE actual rotation identity from literal braid moves only. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGYE6RotationCubeBraidCertificate
@@ -238,6 +243,6 @@ theorem actual_cube (arms : Arms) : eval arms rotationWord ^ 3 = 1 := by
   change value (generator arms)
     (rotationWord ++ rotationWord ++ rotationWord) = 1 at h
   rw [value_append,value_append] at h
-  simpa only [eval,pow_succ,pow_zero,mul_one,mul_assoc] using h
+  simpa only [eval,pow_succ,pow_zero,mul_one,mul_assoc] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGYE6RotationCubeBraidCertificate

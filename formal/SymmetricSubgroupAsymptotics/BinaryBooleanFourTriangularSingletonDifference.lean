@@ -5,6 +5,9 @@ with singleton leading term strictly below that same variable. This
 holds for every actual group element, not only the tower's selected
 bit flips. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -24,7 +27,7 @@ theorem triangular_low_monomial_difference_prefix
   · let r : Fin 5 := ⟨i.val, by have := i.isLt; omega⟩
     have hsmall : a.val < 2 ^ r.val := by
       change a.val < (variableIndex i).val at hlt
-      simpa only [r, variableIndex_value] using hlt
+      simpa only [r, variableIndex_value] using! hlt
     have hf := monomial_prefix_of_lt a r hsmall
     exact prefix_sub (prefix_comp_triangular hf p hp) hf
   · subst a
@@ -50,13 +53,13 @@ theorem triangular_singleton_difference_zero_above
     let r : Fin 5 := ⟨i.val, by have := i.isLt; omega⟩
     have hcv : 2 ^ r.val ≤ c.val := by
       change (variableIndex i).val ≤ c.val at hc
-      simpa only [r, variableIndex_value] using hc
+      simpa only [r, variableIndex_value] using! hc
     have hz := prefix_polynomial_coefficients_zero _ r hpref c hcv
     have he : permutationDifference p.symm (Pi.single a 1) c = 0 := by
       change evaluate ((fun x => evaluate (Pi.single a 1) (p x))) c -
         (Pi.single a 1 : V) c = 0
       rw [evaluate_basis, ← evaluate_monomial a]
-      simpa only [map_sub, Pi.sub_apply] using hz
+      simpa only [map_sub, Pi.sub_apply] using! hz
     rw [he, mul_zero]
   · rw [hv.2 a (lt_of_not_ge ha), zero_mul]
 

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoImageFourthCoefficient
-import SymmetricSubgroupAsymptotics.CFSGGTwoRootUnits
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixActions
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoImageFourthCoefficient
+public import SymmetricSubgroupAsymptotics.CFSGGTwoRootUnits
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixActions
+
+@[expose] public section
 
 /-! The original G₂ model and the literal folded root units act on the
 SAME base-changed integral matrix image. No faithfulness or recognition

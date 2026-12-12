@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianOpposedMiddleProjection
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRankFourProjectionNorm
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianOpposedMiddleProjection
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRankFourProjectionNorm
+
+@[expose] public section
 
 /-! Actual five-dimensional opposed coordinates install the common
 component scalar theorem. The image half-projection is proportional to
 the source half-projection; the middle coefficient remains unrestricted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

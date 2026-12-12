@@ -31,6 +31,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveFullPairKernel
 The common proof constructs every actual original quotient socle; the
 natural-module fields are separately checked certificates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TwelvePointRemainingStructuralSignedS4JointClients
 open Non2UnipotentPrefixFiniteMenu

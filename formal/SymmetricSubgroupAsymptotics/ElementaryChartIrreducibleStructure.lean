@@ -13,6 +13,7 @@ self-centralizing.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -56,7 +57,7 @@ noncomputable def invariantSubrepresentation
     have hev : (C.equiv e).toAdd = v := by
       simp only [e, C.equiv.apply_symm_apply, toAdd_ofAdd]
     rw [← hev, C.quotientRepresentation_apply]
-    simpa only [ofAdd_toAdd, C.equiv.symm_apply_apply] using hconj
+    simpa only [ofAdd_toAdd, C.equiv.symm_apply_apply] using! hconj
 
 /-- Irreducibility of the quotient conjugation module forces `E` to be a
 minimal normal subgroup of the ambient group. -/
@@ -77,7 +78,7 @@ theorem minimal_of_quotientRepresentation_irreducible
     let v : C.V := (C.equiv e).toAdd
     have hv : v ∈ S := by
       apply (C.mem_invariantSubmodule W hWE v).mpr
-      simpa only [e, v, ofAdd_toAdd, C.equiv.symm_apply_apply] using hx
+      simpa only [e, v, ofAdd_toAdd, C.equiv.symm_apply_apply] using! hx
     rw [hbot] at hv
     have hv0 : v = 0 := (Submodule.mem_bot (R := ZMod C.p)).mp hv
     have he1 : e = 1 := by
@@ -124,7 +125,7 @@ theorem selfCentralizing_of_quotientRepresentation_injective
     rw [C.quotientRepresentation_apply, hcomm]
     rfl
   have hq : QuotientGroup.mk' E g = 1 :=
-    hinjective (by simpa only [map_one] using hrep)
+    hinjective (by simpa only [map_one] using! hrep)
   exact (QuotientGroup.eq_one_iff g).mp hq
 
 end ElementaryMinimalNormalChart

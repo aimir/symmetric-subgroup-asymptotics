@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGUpperUnitriangular
-import Mathlib.Data.Matrix.Basis
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUpperUnitriangular
+public import Mathlib.Data.Matrix.Basis
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! The centre of the original upper-unitriangular group is the actual
 highest-root subgroup. Commutation with two sparse families of elementary
 matrices recovers all entries, uniformly in the dimension and field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGUpperUnitriangular
@@ -25,18 +30,18 @@ private theorem row_zero_of_commutes_elementary (A : SL F n) {i j b : Fin n}
     (he : A*elementary hij (1 : F)=elementary hij 1*A) : A.val j b=0 := by
   have h := congrArg (fun M : Matrix (Fin n) (Fin n) F => M i b)
     (commutes_single_of_elementary A hij he)
-  dsimp only at h
+  dsimp -failIfUnchanged only at h
   simpa only [Matrix.mul_single_apply_of_ne (1 : F) i j i b hbj,
-    Matrix.single_mul_apply_same,one_mul] using h.symm
+    Matrix.single_mul_apply_same,one_mul] using! h.symm
 
 private theorem column_zero_of_commutes_elementary (A : SL F n) {i j a : Fin n}
     (hij : i≠j) (hai : a≠i)
     (he : A*elementary hij (1 : F)=elementary hij 1*A) : A.val a i=0 := by
   have h := congrArg (fun M : Matrix (Fin n) (Fin n) F => M a j)
     (commutes_single_of_elementary A hij he)
-  dsimp only at h
+  dsimp -failIfUnchanged only at h
   simpa only [Matrix.mul_single_apply_same,mul_one,
-    Matrix.single_mul_apply_of_ne (1 : F) i j a j hai] using h
+    Matrix.single_mul_apply_of_ne (1 : F) i j a j hai] using! h
 
 private theorem central_commutes_elementary (A : upperUnitriangular F n)
     (hA : A∈Subgroup.center (upperUnitriangular F n)) {i j : Fin n} (hij : i < j) :

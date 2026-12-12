@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalFork
-import Mathlib.Algebra.Group.Units.Equiv
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalFork
+public import Mathlib.Algebra.Group.Units.Equiv
+
+@[expose] public section
 
 /-! A genuine diagram--field automorphism of the literal natural D
 root group. The exact original fixed/derived-model bridge is separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalFieldTwist
@@ -26,8 +31,8 @@ theorem rootMatrix_all (s : ℕ) (neg : Bool) (i : Fin (s + 2)) :
     flipAlgebra K s (rootMatrix K (s + 2) neg i) =
       rootMatrix K (s + 2) neg (CFSG.Models.dTwist i) := by
   cases neg
-  · simpa only [rootMatrix, Bool.false_eq_true, if_false] using positive_all K s i
-  · simpa only [rootMatrix, if_true] using negative_all K s i
+  · simpa only [rootMatrix, Bool.false_eq_true, if_false] using! positive_all K s i
+  · simpa only [rootMatrix, if_true] using! negative_all K s i
 
 theorem flip_map (s : ℕ) (σ : K ≃+* K) (A : Mat K (s + 2)) :
     flipAlgebra K s (σ.toRingHom.mapMatrix A) =

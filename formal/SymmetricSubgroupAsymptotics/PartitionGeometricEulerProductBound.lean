@@ -14,6 +14,7 @@ The first eight factors are checked exactly; the rest are bounded by
 a finite geometric sum. No infinite product or partition enumeration
 is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -27,7 +28,7 @@ theorem one_sub_sum_le_product (s : Finset ℕ) (f : ℕ → ℝ)
   apply Finset.sum_le_sum
   intro i hi
   have hp : (∏ j∈s with j<i, (1-f j))≤1 := by
-    apply Finset.prod_le_one
+    apply Finset.prod_le_one₀
     · intro j hj
       exact sub_nonneg.mpr (hf j (Finset.mem_filter.mp hj).1).2
     · intro j hj
@@ -47,7 +48,7 @@ theorem product_lower_bound (n : ℕ) : (1/64 : ℝ)≤eulerProduct n := by
   by_cases hn : n≤8
   · have hm : eulerProduct 8≤eulerProduct n := by
       unfold eulerProduct
-      apply Finset.prod_le_prod_of_subset_of_le_one
+      apply Finset.prod_le_prod_of_subset_of_le_one₀
       · intro j hj
         obtain ⟨hlo,hhi⟩ := Finset.mem_Ico.mp hj
         exact Finset.mem_Ico.mpr ⟨hlo,by omega⟩
@@ -77,6 +78,6 @@ theorem inverse_product_le_sixtyFour (n : ℕ) : (eulerProduct n)⁻¹≤64 := b
   have hp : 0<eulerProduct n := (by norm_num : (0 : ℝ)<1/64).trans_le h
   have hi : (1 : ℝ)*(eulerProduct n)⁻¹≤64 :=
     (mul_inv_le_iff₀ hp).2 (by nlinarith)
-  simpa only [one_mul] using hi
+  simpa only [one_mul] using! hi
 
 end SymmetricSubgroupAsymptotics.PartitionGeometricEulerProductBound

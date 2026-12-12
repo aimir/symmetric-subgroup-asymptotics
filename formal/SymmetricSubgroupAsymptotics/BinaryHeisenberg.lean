@@ -1,6 +1,11 @@
-import SymmetricSubgroupAsymptotics.AllLifts
-import Mathlib.GroupTheory.Perm.Centralizer
-import Mathlib.GroupTheory.Frattini
+module
+
+public import SymmetricSubgroupAsymptotics.AllLifts
+public import Mathlib.Algebra.Group.MinimalAxioms
+public import Mathlib.GroupTheory.Perm.Centralizer
+public import Mathlib.GroupTheory.Frattini
+
+@[expose] public section
 
 /-! Concrete binary Heisenberg groups and their faithful permutation actions. -/
 
@@ -128,7 +133,13 @@ theorem action_injective (m : ℕ) : Function.Injective (action m) := by
 theorem action_transitive {m : ℕ} (x y : (Fin m → ZMod 2) × ZMod 2) :
     ∃ g : BinaryHeisenberg m, action m g x = y := by
   refine ⟨⟨y.1 - x.1, 0, y.2 - x.2⟩, ?_⟩
-  simp [action, permutation]
+  apply Prod.ext
+  · ext i
+    change x.1 i + (y.1 i - x.1 i) = y.1 i
+    ring
+  · change x.2 + binaryDot 0 x.1 + (y.2 - x.2) = y.2
+    rw [binaryDot_zero_left, add_zero]
+    ring
 
 /-- The original binary quotient records both translation and linear-shear
 coordinates. -/
@@ -227,6 +238,7 @@ theorem kernel_square_surjective {m : ℕ} (hm : 0 < m)
   rcases (mem_quotient_ker z).mp hz with ⟨ha, hb⟩
   ext <;> simp [central, ha, hb]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Full quotient image forces the actual subgroup to contain the central
 kernel: the nontrivial square cannot be omitted. -/
 theorem full_quotient_iff {m : ℕ} (hm : 0 < m) (H : Subgroup (BinaryHeisenberg m)) :

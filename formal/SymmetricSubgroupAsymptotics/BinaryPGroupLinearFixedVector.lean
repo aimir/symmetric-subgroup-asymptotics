@@ -7,6 +7,7 @@ nonzero fixed vector. This is a counting theorem, not an irreducibility
 assumption. It will be applied to the actual translation subgroup of a
 regular norm-curve basis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPGroupLinearFixedVector

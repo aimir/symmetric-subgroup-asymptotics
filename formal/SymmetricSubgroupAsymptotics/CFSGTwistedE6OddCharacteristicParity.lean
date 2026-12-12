@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6DerivedRootImages
-import SymmetricSubgroupAsymptotics.CFSGQuadraticConjugationImageParity
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNoncentralMatrix
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylUnits
-import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6DerivedRootImages
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticConjugationImageParity
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNoncentralMatrix
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylUnits
+public import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+
+@[expose] public section
 
 /-! Genuine even order for the ORIGINAL simple twisted E6 model when 2 is
 nonzero. The Weyl/root witnesses are actual commutator words in its
 literal derived fixed subgroup. The characteristic-two case stays open. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedA2
@@ -51,7 +56,7 @@ private theorem long_noncommuting (q : CFSG.PrimePower) :
       (↑((canonicalWeyl E6Data (q.Extension 2) 3)⁻¹) : Matrix
         (E6Base.support⊕Roots CartanMatrix.E₆) (E6Base.support⊕Roots CartanMatrix.E₆) (q.Extension 2)) := by
   simpa only [E6Data,canonicalRoot_transportSource,canonicalWeyl_transportSource,
-    fieldRoot_transportSource] using CFSGNormTwoGeckNoncentralMatrix.root_does_not_fix_weyl_root
+    fieldRoot_transportSource] using! CFSGNormTwoGeckNoncentralMatrix.root_does_not_fix_weyl_root
       CartanMatrix.E₆ CartanMatrix.E₆_transpose E6_positive_definite E6Base E6Index (q.Extension 2) 3
 
 private theorem derivedWeyl_action (q : CFSG.PrimePower) (h2 : (2:q.Extension 2)≠0)

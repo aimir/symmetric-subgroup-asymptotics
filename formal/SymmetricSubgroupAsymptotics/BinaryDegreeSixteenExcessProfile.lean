@@ -8,6 +8,9 @@ coverage and complete eight-dimensional natural-module certificates are
 used. The original degree-sixteen group, its proper normal subgroup, and
 its actual pair kernel stay identified through every point relabeling. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical Pointwise
 
@@ -110,7 +113,7 @@ theorem proposition53_degree_sixteen
       (i = 2 → 16 = 8 ∨ 16 = 16 ∨ 16 = 32) := by
   letI : MulAction.IsPretransitive G (Fin 16) := ⟨htrans⟩
   have hall (N : Subgroup G) [N.Normal] : normalGen N ≤ 6 := by
-    simpa only [Nat.card_fin] using twoGroup_transitive_normalGen_le_quarter_add_two G hG N
+    simpa only [Nat.card_fin] using! twoGroup_transitive_normalGen_le_quarter_add_two G hG N
   by_cases hsix : ∃ N : Subgroup G, N.Normal ∧ normalGen N = 6
   · have hexcess : HasExcess G 16 2 := by
       constructor

@@ -35,7 +35,7 @@ noncomputable def quotientEquivMap (e : G ≃* C) (N : Subgroup G) [N.Normal] :
   have hback : N.map e.toMonoidHom ≤ N.comap e.symm.toMonoidHom := by
     rintro _ ⟨x,hx,rfl⟩
     change e.symm (e x) ∈ N
-    simpa only [e.symm_apply_apply] using hx
+    simpa only [e.symm_apply_apply] using! hx
   let g : C ⧸ N.map e.toMonoidHom →* G ⧸ N :=
     QuotientGroup.map (N.map e.toMonoidHom) N e.symm.toMonoidHom hback
   exact {

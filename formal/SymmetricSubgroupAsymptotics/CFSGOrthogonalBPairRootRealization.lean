@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularPairOrbit
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootPairOperator
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIntrinsicRootLines
-import SymmetricSubgroupAsymptotics.CFSGTwoDimensionalSubmoduleBasis
-import Mathlib.LinearAlgebra.Span.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularPairOrbit
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootPairOperator
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIntrinsicRootLines
+public import SymmetricSubgroupAsymptotics.CFSGTwoDimensionalSubmoduleBasis
+public import Mathlib.LinearAlgebra.Span.Basic
+
+@[expose] public section
 
 /-! Every independent totally singular ordered pair realizes its literal
 bilinear skew operator as an actual original B long-root displacement.
 The realizing element is an explicit conjugate using the checked actual
 pair frame, not an abstract classical-group recognition premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -31,7 +36,7 @@ theorem exists_longRoot_with_pairOperator (h2 : (2 : K) ≠ 0) (s : ℕ)
   obtain ⟨g, c, hgv, hgw⟩ := exists_singular_pair_frame K h2 s v w hv hsv hsw hvw hnot
   have h0 : (↑(g.val⁻¹) : Mat K (s + 3)) *ᵥ positiveVector (K := K) s 0 = v := by
     have he := congrArg (fun z : Index (s + 3) → K => (↑(g.val⁻¹) : Mat K (s + 3)) *ᵥ z) hgv
-    dsimp only at he
+    dsimp -failIfUnchanged only at he
     rw [Matrix.mulVec_mulVec, Units.inv_mul, Matrix.one_mulVec] at he
     exact he.symm
   have h1 : (↑(g.val⁻¹) : Mat K (s + 3)) *ᵥ
@@ -43,12 +48,12 @@ theorem exists_longRoot_with_pairOperator (h2 : (2 : K) ≠ 0) (s : ℕ)
         c • positiveVector (K := K) s 0 = _
       abel
     have he := congrArg (fun z : Index (s + 3) → K => (↑(g.val⁻¹) : Mat K (s + 3)) *ᵥ z) hn
-    dsimp only at he
+    dsimp -failIfUnchanged only at he
     rw [Matrix.mulVec_mulVec, Units.inv_mul, Matrix.one_mulVec] at he
     exact he.symm
   have hshear : pairOperator (gram K (s + 3)).toBilin' v (w - c • v) =
       pairOperator (gram K (s + 3)).toBilin' v w := by
-    simpa [sub_eq_add_neg, neg_smul, add_comm] using
+    simpa [sub_eq_add_neg, neg_smul, add_comm] using!
       pairOperator_basisChange (gram K (s + 3)).toBilin' v w 1 0 (-c) 1
   have hmap : (Submodule.span K {v, w}).map (Matrix.mulVecLin (g.val : Mat K (s + 3))) =
       standardRootPlane (K := K) s := by
@@ -77,9 +82,9 @@ theorem exists_longRoot_with_pairOperator (h2 : (2 : K) ≠ 0) (s : ℕ)
       exact mul_ne_zero h2 ht hz
     apply hroot
     apply (MulAut.conj g⁻¹).injective
-    simpa only [MulAut.conj_apply, inv_inv, mul_one, inv_mul_cancel] using hx
+    simpa only [MulAut.conj_apply, inv_inv, mul_one, inv_mul_cancel] using! hx
   · intro ht
     have he := conjugate_highestRoot_displacement_range h2 s g⁻¹ (2 * t) (mul_ne_zero h2 ht)
-    simpa only [inv_inv] using he.trans hplane
+    simpa only [inv_inv] using! he.trans hplane
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBIntrinsicLongRoots

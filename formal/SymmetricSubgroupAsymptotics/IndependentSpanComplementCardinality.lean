@@ -6,6 +6,7 @@ import Lean.Elab.Tactic.Omega
 counts apply fibrewise to sparse automorphism charts; they do not replace
 independence by an ambient unconstrained column count. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -17,7 +18,7 @@ theorem card_span {k : ℕ} (s : Fin k → V) (hs : LinearIndependent K s) :
     Nat.card (Submodule.span K (Set.range s)) = Nat.card K ^ k := by
   letI : FiniteDimensional K V := Module.Finite.of_finite
   have hd : Module.finrank K (Submodule.span K (Set.range s)) = k := by
-    simpa only [Fintype.card_fin] using finrank_span_eq_card hs
+    simpa only [Fintype.card_fin] using! finrank_span_eq_card hs
   rw [Module.natCard_eq_pow_finrank (K := K) (V := Submodule.span K (Set.range s)), hd]
 
 theorem card_complement_span {k : ℕ} (s : Fin k → V) (hs : LinearIndependent K s) :

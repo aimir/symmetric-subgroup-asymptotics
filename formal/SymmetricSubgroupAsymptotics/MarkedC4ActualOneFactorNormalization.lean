@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualIsolatedFreeEpimorphism
 normalizes just the removed factor and recovers the original subgroup;
 the retained second group may contain all global markers and verticals. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualOneFactorNormalization

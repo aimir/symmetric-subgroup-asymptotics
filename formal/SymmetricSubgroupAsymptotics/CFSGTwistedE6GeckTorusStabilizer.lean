@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckStabilizerParameters
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalProductTorusAction
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckStabilizerParameters
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalProductTorusAction
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+
+@[expose] public section
 
 /-! The actual product-torus inner automorphisms lie in the opposed
 Sylow stabilizer. Faithful compatible field data bounds their index by
 three times the extension-field automorphism count. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckTorusStabilizer

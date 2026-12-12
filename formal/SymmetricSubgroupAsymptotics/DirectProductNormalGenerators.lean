@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.NormalGeneratorQuotientSocles
-import SymmetricSubgroupAsymptotics.FiniteNormalChainGenerators
-import Mathlib.Algebra.Group.Prod
-import Mathlib.Data.Fin.Tuple.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.NormalGeneratorQuotientSocles
+public import SymmetricSubgroupAsymptotics.FiniteNormalChainGenerators
+public import Mathlib.Algebra.Group.Prod
+public import Mathlib.Data.Fin.Tuple.Basic
+
+@[expose] public section
 
 /-!
 # Normal generators in a direct product
@@ -13,6 +17,7 @@ splitting for diagonal or otherwise coupled normal subgroups.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -50,18 +55,18 @@ theorem normal_generating_tuples_prod
   letI : L.Normal := by dsimp [L]; infer_instance
   have hxL (i : Fin a) : ι (x i) ∈ L := by
     have h := Subgroup.subset_normalClosure (Set.mem_range_self (f := u) (i.castAdd b))
-    simpa only [u, Fin.addCases_left] using h
+    simpa only [u, Fin.addCases_left] using! h
   have hzL (i : Fin b) : z i ∈ L := by
     have h := Subgroup.subset_normalClosure (Set.mem_range_self (f := u) (i.natAdd a))
-    simpa only [u, Fin.addCases_right] using h
+    simpa only [u, Fin.addCases_right] using! h
   have hLN : L ≤ N := by
     apply Subgroup.normalClosure_le_normal
     rintro _ ⟨i, rfl⟩
     refine Fin.addCases ?_ ?_ i
     · intro j
-      simpa only [u, Fin.addCases_left] using hxN j
+      simpa only [u, Fin.addCases_left] using! hxN j
     · intro j
-      simpa only [u, Fin.addCases_right] using hzN j
+      simpa only [u, Fin.addCases_right] using! hzN j
   have hKL : N.comap ι ≤ L.comap ι := by
     rw [← hx]
     apply Subgroup.normalClosure_le_normal
@@ -87,8 +92,8 @@ theorem normal_generating_tuples_prod
     rw [hpair]
     exact N.mul_mem hn (N.inv_mem (hLN hl))
   have hd : n * l⁻¹ ∈ L := by
-    simpa only [Subgroup.mem_comap, hpair] using hKL hk
-  simpa only [inv_mul_cancel_right] using L.mul_mem hd hl
+    simpa only [Subgroup.mem_comap, hpair] using! hKL hk
+  simpa only [inv_mul_cancel_right] using! L.mul_mem hd hl
 
 /-- Every original quotient of the product has the same additive socle bound. -/
 theorem quotientSocle_of_product_normal_generators

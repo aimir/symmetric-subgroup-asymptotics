@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6ProjectiveOrder
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6ProjectiveOrder
+
+@[expose] public section
 
 /-! Literal projection of the folded E6 matrix group onto the ORIGINAL
 F4 projective model. The named positive Sylow survives both the SAME

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOuterWeyl
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryReversalRootAction
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPairedRotation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOuterWeyl
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryReversalRootAction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPairedRotation
+
+@[expose] public section
 
 /-! Both literal endpoint-paired root lines lie in the actual upper/
 opposite join. The negative line is the proved signed-reversal conjugate

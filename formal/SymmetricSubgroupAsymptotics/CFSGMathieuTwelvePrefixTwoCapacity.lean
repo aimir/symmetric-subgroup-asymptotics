@@ -6,6 +6,7 @@ claim required. Sparse selector data from primary receipt SHA7891ffd168ef23f2a5d
 are untrusted until all finite kernel checks and semantic bridges pass.
 No resource cap is raised and no other first-prefix assertion is made. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwelvePrefixTwoCapacity

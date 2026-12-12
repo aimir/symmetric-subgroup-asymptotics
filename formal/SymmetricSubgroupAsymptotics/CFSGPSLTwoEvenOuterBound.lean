@@ -6,6 +6,7 @@ Charging this same full torus inside the actual opposed-pair stabilizer
 removes the factor two in the outer bound. Both inner alignment and the
 faithful torus injection are the previously checked literal ones. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPSLTwoEvenOuterBound
@@ -45,13 +46,13 @@ theorem outer_card_le (hchar : ringChar F=2) :
     exact ⟨g,hU,hO⟩
   · exact pairTorus_conj_mem_pair
   · exact inner_pairTorus_injective
-  · simpa only [pairTorus_card_eq_units hchar] using (pairStabilizer_card_le (F:=F))
+  · simpa only [pairTorus_card_eq_units hchar] using! (pairStabilizer_card_le (F:=F))
 
 theorem typeA_rank_one_outer_card (q : CFSG.PrimePower) (hp : q.prime=2) :
     Nat.card (Outer (CFSG.Models.A 1 q))≤q.exponent := by
   have hc : ringChar q.Field=2 := (ringChar.eq q.Field q.prime).trans hp
   change Nat.card (Outer (PSL (F:=q.Field)))≤q.exponent
-  simpa only [CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q] using
+  simpa only [CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q] using!
     (outer_card_le (F:=q.Field) hc)
 
 end SymmetricSubgroupAsymptotics.CFSGPSLTwoEvenOuterBound

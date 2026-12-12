@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.AffineNormalComplementGraph
-import SymmetricSubgroupAsymptotics.OriginalKernelNormalSubrepresentation
+module
+
+public import SymmetricSubgroupAsymptotics.AffineNormalComplementGraph
+public import SymmetricSubgroupAsymptotics.OriginalKernelNormalSubrepresentation
+
+@[expose] public section
 
 /-!
 # Fixed invariant intersections as normal-complement graphs
@@ -12,6 +16,7 @@ intersection is used in the quotient chart and in reconstruction.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
@@ -105,7 +110,7 @@ theorem affineNormalGraphFibre_card_le
       have hmap := congrArg (fun Z : {D : Subgroup B // D.Normal} => Z.1) haxis
       change (pi.ker ⊔ N.1.1).map pi =
         (pi.ker ⊔ N0.1.1).map pi at hmap
-      simpa only [Subgroup.comap_map_eq_self le_sup_left] using
+      simpa only [Subgroup.comap_map_eq_self le_sup_left] using!
         congrArg (Subgroup.comap pi) hmap
     have hcomp : beta.comp q = QuotientGroup.mk' (pi.ker ⊔ I) := by
       ext x
@@ -162,7 +167,7 @@ theorem affineNormalGraphFibre_card_le
     exact (Nat.card_le_card_of_injective f hf).trans
       (normalFixedImageComplementFibre_card_le p beta hbeta
         (E.sectionRepresentation pi A I)
-        (by simpa only [beta] using E.quotientChart pi A I) D0 r H hRankQ hcap)
+        (by simpa only [beta] using! E.quotientChart pi A I) D0 r H hRankQ hcap)
   · letI : IsEmpty X := not_nonempty_iff.mp hX
     simp
 

@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.FiniteNormalRegistrySocleOfQuotientBounds
 /-! Actual physical edge-pair frames consume the shared original quotient
 socle theorem and retain their checked original natural-module bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.AlternatingEdgePairFrameJointData
 open AlternatingEdgeOriginalProjectorHeads (Top)

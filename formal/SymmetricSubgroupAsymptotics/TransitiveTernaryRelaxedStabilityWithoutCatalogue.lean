@@ -7,6 +7,7 @@ high-orbit frontier. It relaxes degree10 to2 and retains every original
 normal subgroup in the minimal-block induction. No strict-head premise or
 primitive composition correspondence is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 open PrimitiveSocleRawStructure
@@ -18,18 +19,18 @@ theorem primitiveTernary_relaxed_stability_input_without_catalogue
     (published8 : DegreeEightCanonicalCatalogue.PublishedClassification) :
     PrimitiveTernaryHeadBoundOutside ternaryRelaxedStabilityBound ({18} : Finset ℕ) := by
   intro G X _ _ _ _ _ _ _ hF N _
-  have h18 : Nat.card X≠18 := by simpa only [Finset.mem_singleton] using hF
+  have h18 : Nat.card X≠18 := by simpa only [Finset.mem_singleton] using! hF
   by_cases hsmall : Nat.card X=3 ∨ Nat.card X=4
   · obtain ⟨c,hc⟩ := hChief G X
     have hh := (primeRelativeHead_le_actualChiefWeight N c).trans hc
     rcases hsmall with h|h <;>
-      simpa only [h,ternaryRelaxedStabilityBound,ternaryStabilityBound] using hh
+      simpa only [h,ternaryRelaxedStabilityBound,ternaryStabilityBound] using! hh
   by_cases hex : Nat.card X=10 ∨ Nat.card X=12
   · cases Classical.choice (publishedONanScottStructure G X) with
     | inl D =>
         have hh := D.ten_twelve_relativeHead_le_two hindex hex N
         rcases hex with h|h <;>
-          simpa only [h,ternaryRelaxedStabilityBound,ternaryStabilityBound] using hh
+          simpa only [h,ternaryRelaxedStabilityBound,ternaryStabilityBound] using! hh
     | inr P =>
         have hs := P.small_ternaryRelativeHead_strict inferInstance (by omega)
           (by omega) (by omega) N
@@ -57,10 +58,10 @@ theorem transitiveTernaryHead_relaxed_stability_without_catalogue
     (primitiveTernary_relaxed_stability_input_without_catalogue hChief hgen hindex published8)
     hChief ?_ N
   · intro G Y _ _ _ _ _ _ _ hY M _
-    have hy : Nat.card Y=18 := by simpa only [Finset.mem_singleton] using hY
-    simpa only [hy,ternaryRelaxedStabilityBound,ternaryStabilityBound] using h18 G Y hy M
+    have hy : Nat.card Y=18 := by simpa only [Finset.mem_singleton] using! hY
+    simpa only [hy,ternaryRelaxedStabilityBound,ternaryStabilityBound] using! h18 G Y hy M
   · intro r s hr hs hf
     exact ternaryRelaxedStability_scalar r s hr hs
-      (by simpa only [Finset.mem_singleton] using hf)
+      (by simpa only [Finset.mem_singleton] using! hf)
 
 end SymmetricSubgroupAsymptotics

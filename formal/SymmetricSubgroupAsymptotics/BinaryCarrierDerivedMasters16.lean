@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierAbelianQuotient
-import SymmetricSubgroupAsymptotics.BinaryCarrierDerived16T1082
-import SymmetricSubgroupAsymptotics.BinaryCarrierDerived16T1083
-import SymmetricSubgroupAsymptotics.BinaryCarrierDerived16T1084
-import SymmetricSubgroupAsymptotics.BinaryCarrierDerived16T1332
-import SymmetricSubgroupAsymptotics.BinaryCarrierDerived16T1547
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierAbelianQuotient
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDerived16T1082
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDerived16T1083
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDerived16T1084
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDerived16T1332
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDerived16T1547
+
+@[expose] public section
 
 /-! Every normal axis of the five literal degree-sixteen master closures
 has second-radical head at most its original derived-normal maximum.
@@ -11,6 +15,7 @@ The generator-word certificates identify the actual evaluation kernels;
 no order, p-group, normal-menu, or numerical-profile premise is required.
 The resulting maximum equality does not identify the two heads. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

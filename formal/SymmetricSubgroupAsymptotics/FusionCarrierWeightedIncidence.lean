@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.FusionCarrierIncidence
+module
+
+public import SymmetricSubgroupAsymptotics.FusionCarrierIncidence
+
+@[expose] public section
 
 /-!
 # Weighted retained-cell incidence for reversible fusion carriers
@@ -15,6 +19,7 @@ complete quotient moment is invoked.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FusionDirectKernelAssembly
-import SymmetricSubgroupAsymptotics.FusionPhysicalUnion
+module
+
+public import SymmetricSubgroupAsymptotics.FusionDirectKernelAssembly
+public import SymmetricSubgroupAsymptotics.FusionPhysicalUnion
+
+@[expose] public section
 
 /-!
 # The actual shifted first-moment continuation row
@@ -11,6 +15,7 @@ identity and a physical counting theorem, with no hot term or coarse input.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

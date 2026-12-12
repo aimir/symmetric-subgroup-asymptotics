@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTitsMiddleWeylRecovery
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddlePositiveIntersectionNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTitsMiddleWeylRecovery
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddlePositiveIntersectionNormalizer
+
+@[expose] public section
 
 /-! A concrete intrinsic normal 2-layer in the Tits middle join. Its
 positive normalization is transported from the SAME original strict
 kernel; middle-Weyl normalization follows from its involution relation.
 No maximality, 2-core recognition, head dimension, or Out bound is claimed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicMiddleRadical
@@ -17,8 +22,12 @@ open CFSGReeFFourDerivedAmbientHom CFSGReeFFourFixedModelEquivalence
 open CFSGReeFFourFixedPositiveFamilies CFSGReeFFourRelativePositiveSubgroups
 open CFSGReeFFourBinaryDerivedGeneration
 local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-private abbrev D := commutator (originalModelFixed 0)
-private def pi : D →* CFSG.Models.Tits := derivedReeHom 0
+abbrev D := commutator (originalModelFixed 0)
+local instance derivedMulOneClass : MulOneClass D :=
+  (inferInstance : Group D).toDivInvMonoid.toMonoid.toMulOneClass
+local instance derivedMulOne : MulOne D := derivedMulOneClass.toMulOne
+
+def pi : D →* CFSG.Models.Tits := derivedReeHom 0
 private def wSource : D := ⟨middleFixedWeyl 0,middle_weyl_mem_derived 0⟩
 private theorem middleWeylRoot_eq_image : middleWeylRoot=pi wSource := rfl
 

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.OriginalCentralCutExtension
-import SymmetricSubgroupAsymptotics.PermutationTwoGroupRank
-import SymmetricSubgroupAsymptotics.FusionDirectKernelAssembly
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalCentralCutExtension
+public import SymmetricSubgroupAsymptotics.PermutationTwoGroupRank
+public import SymmetricSubgroupAsymptotics.FusionDirectKernelAssembly
+
+@[expose] public section
 
 /-! Original central-cut fusion with an actual faithful cover of the top.
 The original quotient, nonsplit extension, full cohomology coefficient and

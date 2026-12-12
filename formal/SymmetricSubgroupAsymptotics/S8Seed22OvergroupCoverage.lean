@@ -72,6 +72,7 @@ import SymmetricSubgroupAsymptotics.S8Seed22Root65BinaryExtension
 adjunction contains a word-certified larger binary subgroup, retaining
 its actual original-point action. No numerical low-row order is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed22OvergroupCoverage
@@ -291,7 +292,7 @@ theorem complete_of_conjugate (U Q : Subgroup Ambient) (hQU : Q ≤ U)
   · exact Or.inl ⟨i, c, hi⟩
   · right
     have h := PermutationPrimePowerSeedEscape.conjugate 2 32 c⁻¹ _ hescape
-    simpa only [map_inv, inv_smul_smul] using h
+    simpa only [map_inv, inv_smul_smul] using! h
 
 theorem seed_isPGroup : IsPGroup 2 H :=
   IsPGroup.of_card (n := 5) BinaryMenuCayley8T22.exact_card

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsParameters
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexStarLower
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsParameters
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexStarLower
+
+@[expose] public section
 
 /-! A reusable exact-characteristic field-factor budget. The original
 prime-field logarithm is retained, rather than replacing it prematurely
@@ -7,6 +11,7 @@ by log2(q). Applied to the ACTUAL original D4 star lower bound, this
 covers the coarse24 factor in characteristic>=7 and the sharp6 factor
 in every characteristic. No stronger degree lower bound is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFieldFactorPermutationBudget
@@ -20,7 +25,7 @@ theorem field_factor_le_log_of_power (q : CFSG.PrimePower) (C d ell : ℕ)
     (by positivity : (0 : ℝ) < (2 : ℝ) ^ C) hcR
   rw [Real.logb_pow, Real.logb_pow, Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2), mul_one] at hc
   have hc' : (C : ℝ) ≤ (3 * (d : ℝ)) * Real.logb 2 q.prime := by
-    simpa only [Nat.cast_mul, Nat.cast_ofNat] using hc
+    simpa only [Nat.cast_mul, Nat.cast_ofNat] using! hc
   have hq : 0 < q.order := pow_pos q.prime_isPrime.pos _
   have hdR : (q.order : ℝ) ^ d ≤ (ell : ℝ) := by exact_mod_cast hdegree
   have hd := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
@@ -59,13 +64,13 @@ theorem typeD_four_twenty_four_field_budget (q : CFSG.PrimePower) (hp : 7 ≤ q.
     (hell : LeastProperIndex (CFSG.Models.D 4 q) ell) :
     (24 : ℝ) * (Nat.card (q.Field ≃+* q.Field) : ℝ) ≤ 3 * Real.logb 2 ell := by
   apply CFSGFieldFactorPermutationBudget.twenty_four_budget_of_prime_ge_seven q hp ell
-  simpa using typeD_order_power_le_leastProperIndex 4 (by decide) q ell hell
+  simpa using! typeD_order_power_le_leastProperIndex 4 (by decide) q ell hell
 
 theorem typeD_four_six_field_budget (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.D 4 q)] (ell : ℕ)
     (hell : LeastProperIndex (CFSG.Models.D 4 q) ell) :
     (6 : ℝ) * (Nat.card (q.Field ≃+* q.Field) : ℝ) ≤ 3 * Real.logb 2 ell := by
   apply CFSGFieldFactorPermutationBudget.six_budget_of_cubic_degree q ell
-  simpa using typeD_order_power_le_leastProperIndex 4 (by decide) q ell hell
+  simpa using! typeD_order_power_le_leastProperIndex 4 (by decide) q ell hell
 
 end SymmetricSubgroupAsymptotics.CFSGReduction

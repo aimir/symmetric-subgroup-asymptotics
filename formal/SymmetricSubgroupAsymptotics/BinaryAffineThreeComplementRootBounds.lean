@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.BinaryAffineThreeComplementMargins
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryAffineThreeComplementMargins
+
+@[expose] public section
 
 /-! Root comparisons for complementary power three. The Wallis square
 and the exact choose value at a single starting exponent are used
 together. All later exponents use monotonicity, not a finite grid. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryAffineThreeComplementRootBounds
 open BinaryAffineThreeComplementMargins

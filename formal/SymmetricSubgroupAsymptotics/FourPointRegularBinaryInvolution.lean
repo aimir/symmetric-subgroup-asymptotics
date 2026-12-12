@@ -5,6 +5,7 @@ import Mathlib.GroupTheory.GroupAction.Basic
 regular elementary binary subgroup. This identifies a translation from
 its actual action, rather than from an abstract order match. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.FourPointRegularBinaryInvolution

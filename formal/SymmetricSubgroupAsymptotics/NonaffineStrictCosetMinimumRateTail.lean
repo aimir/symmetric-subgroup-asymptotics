@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.NonaffineLocalLargeDegreeOrdinaryAggregate
-import SymmetricSubgroupAsymptotics.ImprimitiveMinimumRateScaling
+module
+
+public import SymmetricSubgroupAsymptotics.NonaffineLocalLargeDegreeOrdinaryAggregate
+public import SymmetricSubgroupAsymptotics.ImprimitiveMinimumRateScaling
+
+@[expose] public section
 
 /-! A minimum-rate strict-coset tail starting at LOCAL degree128.
 The two alternatives retain the genuine two-head/ONE-head distinction.
 All scalar tails are uniform dyadic inductions. No generating-pair,
 model order, action census or desired endpoint fit is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.NonaffineStrictCosetMinimumRateTail
 open ActualWreathChiefUnitMinimumRate
@@ -23,7 +28,7 @@ private theorem cubic_budget (m : ℕ) (hm : 7 ≤ m) : 4*(m+2)^2*(m+5) ≤ 4^m 
       nlinarith only [Nat.zero_le (m^3),Nat.zero_le (m^2),Nat.zero_le m]
     calc
       4*(m+1+2)^2*(m+1+5) ≤ 4*(4*(m+2)^2*(m+5)) := by
-        simpa only [Nat.add_assoc] using hstep
+        simpa only [Nat.add_assoc] using! hstep
       _ ≤ 4*4^m := Nat.mul_le_mul_left _ ih
       _ = 4^(m+1) := by rw [pow_succ]; omega
 
@@ -44,13 +49,13 @@ private theorem dyadic_data (r : ℕ) (hr : 128 ≤ r) :
       Real.logb 2 (r : ℝ) ≤ (m : ℝ)+1 := by
   let m := Nat.log 2 r
   have hm : 7 ≤ m := Nat.le_log_of_pow_le (by decide : 1 < 2)
-    (show 2^7 ≤ r by simpa only [show (2 : ℕ)^7 = 128 by decide] using hr)
+    (show 2^7 ≤ r by simpa only [show (2 : ℕ)^7 = 128 by decide] using! hr)
   have hp : (2 : ℝ)^m ≤ (r : ℝ) := by
     exact_mod_cast Nat.pow_log_le_self 2 (show r ≠ 0 by omega)
   have hh := IntegerLogSquareRootCeilingCertificate.log_upper r 1 (m+1)
     (by omega) (by decide)
-    (by simpa only [pow_one] using (Nat.lt_pow_succ_log_self (by decide : 1 < 2) r).le)
-  exact ⟨m,hm,hp,by simpa only [Nat.cast_add,Nat.cast_one,div_one] using hh⟩
+    (by simpa only [pow_one] using! (Nat.lt_pow_succ_log_self (by decide : 1 < 2) r).le)
+  exact ⟨m,hm,hp,by simpa only [Nat.cast_add,Nat.cast_one,div_one] using! hh⟩
 
 private theorem square_root_margin (r : ℕ) (hr : 128 ≤ r) :
     Real.sqrt (r : ℝ)*Real.sqrt (Real.logb 2 (r : ℝ)+1)+
@@ -164,8 +169,8 @@ theorem one_factor_cost_le (r t ell : ℕ) (hr : 128 ≤ r) (ht : 2 ≤ t)
   have hellR : (2 : ℝ) ≤ ell := by exact_mod_cast hell
   have hL7 : 7 ≤ L := by
     have hh := IntegerLogSquareRootCeilingCertificate.log_lower r 1 7 (by omega) (by decide)
-      (by simpa only [pow_one] using hr)
-    simpa only [Nat.cast_one,div_one] using hh
+      (by simpa only [pow_one] using! hr)
+    simpa only [Nat.cast_one,div_one] using! hh
   have hL : 0 ≤ L := by linarith only [hL7]
   have hl : 0 < l := Real.logb_pos (by norm_num) (by linarith only [hellR])
   have he : 0 < e := Real.logb_pos (by norm_num) (by linarith only [htR])
@@ -174,7 +179,7 @@ theorem one_factor_cost_le (r t ell : ℕ) (hr : 128 ≤ r) (ht : 2 ≤ t)
   have hLl : L ≤ 2*l := by
     have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2) hrR
       (show (r : ℝ) ≤ (ell : ℝ)^2 by exact_mod_cast hrpow)
-    simpa only [Real.logb_pow] using hh
+    simpa only [Real.logb_pow] using! hh
   have huv : u ≤ (31/20 : ℝ)*v := by
     apply (sq_le_sq₀ (Real.sqrt_nonneg _) (by positivity)).mp
     dsimp only [u,v]

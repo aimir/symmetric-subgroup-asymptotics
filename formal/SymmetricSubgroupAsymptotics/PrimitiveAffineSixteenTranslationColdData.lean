@@ -63,7 +63,7 @@ theorem sixteenTwoBlockColdData_eta
     (hr : Nat.card block.Fibre=16) (hs : Nat.card block.Points=2) :
     (sixteenTwoBlockColdData block P hTraceyPerm hr hs).eta=51/50 := by
   change (51/200 : ℝ)*((2*Fintype.card block.Points : ℕ) : ℝ)=51/50
-  have hc : Fintype.card block.Points=2 := by simpa only [Fintype.card_eq_nat_card] using hs
+  have hc : Fintype.card block.Points=2 := by simpa only [Fintype.card_eq_nat_card] using! hs
   rw [hc]
   norm_num
 
@@ -72,7 +72,7 @@ theorem sixteenFourBlockColdData_eta
     (hr : Nat.card block.Fibre=16) (hs : Nat.card block.Points=4) :
     (sixteenFourBlockColdData block P hTraceyPerm hr hs).eta=51/25 := by
   change (51/200 : ℝ)*((2*Fintype.card block.Points : ℕ) : ℝ)=51/25
-  have hc : Fintype.card block.Points=4 := by simpa only [Fintype.card_eq_nat_card] using hs
+  have hc : Fintype.card block.Points=4 := by simpa only [Fintype.card_eq_nat_card] using! hs
   rw [hc]
   norm_num
 

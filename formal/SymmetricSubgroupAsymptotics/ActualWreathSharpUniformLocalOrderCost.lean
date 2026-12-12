@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.ActualWreathUniformLocalOrderCost
-import SymmetricSubgroupAsymptotics.ElementaryChargeSharpRealLogarithmic
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathUniformLocalOrderCost
+public import SymmetricSubgroupAsymptotics.ElementaryChargeSharpRealLogarithmic
+
+@[expose] public section
 
 /-! Uniform ordinary costs retaining both the sharper induced coefficient
 and the ACTUAL local prime multiplicity. The same chief trace and its
 internal simple-factor ranks are charged, with rate at least one paying
 those ranks. No simple two-generation or ordinary +1 bound is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.ActualWreathSharpUniformLocalOrderCost
@@ -40,8 +45,8 @@ theorem genRank_le_half_local_cardFactors :
         MarkedC4.genRank Q := by
   have ht : (2 : ℝ) ≤ Fintype.card I := by exact_mod_cast hI
   have hh := uniform_rate S i hI ((Fintype.card I : ℝ)/2) (by linarith only [ht])
-    (fun c => by simpa only [mul_div_assoc] using c.half)
-  simpa only [mul_div_assoc] using hh
+    (fun c => by simpa only [mul_div_assoc] using! c.half)
+  simpa only [mul_div_assoc] using! hh
 
 theorem genRank_le_log_local_cardFactors :
     (MarkedC4.genRank S.A : ℝ) ≤
@@ -55,14 +60,14 @@ theorem genRank_le_log_local_cardFactors :
   have hsle : Real.sqrt (Real.logb 2 t) ≤ t :=
     (Real.sqrt_le_iff).mpr ⟨by linarith only [ht],LargeOrbitGeneratorNumerics.logb_le_square ht⟩
   have hunit : (1 : ℝ) ≤ t/Real.sqrt (Real.logb 2 t) :=
-    (le_div_iff₀ hs).mpr (by simpa only [one_mul] using hsle)
+    (le_div_iff₀ hs).mpr (by simpa only [one_mul] using! hsle)
   have hsharp : (1 : ℝ) ≤ Real.sqrt (5/3) := by
     nlinarith only [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5/3),
       Real.sqrt_nonneg (5/3 : ℝ)]
   have hrate : (1 : ℝ) ≤ Real.sqrt (5/3)*t/Real.sqrt (Real.logb 2 t) := by
     have hh := mul_le_mul hsharp hunit (by norm_num : (0 : ℝ) ≤ 1)
       (Real.sqrt_nonneg (5/3 : ℝ))
-    simpa only [one_mul,mul_div_assoc] using hh
+    simpa only [one_mul,mul_div_assoc] using! hh
   have hh := uniform_rate S i hI
     (Real.sqrt (5/3)*t/Real.sqrt (Real.logb 2 t)) hrate
     (fun c => by

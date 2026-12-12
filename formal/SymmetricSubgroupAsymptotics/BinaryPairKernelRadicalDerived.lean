@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalPresentation
 /-! The relative radical of the actual elementary pair kernel belongs to
 the original derived group, with no abelianization saturation assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 variable {X : Type} {w : ℕ} {U : Subgroup (Equiv.Perm X)}
@@ -20,7 +23,7 @@ theorem kernel_relativeRadical_le_derived :
     change (n : U) ^ 2 ∈ commutator U
     rw [F.physical_kernel_pow_two n]
     exact (commutator U).one_mem
-  · simpa only [commutator_def] using
+  · simpa only [commutator_def] using!
       (Subgroup.commutator_mono (show F.top.ker ≤ ⊤ from le_top) le_rfl)
 
 theorem radical_coordinate_le_derived

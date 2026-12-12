@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPairedMatrixActions
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6DerivedRootImages
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPairedMatrixActions
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6DerivedRootImages
+
+@[expose] public section
 
 /-! Every positive paired simple root has the action of a literal element
 of the DERIVED original fixed E6 subgroup. A coefficient-one A2 commutator
 and conjugation by an original fixed paired Weyl word work for every q. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical commutatorElement
@@ -21,7 +26,7 @@ theorem paired_positive_action_mem_derived (q : CFSG.PrimePower) (j : Fin 2)
     CFSG.Models.e6Twist (fun _=>q.order) (pairedRoot q false i t) (pairedRoot q false j 1)
   let w := pairedWeyl q i
   let d : Derived q := ⟨w⁻¹*c.val*w,by
-    simpa only [inv_inv] using
+    simpa only [inv_inv] using!
       (inferInstance : (commutator (Fixed q)).Normal).conj_mem c.val c.property w⁻¹⟩
   refine ⟨d,?_⟩
   have he : (matrixPairedWeyl q i)⁻¹*

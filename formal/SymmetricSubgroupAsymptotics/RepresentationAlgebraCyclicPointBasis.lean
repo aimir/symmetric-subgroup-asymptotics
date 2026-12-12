@@ -5,6 +5,7 @@ coordinate basis makes every invariant subspace cyclic. Only the displayed
 basis recurrence is needed; the operator need not be a group element. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical MonoidAlgebra BigOperators
 
@@ -32,7 +33,7 @@ def algebraPointCycleWitness {k : Type} [Field k] {d : ℕ}
         intro h
         apply hj
         have he := congrArg p.symm h
-        simpa only [p.symm_apply_apply] using he
+        simpa only [p.symm_apply_apply] using! he
       simp only [if_neg hji, zero_mul]
     · simp
 

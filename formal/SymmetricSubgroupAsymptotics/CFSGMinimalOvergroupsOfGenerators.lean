@@ -1,10 +1,15 @@
-import Mathlib.Algebra.Group.Subgroup.Lattice
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Lattice
+
+@[expose] public section
 
 /-! A separating family of actual generator overgroups is precisely the
 minimal strict overgroup family when every strict overgroup contains one
 of those generators. The hypotheses concern literal subgroup membership;
 no BN-pair, rank-one presentation, or group recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGMinimalOvergroupsOfGenerators
 variable {G I : Type*} [Group G]

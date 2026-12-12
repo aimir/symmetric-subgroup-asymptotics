@@ -6,6 +6,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 the nonzero translation-fixed vector to a basis vector force generation.
 Irreducibility is proved from these displayed actions, never assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryRegularTranslationGeneration

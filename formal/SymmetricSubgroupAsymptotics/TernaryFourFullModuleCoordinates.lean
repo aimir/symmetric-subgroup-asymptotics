@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.TernaryFourAugmentationCentralCore
-import SymmetricSubgroupAsymptotics.TernaryA4SectionRegularEmbedding
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryFourAugmentationCentralCore
+public import SymmetricSubgroupAsymptotics.TernaryA4SectionRegularEmbedding
+
+@[expose] public section
 
 /-! The full original four-coordinate module is the direct sum of its
 augmentation and its fixed diagonal, because four is one in F3. The
@@ -79,7 +83,7 @@ theorem conjugate_translation (g : Equiv.Perm (Fin 4)) (v : FullVector) :
     change (1 : ZMod 3) * v (g.symm i) = v (g.symm i)
     exact one_mul _
   simpa only [map_mul,map_inv,pointAction_inl,pointAction_inr,
-    SemidirectProduct.right_inr,hlin] using he
+    SemidirectProduct.right_inr,hlin] using! he
 
 variable (R : Subgroup LinearGroup) (hR : R ≤ hom.range)
 

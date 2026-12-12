@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDLinearParameters
-import SymmetricSubgroupAsymptotics.CFSGTwistedDMaximalSingularDimension
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDLinearParameters
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDMaximalSingularDimension
+
+@[expose] public section
 
 /-! The literal negative maximal singular space in the actual fixed
 carrier has dimension r-1 and is recognized by vanishing of all positive
 coordinates. Its anisotropic coordinate is zero; no complementary split
 dimension identity is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDNegativeSpaceCoordinates

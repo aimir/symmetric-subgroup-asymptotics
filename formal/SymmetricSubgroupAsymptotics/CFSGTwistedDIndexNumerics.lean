@@ -1,9 +1,14 @@
-import Mathlib.Tactic.Linarith
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Tactic.Linarith
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Two literal hyperbolic-frame charts have ample room to pay the
 coarse fixed-vector orbit index, even after a centre of order two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDIndexNumerics
 
 theorem scaled_square_lt (q s ell z : ℕ) (hq : 2 ≤ q) (hz : z ≤ 2)

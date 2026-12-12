@@ -119,7 +119,7 @@ theorem irreducible_of_singer_mem (R : Subgroup LinearGroup) (ha : singer ∈ R)
   apply top_unique
   intro y _hy
   by_cases hy0 : y = 0
-  · simpa only [hy0] using S.zero_mem
+  · simpa only [hy0] using! S.zero_mem
   obtain ⟨i, hi⟩ := singer_nonzero_orbit x y hx0 hy0
   rw [← hi]
   exact hS (singer ^ i.val) (R.pow_mem ha i.val) x hx
@@ -201,9 +201,9 @@ theorem linearPerm_mem_of_generators {I : Type} (g : I → LinearGroup)
     linearPerm r ∈ H := by
   induction hr using Subgroup.closure_induction with
   | mem r hr => obtain ⟨i, rfl⟩ := hr; exact hg i
-  | one => simpa only [map_one] using H.one_mem
-  | mul r s _ _ hr hs => simpa only [map_mul] using H.mul_mem hr hs
-  | inv r _ hr => simpa only [map_inv] using H.inv_mem hr
+  | one => simpa only [map_one] using! H.one_mem
+  | mul r s _ _ hr hs => simpa only [map_mul] using! H.mul_mem hr hs
+  | inv r _ hr => simpa only [map_inv] using! H.inv_mem hr
 
 /-- A certificate for the literal generated linear permutations transports
 directly to the abstract linear subgroup used by `AffineModel`. -/

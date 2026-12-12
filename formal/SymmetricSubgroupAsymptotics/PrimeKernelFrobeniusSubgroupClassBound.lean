@@ -2,10 +2,12 @@ import SymmetricSubgroupAsymptotics.FrobeniusAbelianClassBound
 import SymmetricSubgroupAsymptotics.SemidirectSubgroupOverKernel
 import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
 
+import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
 /-! All subgroups of an abelian-by-abelian Frobenius group with prime
 kernel have at most |N| classes. The actual kernel intersection is
 trivial or whole; both branches retain the actual projected subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimeKernelFrobeniusSubgroupClassBound
 open SemidirectSubgroupOverKernel

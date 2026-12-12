@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationElements
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBImageRealization
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationElements
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBImageRealization
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! Noncommutativity on the SAME original B Serre-image space, in every
 characteristic. The witness uses a chain root and tests its actual action
 on its original E-generator image. No natural scalar-centralizer theorem
 is required in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped TensorProduct

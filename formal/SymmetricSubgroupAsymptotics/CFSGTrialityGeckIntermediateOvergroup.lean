@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedUpperNormalizer
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOvergroupWeylExtraction
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedRootLineCell
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedUpperNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOvergroupWeylExtraction
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedRootLineCell
+
+@[expose] public section
 
 /-! Every strict overgroup of the intrinsic fixed upper normalizer in
 an actual intermediate fixed matrix group contains one of the two

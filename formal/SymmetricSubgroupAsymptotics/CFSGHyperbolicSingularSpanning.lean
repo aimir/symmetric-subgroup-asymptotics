@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHyperbolicPlaneProjection
-import Mathlib.Tactic.Push
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHyperbolicPlaneProjection
+public import Mathlib.Tactic.Push
+
+@[expose] public section
 
 /-! An actual hyperbolic pair makes the singular vectors span: a
 linear functional vanishing on every singular vector is zero. A genuine
 nonzero singular vector in a nondegenerate symmetric space supplies
 such a pair by an explicit correction. No finite-field count is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHyperbolicSingularSpanning
 open CFSGHyperbolicPlaneProjection
@@ -34,7 +39,7 @@ theorem exists_hyperbolic_partner (h2 : (2 : K) ≠ 0)
   · rw [norm_sub_singular B hs e z he0]
     dsimp [t]
     field_simp [h2, hz] <;> ring
-  · simpa only [map_sub, map_smul, smul_eq_mul, he0, mul_zero, sub_zero] using hz
+  · simpa only [map_sub, map_smul, smul_eq_mul, he0, mul_zero, sub_zero] using! hz
 
 theorem functional_eq_zero_of_singular (h2 : (2 : K) ≠ 0)
     (hs : ∀ x y, B x y = B y x) (e f : V)
@@ -57,7 +62,7 @@ theorem functional_eq_zero_of_singular (h2 : (2 : K) ≠ 0)
     field_simp [h2, hc] <;> ring
   have hlz : l z = 0 := by
     have hh := hl (z + e + t • f) hw
-    simpa only [map_add, map_smul, smul_eq_mul, hle, hlf, mul_zero, add_zero] using hh
+    simpa only [map_add, map_smul, smul_eq_mul, hle, hlf, mul_zero, add_zero] using! hh
   have hzx : l z = l x := by
     change l (projection B e f x) = l x
     rw [projection_apply]

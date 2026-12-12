@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.OriginalAffineSharpDyadicBands
-import SymmetricSubgroupAsymptotics.OriginalAffineQuotientPrimeMultiplicity
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalAffineSharpDyadicBands
+public import SymmetricSubgroupAsymptotics.OriginalAffineQuotientPrimeMultiplicity
+
+@[expose] public section
 
 /-! Small scalar seeds for original affine actions. These use the literal
 complement quotient, not subgroup catalogues: all one-dimensional local
@@ -7,6 +11,7 @@ degrees at least11, the two-dimensional interval25..32, and the actual
 ternary cubic translation profile. The actual smaller-top ceiling remains
 explicit; no fitted group-bound premise is exposed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalAffineSharpSmallSeeds
 open OriginalAffineBlockCharacteristicHead
@@ -54,7 +59,7 @@ private theorem genRank_le_of_bounds (C₀ s₀ R₀ : ℝ)
   have hmargin : (C+2)^2*(9*s+64) ≤ 36*(r : ℝ)^2 := by
     have hsq := (sq_le_sq₀ (show 0 ≤ C+2 by linarith only [hC0])
       (show 0 ≤ C₀+2 by linarith only [hC₀])).mpr
-        (by simpa only [add_comm] using add_le_add_right hC 2)
+        (by simpa only [add_comm] using! add_le_add_right hC 2)
     calc
       (C+2)^2*(9*s+64) ≤ (C₀+2)^2*(9*s+64) :=
         mul_le_mul_of_nonneg_right hsq (by linarith only [hs0])
@@ -76,7 +81,7 @@ private theorem genRank_le_of_bounds (C₀ s₀ R₀ : ℝ)
   have hreal := AffineSharpMultiplicityCeilingMargin.aggregate_le C s (r : ℝ)
     (MarkedC4.genRank J : ℝ) t hC0 hs0 (by positivity) (by positivity) ht hmargin
       (hh.trans (add_le_add le_rfl htopR)) (hl.trans (add_le_add le_rfl htopR))
-  have hdegree : n = r*t := by simpa only [Nat.card_fin] using block.degree_product.symm
+  have hdegree : n = r*t := by simpa only [Nat.card_fin] using! block.degree_product.symm
   have hdegreeR : (n : ℝ) = (r : ℝ)*(t : ℝ) := by exact_mod_cast hdegree
   have hlogn : Real.logb 2 (n : ℝ) = s+Real.logb 2 (t : ℝ) := by
     rw [hdegreeR,Real.logb_mul (by exact_mod_cast hr0) (by exact_mod_cast ht0)]
@@ -103,15 +108,15 @@ theorem genRank_le_of_dimension_one (hd : translationDimension J block P ≤ 1)
   simp only [one_mul] at hc
   by_cases h12 : 12 ≤ Nat.card block.Fibre
   · have hs := IntegerLogSquareRootCeilingCertificate.log_upper (Nat.card block.Fibre) 1 4
-      (by omega) (by decide) (by simpa only [pow_one] using hsmall)
+      (by omega) (by decide) (by simpa only [pow_one] using! hsmall)
     have hs' : Real.logb 2 (Nat.card block.Fibre : ℝ) ≤ 4 := by
-      simpa only [Nat.cast_ofNat,Nat.cast_one,div_one] using hs
+      simpa only [Nat.cast_ofNat,Nat.cast_one,div_one] using! hs
     exact genRank_le_of_bounds J block P 5 4 12 (by linarith only [hc,hs']) hs'
       (by exact_mod_cast h12) (by norm_num) (by norm_num) i htop
   · have he : Nat.card block.Fibre = 11 := by omega
     have hs := IntegerLogSquareRootCeilingCertificate.log_upper 11 2 7 (by decide)
       (by decide) (by decide)
-    have hs' : Real.logb 2 (Nat.card block.Fibre : ℝ) ≤ 7/2 := by simpa only [he] using hs
+    have hs' : Real.logb 2 (Nat.card block.Fibre : ℝ) ≤ 7/2 := by simpa only [he] using! hs
     exact genRank_le_of_bounds J block P (9/2) (7/2) 11
       (by linarith only [hc,hs']) hs' (by exact_mod_cast hr)
       (by norm_num) (by norm_num) i htop
@@ -121,9 +126,9 @@ theorem genRank_le_of_dimension_two_interval (hd : translationDimension J block 
     (htop : MarkedC4.genRank block.Top ≤ traceyPermutationGeneratorCeiling (Nat.card block.Points)) :
     MarkedC4.genRank J ≤ traceyPermutationGeneratorCeiling n := by
   have hs := IntegerLogSquareRootCeilingCertificate.log_upper (Nat.card block.Fibre) 1 5
-    (by omega) (by decide) (by simpa only [pow_one] using hr')
+    (by omega) (by decide) (by simpa only [pow_one] using! hr')
   have hs' : Real.logb 2 (Nat.card block.Fibre : ℝ) ≤ 5 := by
-    simpa only [Nat.cast_ofNat,Nat.cast_one,div_one] using hs
+    simpa only [Nat.cast_ofNat,Nat.cast_one,div_one] using! hs
   have hs0 : 0 ≤ Real.logb 2 (Nat.card block.Fibre : ℝ) :=
     Real.logb_nonneg (by norm_num) (by exact_mod_cast (show 1 ≤ Nat.card block.Fibre by omega))
   have hdR : (translationDimension J block P : ℝ) ≤ 2 := by exact_mod_cast hd
@@ -153,7 +158,7 @@ theorem genRank_le_of_ternary_cubic (hp : P.p = 3)
   have hs := IntegerLogSquareRootCeilingCertificate.log_upper 27 1 5
     (by decide) (by decide) (by decide)
   have hs' : Real.logb 2 (Nat.card block.Fibre : ℝ) ≤ 5 := by
-    simpa only [hr,div_one,Nat.cast_ofNat,Nat.cast_one] using hs
+    simpa only [hr,div_one,Nat.cast_ofNat,Nat.cast_one] using! hs
   exact genRank_le_of_bounds J block P 12 5 25 hc hs'
     (by rw [hr]; norm_num) (by norm_num) (by norm_num) i htop
 

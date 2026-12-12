@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticNaturalVectorOrbit
-import SymmetricSubgroupAsymptotics.CFSGSymplecticNaturalPairingPreservation
-import SymmetricSubgroupAsymptotics.CFSGSymplecticTransvectionActualRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticNaturalVectorOrbit
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticNaturalPairingPreservation
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticTransvectionActualRoots
+
+@[expose] public section
 
 /-! Every natural symplectic transvection is an actual original-group
 word: conjugate the same long-root element by the checked nonzero-vector

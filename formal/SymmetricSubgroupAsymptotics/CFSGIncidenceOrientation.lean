@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGConnectedBipartiteOrientation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGConnectedBipartiteOrientation
+
+@[expose] public section
 
 /-! A reusable incidence-geometry orientation lemma. Common neighbours
 connect the point side, and every hyperplane has a point. Every incidence
 automorphism then either preserves both sides or exchanges them globally. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGIncidenceOrientation
@@ -15,6 +20,7 @@ def incidenceGraph (R : P → H → Prop) : SimpleGraph (P ⊕ H) where
     | .inr h, .inl p => R p h
     | _, _ => False
   symm := by
+    constructor
     intro x y h
     cases x <;> cases y <;> exact h
   loopless := by

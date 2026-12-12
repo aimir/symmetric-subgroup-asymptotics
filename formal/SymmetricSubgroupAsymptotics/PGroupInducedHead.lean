@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.PrimeCosetGridCoordinates
-import SymmetricSubgroupAsymptotics.TernaryGridWidth
-import SymmetricSubgroupAsymptotics.RepresentationCoinvariantHead
-import SymmetricSubgroupAsymptotics.InducedElementHead
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeCosetGridCoordinates
+public import SymmetricSubgroupAsymptotics.TernaryGridWidth
+public import SymmetricSubgroupAsymptotics.RepresentationCoinvariantHead
+public import SymmetricSubgroupAsymptotics.InducedElementHead
+
+@[expose] public section
 
 /-!
 # Intrinsic heads of actual induced subrepresentations of finite 3-groups

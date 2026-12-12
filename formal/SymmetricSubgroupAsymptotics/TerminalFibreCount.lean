@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.TerminalRetractions
-import SymmetricSubgroupAsymptotics.BinaryAbelianization
+module
+
+public import SymmetricSubgroupAsymptotics.TerminalRetractions
+public import SymmetricSubgroupAsymptotics.BinaryAbelianization
+
+@[expose] public section
 
 /-! Exact central-extension fibres retaining the original splitting annihilator. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -12,7 +17,7 @@ variable {X Y K A : Type*} [Group X] [Group Y] [AddCommGroup K] [Module (ZMod 2)
     [AddCommGroup A] [Module (ZMod 2) A]
     (π : X →* Y) (e : Multiplicative K ≃* π.ker)
 
-private theorem restriction_zero_iff (f : Additive X →+ A) :
+theorem TerminalFibreCount.restriction_zero_iff (f : Additive X →+ A) :
     f ∈ (terminalVectorRestriction π e (A := A)).ker ↔
       (MonoidHom.toAdditive π).ker ≤ f.ker := by
   constructor
@@ -23,7 +28,7 @@ private theorem restriction_zero_iff (f : Additive X →+ A) :
       congrArg Subtype.val (e.apply_symm_apply _)
     have h := LinearMap.congr_fun hf k
     change f (Additive.ofMul (terminalKernelInclusion π e (Multiplicative.ofAdd k))) = 0 at h
-    simpa only [he] using h
+    simpa only [he, ofMul_toMul, AddMonoidHom.mem_ker] using h
   · intro h
     apply LinearMap.ext
     intro k
@@ -33,7 +38,7 @@ private theorem restriction_zero_iff (f : Additive X →+ A) :
 of homomorphisms on the actual complete quotient Y. -/
 def terminalZeroRestrictionEquiv (hπ : Function.Surjective π) :
     (terminalVectorRestriction π e (A := A)).ker ≃ (Additive Y →+ A) :=
-  (Equiv.subtypeEquivRight (restriction_zero_iff π e)).trans
+  (Equiv.subtypeEquivRight (TerminalFibreCount.restriction_zero_iff π e)).trans
     ((MonoidHom.toAdditive π).liftOfSurjective (by
       intro y
       obtain ⟨x,hx⟩ := hπ y.toMul
@@ -124,6 +129,10 @@ section FiniteCounts
 
 variable [Finite X] [Finite Y] [Finite K]
 attribute [local instance] Fintype.ofFinite
+
+local instance terminalFibreCountFiniteDual : Finite (Module.Dual (ZMod 2) K) :=
+  Finite.of_injective (fun f : Module.Dual (ZMod 2) K ↦ (f : K → ZMod 2))
+    DFunLike.coe_injective
 
 /-- Exact all-lifts count with the original kernel intersections retained. -/
 theorem terminal_all_lifts_count (hπ : Function.Surjective π)

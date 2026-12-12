@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryFirstColumn
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryParabolicFactorization
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleOpposite
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRankOneGeneration
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRankTwoGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryFirstColumn
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryParabolicFactorization
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleOpposite
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRankOneGeneration
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRankTwoGeneration
+
+@[expose] public section
 
 /-! Actual Gaussian generation of the SAME natural defining-fixed
 group by its literal U and signed-reversal opposite. The induction drops

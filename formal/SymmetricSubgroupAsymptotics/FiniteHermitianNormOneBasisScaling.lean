@@ -6,6 +6,7 @@ import Mathlib.LinearAlgebra.Determinant
 Hermitian isometry: scale ONE orthonormal basis vector and fix the rest.
 This constructs the determinant witness and assumes no order formula. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -27,7 +28,7 @@ theorem exists_isometry_determinant {K I : Type*} [Field K] [Fintype I]
   let e := b.equiv b' (Equiv.refl (Fin n))
   have hd (i : Fin n) : sigma (d i : K)*(d i : K)=1 := by
     by_cases hi : i=i₀
-    · simpa only [d,if_pos hi] using hz
+    · simpa only [d,if_pos hi] using! hz
     · simp only [d,if_neg hi,Units.val_one,map_one,mul_one]
   have hb' : ∀ i j, hermitianPair sigma H (b' i) (b' j)=if i=j then 1 else 0 := by
     intro i j

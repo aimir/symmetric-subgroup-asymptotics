@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CFSGAlternatingSmallCrossSeed
 the double transposition (0 4)(A B). Its rotation conjugate has the same
 outside swap, which cancels to give the adjacent cycle on (4,0,1). -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

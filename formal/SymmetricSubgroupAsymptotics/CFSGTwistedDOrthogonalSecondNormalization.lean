@@ -1,15 +1,20 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankHyperbolicPairs
-import SymmetricSubgroupAsymptotics.CFSGTwistedDTailTwist
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankChainLift
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailQuadratic
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorCoordinates
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexFlagVectors
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankHyperbolicPairs
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDTailTwist
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankChainLift
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailQuadratic
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexFlagVectors
+
+@[expose] public section
 
 /-! A singular vector orthogonal to the first positive axis and with
 nonzero tail is normalized to the second positive axis by an actual
 relative word fixing the first. This is the literal two-plane orbit
 step, valid already when the ambient relative rank is four. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSelectedRootElement
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWordIdentity
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordAlgebra
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSelectedRootElement
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWordIdentity
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordAlgebra
+
+@[expose] public section
 
 /-! Actual Weyl-word conjugation transports selected root elements with
 an integer unit parameter change. The SAME sign works over every ring;

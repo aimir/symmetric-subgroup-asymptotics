@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorTwiceQuadraticSylowTail
-import SymmetricSubgroupAsymptotics.PGroupCardPowerDivisibility
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalFiniteBruhatCover
-import SymmetricSubgroupAsymptotics.CFSGFFourE6HeisenbergIndex
-import SymmetricSubgroupAsymptotics.CFSGFFourCompleteOuterBudget
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorTwiceQuadraticSylowTail
+public import SymmetricSubgroupAsymptotics.PGroupCardPowerDivisibility
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalFiniteBruhatCover
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6HeisenbergIndex
+public import SymmetricSubgroupAsymptotics.CFSGFFourCompleteOuterBudget
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+
+@[expose] public section
 
 /-! The same original F4 positive Sylow and Heisenberg index supply
 r=4 and a=24. This family consumer has no model generation callback. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleFFourOneFactorOrdinaryTail
 open PrimitiveSocleRawStructure CFSGFFourE6OriginalProjection
@@ -36,7 +41,7 @@ theorem genRank_le_ceiling (hk : D.factorCount = 1) (q : CFSG.PrimePower)
     have hc := CFSGFFourE6OriginalFiniteBruhatCover.originalPositiveSylow_card_le q.Field q.prime
     rw [q.card_field] at hc
     change Nat.card P ≤ (q.prime ^ q.exponent) ^ 24 at hc
-    simpa only [pow_mul] using hc
+    simpa only [pow_mul] using! hc
   have houter : SufficientOuterOrderBudget ell (Nat.card (Outer D.Simple)) := by
     rw [CFSGReduction.outer_card_congr e]
     exact CFSGFFourCompleteOuterBudget.typeFFour_sufficient_outer_budget q ell hellM

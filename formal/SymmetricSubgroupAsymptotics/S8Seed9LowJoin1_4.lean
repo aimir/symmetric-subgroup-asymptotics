@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.FiniteNormalizerPElementExtension
 /-! The join of the two actual low rows contains an ordinary-word
 certified larger binary subgroup. No exact join order is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.S8Seed9LowJoin1_4
 open S8Seed9LeftCosets S8Seed9LowModels FiniteNormalizerPElementExtension

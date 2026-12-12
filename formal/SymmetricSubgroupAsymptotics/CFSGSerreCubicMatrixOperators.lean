@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreCubicMatrixData
-import SymmetricSubgroupAsymptotics.CFSGIntegralCubicRootOperators
-import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixBaseChange
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreCubicMatrixData
+public import SymmetricSubgroupAsymptotics.CFSGIntegralCubicRootOperators
+public import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixBaseChange
+
+@[expose] public section
 
 /-! Shared integral divided-power and original tensor-base-change
 intertwiners for genuine cubic-root matrix realizations. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped TensorProduct

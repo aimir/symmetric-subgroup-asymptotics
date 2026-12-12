@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleRootDegrees
-import SymmetricSubgroupAsymptotics.CFSGGradedQuadraticFirstLayer
-import SymmetricSubgroupAsymptotics.CFSGE6GeckSignedSimpleParameters
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingHom
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckAdjacentCartanSign
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleRootDegrees
+public import SymmetricSubgroupAsymptotics.CFSGGradedQuadraticFirstLayer
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckSignedSimpleParameters
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingHom
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckAdjacentCartanSign
+
+@[expose] public section
 
 /-! The paired parameter in the actual middle A3 product is unique.
 Conjugation by W3 puts it back in the two original simple coordinates;
@@ -132,7 +136,7 @@ theorem middleFactor_snd_eq (K : Type) [Field K] (sigma : K ≃+* K)
   rw [map_mul, map_mul, reflectedHighest_leading_one, reflectedHighest_leading_one,
     one_mul, one_mul] at hl
   have htwo := congrArg (fun x : Multiplicative (Fin 6 → K) => x.toAdd 2) hl
-  dsimp only at htwo
+  dsimp (config := { failIfUnchanged := false }) only at htwo
   rw [pairedPositive_leading_two, pairedPositive_leading_two] at htwo
   exact neg_inj.mp htwo
 

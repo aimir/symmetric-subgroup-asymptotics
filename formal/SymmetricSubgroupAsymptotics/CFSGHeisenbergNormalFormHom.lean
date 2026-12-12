@@ -1,6 +1,10 @@
-import Mathlib.Tactic.Group
-import SymmetricSubgroupAsymptotics.CFSGHeisenbergCoordinateGroup
-import Mathlib.GroupTheory.NoncommPiCoprod
+module
+
+public import Mathlib.Tactic.Group
+public import SymmetricSubgroupAsymptotics.CFSGHeisenbergCoordinateGroup
+public import Mathlib.GroupTheory.NoncommPiCoprod
+
+@[expose] public section
 
 /-! The division-free ordered normal form for Heisenberg coordinates.
 The collecting relation is stated on actual homomorphisms and will be

@@ -5,6 +5,7 @@ abelian. The supplement remains the actual abelian flip kernel; no splitting
 or extension of characters from a subgroup is assumed. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TwelvePointRemainingStructural
 

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineExactChooseDivisorCost
-import SymmetricSubgroupAsymptotics.SevenComplementCeilingAggregation
-import SymmetricSubgroupAsymptotics.BinarySmallComplementSevenEntropy
-import SymmetricSubgroupAsymptotics.LargestPrimePowerEntropy
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineExactChooseDivisorCost
+public import SymmetricSubgroupAsymptotics.SevenComplementCeilingAggregation
+public import SymmetricSubgroupAsymptotics.BinarySmallComplementSevenEntropy
+public import SymmetricSubgroupAsymptotics.LargestPrimePowerEntropy
+
+@[expose] public section
 
 /-! The literal original affine block action on the whole complementary
 power interval [7,15]. The binary primary exponent is arbitrary above
@@ -9,6 +13,7 @@ five. Both divisors, the complementary entropy, and the smaller-top
 ceiling belong to the same actual top degree. No action catalogue or
 scalar fitting premise is used. Small dominant powers remain separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineSevenComplementInterval
 open OriginalAffineBlockCharacteristicHead OriginalBinaryAffineExactChooseDivisorCost
@@ -45,7 +50,7 @@ theorem genRank_le_ceiling_of_other_power_interval (hp : P.p = 2)
   let C : ℝ := totalMultiplicity d
   let m : ℝ := matchingMultiplicity d 2
   have ht : 2 ≤ t := by
-    simpa only [t,Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [t,Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have ht0 : t ≠ 0 := by omega
   have hrprime := Nat.prime_of_mem_primeFactors hr
   have hproduct : 2^a*v ∣ t :=
@@ -53,7 +58,7 @@ theorem genRank_le_ceiling_of_other_power_interval (hp : P.p = 2)
       (Ne.symm hr2)).mul_dvd_of_dvd_of_dvd (Nat.ordProj_dvd t 2) (Nat.ordProj_dvd t r)
   have hMv : 2^a*v ≤ t := Nat.le_of_dvd (by omega : 0 < t) hproduct
   have hpow64 : (64 : ℕ) ≤ 2^a := by
-    simpa using Nat.pow_le_pow_right (by decide : 0 < (2 : ℕ)) ha6
+    simpa using! Nat.pow_le_pow_right (by decide : 0 < (2 : ℕ)) ha6
   have hv7' : 7 ≤ v := hv7
   have ht256 : 256 ≤ t := by nlinarith only [hMv,hpow64,hv7']
   have hL8 : 8 ≤ Real.logb 2 (t : ℝ) := by
@@ -63,7 +68,7 @@ theorem genRank_le_ceiling_of_other_power_interval (hp : P.p = 2)
       rw [show (256 : ℝ) = 2^8 by norm_num,Real.logb_pow,
         Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),mul_one]
       norm_num
-    simpa only [heq] using hh
+    simpa only [heq] using! hh
   obtain ⟨hB0,hB16,hBv⟩ :=
     BinarySmallComplementSevenEntropy.otherPart_log_bounds t v ht0 hv7 hv15 hother
   have hprod : (t : ℝ) = (2 : ℝ)^a*((t / 2^a : ℕ) : ℝ) := by
@@ -119,7 +124,7 @@ theorem genRank_le_ceiling_of_other_power_interval (hp : P.p = 2)
   have htopR : (MarkedC4.genRank block.Top : ℝ) ≤
       (traceyPermutationGeneratorCeiling t : ℝ) := by
     exact_mod_cast (show MarkedC4.genRank block.Top ≤ traceyPermutationGeneratorCeiling t by
-      simpa only [t,Fintype.card_eq_nat_card] using htop)
+      simpa only [t,Fintype.card_eq_nat_card] using! htop)
   change (MarkedC4.genRank block.Top : ℝ) ≤
     (⌈(t : ℝ)/Real.sqrt (Real.logb 2 (t : ℝ))⌉₊ : ℝ) at htopR
   have hreal := SevenComplementCeilingAggregation.aggregate_le a d t v ha6 hd1 hd6
@@ -128,7 +133,7 @@ theorem genRank_le_ceiling_of_other_power_interval (hp : P.p = 2)
   have hn : n = 2^d*t := by
     calc
       n = Nat.card block.Fibre*Nat.card block.Points := by
-        simpa only [Nat.card_fin] using block.degree_product.symm
+        simpa only [Nat.card_fin] using! block.degree_product.symm
       _ = 2^d*t := by
         rw [fibre_card_eq_prime_pow_dimension J block P,hp]
         simp only [d,t,Fintype.card_eq_nat_card]
@@ -164,7 +169,7 @@ theorem genRank_le_ceiling_of_some_other_power_seven (hp : P.p = 2)
     rw [hvr]
     exact Nat.le_of_lt_succ (show r^t.factorization r < 16 from hother r hr hr2)
   exact genRank_le_ceiling_of_other_power_interval J block P hp hd6 i ha6 r hr hr2
-    (by simpa only [hvr] using hv7) (by simpa only [hvr] using hv15)
-    (by simpa only [hvr] using hpowers) htop
+    (by simpa only [hvr] using! hv7) (by simpa only [hvr] using! hv15)
+    (by simpa only [hvr] using! hpowers) htop
 
 end SymmetricSubgroupAsymptotics.OriginalBinaryAffineSevenComplementInterval

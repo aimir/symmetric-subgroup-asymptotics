@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryS16UnrecordedCyclicFourRecovery
-import SymmetricSubgroupAsymptotics.BinaryS16UnrecordedOrbitImageRecoveryCore
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16UnrecordedCyclicFourRecovery
+public import SymmetricSubgroupAsymptotics.BinaryS16UnrecordedOrbitImageRecoveryCore
+
+@[expose] public section
 
 /-!
 # Complete restriction image on the unrecorded cyclic-four branch
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 open scoped Classical
@@ -44,7 +49,7 @@ theorem cyclicFour_sourceOrbitImage_is_targetOrbitImage
       OrbitCertificate.cyclicFour W hpoint R) :
     ∃ p : OrbitProfileFromOrbits.Orbit (targetSubgroup C A),
       ∃ hp : p.orbit = o.orbit,
-        relabelSubgroup (Equiv.setCongr hp)
+        relabelSubgroup (Set.equivOfEq hp)
             (OrbitProfileFromOrbits.orbitImage (targetSubgroup C A) p) =
           OrbitProfileFromOrbits.orbitImage (subgroup C A) o := by
   let H := subgroup C A
@@ -55,7 +60,7 @@ theorem cyclicFour_sourceOrbitImage_is_targetOrbitImage
     have hfull : OrbitProfileFullOn mixtureAction
         (BinaryS16FusionNaturalPointChart.pointChart H hH)
         (targetSubgroup C A) := by
-      simpa only [H,hH,targetSubgroup] using targetSubgroup_full C A
+      simpa only [H,hH,targetSubgroup] using! targetSubgroup_full C A
     let j : Fin ((BinaryS16JointOrbitData.data H hH).multiplicity o) :=
       ⟨0,by simp⟩
     let q : Occurrence H hH := ⟨o,j⟩

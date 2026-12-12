@@ -8,6 +8,9 @@ import SymmetricSubgroupAsymptotics.CFSGTypeASuzukiModelGoodSylow
 original matrix Sylow, its soluble normalizer, and its opposite generate
 before passage through the actual central quotient and Serre realization. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
 open CFSGSymplecticSerreMatrices CFSGSymplecticUnipotent

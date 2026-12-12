@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryEightTop31K45JointCounts
 twelve retained spaces. Actual31 invariance and the existing regularE8
 coverage prove this; no original normal-subgroup census is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryEightTop31K45AxisCoverage
 open BinaryEightTop31CoordinateAction BinaryEightTop31K45JointCounts

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.JointCapacityEffectiveEnvelope
-import SymmetricSubgroupAsymptotics.BinaryCarrierStarEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.JointCapacityEffectiveEnvelope
+public import SymmetricSubgroupAsymptotics.BinaryCarrierStarEnvelope
+
+@[expose] public section
 
 /-! Pure scalar comparisons with the twelve displayed H16 rows.
 The original row retains its literal order coordinate. Only the effective
@@ -7,6 +11,7 @@ polygon budget min(n,k+m) is compared with the displayed order coordinate.
 These certificates assert no normal-subgroup coverage or counting bound.
 The third star intermediate row has a separate numerical certificate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierMasterEnvelopes

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.TraceyOrdinaryGlobalFiniteModelCounterexample
-import SymmetricSubgroupAsymptotics.CFSGReeFFourCompleteSufficientSimpleIndex
-import SymmetricSubgroupAsymptotics.SimpleLeastIndexFiveRecognition
+module
+
+public import SymmetricSubgroupAsymptotics.TraceyOrdinaryGlobalFiniteModelCounterexample
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourCompleteSufficientSimpleIndex
+public import SymmetricSubgroupAsymptotics.SimpleLeastIndexFiveRecognition
+
+@[expose] public section
 
 /-! The numerical callback ALREADY retained by the ReeF4-outer facade
 eliminates actual multifactor primitive coarse failures and all actual
@@ -8,6 +12,7 @@ nonaffine block failures with fibre degree at least 32. The same original
 group, socle data, equivalence and block map remain in every surviving
 witness. No ordinary-rank callback or global Tracey/MN bound is added. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -104,14 +109,14 @@ theorem narrow_residual_of_failed_coarse
     refine ⟨hprimitive, D, ?_, i, hi, he⟩
     by_contra hk
     letI : Nontrivial (Fin n) := Finite.one_lt_card_iff_nontrivial.mp
-      (by simpa only [Nat.card_fin] using (show 1 < n by omega))
+      (by simpa only [Nat.card_fin] using! (show 1 < n by omega))
     letI : MulAction.IsPreprimitive J (Fin n) := hprimitive
     obtain ⟨ell, hell⟩ := exists_leastProperIndex D.Simple
     obtain ⟨horder, houter⟩ := hindex D.Simple D.noncommutative ell hell
     have hbound := multifactor_genRank_le_ceiling_of_actual_packet D ell hell
       (by have hpos := D.factorCount_pos; omega) horder houter
-      (by simpa only [Nat.card_fin] using hbelow)
-    exact not_lt_of_ge (by simpa only [Nat.card_fin] using hbound) hbad
+      (by simpa only [Nat.card_fin] using! hbelow)
+    exact not_lt_of_ge (by simpa only [Nat.card_fin] using! hbound) hbad
   · right
     refine ⟨hprimitive, x₀, block, D, ?_, i, hi, he⟩
     by_contra hsmall

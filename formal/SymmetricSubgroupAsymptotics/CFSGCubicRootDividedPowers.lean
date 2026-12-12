@@ -1,12 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegralCubicRootOperators
-import SymmetricSubgroupAsymptotics.CFSGSquareZeroDividedPowers
-import Mathlib.Tactic.NoncommRing
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegralCubicRootOperators
+public import SymmetricSubgroupAsymptotics.CFSGSquareZeroDividedPowers
+public import Mathlib.Tactic.NoncommRing
+
+@[expose] public section
 
 /-! Integral divided-power formulas for a genuine cubic root
 exponential. The hypotheses are explicit multiplication identities;
 there is no factorial inversion after reducing the integral formulas. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGCubicRootDividedPowers
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 open CFSGIntegralCubicRootOperators
 variable {B : Type*} [Ring B] [Algebra ℚ B]
     (e d c : B) (hee : e*e=d+d) (hed : e*d=c+c+c) (hde : d*e=c+c+c)

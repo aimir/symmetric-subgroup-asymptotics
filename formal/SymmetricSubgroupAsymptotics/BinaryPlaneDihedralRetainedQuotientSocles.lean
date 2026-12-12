@@ -11,6 +11,8 @@ actual affine D8 frame. Every original N remains literal; binary axes
 containing the retained odd preimage are left to the faithful8 comparator. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -56,7 +58,7 @@ theorem quotientSocle (N : Subgroup G) [N.Normal]
     apply hj
     have hz := fixedFree_of_nonbinary C hR hC htrans (j a) (fun o => by
       rw [← Representation.IntertwiningMap.isIntertwining _ _ j (o : C) a,ha o])
-    simpa only [map_zero] using hz
+    simpa only [map_zero] using! hz
   have hnonbinary := E.retained_linear_nonbinary pi A N hpi O (cube_eq_one C) hfixed hnot
   have hsurj : Function.Surjective (sectionTop pi N hpi) := by
     intro y

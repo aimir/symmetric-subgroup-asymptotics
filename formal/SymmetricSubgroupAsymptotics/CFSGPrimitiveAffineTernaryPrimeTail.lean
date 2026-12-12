@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.CFSGPrimitiveTernaryOrderBounds
 /-! Prime-degree affine relative-three heads are paid by the actual
 one-dimensional complement, without any normal-generator input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineProfile
 open CFSGPrimitiveTernaryTailNumerics
@@ -17,9 +20,9 @@ theorem relativeThreeHead_le_log2_of_degree_prime (P : PrimitiveAffineProfile G 
   obtain ⟨p,d,hp',hd,he,hdiv,hne⟩ := P.exists_prime_dimension_order_divisor hp
   have hd1 : d=1 :=
     (prime_pow_positive_injective hp' hprime hd (by decide)
-      (by simpa only [pow_one] using he.symm)).2
+      (by simpa only [pow_one] using! he.symm)).2
   rw [hd1] at hdiv hne
-  have hep : Nat.card X=p := by simpa only [hd1,pow_one] using he
+  have hep : Nat.card X=p := by simpa only [hd1,pow_one] using! he
   have hp34 : 34 ≤ p := by omega
   have hvp : p.factorization 3=0 := by
     by_contra h

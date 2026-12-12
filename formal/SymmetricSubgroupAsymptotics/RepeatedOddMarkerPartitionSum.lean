@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.RepeatedCharacterPartition
-import SymmetricSubgroupAsymptotics.RepeatedOddMarkerImageSum
-import SymmetricSubgroupAsymptotics.TernaryFullWeightReindex
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedCharacterPartition
+public import SymmetricSubgroupAsymptotics.RepeatedOddMarkerImageSum
+public import SymmetricSubgroupAsymptotics.TernaryFullWeightReindex
+
+@[expose] public section
 
 /-!
 # Exact marker model sum over canonical collapsed images
@@ -15,6 +19,7 @@ normalizer quotient is introduced by this model-level reindexing.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

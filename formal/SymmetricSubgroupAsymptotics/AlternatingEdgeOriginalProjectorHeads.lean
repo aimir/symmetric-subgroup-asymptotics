@@ -2,6 +2,7 @@ import SymmetricSubgroupAsymptotics.AlternatingEdgeOriginalSocleCoinvariance
 import SymmetricSubgroupAsymptotics.AlternatingEdgeActualProjectorRanks
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.AlternatingEdgeOriginalProjectorHeads
 open AlternatingEdgeBinaryProjectors

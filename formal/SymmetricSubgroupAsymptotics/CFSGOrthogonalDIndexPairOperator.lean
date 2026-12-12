@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexUnipotentCenter
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
-import SymmetricSubgroupAsymptotics.CFSGAlternatingPairOperator
-import SymmetricSubgroupAsymptotics.CFSGMatrixConjugateDisplacement
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexUnipotentCenter
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingPairOperator
+public import SymmetricSubgroupAsymptotics.CFSGMatrixConjugateDisplacement
+
+@[expose] public section
 
 /-! The actual D highest-root displacement is its literal alternating
 pair operator, in every characteristic. Conjugation transports its
 original two vectors by the SAME natural matrix action. There is no
 factor two to cancel, so the statement includes characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

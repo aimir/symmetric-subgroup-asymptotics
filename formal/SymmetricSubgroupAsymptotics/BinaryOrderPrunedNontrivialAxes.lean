@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryOrderPrunedCoverage
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryOrderPrunedCoverage
+
+@[expose] public section
 
 /-! Nontrivial original normal axes save one binary order bit.
 
@@ -8,6 +12,7 @@ is used to bound surviving epimorphisms. The fixed selection leaves the
 trivial axis unresolved; returning none is not a survival-exclusion proof.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -25,7 +30,7 @@ theorem quotient_card_le_of_ne_bot
     calc
       _ ≤ Nat.card (G ⧸ N) * Nat.card N := Nat.mul_le_mul_left _ hNcard
       _ = Nat.card G := hmul.symm
-      _ ≤ _ := by simpa only [pow_succ] using hcard
+      _ ≤ _ := by simpa only [pow_succ] using! hcard
   omega
 
 /-- Install the existing order-gap certificate for the same original
@@ -42,7 +47,7 @@ theorem certificateOfNontrivial_prefixDegree_le {w a : ℕ}
     (hcard : Nat.card U ≤ 2^(a+1)) (hN : N ≠ ⊥) (hgap : 2*a < w) :
     (certificateOfNontrivial U N hcard hN hgap).prefixDegree ≤ 2*a := by
   apply Nat.mul_le_mul_left 2
-  simpa only [Nat.log_pow (by decide : 1 < 2)] using
+  simpa only [Nat.log_pow (by decide : 1 < 2)] using!
     (Nat.log_mono_right (b := 2) (quotient_card_le_of_ne_bot N a hcard hN))
 
 /-- Certificate choices depend only on the actual normal axis, before any

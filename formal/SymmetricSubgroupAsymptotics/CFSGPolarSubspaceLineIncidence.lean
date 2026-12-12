@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGPolarSubspaceEquivalence
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPolarSubspaceEquivalence
+
+@[expose] public section
 
 /-! The actual point map restricts to projective line incidence on
 every singular subspace. This is proved before any semilinear theorem
 is applied to its projective coordinates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPolarSubspacePoints
 open CFSGSingularPlaneTriangle

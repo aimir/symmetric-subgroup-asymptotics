@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCommonMiddleCoefficient
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRankFourHalfFixation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCommonMiddleCoefficient
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRankFourHalfFixation
+
+@[expose] public section
 
 /-! Complete odd-five point determination at the normalization stage.
 The middle action is derived from original point incidence, local pieces,
 and actual outside connectivity. It is realized by a constructed literal
 norm-one middle isometry; no middle-action hypothesis occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
@@ -39,7 +44,7 @@ theorem unitaryRankFour_point_action_middle_scale (q : CFSG.PrimePower)
     · intro x hx
       exact ⟨x,hx,unitaryRankFourMiddleScale_fix_half q c x (hQ hx)⟩
     · rintro x ⟨y,hy,rfl⟩
-      simpa only [unitaryRankFourMiddleScale_fix_half q c y (hQ hy)] using hy
+      simpa only [unitaryRankFourMiddleScale_fix_half q c y (hQ hy)] using! hy
   · let R : UnitaryRankFourOutsidePoint q := ⟨Q,hQ⟩
     let v := unitaryRankFourOutsideVector q R
     have hv2 : v 2 = 1 := unitaryRankFourOutsideVector_middle q R

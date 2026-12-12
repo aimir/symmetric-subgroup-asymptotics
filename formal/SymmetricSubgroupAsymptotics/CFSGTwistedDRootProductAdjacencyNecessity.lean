@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDProjectiveAmbientEmbedding
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedScalarSpanDescent
-import SymmetricSubgroupAsymptotics.CFSGTwoPlaneIntersectionPartition
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDProjectiveAmbientEmbedding
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedScalarSpanDescent
+public import SymmetricSubgroupAsymptotics.CFSGTwoPlaneIntersectionPartition
+
+@[expose] public section
 
 /-! The intrinsic commuting/root-product test forces adjacency of the
 SAME actual fixed-field singular planes. Relative root lines only map
 into ambient root lines; actual scalar-span descent reflects the
 nonzero intersection, and quadratic values descend on fixed vectors. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDRootProductAdjacencyNecessity
@@ -59,7 +64,7 @@ theorem root_product_forces_adjacency (s : ℕ) (q : CFSG.PrimePower)
   have hcm : Commute (projectiveAmbientHom s q x) (projectiveAmbientHom s q y) := by
     change projectiveAmbientHom s q x * projectiveAmbientHom s q y =
       projectiveAmbientHom s q y * projectiveAmbientHom s q x
-    simpa only [map_mul] using congrArg (projectiveAmbientHom s q) hc.eq
+    simpa only [map_mul] using! congrArg (projectiveAmbientHom s q) hc.eq
   have hpm := projective_root_maps_to_ambient s q (x * y) hp
   rw [map_mul] at hpm
   have ha := (CFSGOrthogonalDIndexProjectiveRootAdjacency.projective_root_product_adjacency_iff
@@ -73,7 +78,7 @@ theorem root_product_forces_adjacency (s : ℕ) (q : CFSG.PrimePower)
     have hz := congrArg
       (fun T : Submodule (q.Extension 2) (Index (s + 4) → q.Extension 2) =>
         Module.finrank (q.Extension 2) T) (disjoint_iff.mp hdK)
-    dsimp only at hz
+    dsimp -failIfUnchanged only at hz
     rw [finrank_bot, ha.1] at hz
     omega
   refine ⟨CFSGTwoPlaneIntersectionPartition.inf_finrank_eq_one_of_not_disjoint _ _

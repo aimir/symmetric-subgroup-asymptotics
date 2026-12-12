@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSLDoubleEmbedding
-import SymmetricSubgroupAsymptotics.CFSGTypeAVectorTransitivity
-import SymmetricSubgroupAsymptotics.CFSGSymplecticAllNaturalTransvections
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryPointTailAction
-import SymmetricSubgroupAsymptotics.CFSGSymplecticTerminalTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSLDoubleEmbedding
+public import SymmetricSubgroupAsymptotics.CFSGTypeAVectorTransitivity
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticAllNaturalTransvections
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryPointTailAction
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticTerminalTorus
+
+@[expose] public section
 
 /-! An actual subgroup containing the SL double and one positive long
 root contains every transvection on the upper isotropic half. No full
 symplectic image or recognition theorem is asserted. The paired-coordinate
 corollary uses the actual change `(u,v) ↦ (v,-u)`. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -38,7 +43,7 @@ theorem exists_upper_natural (r : ℕ) (hr : 0 < r)
       (g.val : Mat K (r+1)) *ᵥ x =
         transvection (r+1) (Sum.elim v 0) 1 x := by
   let e : Fin (r+1) → K := Pi.single (Fin.last r) 1
-  have he : e ≠ 0 := by intro h; have hh := congrFun h (Fin.last r); simpa [e] using hh
+  have he : e ≠ 0 := by intro h; have hh := congrFun h (Fin.last r); simpa [e] using! hh
   obtain ⟨A,hA⟩ := CFSGTypeAVectorTransitivity.exists_map_nonzero
     (0 : Fin (r+1)) (Fin.last r) (by
       intro h
@@ -56,7 +61,7 @@ theorem exists_upper_natural (r : ℕ) (hr : 0 < r)
     rw [hE, CFSGOrthogonalDGenerationSLDouble.doubleMatrix, Matrix.fromBlocks_mulVec]
     have hAv : A.val *ᵥ e = v := hA
     simpa only [Function.comp_def, Sum.elim_inl, Sum.elim_inr,
-      Matrix.mulVec_zero, Matrix.zero_mulVec, add_zero, zero_add] using
+      Matrix.mulVec_zero, Matrix.zero_mulVec, add_zero, zero_add] using!
       congrArg (fun w : Fin (r+1) → K => Sum.elim w (0 : Fin (r+1) → K)) hAv
   refine ⟨g*t*g⁻¹, J.mul_mem (J.mul_mem (hSL A) hlong) (J.inv_mem (hSL A)), ?_⟩
   intro x

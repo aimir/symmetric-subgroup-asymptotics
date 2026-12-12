@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoRootPairing
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoRootPairing
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! The exact coroot-pairing identity under the actual lattice
 reflection. All coefficients remain integral. -/

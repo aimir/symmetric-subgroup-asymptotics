@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticPiecePairing
-import SymmetricSubgroupAsymptotics.CFSGBilinearZeroLocusScalar
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDOpposedSpaces
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticPiecePairing
+public import SymmetricSubgroupAsymptotics.CFSGBilinearZeroLocusScalar
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDOpposedSpaces
+
+@[expose] public section
 
 /-! The two actual linear representatives on opposed coordinate spaces
 glue directly to a genuine quadratic similitude. Their cross pairings
 have the same zero locus, hence ONE scalar. This avoids an independent
 orthogonal recognition or a transitivity assumption on the two components. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDLinearPieceSimilitude
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDIndexPositiveSpace

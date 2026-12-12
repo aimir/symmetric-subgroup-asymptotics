@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryKernelNormalRegistry
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryKernelNormalRegistry
+
+@[expose] public section
 
 /-! Pair cut certificates depend on the literal invariant kernel axis and
 faithful top covers depend on the literal top normal. They may be checked
 once and combined for every original normal with that joint signature.
 The original normal, quotient, frame and physical width remain retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

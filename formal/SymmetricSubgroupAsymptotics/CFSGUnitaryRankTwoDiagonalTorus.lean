@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoTorus
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UpperIsometricFactor
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoTorus
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UpperIsometricFactor
+
+@[expose] public section
 
 /-! Every actual diagonal defining-fixed determinant-one matrix in
 dimension three is in the literal quadratic-field unit torus. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -26,15 +31,15 @@ theorem rankTwo_diagonal_mem_torus (q : CFSG.PrimePower) (g : naturalFixed 2 q)
       upperArray (definingFieldAutomorphism q 2) a b at he
   have ha : a = 0 := by
     have hh := congrArg (fun M : Mat (q.Extension 2) 2 => M 0 1) he
-    dsimp only at hh
+    dsimp -failIfUnchanged only at hh
     rw [hdiag 0 1 (by decide), Matrix.diagonal_mul] at hh
-    have hh' : z * a = 0 := by simpa [torusWeights, upperArray] using hh.symm
+    have hh' : z * a = 0 := by simpa [torusWeights, upperArray] using! hh.symm
     exact (mul_eq_zero.mp hh').resolve_left hz
   have hb : b = 0 := by
     have hh := congrArg (fun M : Mat (q.Extension 2) 2 => M 0 2) he
-    dsimp only at hh
+    dsimp -failIfUnchanged only at hh
     rw [hdiag 0 2 (by decide), Matrix.diagonal_mul] at hh
-    have hh' : z * b = 0 := by simpa [torusWeights, upperArray] using hh.symm
+    have hh' : z * b = 0 := by simpa [torusWeights, upperArray] using! hh.symm
     exact (mul_eq_zero.mp hh').resolve_left hz
   rw [ha, hb, upperArray_zero, mul_one] at he
   refine ⟨Units.mk0 z hz, ?_⟩

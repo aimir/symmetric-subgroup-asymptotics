@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAColumnFormCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTypeAPointRootCardinality
-import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAColumnFormCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTypeAPointRootCardinality
+public import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+
+@[expose] public section
 
 /-! All nonidentity members of the actual fixed-centre root group are
 conjugate in PSL when the complementary dimension is at least two.
 The conjugators are literal determinant-one block matrices. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -70,7 +75,7 @@ theorem field_power_le_proper_index [Finite F]
   have hv : (firstVector (F:=F) (n:=n))≠0 := by
     intro he
     have hh := congrArg (fun v : Unit ⊕ n→F => v (Sum.inl ())) he
-    simpa only [firstVector,Pi.single_eq_same,Pi.zero_apply,one_ne_zero] using hh
+    simpa only [firstVector,Pi.single_eq_same,Pi.zero_apply,one_ne_zero] using! hh
   let f : pointForms (firstVector (F:=F) (n:=n)) :=
     ⟨(LinearMap.proj (Sum.inr b) : ((Unit ⊕ n)→F)→ₗ[F]F),by
       change (firstVector (F:=F) (n:=n)) (Sum.inr b)=0
@@ -79,7 +84,7 @@ theorem field_power_le_proper_index [Finite F]
     intro he
     have hh := congrArg (fun t : pointForms (firstVector (F:=F) (n:=n)) =>
       t.val (Pi.single (Sum.inr b) 1)) he
-    simpa [f] using hh
+    simpa [f] using! hh
   let a : pointRoot (firstVector (F:=F) (n:=n)) :=
     ⟨pointRootHom firstVector (Multiplicative.ofAdd f),⟨_,rfl⟩⟩
   have ha : a≠1 := by

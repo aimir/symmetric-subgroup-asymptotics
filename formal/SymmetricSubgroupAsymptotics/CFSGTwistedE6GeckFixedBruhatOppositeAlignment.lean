@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedWordSimpleSigns
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedRootFamilyCover
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateDisjoint
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedWordSimpleSigns
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedRootFamilyCover
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateDisjoint
+
+@[expose] public section
 
 /-! Genuine fixed upper matrices act transitively on their disjoint
 conjugates inside the fixed E6 matrix group, for an arbitrary coefficient
@@ -8,6 +12,7 @@ automorphism. Actual relative Bruhat coordinates and fixed simple-orbit
 tests supply opposition; no abstract BN-pair or fixed-group recognition
 is an input. Identity coefficients include the folded F4 case. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -46,7 +51,7 @@ theorem fixed_opposite_conjugate_by_positive (K : Type) [Field K] [Finite K]
   let N := signedFixed K sigma true
   let tau := unitTwist K sigma
   have hz : (1 : MatrixGroup K)∈Subgroup.center (MatrixGroup K) := Subgroup.one_mem _
-  have htwist : unitTwist K sigma g=(1 : MatrixGroup K).val*g := by simpa using hfixed
+  have htwist : unitTwist K sigma g=(1 : MatrixGroup K).val*g := by simpa using! hfixed
   obtain ⟨r,b,hb,v,he⟩ := exists_central_twisted_relative_cell K sigma g hg 1 hz htwist
   let W := wordUnit A hs hp E6Base E6Index K (expandRelative r)
   have hW : unitTwist K sigma W=W := by
@@ -62,7 +67,7 @@ theorem fixed_opposite_conjugate_by_positive (K : Type) [Field K] [Finite K]
     ⟨b,hb⟩ v hcell
   obtain ⟨u,hu,huf,d,hd,hdf,hbe⟩ :=
     exists_central_twisted_envelope_factors K sigma b hb 1 hz hcoords.1
-  have hdFixed : tau d=d := by simpa only [Subgroup.coe_one,one_mul] using hdf
+  have hdFixed : tau d=d := by simpa only [Subgroup.coe_one,one_mul] using! hdf
   have huR : u∈R := ⟨hu,huf⟩
   have hvR : inversionEmbedding K (expandRelative r) v∈R := ⟨v.val.property,hcoords.2⟩
   have hdR : d∈Subgroup.normalizer (R : Set (Matrix GeckIndex GeckIndex K)ˣ) :=

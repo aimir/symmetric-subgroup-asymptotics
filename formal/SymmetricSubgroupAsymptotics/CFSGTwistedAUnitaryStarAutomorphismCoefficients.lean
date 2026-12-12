@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarRootParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarRootParameters
+
+@[expose] public section
 
 /-! Every ORIGINAL automorphism stabilizing the literal singular
 two-plane acts additively on its actual Hermitian coefficients and
@@ -6,24 +10,25 @@ permutes exactly the fixed-scalar rank-one lines. The construction
 uses the proved intrinsic-star equality and faithful coefficient map;
 no fixed-field linearity is imposed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
 open CFSGTwistedANaturalMatrices CFSGTwistedAUpperUnipotent CFSGSerreOrdinaryTwists
 
-private def coordinateConjugate {A G : Type*} [Group A] [Group G] (H : Subgroup G)
+def coordinateConjugate {A G : Type*} [Group A] [Group G] (H : Subgroup G)
     (Phi : A ≃* H) (f : MulAut G) (hH : H.map f.toMonoidHom = H) : MulAut A :=
   (Phi.trans ((f.subgroupMap H).trans (MulEquiv.subgroupCongr hH))).trans Phi.symm
 
-private theorem coordinateConjugate_apply {A G : Type*} [Group A] [Group G] (H : Subgroup G)
+theorem coordinateConjugate_apply {A G : Type*} [Group A] [Group G] (H : Subgroup G)
     (Phi : A ≃* H) (f : MulAut G) (hH : H.map f.toMonoidHom = H) (x : A) :
     (Phi (coordinateConjugate H Phi f hH x)).val = f (Phi x).val := by
   change (Phi (Phi.symm (((f.subgroupMap H).trans (MulEquiv.subgroupCongr hH)) (Phi x)))).val = _
   rw [Phi.apply_symm_apply]
   rfl
 
-private def addEquivOfMultiplicative {A : Type*} [AddGroup A]
+def addEquivOfMultiplicative {A : Type*} [AddGroup A]
     (E : Multiplicative A ≃* Multiplicative A) : A ≃+ A where
   toFun x := (E (Multiplicative.ofAdd x)).toAdd
   invFun x := (E.symm (Multiplicative.ofAdd x)).toAdd

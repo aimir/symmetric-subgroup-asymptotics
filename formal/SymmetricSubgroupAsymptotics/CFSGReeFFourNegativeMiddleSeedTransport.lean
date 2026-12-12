@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleNegativeCoordinateFamily
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleNegativeCoordinateFamily
+
+@[expose] public section
 
 /-! A word whose three middle simple columns are nonpositive carries the
 literal negative middle family back to the positive group. The finite
 certificate concerns only six integral root degrees; all parameters and
 all subsequent conjugations remain arbitrary. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix
@@ -65,7 +70,7 @@ private theorem conjugate_factor_positive (K : Type) [Field K]
     exact (factor_degrees p hpick).2
   have hcolumns (i : Fin 6) (hi : (-k.val) i≠0) :
       ∀j,wordLinear A hs hp b₀ s₀ w (Pi.single i (1:ℤ)) j≤0 := by
-    have hki : k.val i≠0 := by simpa only [Pi.neg_apply,neg_ne_zero] using hi
+    have hki : k.val i≠0 := by simpa only [Pi.neg_apply,neg_ne_zero] using! hi
     have he := wordLinear_root A hs hp b₀ s₀ w (s₀ i)
     change wordLinear A hs hp b₀ s₀ w (Pi.single i (1:ℤ))=
       (wordRoot A hs hp b₀ s₀ w (s₀ i)).val at he

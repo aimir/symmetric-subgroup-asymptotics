@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularVectorCount
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailGram
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularVectorCount
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailGram
+
+@[expose] public section
 
 /-! The original coordinate tangent cone is one free head coordinate
 times the SAME smaller singular cone. The paired negative coordinate is
 zero, and the middle coordinate remains in the smaller cone. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularVectorCount
 open CFSGOrthogonalBSerreMatrices CFSGOrthogonalBTailCoordinates
@@ -26,7 +31,7 @@ def cons (n : ℕ) (a : K) (v : Index n → K) : Index (n+1) → K :=
 
 theorem norm_cons (n : ℕ) (a : K) (v : Index n → K) :
     (gram K (n+1)).toBilin' (cons K n a v) (cons K n a v)=(gram K n).toBilin' v v := by
-  simpa only [tail_cons] using gram_norm_tail_of_negative_head_zero K n
+  simpa only [tail_cons] using! gram_norm_tail_of_negative_head_zero K n
     (cons K n a v) (cons_head_negative K n a v)
 
 def coordinateTangentEquiv (n : ℕ) :
@@ -44,7 +49,7 @@ def coordinateTangentEquiv (n : ℕ) :
     · simp [cons,tailRestriction]
     · fin_cases i
       · simp [cons]
-      · simpa [cons] using p.property.2.symm
+      · simpa [cons] using! p.property.2.symm
   right_inv p := by
     apply Prod.ext
     · exact cons_head_positive K n p.1 p.2.val

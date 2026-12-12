@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckNormalizerEnvelope
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBlockDiagramAction
-import Mathlib.GroupTheory.Subgroup.Center
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckNormalizerEnvelope
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBlockDiagramAction
+public import Mathlib.GroupTheory.Subgroup.Center
+
+@[expose] public section
 
 /-! Central elements of the literal E6 elementary image belong to the
 simultaneous normalizer. Block uniqueness is inherited from the generic

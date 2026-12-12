@@ -7,6 +7,8 @@ is irreducible by Clifford; the complementary coordinate would embed in
 its cyclic linear centralizer. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical IsMulCommutative
 
@@ -39,10 +41,10 @@ theorem factor_index_subsingleton
     have hm : fj x ∈ N := by
       change (Pi.mulSingle j x : I → S) i = 1
       simp [Pi.mulSingle_apply, hij, Ne.symm hij]
-    have he : fj x = 1 := by simpa only [hzero, Subgroup.mem_bot] using hm
+    have he : fj x = 1 := by simpa only [hzero, Subgroup.mem_bot] using! hm
     apply hx
     simpa only [fj, MonoidHom.mulSingle_apply, Pi.mulSingle_eq_same, Pi.one_apply]
-      using congrFun he j
+      using! congrFun he j
   letI : Representation.IsIrreducible (rho.comp N.subtype) :=
     CFSGCliffordBinaryPrimeDimension.normal_restriction_irreducible
       rho hrho hf hd N hN
@@ -67,7 +69,7 @@ theorem factor_index_subsingleton
   have hfi : Function.Injective fi := by
     intro a b hab
     simpa only [fi, MonoidHom.mulSingle_apply, Pi.mulSingle_eq_same]
-      using congrFun hab i
+      using! congrFun hab i
   letI : IsCyclic S := isCyclic_of_injective fi.rangeRestrict
     (fun a b hab => hfi (congrArg Subtype.val hab))
   exact hnc ⟨⟨fun a b => mul_comm a b⟩⟩

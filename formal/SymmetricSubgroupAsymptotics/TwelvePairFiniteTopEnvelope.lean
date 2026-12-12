@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveTwelveActualQuotientEpimorphisms
 Every top map is counted, with the slope5/3 estimate applied to its actual
 residual top. The exceptional summand retains every hot source map. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.TwelvePairFiniteTopEnvelope

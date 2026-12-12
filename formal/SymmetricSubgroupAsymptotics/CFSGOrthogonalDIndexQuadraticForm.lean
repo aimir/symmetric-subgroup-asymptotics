@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationPureRootCoverage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationPureRootCoverage
+
+@[expose] public section
 
 /-! The SAME literal elementary D matrices preserve the split
 quadratic form in every characteristic. This is stronger than polar
@@ -115,7 +119,7 @@ theorem root_preserves_splitQ (s : ℕ) (neg : Bool) (i : Fin (s + 4)) (a : K)
     rw [forkRoot_coe K s neg a]
     cases neg
     · exact plus_preserves_splitQ K (pen (s + 2)) (last (s + 2)) a x
-    · simpa only [minusArray, plusArray, Matrix.transpose_add, Matrix.transpose_sub,
+    · simpa only [ite_true, minusArray, plusArray, Matrix.transpose_add, Matrix.transpose_sub,
         Matrix.transpose_one, Matrix.transpose_single] using
         minus_preserves_splitQ K (pen (s + 2)) (last (s + 2)) a x
 

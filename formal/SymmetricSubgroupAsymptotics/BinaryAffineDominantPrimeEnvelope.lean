@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.BinaryAffineDominantPrimeRemainderNumerics
-import SymmetricSubgroupAsymptotics.CappedInverseSqrtEndpointBound
-import SymmetricSubgroupAsymptotics.ActualDivisorWeightRateBounds
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryAffineDominantPrimeRemainderNumerics
+public import SymmetricSubgroupAsymptotics.CappedInverseSqrtEndpointBound
+public import SymmetricSubgroupAsymptotics.ActualDivisorWeightRateBounds
+
+@[expose] public section
 
 /-! The full scalar dominant-prime envelope, including the actual top
 ratio and natural-ceiling error, for dimensions one through six and a
 large literal primary exponent. Its coefficients are only order
 multiplicities; binding them to the original action is a separate step. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryAffineDominantPrimeEnvelope
 open BinaryAffineDominantPrimeSwitchNumerics BinaryAffineDominantPrimeRemainderNumerics
@@ -42,7 +47,7 @@ theorem envelope_le (q a d : ℕ) (hq : q.Prime) (ha : 512 ≤ a)
   have hlog1 : (1 : ℝ) ≤ Real.logb 2 (q : ℝ) := by
     have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
       (by norm_num : (0 : ℝ) < 2) hqR
-    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using hh
+    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using! hh
   have hL : (512 : ℝ) ≤ (a : ℝ)*Real.logb 2 (q : ℝ) := by
     have hh := mul_le_mul_of_nonneg_left hlog1 (show (0 : ℝ) ≤ a by positivity)
     nlinarith only [hh,haR]
@@ -53,14 +58,14 @@ theorem envelope_le (q a d : ℕ) (hq : q.Prime) (ha : 512 ≤ a)
   have hunit : 1 ≤ (M : ℝ)*u := by
     have hh := ActualDivisorWeightRateBounds.one_le_divisorRate M q a q
       (by omega : 2 ≤ M) hq (by omega : 1 ≤ a) (dvd_refl _)
-    simpa only [ActualWreathChiefDivisorWeights.divisorRate,if_pos rfl,rate,u] using hh
+    simpa only [ActualWreathChiefDivisorWeights.divisorRate,if_pos rfl,rate,u] using! hh
   have hsM : 1/u ≤ (M : ℝ) :=
-    (div_le_iff₀ hu).mpr (by simpa only [one_mul,mul_comm] using hunit)
+    (div_le_iff₀ hu).mpr (by simpa only [one_mul,mul_comm] using! hunit)
   have hswitchError := other_endpoint_le M hM (d : ℝ) (C-m+1) (1/u)
     hd0 hdR6 (by linarith) (by linarith) (one_div_pos.mpr hu).le hsM
   rw [hlogM] at hswitchError
   have hswitchPrimary : u*Real.sqrt (c+8*(1/u)) ≤ 99/100 := by
-    simpa only [u,c,div_eq_mul_inv,one_mul] using
+    simpa only [u,c,div_eq_mul_inv,one_mul] using!
       primary_switch_le q a hq.two_le ha (d : ℝ) hd0 hdR6
   have hswitch : (m*u+b)*Real.sqrt (c+8*(1/u)) ≤ (99/100)*m+1/1024 := by
     have hh := add_le_add (mul_le_mul_of_nonneg_left hswitchPrimary hm0) hswitchError
@@ -75,7 +80,7 @@ theorem envelope_le (q a d : ℕ) (hq : q.Prime) (ha : 512 ≤ a)
     exact hrightError.trans (by nlinarith only [hm0])
   have hcap := CappedInverseSqrtEndpointBound.le_switch_or_right
     m u b c 8 (M : ℝ) v hm0 hu hb hc (by norm_num) hv
-      (by simpa only [M,Nat.cast_pow] using hvM)
+      (by simpa only [M,Nat.cast_pow] using! hvM)
   have hcap' : CappedInverseSqrtEndpointBound.capped m u b c 8 v ≤
       (99/100)*m+1/1024 := hcap.trans (max_le hswitch hright)
   have htop := top_ratio_le (d : ℝ) ((a : ℝ)*Real.logb 2 (q : ℝ)) hd0 hL

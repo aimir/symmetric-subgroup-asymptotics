@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.BinaryMenuCayley8T3
 One selected pair of eight-point translations annihilates it after two
 differences, independently of every actual inner affine lift offset. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxHeartbeats 2000000
 noncomputable section

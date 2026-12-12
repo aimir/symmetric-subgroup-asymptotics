@@ -10,6 +10,7 @@ coefficient multisets over ANY finite field. Equal codes construct an
 intertwiner through the existing polynomial-module charts; no canonical
 choice or uniqueness of the selected decomposition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators

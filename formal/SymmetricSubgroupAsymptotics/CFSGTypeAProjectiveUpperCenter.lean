@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGUpperUnitriangularCenter
-import Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUpperUnitriangularCenter
+public import Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup
+
+@[expose] public section
 
 /-! Exact transport of the original unitriangular group and its centre
 through the original SL centre quotient. The map is injective because
 its matrices have diagonal one; a central scalar has no residual freedom. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeAProjectiveUpperCenter

@@ -7,6 +7,8 @@ import SymmetricSubgroupAsymptotics.FiniteModulePaddedGenerators
 actual translation differences are the four Boolean derivatives. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra
 namespace SymmetricSubgroupAsymptotics

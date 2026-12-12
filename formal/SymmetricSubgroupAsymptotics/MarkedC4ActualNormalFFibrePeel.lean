@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualIsolatedFreeEpimorphism
 selected by RDT5.7 and the exact ordinary RDT4.6 interface. The residual
 group is the actual group, including its single global marking group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualNormalFFibrePeel

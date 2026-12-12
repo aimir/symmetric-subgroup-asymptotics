@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.TerminalFibreCount
-import SymmetricSubgroupAsymptotics.TerminalGraphClassification
+module
+
+public import SymmetricSubgroupAsymptotics.TerminalFibreCount
+public import SymmetricSubgroupAsymptotics.TerminalGraphClassification
+
+@[expose] public section
 
 /-!
 # Central binary extension comparison with the split extension
@@ -9,8 +13,11 @@ The original extension need not split, and its exterior may be nonabelian.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
+
+attribute [local instance] Fintype.ofFinite
 
 namespace SymmetricSubgroupAsymptotics
 

@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.NaturalFourNormalChains
 /-! The displayed faithful six-point dihedral image has its literal S3
 quotient with kernel of order two. No subgroup census is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.DihedralSixImageRecognition
 

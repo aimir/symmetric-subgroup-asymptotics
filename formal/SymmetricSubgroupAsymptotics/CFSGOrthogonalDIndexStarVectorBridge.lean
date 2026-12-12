@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexNormalizedStarBridge
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularPairOrbit
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexNormalizedStarBridge
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularPairOrbit
+
+@[expose] public section
 
 /-! Moving the quadratic bridge back to the original singular axis.
 The normalizing word is an actual elementary D word, and its inverse
 returns the witness to the original natural space. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -69,7 +74,7 @@ theorem exists_star_vector (s : ℕ) (u v w t : Index (s + 5) → K)
   have hgi : Function.Injective (fun x => (g.val : Mat K (s + 5)) *ᵥ x) := by
     intro x y he
     have hh := congrArg (fun z => (↑(g.val⁻¹) : Mat K (s + 5)) *ᵥ z) he
-    simpa only [Matrix.mulVec_mulVec, Units.inv_mul, Matrix.one_mulVec] using hh
+    simpa only [Matrix.mulVec_mulVec, Units.inv_mul, Matrix.one_mulVec] using! hh
   have htind : ∀ c : K, t0 ≠ c • e0 := by
     intro c he
     apply hnt c

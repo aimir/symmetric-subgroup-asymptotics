@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFiniteOrderedFamilyLeading
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeightLayerFactorization
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightLeading
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFiniteOrderedFamilyLeading
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeightLayerFactorization
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightLeading
+
+@[expose] public section
 
 /-! Leading coefficients and uniqueness for the SAME exact-height
 ordered word used in the proved actual layer factorization. -/
@@ -22,7 +26,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
     [Fintype (Roots A)] [DecidableEq (Roots A)]
     [(rootPairing A hs hp).IsReduced] [(rootPairing A hs hp).IsIrreducible]
 local notation "b₀" => coordinateBase A hd hs hp ho
-private abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
+abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
 
 theorem exactHeightWord_coe (K : Type) [Field K] (h : ℤ) (c : ExactHeightRoot A h→K) :
     (exactHeightWord A hd hs hp ho K h c : (CoordMat A hd hs hp ho K)ˣ)=
@@ -73,7 +77,7 @@ theorem exactHeightWord_injective (K : Type) [Field K] (h : ℤ) (hh : 0<h) :
   intro c d heq
   have he := congrArg (fun x : PositiveGroup A hd hs hp ho K=>
     degreePart (heightWeight A hd hs hp ho) h ((x.val : CoordMat A hd hs hp ho K)-1)) heq
-  dsimp only at he
+  dsimp (config := { failIfUnchanged := false }) only at he
   rw [(exactHeightWord_cut_and_leading A hd hs hp ho K h hh c).2,
     (exactHeightWord_cut_and_leading A hd hs hp ho K h hh d).2] at he
   exact root_family_coefficients_unique A hd hs hp ho K

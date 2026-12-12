@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.FullSubdirectGoursat
+module
+
+public import SymmetricSubgroupAsymptotics.FullSubdirectGoursat
+
+@[expose] public section
 
 /-! The literal complete tail image of an original product subgroup.
 Restricting the second coordinate to this actual image gives a concrete
@@ -6,6 +10,7 @@ group equivalence and a full subdirect subgroup. No tail is replaced by
 an abstract isomorphism type or assumed to be a full direct product.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

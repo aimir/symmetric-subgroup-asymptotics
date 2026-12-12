@@ -10,6 +10,7 @@ pairs are compiled in separate downstream modules.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -40,8 +41,8 @@ def kleinFourSubgroup (a b : GL3)
   one_mem' := Or.inl rfl
   mul_mem' := by
     intro x y hx hy
-    have haa : a * a = 1 := by simpa only [pow_two] using ha2
-    have hbb : b * b = 1 := by simpa only [pow_two] using hb2
+    have haa : a * a = 1 := by simpa only [pow_two] using! ha2
+    have hbb : b * b = 1 := by simpa only [pow_two] using! hb2
     have haba : a * (b * a) = b := by
       calc
         a * (b * a) = a * (a * b) := by rw [← hcomm]
@@ -62,8 +63,8 @@ def kleinFourSubgroup (a b : GL3)
       simp [haa, hbb, hcomm, mul_assoc, haba, hbba]
   inv_mem' := by
     intro x hx
-    have haa : a * a = 1 := by simpa only [pow_two] using ha2
-    have hbb : b * b = 1 := by simpa only [pow_two] using hb2
+    have haa : a * a = 1 := by simpa only [pow_two] using! ha2
+    have hbb : b * b = 1 := by simpa only [pow_two] using! hb2
     have habab : (a * b) * (a * b) = 1 := by
       calc
         (a * b) * (a * b) = a * (b * a) * b := by simp only [mul_assoc]
@@ -120,7 +121,7 @@ theorem binaryKleinRange_eq_pairSubgroup
       rcases C2Wreath.cases b with rfl | rfl
     · change f (1 : KleinV4) ∈
         kleinPairSubgroup (f kleinFirstBit) (f kleinSecondBit)
-      simpa only [map_one] using
+      simpa only [map_one] using!
         (Subgroup.one_mem
           (kleinPairSubgroup (f kleinFirstBit) (f kleinSecondBit)))
     · exact Subgroup.subset_closure
@@ -174,7 +175,7 @@ theorem conjugatedKleinFourElements_eq_iff
       rw [← heq] at hx
       obtain ⟨y, hy, hyx⟩ := Finset.mem_image.mp hx
       have hxy : y = x := (MulAut.conj g).injective hyx
-      simpa only [hxy] using hy
+      simpa only [hxy] using! hy
   · intro h
     apply Finset.ext
     intro y

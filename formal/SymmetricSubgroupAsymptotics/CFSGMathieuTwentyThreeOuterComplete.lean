@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CFSGMathieuTwentyThreeOuterBudgetOfPointCapa
 /-! The literal point-fibre capacity is supplied internally, not as a
 new input. This closes the remaining M23 outer numerical budget. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyThreeOuterComplete
 open PrimitiveSocleRawStructure CFSG.Models.Presentations.M23

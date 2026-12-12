@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleEightPointTitsExclusion
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleEightPointTitsExclusion
+
+@[expose] public section
 
 /-! The SAME positive Sylow intersection already supplies a subgroup
 of the actual Tits model whose order is a power of two at least512.
@@ -6,6 +10,7 @@ Its order divisibility excludes faithful actions, and simple socle
 factors, on at most eleven points. This uses no known Tits order formula,
 minimal-index theorem or finite action catalogue. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleElevenPointTitsExclusion
 open PrimitiveSocleRawStructure CFSGReeFFourFixedModelEquivalence
@@ -22,7 +27,7 @@ theorem binary_nine_dvd_order [Finite CFSG.Models.Tits] :
       (MulEquiv.subgroupCongr (positiveSylow_coe 0))
   obtain ⟨a,ha⟩ := IsPGroup.iff_card.mp hp
   have hle : 2^9 ≤ 2^a := by
-    simpa only [ha] using CFSGReeFFourDerivedPositiveCardLower.tits_positive_card_lower
+    simpa only [ha] using! CFSGReeFFourDerivedPositiveCardLower.tits_positive_card_lower
   have h9 : 9 ≤ a := (Nat.pow_le_pow_iff_right (by decide : 1 < (2 : ℕ))).mp hle
   have hpow : 512 ∣ Nat.card (derivedPositive 0) := by
     rw [ha]
@@ -35,7 +40,7 @@ theorem degree_twelve_le_of_injective
   letI : Finite CFSG.Models.Tits :=
     Finite.of_injective f hf
   have hd : Nat.card CFSG.Models.Tits ∣ (Nat.card X).factorial := by
-    simpa only [Nat.card_perm] using Subgroup.card_dvd_of_injective f hf
+    simpa only [Nat.card_perm] using! Subgroup.card_dvd_of_injective f hf
   by_contra hsmall
   have h512 : 512 ∣ Nat.factorial 11 :=
     binary_nine_dvd_order.trans (hd.trans (Nat.factorial_dvd_factorial (by omega)))
@@ -51,7 +56,7 @@ theorem simple_card_dvd_degree_factorial
     rw [hs]
     exact dvd_pow_self _ D.factorCount_pos.ne'
   have hG : Nat.card G ∣ (Nat.card X).factorial := by
-    simpa only [Nat.card_perm] using Subgroup.card_dvd_of_injective
+    simpa only [Nat.card_perm] using! Subgroup.card_dvd_of_injective
       (MulAction.toPermHom G X) MulAction.toPerm_injective
   exact hdiv.trans ((finiteGroupSocle G).card_subgroup_dvd_card.trans hG)
 

@@ -7,6 +7,7 @@ constructed A4/S4 chart. The bound concerns the full binary socle of each
 original quotient, including its central trivial constituents. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

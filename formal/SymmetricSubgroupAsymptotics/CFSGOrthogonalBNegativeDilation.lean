@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBOpposedGraphShear
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBOpposedGraphShear
+
+@[expose] public section
 
 /-! A literal dilation of only the negative coordinates, and its exact
 zero-middle decomposition in the original B vector space. It is not
 asserted to be an isometry for an arbitrary parameter. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBNegativeDilation
 open CFSGOrthogonalBSerreMatrices CFSGOrthogonalBPositiveSubspace

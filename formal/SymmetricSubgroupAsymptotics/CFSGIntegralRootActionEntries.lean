@@ -1,4 +1,8 @@
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+module
+
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+
+@[expose] public section
 
 /-! Sparse integral entries for finite source-action certificates.
 A row is a target label and an integer coefficient. Integral mixed

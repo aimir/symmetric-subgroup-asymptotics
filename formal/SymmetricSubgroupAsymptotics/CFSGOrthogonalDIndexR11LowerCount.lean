@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexR11Frame
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexIsometryNeighborCount
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveSpace
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexR11Frame
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexIsometryNeighborCount
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveSpace
+
+@[expose] public section
 
 /-! Every actual original D R11 pair in rank>=5 has more common
 neighbours than the disjoint-plane bound (q+1)^2. The proof transports
 the explicit q^4 corrected chart through an actual original D word.
 Rank four is deliberately absent: its triality obstruction is separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexR11LowerCount

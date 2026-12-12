@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeFixedGroup
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDTerminalRootCommutation
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeFixedGroup
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDTerminalRootCommutation
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! The literal paired Weyl word in the genuine rank-two carrier sends
 the negative first pole to the negative of the positive first pole. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

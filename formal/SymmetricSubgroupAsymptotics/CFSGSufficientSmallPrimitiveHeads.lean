@@ -12,6 +12,7 @@ No relative head or original normal subgroup is substituted. -/
 All heads remain those of the original normal subgroup. Prime degrees
 use the actual Frattini quotient dividend, not a primitive model list. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure

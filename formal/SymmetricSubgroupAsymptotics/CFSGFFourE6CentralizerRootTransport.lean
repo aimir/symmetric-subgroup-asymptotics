@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6CentralizerRootPilot
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOrthogonalTransport
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedWordClassification
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6CentralizerRootPilot
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOrthogonalTransport
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedWordClassification
+
+@[expose] public section
 
 /-! The selected fifteen-root subsystem transports to EVERY literal
 relative-Weyl image of the highest root. Each root is oriented positively
@@ -8,6 +12,7 @@ AFTER transport; actual sign separation prevents collisions, and the
 diagram orbit labels remain unchanged. No transitivity theorem for the
 set of all fixed roots is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -19,7 +24,7 @@ open CFSGTwistedE6DiagramRootOrthogonality CFSGExceptionalCartanPositiveDefinite
 open CFSGExceptionalNormTwoBases CFSGNormTwoGeckWeylLatticeLinear
 open CFSGNormTwoGeckWeylWordDegree CFSGNormTwoGeckColumns
 
-private abbrev positiveRep := positiveRepresentative CartanMatrix.E₆ CartanMatrix.E₆_diag
+abbrev positiveRep := positiveRepresentative CartanMatrix.E₆ CartanMatrix.E₆_diag
   CartanMatrix.E₆_transpose E6_positive_definite CartanMatrix.E₆_off_diag_nonpos
 
 theorem positiveRep_diagram (k : Roots CartanMatrix.E₆) :

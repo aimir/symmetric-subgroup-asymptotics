@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoDerivedBruhat
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoDerivedBruhat
+
+@[expose] public section
 
 /-! The actual opposite Sylow pair in the derived group has exactly the
 actual derived torus as pair normalizer. Inner pair alignment therefore
 also preserves that same torus; no abstract torus lift is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Pointwise
@@ -32,7 +37,7 @@ theorem derivedOpposition_square (m : ℕ) (hm : 1≤m) :
   apply Subtype.ext
   exact torus_translate_square (fixedTorusHom m (derivedOppositionParameter m hm))
     (fixedOpposition m) (fixedOpposition_square m)
-    (by simpa only [map_inv] using fixedOpposition_fixedTorus m (derivedOppositionParameter m hm))
+    (by simpa only [map_inv] using! fixedOpposition_fixedTorus m (derivedOppositionParameter m hm))
 
 private theorem conjugation_twice {G : Type*} [Group G] (w g : G)
     (hw : w*w=1) : w*(w*g*w⁻¹)*w⁻¹=g := by
@@ -107,10 +112,10 @@ theorem derivedTorus_le_pair_normalizer (m : ℕ) (hm : 1≤m) :
   change (fixedTorusHom m (derivedOppositionParameter m hm)*fixedOpposition m)*
     (fixedTorusHom m t)⁻¹*(fixedTorusHom m (derivedOppositionParameter m hm)*fixedOpposition m)⁻¹=_
   have hc : Commute (fixedTorusHom m (derivedOppositionParameter m hm)) (fixedTorusHom m t)⁻¹ := by
-    simpa only [map_inv] using (Commute.all (derivedOppositionParameter m hm) t⁻¹).map (fixedTorusHom m)
+    simpa only [map_inv] using! (Commute.all (derivedOppositionParameter m hm) t⁻¹).map (fixedTorusHom m)
   have hw : fixedOpposition m*(fixedTorusHom m t)⁻¹*(fixedOpposition m)⁻¹=
       ((fixedTorusHom m t)⁻¹)⁻¹ := by rw [←map_inv,fixedOpposition_fixedTorus,map_inv]
-  simpa only [inv_inv] using translate_torus_conjugation
+  simpa only [inv_inv] using! translate_torus_conjugation
     (fixedTorusHom m (derivedOppositionParameter m hm)) (fixedTorusHom m t)⁻¹ (fixedOpposition m) hc hw
 
 theorem derived_pair_normalizer_eq_torus (m : ℕ) (hm : 1≤m) :

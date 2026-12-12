@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.SixPairBinaryQuotientKernelBound
-import SymmetricSubgroupAsymptotics.TransitiveSixBinaryQuotientCard
-import SymmetricSubgroupAsymptotics.BinaryPairZeroCutExtension
-import SymmetricSubgroupAsymptotics.BinaryPairSectionCocycleBound
-import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailSource
+module
+
+public import SymmetricSubgroupAsymptotics.SixPairBinaryQuotientKernelBound
+public import SymmetricSubgroupAsymptotics.TransitiveSixBinaryQuotientCard
+public import SymmetricSubgroupAsymptotics.BinaryPairZeroCutExtension
+public import SymmetricSubgroupAsymptotics.BinaryPairSectionCocycleBound
+public import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailSource
+
+@[expose] public section
 
 /-! Every binary ORIGINAL quotient of a transitive six-pair action has
 order at most32: its exact surviving kernel has at most4 elements and
 its exact top quotient has at most8. No catalogue or classification is
 used, and every literal normal denominator is retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace BinaryPairFrame

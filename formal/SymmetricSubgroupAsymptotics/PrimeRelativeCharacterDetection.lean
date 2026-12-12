@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PrimeRelativeRadical
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeRelativeRadical
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+
+@[expose] public section
 
 /-! Double-annihilator detection for the whole-original-group invariant
 characters of an actual normal subgroup D. Characters vanishing on B≤D
@@ -8,12 +12,16 @@ radical is not silently discarded. A one-dimensional vanishing space
 therefore identifies B∨R_D with a literal character kernel, and identifies
 B itself only when R_D≤B has also been proved. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
 
 variable (p : ℕ) [Fact p.Prime]
     {G : Type*} [Group G] (D : Subgroup G) [D.Normal]
+
+local instance detectionRelativeCharacterAddCommGroup :
+    AddCommGroup (primeRelativeCharacters p D) := Submodule.addCommGroup _
 
 /-- Original whole-G invariant D-characters which vanish on B. No
 normality of B is needed. The intended detection theorem supplies B≤D. -/
@@ -136,8 +144,8 @@ theorem sup_primeRelativeRadical_eq_mapped_character_ker_of_finrank_eq_one
   have hle : Submodule.span (ZMod p) ({χ} : Set (primeRelativeCharacters p D)) ≤
       primeRelativeCharactersVanishingOn p D B :=
     (Submodule.span_singleton_le_iff_mem χ _).mpr hχ
-  have heq := Submodule.eq_of_le_of_finrank_eq hle
-    ((finrank_span_singleton (K := ZMod p) hχ0).trans hdim.symm)
+  have heq := Submodule.eq_of_le_of_finrank_eq (K := ZMod p) (V := primeRelativeCharacters p D) hle
+    ((finrank_span_singleton (K := ZMod p) (V := primeRelativeCharacters p D) hχ0).trans hdim.symm)
   exact sup_primeRelativeRadical_eq_mapped_character_ker_of_span p D B hBD χ heq.symm
 
 /-- Only a separately proved containment R_D≤B permits removal of the

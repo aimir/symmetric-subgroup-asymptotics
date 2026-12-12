@@ -8,6 +8,8 @@ quotient by the preceding selected socle, tensored, and then restricted to
 an injected irreducible constituent. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra
 
@@ -124,7 +126,7 @@ private theorem finset_sup_normal (S : Finset (Subgroup G))
   | @insert N S _ ih =>
       letI : N.Normal := hS N (Finset.mem_insert_self _ _)
       letI : (S.sup id : Subgroup G).Normal := ih (fun M hM => hS M (Finset.mem_insert_of_mem hM))
-      simpa only [Finset.sup_insert, id_eq] using
+      simpa only [Finset.sup_insert, id_eq] using!
         (inferInstance : (N ⊔ S.sup id : Subgroup G).Normal)
 
 /-- A finite actual family of nonabelian minimal normals shares one
@@ -177,7 +179,7 @@ theorem exists_for_finset
           intro hb
           apply hnot
           have hker := (Subgroup.map_eq_bot_iff (H := M)).mp hb
-          simpa only [q, QuotientGroup.ker_mk'] using hker
+          simpa only [q, QuotientGroup.ker_mk'] using! hker
         obtain ⟨F, hF⟩ := ZmudNormalDetection.exists_envelope N hN
         let F' := inflate q F
         have hFB : ∀ b : B, ∀ v : F'.Space, F'.action b.1 v = v := by
@@ -193,7 +195,7 @@ theorem exists_for_finset
           obtain ⟨m, hm, he⟩ := n.2
           have hmfix := hv ⟨m, hm⟩
           change F.action (q m) v = v at hmfix
-          simpa only [he] using hmfix
+          simpa only [he] using! hmfix
         let E := ZmudTensorFixedSpaces.tensor (irreducibleEnvelope r) F'
         obtain ⟨s, j, hj⟩ := exists_irreducible_injection E
         refine ⟨s, ?_⟩
@@ -215,6 +217,7 @@ theorem exists_irreducible :
     ∃ r : FiniteIrreducibleRepresentation ℂ G,
       ∀ (N : Subgroup G), IsMinimalNormalSubgroup N → ¬ IsMulCommutative N →
         ∀ v : r.Space, (∀ n : N, r.action n.1 v = v) → v = 0 := by
+  letI : Fintype (Subgroup G) := Fintype.ofFinite _
   let S : Finset (Subgroup G) := Finset.univ.filter
     (fun N => IsMinimalNormalSubgroup N ∧ ¬ IsMulCommutative N)
   obtain ⟨r, hr⟩ := exists_for_finset S (by

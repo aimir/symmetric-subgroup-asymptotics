@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGPSLTwoRootCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPSLTwoRootCoordinates
+
+@[expose] public section
 
 /-! Fixing the original projective upper root group pointwise and the
 original Weyl element fixes every original PSL2 element. The proof lifts
 the equalizer to SL2 and uses the checked elementary generation theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelNumerics
 No source estimate or catalogue coverage is assumed to be published here:
 the caller must prove the literal physical source sum. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
@@ -76,7 +77,7 @@ def source : PreE7DegreeTwoPairSummedSource w U where
     intro b P
     simpa only [zero_mul,zero_add,Finset.sum_const,Finset.card_univ,
       nsmul_eq_mul,Fintype.card_eq_nat_card,subgroupCount,mul_comm,mul_left_comm,mul_assoc]
-      using D.summed b P
+      using! D.summed b P
 
 private theorem parameters :
     PreE7CharacterEntryParameters preE7CharacterRho w 1 0

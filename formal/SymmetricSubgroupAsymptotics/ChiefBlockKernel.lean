@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.ChiefOrbitEvaluation
-import Mathlib.GroupTheory.GroupAction.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.ChiefOrbitEvaluation
+public import Mathlib.GroupTheory.GroupAction.Basic
+
+@[expose] public section
 
 /-! Transitive original block coordinates identify the exact kernel of
 the induced local-chief quotient. All original coordinate twists are

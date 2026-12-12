@@ -1,8 +1,12 @@
-import Mathlib.Data.Finset.Sort
-import Mathlib.Data.Prod.Lex
-import Mathlib.Order.Basic
-import Mathlib.Algebra.Order.Group.Int
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Data.Prod.Lex
+public import Mathlib.Order.Basic
+public import Mathlib.Algebra.Order.Group.Int
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Every finite integer grading admits a literal complete coordinate
 flag, with all higher-weight vectors placed first. Equal weights are

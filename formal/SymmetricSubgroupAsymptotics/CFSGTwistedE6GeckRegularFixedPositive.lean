@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPairedMatrixActions
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSingletonDerivedSeeds
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPositiveActionInjective
-import SymmetricSubgroupAsymptotics.CFSGFFourE6RegularPositive
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPairedMatrixActions
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSingletonDerivedSeeds
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPositiveActionInjective
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6RegularPositive
+
+@[expose] public section
 
 /-! The literal E6 upper word at all six simple parameters one is the
 action of an ORIGINAL twisted-E6 fixed word. Upper-action injectivity
 proves it matrix-twist fixed; its six leading coordinates are one. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

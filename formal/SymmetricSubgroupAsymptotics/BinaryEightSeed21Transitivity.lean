@@ -6,6 +6,7 @@ import Mathlib.Tactic.FinCases
 
 /-! Eight explicit original-point orbit words for literal8T21. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryEightSeed21Transitivity
 private def g : FiniteGeneratorWord (Fin 3) := .generator 0

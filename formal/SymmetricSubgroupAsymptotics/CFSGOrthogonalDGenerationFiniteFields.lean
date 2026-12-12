@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationEndpointRecovery
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationInitialExtraction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationPureRootCoverage
-import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationEndpointRecovery
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationInitialExtraction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationPureRootCoverage
+public import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
+
+@[expose] public section
 
 /-! The literal nonbinary D generating pair in every rank at least
 four. Extraction, both endpoint geometries and original simple-root
 coverage are assembled without a rank-parity or classical-group premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -53,7 +58,7 @@ theorem elementary_genRank_le_two (s : ℕ) (hcard : 3 ≤ Nat.card K) :
   obtain ⟨x, y, hxy⟩ := elementary_exists_generating_pair K s hcard
   have hc : Subgroup.closure (({x, y} : Finset (elementaryRootGroup K (s + 4))) :
       Set (elementaryRootGroup K (s + 4))) = ⊤ := by
-    simpa only [Finset.coe_insert, Finset.coe_singleton] using hxy
+    simpa only [Finset.coe_insert, Finset.coe_singleton] using! hxy
   exact (MarkedC4.genRank_le hc).trans Finset.card_le_two
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationFiniteFields

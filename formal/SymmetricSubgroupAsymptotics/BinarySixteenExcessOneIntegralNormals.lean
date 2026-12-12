@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairRankFiveHighTopDispatch
 sixteen-point excess-one source. Pair reindexing retains the original group
 and every original normal; no mod-two head substitutes for quotient order. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics
@@ -70,7 +73,7 @@ theorem binary_sixteen_excess_one_proper_normal_integral_order_le_sixteen
       (fun i j => MulAction.exists_smul_eq F.top.range i j)
     intro t i
     obtain ⟨g, rfl⟩ := F.top.rangeRestrict_surjective t
-    rw [← map_pow]
+    rw [show F.top.rangeRestrict g ^ 2 = F.top.rangeRestrict (g ^ 2) from (map_pow _ _ _).symm]
     exact (hact (g ^ 2) i).symm.trans (hel g i)
   have hcard : Nat.card F.top.range ≤ 64 := by
     rcases F.rank_five_residual_high_top_dispatch hG hhigh hregular hheisenberg with

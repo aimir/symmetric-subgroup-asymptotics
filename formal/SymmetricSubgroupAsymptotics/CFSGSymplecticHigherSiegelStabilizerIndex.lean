@@ -10,6 +10,7 @@ literal higher-rank Siegel semidirect product. The actual additive
 kernel is only a prime-field subspace; its actual projected subgroup
 and the exact same-M index factor are derived, never assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -76,7 +77,7 @@ theorem two_frame_le_twice_index [Finite K] (hm : 0 < m)
   have hfac := congrArg (fun n : ℕ => 2 * n)
     (AbelianSemidirectStabilizerIndex.index_factor (congruenceAction K m) M).symm
   have he : m + 1 - 2 = m - 1 := by omega
-  simpa only [he] using hb.trans_eq hfac
+  simpa only [he] using! hb.trans_eq hfac
 
 /-- The actual point stabilizer of the supplied action supplies M. -/
 theorem degree_bound_of_offDiagonal_motion [Finite K] (hm : 0 < m)

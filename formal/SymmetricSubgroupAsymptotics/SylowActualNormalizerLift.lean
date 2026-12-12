@@ -1,4 +1,8 @@
-import Mathlib.GroupTheory.Sylow
+module
+
+public import Mathlib.GroupTheory.Sylow
+
+@[expose] public section
 
 /-! Lift an element of the normalizer of the literal Sylow image to the
 normalizer of the actual original Sylow subgroup. The proof uses Frattini

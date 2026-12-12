@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.C3TrivialAxisCharacters
-import SymmetricSubgroupAsymptotics.C1LowNaturality
+module
+
+public import SymmetricSubgroupAsymptotics.C3TrivialAxisCharacters
+public import SymmetricSubgroupAsymptotics.C1LowNaturality
+
+@[expose] public section
 
 /-!
 # The full low-rank trivial-axis C3 row
@@ -11,6 +15,7 @@ nonsplit-annihilator branches enter the same original-weight contracting row.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalPositiveCollecting
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCollectingTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalPositiveCollecting
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCollectingTransport
+
+@[expose] public section
 
 /-! Actual adjacent positive-root collecting over every coefficient
 ring. The rational identity is first proved as an equality over ℤ[X],

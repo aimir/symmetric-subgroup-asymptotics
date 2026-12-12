@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotentRoots
-import SymmetricSubgroupAsymptotics.CFSGQuadraticParameterCentralizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotentRoots
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticParameterCentralizer
+
+@[expose] public section
 
 /-! Every actual central element of the literal B-unipotent subgroup
 centralizes each original short-root coefficient. The quadratic term is
 separated by actual root words with parameters 1 and -1. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotent
@@ -31,8 +36,8 @@ theorem central_short_linear_commutes (h2 : (2 : K) ≠ 0) (s : ℕ)
     (z.val.val : Mat K (s + 1)) * shortArray K (s + 1) (Sum.inl i) =
       shortArray K (s + 1) (Sum.inl i) * (z.val.val : Mat K (s + 1)) := by
   apply CFSGQuadraticParameterCentralizer.linear_coefficient h2 _ _ _
-  · simpa only [one_smul, one_pow] using central_short_polynomial_commutes s z hz i 1
-  · simpa only [neg_one_smul, neg_one_sq, one_smul, sub_eq_add_neg] using
+  · simpa only [one_smul, one_pow] using! central_short_polynomial_commutes s z hz i 1
+  · simpa only [neg_one_smul, neg_one_sq, one_smul, sub_eq_add_neg] using!
       central_short_polynomial_commutes s z hz i (-1)
 
 theorem central_short_quadratic_commutes (h2 : (2 : K) ≠ 0) (s : ℕ)
@@ -41,8 +46,8 @@ theorem central_short_quadratic_commutes (h2 : (2 : K) ≠ 0) (s : ℕ)
     (z.val.val : Mat K (s + 1)) * shortSecond K (s + 1) (Sum.inl i) =
       shortSecond K (s + 1) (Sum.inl i) * (z.val.val : Mat K (s + 1)) := by
   apply CFSGQuadraticParameterCentralizer.quadratic_coefficient h2 _ _ _
-  · simpa only [one_smul, one_pow] using central_short_polynomial_commutes s z hz i 1
-  · simpa only [neg_one_smul, neg_one_sq, one_smul, sub_eq_add_neg] using
+  · simpa only [one_smul, one_pow] using! central_short_polynomial_commutes s z hz i 1
+  · simpa only [neg_one_smul, neg_one_sq, one_smul, sub_eq_add_neg] using!
       central_short_polynomial_commutes s z hz i (-1)
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotent

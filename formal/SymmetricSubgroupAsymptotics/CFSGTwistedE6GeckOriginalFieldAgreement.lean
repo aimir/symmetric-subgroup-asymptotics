@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalMiddleFieldAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalMiddleFieldAction
+
+@[expose] public section
 
 /-! The two actual A2 fields agree on the fixed subfield. The proved
 middle commutator is compared in the ORIGINAL group, and its paired
 parameter is recovered using the genuinely injective positive restriction.
 The coefficient-one ab term works also in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement

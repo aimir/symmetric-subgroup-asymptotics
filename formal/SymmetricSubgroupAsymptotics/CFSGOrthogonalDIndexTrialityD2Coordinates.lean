@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticStarPairs
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualCorrection
-import SymmetricSubgroupAsymptotics.CFSGTwoDimensionalCompanion
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticStarPairs
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualCorrection
+public import SymmetricSubgroupAsymptotics.CFSGTwoDimensionalCompanion
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! The two literal singular-plane directions through e0 in the
 split D2 residual four-space. This is quadratic, valid over F2 as well,
 and is the first coordinate step towards the two residual rulings.
 No triality action or global coherence is assumed by this lemma. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -27,20 +32,20 @@ def crossingPlane : Submodule K (Index 2 → K) := Submodule.span K {e0 K, f1 K}
 theorem e0_ne_zero : e0 K ≠ 0 := by
   intro he
   have hh := congrFun he (Sum.inl 0)
-  exact one_ne_zero (by simpa only [e0, Pi.single_eq_same, Pi.zero_apply] using hh)
+  exact one_ne_zero (by simpa only [e0, Pi.single_eq_same, Pi.zero_apply] using! hh)
 
 theorem positivePlane_finrank : Module.finrank K (positivePlane K) = 2 := by
   apply pairPlane_finrank (e0 K) (e1 K) (e0_ne_zero K)
   intro a he
   have hh := congrFun he (Sum.inl 1)
-  have hz : (1 : K) = 0 := by simpa [e0, e1, Pi.single_apply] using hh
+  have hz : (1 : K) = 0 := by simpa [e0, e1, Pi.single_apply] using! hh
   exact one_ne_zero hz
 
 theorem crossingPlane_finrank : Module.finrank K (crossingPlane K) = 2 := by
   apply pairPlane_finrank (e0 K) (f1 K) (e0_ne_zero K)
   intro a he
   have hh := congrFun he (Sum.inr 1)
-  have hz : (1 : K) = 0 := by simpa [e0, f1, Pi.single_apply] using hh
+  have hz : (1 : K) = 0 := by simpa [e0, f1, Pi.single_apply] using! hh
   exact one_ne_zero hz
 
 theorem positivePlane_singular : ∀ x ∈ positivePlane K, splitQuadraticForm K 2 x = 0 := by

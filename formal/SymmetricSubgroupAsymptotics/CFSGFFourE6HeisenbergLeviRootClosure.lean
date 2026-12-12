@@ -1,16 +1,21 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6HeisenbergLeviRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6HeisenbergLeviRoots
+
+@[expose] public section
 
 /-! Closure certificates for the already displayed twenty-one radical
 root generators under the five head-zero simple steps. These assertions
 only concern the selected configuration, not an enumeration of E6 roots
 or a recognition premise for an actual subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourE6HeisenbergLeviRootClosure
 open CFSGIntegerMatrixPairing CFSGNormTwoRootPairing CFSGExceptionalNormTwoBases
 open CFSGExceptionalCartanPositiveDefinite CFSGTwistedE6HeisenbergStableRootFamilies
-private abbrev Label := Fin 10 ⊕ (Fin 10 ⊕ Unit)
+abbrev Label := Fin 10 ⊕ (Fin 10 ⊕ Unit)
 local notation "A" => CartanMatrix.E₆
 local notation "hd" => CartanMatrix.E₆_diag
 local notation "hs" => CartanMatrix.E₆_transpose

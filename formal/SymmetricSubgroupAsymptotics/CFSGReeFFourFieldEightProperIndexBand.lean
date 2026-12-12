@@ -10,6 +10,7 @@ makes K maximal. Its SAME faithful primitive coset action therefore pays
 the prime-cycle tuple bound. We infer no whole-group order formula and
 no prime11 exclusion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightProperIndexBand
@@ -81,8 +82,8 @@ theorem proper_index_lt_oneTwenty_of_lt_twoEighteen
     exact CFSGReeFFourWeightedFixedOrderUpper.original_ree_order_le 1
   have hdegree := PrimitivePrimeCycleCardinalityBand.degree_lt_oneTwenty_of_order_oneOhNine
     P hP a.val a.property ha'
-    (by simpa only [←K.index_eq_card] using hsmall) hupper
-  simpa only [←K.index_eq_card] using hdegree
+    (by simpa only [←K.index_eq_card] using! hsmall) hupper
+  simpa only [←K.index_eq_card] using! hdegree
 
 /-- This disjunction retains the SAME original K; no index is discarded. -/
 theorem proper_index_short_band_or_large

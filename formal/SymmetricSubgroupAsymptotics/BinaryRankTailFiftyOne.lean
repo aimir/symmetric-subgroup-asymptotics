@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryRankWeightedTail
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryRankWeightedTail
+
+@[expose] public section
 
 /-!
 # The rank-tail threshold `a = 51/200`
@@ -14,6 +18,7 @@ so the deficit `b²/40000` survives up to `1/4`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

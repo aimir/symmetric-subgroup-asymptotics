@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.GroupAction.Blocks
-import Mathlib.Algebra.Group.Pointwise.Set.Card
+module
+
+public import Mathlib.GroupTheory.GroupAction.Blocks
+public import Mathlib.Algebra.Group.Pointwise.Set.Card
+
+@[expose] public section
 
 /-! Exact orbit numbers for a normal subgroup of the original transitive
 acting group. The stabilizer is the actual point stabilizer; no faithful

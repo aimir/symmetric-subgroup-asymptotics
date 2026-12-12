@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualNormalFMarkedPeel
 proper; neither factor is replaced by the centre or derived group of the
 whole quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 open MarkedC4.ActualNormalFMarkedPeel MarkedC4.RDTNormalFInterface
@@ -19,7 +22,7 @@ theorem normalF_unit_packet_of_actual_card_bounds
       Real.logb 2 (n : ℝ) ≤ k := by
     apply (Real.logb_le_iff_le_rpow (by norm_num : (1 : ℝ) < 2)
       (by exact_mod_cast hn)).mpr
-    simpa only [Real.rpow_natCast, Nat.cast_pow, Nat.cast_ofNat] using
+    simpa only [Real.rpow_natCast, Nat.cast_pow, Nat.cast_ofNat] using!
       (show (n : ℝ) ≤ (2 ^ k : ℕ) by exact_mod_cast hk)
   have hdl : commutatorLog F ≤ d := hlog _ d Nat.card_pos hd
   have hzl : centralLog F ≤ z := hlog _ z Nat.card_pos hz

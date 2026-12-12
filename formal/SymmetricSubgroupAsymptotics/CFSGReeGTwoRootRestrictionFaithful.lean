@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoAlignedAutomorphisms
-import SymmetricSubgroupAsymptotics.CFSGRankOneRootRestrictionFaithful
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoAlignedAutomorphisms
+public import SymmetricSubgroupAsymptotics.CFSGRankOneRootRestrictionFaithful
+
+@[expose] public section
 
 /-! The actual positive derived Sylow is transitive on the other Sylows.
 Consequently an original-derived automorphism fixing it pointwise and
 preserving its opposite is the identity. No rank-one Gauss relation or
 full-fixed-group perfectness is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Pointwise

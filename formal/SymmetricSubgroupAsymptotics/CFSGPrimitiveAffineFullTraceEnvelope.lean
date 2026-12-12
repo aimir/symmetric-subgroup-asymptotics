@@ -6,6 +6,9 @@ commutative ones. The price is one prime-log slope, not the translation
 dimension. This replaces unnecessary small-order structural inputs when
 the literal complement trace already fits the physical window. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -81,7 +84,7 @@ theorem completeQuotientWeight_le_fullTraceEnvelope
     · exact_mod_cast P.p_prime.one_lt.le
     · positivity
   have hR : completeQuotientWeight (R := R) J ≤ A * E := by
-    simpa [R, A, E] using T.envelope.bound b J
+    simpa [R, A, E] using! T.envelope.bound b J
   have hepiR : (Nat.card (GroupEpimorphism J R) : ℝ) ≤
       completeQuotientWeight (R := R) J := by
     exact card_groupEpimorphism_le_completeQuotientWeight J
@@ -92,7 +95,7 @@ theorem completeQuotientWeight_le_fullTraceEnvelope
     calc
       (Nat.card (GroupEpimorphism J L) : ℝ) ≤
           Nat.card (GroupEpimorphism J R) * K * F := by
-        simpa [R, K, F, mul_assoc] using
+        simpa [R, K, F, mul_assoc] using!
           P.bottom_epimorphism_card_le_schur_one hprimitive C x J
       _ ≤ completeQuotientWeight (R := R) J * K * F :=
         mul_le_mul_of_nonneg_right
@@ -121,7 +124,7 @@ theorem completeQuotientWeight_le_fullTraceEnvelope
         (Nat.card {N : Subgroup L // N.Normal} : ℝ) *
           ((Nat.card (GroupEpimorphism J L) : ℝ) +
             completeQuotientWeight (R := R) J) := by
-      simpa [R] using hnormal
+      simpa [R] using! hnormal
     _ ≤ (Nat.card {N : Subgroup L // N.Normal} : ℝ) *
           (A * E * (K + 1) * F) :=
       mul_le_mul_of_nonneg_left hsum (by positivity)
@@ -130,7 +133,7 @@ theorem completeQuotientWeight_le_fullTraceEnvelope
             ((fixedTargetCompositionGamma * T.envelope.abelianLength +
                 P.bottomFullSlope) * b) := by
       rw [show F = (2 : ℝ) ^ (P.bottomFullSlope * b) by
-        simpa [F] using P.bottomFull_rpow_eq_two_rpow b]
+        simpa [F] using! P.bottomFull_rpow_eq_two_rpow b]
       have hEF : E * (2 : ℝ) ^ (P.bottomFullSlope * b) =
           (2 : ℝ) ^
             ((fixedTargetCompositionGamma * T.envelope.abelianLength +

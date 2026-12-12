@@ -1,10 +1,15 @@
-import Mathlib.Tactic.Linarith
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Tactic.Linarith
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Two uniform polynomial-versus-exponential budgets for arbitrary
 top degrees. They are scalar inequalities, not assertions that the
 actual weighted-chief or real-logarithmic inputs have been assembled. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.BinaryAffineArbitraryTopTailNumerics
 
 private theorem first_step (d : ℕ) (hd : 7≤d) :

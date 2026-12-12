@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedCommutators
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedHighestParameters
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootElementRange
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedCommutators
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedHighestParameters
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootElementRange
+
+@[expose] public section
 
 /-! All actual middle radical commutators lie on the highest line, as a
 consequence of the proved commutative quotient. In the actual fixed
 radical, their parameters belong to the literal Frobenius-fixed field.
 No lifting of fixed quotient points is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

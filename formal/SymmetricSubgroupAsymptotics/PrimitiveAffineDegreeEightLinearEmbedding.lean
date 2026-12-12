@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineComplementRepresentationCore
-import SymmetricSubgroupAsymptotics.StandardThreeDimensionalLinearGroups
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineComplementRepresentationCore
+public import SymmetricSubgroupAsymptotics.StandardThreeDimensionalLinearGroups
+
+@[expose] public section
 
 /-! The literal stabilizer of a faithful primitive affine action of degree
 eight embeds in the actual GL(3,2). The profile prime and dimension are
 derived from the translation cardinal, not supplied as catalogue facts. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -45,7 +50,7 @@ theorem degreeEight_prime_dimension (P : PrimitiveAffineProfile L Ω)
       _ = P.p ^ Module.finrank (ZMod P.p) C.V := by
         rw [Module.natCard_eq_pow_finrank (K := ZMod P.p) (V := C.V), Nat.card_zmod]
   have hpower : P.p ^ C.d = 2 ^ 3 := by
-    simpa [PrimitiveAffineProfile.ElementaryChart.d, hdegree] using hcard.symm
+    simpa [PrimitiveAffineProfile.ElementaryChart.d, hdegree] using! hcard.symm
   exact degreeEight_primePower_unique P.p_prime (by norm_num : Nat.Prime 2)
     C.d_pos (by norm_num) hpower
 
@@ -65,7 +70,7 @@ theorem exists_complementLinearEmbedding_degreeEight
   have hp_hd := P.degreeEight_prime_dimension hprimitive x hdegree
   have hp : P.p = 2 := hp_hd.1
   have hfin : Module.finrank (ZMod P.p) C.V = 3 := by
-    simpa [C, PrimitiveAffineProfile.ElementaryChart.d] using hp_hd.2
+    simpa [C, PrimitiveAffineProfile.ElementaryChart.d] using! hp_hd.2
   let basis : Module.Basis (Fin 3) (ZMod P.p) C.V :=
     Module.finBasisOfFinrankEq (ZMod P.p) C.V hfin
   let rho := (P.complementRepresentationCore hprimitive C x).ρ
@@ -77,7 +82,7 @@ theorem exists_complementLinearEmbedding_degreeEight
     apply P.complementRepresentationCore_injective hprimitive C x
     have hab' : Representation.asGroupHom rho a = Representation.asGroupHom rho b := by
       exact (Matrix.GeneralLinearGroup.toLin' basis).symm.injective (by
-        simpa [phi0] using hab)
+        simpa [phi0] using! hab)
     exact congrArg Units.val hab'
   let e : ZMod P.p ≃+* ZMod 2 := ZMod.ringEquivCongr hp
   let phi : P.complement x →* Matrix.GeneralLinearGroup (Fin 3) (ZMod 2) :=
@@ -89,7 +94,7 @@ theorem exists_complementLinearEmbedding_degreeEight
   ext i j
   apply e.injective
   have hij := congrArg (fun g : Matrix.GeneralLinearGroup (Fin 3) (ZMod 2) => g i j) hab
-  simpa [phi] using hij
+  simpa [phi] using! hij
 
 noncomputable def complementLinearMap_degreeEight
     (P : PrimitiveAffineProfile L Ω) (hprimitive : MulAction.IsPreprimitive L Ω)

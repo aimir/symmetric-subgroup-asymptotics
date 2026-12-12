@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldOpposition
-import SymmetricSubgroupAsymptotics.CFSGNormTwoRootNegation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldOpposition
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoRootNegation
+
+@[expose] public section
 
 /-! The actual integral opposition fixes each Cartan coordinate and
 permutes root coordinates by the actual root negation, over every ring. -/

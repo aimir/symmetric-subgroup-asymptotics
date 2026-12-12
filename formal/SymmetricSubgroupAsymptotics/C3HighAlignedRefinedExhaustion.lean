@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.C3HighAlignedRefinedContinuation
-import SymmetricSubgroupAsymptotics.C3HighAlignedRemainingConsumers
-import SymmetricSubgroupAsymptotics.C3CompletePhysicalContinuation
-import SymmetricSubgroupAsymptotics.C3TernaryPGroupAlignedPositiveLocal
+module
+
+public import SymmetricSubgroupAsymptotics.C3HighAlignedRefinedContinuation
+public import SymmetricSubgroupAsymptotics.C3HighAlignedRemainingConsumers
+public import SymmetricSubgroupAsymptotics.C3CompletePhysicalContinuation
+public import SymmetricSubgroupAsymptotics.C3TernaryPGroupAlignedPositiveLocal
+
+@[expose] public section
 
 /-!
 # Every refined aligned high-C3 cell has a local row
@@ -19,6 +23,7 @@ abelianization bound.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical

@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CyclicSocleQuotientTools
 /-! A faithful actual quartet top has normally cyclic linear image and
 all its actual quotient socles have bound one. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneFaithfulTopLinearSocles
 open BinaryPlaneAlternatingKernelPartition (Frame)

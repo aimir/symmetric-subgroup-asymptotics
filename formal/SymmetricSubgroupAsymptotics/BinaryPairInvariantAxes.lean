@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.BinaryPairFrameEquivariance
-import SymmetricSubgroupAsymptotics.BinaryCoordinateSpaces
-import SymmetricSubgroupAsymptotics.BinaryKernelNormalRegistry
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairFrameEquivariance
+public import SymmetricSubgroupAsymptotics.BinaryCoordinateSpaces
+public import SymmetricSubgroupAsymptotics.BinaryKernelNormalRegistry
+
+@[expose] public section
 
 /-! Every literal original normal supplies a compatible joint signature
 in the independently enumerated coordinate-axis and top-normal registries.
 The correlated kernel and original normal are recovered by the same
 faithful chart; no action of U/(K∨N) on literal K is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 

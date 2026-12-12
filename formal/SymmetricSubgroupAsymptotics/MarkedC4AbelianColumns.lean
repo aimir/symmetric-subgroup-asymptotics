@@ -1,10 +1,15 @@
-import Mathlib.GroupTheory.PGroup
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.Algebra.Group.Subgroup.Finite
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
-import Mathlib.Data.Nat.Log
-import Mathlib.Algebra.Module.ZMod
-import Mathlib.Algebra.Field.ZMod
+module
+
+public import Mathlib.GroupTheory.PGroup
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.Algebra.Group.Subgroup.Finite
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Algebra.Module.ZMod
+public import Mathlib.Algebra.Field.ZMod
+
+public import Mathlib.FieldTheory.Finiteness
+@[expose] public section
 
 /-!
 # Binary columns of finite abelian groups

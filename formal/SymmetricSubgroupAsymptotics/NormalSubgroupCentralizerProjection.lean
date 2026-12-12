@@ -5,6 +5,9 @@ import Mathlib.GroupTheory.QuotientGroup.Basic
 /-! A centralizer projection on a normal subgroup controls its full
 ambient centralizer with the actual subgroup index as multiplier. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.NormalSubgroupCentralizerProjection
 
@@ -44,7 +47,7 @@ theorem whole_partner_card_le (x : G) (hx : x ∉ K) :
       (q.range.subtype : q.range → G ⧸ K) Subtype.val_injective
     exact h
   have heq : Nat.card C = Nat.card q.ker * Nat.card q.range := by
-    simpa only [Subgroup.index_ker] using q.ker.card_mul_index.symm
+    simpa only [Subgroup.index_ker] using! q.ker.card_mul_index.symm
   have hc : Nat.card {y : G // Commute x y} = Nat.card C := by
     apply Nat.card_congr
     exact {
@@ -53,6 +56,6 @@ theorem whole_partner_card_le (x : G) (hx : x ∉ K) :
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
   rw [hc,heq]
-  simpa only [Nat.mul_comm] using Nat.mul_le_mul hk hr
+  simpa only [Nat.mul_comm] using! Nat.mul_le_mul hk hr
 
 end SymmetricSubgroupAsymptotics.NormalSubgroupCentralizerProjection

@@ -4,6 +4,7 @@ import Mathlib.Tactic.Abel
 /-! Actual all-rank natural D root-parent arithmetic. Every parent
 coefficient is a unit; sum-root matrices retain their skew sign. -/
 set_option autoImplicit false
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDUniformRootMatrixArithmetic
 open CFSGOrthogonalDSerreMatrices
 variable (R : Type*) [CommRing R] (r : ℕ)

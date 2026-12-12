@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.DihedralNormalGenerators
 ambient normal generators. The injection can be the actual monomial
 section action-kernel/block map; no normality in D8 is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

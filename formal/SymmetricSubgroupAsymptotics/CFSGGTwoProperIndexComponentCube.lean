@@ -11,6 +11,7 @@ order-times-outer cube for the whole admissible family. The four field
 regimes reuse the actual source index packets; no permutation action,
 class-capacity hypothesis, or new model identification is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoProperIndexComponentCube
@@ -31,7 +32,7 @@ theorem order_mul_outer_cube_le_proper_index (q : CFSG.PrimePower) (hs : q.order
     have hp : q.prime = 3 :=
       Nat.prime_eq_prime_of_dvd_pow q.prime_isPrime (by decide) hp3
     have hf : q.exponent = 1 := Nat.pow_right_injective (by decide : 2 ≤ 3)
-      (by simpa only [CFSG.PrimePower.order, hp] using hthree)
+      (by simpa only [CFSG.PrimePower.order, hp] using! hthree)
     have hi := CFSGGTwoCharacteristicThreeMiddleIndex.typeGTwo_field_three_le_proper_index
       q hthree H hH
     have hc := Nat.pow_le_pow_left (Nat.mul_le_mul
@@ -50,7 +51,7 @@ theorem order_mul_outer_cube_le_proper_index (q : CFSG.PrimePower) (hs : q.order
     have hp : q.prime = 2 :=
       Nat.prime_eq_prime_of_dvd_pow q.prime_isPrime (by decide) hp4
     have hf : q.exponent = 2 := Nat.pow_right_injective (by decide : 2 ≤ 2)
-      (by simpa only [CFSG.PrimePower.order, hp] using hfour)
+      (by simpa only [CFSG.PrimePower.order, hp] using! hfour)
     have hi := CFSGGTwoD4GeckMiddleScalarIndex.typeGTwo_scalar_le_proper_index
       q (by omega) H hH
     rw [hfour] at hi
@@ -73,13 +74,13 @@ theorem order_mul_outer_cube_le_proper_index (q : CFSG.PrimePower) (hs : q.order
     have hi := CFSGGTwoD4GeckMiddleEndpointIndex.typeGTwo_char_three_le_proper_index
       q hchar (by omega) H hH
     have hb : (q.order^20)^3 ≤ 5^(3*(q.order^2-1)-1) := by
-      simpa only [← pow_mul] using
+      simpa only [← pow_mul] using!
         GTwoEndpointOrbitClassNumerics.endpoint_orbit_budget q.order hsix
     exact (hc.trans hb).trans
       (Nat.pow_le_pow_right (by decide) (Nat.sub_le_sub_right hi 1))
   · have hi := CFSGGTwoD4GeckMiddlePairingIndex.typeGTwo_middle_le_proper_index q hchar H hH
     have hb : (q.order^20)^3 ≤ 5^(q.prime*q.order^2-1) := by
-      simpa only [← pow_mul] using
+      simpa only [← pow_mul] using!
         GTwoMiddlePairingClassNumerics.primePower_middle_index_budget q hfive
     exact (hc.trans hb).trans
       (Nat.pow_le_pow_right (by decide) (Nat.sub_le_sub_right hi 1))

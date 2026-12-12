@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalProductTorusAction
-import SymmetricSubgroupAsymptotics.CFSGRankOneTorusFieldCoupling
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalProductTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGRankOneTorusFieldCoupling
+
+@[expose] public section
 
 /-! The literal long-axis rank-one torus acts with exponent minus one
 on the short chart. This word identifies the two axis field actions
 without a power-surjectivity assumption or a lift of an automorphism. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

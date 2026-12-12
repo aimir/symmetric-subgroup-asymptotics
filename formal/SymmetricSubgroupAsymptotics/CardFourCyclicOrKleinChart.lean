@@ -5,6 +5,9 @@ import Mathlib.GroupTheory.SpecificGroups.KleinFour
 Together with the actual regular orbit chart this supplies its equivariant
 C4 or V4 coordinates, independently of its permutation labels. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CardFourCyclicOrKleinChart
 variable {Q C K : Type} [Group Q] [Group C] [Group K]
@@ -15,7 +18,7 @@ theorem cyclic_or_klein (hQ : Nat.card Q=4) : IsCyclic Q ∨ IsKleinFour Q := by
   · exact Or.inl h
   · exact Or.inr ⟨hQ,
       (not_isCyclic_iff_exponent_eq_prime (α := Q) Nat.prime_two
-        (by simpa using hQ)).mp h⟩
+        (by simpa using! hQ)).mp h⟩
 
 /-- Only the two canonical target groups, not a source capacity, are supplied. -/
 theorem canonical_chart [IsCyclic C] [IsKleinFour K]

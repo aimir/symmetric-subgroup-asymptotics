@@ -7,6 +7,7 @@ two-dimensional unitary middle space. Arbitrary nonzero fixed-field
 columns occur. A vector of nonzero signed norm has trivial stabilizer;
 no global SU2 norm-shell transitivity is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -49,7 +50,7 @@ theorem exists_rankOneFixed_first_column (q : CFSG.PrimePower)
     intro i
     rw [rankOneScalarFixedHom_matrix]
     fin_cases i <;> rfl
-  · have hx0 : x 0 = 0 := by simpa using h0
+  · have hx0 : x 0 = 0 := by simpa using! h0
     have h1 : x 1 ≠ 0 := by
       intro h1
       apply hx
@@ -73,7 +74,7 @@ private theorem fixed_coefficients_zero_of_norm_ne_zero (q : CFSG.PrimePower)
     (hs : a * v 0 + b * v 1 = 0) : a = 0 ∧ b = 0 := by
   have hn : definingFieldAutomorphism q 2 (v 0) * v 1 -
       definingFieldAutomorphism q 2 (v 1) * v 0 ≠ 0 := by
-    simpa only [rank_one_pair_formula] using hv
+    simpa only [rank_one_pair_formula] using! hv
   have ht := congrArg (definingFieldAutomorphism q 2) hs
   simp only [map_add, map_mul, map_zero, ha, hb] at ht
   have hA : a * (definingFieldAutomorphism q 2 (v 0) * v 1 -

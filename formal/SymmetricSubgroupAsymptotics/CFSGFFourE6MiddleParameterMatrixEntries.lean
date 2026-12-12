@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleWeylMatrixEntries
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleWeylMatrixEntries
+
+@[expose] public section
 
 /-! All-parameter entries on the same proved norm26 basis. The middle
 axes retain their genuine linear and quadratic coefficients; no finite
 candidate or separate natural rank-one representation is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

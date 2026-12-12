@@ -1,7 +1,11 @@
-import Mathlib.Data.Matrix.Basis
-import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Algebra.Group.Units.Basic
-import Mathlib.Tactic.Abel
+module
+
+public import Mathlib.Data.Matrix.Basis
+public import Mathlib.Algebra.Algebra.Basic
+public import Mathlib.Algebra.Group.Units.Basic
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! Scalar multiples cannot disguise a square-zero matrix transvection
 under conjugacy over a field. This supplies the projective-centre step

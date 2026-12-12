@@ -9,6 +9,8 @@ The quarter-turn makes that kernel the full ternary plane, so the subgroup
 is the whole displayed affine group. Offset lifts are never assumed pure. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite
@@ -65,7 +67,7 @@ theorem full_of_nonzero_kernel (K : Subgroup SixPointTernaryQuarterTurnNormalGen
         (inl (Multiplicative.ofAdd (TernaryPlaneDihedralAffineNormalGenerators.quarterTurn v)) : SixPointTernaryQuarterTurnNormalGenerators.Model) := by
       have hc := LinearSemidirectCoprimeSocleBounds.conjugate_translation
         SixPointTernaryQuarterTurnNormalGenerators.linearAction lift⁻¹ (Multiplicative.ofAdd v)
-      simpa only [inv_inv, SemidirectProduct.inv_right, hgen, inverse_action] using hc
+      simpa only [inv_inv, SemidirectProduct.inv_right, hgen, inverse_action] using! hc
     rwa [he] at h
   have hA : A = ⊤ := by
     obtain ⟨v,hv,hv0⟩ : ∃ v : SixPointTernaryQuarterTurnNormalGenerators.Vector, v ∈ A ∧ v ≠ 0 := by
@@ -101,7 +103,7 @@ theorem full_of_nonzero_kernel (K : Subgroup SixPointTernaryQuarterTurnNormalGen
       · rfl
       · exact hdR.symm
     rwa [he] at hm
-  simpa only [inv_mul_cancel_right] using K.mul_mem hd hh
+  simpa only [inv_mul_cancel_right] using! K.mul_mem hd hh
 
 private theorem upper_binary : IsPGroup 2 SixPointTernaryQuarterTurnNormalGenerators.Upper := by
   apply IsPGroup.of_card (n := 2)

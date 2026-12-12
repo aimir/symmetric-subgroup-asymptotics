@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FusionOrbitRepresentativeAxis
-import SymmetricSubgroupAsymptotics.FusionOrbitProfileChart
+module
+
+public import SymmetricSubgroupAsymptotics.FusionOrbitRepresentativeAxis
+public import SymmetricSubgroupAsymptotics.FusionOrbitProfileChart
+
+@[expose] public section
 
 /-!
 # Transport from a quotient-orbit chart to the actual witness axis
@@ -11,6 +15,7 @@ witness axis.  The statement is independent of any carrier menu.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Pointwise
 

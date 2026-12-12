@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSylowCenterRecognition
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSylowCenterRecognition
+
+@[expose] public section
 
 /-! Onto homomorphisms send actual Sylow-centre elements to actual
 Sylow-centre elements. The same map is used on the subgroup and its
 central element; no injectivity or lifting assertion is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSylowCenterRecognition
 variable {G H : Type*} [Group G] [Group H] [Finite G] [Finite H]
@@ -19,6 +24,6 @@ theorem map_mem_sylowCenterElements (p : ℕ) [Fact p.Prime]
   apply Subgroup.mem_center_iff.mpr
   intro y
   obtain ⟨t, rfl⟩ := f.subgroupMap_surjective (P : Subgroup G) y
-  simpa only [map_mul] using congrArg h (Subgroup.mem_center_iff.mp hz t)
+  simpa only [map_mul] using! congrArg h (Subgroup.mem_center_iff.mp hz t)
 
 end SymmetricSubgroupAsymptotics.CFSGSylowCenterRecognition

@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.CFSGGradedMatrixBlockProjection
 cube by complement. In characteristic two the literal integral tensor
 signs vanish, so it takes the fully raised tensor to the zero vertex. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityBinaryShortWeylTensorAction

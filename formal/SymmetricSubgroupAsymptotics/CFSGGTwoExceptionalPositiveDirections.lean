@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveRootMatrices
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalExceptionalRootCovariance
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveRootMatrices
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalExceptionalRootCovariance
+
+@[expose] public section
 
 /-! Exact signs for the six exceptional positive directions. Reflected
 Weyl words use the other inverses; the 2/4 exchange consequently has a
 minus sign. Separate integral constant certificates prove these signs
 before ring-hom transport. No fixed-U assertion is supplied as data. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoExceptionalPositiveDirections

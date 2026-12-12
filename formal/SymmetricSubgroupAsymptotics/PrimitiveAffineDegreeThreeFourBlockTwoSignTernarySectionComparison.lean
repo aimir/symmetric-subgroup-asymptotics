@@ -16,6 +16,7 @@ no catalogue of normal subgroups of the ternary section is required.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -67,7 +68,7 @@ noncomputable def centralWreathProductComparison
   let D := centralWreathComparison pi hpi hcentral hkernel
   apply D.prodC2 1
   intro b J
-  simpa only [Nat.cast_one, one_mul] using
+  simpa only [Nat.cast_one, one_mul] using!
     completeQuotientWeight_le_of_surjective
       (MonoidHom.id QStarGroup) Function.surjective_id J
 
@@ -98,7 +99,7 @@ theorem wreathMapAfterCentralAxis_central_kernel
       ∀ x, z * x = x * z := by
   intro z hz x
   have hz' : z ∈ pi.ker.map (QuotientGroup.mk' S.C) := by
-    simpa only [wreathMapAfterCentralAxis, QuotientGroup.ker_lift] using hz
+    simpa only [wreathMapAfterCentralAxis, QuotientGroup.ker_lift] using! hz
   exact (Subgroup.mem_center_iff.mp (S.quotientKernel_le_center hz') x).symm
 
 theorem wreathMapAfterCentralAxis_kernel_card_le
@@ -181,7 +182,7 @@ noncomputable def centralSeriesWreathComparison
       product_complete_bound := Dprod.completeQuotientWeight_le }
   · intro z hz x
     have hzC : z ∈ S.C := by
-      simpa only [QuotientGroup.ker_mk'] using hz
+      simpa only [QuotientGroup.ker_mk'] using! hz
     exact (Subgroup.mem_center_iff.mp (S.C_le_center hzC) x).symm
   · rw [QuotientGroup.ker_mk', S.C_card]
 

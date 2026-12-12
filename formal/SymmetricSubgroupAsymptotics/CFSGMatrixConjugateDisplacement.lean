@@ -1,4 +1,8 @@
-import Mathlib.LinearAlgebra.Matrix.ToLin
+module
+
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+@[expose] public section
 
 /-! Exact displacement-image transport under the SAME literal matrix
 conjugator. No characteristic, form or group-identification premise. -/

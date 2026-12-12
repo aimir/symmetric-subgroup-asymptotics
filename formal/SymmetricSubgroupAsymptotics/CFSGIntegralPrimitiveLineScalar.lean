@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegralPrimitiveConjugatePair
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegralPrimitiveConjugatePair
+
+@[expose] public section
 
 /-! A scalar coefficient of an integral matrix on a unimodular conjugate
 of a primitive integral matrix line is an integer. Unlike the two-sided
@@ -21,7 +25,7 @@ theorem scalar_is_integer (u : (Matrix I I ℤ)ˣ) (B M : Matrix I I ℤ)
     rw [←map_mul,Units.inv_mul,map_one]
   have hh := congrArg (fun X : Matrix I I ℚ=>
     f (((u⁻¹ : (Matrix I I ℤ)ˣ) : Matrix I I ℤ))*X*f (u : Matrix I I ℤ)) hc
-  dsimp only at hh
+  try dsimp only at hh
   have hprod : f (((u⁻¹ : (Matrix I I ℤ)ˣ) : Matrix I I ℤ))*
       (f (u : Matrix I I ℤ)*f B*f (((u⁻¹ : (Matrix I I ℤ)ˣ) : Matrix I I ℤ)))*
         f (u : Matrix I I ℤ)=f B := by

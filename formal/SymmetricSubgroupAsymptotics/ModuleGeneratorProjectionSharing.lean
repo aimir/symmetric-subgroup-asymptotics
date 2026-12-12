@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.SchurIsotypicGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.SchurIsotypicGenerators
+
+@[expose] public section
 
 /-! Two complementary submodules separated by an actual acting scalar
 share generator positions. This is the module analogue of retaining
@@ -6,6 +10,7 @@ orthogonal character components: the projector recovers each component
 from the sum of their selected generators. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -29,10 +34,10 @@ theorem of_projected_submodules (P Q : Submodule R M) (a : R)
   have hw (i : Fin n) : w i ∈ N := Submodule.subset_span ⟨i, rfl⟩
   have huN (i : Fin n) : (u i : M) ∈ N := by
     have h := N.smul_mem a (hw i)
-    simpa only [w, smul_add, hP, hQ, add_zero] using h
+    simpa only [w, smul_add, hP, hQ, add_zero] using! h
   have hvN (i : Fin n) : (v i : M) ∈ N := by
     have h := N.sub_mem (hw i) (huN i)
-    simpa only [w, add_sub_cancel_left] using h
+    simpa only [w, add_sub_cancel_left] using! h
   have hPN : P ≤ N := by
     have h : Submodule.span R (Set.range u) ≤ N.comap P.subtype := by
       apply Submodule.span_le.mpr

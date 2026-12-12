@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedTailLinear
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedTailLinear
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Exact polar and quadratic coordinates of the actual fixed-space
 first hyperbolic pair and its smaller fixed tail. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPolePolar

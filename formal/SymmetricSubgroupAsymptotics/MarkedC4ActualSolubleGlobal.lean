@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ConstructedGlobalReduction
 bounded-word enumeration and the constructed large-orbit reduction.
 No RDTMarkedC4ReductionInput or marked count/encoding callback is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualSolubleGlobal
 open RDTOriginalWordStructure RDTNormalFInterface OrdinaryNilpotentGeneration

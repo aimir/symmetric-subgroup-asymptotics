@@ -5,12 +5,15 @@ import Mathlib.GroupTheory.Solvable
 Containment of local and top groups gives literal containment of their
 permutation wreath envelopes. No faithfulness or order substitute is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGSolubleWreathContainers
 
-theorem functionGroup_soluble (D I : Type*) [Group D] [IsSolvable D] :
-    IsSolvable (I → D) := by
+theorem functionGroup_soluble (D I : Type*) [Group D] [Group.IsSolvable D] :
+    Group.IsSolvable (I → D) := by
   obtain ⟨n, hn⟩ := (isSolvable_def D).mp inferInstance
   apply (isSolvable_def (I → D)).mpr
   refine ⟨n, le_antisymm ?_ bot_le⟩
@@ -34,8 +37,8 @@ def wreathBaseHom (D Q I : Type*) [Group D] [Group Q] [MulAction Q I] :
       rw [one_mul]
 
 theorem wreath_soluble (D Q I : Type*) [Group D] [Group Q] [MulAction Q I]
-    [IsSolvable D] [IsSolvable Q] : IsSolvable (PermutationalWreathProduct D Q I) := by
-  letI solubleWreathAction_functions : IsSolvable (I → D) := functionGroup_soluble D I
+    [Group.IsSolvable D] [Group.IsSolvable Q] : Group.IsSolvable (PermutationalWreathProduct D Q I) := by
+  letI solubleWreathAction_functions : Group.IsSolvable (I → D) := functionGroup_soluble D I
   apply solvable_of_ker_le_range (wreathBaseHom D Q I)
     (PermutationalWreathProduct.rightHom (D := D) (Q := Q) (I := I))
   intro w hw
@@ -50,9 +53,9 @@ def wreathEnvelope {r s : ℕ} (D : Subgroup (Equiv.Perm (Fin r)))
   (PermutationalWreathProduct.toFinPerm (u := r) (s := s) D Q).range
 
 theorem wreathEnvelope_soluble {r s : ℕ} (D : Subgroup (Equiv.Perm (Fin r)))
-    (Q : Subgroup (Equiv.Perm (Fin s))) [IsSolvable D] [IsSolvable Q] :
-    IsSolvable (wreathEnvelope D Q) := by
-  letI solubleWreathAction_source : IsSolvable (PermutationalWreathProduct D Q (Fin s)) :=
+    (Q : Subgroup (Equiv.Perm (Fin s))) [Group.IsSolvable D] [Group.IsSolvable Q] :
+    Group.IsSolvable (wreathEnvelope D Q) := by
+  letI solubleWreathAction_source : Group.IsSolvable (PermutationalWreathProduct D Q (Fin s)) :=
     wreath_soluble D Q (Fin s)
   exact solvable_of_surjective
     (PermutationalWreathProduct.toFinPerm (u := r) (s := s) D Q).rangeRestrict_surjective

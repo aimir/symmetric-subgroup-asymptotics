@@ -5,6 +5,7 @@ wreath by its diagonal or twisted diagonal. The exact two coordinate maps
 are retained, and the binary generator maps to the pure block swap. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

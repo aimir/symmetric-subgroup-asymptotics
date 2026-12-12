@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiBruhatArray
-import SymmetricSubgroupAsymptotics.CFSGSuzukiWeylWord
-import SymmetricSubgroupAsymptotics.CFSGSuzukiWeylTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiBruhatArray
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiWeylWord
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiWeylTorus
+
+@[expose] public section
 
 /-! Two original matrix entries show that W is the only element of its
 torus coset satisfying the constant Weyl word with the original U fixed.
 This is a symbolic four-dimensional calculation, with no group census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical CharTwo
@@ -61,7 +66,7 @@ theorem weyl_torus_word_rigidity (m : ℕ) (c : (Field m)ˣ)
       unipotentElement m 1 1 : CFSGSuzukiTorus.Ambient m) :
         CFSG.Models.SuzukiConstruction.Mat m) 0 3=l^2*theta m l := by
     exact weyl_word_entry03 (theta m) l
-  dsimp only at h01 h03
+  dsimp -failIfUnchanged only at h01 h03
   rw [hright01] at h01
   rw [hright03] at h03
   have hleft01 : ((weylElement m*normalizedTorusElement m c : CFSGSuzukiTorus.Ambient m) :

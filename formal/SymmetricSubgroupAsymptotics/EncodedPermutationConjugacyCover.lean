@@ -11,6 +11,7 @@ or witness generation here, and no class-separation or centralizer premise.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.EncodedCayleyCertificate
@@ -27,7 +28,7 @@ theorem rowHom_apply_code (i : Fin n) (x : Fin d) :
   have h := congrArg
     (fun z : Fin (d ^ d) => finFunctionFinEquiv.symm z x)
     (C.rowHom_permutationCode hinj prev hprev (⟨i⟩ : FiniteGroupRow n))
-  simpa only [permutationCode, Equiv.symm_apply_apply] using h
+  simpa only [permutationCode, Equiv.symm_apply_apply] using! h
 
 /-- Every supplied conjugator is an original row. Pointwise equations in
 its faithful permutation image prove conjugacy inside the original row group. -/

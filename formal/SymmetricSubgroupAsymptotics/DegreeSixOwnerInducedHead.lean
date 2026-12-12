@@ -65,13 +65,13 @@ theorem representationHeadRestrictNormalInvariants_injective
     g (Representation.averageMap ρB v) at hav
   have hf : f (Representation.averageMap ρB v) = f v := by
     have hfB (x : B) : f (ρB x v) = f v := by
-      simpa using Representation.IntertwiningMap.isIntertwining ρ
+      simpa using! Representation.IntertwiningMap.isIntertwining ρ
         (Representation.trivial k G k) f x.1 v
     simp [Representation.averageMap, GroupAlgebra.average, hfB,
       Finset.card_univ, Invertible.ne_zero]
   have hg : g (Representation.averageMap ρB v) = g v := by
     have hgB (x : B) : g (ρB x v) = g v := by
-      simpa using Representation.IntertwiningMap.isIntertwining ρ
+      simpa using! Representation.IntertwiningMap.isIntertwining ρ
         (Representation.trivial k G k) g x.1 v
     simp [Representation.averageMap, GroupAlgebra.average, hgB,
       Finset.card_univ, Invertible.ne_zero]
@@ -115,7 +115,7 @@ theorem cyclicQuotientStabilizer_pretransitive
           refine ⟨z, ?_⟩
           apply MulAction.injective_ofQuotientStabilizer G x
           change ((z : G) * a) • x = b • x
-          simpa only [mul_smul] using hz
+          simpa only [mul_smul] using! hz
 
 end CyclicQuotientStabilizer
 
@@ -170,7 +170,7 @@ theorem relativeHead_eq_zero_of_inversion
     rw [hmtinv] at hηinv
     have hneg : η.1 (Additive.ofMul mt⁻¹) =
         -η.1 (Additive.ofMul mt) := by
-      simpa using η.1.map_neg (Additive.ofMul mt)
+      simpa using! η.1.map_neg (Additive.ofMul mt)
     rw [hneg] at hηinv
     have hmtzero : η.1 (Additive.ofMul mt) = 0 := by
       have htwo : (2 : ZMod 3) * η.1 (Additive.ofMul mt) = 0 := by
@@ -243,13 +243,13 @@ theorem exists_nontrivial_central_ternary
     exact hv
   have hsinv : ((s : U) : U)⁻¹ = (s : U) := by
     apply inv_eq_of_mul_eq_one_left
-    simpa only [pow_two] using hs2
+    simpa only [pow_two] using! hs2
   have hαfix : normalConjugate W.ternary W.normal v (s : U) = v := by
     apply Subtype.ext
     have hcomm := congrArg Subtype.val (W.ternary_comm hX t αt)
     simp only [Subgroup.coe_mul] at hcomm
     have hss : (s : U) * (s : U) = 1 := by
-      simpa only [pow_two] using hs2
+      simpa only [pow_two] using! hs2
     have hαα : (s : U) * (αt : U) * (s : U) = (t : U) := by
       simp only [αt, normalConjugate_coe, hsinv]
       calc
@@ -289,10 +289,10 @@ theorem exists_nontrivial_central_ternary
       have hc := congrArg Subtype.val hαfix
       simp only [normalConjugate_coe, hsinv] at hc
       have hss : (s : U) * (s : U) = 1 := by
-        simpa only [pow_two] using hs2
+        simpa only [pow_two] using! hs2
       have hleft := congrArg (fun z : U => (s : U) * z) hc
       show (v : U) * (s : U) = (s : U) * (v : U)
-      simpa only [← mul_assoc, hss, one_mul] using hleft
+      simpa only [← mul_assoc, hss, one_mul] using! hleft
     have := hvs.zpow_right n
     have hnU : (s : U) ^ n = (p : U) := congrArg Subtype.val hn
     rw [← hnU]
@@ -320,7 +320,7 @@ theorem stabilizer_le_ternary
     have hU : Nat.card U = 6 := by
       rw [← W.ternary_card_mul_two, h3]
     have hindex : S.index = 6 := by
-      simpa only [S, hX] using MulAction.index_stabilizer_of_transitive U x
+      simpa only [S, hX] using! MulAction.index_stabilizer_of_transitive U x
     have hcard : Nat.card S = 1 := by
       have hmul := S.card_mul_index
       rw [hindex, hU] at hmul
@@ -350,7 +350,7 @@ theorem eq_one_of_mem_center_of_fixed
   calc
     (z : Equiv.Perm X) ((u : Equiv.Perm X) x) =
         (u : Equiv.Perm X) ((z : Equiv.Perm X) x) := by
-          simpa only [Subgroup.coe_mul, Equiv.Perm.mul_apply] using hc'
+          simpa only [Subgroup.coe_mul, Equiv.Perm.mul_apply] using! hc'
     _ = (u : Equiv.Perm X) x := congrArg (fun q : X => (u : Equiv.Perm X) q) hfix
 
 include W in

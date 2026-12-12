@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.C1DegreeNineSourceRank
-import SymmetricSubgroupAsymptotics.TernaryHighOwnerCapacity
+module
+
+public import SymmetricSubgroupAsymptotics.C1DegreeNineSourceRank
+public import SymmetricSubgroupAsymptotics.TernaryHighOwnerCapacity
+
+@[expose] public section
 
 /-!
 # Relabelling invariance of the exact c=1 source pattern
@@ -13,6 +17,7 @@ chosen, and no abstract group isomorphism replaces the literal action.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

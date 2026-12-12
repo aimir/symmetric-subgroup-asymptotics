@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveRootMatrices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveRootMatrices
+
+@[expose] public section
 
 /-! The two orthogonal simple-Weyl/higher-root pairs in the actual
 six-root normalization. Three small integer coefficient identities are
 transported to arbitrary fields. No group or field elements are enumerated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoOrthogonalWeylAxes
@@ -41,17 +46,17 @@ variable (K : Type) [Field K]
 theorem short_highest_linear : Commute (shortWeyl K : Mat K) (positiveLinear K 5) := by
   let f : ℤ →+* K := Int.castRingHom K
   have h := congrArg f.mapMatrix integer_short_linear
-  simpa only [map_mul,map_positiveLinear,(map_weyl_values f).1] using h
+  simpa only [map_mul,map_positiveLinear,(map_weyl_values f).1] using! h
 
 theorem long_middle_linear : Commute (longWeyl K : Mat K) (positiveLinear K 3) := by
   let f : ℤ →+* K := Int.castRingHom K
   have h := congrArg f.mapMatrix integer_long_linear
-  simpa only [map_mul,map_positiveLinear,(map_weyl_values f).2] using h
+  simpa only [map_mul,map_positiveLinear,(map_weyl_values f).2] using! h
 
 theorem long_middle_quadratic : Commute (longWeyl K : Mat K) (positiveQuadratic K 3) := by
   let f : ℤ →+* K := Int.castRingHom K
   have h := congrArg f.mapMatrix integer_long_quadratic
-  simpa only [map_mul,map_positiveQuadratic,(map_weyl_values f).2] using h
+  simpa only [map_mul,map_positiveQuadratic,(map_weyl_values f).2] using! h
 
 theorem short_highest_commute (t : K) : Commute (shortWeyl K) (positiveRoot K 5 t) := by
   change _ * _ = _ * _

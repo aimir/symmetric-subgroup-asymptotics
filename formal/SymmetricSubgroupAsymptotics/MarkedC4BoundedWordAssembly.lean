@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.MarkedC4BoundedWordRecurrence
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4BoundedWordRecurrence
+
+@[expose] public section
 
 /-!
 # Assembling the bounded-word recurrence from the two RDT cases
@@ -15,6 +19,7 @@ polynomial menu multiplicity; it does not assume a marked moment theorem.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -79,7 +84,7 @@ theorem normalized_recurrence (b r : ℕ) (hb : 0 < b) :
     apply Finset.sum_le_sum
     intro k hk
     have hkb : k < b := Finset.mem_range.mp hk
-    simpa only [P, normalized] using D.peel_bound b k r hkb
+    simpa only [P, normalized] using! D.peel_bound b k r hkb
   have htotal :
       count b r ≤ markedBase b r * P *
         (1 + ∑ k ∈ Finset.range b, D.normalized k r) := by
@@ -89,13 +94,13 @@ theorem normalized_recurrence (b r : ℕ) (hb : 0 < b) :
       _ ≤ markedBase b r * P +
           ∑ k ∈ Finset.range b,
             markedBase b r * P * D.normalized k r :=
-        add_le_add (by simpa only [P] using D.caseI_bound b r) hpeel
+        add_le_add (by simpa only [P] using! D.caseI_bound b r) hpeel
       _ = markedBase b r * P *
           (1 + ∑ k ∈ Finset.range b, D.normalized k r) := by
         rw [← Finset.mul_sum]
         ring
   rw [normalized, div_le_iff₀ (markedBase_pos b r)]
-  simpa only [P, mul_assoc, mul_comm, mul_left_comm] using htotal
+  simpa only [P, mul_assoc, mul_comm, mul_left_comm] using! htotal
 
 /-- Construct the normalized recurrence expected by the numerical endpoint.
 No marked asymptotic estimate is present in this input. -/
@@ -107,7 +112,7 @@ noncomputable def toNormalizedRecurrence :
   zero := by
     intro r
     rw [normalized, div_le_iff₀ (markedBase_pos 0 r)]
-    simpa using D.zero r
+    simpa using! D.zero r
   recurrence := D.normalized_recurrence
   denormalize := by
     intro b r

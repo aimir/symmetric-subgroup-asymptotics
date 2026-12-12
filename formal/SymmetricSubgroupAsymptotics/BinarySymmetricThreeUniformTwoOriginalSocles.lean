@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.NaturalThreeProperBinaryRelativeHead
 import SymmetricSubgroupAsymptotics.BinaryKernelZeroProperTopRelativeHeads
 import SymmetricSubgroupAsymptotics.TwelvePointRemainingStructuralOriginalQuotientSocles
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinarySymmetricThreeUniformTwoOriginalSocles
 local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩

@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.AlgebraOperatorLeadingGeneratorBound
 /-! A finite chain certificate needs only genuine successor operators.
 The abstract induction composes them on the same original module. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -47,14 +50,14 @@ theorem algebra_generating_finset_le_of_chain_successors
       intro a v hdiff hc hr hv
       have he : a = b := hlabels a b hc (by omega)
       subst a
-      exact ⟨1, by simpa only [one_smul] using hv⟩
+      exact ⟨1, by simpa only [one_smul] using! hv⟩
     | succ t ih =>
       intro a v hdiff hc hr hv
       have hlt : rank a < rank b := by omega
       obtain ⟨hnc, hnr⟩ := hadvance a b hc hlt
       obtain ⟨r, hrv⟩ := hnext v a hv
       obtain ⟨s, hsv⟩ := ih (next a) (r • v) (by omega) (hnc.trans hc) (by omega) hrv
-      exact ⟨s * r, by simpa only [mul_smul] using hsv⟩
+      exact ⟨s * r, by simpa only [mul_smul] using! hsv⟩
   exact hwalk _ a v rfl hcolour hle hv
 
 end SymmetricSubgroupAsymptotics

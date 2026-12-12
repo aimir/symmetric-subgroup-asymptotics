@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOuterWeyl
 /-! The exact signed norm of (a,0,...,0,1), and the actual central
 root carrying two such vectors with the same norm to one another. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

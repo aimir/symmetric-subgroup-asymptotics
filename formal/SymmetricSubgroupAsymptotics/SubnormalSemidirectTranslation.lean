@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.SubnormalElementaryAbelianIrreducible
-import SymmetricSubgroupAsymptotics.SemidirectSubgroupContainingLeft
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.SubnormalElementaryAbelianIrreducible
+public import SymmetricSubgroupAsymptotics.SemidirectSubgroupContainingLeft
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Bind the actual right image of a subnormal subgroup of an abelian
 semidirect product to conjugation on the same original translations.
 Irreducibility is about that inherited action, not an abstract module
 chosen after changing the subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.SubnormalSemidirectTranslation
@@ -48,7 +53,7 @@ theorem irreducible_conjugation_translations (N : Subgroup (V ⋊[φ] H))
     rw [conjugate_inl φ g v] at hw
     change g.right = e.val at he
     change inl (φ e.val v) ∈ W
-    simpa only [he] using hw
+    simpa only [he] using! hw
   rcases hirr S hstable with hzero | hfull
   · left
     apply le_antisymm ?_ bot_le

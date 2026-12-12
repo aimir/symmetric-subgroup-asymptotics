@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckComplementGrading
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeight
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckComplementGrading
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeight
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartan
+
+@[expose] public section
 
 /-! The excluded-simple grading is an explicit integer functional for
 the actual coordinate base. Thus the complement-detection lemmas need
@@ -34,7 +38,7 @@ theorem excluded_simple_zero (i : Fin r) :
     excludedHeight i
       (coordinateIndexEquiv A hd hs hp ho i:Roots A).val=0 := by
   change excludedHeight i (Pi.single i 1)=0
-  simpa only [if_pos rfl] using excludedHeight_single i i
+  simpa only [if_pos rfl,ite_true] using excludedHeight_single i i
 
 theorem excluded_other_positive (i j : Fin r) (hij : i≠j) :
     0<excludedHeight i

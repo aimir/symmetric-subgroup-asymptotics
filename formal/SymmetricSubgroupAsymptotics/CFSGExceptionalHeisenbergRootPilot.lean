@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootGenerators
+
+@[expose] public section
 
 /-! A selected twenty-one-root Heisenberg configuration in the actual
 E6 integer lattice. The ten complementary pairs share a genuine central
@@ -7,6 +11,7 @@ sum. All other pairs commute by their integral Gram values. These are
 small selected kernel certificates, not an exhaustive root census or an
 assumed Heisenberg subgroup in the original group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergRootPilot
@@ -54,12 +59,12 @@ theorem RootConfig.roots_injective {r m : ℕ} {A : Matrix (Fin r) (Fin r) ℤ}
   apply C.injective
   cases i <;> cases j <;> exact congrArg (fun k:PositiveRoot A=>k.val.val) he
 
-private def theta : Fin 6→ℤ := ![1,2,2,3,2,1]
-private def lower : Fin 10→Fin 6→ℤ :=
+def theta : Fin 6→ℤ := ![1,2,2,3,2,1]
+def lower : Fin 10→Fin 6→ℤ :=
   ![![0,1,0,0,0,0], ![0,1,0,1,0,0], ![0,1,0,1,1,0],
     ![0,1,0,1,1,1], ![0,1,1,1,0,0], ![0,1,1,1,1,0],
     ![0,1,1,1,1,1], ![0,1,1,2,1,0], ![0,1,1,2,1,1], ![0,1,1,2,2,1]]
-private def upper (i:Fin 10) : Fin 6→ℤ := theta-lower i
+def upper (i:Fin 10) : Fin 6→ℤ := theta-lower i
 
 def E6 : RootConfig CartanMatrix.E₆ 10 where
   x := lower

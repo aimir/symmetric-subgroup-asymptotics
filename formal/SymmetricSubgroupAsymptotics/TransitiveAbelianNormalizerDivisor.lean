@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveSocleCentralizerRegular
 centralizer on the original points. Its normalizer order therefore divides
 the action degree times its actual automorphism order. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics
@@ -40,7 +41,7 @@ theorem normalizer_card_dvd_degree_mul_aut_of_abelian_transitive
     [MulAction G X] [FaithfulSMul G X] (H : Subgroup G)
     [MulAction.IsPretransitive H X] (hcomm : IsMulCommutative H) :
     Nat.card (Subgroup.normalizer (H : Set G)) ∣ Nat.card X * Nat.card (MulAut H) := by
-  simpa only [centralizer_card_of_abelian_transitive (X := X) H hcomm] using
+  simpa only [centralizer_card_of_abelian_transitive (X := X) H hcomm] using!
     normalizer_card_dvd_centralizer_mul_aut H
 
 end SymmetricSubgroupAsymptotics

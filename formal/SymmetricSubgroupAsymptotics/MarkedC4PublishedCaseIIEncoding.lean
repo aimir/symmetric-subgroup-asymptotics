@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryStructuredEpiPolynomial
-import SymmetricSubgroupAsymptotics.MarkedC4BoundedWordAssembly
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryStructuredEpiPolynomial
+public import SymmetricSubgroupAsymptotics.MarkedC4BoundedWordAssembly
+
+@[expose] public section
 
 /-!
 # Literal Case-II epimorphism encoding
@@ -12,6 +16,7 @@ field of the literature interface.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankFixedPairFrame
-import SymmetricSubgroupAsymptotics.CFSGSplitQuadraticBasisParameters
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPrefixPerpendicular
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankFixedPairFrame
+public import SymmetricSubgroupAsymptotics.CFSGSplitQuadraticBasisParameters
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPrefixPerpendicular
+
+@[expose] public section
 
 /-! An arbitrary actual F-linear isometry admits first-pair
 normalization by ONE literal relative-root word. Ambient K-linearity is
 neither assumed nor supplied as a lifting premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDFixedIsometryFirstPair

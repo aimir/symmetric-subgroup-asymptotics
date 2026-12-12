@@ -5,6 +5,7 @@ import Mathlib.Algebra.Group.Subgroup.Ker
 The same original kernel is retained as the headed central layer. No
 character count, quotient census or source estimate is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ScalarFourHeadedCentralPullback
 variable {G H : Type} [Group G] [Group H]

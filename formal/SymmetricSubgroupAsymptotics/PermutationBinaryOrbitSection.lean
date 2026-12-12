@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PermutationBinaryTrivialSection
-import SymmetricSubgroupAsymptotics.RepresentationCoordinateHeads
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationBinaryTrivialSection
+public import SymmetricSubgroupAsymptotics.RepresentationCoordinateHeads
+
+@[expose] public section
 
 /-! Trivial sections of the original, possibly nontransitive binary
 permutation module. Restriction to the actual orbit subsets jointly
@@ -101,6 +105,6 @@ theorem twoGroup_permutation_trivial_quotient_finrank_le_uniform_orbits
   have hb := twoGroup_permutation_trivial_quotient_finrank_le_orbit_widths hG
     (fun _ => a) hcard M q hq htrivial
   simpa only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,
-    Fintype.card_eq_nat_card,horbits] using hb
+    Fintype.card_eq_nat_card,horbits,Nat.cast_id] using hb
 
 end SymmetricSubgroupAsymptotics

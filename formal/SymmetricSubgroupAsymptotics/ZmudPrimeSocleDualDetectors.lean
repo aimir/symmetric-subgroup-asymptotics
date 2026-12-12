@@ -9,6 +9,8 @@ semisimplicity used here is that of the actual socle conjugation module,
 not Maschke semisimplicity for the ambient group. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra
 
@@ -40,7 +42,7 @@ theorem originalKernel_generated
     have hv : v i ∈ L := Submodule.subset_span (Set.mem_range_self i)
     have hm := (OriginalKernelQuotientChart.chart_mem_submoduleGroup
       pi A C T.toSubmodule (C.equiv.symm ⟨x i, hxker i⟩)).mpr hv
-    simpa only [MulEquiv.apply_symm_apply] using hm
+    simpa only [MulEquiv.apply_symm_apply] using! hm
   have hkerK : pi.ker ≤ K := by
     rw [← hx]
     apply Subgroup.normalClosure_le_normal
@@ -115,7 +117,7 @@ theorem primeSocle_exists_dual_detectors
   obtain ⟨x, hx⟩ := exists_normal_generating_tuple_of_normalGen_le E hn
   have hxker : Subgroup.normalClosure (Set.range x) =
       (QuotientGroup.mk' E).ker := by
-    simpa only [QuotientGroup.ker_mk'] using hx
+    simpa only [QuotientGroup.ker_mk'] using! hx
   have hgen : RepresentationGeneratedBy A.ρ t :=
     originalKernel_generated (QuotientGroup.mk' E) A C.originalKernelChart x hxker
   letI : IsSemisimpleModule (ZMod C.p)[G ⧸ E] A.ρ.asModule :=

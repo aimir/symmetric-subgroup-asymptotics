@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationAdjacentSL
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryGroup
-import Mathlib.Data.Matrix.Block
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationAdjacentSL
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryGroup
+public import Mathlib.Data.Matrix.Block
+
+@[expose] public section
 
 /-! The literal natural embedding A ↦ diag(A,A⁻ᵀ) belongs to the actual
 D elementary root subgroup. Membership is proved from adjacent original

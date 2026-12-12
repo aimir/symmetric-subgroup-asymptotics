@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.ReeFFourMiddleSuzukiClassNumerics
 small-fibre packet from m=3. The two smaller positive parameters are
 not covered by this estimate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.ReeFFourScaledClassEnvelopeNumerics
 open ReeFFourOrderCubeTailNumerics ReeFFourMiddleSuzukiClassNumerics

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHeisenbergPrimeIndex
-import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHeisenbergPrimeIndex
+public import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+
+@[expose] public section
 
 /-! An injective actual prime-field Heisenberg homomorphism in a simple
 group forces every proper subgroup to have large index. The literal
 central element moves a coset by simplicity; its stabilizer has the
 proper central intersection required by the proved isotropy count. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHeisenbergEmbeddingIndex
@@ -38,6 +43,6 @@ theorem proper_index_least (p m:ℕ) [Fact p.Prime]
   obtain ⟨x,hx⟩ := CFSGConjugateSubgroupDegree.exists_moved_coset_of_ne_one H hH _ hfc
   letI : MulAction (Element (ZMod p) m) (G⧸H) := MulAction.compHom _ f
   have hb := degree_le_of_central_motion p m x c hx
-  simpa only [Subgroup.index_eq_card] using hb
+  simpa only [Subgroup.index_eq_card] using! hb
 
 end SymmetricSubgroupAsymptotics.CFSGHeisenbergEmbeddingIndex

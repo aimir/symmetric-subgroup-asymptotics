@@ -5,6 +5,7 @@ order. The order premise is explicit: neither a primitive classification
 nor a class-count conclusion is assumed. The binary estimate implies the
 ternary estimate with the same top and no independent worst-case choice. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.LargePrimitiveSmallFibreClassNumerics
 
 theorem dyadic_budget (m : ℕ) (hm : 12≤m) :
@@ -21,13 +22,13 @@ theorem binary_product_cube_le (n a : ℕ) (hn : 4096≤n)
     (2^n*a)^3≤5^(2*n-1) := by
   let m := Nat.log 2 n
   have hm : 12≤m := Nat.le_log_of_pow_le (by decide : 1<2)
-    (show 2^12≤n by simpa only [show (2:ℕ)^12=4096 by decide] using hn)
+    (show 2^12≤n by simpa only [show (2:ℕ)^12=4096 by decide] using! hn)
   have hn0 : n≠0 := by omega
   have hlow : 2^m≤n := Nat.pow_log_le_self 2 hn0
   have hupp : n≤2^(m+1) := (Nat.lt_pow_succ_log_self (by decide : 1<2) n).le
   have ha : a≤2^((m+1)*(4*m+24)) := by
     apply horder.trans
-    simpa only [m,pow_mul] using Nat.pow_le_pow_left hupp (4*m+24)
+    simpa only [m,pow_mul] using! Nat.pow_le_pow_left hupp (4*m+24)
   have hb : 3*(m+1)*(4*m+24)+2≤n := (dyadic_budget m hm).trans hlow
   rw [Nat.mul_assoc] at hb
   have he : (n+(m+1)*(4*m+24))*3≤2*(2*n-1) := by omega

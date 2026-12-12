@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.PrimePeriodSimpleQuotientIndex
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormMatrixNegativeAction
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMiddleParabolic
-import Mathlib.Tactic.NormNum
+module
+
+public import SymmetricSubgroupAsymptotics.PrimePeriodSimpleQuotientIndex
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormMatrixNegativeAction
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMiddleParabolic
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! The actual 26-dimensional folded action is tied to the same original
 Ree F4 quotient. A selected vector of period 109 would yield the needed
 proper-index bound; no such word or vector is asserted in this module. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightPrimePeriod

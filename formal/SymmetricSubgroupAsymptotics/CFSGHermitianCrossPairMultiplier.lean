@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianCrossDuality
-import SymmetricSubgroupAsymptotics.CFSGSesquilinearKernelRigidity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianCrossDuality
+public import SymmetricSubgroupAsymptotics.CFSGSesquilinearKernelRigidity
+
+@[expose] public section
 
 /-! Cross-zero preservation by actual linear pieces has ONE nonzero
 cross-pairing multiplier. This retains the scalar discarded by the field
 coherence statement and supplies the opposed-range extension algebra. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianCrossPairMultiplier

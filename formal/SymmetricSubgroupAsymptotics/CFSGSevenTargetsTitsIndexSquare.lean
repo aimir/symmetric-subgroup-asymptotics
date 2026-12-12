@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGTitsOriginalIndexSquare
 payload asks only for the outer-order budget; all other explicit inputs
 are retained. This does not prove CFSG-only T1. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

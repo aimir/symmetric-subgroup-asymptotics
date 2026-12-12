@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorSixOrdinaryFromSeventeen
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorSixOrdinaryFromSeventeen
+
+@[expose] public section
 
 /-! Four actual simple-factor generators pay the original one-factor
 primitive action from degree12 under its unchanged sufficient outer
 budget. The only new interval is12..16; the six-head theorem pays the rest. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorFourOrdinaryFromTwelve
 open PrimitiveSocleRawStructure
@@ -25,7 +30,7 @@ theorem genRank_le_ceiling
     have hh := H.one_lt_index_of_ne_top hH
     omega
   have hlog := IntegerLogSquareRootCeilingCertificate.log_upper ell 1 5 hell0
-    (by decide) (by simpa using (show ell ≤ 32 by omega))
+    (by decide) (by simpa using! (show ell ≤ 32 by omega))
   norm_num at hlog
   have hsmall := houter.log_three_of_small (by omega : ell < 27)
   have hOmega : ArithmeticFunction.cardFactors (Nat.card (Outer D.Simple)) ≤ 3 := by

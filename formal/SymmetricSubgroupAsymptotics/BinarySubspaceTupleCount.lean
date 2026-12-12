@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.FieldTheory.Finiteness
+module
+
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.FieldTheory.Finiteness
+
+@[expose] public section
 
 /-! Counting the entire subspace lattice of an actual finite binary
 vector space. A basis of each subspace is padded by zero to the ambient
@@ -34,8 +38,9 @@ theorem binarySubmodule_exists_spanning_tuple (S : Submodule (ZMod 2) V) :
     exact ⟨e j,he.extend_apply _ _ j⟩
   refine ⟨fun i => (f i : V), ?_⟩
   have h := congrArg (Submodule.map S.subtype) hf
-  simpa only [Submodule.map_span,← Set.range_comp',Function.comp_def,
-    Submodule.map_subtype_top] using h
+  simp only [Submodule.map_span,← Set.range_comp',Function.comp_def,
+    Submodule.map_subtype_top] at h
+  exact h
 
 /-- All subspaces, including zero and the whole space, are counted.
 The exponent is the square of the actual ambient binary dimension. -/

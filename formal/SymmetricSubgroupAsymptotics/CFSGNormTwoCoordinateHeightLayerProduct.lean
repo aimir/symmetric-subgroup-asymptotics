@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightQuotient
-import Mathlib.GroupTheory.NoncommPiCoprod
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightQuotient
+public import Mathlib.GroupTheory.NoncommPiCoprod
+
+@[expose] public section
 
 /-! Each actual height-tail IMAGE in the successive quotient has a
 finite one-coordinate-per-root product parametrization. The generated
@@ -7,6 +11,7 @@ subgroup equality and quotient commutativity are proved internally from
 the literal root family, not supplied as a factorization hypothesis. -/
 set_option autoImplicit false
 set_option Elab.async false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeightLayerProduct
 open CFSGIntegerMatrixPairing CFSGNormTwoRootPairing CFSGIntegerHeightSign

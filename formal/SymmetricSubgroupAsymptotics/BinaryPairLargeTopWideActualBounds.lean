@@ -8,6 +8,8 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualGlobalMarkGeneratorRank
 The original sixteen-point source, flip kernel and module are retained. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -25,7 +27,7 @@ private theorem literal_eight_head_cap_two (hU : IsPGroup 2 U)
   have hp : IsPGroup 2 H := by rw [← hH]; exact E.top_isPGroup hU
   have hh := twoGroup_faithful_permutationSubrepresentationHead_le_quarter hp hnon A
   rw [representationHead_finrank_eq_coinvariants] at hh
-  simpa only [Nat.card_fin] using hh
+  simpa only [Nat.card_fin] using! hh
 
 private theorem twenty_nine_not_elementary :
     ¬ ∀ g : BinaryEightTop29CoordinateAction.H, g ^ 2 = 1 := by

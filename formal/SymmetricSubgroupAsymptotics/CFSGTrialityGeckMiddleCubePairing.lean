@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4CubeComplement
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleRadicalCommutators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4CubeComplement
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleRadicalCommutators
+
+@[expose] public section
 
 /-! Literal primitive commutator coefficients for complementary D4 cube
 roots, together with commutation for all noncomplementary vertices. The
 coefficients are integral units, valid in characteristics two and three.
 No fixed quotient lifting or Heisenberg recognition is presumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

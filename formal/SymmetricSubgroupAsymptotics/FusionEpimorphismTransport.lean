@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.FusionGoursatCount
+module
+
+public import SymmetricSubgroupAsymptotics.FusionGoursatCount
+
+@[expose] public section
 
 /-! Literal epi transport along actual source and quotient isomorphisms. -/
 set_option autoImplicit false

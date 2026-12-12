@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeEightCanonicalComplemen
 literal degree16 carriers have been built. The consumer interface has no
 reverse dependency on this finite construction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.BinaryAffineSmallCatalogueData
 

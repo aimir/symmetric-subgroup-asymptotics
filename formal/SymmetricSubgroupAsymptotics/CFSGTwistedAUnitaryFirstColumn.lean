@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryLineNormalization
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPairedTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryLineNormalization
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPairedTorus
+
+@[expose] public section
 
 /-! Actual upper/opposite words normalize the first column to e0,
 including its scalar, in every literal A rank at least three. No norm

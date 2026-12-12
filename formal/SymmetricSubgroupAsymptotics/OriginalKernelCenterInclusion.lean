@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.OriginalKernelCenter
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalKernelCenter
+
+@[expose] public section
 
 /-! The exact center from an actual kernel-containment proof.
 
@@ -7,6 +11,7 @@ containment, but is not needed once that inclusion has been established
 on the original extension by other means.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

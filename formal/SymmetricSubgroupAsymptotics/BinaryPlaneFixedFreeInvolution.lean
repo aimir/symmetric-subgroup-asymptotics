@@ -1,16 +1,21 @@
-import SymmetricSubgroupAsymptotics.BinaryPlanePermutationAffineEquiv
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPlanePermutationAffineEquiv
+
+@[expose] public section
 
 /-! A fixed-point-free involution on the four binary-plane points is a
 literal translation. The proof uses the Klein-four missing-element
 identity, not a permutation or subgroup enumeration. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneFixedFreeInvolution
 open BinaryPlanePermutationAffineEquiv
 
 private theorem translation_formula (σ : Equiv.Perm Plane) (hsq : σ ^ 2 = 1)
     (hfree : ∀ v : Plane, σ v ≠ v) (v : Plane) : σ v + σ 0 = v := by
-  have hh : σ * σ = 1 := by simpa only [pow_two] using hsq
+  have hh : σ * σ = 1 := by simpa only [pow_two] using! hsq
   have hinv (x : Plane) : σ (σ x) = x :=
     congrArg (fun τ : Equiv.Perm Plane => τ x) hh
   by_cases hv0 : v = 0

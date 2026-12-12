@@ -5,6 +5,7 @@ import Mathlib.Tactic.Group
 /-! Inverting a cyclic generator normalizes its whole cyclic subgroup.
 No finite order or coprimality premise is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.ConjugateInverseCyclicNormalizerWitness
 variable {G : Type*} [Group G]
 
@@ -30,8 +31,8 @@ theorem mem_normalizer_zpowers (sigma a : G) (ha : sigma*a*sigma⁻¹=a⁻¹) :
   constructor
   · exact conjugate_mem sigma a ha z
   · intro hz
-    have hi : sigma⁻¹*a*(sigma⁻¹)⁻¹=a⁻¹ := by simpa only [inv_inv] using hb
+    have hi : sigma⁻¹*a*(sigma⁻¹)⁻¹=a⁻¹ := by simpa only [inv_inv] using! hb
     have hh := conjugate_mem sigma⁻¹ a hi (sigma*z*sigma⁻¹) hz
-    simpa [mul_assoc] using hh
+    simpa [mul_assoc] using! hh
 
 end SymmetricSubgroupAsymptotics.ConjugateInverseCyclicNormalizerWitness

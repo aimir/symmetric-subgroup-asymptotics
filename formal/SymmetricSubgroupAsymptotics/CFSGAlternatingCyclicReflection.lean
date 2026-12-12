@@ -7,6 +7,9 @@ import Mathlib.Tactic.LinearCombination
 Both permutations are even. The reflection fixes exactly one point and
 inverts the odd-order rotation. No primality of the cycle length is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -96,6 +99,6 @@ theorem rotation_even (k : ℕ) : Equiv.Perm.sign (rotation k) = 1 := by
   · rw [hs, pow_add, pow_mul] at h
     have hfour : (-1 : ℤˣ) ^ 4 = 1 := by decide
     have hne : (-1 : ℤˣ) ≠ 1 := by decide
-    exact False.elim (hne (by simpa only [hfour, one_pow, pow_one, one_mul] using h))
+    exact False.elim (hne (by simpa only [hfour, one_pow, pow_one, one_mul] using! h))
 
 end SymmetricSubgroupAsymptotics.CFSGAlternatingCyclicReflection

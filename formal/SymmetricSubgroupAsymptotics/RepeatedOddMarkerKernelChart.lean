@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.RepeatedOddMarkerSection
-import SymmetricSubgroupAsymptotics.TernaryDiagonalQuotientCocycles
-import SymmetricSubgroupAsymptotics.Non2LiftBound
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedOddMarkerSection
+public import SymmetricSubgroupAsymptotics.TernaryDiagonalQuotientCocycles
+public import SymmetricSubgroupAsymptotics.Non2LiftBound
+
+@[expose] public section
 
 /-!
 # The literal ternary kernel chart over any original marker image
@@ -13,6 +17,7 @@ exterior. No splitting, finiteness or subgroup-count premise is required.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.RepeatedOddMarkerKernelChart

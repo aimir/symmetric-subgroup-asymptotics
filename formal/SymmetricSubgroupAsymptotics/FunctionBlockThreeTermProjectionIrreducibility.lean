@@ -6,6 +6,7 @@ an order-three map acting on every block except one yields this projector
 as the sum of the identity and its first two powers. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

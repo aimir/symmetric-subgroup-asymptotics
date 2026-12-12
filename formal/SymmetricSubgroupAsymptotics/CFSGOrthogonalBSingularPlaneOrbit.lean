@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularPairOrbit
-import SymmetricSubgroupAsymptotics.CFSGTwoDimensionalSubmoduleBasis
-import Mathlib.LinearAlgebra.Span.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularPairOrbit
+public import SymmetricSubgroupAsymptotics.CFSGTwoDimensionalSubmoduleBasis
+public import Mathlib.LinearAlgebra.Span.Basic
+
+@[expose] public section
 
 /-! Every actual totally singular two-dimensional B submodule is the
 plane of an actual original conjugate long-root subgroup. The proof
 uses original elementary words and keeps the original submodule. It
 asserts no reconstruction of projective points from polar lines. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryLeviWeylNormalizer
-import SymmetricSubgroupAsymptotics.CFSGFFourE6HeisenbergLeviRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryLeviWeylNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6HeisenbergLeviRoots
+
+@[expose] public section
 
 /-! Literal short-Levi Weyl transport on the paired central roots. The
 unaffected pair is reversed internally; the two active pairs are swapped.
 Only these displayed roots are checked, and the actual parameter identity
 comes from the original signed integral word transport. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -22,10 +27,10 @@ local notation "hd" => CartanMatrix.E₆_diag
 local notation "hs" => CartanMatrix.E₆_transpose
 local notation "hp" => E6_positive_definite
 local notation "ho" => CartanMatrix.E₆_off_diag_nonpos
-private abbrev U (K : Type) [CommRing K] := (Matrix Index Index K)ˣ
-private abbrev param (K : Type) [CommRing K] (k : Roots A) (t : K) : U K :=
+abbrev U (K : Type) [CommRing K] := (Matrix Index Index K)ˣ
+abbrev param (K : Type) [CommRing K] (k : Roots A) (t : K) : U K :=
   selectedRootElement A hd hs hp ho K k t
-private def node : Fin 2 → Fin 4 := ![0,1]
+def node : Fin 2 → Fin 4 := ![0,1]
 
 def pairedRoot (second : Bool) (i : Fin 3) (b : Fin 2) : Roots A :=
   let j := if b=0 then pairPick i else partner (pairPick i)

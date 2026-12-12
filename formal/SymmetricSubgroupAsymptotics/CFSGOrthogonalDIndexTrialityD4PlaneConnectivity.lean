@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NaturalPlaneAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4GeneratedOrbitPaths
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NaturalPlaneAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4GeneratedOrbitPaths
+
+@[expose] public section
 
 /-! The original D4 quadratic singular-plane graph is connected.
 Literal simple-root moves give genuine edges, closure induction gives
 all actual elementary words, and the proved original two-plane orbit
 supplies every original vertex. No building connectedness is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace
@@ -45,8 +50,8 @@ theorem original_root_reaches_every_plane (P : SingularPlanes K 0) :
   exact he ▸ original_root_reaches_elementary_image K g
 
 theorem original_plane_graph_connected (P Q : SingularPlanes K 0) :
-    Relation.ReflTransGen (originalPlaneAdjacent K) P Q :=
-  (Relation.ReflTransGen.symmetric (fun _ _ => originalPlaneAdjacent_symm K)
-    (original_root_reaches_every_plane K P)).trans (original_root_reaches_every_plane K Q)
+    Relation.ReflTransGen (originalPlaneAdjacent K) P Q := by
+  letI : Std.Symm (originalPlaneAdjacent K) := ⟨fun _ _ => originalPlaneAdjacent_symm K⟩
+  exact (symm (original_root_reaches_every_plane K P)).trans (original_root_reaches_every_plane K Q)
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

@@ -34,12 +34,12 @@ theorem modelEquiv_action (g : Top) (v : Vector) :
   have hv := DFunLike.congr_fun he (pointEquiv v)
   change pointEquiv (AffineModel.action linearGroup (modelEquiv g)
     (pointEquiv.symm (pointEquiv v))) = g.1 (pointEquiv v) at hv
-  simpa only [Equiv.symm_apply_apply] using hv
+  simpa only [Equiv.symm_apply_apply] using! hv
 
 /-- The original literal point stabilizer is the generated order-seven
 linear group, through the action-preserving affine coordinates. -/
 def pointStabilizerEquiv : MulAction.stabilizer Top (0 : Fin 8) ≃* linearGroup := by
-  simpa only [pointEquiv_zero] using
+  simpa only [pointEquiv_zero] using!
     AffineModel.pointStabilizerEquiv linearGroup Top modelEquiv pointEquiv modelEquiv_action
 
 theorem no_eligible_pointStabilizer_quotient
@@ -66,7 +66,7 @@ theorem modelEquiv_action (g : Top) (v : Vector) :
   have hv := DFunLike.congr_fun he (pointEquiv v)
   change pointEquiv (AffineModel.action linearGroup (modelEquiv g)
     (pointEquiv.symm (pointEquiv v))) = g.1 (pointEquiv v) at hv
-  simpa only [Equiv.symm_apply_apply] using hv
+  simpa only [Equiv.symm_apply_apply] using! hv
 
 /-- The order is transported from the already checked selected linear
 certificate, retaining the same two generators as the affine chart. -/
@@ -86,7 +86,7 @@ theorem linearComplement_card : Nat.card linearGroup = 168 := by
     _ = 168 := PrimitiveAffineDegreeTwoPairedEightRow20LinearTopCertificate.source_card
 
 def pointStabilizerEquiv : MulAction.stabilizer Top (0 : Fin 8) ≃* linearGroup := by
-  simpa only [pointEquiv_zero] using
+  simpa only [pointEquiv_zero] using!
     AffineModel.pointStabilizerEquiv linearGroup Top modelEquiv pointEquiv modelEquiv_action
 
 theorem no_eligible_pointStabilizer_quotient

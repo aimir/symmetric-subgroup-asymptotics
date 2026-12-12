@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4BoundedPencil
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4BoundedPencil
+
+@[expose] public section
 
 /-! Two distinct original planes common to two point-stars force the
 SAME point. Stars at one point whose containing spaces meet in a
 three-space share an actual q+1 pencil. These are linear facts in all
 characteristics, before the residual connectivity argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4StarIntersections

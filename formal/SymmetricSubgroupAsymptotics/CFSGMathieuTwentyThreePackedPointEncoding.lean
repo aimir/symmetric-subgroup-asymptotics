@@ -6,6 +6,9 @@ address. Raw computation uses only Nat selectors and the frozen degree22
 packed maps. Valid-code conversion belongs solely to the proof shadow.
 No fresh point rows, whole-group carrier, or finite capacity occur. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyThreePackedPointEncoding
 open CFSGMathieuTwentyThreeTailDecodeTransport CFSGMathieuTailPermutationExtension
@@ -51,7 +54,7 @@ private def fourth22 (l : Fourth) : CFSGMathieuTwentyTwoFiveTransversalCover.Fou
   have hs : l.val.val = 0 ∨ l.val.val = 1 ∨ l.val.val = 2 ∨
       l.val.val = 3 ∨ l.val.val = 4 ∨ l.val.val = 21 := by
     simpa only [CFSG.Certificates.Mathieu22.M22Certificates.SteinerSystem.blockB0,
-      Finset.mem_insert,Finset.mem_singleton,Fin.ext_iff] using hh
+      Finset.mem_insert,Finset.mem_singleton,Fin.ext_iff] using! hh
   apply hnot
   simp only [CFSG.Certificates.Mathieu23.M23Certificates.SteinerSystem.blockB0,
     Finset.mem_insert,Finset.mem_singleton,Fin.ext_iff]
@@ -61,14 +64,14 @@ private def fourth22 (l : Fourth) : CFSGMathieuTwentyTwoFiveTransversalCover.Fou
 
 private def fifth22 (m : Fifth) : CFSGMathieuTwentyTwoFiveTransversalCover.Fifth := by
   have hs : m.val.val = 3 ∨ m.val.val = 4 ∨ m.val.val = 21 := by
-    simpa only [Fin.ext_iff] using m.property
+    simpa only [Fin.ext_iff] using! m.property
   have hn : m.val ≠ 22 := by
     intro he
     have hv := congrArg (fun q : Fin 23 => q.val) he
     omega
   refine ⟨point22 m.val hn,?_⟩
   change point22 m.val hn = 3 ∨ point22 m.val hn = 4 ∨ point22 m.val hn = 21
-  simpa only [Fin.ext_iff] using hs
+  simpa only [Fin.ext_iff] using! hs
 
 def toCode22 (c : Code23) : Code22 :=
   ((first22 c.1.1,second22 c.1.2),(third22 c.2.1,(fourth22 c.2.2.1,fifth22 c.2.2.2)))

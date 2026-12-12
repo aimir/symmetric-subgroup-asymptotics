@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierCommutatorWords16T1084
-import SymmetricSubgroupAsymptotics.BinaryCarrierCommutatorForms16T1084
-import SymmetricSubgroupAsymptotics.BinaryCarrierDerived16T1084
-import SymmetricSubgroupAsymptotics.PrimeDerivedEvaluationPairing
-import SymmetricSubgroupAsymptotics.BinaryCarrierQuotientGenerators16T1084
-import Mathlib.Algebra.Module.Submodule.Equiv
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierCommutatorWords16T1084
+public import SymmetricSubgroupAsymptotics.BinaryCarrierCommutatorForms16T1084
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDerived16T1084
+public import SymmetricSubgroupAsymptotics.PrimeDerivedEvaluationPairing
+public import SymmetricSubgroupAsymptotics.BinaryCarrierQuotientGenerators16T1084
+public import Mathlib.Algebra.Module.Submodule.Equiv
+
+@[expose] public section
 
 /-! The numerical commutator forms on six coordinates are the forms of
 the same original 16T1084 group. The full seven-generator evaluation span, with its
@@ -11,6 +15,7 @@ proved-zero first coordinate removed, makes the coordinate map onto. The actual 
 injective. Thus neither a basis nor an ambient order is assumed when the
 single-form and independent-pair radical bounds are transported. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -22,8 +27,8 @@ abbrev Characters := BinaryCarrierDerivedCharacters16T1084.Characters
 abbrev Input := BinaryCarrierCommutatorForms16T1084.Input
 abbrev V := PrimeAbelianization 2 Original
 
-private abbrev g := BinaryCarrierQuotientGenerators16T1084.reducedGenerators
-private abbrev kernelIdentity := BinaryCarrierDerived16T1084.evaluationKernel_eq_commutator
+abbrev g := BinaryCarrierQuotientGenerators16T1084.reducedGenerators
+abbrev kernelIdentity := BinaryCarrierDerived16T1084.evaluationKernel_eq_commutator
 
 /-- Coordinates are evaluations of original generators 1 through 6.
 All seven generators remain in the actual ambient group and invariance. -/
@@ -131,10 +136,10 @@ theorem pulled_form_ker_eq (χ : Characters) :
     change form χ (generatorMap x) (generatorMap y) = 0
     exact congrArg (fun f : V →ₗ[ZMod 2] ZMod 2 => f (generatorMap y)) h
 
-private def firstCharacter : Characters :=
+def firstCharacter : Characters :=
   BinaryCarrierDerivedCharacters16T1084.coordinateEquiv.symm ![1, 0, 0]
 
-private def secondCharacter : Characters :=
+def secondCharacter : Characters :=
   BinaryCarrierDerivedCharacters16T1084.coordinateEquiv.symm ![0, 1, 0]
 
 private theorem first_coordinates :

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryGeneralLinearTotalPrimeMultiplicity
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryGeneralLinearTotalPrimeMultiplicity
+
+@[expose] public section
 
 /-! A uniform bound for the matching-characteristic coefficient in the
 actual binary GL order, including the literal translation head. It uses
 only the exact defining valuation and the proved total multiplicity,
 not a catalogue of possible complement groups. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.BinaryGeneralLinearMatchingPrimeMultiplicity
@@ -17,14 +22,14 @@ private theorem factorization_le_cardFactors (M p : ℕ) :
   · have hmem := Finsupp.mem_support_iff.mpr hp
     have hh := Finset.single_le_sum
       (fun i (_ : i ∈ M.factorization.support) => Nat.zero_le (M.factorization i)) hmem
-    simpa only [ArithmeticFunction.cardFactors_eq_sum_factorization,Finsupp.sum] using hh
+    simpa only [ArithmeticFunction.cardFactors_eq_sum_factorization,Finsupp.sum] using! hh
 
 theorem pair_factorizations_le_cardFactors (M p q : ℕ) (hpq : p ≠ q) :
     M.factorization p + M.factorization q ≤ ArithmeticFunction.cardFactors M := by
   by_cases hp : M.factorization p = 0
-  · simpa only [hp,zero_add] using factorization_le_cardFactors M q
+  · simpa only [hp,zero_add] using! factorization_le_cardFactors M q
   by_cases hq : M.factorization q = 0
-  · simpa only [hq,add_zero] using factorization_le_cardFactors M p
+  · simpa only [hq,add_zero] using! factorization_le_cardFactors M p
   have hsub : ({p,q} : Finset ℕ) ⊆ M.factorization.support := by
     intro i hi
     simp only [Finset.mem_insert,Finset.mem_singleton] at hi
@@ -35,7 +40,7 @@ theorem pair_factorizations_le_cardFactors (M p q : ℕ) (hpq : p ≠ q) :
     (fun i (_ : i ∈ M.factorization.support) (_ : i ∉ ({p,q} : Finset ℕ)) =>
       Nat.zero_le (M.factorization i))
   simpa only [Finset.sum_pair hpq,ArithmeticFunction.cardFactors_eq_sum_factorization,
-    Finsupp.sum] using hh
+    Finsupp.sum] using! hh
 
 theorem GL_factorization_le_triangle (d q : ℕ) :
     (Nat.card (Matrix.GeneralLinearGroup (Fin d) (ZMod 2))).factorization q ≤

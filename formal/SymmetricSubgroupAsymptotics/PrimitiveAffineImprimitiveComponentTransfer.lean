@@ -26,6 +26,7 @@ endpoint is the faithful action on the original set of blocks.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
@@ -87,8 +88,10 @@ def initialState
         intro q
         obtain ⟨a, ha⟩ := q.2
         refine ⟨a, Subtype.ext ?_⟩
-        simpa only [ambientEmbedding, ActualBlockWreathEmbedding.embedding]
-          using ha
+        -- Not unfolding `embedding` with `simp`: that would realize `embedding.eq_1`, which
+        -- OriginalBlockOrdinaryCompressionState also realizes (an import conflict in Lean 4.35).
+        try delta ActualBlockWreathEmbedding.embedding at ha ⊢
+        simpa only [ambientEmbedding] using! ha
       top_pretransitive := block.top_pretransitive
       fullComponent := ActualBlockWreathEmbedding.fullComponent
         block.map block.map_equivariant block.base }
@@ -105,7 +108,7 @@ noncomputable def affineCapacityInput
       (Q := block.Top) (I := block.Points) :=
   ActualWreathAffineCapacity.elementaryCapacityInput
     hTraceyHalf hTraceyLog hTraceyRefined (by
-      simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2)
+      simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2)
 
 /-- The traced residual tower after removing the regular affine
 translations.  Its local group is literally `Component / V`. -/
@@ -285,7 +288,7 @@ theorem envelope_eta_le_primitiveCompositionBound
     · exact div_nonneg (Real.logb_nonneg (by norm_num) (by norm_num))
         (by norm_num)
     · positivity
-  simpa only [Fintype.card_eq_nat_card] using
+  simpa only [Fintype.card_eq_nat_card] using!
     htower.trans (mul_le_mul_of_nonneg_left ht hfactor)
 
 end ComponentSource

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailGram
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularVectorOrbit
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBHighestRootCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailGram
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularVectorOrbit
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBHighestRootCoordinates
+
+@[expose] public section
 
 /-! Original tail root words normalize a singular tail vector while
 fixing the SAME first positive basis vector. This supplies the second
 vector step of the actual singular two-plane orbit. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalNegativeRootAction
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOpposedImageKernel
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOppositionSignedGroups
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalNegativeRootAction
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOpposedImageKernel
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOppositionSignedGroups
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+
+@[expose] public section
 
 /-! Literal relative opposition swaps the same original opposed pair
 and sends each full negative simple range to its positive counterpart.
@@ -46,7 +50,7 @@ theorem original_positive_opposition_map (p : ℕ) [Fact p.Prime] [CharP K p] :
       (MulAut.conj (originalOpposition K)).toMonoidHom = originalNegative K := by
   have hh := congrArg (fun S : Subgroup J => S.map (generatedToOriginal K))
     (rootPart_opposition K (RingEquiv.refl K))
-  dsimp only at hh
+  dsimp -failIfUnchanged only at hh
   rw [map_conjugate, ←originalPositiveSylow_coe K p] at hh
   exact hh
 
@@ -60,7 +64,7 @@ theorem original_negative_opposition_map (p : ℕ) [Fact p.Prime] [CharP K p] :
       (oppositionInGenerated K (RingEquiv.refl K))
       (opposition_signedFixed_map K (RingEquiv.refl K) true)
   have hh := congrArg (fun S : Subgroup J => S.map (generatedToOriginal K)) hr
-  dsimp only at hh
+  dsimp -failIfUnchanged only at hh
   rw [map_conjugate, ←originalPositiveSylow_coe K p] at hh
   exact hh
 
@@ -82,7 +86,7 @@ theorem original_negative_axis_opposition_map (a : Bool) :
       (hle.trans (signedFixed_le_generated K (RingEquiv.refl K) true))
       (oppositionInGenerated K (RingEquiv.refl K)) hraw
   have hh := congrArg (fun S : Subgroup J => S.map (generatedToOriginal K)) hr
-  dsimp only at hh
+  dsimp -failIfUnchanged only at hh
   rw [map_conjugate, original_negative_range_generated, original_positive_range_generated] at hh
   exact hh
 

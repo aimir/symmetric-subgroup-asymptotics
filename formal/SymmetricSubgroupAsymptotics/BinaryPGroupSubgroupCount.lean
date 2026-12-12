@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryPGroupExteriorComparison
-import SymmetricSubgroupAsymptotics.GaussianCount
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPGroupExteriorComparison
+public import SymmetricSubgroupAsymptotics.GaussianCount
+
+@[expose] public section
 
 /-!
 # Counting an actual finite binary group and its onto images
@@ -10,6 +14,7 @@ in dimension u. Pullback through an onto map bounds all target subgroups;
 it does not claim that their character ranks equal those of the preimages.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryPGroupSubgroupCount

@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MonicSelfReciprocalPolynomialCount
 have at most `q^r` possibilities. This bounds polynomial values, not
 conjugacy classes: multiplicities within each polynomial are separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -15,7 +16,7 @@ def charpolyFamily (A : Matrix.symplecticGroup I K) :
     MonicSelfReciprocalPolynomialCount.Family K (Fintype.card I) := by
   refine ⟨(A : Matrix (I⊕I) (I⊕I) K).charpoly, Matrix.charpoly_monic _, ?_,
     SymplecticCharacteristicReciprocity.charpoly_reverse A⟩
-  simpa only [Fintype.card_sum, two_mul] using
+  simpa only [Fintype.card_sum, two_mul] using!
     (Matrix.charpoly_natDegree_eq_dim (A : Matrix (I⊕I) (I⊕I) K))
 
 theorem charpoly_code_eq_iff (A B : Matrix.symplecticGroup I K) :

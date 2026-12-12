@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierFormTransport16T1547
-import SymmetricSubgroupAsymptotics.PrimeDerivedJointHead
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierFormTransport16T1547
+public import SymmetricSubgroupAsymptotics.PrimeDerivedJointHead
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! A uniform head bound for every original 16T1547 normal subgroup
 containing its actual derived subgroup. The finite commutator-form
@@ -8,6 +12,7 @@ certificates replace normal-by-normal rank checks on this branch.
 No assertion about the remaining normal axes or full row coverage is made.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierHeadAboveDerived16T1547
@@ -43,7 +48,11 @@ theorem head_le_max_three_image (N : Subgroup Original) [N.Normal]
   · have h := primeRelativeHead_above_derived_le_image_add_joint 2 kernelIdentity N hDN
     rw [hzero, Nat.zero_add] at h
     have hJ : Module.finrank (ZMod 2)
-        (linearJointAnnihilator (derivedEvaluationBilinearMap 2 kernelIdentity)
+        (linearJointAnnihilator (k := ZMod 2)
+          (L := primeRelativeCharacters 2 (commutator Original))
+          (V := PrimeAbelianization 2 Original)
+          (U := Module.Dual (ZMod 2) (PrimeAbelianization 2 Original))
+          (derivedEvaluationBilinearMap 2 kernelIdentity)
           (primeDerivedImage 2 N)) ≤ 3 :=
       (Submodule.finrank_le _).trans_eq
         BinaryCarrierDerivedRadical16T1547.relative_character_rank

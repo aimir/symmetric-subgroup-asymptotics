@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.SocleNormalGeneratorNumber
+module
+
+public import SymmetricSubgroupAsymptotics.SocleNormalGeneratorNumber
+
+@[expose] public section
 
 /-!
 # Pairing normal generators across disjoint socle types
@@ -15,6 +19,7 @@ labels or chosen quotient equivalences enter its definition.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 open scoped commutatorElement
@@ -189,6 +194,8 @@ private theorem finset_sup_normal {G : Type} [Group G]
         hS K (Finset.mem_insert_of_mem hK))
       simpa only [Finset.sup_insert, id_eq] using
         (inferInstance : (M ⊔ S.sup (fun K : Subgroup G => K)).Normal)
+
+attribute [local instance] Fintype.ofFinite
 
 /-- The sum of the minimal normal subgroups selected by a predicate. -/
 def minimalNormalSoclePart

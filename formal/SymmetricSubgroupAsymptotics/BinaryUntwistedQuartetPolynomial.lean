@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryLocalAlternatingFourPolynomial
 quartet polynomial. This uses the same eight-coordinate interface as the
 cubic-twist certificate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.BinaryUntwistedQuartetPolynomial

@@ -6,6 +6,7 @@ both factor reflections. The following formulas use the original bitmask
 labels; the irreducibility witness only concerns four-bit vectors. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 

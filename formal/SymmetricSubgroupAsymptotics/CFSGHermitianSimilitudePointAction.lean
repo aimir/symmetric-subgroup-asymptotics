@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianSimilitudeCardinality
-import SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianSimilitudeCardinality
+public import SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! Literal Hermitian similitudes act on the original singular lines.
 Every nonzero scalar lies in the kernel; its full unit count cancels
 against any proved linear-similitude cardinal bound. No geometric
 reconstruction or surjective multiplier hypothesis is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianSimilitudeGroup
@@ -94,7 +99,7 @@ theorem scalarToPointKernel_injective [Nonempty I] (sigma : K ≃+* K)
   apply Units.ext
   have hv := congrFun hh (Classical.choice (inferInstance : Nonempty I))
   change (c : K) * 1 = (d : K) * 1 at hv
-  simpa only [mul_one] using hv
+  simpa only [mul_one] using! hv
 
 theorem singularPointImage_card_le_of_scalar_bound [Finite K] [Nonempty I]
     (sigma : K ≃+* K) (H : (Matrix I I K)ˣ) (B : ℕ)

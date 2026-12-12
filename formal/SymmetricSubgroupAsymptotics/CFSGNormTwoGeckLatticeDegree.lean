@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckArbitraryHeightSupport
-import SymmetricSubgroupAsymptotics.CFSGNormTwoLatticeReflections
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckArbitraryHeightSupport
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoLatticeReflections
+
+@[expose] public section
 
 /-! The SAME Geck matrices carry the full original integer-lattice
 grading, not just a scalar height. Scalar coordinate functionals detect
@@ -64,7 +68,7 @@ theorem field_second_lattice_support (K : Type*) [CommRing K] (i : Fin r) :
       (fieldSecond (realizationData A hs hp b s) K false i) := by
   apply support_of_coordinate_functionals
   intro t
-  simpa only [Pi.smul_apply,smul_eq_mul] using
+  simpa only [Pi.smul_apply,smul_eq_mul,nsmul_eq_mul,Nat.cast_ofNat,LinearMap.proj_apply] using
     field_second_support A hs hp b s (LinearMap.proj t) K i
 
 end SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLatticeDegree

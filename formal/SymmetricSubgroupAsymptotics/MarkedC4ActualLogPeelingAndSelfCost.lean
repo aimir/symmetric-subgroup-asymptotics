@@ -6,6 +6,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Base
 the bounded diagonal self-cost. Exact log peeling avoids any need to identify
 a ceiling logarithm with a real logarithm before density subtraction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualLogPeelingAndSelfCost

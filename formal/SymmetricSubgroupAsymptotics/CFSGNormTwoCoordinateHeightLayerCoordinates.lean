@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeightFactorUniqueness
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeightFactorUniqueness
+
+@[expose] public section
 
 /-! Independent additive coordinates for the ACTUAL height-h image in
 U/U_(h+1). Injectivity is proved by the checked height-factor uniqueness;

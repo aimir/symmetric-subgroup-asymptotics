@@ -1,3 +1,5 @@
+module
+
 /-
 Copyright (c) 2026 Ian Klatzco. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -7,17 +9,19 @@ Authors: Ian Klatzco
 https://github.com/ianklatzco/odd-order-lean/tree/22f7b889b7919c0487057b928079b79baf4f2e00/
 leaneval/finite_group_isSolvable_of_card_eq_prime_pow_mul_prime_pow/Submission.
 Upstream attribution and Apache-2.0 license are retained. -/
-import Mathlib.Algebra.Group.ConjFinite
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.GroupTheory.GroupAction.ConjAct
+public import Mathlib.Algebra.Group.ConjFinite
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.GroupTheory.GroupAction.ConjAct
 -- `Mathlib.GroupTheory.Rank` is needed for `Subgroup.nat_card_centralizer_nat_card_stabilizer`
 -- (used in `ConjClasses.nat_card_carrier_mul_card_centralizer`), which happens to live there.
-import Mathlib.GroupTheory.Rank
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.RepresentationTheory.Character
-import Mathlib.RepresentationTheory.Irreducible
-import Mathlib.RepresentationTheory.Maschke
-import Mathlib.RingTheory.RootsOfUnity.Complex
+public import Mathlib.GroupTheory.Rank
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.RepresentationTheory.Character
+public import Mathlib.RepresentationTheory.Irreducible
+public import Mathlib.RepresentationTheory.Maschke
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+
+@[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
 
@@ -131,7 +135,7 @@ variable {G : Type u} [Group G]
 
 instance : FunLike (ClassFunction G) G ℂ where
   coe := toFun
-  coe_injective' φ ψ h := by cases φ; cases ψ; congr
+  coe_injective φ ψ h := by cases φ; cases ψ; congr
 
 @[ext]
 theorem ext {φ ψ : ClassFunction G} (h : ∀ g, φ g = ψ g) : φ = ψ :=
@@ -409,7 +413,7 @@ theorem Module.End.trace_eq_sum_zeta_pow_mul_natCast {f : Module.End ℂ V} {n :
         have : ∑ j ∈ range n, ζ⁻¹ ^ (i * j) = 0 := by
           have := geom_sum_eq hne1 n
           simp only [hpow1, sub_self, zero_div] at this
-          simpa only [pow_mul] using this
+          simpa only [pow_mul] using! this
         rw [this, zero_smul]
     calc ∑ j ∈ range n, Q j
         = (n : ℂ)⁻¹ • ∑ j ∈ range n, ∑ i ∈ range n, ζ⁻¹ ^ (i * j) • f ^ i := by
@@ -486,7 +490,7 @@ theorem Module.End.trace_eq_sum_zeta_pow_mul_natCast {f : Module.End ℂ V} {n :
     refine ⟨fun x => LinearMap.mem_range_self _ x, fun x hx => ?_⟩
     obtain ⟨y, rfl⟩ := hx
     have := congrArg (fun T : Module.End ℂ V => T y) (hQQ j)
-    simpa [Module.End.mul_apply] using this
+    simpa [Module.End.mul_apply] using! this
   refine ⟨fun j => Module.finrank ℂ (LinearMap.range (Q j)), fun k => ?_⟩
   -- expand `trace (f ^ k)` over the projections
   have hexp : trace ℂ V (f ^ k) = ∑ j ∈ range n, (ζ ^ j) ^ k * trace ℂ V (Q j) := by
@@ -523,7 +527,7 @@ theorem Module.End.trace_pow_pred_eq_star_trace {f : Module.End ℂ V} {n : ℕ}
     _ = starRingEnd ℂ (trace ℂ V f) := by
         congr 1
         have := hm 1
-        simpa [pow_one] using this.symm
+        simpa [pow_one] using! this.symm
 
 variable {G : Type u} [Group G] [Finite G]
 
@@ -571,41 +575,42 @@ variable {G : Type u} [Group G]
 /-- An element of the group algebra is central if and only if its coefficient function is
 constant on conjugacy classes. -/
 theorem MonoidAlgebra.mem_center_iff {x : MonoidAlgebra ℂ G} :
-    x ∈ Subalgebra.center ℂ (MonoidAlgebra ℂ G) ↔ ∀ g h : G, x (h * g * h⁻¹) = x g := by
+    x ∈ Subalgebra.center ℂ (MonoidAlgebra ℂ G) ↔ ∀ g h : G, x.coeff (h * g * h⁻¹) = x.coeff g := by
   constructor
   · intro hx g h
     have hcomm := Subalgebra.mem_center_iff.mp hx (single h 1)
-    have := congrArg (fun y : MonoidAlgebra ℂ G => y (h * g)) hcomm
-    simp only [single_mul_apply, mul_single_apply, one_mul, mul_one, inv_mul_cancel_left]
+    have := congrArg (fun y : MonoidAlgebra ℂ G => y.coeff (h * g)) hcomm
+    simp only [coeff_single_mul_apply, coeff_mul_single_apply, one_mul, mul_one, inv_mul_cancel_left]
       at this
     exact this.symm
   · intro hx
     rw [Subalgebra.mem_center_iff]
     intro y
     induction y using MonoidAlgebra.induction_on with
-    | hM g =>
-      refine Finsupp.ext fun h => ?_
-      rw [MonoidAlgebra.of_apply, MonoidAlgebra.single_mul_apply,
-        MonoidAlgebra.mul_single_apply, one_mul, mul_one]
+    | of g =>
+      refine MonoidAlgebra.ext (Finsupp.ext fun h => ?_)
+      rw [MonoidAlgebra.of_apply, MonoidAlgebra.coeff_single_mul_apply,
+        MonoidAlgebra.coeff_mul_single_apply, one_mul, mul_one]
       have := hx (h * g⁻¹) g⁻¹
       rw [show g⁻¹ * (h * g⁻¹) * g⁻¹⁻¹ = g⁻¹ * h by group] at this
       exact this
-    | hadd y₁ y₂ h₁ h₂ => rw [add_mul, mul_add, h₁, h₂]
-    | hsmul c y hy => rw [smul_mul_assoc, mul_smul_comm, hy]
+    | add y₁ y₂ h₁ h₂ => rw [add_mul, mul_add, h₁, h₂]
+    | smul c y hy => rw [smul_mul_assoc, mul_smul_comm, hy]
 
 variable (G) in
 /-- For a finite group, the center of the group algebra is linearly equivalent to the space
 of class functions. -/
 def MonoidAlgebra.centerEquivClassFunction [Finite G] :
     Subalgebra.center ℂ (MonoidAlgebra ℂ G) ≃ₗ[ℂ] ClassFunction G where
-  toFun x := ⟨fun g => (x : MonoidAlgebra ℂ G) g, MonoidAlgebra.mem_center_iff.mp x.2⟩
+  toFun x := ⟨fun g => (x : MonoidAlgebra ℂ G).coeff g, MonoidAlgebra.mem_center_iff.mp x.2⟩
   invFun φ :=
-    ⟨Finsupp.equivFunOnFinite.symm ⇑φ, MonoidAlgebra.mem_center_iff.mpr fun g h => by
-      simp only [Finsupp.coe_equivFunOnFinite_symm]
+    ⟨MonoidAlgebra.ofCoeff (Finsupp.equivFunOnFinite.symm ⇑φ), MonoidAlgebra.mem_center_iff.mpr fun g h => by
+      simp only [MonoidAlgebra.coeff_ofCoeff, Finsupp.coe_equivFunOnFinite_symm]
       exact φ.conj_apply g h⟩
   map_add' x y := rfl
   map_smul' c x := rfl
-  left_inv x := Subtype.ext (Finsupp.equivFunOnFinite_symm_coe _)
+  left_inv x := Subtype.ext (MonoidAlgebra.coeff_injective
+    (Finsupp.equivFunOnFinite_symm_coe x.val.coeff))
   right_inv φ := rfl
 
 theorem MonoidAlgebra.finrank_center [Finite G] :
@@ -623,7 +628,8 @@ variable {G : Type u} [Group G]
 
 instance MonoidAlgebra.instModuleFiniteOfFinite [Finite G] :
     Module.Finite ℂ (MonoidAlgebra ℂ G) :=
-  Module.Finite.equiv (Finsupp.linearEquivFunOnFinite ℂ ℂ G).symm
+  Module.Finite.equiv ((MonoidAlgebra.coeffLinearEquiv ℂ).trans
+    (Finsupp.linearEquivFunOnFinite ℂ ℂ G)).symm
 
 instance (N : Submodule (MonoidAlgebra ℂ G) (MonoidAlgebra ℂ G)) [Finite G] :
     FiniteDimensional ℂ N :=
@@ -658,11 +664,11 @@ theorem ofModule'_eq_actionEnd (g : G) :
 theorem ofModule'_asAlgebraHom_apply (r : MonoidAlgebra ℂ G) (x : M) :
     (Representation.ofModule' (k := ℂ) (G := G) M).asAlgebraHom r x = r • x := by
   induction r using MonoidAlgebra.induction_on with
-  | hM g =>
+  | of g =>
     rw [MonoidAlgebra.of_apply, Representation.asAlgebraHom_single, one_smul,
       ofModule'_eq_actionEnd, actionEnd_apply]
-  | hadd a b ha hb => rw [map_add, LinearMap.add_apply, ha, hb, add_smul]
-  | hsmul c r hr => rw [map_smul, LinearMap.smul_apply, hr, smul_assoc]
+  | add a b ha hb => rw [map_add, LinearMap.add_apply, ha, hb, add_smul]
+  | smul c r hr => rw [map_smul, LinearMap.smul_apply, hr, smul_assoc]
 
 /-- The identity map, as a `ℂ[G]`-linear equivalence between the auxiliary module
 `(ofModule' M).asModule` and `M` itself. -/
@@ -741,7 +747,7 @@ instance : CoeOut (Irr G) (ClassFunction G) :=
 
 instance : FunLike (Irr G) G ℂ where
   coe χ := χ.toClassFunction
-  coe_injective' χ ψ h := by
+  coe_injective χ ψ h := by
     cases χ; cases ψ
     congr 1
     exact DFunLike.coe_injective h
@@ -883,8 +889,8 @@ theorem FDRep.cfInner_classFunction [Fintype G] (V W : FDRep ℂ G)
         V.character g * W.character g⁻¹ := by
     intro g
     rw [FDRep.classFunction_apply, FDRep.classFunction_apply, FDRep.char_inv]
-  rw [Finset.sum_congr rfl fun g _ => hterm g, ← invOf_eq_inv, ← smul_eq_mul]
-  exact horth
+  rw [Finset.sum_congr rfl fun g _ => hterm g]
+  simpa only [Nat.card_eq_fintype_card] using! horth
 
 /-- Every finite-dimensional irreducible representation contributes its character to
 `Irr G`: the enumeration by simple submodules of the regular module is exhaustive. -/
@@ -900,7 +906,7 @@ theorem Representation.exists_irr_classFunction_eq [Fintype G] {V : Type*} [AddC
     intro hzero
     apply hm
     have := congrArg (fun f : MonoidAlgebra ℂ G →ₗ[MonoidAlgebra ℂ G] ρ.asModule => f 1) hzero
-    simpa [LinearMap.toSpanSingleton_apply] using this
+    simpa [LinearMap.toSpanSingleton_apply] using! this
   obtain ⟨S, ⟨e⟩⟩ := LinearMap.linearEquiv_of_ne_zero hf
   haveI hS : IsSimpleModule (MonoidAlgebra ℂ G) S := IsSimpleModule.congr e.symm
   refine ⟨⟨MonoidAlgebra.moduleCharacter G S, ⟨S, hS, rfl⟩⟩, ClassFunction.ext fun g => ?_⟩
@@ -944,17 +950,20 @@ open scoped ClassFunction
 namespace Irr
 
 private def centralOfClassFunction (f : ClassFunction G) : MonoidAlgebra ℂ G :=
-  Finsupp.equivFunOnFinite.symm fun g => f g⁻¹
+  MonoidAlgebra.ofCoeff (Finsupp.equivFunOnFinite.symm fun g => f g⁻¹)
 
 private theorem centralOfClassFunction_apply (f : ClassFunction G) (h : G) :
-    centralOfClassFunction f h = f h⁻¹ :=
+    (centralOfClassFunction f).coeff h = f h⁻¹ :=
   rfl
 
 private theorem centralOfClassFunction_eq_sum (f : ClassFunction G) :
     centralOfClassFunction f = ∑ g : G, f g⁻¹ • MonoidAlgebra.single g (1 : ℂ) :=
-  (Finsupp.univ_sum_single (centralOfClassFunction f)).symm.trans
-    (Finset.sum_congr rfl fun g _ => by
-      rw [centralOfClassFunction_apply, MonoidAlgebra.smul_single', mul_one])
+  by
+    have h := congrArg (fun x : G →₀ ℂ => MonoidAlgebra.ofCoeff x)
+      (Finsupp.univ_sum_single (centralOfClassFunction f).coeff)
+    simpa only [MonoidAlgebra.ofCoeff_sum, MonoidAlgebra.ofCoeff_single,
+      MonoidAlgebra.ofCoeff_coeff, centralOfClassFunction_apply,
+      MonoidAlgebra.smul_single', mul_one] using! h.symm
 
 private theorem centralOfClassFunction_mem_center (f : ClassFunction G) :
     centralOfClassFunction f ∈ Subalgebra.center ℂ (MonoidAlgebra ℂ G) := by
@@ -1054,7 +1063,7 @@ private theorem eq_zero_of_pairing_eq_zero (f : ClassFunction G) (hf : pairing f
     have h1 : Lz 1 = 0 := LinearMap.mem_ker.mp (hle Submodule.mem_top)
     rwa [hLz_apply, mul_one] at h1
   refine ClassFunction.ext fun g => ?_
-  have hg := congrArg (fun w : MonoidAlgebra ℂ G => w g⁻¹) hz0
+  have hg := congrArg (fun w : MonoidAlgebra ℂ G => w.coeff g⁻¹) hz0
   simp only [hzdef, centralOfClassFunction_apply, inv_inv] at hg
   exact hg
 

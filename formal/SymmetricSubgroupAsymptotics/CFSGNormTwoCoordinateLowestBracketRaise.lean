@@ -1,12 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCenterHeightLeading
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCenterHeightLeading
+
+@[expose] public section
 
 /-! The actual unit-bracket height elimination needs only a vanishing
 lowest Lie bracket; full commutation with an individual root group is
 unnecessary. This form permits folded-field tests. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLowestBracketRaise
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 open CFSGIntegerMatrixPairing CFSGNormTwoRootPairing CFSGSerreQuadraticMatrix
 open CFSGNormTwoGeckIntegralRealization CFSGNormTwoGeckLatticeDegree
 open CFSGNormTwoCoordinateHeight CFSGNormTwoCoordinateLeadingFactor
@@ -27,7 +33,7 @@ local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
 local notation "D" => realizationData A hs hp b₀ s₀
 local notation "ell" => latticeWeight A hs hp b₀
-private abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
+abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
 
 
 theorem raisable_coordinate_zero_of_lowest_bracket_zero (K : Type) [Field K]
@@ -43,7 +49,7 @@ theorem raisable_coordinate_zero_of_lowest_bracket_zero (K : Type) [Field K]
   rw [he,factored_height_leading A hd hs hp ho K h hh c y hy] at hbr
   have hsum : (∑l : ExactHeightRoot A h,c l •
       ⁅fieldRoot D K false i,selectedFieldCoefficient A hd hs hp ho K l.val.val⁆)=0 := by
-    simpa only [lie_sum,lie_smul] using hbr
+    simpa only [lie_sum,lie_smul] using! hbr
   let d : ExactHeightRoot A h→Fin r→ℤ := fun l=>(s₀ i : Roots A).val+l.val.val.val
   have hdinj : Function.Injective d := by
     intro a b hab

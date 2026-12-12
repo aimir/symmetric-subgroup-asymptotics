@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePerfect
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateQuarticSecondNegative
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckImageWeylWitness
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCentralKernel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePerfect
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateQuarticSecondNegative
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckImageWeylWitness
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCentralKernel
+
+@[expose] public section
 
 /-! The action on the SAME original Serre image has central kernel in
 all characteristics. Integral quartic formulas recover both divided-power

@@ -6,6 +6,7 @@ is no extra characteristic-prime multiplier in either index budget.
 One exponent dominates the current B, D and twisted-D component bounds.
 The binary rank-four orthogonal cases remain excluded explicitly. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.OrthogonalPointRadicalOrderCubeNumerics
 open QuadraticRankOrderCubeNumerics
 

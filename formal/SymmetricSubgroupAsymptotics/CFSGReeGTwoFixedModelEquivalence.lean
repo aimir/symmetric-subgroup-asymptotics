@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreFixedModelEquivalence
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalGraph
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreFixedModelEquivalence
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalGraph
+
+@[expose] public section
 
 /-! The complete original ReeG2 definition, including its actual derived
 subgroup and full centre quotient, is equivalent to the same construction

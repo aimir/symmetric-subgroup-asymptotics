@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.BinaryFourSymmetricBlockActions
 the original eight-coordinate formulas used by the symmetric block model. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryFourBlockAugmentation

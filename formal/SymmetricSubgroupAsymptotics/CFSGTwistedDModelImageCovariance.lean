@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDImageTwist
-import SymmetricSubgroupAsymptotics.CFSGSerreFieldDiagramCovariance
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDImageRealization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDImageTwist
+public import SymmetricSubgroupAsymptotics.CFSGSerreFieldDiagramCovariance
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDImageRealization
+
+@[expose] public section
 
 /-! The SAME original D model action and the actual matrix-image twist
 intertwine on every image vector. Thus original fixed elements commute
 with the image twist, without asserting fixed literal natural lifts. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDModelImageCovariance
@@ -52,6 +57,6 @@ theorem fixed_image_commutes (s : ℕ) (σ : K ≃+* K)
     (y : (orthogonalBaseChange K (s + 4) (by omega)).range) :
     orthogonalImageRepresentation K (s + 4) (by omega) g (rangeTwist K s σ y) =
       rangeTwist K s σ (orthogonalImageRepresentation K (s + 4) (by omega) g y) := by
-  simpa only [hg] using image_covariance K s σ g y
+  simpa only [hg] using! image_covariance K s σ g y
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedDModelImageCovariance

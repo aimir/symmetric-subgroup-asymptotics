@@ -1,13 +1,18 @@
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.GroupTheory.Index
-import Mathlib.Data.Finite.Sum
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.GroupTheory.Commutator.Basic
+public import Mathlib.GroupTheory.Index
+public import Mathlib.Data.Finite.Sum
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! A two-cell group whose root subgroup and torus squares are derived
 has derived index at most four, provided the torus square subgroup has
 index at most two. The quotient is explicitly covered by two copies of
 the actual torus image. No perfectness assumption is made. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwoCellDerivedIndex

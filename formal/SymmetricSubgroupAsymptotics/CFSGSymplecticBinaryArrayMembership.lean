@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryPairElements
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryPairElements
+
+@[expose] public section
 
 /-! Sparse-array membership certificates for actual matrix-unit subgroups.
 Every witness is an original unit in the same subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryArrayMembership

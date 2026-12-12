@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSymmetricRootLines
-import SymmetricSubgroupAsymptotics.CFSGMatrixSymmetricDecomposition
-import SymmetricSubgroupAsymptotics.CFSGMatrixShearUnits
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSymmetricRootLines
+public import SymmetricSubgroupAsymptotics.CFSGMatrixSymmetricDecomposition
+public import SymmetricSubgroupAsymptotics.CFSGMatrixShearUnits
+
+@[expose] public section
 
 /-! Every symmetric upper and lower block shear belongs to the SAME
 literal elementary C subgroup over every field. The decomposition uses

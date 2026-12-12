@@ -7,6 +7,7 @@ three has the scaled class-equation packet. The correct bilinear order
 exponent2*r^2+3*r+1 is retained. The only exceptional scalar seed uses
 the proved actual ternary rank-three punctured proper index81. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBOddScaledClassPacket
@@ -67,9 +68,9 @@ theorem typeB_scaled_class_cube_le_proper_index (r : ℕ) (hr : 3 ≤ r)
     have hindex : ∀ J : Subgroup (CFSG.Models.B 3 q), J≠⊤ → 81 ≤ J.index :=
       fun J hJ => typeB_rank_three_three_field_le_proper_index q hq3 J hJ
     have horder3 : Nat.card (CFSG.Models.B 3 q) ≤ 3^28 := by
-      simpa only [hq3,Nat.reducePow,Nat.reduceMul,Nat.reduceAdd] using horder
+      simpa only [hq3,Nat.reducePow,Nat.reduceMul,Nat.reduceAdd] using! horder
     have houter3 : Nat.card (Outer (CFSG.Models.B 3 q)) ≤ 3 := by
-      simpa only [hq3] using houter
+      simpa only [hq3] using! houter
     have hc := (CFSGConjugacyMinimumIndexBound.class_card_le_div_add_one
       81 (by decide) hcenter hindex).trans
         (Nat.add_le_add_right (Nat.div_le_div_right horder3) 1)

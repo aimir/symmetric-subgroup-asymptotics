@@ -18,6 +18,7 @@ within the same numerical menu; these do not assert historical profile equality.
 The natural-module and quotient-socle fields concern the same literal action. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

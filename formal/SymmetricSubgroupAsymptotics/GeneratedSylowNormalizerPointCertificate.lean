@@ -6,6 +6,7 @@ rank. A small checked Cayley table certifies only the selected Sylow;
 there is no subgroup or induced-submodule census. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.GeneratedSylowNormalizerPointCertificate
@@ -47,7 +48,7 @@ theorem normalizes_of_generators (s : Fin r → G) (g : G)
     apply (Subgroup.closure_le _).mpr
     rintro x ⟨j, rfl⟩
     change g⁻¹ * s j * (g⁻¹)⁻¹ ∈ generated s
-    simpa only [inv_inv] using hb j
+    simpa only [inv_inv] using! hb j
   change ∀ x : G, x ∈ generated s ↔ g * x * g⁻¹ ∈ generated s
   intro x
   constructor
@@ -55,7 +56,7 @@ theorem normalizes_of_generators (s : Fin r → G) (g : G)
   · intro hx
     have h := hbackward hx
     change g⁻¹ * (g * x * g⁻¹) * (g⁻¹)⁻¹ ∈ generated s at h
-    simpa only [inv_inv, mul_assoc, inv_mul_cancel, mul_one, inv_mul_cancel_left] using h
+    simpa only [inv_inv, mul_assoc, inv_mul_cancel, mul_one, inv_mul_cancel_left] using! h
 
 local instance threePrime : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
 
@@ -107,7 +108,7 @@ theorem Certificate.head_le_two
       refine ⟨0, MulAction.mem_orbit_iff.mpr ⟨a, ?_⟩⟩
       change word C.generators C.normalizer (C.path z) • C.representative = z
       exact hz
-  simpa only [Nat.mul_one] using
+  simpa only [Nat.mul_one] using!
     BinaryCoinducedNormalizerPointCover.head_le_twice_cover_on_points x P C.normalizer
       hnormalizer (fun _ : Fin 1 => C.representative) hcover f hf rho hL hdim hrho B
 

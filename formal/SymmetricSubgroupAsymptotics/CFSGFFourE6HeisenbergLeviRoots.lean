@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6HeisenbergStableRootFamilies
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootPairCommute
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6HeisenbergStableRootFamilies
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootPairCommute
+
+@[expose] public section
 
 /-! Actual highest-root centralization by every head-zero E6 root.
 This includes the two signs of each folded Levi generator. The paired
 central directions are checked to have the orthogonal A3 orientation;
 no quadratic-column formula or Levi representation is assumed here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

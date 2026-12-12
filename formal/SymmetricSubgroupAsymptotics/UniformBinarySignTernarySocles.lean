@@ -77,7 +77,7 @@ theorem irreducible_transitive
   have hw0 : w 0 ≠ 0 := by
     change (linearHom E (inr r⁻¹) v) 0 ≠ 0
     rw [linearHom_inr]
-    simpa only [inv_inv,hr] using hi
+    simpa only [inv_inv,hr] using! hi
   have hp : (Pi.single 0 (w 0) : Vector) ∈ S := by
     rw [← isolate_zero E h01 h02 w]
     have hfirst := S.sub_mem (hS _ ⟨inl (Multiplicative.ofAdd ⟨pair 0 1,h01⟩),rfl⟩ w hw) hw
@@ -150,7 +150,7 @@ theorem alternating_uniform : UniformSubrepresentationGeneratorBound
     (CyclicOrbitBinarySignNormalGenerators.permutationRepresentation
       (R := alternatingGroup (Fin 4)) (X := Fin 4)) 1 :=
   NaturalBinaryAlternating.uniform_one (alternatingGroup (Fin 4)) le_rfl
-    (by simp) (by simpa using (show Even (4 : ℕ) from ⟨2,rfl⟩))
+    (by simp) (by simpa using! (show Even (4 : ℕ) from ⟨2,rfl⟩))
 
 end SymmetricSubgroupAsymptotics.UniformBinarySignTernarySocles
 

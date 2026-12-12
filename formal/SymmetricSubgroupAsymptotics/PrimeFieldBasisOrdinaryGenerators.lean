@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
-import Mathlib.Algebra.Module.ZMod
-import Mathlib.LinearAlgebra.Basis.Basic
-import Mathlib.LinearAlgebra.Dimension.Free
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
+public import Mathlib.Algebra.Module.ZMod
+public import Mathlib.LinearAlgebra.Basis.Basic
+public import Mathlib.LinearAlgebra.Dimension.Free
+
+@[expose] public section
 
 /-! A literal prime-field basis is an ordinary additive-group generating
 set. Every additive subgroup is genuinely stable under ZMod scalars,
 so no extra field-scalar action or normal-generation argument is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimeFieldBasisOrdinaryGenerators
@@ -48,6 +53,6 @@ theorem genRank_le_finrank [Fact p.Prime] [Module.Finite (ZMod p) V] :
     MarkedC4.genRank (Multiplicative V) ≤ Module.finrank (ZMod p) V := by
   obtain ⟨S,hS,hcard⟩ := exists_generating_finset_of_basis p
     (Module.finBasis (ZMod p) V)
-  exact (MarkedC4.genRank_le hS).trans (by simpa only [Fintype.card_fin] using hcard)
+  exact (MarkedC4.genRank_le hS).trans (by simpa only [Fintype.card_fin] using! hcard)
 
 end SymmetricSubgroupAsymptotics.PrimeFieldBasisOrdinaryGenerators

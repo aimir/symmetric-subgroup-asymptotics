@@ -7,6 +7,9 @@ The exact efficient-array numerator and multiplicity denominator are the
 existing actual incidence theorem. No marked Hall term, binary clog identity
 or supplied subgroup-count estimate is needed for the unmarked theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -36,7 +39,7 @@ theorem card_le_quadratic
   have hcount := card_le_density_entropy F D T H (fun i => C*c i) n hentry hdiag
   have hself : (∑ i : Fin t,((C*c i)*n i)*(MarkedC4.normalGen (D i) : ℝ)) ≤ (t : ℝ)*B^2 := by
     have hh := ActualLogPeelingAndSelfCost.total_diagonal_self_cost_le F D horder
-    simpa only [hdiag,Fintype.card_fin] using hh
+    simpa only [hdiag,Fintype.card_fin] using! hh
   have hoff : (∑ i : Fin t,(∑ j ∈ earlier i,((C*c i)-(C*c j))*n j)*
       (MarkedC4.normalGen (D i) : ℝ))=
       C*(∑ i : Fin t,∑ j : Fin t,

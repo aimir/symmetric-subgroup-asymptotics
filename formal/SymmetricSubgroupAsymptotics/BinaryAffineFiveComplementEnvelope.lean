@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.BinaryAffineFiveComplementMargins
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryAffineFiveComplementMargins
+
+@[expose] public section
 
 /-! Uniform exact-choose envelope for complementary power five. The
 binary primary exponent is unrestricted above five. The total and
 matching coefficients retain their common chief-order charge. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryAffineFiveComplementEnvelope
 open BinaryAffineFiveComplementMargins
@@ -28,7 +33,7 @@ theorem matching_scaled_le (a d : ℕ) (hd : 1 ≤ d) (B r : ℝ)
     apply (sq_le_sq₀ (mul_nonneg hr (Real.sqrt_nonneg _)) (by positivity)).mp
     rw [mul_pow,Real.sq_sqrt hN,div_pow,
       Real.sq_sqrt (by positivity : (0 : ℝ) ≤ (d : ℝ)+20)]
-    simpa only [show (5 : ℝ)^2 = 25 by norm_num] using hrad
+    simpa only [show (5 : ℝ)^2 = 25 by norm_num] using! hrad
   exact hfirst.trans (sqrt_ratio_le d)
 
 theorem envelope_le (a d : ℕ) (ha : 6 ≤ a) (hd1 : 1 ≤ d)

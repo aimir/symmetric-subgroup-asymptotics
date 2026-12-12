@@ -9,6 +9,7 @@ in its centralizer. The norm root is constructed in the actual finite
 star-stable commutative subring, not supplied as a form-classification
 or conjugacy-fibre hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -71,7 +72,7 @@ theorem exists_commuting_congruence
       rw [←mul_assoc,ht]
       exact hSt.eq
     have hc := congrArg (fun x:E => (↑(t⁻¹):E)*x) he
-    simpa only [←mul_assoc,Units.inv_mul,one_mul] using hc
+    simpa only [←mul_assoc,Units.inv_mul,one_mul] using! hc
   let T : V ≃ₗ[K] V := LinearMap.GeneralLinearGroup.toLinearEquiv t
   refine ⟨T,hAt.symm,?_⟩
   intro x y

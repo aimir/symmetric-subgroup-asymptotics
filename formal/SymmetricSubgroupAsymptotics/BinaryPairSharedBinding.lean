@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryPairSharedCutInstall
-import SymmetricSubgroupAsymptotics.BinaryPairKernelCard
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairSharedCutInstall
+public import SymmetricSubgroupAsymptotics.BinaryPairKernelCard
+
+@[expose] public section
 
 /-! Bind reusable coordinate certificates to the literal physical action.
 The shared group is identified with the actual top by one specified
 isomorphism; every original normal and its full top image remain retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 variable {X H : Type} [Group H] {w : ℕ} {U : Subgroup (Equiv.Perm X)}
@@ -25,7 +30,8 @@ theorem vector_mem_kernelSpace_of_action (u : U) (v : Fin w → ZMod 2)
   refine ⟨Additive.ofMul k,?_⟩
   funext i
   have he := congrArg Prod.snd (h (i,0))
-  simpa only [zero_add] using he
+  simp only [zero_add] at he
+  exact he
 
 variable (ρ : Representation (ZMod 2) H (Fin w → ZMod 2))
     (e : H ≃* F.top.range)

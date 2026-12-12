@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalBruhatFlag
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalBorel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalBruhatFlag
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalBorel
+
+@[expose] public section
 
 /-! Actual original B6 values preserve the explicit native complete flag.
 Two original Bruhat cells can have the same value only if their actual
 monomial Weyl permutations agree. No ordinary simplicity, folded-model
 recognition, or asserted Bruhat uniqueness is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoOriginalBruhatUniqueness
@@ -72,7 +77,7 @@ theorem original_cell_permutation_unique
     (nativeHom K b1) (nativeHom K b2) (nativeHom K w1) (nativeHom K w2)
     (native_borel_upper K b1 hb1) (native_borel_upper K b2 hb2)
     sigma1 sigma2 d1 d2 hW1 hW2
-  simpa only [map_mul] using congrArg (nativeHom K) he
+  simpa only [map_mul] using! congrArg (nativeHom K) he
 
 private theorem cell_rearrange {G : Type*} [Group G]
     (b1 b2 c1 c2 w1 w2 : G) (he : b1*w1*c1=b2*w2*c2) :

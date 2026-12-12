@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.IrreducibleAbelianSemidirectNormalGenerators
-import Mathlib.Algebra.Group.Subgroup.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.IrreducibleAbelianSemidirectNormalGenerators
+public import Mathlib.Algebra.Group.Subgroup.Finite
+
+@[expose] public section
 
 /-! A local irreducible action, explicit coordinate projections, and
 transitive transport of coordinate blocks force irreducibility of the
@@ -7,6 +11,7 @@ whole function group. The transports may carry arbitrary invertible
 local actions. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

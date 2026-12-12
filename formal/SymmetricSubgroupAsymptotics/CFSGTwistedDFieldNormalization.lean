@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFieldGeometry
-import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarFieldCoherence
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFieldGeometry
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarFieldCoherence
+
+@[expose] public section
 
 /-! Removing the chosen actual field action leaves genuine linear
 pieces. Its actual inverse is used: a separately chosen extension of
 the inverse field automorphism need not be the inverse extension. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDFieldNormalization

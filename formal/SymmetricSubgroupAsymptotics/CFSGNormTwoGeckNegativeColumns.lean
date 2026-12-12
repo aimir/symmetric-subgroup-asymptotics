@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckColumns
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckColumns
+
+@[expose] public section
 
 /-! Literal negative-root columns for the same norm-two Geck matrices.
 These complement the checked positive-root columns for Weyl-word calculations. -/

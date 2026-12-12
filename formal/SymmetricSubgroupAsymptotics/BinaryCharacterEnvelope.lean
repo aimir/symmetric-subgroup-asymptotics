@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.BinaryIrreducibleTuple
-import SymmetricSubgroupAsymptotics.CharacterEpimorphismBound
-import SymmetricSubgroupAsymptotics.SylowEpimorphismRestriction
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.GroupTheory.Nilpotent
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryIrreducibleTuple
+public import SymmetricSubgroupAsymptotics.CharacterEpimorphismBound
+public import SymmetricSubgroupAsymptotics.SylowEpimorphismRestriction
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.GroupTheory.Nilpotent
+
+@[expose] public section
 
 /-! Original-source character envelopes for every finite binary target.
 The faithful irreducible tuple and restriction to an original Sylow are

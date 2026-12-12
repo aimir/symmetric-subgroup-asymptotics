@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.TerminalImageCounts
-import SymmetricSubgroupAsymptotics.TerminalDivisorArithmetic
+module
+
+public import SymmetricSubgroupAsymptotics.TerminalImageCounts
+public import SymmetricSubgroupAsymptotics.TerminalDivisorArithmetic
+
+@[expose] public section
 
 /-! Actual complete-exterior terminal attachment from original record fibres. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 namespace SymmetricSubgroupAsymptotics

@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryBinaryRankThreeOrdinaryHead
-import SymmetricSubgroupAsymptotics.FrattiniShearCoordinateOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralCommutators
-import SymmetricSubgroupAsymptotics.PrimeFrattini
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryBinaryRankThreeOrdinaryHead
+public import SymmetricSubgroupAsymptotics.FrattiniShearCoordinateOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralCommutators
+public import SymmetricSubgroupAsymptotics.PrimeFrattini
+
+@[expose] public section
 
 /-! The actual radical's central kernel consists of commutators in the
 SAME finite unitary upper p-group, so lies in its Frattini subgroup.
 The two prime-field lifts and the literal middle shear therefore give
 three upper generators and four generators on the ORIGINAL model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 namespace SymmetricSubgroupAsymptotics.CFSGUnitaryBinaryRankThreeFrattiniHead

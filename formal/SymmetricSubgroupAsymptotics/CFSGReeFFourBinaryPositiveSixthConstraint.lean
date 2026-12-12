@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveFourthConstraint
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveFourthConstraint
+
+@[expose] public section
 
 /-! Reuse of the checked FULL e4 column: commutation with X fixes this
 column. Its row12 equation forces bit6 zero after bits0,1,3 are zero.
 No additional symbolic column, word, tuple table or matrix product occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveSixthConstraint
@@ -42,7 +47,7 @@ theorem column_four_fixed (b : Fin 12 → ZMod 2)
   have hv : outerMatrix.mulVec (Pi.single 4 1)=Pi.single 4 1 := by
     funext i
     have hi := outer_column_four i
-    simpa only [Matrix.mulVec_single_one,Matrix.col_apply,Pi.single_apply,eq_comm] using hi
+    simpa only [Matrix.mulVec_single_one,Matrix.col_apply,Pi.single_apply,eq_comm] using! hi
   have hh := fixed_vector_of_commuting (chartMatrix b) outerMatrix (Pi.single 4 1) hv h
   rw [chart_column_four] at hh
   exact hh
@@ -61,7 +66,7 @@ theorem bit_six_zero_of_matrix_commute (b : Fin 12 → Bool)
   have hz : columnFour (bitValues b) 6+columnFour (bitValues b) 8+
       columnFour (bitValues b) 11=0 := add_eq_right.mp hr
   have hs : bitValues b 6=0 := by
-    simpa [columnFour,bitValues,h0,h1,h3] using hz
+    simpa [columnFour,bitValues,h0,h1,h3] using! hz
   exact bool_scalar_zero (b 6) hs
 
 theorem first_five_and_six_zero_of_commute (u : originalModelFixed 0)

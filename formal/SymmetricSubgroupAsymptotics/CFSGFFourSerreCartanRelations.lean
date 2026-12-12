@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourSerreMatrices
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.Abel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourSerreMatrices
+public import Mathlib.Tactic.Module
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! Four literal folded E6 relations in the pinned F4 node order.
 Closed scalar entries are evaluated separately from matrix Lie algebra. -/
 set_option autoImplicit false
 set_option Elab.async false
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourSerreMatrices
 local instance fFourCartanRelationsDecEq : DecidableEq

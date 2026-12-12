@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.NormalGeneratorTypeSharing
-import SymmetricSubgroupAsymptotics.CyclicSocleQuotientTools
+module
+
+public import SymmetricSubgroupAsymptotics.NormalGeneratorTypeSharing
+public import SymmetricSubgroupAsymptotics.CyclicSocleQuotientTools
+
+@[expose] public section
 
 /-! Two actual normal axes can share one socle generator when an ambient
 normal subgroup separates their actions. An image normal cover lifts to
@@ -8,6 +12,7 @@ Every quotient is then controlled by one of two displayed quotient maps,
 or by the socle of the original group when its kernel is trivial. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical commutatorElement
 
@@ -36,14 +41,14 @@ theorem normal_contains_or_le_kernel
         rw [MonoidHom.mem_ker,map_mul,map_inv,he,inv_mul_cancel]
       have hm := (N ⊔ q.ker).mul_mem (Subgroup.mem_sup_left hn)
         (Subgroup.mem_sup_right hd)
-      simpa only [mul_inv_cancel_left] using hm
+      simpa only [mul_inv_cancel_left] using! hm
     let pi : G →* G ⧸ N := QuotientGroup.mk' N
     have hDB : ⁅D,q.ker⁆ = ⊥ := by
       rw [Subgroup.commutator_comm]
       exact Subgroup.commutator_eq_bot_iff_le_centralizer.mpr hcentral
     have hmapN : N.map pi = ⊥ := by
       apply (Subgroup.map_eq_bot_iff (H := N)).mpr
-      simpa only [pi,QuotientGroup.ker_mk'] using (le_refl N)
+      simpa only [pi,QuotientGroup.ker_mk'] using! (le_refl N)
     have hmapJoin : (N ⊔ q.ker).map pi = q.ker.map pi := by
       rw [Subgroup.map_sup,hmapN,bot_sup_eq]
     have hcommJoin : ⁅D,N ⊔ q.ker⁆ ≤ N := by
@@ -51,7 +56,7 @@ theorem normal_contains_or_le_kernel
         rw [Subgroup.map_commutator,hmapJoin,← Subgroup.map_commutator,
           hDB,Subgroup.map_bot]
       have hle := (Subgroup.map_eq_bot_iff (H := ⁅D,N ⊔ q.ker⁆)).mp hmap
-      simpa only [pi,QuotientGroup.ker_mk'] using hle
+      simpa only [pi,QuotientGroup.ker_mk'] using! hle
     rw [← hfull]
     exact (Subgroup.commutator_mono le_rfl hjoin).trans hcommJoin
 

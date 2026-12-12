@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedDiagonalTorus
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedBruhatCover
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedDiagonalTorus
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedBruhatCover
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordTorus
+
+@[expose] public section
 
 /-! Actual original Weyl words normalize the proved original diagonal.
 The existing torus realization identifies its raw preimage, and the
 literal E6 word normalizes that same actual torus. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

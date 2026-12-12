@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2DiagonalTorus
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2HighestFixedRoots
-import SymmetricSubgroupAsymptotics.CFSGTwistedAPairedFixedRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2DiagonalTorus
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2HighestFixedRoots
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAPairedFixedRoots
+
+@[expose] public section
 
 /-! The actual two-root diagonal word is fixed by the literal signed
 field/diagram twist when σ²=1. Thus it gives an ORIGINAL fixed-source

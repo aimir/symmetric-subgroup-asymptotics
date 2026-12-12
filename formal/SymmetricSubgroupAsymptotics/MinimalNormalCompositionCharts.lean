@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.FixedTargetElementaryLayerEnvelope
-import SymmetricSubgroupAsymptotics.MinimalNormalSimpleQuotients
-import SymmetricSubgroupAsymptotics.SemisimpleSubdirectChart
-import SymmetricSubgroupAsymptotics.AbelianMinimalNormal
+module
+
+public import SymmetricSubgroupAsymptotics.FixedTargetElementaryLayerEnvelope
+public import SymmetricSubgroupAsymptotics.MinimalNormalSimpleQuotients
+public import SymmetricSubgroupAsymptotics.SemisimpleSubdirectChart
+public import SymmetricSubgroupAsymptotics.AbelianMinimalNormal
+
+@[expose] public section
 
 /-!
 # Counting charts for actual minimal normal subgroups
@@ -14,6 +18,7 @@ theorems, not inputs to the fixed-target composition induction.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 
@@ -27,7 +32,7 @@ theorem isCenterless_of_simple_perfect
   have hxcenter : x ∈ Subgroup.center S :=
     (Subgroup.mem_center_iff).mpr (fun y => (hx y).symm)
   rcases Subgroup.Normal.eq_bot_or_eq_top
-      (H := Subgroup.center S) inferInstance with hbot | htop
+      (H := Subgroup.center S) with hbot | htop
   · rw [hbot, Subgroup.mem_bot] at hxcenter
     exact hxcenter
   · have hcomm : IsMulCommutative S :=
@@ -127,11 +132,11 @@ namespace ElementaryMinimalNormalChart
 variable {G : Type} [Group G] {E : Subgroup G} [E.Normal]
   (C : ElementaryMinimalNormalChart E)
 
-private theorem equiv_ker :
+theorem equiv_ker :
     C.equiv.toMonoidHom.ker = (⊥ : Subgroup G).subgroupOf E := by
   have hker : C.equiv.toMonoidHom.ker = ⊥ :=
     (MonoidHom.ker_eq_bot_iff C.equiv.toMonoidHom).mpr C.equiv.injective
-  simpa using hker
+  simpa using! hker
 
 /-- The literal quotient action induced by ambient conjugation. -/
 def quotientRepresentation : Rep (ZMod C.p) (G ⧸ E) :=

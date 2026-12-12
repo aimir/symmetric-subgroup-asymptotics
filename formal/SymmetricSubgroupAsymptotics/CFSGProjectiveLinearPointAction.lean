@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGProjectiveFrameAlignment
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveFrameAlignment
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
+
+@[expose] public section
 
 /-! The literal general-linear point action descends through its actual
 scalar centre to PGL. The linear map constructed by frame alignment
 therefore supplies an actual PGL element with those frame images. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical LinearAlgebra.Projectivization Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGProjectiveLinearPointAction

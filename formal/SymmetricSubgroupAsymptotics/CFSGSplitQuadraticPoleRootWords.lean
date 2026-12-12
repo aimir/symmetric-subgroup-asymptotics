@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSplitQuadraticPoleChainAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAllRankRootLines
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSplitQuadraticPoleChainAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAllRankRootLines
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+
+@[expose] public section
 
 /-! Every literal quadratic pole shear is an actual word in the split-D
 root subgroup. The word fixes the positive pole and clears a normalized
 singular companion, uniformly in every characteristic and rank at least two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -61,7 +66,7 @@ theorem poleShear_has_element (n : ℕ) (hn : 0 < n) (z : Index n → K) :
     rw [Finset.sum_apply]
     exact Fintype.sum_pi_single i z
   obtain ⟨g, hg⟩ := hsum Finset.univ
-  exact ⟨g, fun v => by simpa only [hz] using hg v⟩
+  exact ⟨g, fun v => by simpa only [hz] using! hg v⟩
 
 theorem poleShear_fix_positive_axis (n : ℕ) (z : Index n → K) :
     poleShear K n z (Pi.single (Sum.inl 0) 1) = Pi.single (Sum.inl 0) 1 := by

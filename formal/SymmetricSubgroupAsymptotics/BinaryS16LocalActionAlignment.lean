@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.BinaryS16RecordedSourceAction
-import SymmetricSubgroupAsymptotics.BinaryS16SourceOrbitReindex
-import SymmetricSubgroupAsymptotics.BinaryS16SourceOrbitRecordStatus
-import SymmetricSubgroupAsymptotics.BinaryS16UnrecordedOrbitImageRecovery
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16RecordedSourceAction
+public import SymmetricSubgroupAsymptotics.BinaryS16SourceOrbitReindex
+public import SymmetricSubgroupAsymptotics.BinaryS16SourceOrbitRecordStatus
+public import SymmetricSubgroupAsymptotics.BinaryS16UnrecordedOrbitImageRecovery
+
+@[expose] public section
 
 /-!
 # Alignment of every matched S16 local source action
@@ -20,6 +24,7 @@ only its orbit partition.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 open scoped Classical
@@ -51,7 +56,7 @@ theorem matched_recordedOrbitImage
     (o : OrbitProfileFromOrbits.Orbit (subgroup C A))
     (ho : (recordAt (subgroup C A) (residualSector C A) o).isSome) :
     relabelSubgroup
-        (Equiv.setCongr (sourceOrbitEquiv_orbit C hblocks htarget o))
+        (Set.equivOfEq (sourceOrbitEquiv_orbit C hblocks htarget o))
         (OrbitProfileFromOrbits.orbitImage (subgroup C B)
           ((sourceOrbitEquiv C hblocks htarget) o)) =
       OrbitProfileFromOrbits.orbitImage (subgroup C A) o := by
@@ -60,7 +65,7 @@ theorem matched_recordedOrbitImage
   let pA : RecordedOrbit (subgroup C A) (residualSector C A) := ⟨o,ho⟩
   let pB : RecordedOrbit (subgroup C B) (residualSector C B) :=
     ⟨(sourceOrbitEquiv C hblocks htarget) o,hp⟩
-  simpa only [pA,pB] using
+  simpa only [pA,pB] using!
     (recordedOrbit_orbitImage_eq
       (residualSector C B) (residualSector C A) pB pA
       hrecord.symm (sourceOrbitEquiv_orbit C hblocks htarget o).symm)
@@ -72,17 +77,17 @@ private theorem targetOrbitImages_eq
     {o p : Set (Fin (2 * N))}
     {q r : OrbitProfileFromOrbits.Orbit G}
     (hq : q.orbit = o) (hr : r.orbit = p) (hpo : p = o) :
-    relabelSubgroup (Equiv.setCongr hpo)
-        (relabelSubgroup (Equiv.setCongr hr)
+    relabelSubgroup (Set.equivOfEq hpo)
+        (relabelSubgroup (Set.equivOfEq hr)
           (OrbitProfileFromOrbits.orbitImage G r)) =
-      relabelSubgroup (Equiv.setCongr hq)
+      relabelSubgroup (Set.equivOfEq hq)
         (OrbitProfileFromOrbits.orbitImage G q) := by
   have hqr : r = q :=
     MulAction.orbitRel.Quotient.orbit_injective
       (hr.trans (hpo.trans hq.symm))
   subst r
-  have he : (Equiv.setCongr hr).trans (Equiv.setCongr hpo) =
-      Equiv.setCongr hq := by
+  have he : (Set.equivOfEq hr).trans (Set.equivOfEq hpo) =
+      Set.equivOfEq hq := by
     apply Equiv.ext
     intro x
     apply Subtype.ext
@@ -98,12 +103,12 @@ private theorem cast_targetOrbitImage
     (p : OrbitProfileFromOrbits.Orbit L)
     (r : OrbitProfileFromOrbits.Orbit K)
     (hr : r.orbit = p.orbit)
-    (himage : relabelSubgroup (Equiv.setCongr hr)
+    (himage : relabelSubgroup (Set.equivOfEq hr)
         (OrbitProfileFromOrbits.orbitImage K r) =
       OrbitProfileFromOrbits.orbitImage L p) :
     ∃ r' : OrbitProfileFromOrbits.Orbit G,
       ∃ hr' : r'.orbit = p.orbit,
-        relabelSubgroup (Equiv.setCongr hr')
+        relabelSubgroup (Set.equivOfEq hr')
             (OrbitProfileFromOrbits.orbitImage G r') =
           OrbitProfileFromOrbits.orbitImage L p := by
   cases hGK
@@ -117,14 +122,14 @@ private theorem orbitImage_transport_index
     {o : OrbitProfileFromOrbits.Orbit L}
     (hpr : p = r) (hpo : p.orbit = o.orbit)
     (hro : r.orbit = o.orbit)
-    (himage : relabelSubgroup (Equiv.setCongr hpo)
+    (himage : relabelSubgroup (Set.equivOfEq hpo)
         (OrbitProfileFromOrbits.orbitImage G p) =
       OrbitProfileFromOrbits.orbitImage L o) :
-    relabelSubgroup (Equiv.setCongr hro)
+    relabelSubgroup (Set.equivOfEq hro)
         (OrbitProfileFromOrbits.orbitImage G r) =
       OrbitProfileFromOrbits.orbitImage L o := by
   subst r
-  simpa only using himage
+  simpa only using! himage
 
 /-- The complete source restriction images on matched unrecorded orbits are
 conjugate through their literal equality of ambient point sets. -/
@@ -136,7 +141,7 @@ theorem matched_unrecordedOrbitImage
     (o : OrbitProfileFromOrbits.Orbit (subgroup C A))
     (ho : recordAt (subgroup C A) (residualSector C A) o = none) :
     relabelSubgroup
-        (Equiv.setCongr (sourceOrbitEquiv_orbit C hblocks htarget o))
+        (Set.equivOfEq (sourceOrbitEquiv_orbit C hblocks htarget o))
         (OrbitProfileFromOrbits.orbitImage (subgroup C B)
           ((sourceOrbitEquiv C hblocks htarget) o)) =
       OrbitProfileFromOrbits.orbitImage (subgroup C A) o := by
@@ -151,14 +156,14 @@ theorem matched_unrecordedOrbitImage
     htarget p r hr himageB
   calc
     relabelSubgroup
-        (Equiv.setCongr (sourceOrbitEquiv_orbit C hblocks htarget o))
+        (Set.equivOfEq (sourceOrbitEquiv_orbit C hblocks htarget o))
         (OrbitProfileFromOrbits.orbitImage (subgroup C B) p) =
         relabelSubgroup
-          (Equiv.setCongr (sourceOrbitEquiv_orbit C hblocks htarget o))
-          (relabelSubgroup (Equiv.setCongr hrA)
+          (Set.equivOfEq (sourceOrbitEquiv_orbit C hblocks htarget o))
+          (relabelSubgroup (Set.equivOfEq hrA)
             (OrbitProfileFromOrbits.orbitImage (targetSubgroup C A) rA)) := by
           rw [himageBA]
-    _ = relabelSubgroup (Equiv.setCongr hq)
+    _ = relabelSubgroup (Set.equivOfEq hq)
           (OrbitProfileFromOrbits.orbitImage (targetSubgroup C A) q) :=
       targetOrbitImages_eq hq hrA
         (sourceOrbitEquiv_orbit C hblocks htarget o)
@@ -172,7 +177,7 @@ theorem matched_sourceOrbitImage
     (htarget : targetSubgroup C A = targetSubgroup C B)
     (o : OrbitProfileFromOrbits.Orbit (subgroup C A)) :
     relabelSubgroup
-        (Equiv.setCongr (sourceOrbitEquiv_orbit C hblocks htarget o))
+        (Set.equivOfEq (sourceOrbitEquiv_orbit C hblocks htarget o))
         (OrbitProfileFromOrbits.orbitImage (subgroup C B)
           ((sourceOrbitEquiv C hblocks htarget) o)) =
       OrbitProfileFromOrbits.orbitImage (subgroup C A) o := by
@@ -201,7 +206,7 @@ theorem occurrenceLocalPointEquiv_action
   let orbitE :
       (dataB.orbitIndex (occurrenceEquiv C hblocks htarget q)).orbit ≃
         (dataA.orbitIndex q).orbit :=
-    Equiv.setCongr (occurrenceEquiv_orbit C hblocks htarget q)
+    Set.equivOfEq (occurrenceEquiv_orbit C hblocks htarget q)
   have himage := matched_sourceOrbitImage C hblocks htarget
     (dataA.orbitIndex q)
   have hindex :
@@ -222,14 +227,14 @@ theorem occurrenceLocalPointEquiv_action
     exact relabelSubgroup_symm orbitE _
   change relabelSubgroup
       ((dataA.localChart q.1 q.2).trans
-        ((Equiv.setCongr
+        ((Set.equivOfEq
           (occurrenceEquiv_orbit C hblocks htarget q).symm).trans
           (dataB.localChart
             (occurrenceEquiv C hblocks htarget q).1
             (occurrenceEquiv C hblocks htarget q).2).symm))
       (action (subgroup C A) (residualSector C A) q.1) = _
   have horbitEsymm :
-      Equiv.setCongr (occurrenceEquiv_orbit C hblocks htarget q).symm =
+      Set.equivOfEq (occurrenceEquiv_orbit C hblocks htarget q).symm =
         orbitE.symm := by
     apply Equiv.ext
     intro x
@@ -238,14 +243,14 @@ theorem occurrenceLocalPointEquiv_action
   calc
     relabelSubgroup
         ((dataA.localChart q.1 q.2).trans
-          ((Equiv.setCongr
+          ((Set.equivOfEq
             (occurrenceEquiv_orbit C hblocks htarget q).symm).trans
             (dataB.localChart
               (occurrenceEquiv C hblocks htarget q).1
               (occurrenceEquiv C hblocks htarget q).2).symm))
         (action (subgroup C A) (residualSector C A) q.1) =
       relabelSubgroup
-        ((Equiv.setCongr
+        ((Set.equivOfEq
           (occurrenceEquiv_orbit C hblocks htarget q).symm).trans
           (dataB.localChart
             (occurrenceEquiv C hblocks htarget q).1
@@ -254,7 +259,7 @@ theorem occurrenceLocalPointEquiv_action
           (action (subgroup C A) (residualSector C A) q.1)) :=
       (relabelSubgroup_trans _ _ _).symm
     _ = relabelSubgroup
-        ((Equiv.setCongr
+        ((Set.equivOfEq
           (occurrenceEquiv_orbit C hblocks htarget q).symm).trans
           (dataB.localChart
             (occurrenceEquiv C hblocks htarget q).1
@@ -267,7 +272,7 @@ theorem occurrenceLocalPointEquiv_action
           (occurrenceEquiv C hblocks htarget q).1
           (occurrenceEquiv C hblocks htarget q).2).symm
         (relabelSubgroup
-          (Equiv.setCongr
+          (Set.equivOfEq
             (occurrenceEquiv_orbit C hblocks htarget q).symm)
           (OrbitProfileFromOrbits.orbitImage
             (subgroup C A) (dataA.orbitIndex q))) :=

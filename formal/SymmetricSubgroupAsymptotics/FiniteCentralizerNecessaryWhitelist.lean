@@ -7,6 +7,7 @@ any necessary original-image predicate. Whitelist entries need not be
 original group elements. Duplicates and false positives only weaken the
 upper bound; no membership converse or commuter-word lower bound is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.FiniteCentralizerNecessaryWhitelist
@@ -23,7 +24,7 @@ theorem centralizer_card_le_whitelist
     Nat.card (Subgroup.centralizer ({a} : Set G)) ≤ accepted.card := by
   let C := Subgroup.centralizer ({a} : Set G)
   have hc (g : C) : rho g.val * rho a = rho a * rho g.val := by
-    simpa only [←map_mul] using congrArg rho
+    simpa only [←map_mul] using! congrArg rho
       (Subgroup.mem_centralizer_singleton_iff.mp g.property)
   let code : C → I := fun g => Classical.choose (complete (rho g.val) (hc g))
   have hcode (g : C) : chart (code g) = rho g.val :=
@@ -41,7 +42,7 @@ theorem centralizer_card_le_whitelist
     apply faithful
     have hi : code g = code h := congrArg Subtype.val he
     rw [←hcode g,←hcode h,hi]
-  simpa only [Nat.card_eq_fintype_card,Fintype.card_coe] using
+  simpa only [Nat.card_eq_fintype_card,Fintype.card_coe] using!
     Nat.card_le_card_of_injective f hf
 
 end SymmetricSubgroupAsymptotics.FiniteCentralizerNecessaryWhitelist

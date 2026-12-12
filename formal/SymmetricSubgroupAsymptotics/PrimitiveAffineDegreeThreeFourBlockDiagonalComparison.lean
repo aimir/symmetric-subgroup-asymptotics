@@ -17,6 +17,7 @@ action catalogue or additional project-owned hypothesis enters.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -126,7 +127,7 @@ private theorem diagonalProjectiveMap_central_kernel
   change C.sourceEquiv z * C.sourceEquiv x =
     C.sourceEquiv x * C.sourceEquiv z at hcomm
   apply C.sourceEquiv.injective
-  simpa only [map_mul] using hcomm
+  simpa only [map_mul] using! hcomm
 
 end ProjectiveMap
 
@@ -258,7 +259,7 @@ private theorem diagonalAxes_ne :
       hproduct
     have h := congrArg Prod.snd hpeq
     simpa [q, e, diagonalProductAxis,
-      diagonalQuotientProductMap] using h
+      diagonalQuotientProductMap] using! h
   exact hc hc1
 
 private def diagonalQuotientKernelBinaryEmbedding :

@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ErrorCalculus
 This cost is charged at the stopping leaf, not at every excessive peel.
 The ONE global marking polynomial is handled separately by SingleMarkError. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.MarkedC4.UniformCaseIError
 open ActualUniformOriginalCaseI

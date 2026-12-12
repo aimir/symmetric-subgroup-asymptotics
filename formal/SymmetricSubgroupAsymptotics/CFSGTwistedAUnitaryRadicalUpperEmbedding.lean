@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalCenter
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryParabolicFactorization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalCenter
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryParabolicFactorization
+
+@[expose] public section
 
 /-! Literal radical and central embeddings into the SAME actual upper
 group. The middle group fixes the central root pointwise, all q. -/

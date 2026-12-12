@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourDiagramFieldEmbedding
-import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveOrbitFactors
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourDiagramFieldEmbedding
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveOrbitFactors
+
+@[expose] public section
 
 /-! Field embedding on the SAME literal E6 root lines and folded
 orbit factors. The root-parameter map is proved from the integral
@@ -7,6 +11,7 @@ selected-root polynomial identity, uniformly in all characteristics.
 Consequently generated orthogonal factors may be transported before
 applying full extension-field root centralization. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

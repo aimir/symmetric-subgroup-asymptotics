@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalPairScalarAction
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalSimpleParameterRanges
-import SymmetricSubgroupAsymptotics.CFSGRootParameterScalarNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalPairScalarAction
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalSimpleParameterRanges
+public import SymmetricSubgroupAsymptotics.CFSGRootParameterScalarNormalizer
+
+@[expose] public section
 
 /-! Actual positive simple parameter maps induced by a pair-fixing
 original automorphism are scalar times automorphisms of the literal

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalIndexSquare
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoIndexSquareSufficientSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalIndexSquare
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoIndexSquareSufficientSimpleIndex
+
+@[expose] public section
 
 /-! The original ReeF4 least-index square is proved. Its numerical
 payload now retains only the outer-order budget. Other model payloads
 are unchanged, including the separate Tits parameter. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

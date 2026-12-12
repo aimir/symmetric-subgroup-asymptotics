@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.OddMarkerTernaryChart
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
-import Mathlib.GroupTheory.PGroup
-import Mathlib.FieldTheory.Finiteness
+module
+
+public import SymmetricSubgroupAsymptotics.OddMarkerTernaryChart
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+public import Mathlib.GroupTheory.PGroup
+public import Mathlib.FieldTheory.Finiteness
+
+@[expose] public section
 
 /-!
 # Exact cocycles of an original nontrivial ternary sign module
@@ -19,6 +23,7 @@ the generally nonbinary original marker subgroup is not a valid substitute.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.TernarySignCocycles

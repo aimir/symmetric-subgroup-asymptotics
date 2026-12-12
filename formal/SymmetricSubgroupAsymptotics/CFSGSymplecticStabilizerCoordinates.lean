@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticNaturalPairingPreservation
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticNaturalPairingPreservation
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 /-! Fixing an actual hyperbolic coordinate pair forces both corresponding
 rows and columns to be the identity. Deleting this pair then preserves the

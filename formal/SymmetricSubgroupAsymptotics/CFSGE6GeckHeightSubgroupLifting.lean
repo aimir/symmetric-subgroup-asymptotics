@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedHeightClassLifting
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedHeightClassLifting
+
+@[expose] public section
 
 /-! Actual E6 fixed-height lifting into ANY upper subgroup containing the
 literal singleton and paired orbit sections. All coordinate action,
 same-tail membership and orbit assembly are proved from the actual Geck
 model. Consumers must prove their displayed local section memberships. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

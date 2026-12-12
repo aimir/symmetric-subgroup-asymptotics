@@ -10,6 +10,7 @@ odd-permutation partition of the same degree. Replace one odd part a>=3
 by a-1 and 1. The unique even part recovers a, including when a preexisting
 part 1 creates a repeated 1. No partition-count formula is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.DistinctOddPartitionInjection
@@ -24,7 +25,7 @@ theorem sum_add_card_even (s:Multiset ℕ)(hs:∀a∈s,Odd a) : Even (s.sum+s.ca
     have ha:Odd a := hs a (Multiset.mem_cons_self _ _)
     have ht:Even (s.sum+s.card) := ih (fun b hb=>hs b (Multiset.mem_cons_of_mem hb))
     have he:Even ((a+1)+(s.sum+s.card)) := (ha.add_odd (by decide : Odd (1:ℕ))).add ht
-    simpa only [Multiset.sum_cons,Multiset.card_cons] using
+    simpa only [Multiset.sum_cons,Multiset.card_cons] using!
       (show Even (a+s.sum+(s.card+1)) from by convert he using 1; ring)
 
 theorem exists_large_part {n:ℕ}(hn:2≤n)(p:SplitPartition n) : ∃a∈p.val.parts,3≤a := by

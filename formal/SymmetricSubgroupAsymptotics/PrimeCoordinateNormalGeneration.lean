@@ -5,6 +5,7 @@ subgroup in one position. The two-coordinate version includes coincident
 coordinate kernels as well as a genuine two-kernel orbit; no nontriviality
 or independent full-product assertion is presumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimeCoordinateNormalGeneration
@@ -34,13 +35,13 @@ theorem normalGen_le_one_of_injective_coordinate
       let zN : N := ⟨z,hz⟩
       obtain ⟨a,ha⟩ := (Submonoid.mem_powers_iff (f zN) (f x)).mp
         (mem_powers_of_prime_card hcard hfx)
-      have he : x^a = zN := hf (by simpa only [map_pow] using ha)
+      have he : x^a = zN := hf (by simpa only [map_pow] using! ha)
       have heG : (x : G)^a = z := congrArg Subtype.val he
       exact heG ▸ M.pow_mem hxM a
   have hh := MarkedC4.normalGen_le (N := N) (s := {(x : G)})
-    (by simpa only [Finset.coe_singleton,Set.singleton_subset_iff] using x.property)
-    (by simpa only [Finset.coe_singleton,M] using hcl)
-  simpa only [Finset.card_singleton] using hh
+    (by simpa only [Finset.coe_singleton,Set.singleton_subset_iff] using! x.property)
+    (by simpa only [Finset.coe_singleton,M] using! hcl)
+  simpa only [Finset.card_singleton] using! hh
 
 theorem normalGen_le_one_of_two_coordinate_kernel_orbit
     {G : Type*} [Group G] (N : Subgroup G) [N.Normal] (p : ℕ) [Fact p.Prime]
@@ -58,7 +59,7 @@ theorem normalGen_le_one_of_two_coordinate_kernel_orbit
         change f (u*v⁻¹) = 1
         rw [map_mul,map_inv,he,mul_inv_cancel]
       have hge : g u = g v := mul_inv_eq_one.mp (by
-        simpa only [map_mul,map_inv] using hguv)
+        simpa only [map_mul,map_inv] using! hguv)
       exact hjoint (Prod.ext he hge)
     exact normalGen_le_one_of_injective_coordinate N p f hf
   · exact PrimeTwoKernelOrbitNormalGeneration.normalGen_le_one_of_two_kernel_orbit

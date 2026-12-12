@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedMatrixChart
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedMatrixChart
+
+@[expose] public section
 
 /-! A first actual common-centralizer constraint. If an ORIGINAL positive
 element commutes with the actual outer involution, its chosen covered
 Boolean chart has both first bits zero. This uses only one-way matrix
 transport; it does not infer original group equality from matrices. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveFirstConstraint
@@ -36,7 +41,8 @@ theorem first_bits_zero_of_commute (u : originalModelFixed 0)
     have he : wordValue (Field 0) outerLetters=(outerInvolution 0).val :=
       outerLetters_value 0
     rw [he]
-    exact hx.map (originalModelFixed 0).subtype
+    change u.val * (outerInvolution 0).val = (outerInvolution 0).val * u.val
+    exact congrArg (fun z : originalModelFixed 0 => z.val) hx.eq
   have hm := wordMatrix_commute_of_wordValue_commute (Field 0) _ _ hv
   rw [encoded_word_matrix,outer_seed_matrix] at hm
   have hz : chartMatrix (bitValues b)*outerMatrix-

@@ -1,10 +1,15 @@
-import Mathlib.GroupTheory.Sylow
-import Mathlib.Algebra.Group.Subgroup.Pointwise
+module
+
+public import Mathlib.GroupTheory.Sylow
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+
+@[expose] public section
 
 /-! Inner alignment of an actual ordered pair of Sylow subgroups from
 an actual rank-one two-cell cover. The adjusted automorphism remains an
 automorphism of the original group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Pointwise
@@ -32,7 +37,7 @@ theorem exists_inner_fix_pair (P : Sylow p G) (B : Subgroup G) (w : G)
   have hR : α • (w • P)≠P := by
     intro he
     have hh := congrArg (fun Q : Sylow p G => α⁻¹ • Q) (he.trans hα.symm)
-    exact hwP (by simpa only [inv_smul_smul] using hh)
+    exact hwP (by simpa only [inv_smul_smul] using! hh)
   obtain ⟨k,hk⟩ := MulAction.exists_smul_eq G P (α • (w • P))
   have hkB : k ∉ B := by
     intro hkB

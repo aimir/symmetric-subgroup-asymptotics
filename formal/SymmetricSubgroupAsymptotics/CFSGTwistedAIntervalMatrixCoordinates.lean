@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAIntervalFiniteSpan
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalCartan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAIntervalFiniteSpan
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalCartan
+
+@[expose] public section
 
 /-! Integral coordinate duality for Cartan and off-diagonal matrix units
 in arbitrary natural dimension. Prefix diagonal sums recover the Cartan

@@ -9,6 +9,7 @@ the whitelist and has cardinality at most its length, even for invalid raw
 entries. Only the post-certificate realization uses classical choice; the
 checker path remains pure Nat/List/Bool and packed point evaluation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyTwoPackedPrefixCertificate
@@ -119,7 +120,7 @@ theorem acceptedElements_card_le_length (i : Fin 22) (whitelist : List RawTail) 
     (acceptedElements i whitelist).card ≤ whitelist.length := by
   classical
   change (whitelist.map (fun q => decode (code i (realize q)))).toFinset.card ≤ whitelist.length
-  simpa only [List.length_map] using
+  simpa only [List.length_map] using!
     (List.toFinset_card_le (whitelist.map (fun q => decode (code i (realize q)))))
 
 theorem map_second_mem_acceptedElements (i : Fin 22) (failure : Selector) (whitelist : List RawTail)

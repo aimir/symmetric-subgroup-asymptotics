@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.NormalGeneratorQuotientSocles
+module
+
+public import SymmetricSubgroupAsymptotics.NormalGeneratorQuotientSocles
+
+@[expose] public section
 
 /-!
 # Normal generators across a kernel contained in every nontrivial normal
@@ -10,6 +14,7 @@ is required; the kernel is retained as the kernel of the displayed map.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

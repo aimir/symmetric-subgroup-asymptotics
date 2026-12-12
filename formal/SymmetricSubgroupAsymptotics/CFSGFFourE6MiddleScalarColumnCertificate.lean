@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleScalarPolynomialData
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleScalarPolynomialData
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! All68 arithmetic transitions for the same selected column0.
 Every transition is a finite parity-count identity. Actual source-word
 and diagonal conclusions are proved separately, not assumed here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleScalarColumnCertificate
 open CFSGFFourE6MiddleScalarPolynomialData

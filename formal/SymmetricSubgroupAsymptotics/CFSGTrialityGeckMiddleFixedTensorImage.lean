@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedLiftSpan
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleLayerCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedLiftSpan
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleLayerCoordinates
+
+@[expose] public section
 
 /-! The actual fixed tensor envelope embeds into the original matrix
 coefficient space, consists of genuinely fixed matrices, and spans the whole
@@ -7,6 +11,7 @@ cube coefficient space over the cubic extension. Fixedness uses the existing
 constructive fixed-word lifts, rather than an assumed lift of quotient fixed
 points. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryPlaneAlternatingKernelPartition
 to a global invariant line frame. The frame is built from actual block
 transporters and preserves the literal local linear maps. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneInvariantLineFrame
@@ -31,7 +34,7 @@ theorem exists_frame (C : Subgroup Frame)
     let s : C := (t j)⁻¹*g*t i
     have htj : (t j : Frame).right⁻¹ j=0 := by
       have he := congrArg (t j : Frame).right.symm (ht j)
-      simpa only [Equiv.symm_apply_apply] using he.symm
+      simpa only [Equiv.symm_apply_apply] using! he.symm
     have hs : (s : Frame).right 0=0 := by
       change ((((t j : Frame)⁻¹*(g : Frame))*(t i : Frame)).right) 0=0
       simp only [PermutationalWreathProduct.mul_right,PermutationalWreathProduct.inv_right,

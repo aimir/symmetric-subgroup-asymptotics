@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierFullMenu
-import SymmetricSubgroupAsymptotics.BinaryCarrierDisplayedPairs
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierFullMenu
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDisplayedPairs
+
+@[expose] public section
 
 /-! Head, second-mark and all ordered-pair energy bounds for the 43-label
 scalar menu. Each displayed label keeps its own physical mass four or
 eight; both additional star labels have mass eight and color five.
 No actual subgroup coverage, multiplicity, or weight is supplied here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierFullMenuEnergy

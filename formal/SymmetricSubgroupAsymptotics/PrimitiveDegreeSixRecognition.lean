@@ -6,6 +6,7 @@ import Mathlib.GroupTheory.Perm.Finite
 /-! Small subgroup recognition used by the primitive degree-six slice.
 All identifications are constructed from actual subgroup and coset actions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 open Equiv Subgroup MulAction

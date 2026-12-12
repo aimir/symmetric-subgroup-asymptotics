@@ -1,6 +1,11 @@
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotBase097
+module
+
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotBase097
+
+@[expose] public section
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 set_option linter.unusedVariables false
@@ -16,11 +21,11 @@ def chart14 : BinaryCoordinateSpace 8 5 where
     map_smul' _ _ := rfl }
   left_inverse := by decide +kernel
 
-private theorem positive14 : ∀ i j,
+theorem positive14 : ∀ i j,
     action (generators i) (chart14.inclusion (Pi.single j 1))∈chart14.space := by
   simp only [action_numeric]
   decide +kernel
-private theorem negative14 : ∀ i j,
+theorem negative14 : ∀ i j,
     action (generators i)⁻¹ (chart14.inclusion (Pi.single j 1))∈chart14.space := by
   simp only [action_inverse_numeric]
   decide +kernel

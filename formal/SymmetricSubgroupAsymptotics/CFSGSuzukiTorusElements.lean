@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.Suzuki
+module
+
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.Suzuki
+
+@[expose] public section
 
 /-! Canonical invertible lifts of the original Suzuki torus and Weyl
 arrays. These are actual members of the original generated model. -/

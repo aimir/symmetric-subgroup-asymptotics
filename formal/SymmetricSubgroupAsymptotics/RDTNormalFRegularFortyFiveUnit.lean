@@ -9,6 +9,9 @@ axes use the existing joint linear envelope; large axes leave a quotient
 of order at most64. No splitting or saturated derived-axis equality is
 assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 variable {X : Type} [Finite X] {U : Subgroup (Equiv.Perm X)}
@@ -38,7 +41,7 @@ theorem regular45_rank_five_unit_normalF_packet
   let e : H ≃* F.top.range := (MulEquiv.subgroupCongr hH).symm
   have hpow (g : F.top.range) : g^2=1 := by
     apply e.symm.injective
-    simpa only [map_pow,map_one] using
+    simpa only [map_pow,map_one] using!
       BinaryEightTopAbelianizationCards.regular_pow_two (e.symm g)
   letI : IsMulCommutative F.top.range :=
     ⟨⟨fun a b => (Commute.of_orderOf_dvd_two
@@ -70,7 +73,7 @@ theorem regular45_rank_five_unit_normalF_packet
     obtain ⟨x,rfl⟩ := QuotientGroup.mk'_surjective N a
     obtain ⟨y,rfl⟩ := QuotientGroup.mk'_surjective N b
     have hh := congrArg q (hcomm ((QuotientGroup.mk' L) x) ((QuotientGroup.mk' L) y))
-    simpa only [map_mul] using hh
+    simpa only [map_mul] using! hh
   by_cases hsmall : Module.finrank (ZMod 2) A.toSubmodule ≤ 3
   · have hAle := small_axis_le_R45 A hsmall
     have hchart : chart45.space = F.kernelSpace := kernel45_space.trans hK.symm
@@ -85,7 +88,7 @@ theorem regular45_rank_five_unit_normalF_packet
       (quotient_center_card_le_derived_intersection N).trans (heq.symm.trans_le hc)
     exact normalF_unit_top_packet_of_card_bounds 5 3
       ((SmallDerivedNormalFBounds.quotient_derived_card_le N).trans hd)
-      (by simpa using hz) (by decide) (by decide)
+      (by simpa using! hz) (by decide) (by decide)
   · have hdim : 4 ≤ Module.finrank (ZMod 2) A.toSubmodule := by omega
     have ha : 16 ≤ Nat.card L := by
       rw [←hAc, Module.natCard_eq_pow_finrank (K := ZMod 2),Nat.card_zmod]
@@ -103,6 +106,6 @@ theorem regular45_rank_five_unit_normalF_packet
       exact quotient_derived_card_le_of_subgroup N L inf_le_left inf_le_right 2
         (by nlinarith)
     exact normalF_unit_top_packet_of_card_bounds 1 4
-      (by simpa using hdq) (by simpa using hz) (by decide) (by decide)
+      (by simpa using! hdq) (by simpa using! hz) (by decide) (by decide)
 
 end SymmetricSubgroupAsymptotics.BinaryPairFrame

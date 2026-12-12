@@ -6,6 +6,8 @@ subgroup. The actual odd kernel is retained, so the subgroup is nonbinary.
 Its uniform bound then enlarges to the original acting group. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -62,7 +64,7 @@ theorem restricted_nonbinary (hC : ¬ IsPGroup 2 C) : ¬ IsPGroup 2 (restricted 
   have he : inclusion w=((o : C) : Large) := by
     apply PermutationalWreathProduct.ext
     · rfl
-    · simpa only [map_one] using (top_one C o).symm
+    · simpa only [map_one] using! (top_one C o).symm
   let z : restricted C := ⟨w,by change inclusion w∈C; rw [he]; exact (o : C).property⟩
   have hz : z^3=1 := by
     apply Subtype.ext
@@ -77,11 +79,11 @@ theorem restricted_nonbinary (hC : ¬ IsPGroup 2 C) : ¬ IsPGroup 2 (restricted 
     apply Subtype.ext
     have hv := congrArg (fun x : restricted C => inclusion (x : Small)) h
     change inclusion w=inclusion 1 at hv
-    simpa only [he,map_one] using hv
+    simpa only [he,map_one] using! hv
   intro hp
   apply hn
   apply (hp.powEquiv (by decide : Nat.Coprime 2 3)).injective
-  simpa only [IsPGroup.powEquiv_apply,one_pow] using hz
+  simpa only [IsPGroup.powEquiv_apply,one_pow] using! hz
 
 /-- Uniform bound for the full original D8-image action, including all
 proper correlated odd and binary translation submodules. -/

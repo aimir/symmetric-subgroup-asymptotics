@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedRankOneGeometry
-import SymmetricSubgroupAsymptotics.CFSGRankOneTwoCellCardinality
-import Mathlib.GroupTheory.Sylow
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedRankOneGeometry
+public import SymmetricSubgroupAsymptotics.CFSGRankOneTwoCellCardinality
+public import Mathlib.GroupTheory.Sylow
+
+@[expose] public section
 
 /-! The exact order and actual Sylow subgroup of the original Ree fixed
 group, derived from the two-cell bijection. The exceptional order formula
 is an output, and the full original derived/central quotient remains a
 separate transport step. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedCardinalitySylow
@@ -33,7 +38,7 @@ theorem fixed_group_card (m : ℕ) :
       · exact Or.inl hg
       · exact Or.inr ⟨⟨b,hb⟩,⟨u,hu⟩,he⟩)
   rw [borelGroup_card,fixedPositiveGroup_card] at hc
-  simpa only [Nat.add_comm] using hc
+  simpa only [Nat.add_comm] using! hc
 
 theorem fixed_positive_index (m : ℕ) :
     (fixedPositiveGroup m).index=(3^(2*m+1)-1)*((3^(2*m+1))^3+1) := by
@@ -42,7 +47,7 @@ theorem fixed_positive_index (m : ℕ) :
   calc
     (3^(2*m+1))^3*(fixedPositiveGroup m).index=
         Nat.card (originalModelFixed m) := by
-      simpa only [fixedPositiveGroup_card] using (fixedPositiveGroup m).card_mul_index
+      simpa only [fixedPositiveGroup_card] using! (fixedPositiveGroup m).card_mul_index
     _=(3^(2*m+1))^3*((3^(2*m+1)-1)*((3^(2*m+1))^3+1)) := by
       rw [fixed_group_card,Nat.mul_assoc]
 
@@ -69,8 +74,8 @@ theorem fixedPositiveSylow_coe (m : ℕ) :
     (fixedPositiveSylow m:Subgroup (originalModelFixed m))=fixedPositiveGroup m := rfl
 
 theorem fixedPositiveSylow_normalizer_soluble (m : ℕ) :
-    IsSolvable (Subgroup.normalizer (fixedPositiveSylow m:Set (originalModelFixed m))) := by
-  change IsSolvable (Subgroup.normalizer (fixedPositiveGroup m:Set (originalModelFixed m)))
+    Group.IsSolvable (Subgroup.normalizer (fixedPositiveSylow m:Set (originalModelFixed m))) := by
+  change Group.IsSolvable (Subgroup.normalizer (fixedPositiveGroup m:Set (originalModelFixed m)))
   exact fixed_positive_normalizer_soluble m
 
 end SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedCardinalitySylow

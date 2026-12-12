@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.PrimeCharacterSubgroupCapacity
-import SymmetricSubgroupAsymptotics.PrimeSubdirectNormalRank
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.Data.Nat.Log
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeCharacterSubgroupCapacity
+public import SymmetricSubgroupAsymptotics.PrimeSubdirectNormalRank
+public import Mathlib.GroupTheory.Abelianization.Defs
+public import Mathlib.Data.Nat.Log
+
+@[expose] public section
 
 /-! The retained rank increment and derived-normal head increment share
 the actual first-axis order budget. Characters extending to the original
 subdirect group annihilate every original derived normal. This retains the
 extendibility cut and gives the coupled transition for nonabelian cores. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -44,6 +49,7 @@ theorem subdirectRetainedPrimeMap_vanishes
   change χ (Additive.ofMul (⟨((l : A),1),ha⟩ : K)) = 0 at hz
   exact hz
 
+set_option backward.isDefEq.respectTransparency true in
 /-- The complete axis character rank is safe as an upper bound here:
 the retained characters consume the complementary part of the same order. -/
 theorem subdirectRetained_firstAxis_pow_le (M : Subgroup K)
@@ -53,10 +59,20 @@ theorem subdirectRetained_firstAxis_pow_le (M : Subgroup K)
       Module.finrank (ZMod p) (PrimeCharacters p (SubdirectNormalHead.firstAxis K M))) ≤
         Nat.card K.goursatFst := by
   letI := Subgroup.normal_goursatFst hA
-  exact retainedCharacters_subgroup_rank_bound p (subdirectRetainedPrimeMap p K hA)
-    (subdirectRetainedPrimeMap_injective p K hA)
-    (Subgroup.inclusion (SubdirectNormalHead.firstAxis_le K M))
-    (Subgroup.inclusion_injective _) (subdirectRetainedPrimeMap_vanishes p K hA M hM)
+  letI : AddCommGroup (primeRelativeCharacters p K.goursatFst) := Submodule.addCommGroup _
+  letI : AddCommGroup (subdirectRetainedCharacters p K hA) := Submodule.addCommGroup _
+  let χ : subdirectRetainedCharacters p K hA →ₗ[ZMod p] PrimeCharacters p K.goursatFst :=
+    subdirectRetainedPrimeMap p K hA
+  let φ : SubdirectNormalHead.firstAxis K M →* K.goursatFst :=
+    Subgroup.inclusion (SubdirectNormalHead.firstAxis_le K M)
+  have hχ : Function.Injective χ := subdirectRetainedPrimeMap_injective p K hA
+  have hφ : Function.Injective φ := Subgroup.inclusion_injective _
+  have hz : ∀ v l, χ v (Additive.ofMul (φ l)) = 0 :=
+    subdirectRetainedPrimeMap_vanishes p K hA M hM
+  have hb := retainedCharacters_subgroup_rank_bound p (G := K.goursatFst)
+    (V := subdirectRetainedCharacters p K hA) (L := SubdirectNormalHead.firstAxis K M)
+    χ hχ φ hφ hz
+  with_reducible exact hb
 
 /-- The same coupled inequality for the whole-first-factor relative head. -/
 theorem subdirectRetained_firstAxis_relative_pow_le (M : Subgroup K) [M.Normal]

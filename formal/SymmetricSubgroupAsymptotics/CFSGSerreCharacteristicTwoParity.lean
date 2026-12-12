@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreCharacteristicTwoRoots
-import SymmetricSubgroupAsymptotics.CFSGSerreModelRootGeneration
-import SymmetricSubgroupAsymptotics.CFSGInvolutionOrder
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreCharacteristicTwoRoots
+public import SymmetricSubgroupAsymptotics.CFSGSerreModelRootGeneration
+public import SymmetricSubgroupAsymptotics.CFSGInvolutionOrder
+
+@[expose] public section
 
 /-! Every nontrivial quotient of an original characteristic-two Serre
 model has even cardinality. The argument uses an actual surviving root
 involution, not a model identification or a finite simple-group order. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSerreCharacteristicTwoParity

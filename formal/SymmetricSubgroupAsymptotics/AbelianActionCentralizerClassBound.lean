@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CentralizerClassBound
 removes the additive translation cost in the fixed-space class bound.
 Both capacities refer to the actual complement and translation group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.AbelianActionCentralizerClassBound
@@ -21,7 +22,7 @@ theorem centralizer_card_le_of_injective {A G : Type*} [Group A] [Group G]
     (fun b : {b : A // Commute a b} =>
       (⟨f b.val,by
         have he := congrArg f b.property
-        simpa only [map_mul] using he⟩ : {h : G // Commute (f a) h}))
+        simpa only [map_mul] using! he⟩ : {h : G // Commute (f a) h}))
   intro x y hxy
   exact Subtype.ext (hf (congrArg Subtype.val hxy))
 

@@ -1,18 +1,23 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Convert
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Convert
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Integer-power certificates for logarithmic square-root ceilings.
 The scale D is arbitrary: no exponent depending quadratically on the
 claimed ceiling is needed. These are universal arithmetic implications,
 not supplied estimates for groups, actions or published inputs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
 
@@ -23,7 +28,7 @@ theorem log_lower (n D b : ℕ) (hn : 0 < n) (hD : 0 < D) (hpow : 2^b ≤ n^D) :
     (by positivity : (0 : ℝ) < (2 : ℝ)^b) hpowR
   simp only [Real.logb_pow,Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),mul_one] at hh
   apply (div_le_iff₀ (by exact_mod_cast hD : (0 : ℝ) < D)).mpr
-  simpa only [mul_comm] using hh
+  simpa only [mul_comm] using! hh
 
 theorem log_upper (n D u : ℕ) (hn : 0 < n) (hD : 0 < D) (hpow : n^D ≤ 2^u) :
     Real.logb 2 (n : ℝ) ≤ (u : ℝ)/(D : ℝ) := by
@@ -32,7 +37,7 @@ theorem log_upper (n D u : ℕ) (hn : 0 < n) (hD : 0 < D) (hpow : n^D ≤ 2^u) :
   have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2) (pow_pos hnR D) hpowR
   simp only [Real.logb_pow,Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),mul_one] at hh
   apply (le_div_iff₀ (by exact_mod_cast hD : (0 : ℝ) < D)).mpr
-  simpa only [mul_comm] using hh
+  simpa only [mul_comm] using! hh
 
 theorem ceil_le_of_square (n D b H : ℕ) (hn : 0 < n) (hD : 0 < D) (hb : 0 < b)
     (hpow : 2^b ≤ n^D) (hsquare : D*n^2 ≤ b*H^2) :
@@ -50,11 +55,11 @@ theorem ceil_le_of_square (n D b H : ℕ) (hn : 0 < n) (hD : 0 < D) (hb : 0 < b)
     convert hh using 1 <;> ring
   have hsecond := mul_le_mul_of_nonneg_right hlo (sq_nonneg (H : ℝ))
   have hroot : (n : ℝ)^2 ≤ (H : ℝ)^2*Real.logb 2 (n : ℝ) := by
-    simpa only [mul_comm] using hfirst.trans hsecond
+    simpa only [mul_comm] using! hfirst.trans hsecond
   apply Nat.ceil_le.mpr
   apply (div_le_iff₀ hS).mpr
   apply (sq_le_sq₀ hnR.le (mul_nonneg (Nat.cast_nonneg H) hS.le)).mp
-  simpa only [mul_pow,Real.sq_sqrt hL.le] using hroot
+  simpa only [mul_pow,Real.sq_sqrt hL.le] using! hroot
 
 theorem le_ceil_of_square (n D u K : ℕ) (hn : 2 ≤ n) (hD : 0 < D) (hK : 1 ≤ K)
     (hpow : n^D ≤ 2^u) (hsquare : (K-1)^2*u < D*n^2) :
@@ -76,8 +81,8 @@ theorem le_ceil_of_square (n D u K : ℕ) (hn : 2 ≤ n) (hD : 0 < D) (hK : 1 �
   have hlt : ((K-1 : ℕ) : ℝ) < (n : ℝ)/Real.sqrt (Real.logb 2 (n : ℝ)) := by
     apply (lt_div_iff₀ hS).mpr
     apply (sq_lt_sq₀ (mul_nonneg (Nat.cast_nonneg _) hS.le) hnR.le).mp
-    simpa only [mul_pow,Real.sq_sqrt hL.le] using hroot
+    simpa only [mul_pow,Real.sq_sqrt hL.le] using! hroot
   have hh := Nat.add_one_le_ceil_iff.mpr hlt
-  simpa only [Nat.sub_add_cancel hK] using hh
+  simpa only [Nat.sub_add_cancel hK] using! hh
 
 end SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate

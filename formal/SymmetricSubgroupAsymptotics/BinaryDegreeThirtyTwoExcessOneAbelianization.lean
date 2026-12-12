@@ -7,6 +7,9 @@ abelianization, and every actual rank-preserving normal quotient kills
 only original derived elements. Both statements derive their hypotheses
 from the checked proper-normal saving, without a degree32 census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
@@ -41,6 +44,6 @@ theorem binary_degree_thirty_two_rank_nine_denominator_le_commutator
   have hk := pGroup_kernel_le_commutator_of_rank_preserving_abelianization_exponent
     2 hU (QuotientGroup.mk' N) (QuotientGroup.mk'_surjective N)
     (binary_degree_thirty_two_rank_nine_abelianization_exponent U hU hdegree hrank) hquot
-  simpa only [QuotientGroup.ker_mk'] using hk
+  simpa only [QuotientGroup.ker_mk'] using! hk
 
 end SymmetricSubgroupAsymptotics

@@ -1,8 +1,13 @@
-import Mathlib.Data.Nat.Prime.Factorial
+module
+
+public import Mathlib.Data.Nat.Prime.Factorial
+
+@[expose] public section
 
 /-! A prime occurs only once in the factorials of its own degree and
 the next degree. No finite group order or catalogue input is involved. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.PrimeDegreeFactorialMultiplicity
 

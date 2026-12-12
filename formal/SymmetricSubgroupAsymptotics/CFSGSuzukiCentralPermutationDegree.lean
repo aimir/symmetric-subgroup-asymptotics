@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
-import SymmetricSubgroupAsymptotics.CFSGSuzukiOriginalTorusAction
-import SymmetricSubgroupAsymptotics.CFSGSuzukiLeastIndexOrder
-import Mathlib.Data.Finite.Card
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiOriginalTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiLeastIndexOrder
+public import Mathlib.SetTheory.Cardinal.NatCard
+
+@[expose] public section
 
 /-! The literal central root subgroup has order q and all its nonidentity
 members are conjugate by original torus matrices. Burnside's fixed-point
 formula therefore forces every faithful Suzuki permutation action to
 have degree at least q. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGSuzukiCentralPermutationDegree
@@ -44,7 +49,7 @@ theorem centralModelHom_conjugate (m : ℕ) (c : (Field m)ˣ) (b : Field m) :
       centralModelHom m (Multiplicative.ofAdd (((c : Field m)*theta m (c : Field m))⁻¹*b)) := by
   apply Subtype.ext
   change torusElement m c*unipotentElement m 0 b*(torusElement m c)⁻¹=_
-  simpa only [mul_zero] using original_torus_conjugation m c 0 b
+  simpa only [mul_zero] using! original_torus_conjugation m c 0 b
 
 theorem nonidentity_central_conjugate (m : ℕ)
     (a b : centralModelSubgroup m) (ha : a≠1) (hb : b≠1) :

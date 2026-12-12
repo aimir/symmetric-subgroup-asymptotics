@@ -6,6 +6,9 @@ as a low-degree source argument. Every other input remains explicit.
 In particular the four-pair row correspondence is retained as its actual
 certificate-valued interface; its construction is not asserted here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace Non2UnipotentPrefixFiniteMenu

@@ -8,6 +8,7 @@ normally cyclic. Outside translations the actual quotient kernel cover
 transfers the four-dimensional ternary quotient bound. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

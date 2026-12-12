@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleParabolicCardinality
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPerfectProjection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleParabolicCardinality
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPerfectProjection
+
+@[expose] public section
 
 /-! The proved proper middle parabolic descends to the SAME pinned
 original Ree model when m>0. Its source contains the full quotient
@@ -7,6 +11,7 @@ kernel, proved central via the actual derived/full-centre definition.
 The centre lies in the actual Borel by ambient regular-normalizer
 reflection; no trivial-centre assertion is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMiddleParabolic

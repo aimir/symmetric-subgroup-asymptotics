@@ -6,6 +6,7 @@ inject into the actual partitions of each label multiplicity. This
 retains correlations between all repeated labels and supplies a finite
 code without a canonical choice of block decomposition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -68,7 +69,7 @@ theorem partition_family_card_le (F : Multiset α) :
         _ = F.card := Multiset.toFinset_sum_count_eq F
     have hp (a : F.toFinset) : 0 < F.count a.val :=
       Multiset.count_pos.mpr (Multiset.mem_toFinset.mp a.property)
-    simpa only [hs] using
+    simpa only [hs] using!
       PartitionFamilyCompositionBound.partition_family_card_le (fun a : F.toFinset =>
         F.count a.val) hp
 

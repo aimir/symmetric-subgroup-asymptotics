@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.FiniteSubgroupAdjunctionWords
 Both actual generator inclusions are checked in the original permutation
 group. No order or producer acceptance is used as a theorem premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Sylow128AdjunctionRoot6

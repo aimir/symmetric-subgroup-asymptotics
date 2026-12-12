@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
 with its coordinate pairing. This is an algebraic transport identity;
 existence of the basis and all cardinal bounds remain separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -17,11 +18,11 @@ variable {K I : Type*} [Field K] [Fintype I]
 
 private theorem pair_smul_left (a : K) (x y : I → K) :
     hermitianPair sigma H (a • x) y=sigma a*hermitianPair sigma H x y := by
-  simpa only [one_smul,mul_one] using hermitianPair_smul sigma H a 1 x y
+  simpa only [one_smul,mul_one] using! hermitianPair_smul sigma H a 1 x y
 
 private theorem pair_smul_right (a : K) (x y : I → K) :
     hermitianPair sigma H x (a • y)=a*hermitianPair sigma H x y := by
-  simpa only [one_smul,map_one,one_mul] using hermitianPair_smul sigma H 1 a x y
+  simpa only [one_smul,map_one,one_mul] using! hermitianPair_smul sigma H 1 a x y
 
 private theorem pair_sum_left {J : Type*} (s : Finset J) (f : J → I → K) (y : I → K) :
     hermitianPair sigma H (∑ j ∈ s, f j) y=∑ j ∈ s, hermitianPair sigma H (f j) y := by

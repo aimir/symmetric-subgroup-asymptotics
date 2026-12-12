@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylHeightBlocks
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixTriangularUnits
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPositivePGroup
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticWeylWord
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylHeightBlocks
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixTriangularUnits
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPositivePGroup
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticWeylWord
+
+@[expose] public section
 
 /-! Every nonnegative simple-root grading gives a weak flag preserved
 by the actual positive group. A word in zero-degree simple reflections
 preserves every grading block. Both claims hold over arbitrary fields. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNonnegativeHeightFlag

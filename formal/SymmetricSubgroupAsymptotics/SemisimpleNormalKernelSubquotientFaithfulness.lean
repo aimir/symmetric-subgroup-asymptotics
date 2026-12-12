@@ -8,6 +8,8 @@ vectors in the original envelope. This lemma contains no wreath or
 capacity conclusion among its assumptions. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped MonoidAlgebra
 namespace SymmetricSubgroupAsymptotics

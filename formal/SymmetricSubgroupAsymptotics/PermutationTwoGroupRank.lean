@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.TransitiveBinaryPairFrame
-import SymmetricSubgroupAsymptotics.BinaryPairKernelHead
-import SymmetricSubgroupAsymptotics.PermutationCharacterRankSplit
+module
+
+public import SymmetricSubgroupAsymptotics.TransitiveBinaryPairFrame
+public import SymmetricSubgroupAsymptotics.BinaryPairKernelHead
+public import SymmetricSubgroupAsymptotics.PermutationCharacterRankSplit
+
+@[expose] public section
 
 /-! The binary prime-character rank of every faithful finite 2-group
 permutation action is at most half its degree. Strong degree induction uses
@@ -8,6 +12,7 @@ the original restriction image and complementary kernel in the intransitive
 case, and the original correlated pair kernel in the transitive case.
 No published permutation-generator bound or finite catalogue is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

@@ -1,9 +1,14 @@
-import Mathlib.Algebra.Group.Subgroup.Map
-import Mathlib.GroupTheory.Perm.Basic
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Map
+public import Mathlib.GroupTheory.Perm.Basic
+
+@[expose] public section
 
 /-! An injectively labelled subgroup family stable under actual group
 automorphisms carries their literal permutation representation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyPermutation

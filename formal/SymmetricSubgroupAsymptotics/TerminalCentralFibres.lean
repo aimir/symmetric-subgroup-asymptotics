@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.AllLifts
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+module
+
+public import SymmetricSubgroupAsymptotics.AllLifts
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+
+@[expose] public section
 
 /-!
 # Retained scalar splitting obstruction of an actual central extension
@@ -10,6 +14,7 @@ below identifies it with scalar coboundaries of this very extension.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

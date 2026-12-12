@@ -31,7 +31,7 @@ theorem card_family_le (a : ℕ) (ha : Nat.card (R ⧸ N)≤2^a) {q : ℕ}
   classical
   have hq : MarkedC4.genRank Q≤q := by
     have hh : Subgroup.closure ((Finset.univ.image fQ : Finset Q) : Set Q)=⊤ := by
-      simpa only [Finset.coe_image,Finset.coe_univ,Set.image_univ] using hfQ
+      simpa only [Finset.coe_image,Finset.coe_univ,Set.image_univ] using! hfQ
     have hc : (Finset.univ.image fQ).card≤q := by
       calc
         _≤(Finset.univ : Finset (Fin q)).card := Finset.card_image_le

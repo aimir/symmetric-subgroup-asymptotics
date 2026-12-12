@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryActualNormalizerCoordinates
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryPositiveLeviNativeCovariance
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryLeviWeylNativeCovariance
-import SymmetricSubgroupAsymptotics.CFSGConjugationGraphNormalLift
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryShortGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryActualNormalizerCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryPositiveLeviNativeCovariance
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryLeviWeylNativeCovariance
+public import SymmetricSubgroupAsymptotics.CFSGConjugationGraphNormalLift
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryShortGeneration
+
+@[expose] public section
 
 /-! The actual F4 conjugation graph contains the required native
 isotropic transvections. Its first image is kept literal; only displayed
 positive roots and short Weyl words are lifted, and no full symplectic
 image or complement is assumed. The second projection is faithful. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourBinaryLeviConjugationGraph
@@ -25,7 +30,7 @@ private theorem range_element_lift {A B : Type} [Group A] [Group B]
     (f : A →* B) (b : f.range) : ∃ a : A, f a = b.val := b.property
 
 private abbrev UnitsK := (Matrix Index Index K)ˣ
-private abbrev Native := CFSGSymplecticSerreMatrices.elementaryRootGroup K 3
+abbrev Native := CFSGSymplecticSerreMatrices.elementaryRootGroup K 3
 
 abbrev Graph := intertwiningPairs (nativeCentralAction K hK) (centralHom K)
 
@@ -39,9 +44,9 @@ theorem second_injective : Function.Injective (second K hK) :=
   CFSGConjugationGraphNormalLift.second_injective (nativeCentralAction K hK) (centralHom K)
     (nativeCentralAction_injective K hK) (centralHom_injective K)
 
-private def positiveUnit (i : Fin 3) (a : K) : Normalizer K :=
+def positiveUnit (i : Fin 3) (a : K) : Normalizer K :=
   ⟨canonicalElementaryRoot realizationData K false i.castSucc a,positive_mem_normalizer K i a⟩
-private def weylUnit (n : Fin 2) : Normalizer K :=
+def weylUnit (n : Fin 2) : Normalizer K :=
   ⟨foldedWeyl K n.castSucc,weyl_mem_normalizer K n.castSucc⟩
 
 def positiveLift (i : Fin 3) (a : K) : Graph K hK :=

@@ -1,4 +1,8 @@
-import Mathlib.GroupTheory.Commutator.Basic
+module
+
+public import Mathlib.GroupTheory.Commutator.Basic
+
+@[expose] public section
 
 /-! The image of a literal derived subgroup contains image commutators
 and is stable under conjugation by elements of the original image. -/

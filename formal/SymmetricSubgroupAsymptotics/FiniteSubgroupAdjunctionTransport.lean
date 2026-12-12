@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.FiniteSubgroupAdjunctionCoverage
-import Mathlib.Algebra.Group.Subgroup.Ker
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteSubgroupAdjunctionCoverage
+public import Mathlib.Algebra.Group.Subgroup.Ker
+
+@[expose] public section
 
 /-! Transport of actual subgroup conjugacy coverage through a specified
 group equivalence. The image of each listed subgroup is retained. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 

@@ -13,6 +13,8 @@ original kernels are the twelve-space and augmentation; their exceptional
 small denominators use the actual interval normal-F construction. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -113,7 +115,7 @@ theorem regular45_rank_nine_derived_normalF_packet
       exact F.large_kernel_normal_image_card_le N hN 2 (2^12) (2^11)
         (N.one_lt_card_iff_ne_bot.mpr hbot) (hcardOfDim 12 hKdim.le) (by norm_num)
   · have himage : Nat.card (F.top.ker.map (QuotientGroup.mk' N))≤2^8 := by
-      simpa using F.moving_normal_kernel_image_card_le_half hU (0 : Fin 16) N hN
+      simpa using! F.moving_normal_kernel_image_card_le_half hU (0 : Fin 16) N hN
     exact F.rank_nine_rank_additive_joint_normalF_packet hU hrank hadd 3 8 8 hbound
       hquotjoint (by omega) N hND himage hnonab
 

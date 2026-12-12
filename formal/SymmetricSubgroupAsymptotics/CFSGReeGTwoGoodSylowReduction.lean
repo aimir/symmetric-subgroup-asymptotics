@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CFSGTwistedE6GoodSylowReduction
 /-! The actual original ReeG2 branch leaves the good-Sylow residual.
 Its independent simple-index/outer-order obligations are not removed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

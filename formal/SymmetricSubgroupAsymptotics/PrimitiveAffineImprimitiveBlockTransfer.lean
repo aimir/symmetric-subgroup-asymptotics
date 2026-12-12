@@ -1,10 +1,14 @@
-import SymmetricSubgroupAsymptotics.ActualBlockWreathEmbedding
-import SymmetricSubgroupAsymptotics.MinimalNormalCompositionCharts
-import SymmetricSubgroupAsymptotics.PermutationalWreathQuotient
-import SymmetricSubgroupAsymptotics.PrimitiveAffineSolubleSource
-import SymmetricSubgroupAsymptotics.RefinedElementaryLayerEnvelope
-import SymmetricSubgroupAsymptotics.Non2PreE7CompleteSourceRankTailBridge
-import Mathlib.Algebra.Module.ZMod
+module
+
+public import SymmetricSubgroupAsymptotics.ActualBlockWreathEmbedding
+public import SymmetricSubgroupAsymptotics.MinimalNormalCompositionCharts
+public import SymmetricSubgroupAsymptotics.PermutationalWreathQuotient
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineSolubleSource
+public import SymmetricSubgroupAsymptotics.RefinedElementaryLayerEnvelope
+public import SymmetricSubgroupAsymptotics.Non2PreE7CompleteSourceRankTailBridge
+public import Mathlib.Algebra.Module.ZMod
+
+@[expose] public section
 
 /-!
 # The actual affine layer in an imprimitive block system
@@ -29,6 +33,7 @@ and no non-`2` hypothesis on the component occurs in the construction.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
@@ -90,7 +95,7 @@ theorem localMap_surjective : Function.Surjective (localMap block P) := by
   obtain ⟨h, hh⟩ := q.2
   obtain ⟨g, hg⟩ := P.complementProjection_surjective (origin block) h
   refine ⟨g, Subtype.ext ?_⟩
-  simpa [localMap, hh] using congrArg (complementAction block P) hg
+  simpa [localMap, hh] using! congrArg (complementAction block P) hg
 
 /-- The local compression kernel is exactly the regular translation group.
 This is the point at which faithfulness on nonidentity translations prevents
@@ -105,7 +110,7 @@ theorem localMap_ker :
         (P.complementProjection (origin block) g) = 1 := by
       exact congrArg Subtype.val (MonoidHom.mem_ker.mp hg)
     have hc : P.complementProjection (origin block) g = 1 :=
-      complementAction_injective block P (by simpa using hact)
+      complementAction_injective block P (by simpa using! hact)
     exact MonoidHom.mem_ker.mpr hc
   · intro g hg
     apply MonoidHom.mem_ker.mpr
@@ -283,7 +288,7 @@ blocks.  This is the literal fibre formula for the selected block map. -/
 theorem width_eq :
     w = Nat.card block.Fibre * Nat.card block.Points := by
   have h := block.degree_product
-  simpa using h.symm
+  simpa using! h.symm
 
 /-- The complement action deletes exactly one point in every block.  Thus
 the degree saved by the quotient comparator is the number of blocks, even in

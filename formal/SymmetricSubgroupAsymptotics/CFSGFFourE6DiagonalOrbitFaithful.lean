@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckDiagonalPositiveFaithful
-import SymmetricSubgroupAsymptotics.CFSGE6GeckSignedSimpleParameters
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeRootGenerated
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedA2
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckDiagonalPositiveFaithful
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckSignedSimpleParameters
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeRootGenerated
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedA2
+
+@[expose] public section
 
 /-! The four literal folded positive parameter actions faithfully
 determine a diagram-fixed E6 diagonal-normalizer element in characteristic
 two. Paired scalars agree by actual diagram covariance, and actual paired
 parameter injectivity separates them. No ordinary F4 simplicity occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -31,7 +36,7 @@ private theorem paired_positive_fixed (K : Type) [Field K]
   have hp (t : K) : d*canonicalRoot rawData K false (pairedPartner j) t*d⁻¹=
       canonicalRoot rawData K false (pairedPartner j) ((c:K)*t) := by
     have h := congrArg (unitTwist K (RingEquiv.refl K)) (hc t)
-    simpa only [map_mul,map_inv,hfix,unitTwist_root,RingEquiv.refl_apply] using h
+    simpa only [map_mul,map_inv,hfix,unitTwist_root,RingEquiv.refl_apply] using! h
   have hpair (t : K) :
       d*rawPairedHom K (RingEquiv.refl K) false j (Multiplicative.ofAdd t)*d⁻¹=
         rawPairedHom K (RingEquiv.refl K) false j (Multiplicative.ofAdd ((c:K)*t)) := by
@@ -49,10 +54,10 @@ private theorem paired_positive_fixed (K : Type) [Field K]
     · exact hfixed 1 t
   have he := rawPaired_injective K (RingEquiv.refl K) false j ((hpairfix 1).symm.trans (hpair 1))
   have hval := congrArg Multiplicative.toAdd he
-  have hc1 : c=1 := Units.ext (by simpa only [mul_one,Units.val_one] using hval.symm)
+  have hc1 : c=1 := Units.ext (by simpa only [mul_one,Units.val_one] using! hval.symm)
   subst c
-  exact ⟨fun t=>by simpa only [Units.val_one,one_mul] using hc t,
-    fun t=>by simpa only [Units.val_one,one_mul] using hp t⟩
+  exact ⟨fun t=>by simpa only [Units.val_one,one_mul] using! hc t,
+    fun t=>by simpa only [Units.val_one,one_mul] using! hp t⟩
 
 theorem fixes_ambient_positive_of_fixes_orbits (K : Type) [Field K]
     (d : (Matrix GeckIndex GeckIndex K)ˣ) (hD : d∈diagonalNormalizer K)

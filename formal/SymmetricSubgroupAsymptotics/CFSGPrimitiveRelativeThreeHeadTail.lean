@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.FaithfulFiniteActionImage
 raw actual socle structure and sufficient simple-index bounds. This does
 not assert or assume the stronger ordinary normal-generator theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -31,8 +34,8 @@ theorem c1_primitive_relative_tail_of_sufficient
     (hprim : MulAction.IsPreprimitive U (Fin w)) (N : Subgroup U) [N.Normal] :
     20*Module.finrank (ZMod 3) (primeRelativeCharacters 3 N) < 3*w := by
   letI : MulAction.IsPreprimitive U (Fin w) := hprim
-  simpa only [Nat.card_fin] using
+  simpa only [Nat.card_fin] using!
     c1_primitive_relative_tail_faithful_of_sufficient hindex
-      (A := U) (Ω := Fin w) (by simpa using hw) N
+      (A := U) (Ω := Fin w) (by simpa using! hw) N
 
 end SymmetricSubgroupAsymptotics

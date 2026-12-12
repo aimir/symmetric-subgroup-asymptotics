@@ -8,6 +8,7 @@ equalities. Data are from primary receipt 9bc0898f963e0d450331c2de3219ef8d910aa7
 not proof until this source passes the primary check. No resource cap is
 raised. Original input data are Kenta's Apache-2.0 M11 certificates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuElevenFourTransversalSeedImages
@@ -222,8 +223,8 @@ theorem accepts_map_of_fixed_y (f : MulAut M11) (hf : f y=y) : Accepts (f x) := 
   intro r
   have h := congrArg f (accepts_x r)
   have hm := relationValue_map f.toMonoidHom r x y
-  have he : relationValue r (f x) (f y)=1 := hm.symm.trans (by simpa only [map_one] using h)
-  simpa only [hf] using he
+  have he : relationValue r (f x) (f y)=1 := hm.symm.trans (by simpa only [map_one] using! h)
+  simpa only [hf] using! he
 
 theorem accepts_pointwise (c : Code) (h : Accepts (decode c)) (r : Fin 5) (p : Fin 11) :
     relationValue r (decodedPermutation c) ySeed p=p := by

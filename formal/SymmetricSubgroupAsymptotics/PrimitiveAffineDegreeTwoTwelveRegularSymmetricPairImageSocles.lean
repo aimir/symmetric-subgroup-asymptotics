@@ -8,6 +8,7 @@ image. Capacity two is exact for row135. The row69 and row107 conclusions
 are alternate capacities, separate from their historical capacity one. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

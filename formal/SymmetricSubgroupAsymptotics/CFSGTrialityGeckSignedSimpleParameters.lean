@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedOrbitRootGroups
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSimpleChartWeyl
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortOrbitCommutator
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeRootGenerated
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedOrbitRootGroups
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSimpleChartWeyl
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortOrbitCommutator
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeRootGenerated
+
+@[expose] public section
 
 /-! Literal additive parameter homomorphisms for all four signed simple
 relative root groups, with actual injectivity and genuine J membership.
@@ -27,9 +31,9 @@ private theorem negative_parameter_injective {K G : Type*} [AddGroup K] [Group G
   have hneg : x (-t)=x (-u) := by
     apply e.injective
     calc
-      e (x (-t))=y t := by simpa only [neg_neg] using he (-t)
+      e (x (-t))=y t := by simpa only [neg_neg] using! he (-t)
       _=y u := htu
-      _=e (x (-u)) := by simpa only [neg_neg] using (he (-u)).symm
+      _=e (x (-u)) := by simpa only [neg_neg] using! (he (-u)).symm
   exact neg_injective (hx hneg)
 
 theorem short_parameter_injective (q : CFSG.PrimePower) (neg : Bool) :

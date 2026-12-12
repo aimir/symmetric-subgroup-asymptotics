@@ -8,6 +8,7 @@ literal injective11-point representation pays the actual normalizer
 through the generic double-four-cycle theorem. No surjectivity or target
 model identification is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -37,14 +38,14 @@ theorem pinnedX_square : pinnedX^2=1 := by
   have h := PresentedGroup.one_of_mem
     (rels:={w|w∈relators}) (x:=(FreeGroup.of (0 : Fin 2))^2)
     (by change _∈relators; exact List.mem_cons_self)
-  simpa only [pinnedX,map_pow,PresentedGroup.of] using h
+  simpa only [pinnedX,map_pow,PresentedGroup.of] using! h
 
 theorem pinnedY_fourth : pinnedY^4=1 := by
   have h := PresentedGroup.one_of_mem
     (rels:={w|w∈relators}) (x:=(FreeGroup.of (1 : Fin 2))^4)
     (by change _∈relators
         exact List.mem_cons_of_mem _ List.mem_cons_self)
-  simpa only [pinnedY,map_pow,PresentedGroup.of] using h
+  simpa only [pinnedY,map_pow,PresentedGroup.of] using! h
 
 theorem pinnedY_order : orderOf pinnedY=4 := by
   letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
@@ -76,8 +77,8 @@ theorem pinnedX_zpowers_isPGroup : IsPGroup 2 (Subgroup.zpowers pinnedX) := by
     rw [Nat.card_zpowers]
     exact orderOf_dvd_of_pow_eq_one pinnedX_square
   rcases Nat.prime_two.eq_one_or_self_of_dvd _ hd with h|h
-  · exact IsPGroup.of_card (n:=0) (by simpa only [pow_zero] using h)
-  · exact IsPGroup.of_card (n:=1) (by simpa only [pow_one] using h)
+  · exact IsPGroup.of_card (n:=0) (by simpa only [pow_zero] using! h)
+  · exact IsPGroup.of_card (n:=1) (by simpa only [pow_one] using! h)
 
 theorem goodSylowPrime [Finite Model] [IsSimpleGroup Model] :
     CFSGReduction.GoodSylowPrime Model 2 := by

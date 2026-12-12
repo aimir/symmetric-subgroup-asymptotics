@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankAxisTransport
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankForkClear
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankPivots
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDAllRankQuadraticPreservation
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPrefixPerpendicular
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankAxisTransport
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankForkClear
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankPivots
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDAllRankQuadraticPreservation
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPrefixPerpendicular
+
+@[expose] public section
 
 /-! An actual relative word fixing the first positive pole clears a
 companion's final pair, uniformly in relative ranks at least three. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

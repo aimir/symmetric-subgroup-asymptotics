@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedBooleanParameters
-import Init.Data.BitVec.Lemmas
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedBooleanParameters
+public import Init.Data.BitVec.Lemmas
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! Exact low-bit coordinates for the covered ten-bit middle tail.
 The first two bits of the existing twelve-bit chart are zero. Encoding
 uses the core little-endian bitvector theorem rather than an exhaustive
 existence search over pairs of masks. No finite root condition is imposed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOrderedTailMaskCoordinates
 
@@ -18,12 +23,12 @@ def tailBits (c : Fin 1024) : Fin 12→Bool :=
 def tailPart (b : Fin 12→Bool) : Fin 10→Bool :=
   ![b 2,b 3,b 4,b 5,b 6,b 7,b 8,b 9,b 10,b 11]
 
-private def bitList (t : Fin 10→Bool) : List Bool :=
+def bitList (t : Fin 10→Bool) : List Bool :=
   [t 0,t 1,t 2,t 3,t 4,t 5,t 6,t 7,t 8,t 9]
 
-private theorem bitList_length (t : Fin 10→Bool) : (bitList t).length=10 := rfl
+theorem bitList_length (t : Fin 10→Bool) : (bitList t).length=10 := rfl
 
-private def encodedVector (t : Fin 10→Bool) : BitVec (bitList t).length :=
+def encodedVector (t : Fin 10→Bool) : BitVec (bitList t).length :=
   BitVec.ofBoolListLE (bitList t)
 
 def encodeBits (t : Fin 10→Bool) : Fin 1024 :=

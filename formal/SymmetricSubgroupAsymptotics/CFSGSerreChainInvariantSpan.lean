@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAIntervalRaising
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAIntervalRaising
+
+@[expose] public section
 
 /-! A linear invariant-span argument for chains. Mixed-sign action is
 proved inside the original Lie algebra from mixed generator brackets;

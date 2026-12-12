@@ -2,6 +2,7 @@ import SymmetricSubgroupAsymptotics.RelativeHeadAbelianSupplementCyclicCoverComp
 import SymmetricSubgroupAsymptotics.PrimeRelativeHeadChain
 import SymmetricSubgroupAsymptotics.RelativeAmbientTransport
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryKernelProperTopRelativeHeads
 local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
@@ -23,7 +24,7 @@ theorem relative_head_le_two (M : Subgroup G) [M.Normal] :
   by_cases hfull : I=⊤
   · have hsup : pi.ker ⊔ M=⊤ := by
       have h := congrArg (Subgroup.comap pi) hfull
-      simpa only [I,Subgroup.comap_map_eq,Subgroup.comap_top,sup_comm] using h
+      simpa only [I,Subgroup.comap_map_eq,Subgroup.comap_top,sup_comm] using! h
     exact relativeHead_le_two_of_abelianSupplement_cyclicCover_compatible 2 cover hcover pi.ker M hsup hK
   · let e := QuotientGroup.quotientKerEquivOfSurjective pi hpi
     have he : (normalChainQuotient pi.ker M).map e.toMonoidHom=I := by

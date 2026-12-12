@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckDerivedRootGeneration
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeOpposition
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedPositiveDerivedImage
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSourceWordAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckDerivedRootGeneration
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeOpposition
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedPositiveDerivedImage
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSourceWordAction
+
+@[expose] public section
 
 /-! J has exactly the SAME Derived ORIGINAL pinned E6 action range.
 The reverse containment uses whole fixed-U source coverage, an explicit
 original fixed opposition word, and normality of the source commutator. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

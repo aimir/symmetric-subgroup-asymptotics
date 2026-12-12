@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.TernaryOneExceptionalOrbitRank
-import SymmetricSubgroupAsymptotics.TernaryDegreeFourClosure
-import SymmetricSubgroupAsymptotics.TransitiveTernaryStability
-import SymmetricSubgroupAsymptotics.C3HighFiniteReduction
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryOneExceptionalOrbitRank
+public import SymmetricSubgroupAsymptotics.TernaryDegreeFourClosure
+public import SymmetricSubgroupAsymptotics.TransitiveTernaryStability
+public import SymmetricSubgroupAsymptotics.C3HighFiniteReduction
+
+@[expose] public section
 
 /-!
 # The one-regular-orbit degree-nine source budget
@@ -19,6 +23,7 @@ is inferred from a transitive action on nine unrelated labels.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

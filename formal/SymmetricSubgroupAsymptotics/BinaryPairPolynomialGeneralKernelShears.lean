@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryBooleanFourGeneralLeadingProducts
 /-! Actual polynomial kernel vectors act by pointwise multiplication,
 including all their original lower terms. No pure monomial is substituted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 

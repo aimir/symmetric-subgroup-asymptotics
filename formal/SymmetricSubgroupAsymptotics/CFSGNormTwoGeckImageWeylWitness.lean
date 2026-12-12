@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNoncentralMatrix
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckImageFourthCoefficient
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRootFixed
-import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearEvenOrder
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNoncentralMatrix
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckImageFourthCoefficient
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRootFixed
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearEvenOrder
+
+@[expose] public section
 
 /-! A noncentral fourth-root word in the SAME original Serre image group.
 The witness is tested on the image of the original E generator. -/

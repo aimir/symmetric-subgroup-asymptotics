@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryFoldedRadicalNormalizer
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryRadicalCentralLayers
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryFoldedRadicalNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryRadicalCentralLayers
+
+@[expose] public section
 
 /-! Actual normalizer coordinates for the binary radical inside the
 folded F4 source. The radical and central chart retain their faithful
 literal embeddings; the final projection is the already proved original
 F4 projection, rather than a newly recognized group model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourBinaryActualNormalizerCoordinates
@@ -32,7 +37,7 @@ theorem radicalHom_injective : Function.Injective (radicalHom K) := by
   intro r s h
   exact foldedHom_injective K (congrArg Subtype.val h)
 
-private def radicalIntoNormal : Radical K →* normalRadical K :=
+def radicalIntoNormal : Radical K →* normalRadical K :=
   (radicalHom K).codRestrict (normalRadical K) (fun r => ⟨r,rfl⟩)
 
 def normalRadicalEquiv : Radical K ≃* normalRadical K :=

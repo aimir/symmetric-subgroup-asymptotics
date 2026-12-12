@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
-import Mathlib.GroupTheory.GroupAction.Period
-import Mathlib.Data.Finite.Perm
-import Mathlib.Data.Nat.Prime.Factorial
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+public import Mathlib.GroupTheory.GroupAction.Period
+public import Mathlib.Data.Finite.Perm
+public import Mathlib.Data.Nat.Prime.Factorial
+
+@[expose] public section
 
 /-! A selected vector of prime period survives a literal quotient whose
 kernel lies in a subgroup of order prime to that prime. The resulting
 simple-group coset bound uses the actual quotient and action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimePeriodSimpleQuotientIndex
 

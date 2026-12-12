@@ -6,6 +6,7 @@ literal stable coordinate space. A displayed cyclic point cover controls
 that space directly, without enlarging its relative head to the whole
 kernel head. Two cubic orbits give the signed-S4 six-pair capacity two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TwelvePointRemainingStructural
 

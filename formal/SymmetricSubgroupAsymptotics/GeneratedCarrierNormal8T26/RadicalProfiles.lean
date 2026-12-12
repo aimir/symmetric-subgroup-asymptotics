@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.GeneratedCarrierNormal8T26.Registry
-import SymmetricSubgroupAsymptotics.GeneratedCarrierNormal8T26.Radicals
-import SymmetricSubgroupAsymptotics.RelativeAmbientTransport
+module
+
+public import SymmetricSubgroupAsymptotics.GeneratedCarrierNormal8T26.Registry
+public import SymmetricSubgroupAsymptotics.GeneratedCarrierNormal8T26.Radicals
+public import SymmetricSubgroupAsymptotics.RelativeAmbientTransport
+
+@[expose] public section
 
 /-! Actual 8T26 head, order, and second-radical-head bindings for every original normal.
 Generated only by export_lean_carrier_profiles_selected.py --stage radicals. All finite equations
 are kernel checked; no stored numerical carrier profile is a premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement

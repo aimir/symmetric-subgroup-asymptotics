@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineFourResidualSteps
-import SymmetricSubgroupAsymptotics.FourPointBlockFourLabelsOrdinaryGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineFourResidualSteps
+public import SymmetricSubgroupAsymptotics.FourPointBlockFourLabelsOrdinaryGenerators
+
+@[expose] public section
 
 /-! The actual four-point/four-block sharing proof removes (d,e)=(2,2)
 without strengthening the existing smaller-top hypothesis. The only
 remaining pure-binary-top pairs are (4,1),(4,2),(5,1). No assertion is
 made for those three pairs or for arbitrary non-binary top degrees. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineThreeResidualSteps
 open OriginalAffineBlockCharacteristicHead NaturalSquareRootQuotientCeiling
@@ -32,7 +37,7 @@ theorem two_dim_four_blocks (hp : P.p = 2)
   rw [hp,hd] at hf
   have hfour : Nat.card block.Fibre = 4 := hf
   have hlabels : Nat.card block.Points = 4 := by
-    simpa only [Fintype.card_eq_nat_card] using ht
+    simpa only [Fintype.card_eq_nat_card] using! ht
   have hsource := FourPointBlockFourLabelsOrdinaryGenerators.genRank_le_eight
     block.map block.map_equivariant block.base hfour hlabels
   have hn : n = 16 := by
@@ -67,12 +72,12 @@ theorem genRank_le_ceiling_outside_three (hp : P.p = 2) (e : ℕ) (he : 1 ≤ e)
     have hcases : d = 2 ∧ e = 2 := by
       have hb : (d = 2 ∧ e = 2) ∨ (d = 4 ∧ (e = 1 ∨ e = 2)) ∨
           (d = 5 ∧ e = 1) := by
-        simpa [OriginalBinaryAffineFourResidualSteps.unpaidFour,and_assoc,or_assoc] using hbad
+        simpa [OriginalBinaryAffineFourResidualSteps.unpaidFour,and_assoc,or_assoc] using! hbad
       have hp' : ¬((d = 4 ∧ (e = 1 ∨ e = 2)) ∨ (d = 5 ∧ e = 1)) := by
-        simpa [unpaidThree,d,and_assoc,or_assoc] using hpaid
+        simpa [unpaidThree,d,and_assoc,or_assoc] using! hpaid
       omega
     have ht4 : Fintype.card block.Points = 4 := by
-      simpa only [hcases.2,show (2 : ℕ)^2 = 4 by decide] using ht
+      simpa only [hcases.2,show (2 : ℕ)^2 = 4 by decide] using! ht
     exact two_dim_four_blocks J block P hp hcases.1 ht4
 
 theorem exists_generating_finset (hp : P.p = 2) (e : ℕ) (he : 1 ≤ e)

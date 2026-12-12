@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.GaussianCount
-import SymmetricSubgroupAsymptotics.Constants
+module
+
+public import SymmetricSubgroupAsymptotics.GaussianCount
+public import SymmetricSubgroupAsymptotics.Constants
+
+@[expose] public section
 
 /-!
 # Quantitative Euler-product and Gaussian-coefficient estimates
@@ -43,7 +47,7 @@ theorem eulerPartialProduct_pos (m : ℕ) : 0 < eulerPartialProduct m := by
   exact Finset.prod_pos (fun i _ ↦ eulerFactor_pos i)
 
 theorem eulerPartialProduct_le_one (m : ℕ) : eulerPartialProduct m ≤ 1 := by
-  exact Finset.prod_le_one (fun i _ ↦ (eulerFactor_pos i).le)
+  exact Finset.prod_le_one₀ (fun i _ ↦ (eulerFactor_pos i).le)
     (fun i _ ↦ eulerFactor_le_one i)
 
 theorem eulerPartialProduct_antitone : Antitone eulerPartialProduct := by

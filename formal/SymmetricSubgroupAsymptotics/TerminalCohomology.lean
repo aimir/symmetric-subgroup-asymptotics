@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.TerminalCentralFibres
-import SymmetricSubgroupAsymptotics.BinaryAbelianization
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
+module
+
+public import SymmetricSubgroupAsymptotics.TerminalCentralFibres
+public import SymmetricSubgroupAsymptotics.BinaryAbelianization
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
+
+@[expose] public section
 
 /-!
 # The retained terminal annihilator in actual group cohomology
@@ -11,6 +15,7 @@ The inflation kernel below is also an actual subspace, not only a dimension.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open CategoryTheory
 
@@ -27,7 +32,7 @@ def terminalScalarCocycle (ell : Module.Dual (ZMod 2) K) :
     apply (groupCohomology.mem_cocycles₂_iff _).mpr
     intro x y z
     have h := congrArg ell (terminalSectionDefect_cocycle π e hπ hcentral x y z)
-    simpa only [map_add, Rep.trivial_ρ_apply, add_comm] using h⟩
+    simpa only [map_add, Rep.trivial_ρ_apply, Representation.trivial_apply, add_comm] using h⟩
 
 /-- Scalar classes vary linearly in the original kernel character. -/
 def terminalScalarCocycleMap : Module.Dual (ZMod 2) K →ₗ[ZMod 2]
@@ -92,7 +97,7 @@ def binaryCocyclePullback (β : T →* B)
     apply (groupCohomology.mem_cocycles₂_iff _).mpr
     intro x y z
     have h := (groupCohomology.mem_cocycles₂_iff c).mp c.2 (β x) (β y) (β z)
-    simpa only [map_mul, Rep.trivial_ρ_apply] using h⟩
+    simpa only [map_mul, Rep.trivial_ρ_apply, Representation.trivial_apply] using h⟩
 
 /-- Cohomology pullback uses the very same cocycle, evaluated on the actual
 quotient map; it is not replaced by an unrelated class of equal dimension. -/

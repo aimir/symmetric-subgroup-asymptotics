@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.QuotientSectionSubgroups
-import SymmetricSubgroupAsymptotics.SquareLiftFibres
+module
+
+public import SymmetricSubgroupAsymptotics.QuotientSectionSubgroups
+public import SymmetricSubgroupAsymptotics.SquareLiftFibres
+
+@[expose] public section
 
 /-!
 # Restrict an exact original image/kernel fibre to its literal preimage
@@ -13,6 +17,7 @@ normality in the whole original ambient group is not imposed.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

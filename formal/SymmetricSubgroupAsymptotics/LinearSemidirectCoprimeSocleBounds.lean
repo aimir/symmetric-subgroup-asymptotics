@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CoprimeCyclicElementarySocleBounds
-import Mathlib.GroupTheory.SemidirectProduct
+module
+
+public import SymmetricSubgroupAsymptotics.CoprimeCyclicElementarySocleBounds
+public import Mathlib.GroupTheory.SemidirectProduct
+
+@[expose] public section
 
 /-!
 # Positive quotient-socle bounds for a displayed linear semidirect product

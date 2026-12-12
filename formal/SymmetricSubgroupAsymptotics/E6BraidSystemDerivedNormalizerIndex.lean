@@ -6,6 +6,7 @@ supply index27. Only that derived group must be finite/simple; the ambient
 six-involution group need not be. The nontrivial selected cube is an
 explicit literal hypothesis for internal installation, not a T1 callback. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.E6BraidSystemDerivedNormalizerIndex
 open InvolutionBraidPresentation E6BraidSystemDerivedWords
@@ -54,12 +55,12 @@ def lower : commutator G := TernaryHeisenbergGeneratorNormalizer.lowerWord (q S)
   apply TernaryHeisenbergGeneratorNormalizer.proper_index_ge_twentySeven
     (E6BraidSystemDerivedHeisenberg.hom S) (E6BraidSystemDerivedHeisenberg.hom_injective S ha)
     (q S) (lower S)
-  · simpa only [hom_first,hom_second] using fourier_first S
-  · simpa only [hom_first,hom_second] using fourier_second S
-  · simpa only [hom_third] using fourier_third S
-  · simpa only [hom_first,hom_second] using lower_first S
-  · simpa only [hom_second] using lower_second S
-  · simpa only [hom_third] using lower_third S
+  · simpa only [hom_first,hom_second] using! fourier_first S
+  · simpa only [hom_first,hom_second] using! fourier_second S
+  · simpa only [hom_third] using! fourier_third S
+  · simpa only [hom_first,hom_second] using! lower_first S
+  · simpa only [hom_second] using! lower_second S
+  · simpa only [hom_third] using! lower_third S
   · exact hH
 
 end SymmetricSubgroupAsymptotics.E6BraidSystemDerivedNormalizerIndex

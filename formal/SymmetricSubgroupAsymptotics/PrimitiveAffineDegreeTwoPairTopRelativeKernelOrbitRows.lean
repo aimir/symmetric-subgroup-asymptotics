@@ -261,7 +261,7 @@ noncomputable def ofSurjectiveBinaryKernelSocleDualGenerated
         · intro i
           exact Fin.elim0 i
         · intro i
-          simpa only [ordinaryTuple, MonoidHom.comp_apply] using hord i)
+          simpa only [ordinaryTuple, MonoidHom.comp_apply] using! hord i)
     kernel_twoGroup hgen
 
 /-- Direct row constructor from a Schur-capacity bound on the natural

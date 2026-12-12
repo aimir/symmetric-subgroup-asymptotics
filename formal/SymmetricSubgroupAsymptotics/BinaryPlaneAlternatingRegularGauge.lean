@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryPlaneAlternatingCentralizerKleinLift
 linear image. Only the supplied regular subgroup is untwisted. No section
 of an affine extension, or label for its full block normalizer, is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -39,7 +42,7 @@ theorem transport_mul (r s : R) :
     (fun g : C => (g : Frame).left (label (r*s)))
     (lift.map_mul r s)
   simpa only [transport, Subgroup.coe_mul,
-    PermutationalWreathProduct.mul_left, Pi.mul_apply, htop r, hi] using hm
+    PermutationalWreathProduct.mul_left, Pi.mul_apply, htop r, hi] using! hm
 
 /-- The exact binary-linear label, retaining all actual local maps. -/
 def gauge : (Fin 4 → Plane) ≃ₗ[ZMod 2] (R → Plane) where
@@ -97,7 +100,7 @@ theorem gauge_commuting (k : C)
         (gauge C lift v r) := by
   have hi : (regular r)⁻¹ • label r = label 1 := by
     rw [← map_inv]
-    simpa only [inv_mul_cancel] using regular_apply r⁻¹ r
+    simpa only [inv_mul_cancel] using! regular_apply r⁻¹ r
   have hm := congrArg
     (fun g : C => (g : Frame).left (label r)) (hc r).eq
   have ht : transport C lift r *
@@ -106,7 +109,7 @@ theorem gauge_commuting (k : C)
         transport C lift r := by
     simpa only [transport, Subgroup.coe_mul,
       PermutationalWreathProduct.mul_left, Pi.mul_apply, htop r, hk,
-      inv_one, one_smul, hi] using hm
+      inv_one, one_smul, hi] using! hm
   apply (transport C lift r).injective
   change (transport C lift r)
     ((transport C lift r).symm

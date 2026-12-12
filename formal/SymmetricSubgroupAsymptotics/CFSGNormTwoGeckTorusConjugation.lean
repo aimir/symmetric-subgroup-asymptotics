@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckDiagonalTorus
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFunctionalSupport
-import SymmetricSubgroupAsymptotics.CFSGWeightedDiagonalConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckDiagonalTorus
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFunctionalSupport
+public import SymmetricSubgroupAsymptotics.CFSGWeightedDiagonalConjugation
+
+@[expose] public section
 
 /-! Conjugation by the literal rank-one torus word scales each original
 positive simple-root parameter by its actual integral Cartan pairing.

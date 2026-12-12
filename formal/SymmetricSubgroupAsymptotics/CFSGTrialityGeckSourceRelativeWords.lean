@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalFixedSections
-import SymmetricSubgroupAsymptotics.CFSGTrialityRelativeWordLanguage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalFixedSections
+public import SymmetricSubgroupAsymptotics.CFSGTrialityRelativeWordLanguage
+
+@[expose] public section
 
 /-! Every relative short/long word has a literal ORIGINAL fixed-group
 word with the same action on the common Geck image. This is an explicit
 source witness, not an inference from matrix fixedness or faithfulness. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -31,11 +36,11 @@ theorem sourceRelativeWord_toModel (q : CFSG.PrimePower) (r : List Bool) :
   have hshort : fixedToModel (CartanMatrix.D 4) (q.Extension 3) CFSG.Models.triality
       (fun _ => q.order) (CFSGTrialityFixedWeylWords.shortWeyl q) = sourceWord (q.Extension 3) [0,2,3] := by
     simpa only [sourceWord,sourceRankOneWord,CFSGTrialityFixedWeylWords.rankOneWord,mul_one,mul_assoc]
-      using CFSGTrialityFixedWeylWords.shortWeyl_toModel q
+      using! CFSGTrialityFixedWeylWords.shortWeyl_toModel q
   have hlong : fixedToModel (CartanMatrix.D 4) (q.Extension 3) CFSG.Models.triality
       (fun _ => q.order) (CFSGTrialityFixedWeylWords.longWeyl q) = sourceWord (q.Extension 3) [1] := by
     simpa only [sourceWord,sourceRankOneWord,CFSGTrialityFixedWeylWords.rankOneWord,mul_one]
-      using CFSGTrialityFixedWeylWords.longWeyl_toModel q
+      using! CFSGTrialityFixedWeylWords.longWeyl_toModel q
   induction r with
   | nil => exact map_one _
   | cons neg r ih =>

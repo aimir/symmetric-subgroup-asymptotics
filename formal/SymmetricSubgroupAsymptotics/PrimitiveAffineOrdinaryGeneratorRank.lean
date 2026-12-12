@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.IrreducibleAbelianSemidirectOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.FiniteGroupBinaryOrderGenerators
-import SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDimensionOrder
-import SymmetricSubgroupAsymptotics.PrimitiveAffineSolubleDerivedTarget
+module
+
+public import SymmetricSubgroupAsymptotics.IrreducibleAbelianSemidirectOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.FiniteGroupBinaryOrderGenerators
+public import SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineDimensionOrder
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineSolubleDerivedTarget
+
+@[expose] public section
 
 /-! Ordinary generators for the literal ambient group of a primitive
 affine profile. Primitivity supplies irreducibility; faithfulness bounds
 the actual point stabilizer by linear maps on the translation space.
 No published permutation-generator theorem is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineProfile
@@ -43,7 +48,7 @@ theorem complementAction_ordinary_irreducible
   · exact Or.inl ((S.map_eq_bot_iff_of_injective P.V.subtype_injective).mp hbot)
   · right
     apply Subgroup.map_injective P.V.subtype_injective
-    simpa only [K,←MonoidHom.range_eq_map,Subgroup.range_subtype] using htop
+    simpa only [K,←MonoidHom.range_eq_map,Subgroup.range_subtype] using! htop
 
 theorem genRank_le_complement_add_one
     (hprimitive : MulAction.IsPreprimitive G X) (x : X) :
@@ -70,9 +75,9 @@ theorem complement_card_le_prime_pow_dimension_sq
     (fun v:C.V=>C.equiv.symm (Multiplicative.ofAdd v)) C.equiv.symm.injective
   have hcard := P.complement_card_le_degree_pow_finrank C.equiv x
   have hdegree : Nat.card X=P.p^C.d := by
-    simpa only [ElementaryChart.d] using P.degree_eq_prime_pow_finrank C.equiv x
+    simpa only [ElementaryChart.d] using! P.degree_eq_prime_pow_finrank C.equiv x
   change Nat.card (P.complement x)≤Nat.card X^C.d at hcard
-  simpa only [hdegree,←pow_mul,pow_two] using hcard
+  simpa only [hdegree,←pow_mul,pow_two] using! hcard
 
 theorem genRank_le_binary_dimension_sq_add_one
     (hprimitive : MulAction.IsPreprimitive G X) (C : P.ElementaryChart hprimitive)

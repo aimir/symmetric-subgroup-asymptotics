@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveWordSubgroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveWordSubgroup
+
+@[expose] public section
 
 /-! Actual first-coordinate homomorphisms of the six-root subgroup and
 its two simple-axis complements. Their factorization supplies the local
 Bruhat complement without assuming a positive-root presentation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoPositiveCoordinateKernels

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOutsidePointCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOutsidePointCoordinates
+
+@[expose] public section
 
 /-! Existence and uniqueness of the actual image middle coefficient.
 Only point fixation and original orthogonality tests determine the half
 coordinates; no ambient linear action or chosen middle action is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
@@ -36,12 +41,12 @@ theorem unitaryRankFour_middle_coefficient_unique (q : CFSG.PrimePower)
   have hcr := projection_middle_chart q R r
   have hcs := projection_middle_chart q R s
   rw [map_smul, hcr, hcs] at hproj
-  have hc1 : c = 1 := smul_left_injective (q.Extension 2) hp0 (by simpa only [one_smul] using hproj)
+  have hc1 : c = 1 := smul_left_injective (q.Extension 2) hp0 (by simpa only [one_smul] using! hproj)
   have hp2 : p 2 = 0 := unitaryRankFourHalf_middle_zero q _ (unitaryRankFourProjection_mem q _)
   have hh2 : unitaryRankFourMiddle q (2 : Fin 5) = 1 := rfl
   have hmid := congrFun hc (2 : Fin 5)
   change (c • (p + r • unitaryRankFourMiddle q)) 2 = (p + s • unitaryRankFourMiddle q) 2 at hmid
-  simpa only [hc1, one_smul, Pi.add_apply, Pi.smul_apply, hp2, hh2, smul_eq_mul, mul_one, one_mul, zero_add] using hmid
+  simpa only [hc1, one_smul, Pi.add_apply, Pi.smul_apply, hp2, hh2, smul_eq_mul, mul_one, one_mul, zero_add] using! hmid
 
 theorem exists_unitaryRankFour_middle_image_coefficient (q : CFSG.PrimePower)
     (f : Equiv.Perm (UnitaryRankFourPoint q))

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNegativeSimpleRootLine
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNegativeSimpleRootLine
+
+@[expose] public section
 
 /-! Actual original automorphisms are determined by their positive
 simple-root parameters once the negative simple subgroups are preserved.
 Mixed A2 incidence fixes the negative parameters, and the SAME elementary
 root generation plus surjective originalProjection fixes the whole group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalParameterRigidity
@@ -86,6 +91,6 @@ theorem eq_one_of_all_simple_parameters_fixed [Finite K] [Nontrivial (Fin r)]
   intro j
   obtain ⟨k, hjk⟩ := hneighbors j
   apply negative_simple_parameter_fixed A hd hs hp ho K p i j k hjk f (hpos j) (hpos k)
-  simpa only [negativeParameterHom_range] using hneg j
+  simpa only [negativeParameterHom_range] using! hneg j
 
 end SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalParameterRigidity

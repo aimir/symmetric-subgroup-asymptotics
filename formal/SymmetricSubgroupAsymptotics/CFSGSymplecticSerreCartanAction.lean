@@ -1,10 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCartanWeights
-import SymmetricSubgroupAsymptotics.CFSGDiagonalMatrixLie
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCartanWeights
+public import SymmetricSubgroupAsymptotics.CFSGDiagonalMatrixLie
+
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+@[expose] public section
 
 /-! The actual integer symplectic matrices satisfy both Cartan-action
 Serre relations, with the pinned C-transpose/B entry convention. -/
 set_option autoImplicit false
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
+attribute [local instance 100] LieRing.ofAssociativeRing
 
 theorem cartan_eq_diagonal_weight (r : ℕ) (i : Fin r) :
     cartan ℤ r i = Matrix.diagonal (weight r i) := by

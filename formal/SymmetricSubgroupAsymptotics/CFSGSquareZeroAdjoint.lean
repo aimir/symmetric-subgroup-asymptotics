@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Tactic.NoncommRing
+module
+
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.Tactic.NoncommRing
+
+@[expose] public section
 
 /-! Explicit integral commutator formulas for a square-zero root matrix.
 These are target-side identities, not an injectivity assertion for a Serre

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticInitialLongSaturation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticInitialLongSaturation
+
+@[expose] public section
 
 /-! Once the pure second long-root line is recovered, the same
 original generating subgroup contains the cleaned short-root/Weyl word

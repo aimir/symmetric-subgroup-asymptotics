@@ -81,7 +81,7 @@ theorem degreeFourTraceyLocalHom_hits_ternary
   obtain ⟨b, hb⟩ := QuotientGroup.mk'_surjective E0 d.1
   have hbB : b ∈ B := by
     change QuotientGroup.mk' E0 b ∈ degreeFourTernaryCore block P
-    simpa only [hb] using d.2
+    simpa only [hb] using! d.2
   have hbN : b ∈ N :=
     (show B ≤ N from le_sup_left) hbB
   let bN : BN := ⟨⟨b, hbN⟩, hbB⟩
@@ -104,7 +104,7 @@ theorem degreeFourTraceyLocalHom_hits_ternary
       rw [← hb] at htop
       exact htop
     simpa only [ambientEmbedding, ActualBlockWreathEmbedding.embedding]
-      using congrArg Subtype.val hbRight
+      using! congrArg Subtype.val hbRight
   have hpker : p ∈ block.topMap.ker := by
     apply MonoidHom.mem_ker.mpr
     have hdiv := MonoidHom.mem_ker.mp
@@ -118,7 +118,7 @@ theorem degreeFourTraceyLocalHom_hits_ternary
     change g • i = i
     have hperm := congrArg (fun q : Equiv.Perm block.Points ↦ q i)
       (MonoidHom.mem_ker.mp hg)
-    simpa only [Equiv.Perm.one_apply] using hperm
+    simpa only [Equiv.Perm.one_apply] using! hperm
   have hpCore : p ∈ (MulAction.stabilizer A i).normalCore :=
     (Subgroup.normal_le_normalCore.mpr hker_le_stabilizer) hpker
   let pStab : MulAction.stabilizer A i :=
@@ -218,17 +218,17 @@ theorem degreeFourTraceyLocalHom_range_card
     have hcard : Nat.card (LocalQuotient block P) =
         Nat.card (P.complement (origin block)) :=
       Nat.card_congr (degreeFiveLocalComplementEquiv block P).symm.toEquiv
-    simpa only [hcard] using
+    simpa only [hcard] using!
       degreeFour_complement_card_eq_three_or_six block P hr
   have hdvdLocal : Nat.card f.range ∣ Nat.card (LocalQuotient block P) :=
     f.range.card_subgroup_dvd_card
   change Nat.card f.range = 3
   rcases hlocal with hlocal | hlocal
   · have hupp : Nat.card f.range ≤ 3 := by
-      exact Nat.le_of_dvd (by norm_num) (by simpa only [hlocal] using hdvdLocal)
+      exact Nat.le_of_dvd (by norm_num) (by simpa only [hlocal] using! hdvdLocal)
     exact Nat.le_antisymm hupp hlower
   · have hupp : Nat.card f.range ≤ 6 := by
-      exact Nat.le_of_dvd (by norm_num) (by simpa only [hlocal] using hdvdLocal)
+      exact Nat.le_of_dvd (by norm_num) (by simpa only [hlocal] using! hdvdLocal)
     interval_cases h : Nat.card f.range
     · omega
     · exfalso
@@ -237,7 +237,7 @@ theorem degreeFourTraceyLocalHom_range_card
     · exfalso
       have hnot : ¬ 5 ∣ 6 := by norm_num
       apply hnot
-      simpa only [h, hlocal] using hdvdLocal
+      simpa only [h, hlocal] using! hdvdLocal
     · exfalso
       apply hodd
       norm_num [h]
@@ -319,7 +319,7 @@ theorem primeTraceyLocalDualOrbitCount_eq_one_of_surjective_three_quotient
     primeTraceyLocalDualOrbitCount i rho N P = 1 := by
   subst p
   simpa only [primeTraceyLocalDualOrbitCount,
-    traceyLocalDualOrbitCount] using
+    traceyLocalDualOrbitCount] using!
       traceyLocalDualOrbitCount_eq_one_of_surjective_three_quotient
         i rho N P sigma f hf hC hdim hsigma hfactor
 
@@ -361,7 +361,7 @@ theorem degreeFourTraceyLocalDualOrbitCount_eq_one
       S (localMap block P) (localMap_surjective block P) C).ρ.comp
         f.range.subtype
   have hp : C.p = 2 := by
-    simpa only [C, localTranslationChart] using
+    simpa only [C, localTranslationChart] using!
       degreeFour_profilePrime_eq_two block P hr
   have hdim : Module.finrank (ZMod C.p) C.V = 2 := by
     let C0 := chart block P
@@ -370,14 +370,14 @@ theorem degreeFourTraceyLocalDualOrbitCount_eq_one
       C0.equiv.symm.injective
     have hdegree : 4 = P.p ^ C0.d := by
       rw [← hr]
-      simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+      simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
         P.degree_eq_prime_pow_finrank C0.equiv (origin block)
     have hd0 : C0.d = 2 :=
       (prime_pow_positive_injective (d := C0.d) (e := 2)
         P.p_prime Nat.prime_two C0.d_pos (by norm_num)
         (hdegree.symm.trans (by norm_num))).2
     simpa only [C, C0, localTranslationChart,
-      PrimitiveAffineProfile.ElementaryChart.d] using hd0
+      PrimitiveAffineProfile.ElementaryChart.d] using! hd0
   have hlocalRep :
       (CliffordHomogeneousRestriction.localRepresentation
         S (localMap block P) (localMap_surjective block P) C).ρ =

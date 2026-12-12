@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryWreathRoots
-import SymmetricSubgroupAsymptotics.BinaryPermutationBlocks
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryWreathRoots
+public import SymmetricSubgroupAsymptotics.BinaryPermutationBlocks
+
+@[expose] public section
 
 /-! Literal original menu roots, checked against structural Sylow actions.
 The generator rows and conjugators are taken from the committed menu.
 Only the small two-way generator words are checked by finite evaluation.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 noncomputable section
@@ -43,7 +48,8 @@ theorem root_eq : Subgroup.closure (Set.range generators) =
     (by decide +kernel) (by decide +kernel)
   rw [binaryWreathSylow_eq_closure, Subgroup.pointwise_smul_def,
     MonoidHom.map_closure]
-  simpa only [← Set.range_comp, Function.comp_def, conjugateGenerators] using hw
+  simp only [← Set.range_comp, Function.comp_def]
+  exact hw
 
 def sylow : Sylow 2 (Equiv.Perm (Fin 2)) :=
   conjugator • binaryWreathSylow 1
@@ -90,7 +96,8 @@ theorem root_eq : Subgroup.closure (Set.range generators) =
     (by decide +kernel) (by decide +kernel)
   rw [binaryWreathSylow_eq_closure, Subgroup.pointwise_smul_def,
     MonoidHom.map_closure]
-  simpa only [← Set.range_comp, Function.comp_def, conjugateGenerators] using hw
+  simp only [← Set.range_comp, Function.comp_def]
+  exact hw
 
 def sylow : Sylow 2 (Equiv.Perm (Fin 4)) :=
   conjugator • binaryWreathSylow 2
@@ -143,7 +150,8 @@ theorem root_eq : Subgroup.closure (Set.range generators) =
     (by decide +kernel) (by decide +kernel)
   rw [binaryWreathSylow_eq_closure, Subgroup.pointwise_smul_def,
     MonoidHom.map_closure]
-  simpa only [← Set.range_comp, Function.comp_def, conjugateGenerators] using hw
+  simp only [← Set.range_comp, Function.comp_def]
+  exact hw
 
 def sylow : Sylow 2 (Equiv.Perm (Fin 8)) :=
   conjugator • binaryWreathSylow 3
@@ -202,7 +210,8 @@ theorem root_eq : Subgroup.closure (Set.range generators) =
     (by decide +kernel) (by decide +kernel)
   rw [binaryWreathSylow_eq_closure, Subgroup.pointwise_smul_def,
     MonoidHom.map_closure]
-  simpa only [← Set.range_comp, Function.comp_def, conjugateGenerators] using hw
+  simp only [← Set.range_comp, Function.comp_def]
+  exact hw
 
 def sylow : Sylow 2 (Equiv.Perm (Fin 16)) :=
   conjugator • binaryWreathSylow 4

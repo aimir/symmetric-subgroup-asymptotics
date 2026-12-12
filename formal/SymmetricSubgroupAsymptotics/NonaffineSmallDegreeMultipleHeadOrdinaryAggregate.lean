@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.ImprimitiveMinimumRateScaling
-import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+module
+
+public import SymmetricSubgroupAsymptotics.ImprimitiveMinimumRateScaling
+public import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+
+@[expose] public section
 
 /-! The two actual multi-factor parameter bands have uniform scalar
 costs for EVERY top. All head and coefficient bounds are explicit; no
 model rows or stronger permutation induction hypothesis are used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.NonaffineSmallDegreeMultipleHeadOrdinaryAggregate
 open ActualWreathChiefUnitMinimumRate
@@ -54,8 +59,8 @@ theorem low_band_cost_le (r t : ℕ) (hr : 32 ≤ r) (hsmall : r < 64) (ht : 2 �
       (r : ℝ)*(t : ℝ)/Real.sqrt (Real.logb 2 ((r : ℝ)*(t : ℝ))) := by
   have hLU : Real.logb 2 (r : ℝ) ≤ 6 := by
     have hh := IntegerLogSquareRootCeilingCertificate.log_upper r 1 6 (by omega) (by decide)
-      (by simpa only [pow_one] using (show r ≤ 2^6 by omega))
-    simpa only [Nat.cast_one,div_one] using hh
+      (by simpa only [pow_one] using! (show r ≤ 2^6 by omega))
+    simpa only [Nat.cast_one,div_one] using! hh
   exact cost_of_constants r t 32 (by omega) ht hr H b 6 10 7 (8/3) (16/5)
     hH0 hb0 hH hb hLU (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
@@ -65,8 +70,8 @@ theorem high_band_cost_le (r t : ℕ) (hr : 64 ≤ r) (hsmall : r < 128) (ht : 2
       (r : ℝ)*(t : ℝ)/Real.sqrt (Real.logb 2 ((r : ℝ)*(t : ℝ))) := by
   have hLU : Real.logb 2 (r : ℝ) ≤ 7 := by
     have hh := IntegerLogSquareRootCeilingCertificate.log_upper r 1 7 (by omega) (by decide)
-      (by simpa only [pow_one] using (show r ≤ 2^7 by omega))
-    simpa only [Nat.cast_one,div_one] using hh
+      (by simpa only [pow_one] using! (show r ≤ 2^7 by omega))
+    simpa only [Nat.cast_one,div_one] using! hh
   exact cost_of_constants r t 64 (by omega) ht hr H b 7 12 11 3 (10/3)
     hH0 hb0 hH hb hLU (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 

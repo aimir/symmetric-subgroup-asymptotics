@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFiniteHermitianSimilitudeRigidity
-import SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFiniteHermitianSimilitudeRigidity
+public import SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+
+@[expose] public section
 
 /-! The actual finite Hermitian perpendicular is an involutive order
 reversal. The proof represents separating dual functionals by the literal
 invertible matrix pairing, rather than assuming a polar-space duality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

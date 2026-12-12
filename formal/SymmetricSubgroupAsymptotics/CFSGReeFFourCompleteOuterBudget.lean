@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalOuterBound
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPermutationDegree
-import SymmetricSubgroupAsymptotics.CFSGFFourOuterBudgetNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalOuterBound
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPermutationDegree
+public import SymmetricSubgroupAsymptotics.CFSGFFourOuterBudgetNumerics
+
+@[expose] public section
 
 /-! The original ReeF4 outer budget follows from the proved field-degree
 bound and the same group's proper-index lower bound. Tits is excluded. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourCompleteOuterBudget

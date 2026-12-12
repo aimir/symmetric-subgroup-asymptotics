@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.TernaryMonomialCocycle
-import SymmetricSubgroupAsymptotics.RepresentationPolynomialGeneratorBound
-import Mathlib.LinearAlgebra.Pi
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryMonomialCocycle
+public import SymmetricSubgroupAsymptotics.RepresentationPolynomialGeneratorBound
+public import Mathlib.LinearAlgebra.Pi
+
+@[expose] public section
 
 /-! A cyclic point orbit gives a uniform generator bound for a ternary
 monomial action, including sign-carrying lifts and defining characteristic.
@@ -91,11 +95,11 @@ theorem polynomial_span {n : ℕ} (g : R) (representative : Fin n → X)
     have hp : (∑ i, v i • e (Pi.single i 1)) ∈ P :=
       P.sum_mem fun i _ => P.smul_of_tower_mem (v i) (hdelta i)
     have he' : (∑ i, v i • e (Pi.single i 1)) = e v := by
-      simpa only [map_sum,map_smul] using congrArg e he
+      simpa only [map_sum,map_smul] using! congrArg e he
     exact he' ▸ hp
   apply top_unique
   intro x _
-  simpa only [LinearEquiv.apply_symm_apply] using hall (e.symm x)
+  simpa only [LinearEquiv.apply_symm_apply] using! hall (e.symm x)
 
 theorem uniform {n : ℕ} (g : R) (representative : Fin n → X)
     (hcover : ∀ x : X, ∃ (j : Fin n) (m : ℕ), ((b g)^m) (representative j) = x) :

@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.BinaryHeisenberg14AllJointAxes
 extension at unit coefficient, including all nonabelian normal quotients.
 No rank-six saturation or zero affine lift is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 variable {X : Type} [Finite X] {U : Subgroup (Equiv.Perm X)}
@@ -34,7 +37,7 @@ theorem heisenberg14_unit_normalF_packet
   exact F.heisenberg_unit_normalF_of_doubled_axis_envelopes hU hH
     chart40.space chart23.space hKC.symm hRK
     (F.radical_coordinate_le_derived chart23.space hRC)
-    4 (by simpa only [chart23.card] using hcard.2)
+    4 (by simpa only [chart23.card] using! hcard.2)
     (by rw [chart23.card]; decide) hcard.1.le
     BinaryHeisenberg14AllJointAxes.all_axes N hnonab
 

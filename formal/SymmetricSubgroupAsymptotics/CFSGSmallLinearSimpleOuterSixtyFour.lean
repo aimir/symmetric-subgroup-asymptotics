@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.MarkedC4AbelianSectionSize
 automorphism order at most36 under sufficient simple-index bounds. Its
 actual outer quotient spends at most five prime-factor units. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSmallLinearSimpleOuterSixtyFour
 open PrimitiveSocleRawStructure
@@ -35,7 +38,7 @@ theorem outer_card_le_thirtySix
 theorem cardFactors_le_five_of_le_thirtySix {n : ℕ} (hn : n ≠ 0) (hs : n ≤ 36) :
     ArithmeticFunction.cardFactors n ≤ 5 := by
   have hp : 2^(ArithmeticFunction.cardFactors n) ≤ n := by
-    simpa only [ArithmeticFunction.cardFactors_apply,MarkedC4.AbelianSectionSize.omega] using
+    simpa only [ArithmeticFunction.cardFactors_apply,MarkedC4.AbelianSectionSize.omega] using!
       MarkedC4.AbelianSectionSize.two_pow_omega_le hn
   have hh : 2^(ArithmeticFunction.cardFactors n)<2^6 := hp.trans_lt (by omega)
   have hlt := (Nat.pow_lt_pow_iff_right (by decide : 1<2)).mp hh

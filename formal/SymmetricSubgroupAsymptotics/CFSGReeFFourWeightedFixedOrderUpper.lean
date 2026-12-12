@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourShortMenuPeeling
-import SymmetricSubgroupAsymptotics.CFSGOpposedSubgroupPeelingCover
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleTorusSquareReduction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourShortMenuPeeling
+public import SymmetricSubgroupAsymptotics.CFSGOpposedSubgroupPeelingCover
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleTorusSquareReduction
+
+@[expose] public section
 
 /-! The weighted sixteen-cell cover of the original exceptional-fixed
 group. Actual opposed residuals absorb the right factor, so its cost
@@ -8,6 +12,7 @@ is the proved inversion weight rather than a second copy of all U.
 The order ceiling descends to the original derived/full-centre model;
 no simplicity, perfectness or Tits identification is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators

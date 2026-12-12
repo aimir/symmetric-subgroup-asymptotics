@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianFixedProjection
-import SymmetricSubgroupAsymptotics.CFSGIndependentRectangleRatio
-import Mathlib.Tactic.Module
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianFixedProjection
+public import SymmetricSubgroupAsymptotics.CFSGIndependentRectangleRatio
+public import Mathlib.Tactic.Module
+
+@[expose] public section
 
 /-! A linear representative on an actual singular rectangle compares
 its two mixed-ray ratios. Pointwise fixed opposed spaces determine both
 components through the original Hermitian functional kernels. No
 three-dimensional common-kernel argument is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -18,7 +23,7 @@ variable (sigma : K ≃+* K) (H : Matrix I I K)
 private theorem independent_sum_ne_zero {V : Type*} [AddCommGroup V] [Module K V]
     (x y : V) (h : LinearIndependent K ![x,y]) : x + y ≠ 0 := by
   intro hz
-  have hc := LinearIndependent.pair_iff.mp h 1 1 (by simpa only [one_smul] using hz)
+  have hc := LinearIndependent.pair_iff.mp h 1 1 (by simpa only [one_smul] using! hz)
   exact one_ne_zero hc.1
 
 private theorem sum_ne_zero_of_disjoint_components
@@ -89,10 +94,10 @@ theorem hermitian_rectangle_ratio_eq
     (Z.val.add_mem hy₁ hy₂) (P.val.add_mem hx₁ hx₂)
     (Z.val.add_mem (Z.val.smul_mem (a * t) hy₁) (Z.val.smul_mem (b * u) hy₂))
     (P.val.add_mem (P.val.smul_mem a hx₁) (P.val.smul_mem b hx₂)) hysum
-    (by simpa only [add_comm] using (Submodule.mem_span_singleton_self w.val : w.val ∈ R.val))
-    (by simpa only [add_comm] using hsum0)
-    (by simpa only [add_comm] using himage)
-    (by simpa only [add_comm] using himage0)
+    (by simpa only [add_comm] using! (Submodule.mem_span_singleton_self w.val : w.val ∈ R.val))
+    (by simpa only [add_comm] using! hsum0)
+    (by simpa only [add_comm] using! himage)
+    (by simpa only [add_comm] using! himage0)
   exact CFSGIndependentRectangleRatio.ratio_eq_of_two_component_comparisons
     x₁ x₂ y₁ y₂ hx hy a b c d t u ha hP hZ
 

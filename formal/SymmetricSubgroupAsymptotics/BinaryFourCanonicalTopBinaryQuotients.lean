@@ -7,6 +7,7 @@ subgroup of the unquotiented top lies in literal Klein. A nonzero normal
 denominator contains Klein; its binary quotient contribution has at most
 one central binary coordinate (and vanishes in the A4 case). -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryFourCanonicalTopBinaryQuotients
@@ -143,17 +144,17 @@ private theorem quotient_card_dvd {G : Type} [Group G] [Finite G]
   let f : G ⧸ K →* G ⧸ N := QuotientGroup.map K N (MonoidHom.id G) hKN
   have hf : Function.Surjective f := QuotientGroup.map_surjective_of_surjective
     K N (MonoidHom.id G) (QuotientGroup.mk'_surjective N) hKN
-  exact Subgroup.card_dvd_of_surjective f hf
+  exact Subgroup.card_dvd_of_surjective (f := f) hf
 
 theorem a4_nonzero_quotient_card_dvd (N : Subgroup Complement) [N.Normal]
     (hN : N ≠ ⊥) : Nat.card (Complement ⧸ N) ∣ 3 := by
-  simpa only [a4_quotient_klein_card] using quotient_card_dvd
+  simpa only [a4_quotient_klein_card] using! quotient_card_dvd
     BinaryKleinTernaryNormalChain.kleinKernel N
     (BinaryKleinTernaryNormalChain.kleinKernel_le_normal N inferInstance hN)
 
 theorem s4_nonzero_quotient_card_dvd (N : Subgroup SymmetricComplement) [N.Normal]
     (hN : N ≠ ⊥) : Nat.card (SymmetricComplement ⧸ N) ∣ 6 := by
-  simpa only [s4_quotient_klein_card] using quotient_card_dvd
+  simpa only [s4_quotient_klein_card] using! quotient_card_dvd
     BinaryFourSymmetricKleinNormalCover.klein N
     (BinaryFourSymmetricKleinNormalCover.le_normal N inferInstance hN)
 
@@ -165,7 +166,7 @@ private theorem binary_card_le_two_of_dvd_six {H : Type} [Group H] [Finite H]
   have hnle : n ≤ 2 := by
     by_contra hnot
     have h8 : 8 ≤ 2^n := by
-      simpa using Nat.pow_le_pow_right (by decide : 0 < (2 : ℕ)) (by omega : 3 ≤ n)
+      simpa using! Nat.pow_le_pow_right (by decide : 0 < (2 : ℕ)) (by omega : 3 ≤ n)
     omega
   rw [hn] at hd
   have hn2 : n ≠ 2 := by
@@ -174,8 +175,8 @@ private theorem binary_card_le_two_of_dvd_six {H : Type} [Group H] [Finite H]
     norm_num at hd
   have hn01 : n = 0 ∨ n = 1 := by omega
   rcases hn01 with rfl | rfl
-  · exact Or.inl (by simpa only [pow_zero] using hn)
-  · exact Or.inr (by simpa only [pow_one] using hn)
+  · exact Or.inl (by simpa only [pow_zero] using! hn)
+  · exact Or.inr (by simpa only [pow_one] using! hn)
 
 theorem s4_nonzero_binary_card (N : Subgroup SymmetricComplement) [N.Normal]
     (hN : N ≠ ⊥) (H : Subgroup (SymmetricComplement ⧸ N))

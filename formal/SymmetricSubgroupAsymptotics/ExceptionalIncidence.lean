@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.QuadraticSubspaceIncidence
-import SymmetricSubgroupAsymptotics.ExceptionalGaussianBound
-import SymmetricSubgroupAsymptotics.BinaryRankSums
+module
+
+public import SymmetricSubgroupAsymptotics.QuadraticSubspaceIncidence
+public import SymmetricSubgroupAsymptotics.ExceptionalGaussianBound
+public import SymmetricSubgroupAsymptotics.BinaryRankSums
+
+@[expose] public section
 
 /-!
 # Weighted exceptional incidences of actual subspaces

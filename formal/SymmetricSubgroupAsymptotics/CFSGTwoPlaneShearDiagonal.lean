@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwoPlaneShearArrays
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwoPlaneShearArrays
+
+@[expose] public section
 
 /-! The actual disjoint-coordinate shear has zero displacement on every
 diagonal entry. This eliminates projective scalar ambiguity directly,
 without a characteristic assumption or a group-order argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators

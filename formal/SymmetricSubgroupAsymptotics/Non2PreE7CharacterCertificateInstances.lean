@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7CharacterCertificateTemplate
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7CharacterCertificateTemplate
+
+@[expose] public section
 
 /-!
 # The eight character families as certificate instances
@@ -33,6 +37,7 @@ margin `1/64` implies it only for `w ≤ 512`
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -234,7 +239,7 @@ def toTemplateData (S : QcharSource w i) : PreE7CharacterTemplateData w i where
   interval := CharacterIntervalComparator.ofQuotientAction S.degree S.action
     S.action_injective
   interval_window := by
-    simpa [CharacterIntervalComparator.ofQuotientAction] using S.degree_window
+    simpa [CharacterIntervalComparator.ofQuotientAction] using! S.degree_window
   interval_tail_window := (characterWhole_windows S.width_lower).2
   quotient := S.quotient
   capacity := S.capacity
@@ -254,9 +259,9 @@ def toTemplateData (S : B4charSource w i) : PreE7CharacterTemplateData w i where
     S.action S.action_injective S.coefficient 0 S.tail S.tailSlope
     S.coefficient_nonneg le_rfl S.tail_nonneg (by
       intro b J N hN
-      simpa using S.bound b J N hN)
+      simpa using! S.bound b J N hN)
   interval_window := by
-    simpa [CharacterIntervalComparator.ofExternalEnvelope] using
+    simpa [CharacterIntervalComparator.ofExternalEnvelope] using!
       S.degree_window
   interval_tail_window := S.tail_window
   quotient := S.quotient

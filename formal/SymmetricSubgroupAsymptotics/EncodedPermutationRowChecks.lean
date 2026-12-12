@@ -14,6 +14,7 @@ the literal permutation codes, using faithfulness once in the generic proof.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -42,11 +43,11 @@ theorem row_commute_iff_permutationCodeMul (x y : FiniteGroupRow n) :
   constructor
   · intro h
     have hc := congrArg (fun z ↦ permutationCode (C.rowHom hinj prev hprev z)) h
-    simpa only [map_mul, permutationCode_mul, C.rowHom_permutationCode] using hc
+    simpa only [map_mul, permutationCode_mul, C.rowHom_permutationCode] using! hc
   · intro h
     apply C.rowHom_injective hinj prev hprev
     apply permutationCode_injective d
-    simpa only [map_mul, permutationCode_mul, C.rowHom_permutationCode] using h
+    simpa only [map_mul, permutationCode_mul, C.rowHom_permutationCode] using! h
 
 /-- The centralizer predicate reduces to arithmetic on the literal codes. -/
 theorem row_mem_centralizer_iff_permutationCodeMul (x y : FiniteGroupRow n) :

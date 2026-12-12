@@ -8,6 +8,7 @@ Commuting fibres are dualized with both literal projected elements, then
 the SAME dual action is counted through its actual stabilizers. Only the
 positive cardinal of the original translation group is cancelled. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -70,7 +71,7 @@ theorem class_weighted_identity [Finite K] [Finite N] [Finite G]
   rw [card_comm_eq_card_conjClasses_mul_card, SemidirectProduct.card] at hscaled
   have hcancel : Nat.card N * (Nat.card G * Nat.card (ConjClasses (N ⋊[φ] G))) =
       Nat.card N * Nat.card (JointFixed (G := G) (X := Module.Dual K (Additive N))) := by
-    simpa only [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] using hscaled
+    simpa only [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] using! hscaled
   calc
     _ = Nat.card (JointFixed (G := G) (X := Module.Dual K (Additive N))) :=
       Nat.eq_of_mul_eq_mul_left (Nat.card_pos (α := N)) hcancel

@@ -8,6 +8,7 @@ A single displayed flip and prescribed transports produce all six
 individual flips. The full-kernel theorem retains natural capacity one. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveFullKernelCyclicPairNaturalFamily

@@ -1,14 +1,19 @@
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.Polynomial.BigOperators
-import Mathlib.Order.Fin.Basic
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Algebra.Polynomial.BigOperators
+public import Mathlib.Order.Fin.Basic
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! The eight subset-of-three Frobenius monomials are independent on a
 field of cardinal q^3, including q=2 and characteristics two and three.
 Their exponents are all distinct and at most q^2+q+1<q^3. No division,
 trace(1), or identification of an actual group radical is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Polynomial
@@ -57,13 +62,13 @@ theorem coefficients_zero_of_card (K : Type*) [Field K] [Finite K]
     intro i _
     exact (Polynomial.natDegree_monomial_le (c i)).trans (exponent_le q i)
   have hev (t : K) : P.eval t=0 := by
-    simpa only [P,Polynomial.eval_finsetSum,Polynomial.eval_monomial,normCurve] using h t
+    simpa only [P,Polynomial.eval_finsetSum,Polynomial.eval_monomial,normCurve] using! h t
   have hzero : P=0 := Polynomial.eq_zero_of_natDegree_lt_card_of_eval_eq_zero
     P Function.injective_id hev (by
-      simpa only [Nat.card_eq_fintype_card] using hdeg.trans_lt hcard)
+      simpa only [Nat.card_eq_fintype_card] using! hdeg.trans_lt hcard)
   intro i
   have hc := congrArg (fun R : K[X]=>R.coeff (exponent q i)) hzero
-  simpa [P,Polynomial.coeff_monomial,(exponent_injective q hq).eq_iff] using hc
+  simpa [P,Polynomial.coeff_monomial,(exponent_injective q hq).eq_iff] using! hc
 
 theorem coefficients_zero (K : Type*) [Field K] [Finite K]
     (q : ℕ) (hq : 2 ≤ q) (hcard : Nat.card K=q^3)

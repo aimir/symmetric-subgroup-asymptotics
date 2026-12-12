@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.C3HighFiniteReduction
+module
+
+public import SymmetricSubgroupAsymptotics.C3HighFiniteReduction
+
+@[expose] public section
 
 /-!
 # Necessary degrees for a high ternary relative pair
@@ -10,6 +14,7 @@ transitive pair above `3/20` has degree `3`, `4`, `6`, `9`, `12`, or `27`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

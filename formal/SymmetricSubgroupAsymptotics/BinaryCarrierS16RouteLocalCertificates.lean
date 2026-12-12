@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierRetentionNumerics
-import SymmetricSubgroupAsymptotics.BinaryS16CanonicalCarrierProfile
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRetentionNumerics
+public import SymmetricSubgroupAsymptotics.BinaryS16CanonicalCarrierProfile
+
+@[expose] public section
 
 /-!
 # Route-local numerical certificates for the S16 carrier word
@@ -16,6 +20,7 @@ occurrences).  No classical colour-fibre enumeration is evaluated.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators Pointwise
 
@@ -47,14 +52,14 @@ structure Certificate (S : Slot) (N C : ℕ) : Prop where
 cell half-degree. -/
 theorem wordParameter_oneSlot (S : Slot) :
     wordParameter (oneSlotWord S) = slotHalfDegree S := by
-  simpa [oneSlotWord] using
+  simpa [oneSlotWord] using!
     (wordParameter_eq_sum_halfDegree (oneSlotWord S))
 
 /-- The multiplicity-defined retained support of a one-slot word is its
 literal cell retained support. -/
 theorem wordSupport_oneSlot (S : Slot) :
     wordSupport (oneSlotWord S) = slotRetainedHalfSupport S := by
-  simpa [oneSlotWord] using
+  simpa [oneSlotWord] using!
     (wordSupport_eq_sum_retainedHalfSupport (oneSlotWord S))
 
 theorem Certificate.wordParameter {S : Slot} {N C : ℕ}
@@ -233,7 +238,7 @@ theorem t1332AxisSlot_certificate
   letI : L.Normal :=
     Subgroup.Normal.map inferInstance _ t1332ActionEquiv.surjective
   change Certificate (quotientIdentitySlot t1332Kind L) 8 8
-  simpa [t1332Kind, factorScaleNat] using
+  simpa [t1332Kind, factorScaleNat] using!
     (carrierIdentity_certificate (.degree16 .t1332) L)
 
 end SymmetricSubgroupAsymptotics.BinaryCarrierS16RouteLocalCertificates

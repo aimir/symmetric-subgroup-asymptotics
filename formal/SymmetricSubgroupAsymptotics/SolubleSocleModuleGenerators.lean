@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.NormalGeneratorTypeSharing
 /-! Integral conjugation-module generators become normal generators in
 the original finite group, including mixed-prime socle summands. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical IsMulCommutative MonoidAlgebra
 namespace SymmetricSubgroupAsymptotics.SolubleSocleConjugationModule

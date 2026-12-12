@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAPairedFixedRoots
-import Mathlib.FieldTheory.Finite.GaloisField
-import Mathlib.Algebra.Field.Subfield.Basic
-import Mathlib.Data.Set.Card
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAPairedFixedRoots
+public import Mathlib.FieldTheory.Finite.GaloisField
+public import Mathlib.Algebra.Field.Subfield.Basic
+public import Mathlib.Data.Set.Card
+
+@[expose] public section
 
 /-! The actual Frobenius-fixed subfield in the literal quadratic
 extension has q elements. An existing finite-field embedding and the

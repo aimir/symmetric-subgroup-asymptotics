@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalMinimalParabolics
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalPairAlignment
-import SymmetricSubgroupAsymptotics.CFSGMinimalOvergroupAutomorphismAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalMinimalParabolics
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalPairAlignment
+public import SymmetricSubgroupAsymptotics.CFSGMinimalOvergroupAutomorphismAction
+
+@[expose] public section
 
 /-! Automorphisms of the ORIGINAL twisted E6 group preserving its actual
 positive Sylow permute the four literal minimal parabolics. Every
 original automorphism admits an inner adjustment preserving the opposed
 Sylow pair and carrying this permutation. No source lift is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalParabolicAction

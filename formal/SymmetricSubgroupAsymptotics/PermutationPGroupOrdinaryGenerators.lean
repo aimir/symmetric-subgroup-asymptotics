@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PermutationPrimeGroupRank
-import SymmetricSubgroupAsymptotics.PGroupGeneratorAbelianizationOrder
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationPrimeGroupRank
+public import SymmetricSubgroupAsymptotics.PGroupGeneratorAbelianizationOrder
+
+@[expose] public section
 
 /-! The ordinary-generator half-degree theorem is unconditional for
 every finite permutation p-group. The existing central-prime-block
 induction bounds its character rank; actual Burnside lifts supply
 ordinary generators in the same original group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PermutationPGroupOrdinaryGenerators
 
@@ -37,6 +42,6 @@ theorem exists_half_degree_generators (p : ℕ) [Fact p.Prime]
 theorem subgroup_half_degree_generators (p n : ℕ) [Fact p.Prime]
     (J : Subgroup (Equiv.Perm (Fin n))) (hJ : IsPGroup p J) :
     ∃S : Finset J,Subgroup.closure (S:Set J)=⊤ ∧ 2*S.card≤n := by
-  simpa only [Nat.card_fin] using exists_half_degree_generators p J (Fin n) hJ
+  simpa only [Nat.card_fin] using! exists_half_degree_generators p J (Fin n) hJ
 
 end SymmetricSubgroupAsymptotics.PermutationPGroupOrdinaryGenerators

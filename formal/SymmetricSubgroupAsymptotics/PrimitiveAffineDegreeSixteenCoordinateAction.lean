@@ -10,6 +10,7 @@ subgroup of the SAME original regular translation group. No finite
 catalogue or complement classification is used. Proofs specialize the
 already checked degree-eight coordinate construction at dimension four. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Matrix IsMulCommutative
 
@@ -49,7 +50,7 @@ theorem degreeSixteen_prime_dimension (P : PrimitiveAffineProfile L Ω)
       _ = P.p ^ Module.finrank (ZMod P.p) C.V := by
         rw [Module.natCard_eq_pow_finrank (K := ZMod P.p) (V := C.V), Nat.card_zmod]
   have hpower : P.p ^ C.d = 2 ^ 4 := by
-    simpa [PrimitiveAffineProfile.ElementaryChart.d, hdegree] using hcard.symm
+    simpa [PrimitiveAffineProfile.ElementaryChart.d, hdegree] using! hcard.symm
   exact degreeSixteen_primePower_unique P.p_prime (by norm_num : Nat.Prime 2)
     C.d_pos (by norm_num) hpower
 
@@ -69,7 +70,7 @@ theorem exists_complementLinearEmbedding_degreeSixteen
   have hp_hd := P.degreeSixteen_prime_dimension hprimitive x hdegree
   have hp : P.p = 2 := hp_hd.1
   have hfin : Module.finrank (ZMod P.p) C.V = 4 := by
-    simpa [C, PrimitiveAffineProfile.ElementaryChart.d] using hp_hd.2
+    simpa [C, PrimitiveAffineProfile.ElementaryChart.d] using! hp_hd.2
   let basis : Module.Basis (Fin 4) (ZMod P.p) C.V :=
     Module.finBasisOfFinrankEq (ZMod P.p) C.V hfin
   let rho := (P.complementRepresentationCore hprimitive C x).ρ
@@ -81,7 +82,7 @@ theorem exists_complementLinearEmbedding_degreeSixteen
     apply P.complementRepresentationCore_injective hprimitive C x
     have hab' : Representation.asGroupHom rho a = Representation.asGroupHom rho b := by
       exact (Matrix.GeneralLinearGroup.toLin' basis).symm.injective (by
-        simpa [phi0] using hab)
+        simpa [phi0] using! hab)
     exact congrArg Units.val hab'
   let e : ZMod P.p ≃+* ZMod 2 := ZMod.ringEquivCongr hp
   let phi : P.complement x →* Matrix.GeneralLinearGroup (Fin 4) (ZMod 2) :=
@@ -93,7 +94,7 @@ theorem exists_complementLinearEmbedding_degreeSixteen
   ext i j
   apply e.injective
   have hij := congrArg (fun g : Matrix.GeneralLinearGroup (Fin 4) (ZMod 2) => g i j) hab
-  simpa [phi] using hij
+  simpa [phi] using! hij
 
 noncomputable def complementLinearMap_degreeSixteen
     (P : PrimitiveAffineProfile L Ω) (hprimitive : MulAction.IsPreprimitive L Ω)
@@ -136,7 +137,7 @@ theorem translationCoordinates_degreeSixteen_nonempty
   letI : Module (ZMod 2) C.V := C.module
   letI : FiniteDimensional (ZMod 2) C.V := C.finiteDimensional
   have hfin : Module.finrank (ZMod 2) C.V = 4 := by
-    simpa only [ElementaryChart.d] using
+    simpa only [ElementaryChart.d] using!
       (Q.degreeSixteen_prime_dimension hprimitive x hdegree).2
   let basis : Module.Basis (Fin 4) (ZMod 2) C.V :=
     Module.finBasisOfFinrankEq (ZMod 2) C.V hfin
@@ -202,7 +203,7 @@ private def degreeSixteen_invariantTranslations (_x : Ω)
     (a : P.V ≃* Multiplicative (Fin 4 → ZMod 2))
     (W : Submodule (ZMod 2) (Fin 4 → ZMod 2)) : Subgroup P.V where
   carrier := {v | (a v).toAdd ∈ W}
-  one_mem' := by simpa using W.zero_mem
+  one_mem' := by simpa using! W.zero_mem
   mul_mem' := by
     intro u v hu hv
     change (a (u * v)).toAdd ∈ W
@@ -240,7 +241,7 @@ theorem invariantCoordinateSubmoduleSixteen_eq_bot_or_top
     · exact Or.inl ((K₀.map_eq_bot_iff_of_injective P.V.subtype_injective).mp hbot)
     · right
       apply Subgroup.map_injective P.V.subtype_injective
-      simpa only [K, ← MonoidHom.range_eq_map, Subgroup.range_subtype] using htop
+      simpa only [K, ← MonoidHom.range_eq_map, Subgroup.range_subtype] using! htop
   rcases hK₀ with hbot | htop
   · left
     apply eq_bot_iff.mpr
@@ -248,19 +249,19 @@ theorem invariantCoordinateSubmoduleSixteen_eq_bot_or_top
     let t : P.V := a.symm (Multiplicative.ofAdd v)
     have ht : t ∈ K₀ := by
       change (a t).toAdd ∈ W
-      simpa [t] using hv
+      simpa [t] using! hv
     rw [hbot] at ht
     have ht1 : t = 1 := Subgroup.mem_bot.mp ht
     apply (Submodule.mem_bot (R := ZMod 2)).mpr
     have he := congrArg (fun t : P.V => (a t).toAdd) ht1
-    simpa [t] using he
+    simpa [t] using! he
   · right
     apply top_le_iff.mp
     intro v _
     let t : P.V := a.symm (Multiplicative.ofAdd v)
     have ht : t ∈ K₀ := by rw [htop]; exact Subgroup.mem_top t
     change (a t).toAdd ∈ W at ht
-    simpa [t] using ht
+    simpa [t] using! ht
 
 end SymmetricSubgroupAsymptotics.PrimitiveAffineProfile
 

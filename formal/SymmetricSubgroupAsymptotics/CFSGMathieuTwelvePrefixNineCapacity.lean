@@ -7,6 +7,7 @@ are untrusted until all finite kernel checks and semantic bridges pass.
 No resource cap is raised and no other first-prefix assertion is made.
 This local bound does not assert a global sum or fixed-A capacity24. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwelvePrefixNineCapacity

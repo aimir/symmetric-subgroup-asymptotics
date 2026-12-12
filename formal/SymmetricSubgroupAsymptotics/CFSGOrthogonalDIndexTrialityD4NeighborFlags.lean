@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ThreeExtensions
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ThreeExtensions
+
+@[expose] public section
 
 /-! Neighbours of the original D4 root plane retain their actual
 intersection line and their actual singular three-space. These are
 literal submodules, before any quotient by twins or triality action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace
@@ -77,6 +82,6 @@ theorem neighbor_threeSpace_intersection (S : Neighbors K) :
     (neighborOppositeParameters K S).1 (neighborOppositeParameters K S).2
   change ((threeExtensionRulingEquiv K)
     ((threeExtensionRulingEquiv K).symm (neighborThreeSpace K S))).val = _ at hh
-  simpa only [Equiv.apply_symm_apply] using hh
+  simpa only [Equiv.apply_symm_apply] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

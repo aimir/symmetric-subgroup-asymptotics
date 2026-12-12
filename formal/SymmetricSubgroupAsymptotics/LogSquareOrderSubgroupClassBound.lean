@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.LogSquareOrderClassNumerics
-import Mathlib.Algebra.Group.Subgroup.Finite
-import Mathlib.Algebra.Group.ConjFinite
+module
+
+public import SymmetricSubgroupAsymptotics.LogSquareOrderClassNumerics
+public import Mathlib.Algebra.Group.Subgroup.Finite
+public import Mathlib.Algebra.Group.ConjFinite
+
+@[expose] public section
 
 /-! The logarithmic-square order ceiling pays the class-count cube for
 every actual subgroup. No class-count monotonicity is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.LogSquareOrderSubgroupClassBound
 
 theorem subgroup_class_cube_le {G : Type*} [Group G] [Finite G]

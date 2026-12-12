@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineHeadOrderBudget
 are also closed in the affine case. No affine representative classification
 or socle-quotient row is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -51,7 +52,7 @@ private theorem affine_head_receipt (i : Fin 336) : AffineHeadRowBudget (primiti
       primitiveCompositionBoundRow i∈primitiveCompositionBoundRows21To27.toList ∨
       primitiveCompositionBoundRow i∈primitiveCompositionBoundRows28To36.toList ∨
       primitiveCompositionBoundRow i∈primitiveCompositionBoundRows37To44.toList := by
-    simpa only [primitiveCompositionBoundRows,Array.toList_append,List.mem_append,or_assoc] using hm
+    simpa only [primitiveCompositionBoundRows,Array.toList_append,List.mem_append,or_assoc] using! hm
   rcases hc with h|h|h|h|h
   · exact first_affine_head_receipt _ h
   · exact second_affine_head_receipt _ h
@@ -79,13 +80,13 @@ theorem affine_strictHead_of_exceptional
       · have hh := P.relativeHead_add_degreeFactorization_budget inferInstance 3 (by
           rcases hpow with h|h <;> omega) N
         rw [hv] at hh
-        have hn := hbudget.1 (by simpa only [M.degree_eq] using hpow)
+        have hn := hbudget.1 (by simpa only [M.degree_eq] using! hpow)
         rw [M.degree_eq] at hn
         omega
       by_cases hprime : Nat.card X=11 ∨ Nat.card X=13
       · have hp : (Nat.card X).Prime := by rcases hprime with h|h <;> rw [h] <;> decide
         have hb := P.card_le_degree_sq_of_degree_prime inferInstance hp
-        have hn := hbudget.2 (by simpa only [M.degree_eq] using hprime) (by
+        have hn := hbudget.2 (by simpa only [M.degree_eq] using! hprime) (by
           rw [←M.order_eq hk,M.degree_eq]
           exact hb)
         have hh := primeRelativeHead_le_groupFactorization 3 N

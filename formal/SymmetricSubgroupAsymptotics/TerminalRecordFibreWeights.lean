@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.TerminalIncidenceSum
-import SymmetricSubgroupAsymptotics.TerminalRankRecords
-import SymmetricSubgroupAsymptotics.TerminalPullbackFibres
-import SymmetricSubgroupAsymptotics.BinaryCharacterProducts
+module
+
+public import SymmetricSubgroupAsymptotics.TerminalIncidenceSum
+public import SymmetricSubgroupAsymptotics.TerminalRankRecords
+public import SymmetricSubgroupAsymptotics.TerminalPullbackFibres
+public import SymmetricSubgroupAsymptotics.BinaryCharacterProducts
+
+@[expose] public section
 
 /-! Exact original image fibres and all central-fibre weights of their records. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 namespace SymmetricSubgroupAsymptotics
@@ -22,6 +27,9 @@ theorem terminalCriticalPullback_card
         L.map (terminalPullbackProjection (criticalProductQuotient a s)
           (terminalCriticalRecordHom a s (terminalExteriorMap T) p))=⊤} : ℝ) =
       terminalCriticalMapWeight a s u T p := by
+  letI : Finite (Module.Dual (ZMod 2) (ι → ZMod 2)) :=
+    Finite.of_injective (fun f : Module.Dual (ZMod 2) (ι → ZMod 2) =>
+      (f : (ι → ZMod 2) → ZMod 2)) DFunLike.coe_injective
   let π := terminalPullbackProjection (criticalProductQuotient a s)
     (terminalCriticalRecordHom a s (terminalExteriorMap T) p)
   let e := terminalPullbackKernelChart (criticalProductQuotient a s)

@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.FiniteBilinearPrefixOrbits
 into the actual norm-one shell in its remaining coordinates. The SAME
 source subgroup and its actual point stabilizer are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -82,7 +83,7 @@ theorem next_step_card
         apply Fin.ext
         change k+(i.val-k)=i.val
         omega
-      simpa only [heq] using hj
+      simpa only [heq] using! hj
   have hO : Nat.card O ≤
       FiniteDiagonalNormShellRecurrence.shellCard (fun a : K => sigma a*a) (n-k) :=
     Nat.card_le_card_of_injective encode hinj

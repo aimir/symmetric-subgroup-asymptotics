@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.RepeatedMarkerNormalizedProfile
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerNormalizedProfile
+
+@[expose] public section
 
 /-!
 # Complete natural support parameters for the positive-defect marker family
@@ -10,6 +14,7 @@ to the actual positive-defect parameter fibre, without a profile-count factor.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

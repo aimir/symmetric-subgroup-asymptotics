@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBLinearPolarIsometry
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBFieldNormalization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBLinearPolarIsometry
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBFieldNormalization
+
+@[expose] public section
 
 /-! The actual original B point/plane automorphism is realized by ONE
 coordinate field map followed by a literal special isometry. Global
 field coherence and whole-space linear realization are proved above;
 no independent polar-automorphism classification is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBSemilinearPolarIsometry
 open CFSGOrthogonalBSerreMatrices CFSGOrthogonalBSpecialFormGroup CFSGPolarSubspacePoints

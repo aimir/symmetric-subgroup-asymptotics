@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.FusionPointingRatio
+module
+
+public import SymmetricSubgroupAsymptotics.FusionPointingRatio
+
+@[expose] public section
 
 /-!
 # Exponential cold rows with the original divisor

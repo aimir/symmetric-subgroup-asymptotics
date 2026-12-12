@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspacePoints
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspacePoints
+
+@[expose] public section
 
 /-! Compatible literal point/plane bijections transport every Q-zero
 submodule. Addition uses an ACTUAL image singular plane. Every resulting
 vector lies on an original Q-zero image ray, retaining Q also in char2. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspacePoints
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
@@ -16,8 +21,8 @@ def imageSubmodule (W : Subspaces Q) : Submodule K V where
   add_mem' := by
     rintro x y (rfl | ⟨P, hP, hx⟩) (rfl | ⟨R, hR, hy⟩)
     · exact Or.inl (zero_add 0)
-    · exact Or.inr ⟨R, hR, by simpa only [zero_add] using hy⟩
-    · exact Or.inr ⟨P, hP, by simpa only [add_zero] using hx⟩
+    · exact Or.inr ⟨R, hR, by simpa only [zero_add] using! hy⟩
+    · exact Or.inr ⟨P, hP, by simpa only [add_zero] using! hx⟩
     by_cases hz : x + y = 0
     · exact Or.inl hz
     by_cases he : P = R
@@ -31,7 +36,7 @@ def imageSubmodule (W : Subspaces Q) : Submodule K V where
     let S := ray Q (x + y) hz ((l L).property.2 (x + y) hxy)
     have hs : S.val ≤ (l L).val := (Submodule.span_singleton_le_iff_mem _ _).mpr hxy
     have hi : (f.symm S).val ≤ L.val := (hinc (f.symm S) L).mp (by
-      simpa only [f.apply_symm_apply] using hs)
+      simpa only [f.apply_symm_apply] using! hs)
     refine Or.inr ⟨f.symm S, hi.trans (sup_le hP hR), ?_⟩
     rw [f.apply_symm_apply]
     exact Submodule.subset_span (by simp)
@@ -49,7 +54,7 @@ theorem point_le_image_iff (W : Subspaces Q) (P : Points Q) :
     rcases h hv with hz | ⟨R, hR, hvR⟩
     · exact False.elim (hv0 hz)
     · have he := f.injective (point_eq_of_common_nonzero Q (f P) (f R) v hv hvR hv0)
-      simpa only [he] using hR
+      simpa only [he] using! hR
   · intro h v hv
     exact Or.inr ⟨P, h, hv⟩
 

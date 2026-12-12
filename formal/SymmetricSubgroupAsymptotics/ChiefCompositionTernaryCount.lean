@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.ChiefCompositionLength
-import SymmetricSubgroupAsymptotics.SubnormalCompositionIndices
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import SymmetricSubgroupAsymptotics.ChiefCompositionLength
+public import SymmetricSubgroupAsymptotics.SubnormalCompositionIndices
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 /-! A chosen actual chief series is bounded by the number of actual
 order-three composition factors in any supplied composition series.

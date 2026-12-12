@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalOppositeAlignment
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalOppositeSylows
-import SymmetricSubgroupAsymptotics.CFSGOppositeSylowOfAlignment
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalOppositeAlignment
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalOppositeSylows
+public import SymmetricSubgroupAsymptotics.CFSGOppositeSylowOfAlignment
+
+@[expose] public section
 
 /-! Every automorphism of the SAME original simple triality model can
 be adjusted by an actual inner automorphism to fix both literal signed
 subgroups. Negative Sylow status is a conclusion of the proved opposite
 alignment, not a fixed-group recognition premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalPairAlignment

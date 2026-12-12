@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.BinaryFourLocalCubicPointGauge
 /-! The moving-fibre gauges distinguish translations (no fixed point)
 from odd affine involutions (a fixed point). Only four points are checked. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryFourLocalInvolutionPointGauge
@@ -32,7 +33,7 @@ theorem translation_gauge (t : Equiv.Perm Local) (ht : t^2 = 1)
   intro v
   change BinaryFourLocalCubicPointGauge.candidate j
       (t ((BinaryFourLocalCubicPointGauge.candidate j).symm v)) = translation v
-  simpa only [Equiv.apply_symm_apply] using
+  simpa only [Equiv.apply_symm_apply] using!
     hj ((BinaryFourLocalCubicPointGauge.candidate j).symm v)
 
 theorem reflection_gauge (t : Equiv.Perm Local) (ht : t^2 = 1) (hne : t ≠ 1)
@@ -59,7 +60,7 @@ theorem reflection_gauge (t : Equiv.Perm Local) (ht : t^2 = 1) (hne : t ≠ 1)
   change BinaryFourLocalCubicPointGauge.candidate j
       (t ((BinaryFourLocalCubicPointGauge.candidate j).symm v)) =
         BinaryFourLocalCubicPointGauge.reflection v
-  simpa only [Equiv.apply_symm_apply] using
+  simpa only [Equiv.apply_symm_apply] using!
     hj ((BinaryFourLocalCubicPointGauge.candidate j).symm v)
 
 end SymmetricSubgroupAsymptotics.BinaryFourLocalInvolutionPointGauge

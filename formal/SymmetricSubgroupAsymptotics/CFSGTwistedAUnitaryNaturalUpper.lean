@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalForm
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalSL
-import SymmetricSubgroupAsymptotics.CFSGUpperUnitriangular
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalForm
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalSL
+public import SymmetricSubgroupAsymptotics.CFSGUpperUnitriangular
+
+@[expose] public section
 
 /-! The literal three-block upper arrays are actual natural elementary
 matrices after the displayed Fin reindex. Determinant1, upperness and

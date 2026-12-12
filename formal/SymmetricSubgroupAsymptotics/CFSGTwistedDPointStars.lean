@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDStarSeed
-import SymmetricSubgroupAsymptotics.CFSGSingularPlaneTriangle
-import SymmetricSubgroupAsymptotics.CFSGIncidenceStarAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDStarSeed
+public import SymmetricSubgroupAsymptotics.CFSGSingularPlaneTriangle
+public import SymmetricSubgroupAsymptotics.CFSGIncidenceStarAction
+
+@[expose] public section
 
 /-! The actual fixed-field singular points are reconstructed from R11
 on the SAME singular two-planes. Every local seed, triangle and bridge
 condition is proved from actual quadratic geometry in all characteristics,
 including original rank four. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDPointStars
@@ -34,7 +39,7 @@ theorem point_nonzero (s : ℕ) (q : CFSG.PrimePower) (U : SingularPoints s q) :
   intro he
   have hz := congrArg
     (fun P : Submodule (fixedField q) (fixedSpace (s + 2) q) => Module.finrank (fixedField q) P) he
-  dsimp only at hz
+  dsimp -failIfUnchanged only at hz
   rw [U.property.1, finrank_bot] at hz
   omega
 

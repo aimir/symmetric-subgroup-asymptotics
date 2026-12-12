@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiTorusFirstLayer
-import SymmetricSubgroupAsymptotics.CFSGSuzukiCentralPermutationDegree
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiTorusFirstLayer
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiCentralPermutationDegree
+
+@[expose] public section
 
 /-! Exact central extension data of the ACTUAL Suzuki unipotent group.
 The square map and the literal torus weight are recorded before applying
 any prime-field annihilator or point-stabilizer estimate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical CharTwo

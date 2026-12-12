@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.BinaryPlaneWreathActualOddKernelConsequences
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPlaneWreathActualOddKernelConsequences
+
+@[expose] public section
 
 /-! The actual sign-projection kernel is abelian of odd order, independently
 of correlations among its local coordinates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -30,7 +35,7 @@ theorem cube_eq_one (g : oddKernel C) : g^3=1 := by
 
 theorem isPGroup_three : IsPGroup 3 (oddKernel C) := by
   intro g
-  exact ⟨1,by simpa using cube_eq_one C g⟩
+  exact ⟨1,by simpa using! cube_eq_one C g⟩
 
 private theorem cubic_permutations_commute :
     ∀ g h : Equiv.Perm (Fin 3), g^3=1 → h^3=1 → g*h=h*g := by

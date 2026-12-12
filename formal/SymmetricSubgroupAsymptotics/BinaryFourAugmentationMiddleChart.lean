@@ -7,6 +7,7 @@ operator is the direct sum of two trivial coordinates and localCycle.
 All statements are identities on the existing augmentation module. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryFourBlockAugmentation

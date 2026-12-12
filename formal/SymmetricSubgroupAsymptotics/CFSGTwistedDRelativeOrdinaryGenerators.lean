@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeParameterHoms
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeProjectiveModel
-import SymmetricSubgroupAsymptotics.FiniteHomFamilyOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.PrimeFieldBasisOrdinaryGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeParameterHoms
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeProjectiveModel
+public import SymmetricSubgroupAsymptotics.FiniteHomFamilyOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.PrimeFieldBasisOrdinaryGenerators
+
+@[expose] public section
 
 /-! Ordinary generation of the actual relative D root group and its
 same original full-centre quotient. Every signed chain parameter costs
 f generators and every signed paired parameter costs 2f. Their literal
 homomorphism ranges generate, yielding 2*(n+2)*f in relative rank n. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeOrdinaryGenerators
@@ -108,7 +113,7 @@ theorem original_exists_generating_finset (s : ℕ) (q : CFSG.PrimePower)
   refine ⟨S.image f, ?_, Finset.card_image_le.trans ?_⟩
   · rw [Finset.coe_image, ← MonoidHom.map_closure, hS,
       Subgroup.map_top_of_surjective f hf]
-  · simpa only [Nat.add_assoc, show (2 : ℕ)+2 = 4 by decide] using hcard
+  · simpa only [Nat.add_assoc, show (2 : ℕ)+2 = 4 by decide] using! hcard
 
 theorem original_genRank_le_twice_rank_mul_exponent (s : ℕ) (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.TwistedD (s+4) q)] :

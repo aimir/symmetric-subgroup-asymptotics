@@ -7,6 +7,7 @@ literal projective action has four points and a scalar kernel of order
 at most two. The argument uses no catalogue or permutation-generator
 input beyond the internally proved four-point theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.TernaryLinearPlaneOrdinaryGenerators
@@ -21,7 +22,7 @@ theorem genRank_le_three (ρ : H →* (V ≃ₗ[Scalar] V))
   let f := pointHom ρ
   have hk : MarkedC4.genRank f.ker ≤ 1 :=
     FiniteGroupBinaryOrderGenerators.genRank_le_of_card_le_two_pow f.ker 1
-      (by simpa only [pow_one] using pointHom_kernel_card_le_two ρ hV hρ)
+      (by simpa only [pow_one] using! pointHom_kernel_card_le_two ρ hV hρ)
   have hr : MarkedC4.genRank f.range ≤ 2 :=
     SmallFourPointOrdinaryGenerators.genRank_le_two
       (G := f.range) (X := Projectivization Scalar V) (projective_card hV)

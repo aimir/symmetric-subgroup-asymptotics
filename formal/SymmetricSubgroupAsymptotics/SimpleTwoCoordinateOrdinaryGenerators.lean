@@ -6,6 +6,7 @@ an injective coordinate or a full actual axis. With an actual coordinate
 swapper, either case pays the rank of one local group above the original
 normal quotient. Arbitrary diagonal correlations are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.SimpleTwoCoordinateOrdinaryGenerators

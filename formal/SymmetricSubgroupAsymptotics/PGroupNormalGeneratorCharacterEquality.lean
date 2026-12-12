@@ -24,9 +24,12 @@ theorem pGroup_exists_normal_generating_tuple_primeRelativeHead
     ∃ x : Fin (Module.finrank (ZMod p) (primeRelativeCharacters p N)) → G,
       (∀ i, x i ∈ N) ∧ Subgroup.normalClosure (Set.range x) = N := by
   let R := primeRelativeCharacters p N
+  haveI : Module.Free (ZMod p) R := Module.Free.of_divisionRing (ZMod p) R
+  haveI : Module.IsReflexive (ZMod p) R := inferInstance
   let b : Module.Basis (Fin (Module.finrank (ZMod p) R)) (ZMod p)
       (Module.Dual (ZMod p) R) :=
-    Module.finBasisOfFinrankEq (ZMod p) (Module.Dual (ZMod p) R) Subspace.dual_finrank_eq
+    Module.finBasisOfFinrankEq (ZMod p) (Module.Dual (ZMod p) R)
+      (by convert (Subspace.dual_finrank_eq (K := ZMod p) (V := R)) using 2)
   choose n hn using fun i => primeRelativeEvaluation_surjective p N (Multiplicative.ofAdd (b i))
   let x : Fin (Module.finrank (ZMod p) R) → G := fun i => (n i : G)
   let H := Subgroup.normalClosure (Set.range x)

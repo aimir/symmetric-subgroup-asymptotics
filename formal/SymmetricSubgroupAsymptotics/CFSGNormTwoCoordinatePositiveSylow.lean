@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateGoodSylow
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateElementaryRootParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateGoodSylow
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateElementaryRootParameters
+
+@[expose] public section
 
 /-! Exposes the LITERAL positive subgroup as a Sylow, using the proved
 normalizer p-maximality. The word-identity/sign premises have existing

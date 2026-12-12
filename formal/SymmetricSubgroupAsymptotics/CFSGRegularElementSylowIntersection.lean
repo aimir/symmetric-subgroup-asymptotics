@@ -1,7 +1,11 @@
-import Mathlib.GroupTheory.Sylow
-import Mathlib.GroupTheory.Solvable
-import Mathlib.Algebra.Group.Subgroup.Pointwise
-import Mathlib.Tactic.Group
+module
+
+public import Mathlib.GroupTheory.Sylow
+public import Mathlib.GroupTheory.Solvable
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Intersecting an actual Sylow with a subgroup containing an element
 that lies in a unique conjugate Sylow again gives a Sylow. Its normalizer
@@ -19,7 +23,7 @@ def intersectionSylow (P : Sylow p G) (R : Subgroup G) (r : G)
     (hreg : ∀ g : G, g⁻¹ * r * g ∈ (P : Subgroup G) →
       g ∈ Subgroup.normalizer (P : Set G)) : Sylow p R where
   toSubgroup := (P : Subgroup G).subgroupOf R
-  isPGroup' := by
+  maximal_isPGroup.left := by
     let f : (P : Subgroup G).subgroupOf R →* (P : Subgroup G) :=
       { toFun := fun x => ⟨x.val.val, x.property⟩
         map_one' := rfl
@@ -29,14 +33,15 @@ def intersectionSylow (P : Sylow p G) (R : Subgroup G) (r : G)
     apply Subtype.ext
     apply Subtype.ext
     exact congrArg (fun z : (P : Subgroup G) => z.val) h
-  is_maximal' := by
+  maximal_isPGroup.right := by
     intro Q hQ hUQ
+    refine le_of_eq ?_
     have hmapP : IsPGroup p (Q.map R.subtype) := hQ.map R.subtype
     obtain ⟨S, hQS⟩ := hmapP.exists_le_sylow
     obtain ⟨g, hg⟩ := MulAction.exists_smul_eq G P S
     have he : (P : Subgroup G).map (MulAut.conj g).toMonoidHom = (S : Subgroup G) := by
       have hh := congrArg (fun T : Sylow p G => (T : Subgroup G)) hg
-      simpa only [Sylow.smul_def, Sylow.pointwise_smul_def, Subgroup.pointwise_smul_def] using hh
+      simpa only [Sylow.smul_def, Sylow.pointwise_smul_def, Subgroup.pointwise_smul_def] using! hh
     have hrS : r ∈ (S : Subgroup G) :=
       hQS ⟨⟨r, hrR⟩, hUQ hrP, rfl⟩
     rw [← he] at hrS
@@ -62,8 +67,8 @@ theorem normalizer_intersection_soluble (P : Sylow p G) (R : Subgroup G) (r : G)
     (hrP : r ∈ (P : Subgroup G)) (hrR : r ∈ R)
     (hreg : ∀ g : G, g⁻¹ * r * g ∈ (P : Subgroup G) →
       g ∈ Subgroup.normalizer (P : Set G))
-    [IsSolvable (Subgroup.normalizer (P : Set G))] :
-    IsSolvable (Subgroup.normalizer
+    [Group.IsSolvable (Subgroup.normalizer (P : Set G))] :
+    Group.IsSolvable (Subgroup.normalizer
       (((P : Subgroup G).subgroupOf R) : Set R)) := by
   let V := (P : Subgroup G).subgroupOf R
   let NR := Subgroup.normalizer (V : Set R)
@@ -74,7 +79,7 @@ theorem normalizer_intersection_soluble (P : Sylow p G) (R : Subgroup G) (r : G)
     have hrV : (⟨r, hrR⟩ : R) ∈ V := hrP
     have hh := (Subgroup.mem_normalizer_iff.mp hxinv (⟨r, hrR⟩ : R)).mp hrV
     have hh' : x.val⁻¹ * (⟨r, hrR⟩ : R) * x.val ∈ V := by
-      simpa only [inv_inv] using hh
+      simpa only [inv_inv] using! hh
     exact hh'
   let f : NR →* NG :=
     { toFun := fun x => ⟨x.val.val, hmap x⟩
@@ -85,6 +90,6 @@ theorem normalizer_intersection_soluble (P : Sylow p G) (R : Subgroup G) (r : G)
     apply Subtype.ext
     apply Subtype.ext
     exact congrArg (fun z : NG => z.val) h
-  exact solvable_of_solvable_injective (f := f) hf
+  exact Group.isSolvable_of_isSolvable_injective (f := f) hf
 
 end SymmetricSubgroupAsymptotics.CFSGRegularElementSylowIntersection

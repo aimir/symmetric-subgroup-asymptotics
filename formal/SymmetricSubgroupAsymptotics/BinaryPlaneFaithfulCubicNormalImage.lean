@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryPlaneFaithfulOriginalOrder
 the faithful quartet top. The acting cubic and quotient denominator are
 transported along the same displayed group equivalence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneFaithfulCubicNormalImage
 open BinaryPlaneAlternatingKernelPartition (Frame)
@@ -28,10 +31,10 @@ theorem transport {B D : Type} [Group B] [Group D]
     intro he
     apply hn
     apply e.injective
-    simpa only [map_one] using he
+    simpa only [map_one] using! he
   apply hfix (e a) hcub hne x hx
   simpa only [f',MonoidHom.comp_apply,MulEquiv.coe_toMonoidHom,
-    MulEquiv.symm_apply_apply] using hh
+    MulEquiv.symm_apply_apply] using! hh
 
 theorem above_alternating (B : Subgroup (Equiv.Perm (Fin 4)))
     (hB : alternatingGroup (Fin 4)≤B) : Property B := by

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspaceEquivalence
-import Mathlib.GroupTheory.Perm.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspaceEquivalence
+public import Mathlib.GroupTheory.Perm.Basic
+
+@[expose] public section
 
 /-! Compatible original actions on Q-singular points and planes extend
 coherently to every original Q-singular subspace. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspacePoints
 variable {K V A : Type*} [Field K] [AddCommGroup V] [Module K V]
@@ -27,7 +32,7 @@ def subspaceAction : A →* Equiv.Perm (Subspaces Q) where
     apply subspace_ext Q
     intro P
     have h := subspacePermutation_incidence Q pointHom planeHom hinc 1 W P
-    simpa only [map_one, Equiv.Perm.one_apply] using h
+    simpa only [map_one, Equiv.Perm.one_apply] using! h
   map_mul' := by
     intro a b
     apply Equiv.ext

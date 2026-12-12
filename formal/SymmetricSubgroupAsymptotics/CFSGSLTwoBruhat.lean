@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGPSLTwoRootCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPSLTwoRootCoordinates
+
+@[expose] public section
 
 /-! Literal two-cell coordinates in SL2 over the original arbitrary
 field. The big-cell Borel coordinate is obtained by actual matrix

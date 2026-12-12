@@ -1,10 +1,15 @@
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.Fin
-import Mathlib.Order.Antichain
+module
+
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Fin
+public import Mathlib.Order.Antichain
+
+@[expose] public section
 
 /-! Explicit symmetric chains in a product of two finite chains. This is
 the constructive rectangle step for mixed-prime chain-product width. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.RectangleSymmetricChains
@@ -84,6 +89,6 @@ theorem antichain_card_le {m n : ℕ} (s : Finset (Fin m×Fin n))
     rcases same_colour_comparable a.val b.val hc with h|h
     · exact hs.eq a.property b.property h
     · exact hs.eq' a.property b.property h
-  simpa only [Fintype.card_coe,Fintype.card_fin] using Fintype.card_le_of_injective code hi
+  simpa only [Fintype.card_coe,Fintype.card_fin] using! Fintype.card_le_of_injective code hi
 
 end SymmetricSubgroupAsymptotics.RectangleSymmetricChains

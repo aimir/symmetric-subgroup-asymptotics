@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.Tactic.Group
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Basic
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Conjugation-closure and a finite-order normalizer criterion.
 No finiteness of the ambient group or of its subgroup is required. -/

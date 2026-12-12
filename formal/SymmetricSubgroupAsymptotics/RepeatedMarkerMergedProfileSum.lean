@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.RepeatedMarkerMergedProfile
-import SymmetricSubgroupAsymptotics.Statements
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerMergedProfile
+public import SymmetricSubgroupAsymptotics.Statements
+
+@[expose] public section
 
 /-!
 # One ordinary target count for all distinct merged exterior profiles
@@ -13,6 +17,7 @@ exterior profile. No restriction on the number of profiles is assumed.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

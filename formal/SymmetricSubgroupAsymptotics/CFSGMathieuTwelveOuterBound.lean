@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGMathieuTwelveOuterBudgetOfFixedCapacity
 budget internally. The normalizer inequality gives outer order at most
 five, and the proved least-index lower bound pays the logarithmic budget. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwelveOuterBound
@@ -40,7 +41,7 @@ theorem sufficient_outer_budget [Finite CFSG.Models.Presentations.M12.Model]
     have h := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
       (by norm_num : (0 : ℝ) < (2 : ℝ)^2) hle
     simpa only [Real.logb_pow,Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),
-      mul_one,Nat.cast_ofNat] using h
+      mul_one,Nat.cast_ofNat] using! h
   have hout : (Nat.card (Outer CFSG.Models.Presentations.M12.Model) : ℝ) ≤ 5 := by
     exact_mod_cast outer_card_le_five
   exact SufficientOuterOrderBudget.of_sharp (by omega) (by linarith)

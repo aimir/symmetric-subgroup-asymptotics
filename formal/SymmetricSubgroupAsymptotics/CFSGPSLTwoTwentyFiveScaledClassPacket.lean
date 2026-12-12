@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.CFSGPSLTwoOuterBound
 original outer bound and actual15-point proper-index obstruction. The
 scaled inequality is derived, rather than added as a profile premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPSLTwoTwentyFiveScaledClassPacket
@@ -26,7 +27,7 @@ theorem class_card_le_fifteen (q : CFSG.PrimePower) (hq : q.order=25) :
 theorem outer_card_le_four (q : CFSG.PrimePower) (hq : q.order=25) :
     Nat.card (Outer (CFSG.Models.A 1 q))≤4 := by
   have he := (parameters q hq).2
-  simpa only [he,Nat.reduceMul] using CFSGPSLTwoOuterBound.typeA_rank_one_outer_card q
+  simpa only [he,Nat.reduceMul] using! CFSGPSLTwoOuterBound.typeA_rank_one_outer_card q
 
 theorem scaled_class_cube_le_proper_index (q : CFSG.PrimePower) (hq : q.order=25)
     (K : Subgroup (CFSG.Models.A 1 q)) (hK : K≠⊤) :

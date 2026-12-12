@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryFamilies
-import Mathlib.Algebra.Group.Subgroup.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryFamilies
+public import Mathlib.Algebra.Group.Subgroup.Finite
+
+@[expose] public section
 
 /-!
 # Reversible transport through original proper subdirect carriers
@@ -10,6 +14,7 @@ the source, the common quotient, or the replacement groups is assumed.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

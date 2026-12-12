@@ -1,6 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWordString
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNonrootDegreeZero
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticAdjointWeylString
+module
+
+public import Mathlib.Algebra.Lie.OfAssociative
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWordString
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNonrootDegreeZero
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticAdjointWeylString
+
+@[expose] public section
 
 /-! Length-two strings for an ACTUAL arbitrary positive lattice root and
 a simple root of pairing -1. The two extra bracket degrees have norm six;
@@ -9,6 +14,7 @@ No ambient-matrix root-space recognition premise is used. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootStrings
 open CFSGIntegerMatrixPairing CFSGNormTwoRootPairing CFSGSerreQuadraticMatrix
 open CFSGNormTwoGeckIntegralRealization CFSGNormTwoGeckLatticeDegree

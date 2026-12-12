@@ -9,6 +9,7 @@ socle quotient from a large prime cycle. Its fixed-point action receives
 the independently proved all-subgroups degree10 budget. No full Outer
 order or simple index-square bound is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

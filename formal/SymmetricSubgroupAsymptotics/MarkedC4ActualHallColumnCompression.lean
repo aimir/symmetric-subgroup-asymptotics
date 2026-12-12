@@ -6,6 +6,7 @@ No elementary-exponent assumption is imposed on A. Its total column mass is
 DERIVED from its actual order, and the two literal C4 mark columns remain
 separate. This is the missing general scope before actual Case-I coding. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualHallColumnCompression
@@ -54,7 +55,7 @@ theorem exponent_le (m r : ℕ) (A : Type) [CommGroup A] [Finite A]
   have hmass' : (col A 0 : ℝ)+col A 1+
       ∑ k ∈ Finset.range m,(col A (k+2) : ℝ)≤a/2 := by
     rw [Finset.sum_range_add] at hmass
-    simpa only [Finset.sum_range_succ,Finset.sum_range_zero,zero_add,Nat.reduceAdd,Nat.add_comm] using hmass
+    simpa only [Finset.sum_range_succ,Finset.sum_range_zero,zero_add,Nat.reduceAdd,Nat.add_comm] using! hmass
   have hcomp := psi_twoColumn_packet_compression (Finset.range m)
     (fun k => (col A (k+2) : ℝ)) (fun k => (col (Abelianization E) (k+2) : ℝ))
     (a := a) (a₀ := col A 0) (a₁ := col A 1) (r := r)
@@ -73,7 +74,7 @@ theorem exponent_le (m r : ℕ) (A : Type) [CommGroup A] [Finite A]
     simp only [add_zero,Nat.add_comm]
   simp_rw [htail]
   simpa only [Finset.sum_range_succ,Finset.sum_range_zero,zero_add,
-    col_prod_cyclicFourCoordinates,Nat.reduceLT,if_true,Nat.cast_add,Nat.add_comm,add_comm] using hcomp
+    col_prod_cyclicFourCoordinates,Nat.reduceLT,if_true,Nat.cast_add,Nat.add_comm,add_comm] using! hcomp
 
 /-- Exact actual Hall fibre, with the complete prefactor retained. Its
 constant column depth is paid by the subsequent fixed-cutoff polynomial. -/

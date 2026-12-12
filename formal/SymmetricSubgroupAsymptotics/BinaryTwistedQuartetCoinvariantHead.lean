@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryTwistedQuartetOutsideRadicalHead
 invariant binary subspace of the cubic-twisted quartet representation.
 This is the translation half of original-N cubic-type sharing. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryTwistedQuartetCoinvariantHead
 open BinaryTwistedQuartetPolynomial (Bit)

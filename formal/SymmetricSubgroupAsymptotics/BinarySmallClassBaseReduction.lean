@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryEightBlockClassInduction
-import Mathlib.Data.Fintype.EquivFin
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryEightBlockClassInduction
+public import Mathlib.Data.Fintype.EquivFin
+
+@[expose] public section
 
 /-! Reduction of the all-subgroup degree-at-most-eight class base to three
 finite transitive bounds. Empty and singleton actions are proved directly;
@@ -8,6 +12,7 @@ complementary kernel. The finite transitive inputs are still explicit.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

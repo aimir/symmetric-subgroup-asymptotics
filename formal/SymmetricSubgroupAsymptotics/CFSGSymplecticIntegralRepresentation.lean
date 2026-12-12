@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSerreRepresentation
-import SymmetricSubgroupAsymptotics.CFSGSerreIntegralRepresentation
-import Mathlib.Algebra.Module.Submodule.Equiv
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSerreRepresentation
+public import SymmetricSubgroupAsymptotics.CFSGSerreIntegralRepresentation
+public import Mathlib.Algebra.Module.Submodule.Equiv
+
+@[expose] public section
 
 /-! The concrete rational type-C representation sends the original
 integral Serre lattice to literal integer matrices. It therefore restricts
@@ -8,6 +12,7 @@ to a genuine integer-linear representation, without source faithfulness. -/
 set_option autoImplicit false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
+attribute [local instance 100] LieRing.ofAssociativeRing
 open CFSG.Models.Chevalley
 
 def integerMatrices (r : ℕ) : Subring (Mat ℚ r) := (Int.castRingHom ℚ).mapMatrix.range

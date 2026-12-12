@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLiftedWeylWords
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalizerDiagram
-import SymmetricSubgroupAsymptotics.CFSGCartanDiagramLinearAction
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWordLatticeSupport
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartanKernel
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckDiagonalKernel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLiftedWeylWords
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalizerDiagram
+public import SymmetricSubgroupAsymptotics.CFSGCartanDiagramLinearAction
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWordLatticeSupport
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartanKernel
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckDiagonalKernel
+
+@[expose] public section
 
 /-! The genuine paired Weyl subgroup normalizing the actual positive group
 has a soluble diagram image and a diagonal matrix kernel. No matrix-to-
@@ -62,9 +66,9 @@ def diagramProjection (K : Type) [Field K] :
 theorem liftedPositive_soluble (K : Type) [Field K]
     (ε : Fin r→ℤ) (hε : ∀i,ε i*ε i=1)
     (hA : ∀i j,ε i*|A i j|=A j i*ε j)
-    [IsSolvable (diagramGroup A)] : IsSolvable (liftedPositive A hd hs hp ho K) := by
+    [Group.IsSolvable (diagramGroup A)] : Group.IsSolvable (liftedPositive A hd hs hp ho K) := by
   let f := diagramProjection A hd hs hp ho K
-  letI : IsSolvable (diagramLinearGroup A) := diagramLinearGroup_soluble A
+  letI : Group.IsSolvable (diagramLinearGroup A) := diagramLinearGroup_soluble A
   have hkernel : ∀x : f.ker,x.val.val.2=1 := by
     intro x
     have hx : f x.val=1 := x.property
@@ -101,7 +105,7 @@ theorem liftedPositive_soluble (K : Type) [Field K]
       have hn := j.property
       rw [hj] at hn
       norm_num [integerPairing] at hn
-  letI : IsSolvable f.ker := by
+  letI : Group.IsSolvable f.ker := by
     apply isSolvable_of_comm
     intro x y
     apply Subtype.ext

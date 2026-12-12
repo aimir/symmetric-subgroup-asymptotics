@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGOrthogonalDUniformRootMatrixArithmetic
 root actions with literal matrix brackets. No source faithfulness. -/
 set_option autoImplicit false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDOriginalIntegralAction
 open CFSG.Models.Chevalley CFSGSerreDiagram
 open CFSGOrthogonalDSerreMatrices
@@ -22,6 +23,6 @@ theorem first_image (neg : Bool) (i : Fin r) (x : integralLattice (CartanMatrix.
     (realizationData r hr) neg i 1 x
   cases neg <;> simpa only [CFSGIntegralSquareZeroOperators.operator_one,
     CFSGSerreSquareZeroMatrix.integerRoot,CFSGSerreSquareZeroMatrix.rootGenerator,
-    realizationData,integerGenerator,rootMatrix,Bool.false_eq_true,if_false,if_true,Ring.lie_def] using h
+    integralOrthogonalRepresentation,realizationData,integerGenerator,rootMatrix,Bool.false_eq_true,if_false,if_true,Ring.lie_def] using h
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDOriginalIntegralAction

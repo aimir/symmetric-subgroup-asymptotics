@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoDerivedCover
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoOrbitPolynomial
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectivePointIndex
-import SymmetricSubgroupAsymptotics.CFSGQuotientOrbitIndex
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoDerivedCover
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoOrbitPolynomial
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectivePointIndex
+public import SymmetricSubgroupAsymptotics.CFSGQuotientOrbitIndex
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+
+@[expose] public section
 
 /-! The actual rank-two original quotient has a proper point
 stabilizer whose index satisfies ell (q-1) <= q^4.  The quotient kernel
 is discharged by its proved triangular natural lifts. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization

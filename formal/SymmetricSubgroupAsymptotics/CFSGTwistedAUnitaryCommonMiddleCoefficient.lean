@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleConstancy
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleScale
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleConstancy
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleScale
+
+@[expose] public section
 
 /-! The coefficient is chosen from actual image-ray membership, made
 constant by the proved original outside graph, and shown norm-one from
 actual singularity. There is no supplied middle action or graph premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
@@ -21,7 +26,7 @@ theorem unitaryRankFour_middle_chart_norm_one (q : CFSG.PrimePower)
   have hp : hermitianPair sig H p p = -1 := by
     have hh := unitaryRankFourProjection_norm q (unitaryRankFourOutsideVector q R)
     simpa only [unitaryRankFourOutsideVector_norm,unitaryRankFourOutsideVector_middle,
-      map_one,mul_one,zero_sub] using hh
+      map_one,mul_one,zero_sub] using! hh
   have hn : hermitianPair sig H (p + c • unitaryRankFourMiddle q) (p + c • unitaryRankFourMiddle q) = 0 :=
     Q.property.2 _ hc
   have he := hermitian_orthogonal_sum_self sig H p (unitaryRankFourMiddle q) c

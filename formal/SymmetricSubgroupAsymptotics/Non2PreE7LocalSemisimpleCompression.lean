@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7ActualBlockCompression
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7ActualBlockCompression
+
+@[expose] public section
 
 /-!
 # Local primitive semisimple compression
@@ -12,6 +16,7 @@ finite certificate.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOuterSaving
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryMiddleParabolicSolvable
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleParabolicCardinality
-import SymmetricSubgroupAsymptotics.CFSGReeFFourAllParameterOrderLower
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOuterSaving
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryMiddleParabolicSolvable
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleParabolicCardinality
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourAllParameterOrderLower
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+
+@[expose] public section
 
 /-! The strict least-index square for the original Tits full-centre quotient.
 The literal ambient parabolic is first restricted to the actual derived group,
@@ -10,6 +14,7 @@ then mapped through its full central quotient. Index only decreases in both
 steps. Solubility proves its image proper under inherited nonabelian simplicity;
 no containment of the full quotient kernel in the parabolic is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTitsOriginalIndexSquare
@@ -54,13 +59,13 @@ theorem originalParabolic_index_le : (originalParabolic 0).index ≤ 1755 :=
 theorem originalParabolic_ne_top [IsSimpleGroup CFSG.Models.Tits]
     (hn : ¬ IsMulCommutative CFSG.Models.Tits) : originalParabolic 0 ≠ ⊤ := by
   intro he
-  letI : IsSolvable (originalParabolic 0) := originalParabolic_zero_solvable
+  letI : Group.IsSolvable (originalParabolic 0) := originalParabolic_zero_solvable
   have hf : Function.Surjective (originalParabolic 0).subtype := by
     intro g
     refine ⟨⟨g, ?_⟩, rfl⟩
     rw [he]
     trivial
-  have hs : IsSolvable CFSG.Models.Tits := solvable_of_surjective hf
+  have hs : Group.IsSolvable CFSG.Models.Tits := solvable_of_surjective hf
   exact hn (isMulCommutative_iff.mpr (IsSimpleGroup.comm_iff_isSolvable.mpr hs))
 
 theorem order_lower : 4194304 ≤ Nat.card CFSG.Models.Tits := by

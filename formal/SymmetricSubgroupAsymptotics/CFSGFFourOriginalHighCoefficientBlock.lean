@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightSixCoefficientBlock
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightSixCoefficientBlock
+
+@[expose] public section
 
 /-! Sparse high-root integer data from individually selected candidates.
 The first two mixed certificates check only the next height-six block.
@@ -8,9 +12,9 @@ set_option autoImplicit false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGFFourOriginalHighCoefficientBlock
 open CFSGFFourOriginalRootFamilyProfile CFSGIntegralRootActionEntries
-private abbrev oldRaise := CFSGFFourOriginalHeightSixCoefficientBlock.raisingEntry
-private abbrev oldLower := CFSGFFourOriginalHeightSixCoefficientBlock.loweringEntry
-private abbrev zeroEntry := CFSGFFourOriginalHeightFiveCoefficientBlock.zeroEntry
+abbrev oldRaise := CFSGFFourOriginalHeightSixCoefficientBlock.raisingEntry
+abbrev oldLower := CFSGFFourOriginalHeightSixCoefficientBlock.loweringEntry
+abbrev zeroEntry := CFSGFFourOriginalHeightFiveCoefficientBlock.zeroEntry
 
 def raisingEntry (i:Fin 4) : Slot→Slot×ℤ
   | .inr b=>oldRaise i (.inr b)

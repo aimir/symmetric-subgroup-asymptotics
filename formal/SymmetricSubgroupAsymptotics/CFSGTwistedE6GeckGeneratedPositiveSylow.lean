@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedPositiveSylow
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRootGeneratedPGroup
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedRangePreimage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedPositiveSylow
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRootGeneratedPGroup
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedRangePreimage
+
+@[expose] public section
 
 /-! A named actual Sylow of J is exactly its literal positive root part.
 It is pulled back injectively from the checked matrix fixed subgroup;
 no original source or action representation is assumed faithful. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -35,7 +40,7 @@ theorem fixed_positive_le_generated_range (q : CFSG.PrimePower) :
   intro x hx
   have hp : x.val.val∈Positive (q.Extension 2) := hx
   have hf := congrArg (fun z : MatrixGroup (q.Extension 2)=>z.val) x.property
-  dsimp only at hf
+  dsimp -failIfUnchanged only at hf
   have hs : x.val.val∈signedFixed (q.Extension 2) (definingFieldAutomorphism q 2) false := ⟨hp,hf⟩
   refine ⟨⟨x.val.val,signedFixed_le_generated (q.Extension 2)
     (definingFieldAutomorphism q 2) false hs⟩,?_⟩

@@ -8,6 +8,9 @@ centralizer, exact excess alternatives and rank-preservation condition are
 those of the published interface. All degree and critical clauses are
 supplied by checked original-action proofs, not by extra premises. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

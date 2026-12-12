@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBZeroMiddleProbes
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBZeroMiddleProbes
+
+@[expose] public section
 
 /-! The actual original coordinate halves pair nondegenerately, with
 the literal Gram coefficient two retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBPairedNondegeneracy
 open CFSGOrthogonalBSerreMatrices CFSGOrthogonalBPositiveSubspace

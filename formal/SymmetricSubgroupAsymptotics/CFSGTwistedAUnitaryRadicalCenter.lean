@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergIndex
+
+@[expose] public section
 
 /-! The centre of the ACTUAL fixed radical is exactly its actual
 central parameter kernel, all prime powers. Nondegeneracy follows from

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.PrimeLinearKernelCertificate
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeLinearKernelCertificate
+
+@[expose] public section
 
 /-! Distinct displayed vectors in an actual finite linear kernel give
 lower cardinality and dimension bounds. They complement the independent
@@ -6,6 +10,7 @@ decoder upper bounds without requiring a symbolic matrix-rank calculation.
 Only actual kernel membership and injectivity of the displayed vectors
 are used; no completeness of their list is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticRootPointGeometry
-import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyFaithfulness
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticRootPointGeometry
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyFaithfulness
+
+@[expose] public section
 
 /-! In odd characteristic the actual projective automorphism group
 acts faithfully on the original projective points, through literal
 collineations. Simplicity is only used for faithfulness of the abstract
 subgroup-family action, not as a recognition premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped LinearAlgebra.Projectivization
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticPointRootLabels
@@ -59,7 +64,7 @@ theorem oddPointHom_injective (p r : ℕ) [Fact p.Prime] [CharP K p]
   have hv : v ≠ 0 := by
     intro he
     have hh := congrFun he (Sum.inl 0)
-    simpa [v] using hh
+    simpa [v] using! hh
   let x := Projectivization.mk K v hv
   exact CFSGSubgroupFamilyFaithfulness.permutationHom_injective (label r hr)
     (label_injective r hr) (odd_stable p r hr htwo) x (label_ne_bot r hr x)

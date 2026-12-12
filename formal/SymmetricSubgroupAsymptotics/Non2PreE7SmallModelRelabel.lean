@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelToolkit
-import SymmetricSubgroupAsymptotics.OrbitProfileAssembly
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelToolkit
+public import SymmetricSubgroupAsymptotics.OrbitProfileAssembly
+
+@[expose] public section
 
 /-!
 # Named actual actions as relabelings of model actions
@@ -11,6 +15,7 @@ model degree.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

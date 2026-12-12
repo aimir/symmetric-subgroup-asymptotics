@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckNormalizedNegativeOne
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckNormalizedNegativeOne
+
+@[expose] public section
 
 /-! After the positive scalar constants are normalized, the actual
 rank-one constraint fixes the simple Weyl words. Their literal
@@ -19,6 +23,16 @@ open CFSGTrialityGeckOvergroupWeylExtraction CFSGTrialityGeckOriginalRootFamily
 open CFSGTrialityGeckOriginalOppositeAlignment CFSGTrialityFixedField
 open CFSGSerreQuadraticWeylWord CFSGSerreOrdinaryTwists CFSGSerreQuadraticMatrix
 local instance : DecidableEq (CFSGNormTwoRootPairing.Roots (CartanMatrix.D 4)) := Classical.decEq _
+
+local instance originalGroup (q : CFSG.PrimePower) :
+    Group (CFSG.Models.TrialityD4 q) := inferInstance
+
+local instance originalInv (q : CFSG.PrimePower) :
+    Inv (CFSG.Models.TrialityD4 q) := (originalGroup q).toDivInvMonoid.toInv
+
+local instance originalDivisionMonoid (q : CFSG.PrimePower) :
+    DivisionMonoid (CFSG.Models.TrialityD4 q) :=
+  @Group.toDivisionMonoid _ (originalGroup q)
 
 def shortWeylElement (q : CFSG.PrimePower) [IsSimpleGroup (CFSG.Models.TrialityD4 q)] :
     CFSG.Models.TrialityD4 q :=
@@ -54,7 +68,7 @@ theorem short_weyl_root_conjugation (q : CFSG.PrimePower)
       shortOrbit (q.Extension 3) (definingFieldAutomorphism q 3) false 1)⁻¹=shortOrbit (q.Extension 3) (definingFieldAutomorphism q 3) true (-t)
     rw [←hw]
     exact short_word_conjugates _ _ t
-  simpa only [map_mul,map_inv,shortWeylElement,originalShortHom,MonoidHom.comp_apply] using
+  simpa only [map_mul,map_inv,shortWeylElement,originalShortHom,MonoidHom.comp_apply] using!
     congrArg (generatedToOriginal q) hraw
 
 theorem middle_weyl_root_conjugation (q : CFSG.PrimePower)
@@ -78,7 +92,7 @@ theorem middle_weyl_root_conjugation (q : CFSG.PrimePower)
       canonicalRoot rawData (q.Extension 3) false 1 1)⁻¹=canonicalRoot rawData (q.Extension 3) true 1 (-t.val)
     rw [←hw]
     exact middle_word_conjugates _ t.val
-  simpa only [map_mul,map_inv,middleWeylElement,originalMiddleHom,MonoidHom.comp_apply] using
+  simpa only [map_mul,map_inv,middleWeylElement,originalMiddleHom,MonoidHom.comp_apply] using!
     congrArg (generatedToOriginal q) hraw
 
 private theorem opposite_action {K G:Type*} [Field K] [Group G]
@@ -91,7 +105,7 @@ private theorem opposite_action {K G:Type*} [Field K] [Group G]
   have he := congrArg f (hw (-t))
   simp only [neg_neg,map_mul,map_inv,hfw,hX,map_neg] at he
   rw [hw] at he
-  simpa only [neg_neg] using he.symm
+  simpa only [neg_neg] using! he.symm
 
 theorem signed_short_parameter_action (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.TrialityD4 q)] (f : MulAut (CFSG.Models.TrialityD4 q))
@@ -103,7 +117,7 @@ theorem signed_short_parameter_action (q : CFSG.PrimePower)
     ∀(neg:Bool) t,f (originalShortHom q neg (Multiplicative.ofAdd t))=
       originalShortHom q neg (Multiplicative.ofAdd (sigma t)) := by
   have h1 : f (originalShortHom q false (Multiplicative.ofAdd 1))=
-      originalShortHom q false (Multiplicative.ofAdd 1) := by simpa only [map_one] using hX 1
+      originalShortHom q false (Multiplicative.ofAdd 1) := by simpa only [map_one] using! hX 1
   have hy1 := short_negative_one_fixed q f hp hn h1
   have hw : f (shortWeylElement q)=shortWeylElement q := by
     simp only [shortWeylElement,map_mul,h1,hy1]
@@ -123,7 +137,7 @@ theorem signed_middle_parameter_action (q : CFSG.PrimePower)
     ∀(neg:Bool) (t:fixedField q),f (originalMiddleHom q neg (Multiplicative.ofAdd t))=
       originalMiddleHom q neg (Multiplicative.ofAdd (tau t)) := by
   have h1 : f (originalMiddleHom q false (Multiplicative.ofAdd 1))=
-      originalMiddleHom q false (Multiplicative.ofAdd 1) := by simpa only [map_one] using hX 1
+      originalMiddleHom q false (Multiplicative.ofAdd 1) := by simpa only [map_one] using! hX 1
   have hy1 := middle_negative_one_fixed q f hp hn h1
   have hw : f (middleWeylElement q)=middleWeylElement q := by
     simp only [middleWeylElement,map_mul,h1,hy1]

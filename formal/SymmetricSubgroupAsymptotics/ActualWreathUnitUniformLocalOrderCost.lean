@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.ActualWreathSharpUniformLocalOrderCost
-import SymmetricSubgroupAsymptotics.ElementaryChargeUnitLogarithmic
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathSharpUniformLocalOrderCost
+public import SymmetricSubgroupAsymptotics.ElementaryChargeUnitLogarithmic
+
+@[expose] public section
 
 /-! Constant-one actual ordinary logarithmic cost on the SAME chief
 trace. Weights>=1 still pay genuine nonabelian factor ranks. No simple
 two-generation, ordinary +1 or permutation-generator theorem is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.ActualWreathUnitUniformLocalOrderCost
@@ -45,7 +50,7 @@ theorem genRank_le_log_local_cardFactors :
   have hsle : Real.sqrt (Real.logb 2 t) ≤ t :=
     (Real.sqrt_le_iff).mpr ⟨by linarith only [ht],LargeOrbitGeneratorNumerics.logb_le_square ht⟩
   have hunit : (1 : ℝ) ≤ t/Real.sqrt (Real.logb 2 t) :=
-    (le_div_iff₀ hs).mpr (by simpa only [one_mul] using hsle)
+    (le_div_iff₀ hs).mpr (by simpa only [one_mul] using! hsle)
   have hrate : (1 : ℝ) ≤ t/Real.sqrt (Real.logb 2 t) := hunit
   have hh := uniform_rate S i hI
     (t/Real.sqrt (Real.logb 2 t)) hrate

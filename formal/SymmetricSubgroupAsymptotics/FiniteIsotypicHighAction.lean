@@ -6,6 +6,9 @@ import Mathlib.Data.Finite.Perm
 /-! The high-isotypic quotient acts on one original simple constituent
 per row. Its order is bounded by a product of small symmetric-group orders. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra BigOperators
 namespace SymmetricSubgroupAsymptotics

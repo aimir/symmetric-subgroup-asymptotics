@@ -5,6 +5,7 @@ import Mathlib.Data.Nat.GCD.Basic
 /-! A normal subgroup of order coprime to a faithful transitive point
 degree is trivial. The actual normal orbits remain original point blocks. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -27,7 +28,7 @@ theorem normal_eq_bot_of_card_coprime_degree (N : Subgroup G) [N.Normal]
   change g = 1
   apply FaithfulSMul.eq_of_smul_eq_smul (α := X)
   intro x
-  simpa only [one_smul] using
+  simpa only [one_smul] using!
     hfix x (MulAction.mem_orbit x (⟨g,hg⟩ : N)) (MulAction.mem_orbit_self x)
 
 end SymmetricSubgroupAsymptotics

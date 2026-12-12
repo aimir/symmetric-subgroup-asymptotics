@@ -6,6 +6,9 @@ remaining sporadic tag now asks only for the sufficient outer budget.
 All good-Sylow obligations and four published bundles remain explicit;
 this is not a CFSG-only T1 endpoint. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

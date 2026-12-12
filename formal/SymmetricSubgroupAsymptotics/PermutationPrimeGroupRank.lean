@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PrimeTranslationFrame
-import SymmetricSubgroupAsymptotics.PermutationThreeGroupRank
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeTranslationFrame
+public import SymmetricSubgroupAsymptotics.PermutationThreeGroupRank
+
+@[expose] public section
 
 /-!
 # The elementary `p`-quotient rank of a permutation group, for every prime
@@ -22,6 +26,7 @@ No Kovács–Praeger premise, classification, or finite catalogue is used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -236,7 +241,7 @@ def translationFrame : PrimeTranslationFrame p U (Blocks z) where
         (σ z ^ a.val) ((u : Perm X) (frame z hz hzp (i, 0))) := by
       have := congrArg (fun π : Perm X => π (frame z hz hzp (i, 0)))
         (commute_σ_zpow z hz u (a.val : ℤ))
-      simpa only [Perm.mul_apply, zpow_natCast] using this
+      simpa only [Perm.mul_apply, zpow_natCast] using! this
     rw [h0, hc]
     set q := (frame z hz hzp).symm ((u : Perm X) (frame z hz hzp (i, 0)))
     have hq : (u : Perm X) (frame z hz hzp (i, 0)) = frame z hz hzp q :=
@@ -392,6 +397,6 @@ theorem permutation_primeCharacterRank_le (p : ℕ) [Fact p.Prime]
 theorem primeRank_le_of_subgroup (p : ℕ) [Fact p.Prime] {b : ℕ}
     (J : Subgroup (Perm (Fin b))) (F : Subgroup J) :
     Module.finrank (ZMod p) (PrimeCharacters p F) ≤ b / p := by
-  simpa only [Nat.card_fin] using permutation_primeCharacterRank_le p F (Fin b)
+  simpa only [Nat.card_fin] using! permutation_primeCharacterRank_le p F (Fin b)
 
 end SymmetricSubgroupAsymptotics

@@ -11,6 +11,7 @@ or separate group-theoretic proof for each quotient is required.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -86,7 +87,7 @@ theorem carrier_eq (i : R.State) :
         exact Subgroup.mem_iSup_of_mem j ((R.state_normal j.1).conj_mem x hx g)
       · simp
       · intro x y hx hy
-        simpa [mul_assoc] using mul_mem hx hy⟩
+        simpa [mul_assoc] using! mul_mem hx hy⟩
   letI : K.Normal := by dsimp [K]; infer_instance
   obtain ⟨k, hk⟩ := R.complete K
   change R.state (D.carrier i) = K

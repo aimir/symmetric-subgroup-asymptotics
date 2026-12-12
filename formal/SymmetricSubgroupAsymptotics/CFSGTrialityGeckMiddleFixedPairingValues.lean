@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleScalarPairing
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedTensorImage
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleAllCommutators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleScalarPairing
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedTensorImage
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleAllCommutators
+
+@[expose] public section
 
 /-! The scalar pairing on genuine fixed first coefficients is valued in
 the literal fixed field. Actual fixed-word lifts supply the two radical
@@ -8,6 +12,7 @@ elements, their actual commutator supplies a fixed highest-root parameter,
 and the generic degree-two identity identifies precisely that parameter.
 There is no averaging or fixed-quotient lifting assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -65,7 +70,7 @@ theorem fixed_middle_pairing_parameter (q : CFSG.PrimePower) (u v : fixedMiddle 
     ((z.val : Mat (K q)) - (1 : Mat (K q)))
   have hproject : P (r * s * r⁻¹ * s⁻¹) =
       P (selectedRootElement A hd hs hp ho (K q) (longRoot 2) t.val) := by
-    simpa only [commutatorElement_def] using congrArg P ht.symm
+    simpa only [commutatorElement_def] using! congrArg P ht.symm
   have htop : P (selectedRootElement A hd hs hp ho (K q) (longRoot 2) t.val) =
       t.val • selectedFieldCoefficient A hd hs hp ho (K q) (longRoot 2) :=
     highest_secondLayer (K q) t.val

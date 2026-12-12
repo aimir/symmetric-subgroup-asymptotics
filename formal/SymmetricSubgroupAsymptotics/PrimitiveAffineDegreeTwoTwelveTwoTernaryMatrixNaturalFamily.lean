@@ -8,6 +8,7 @@ row201 pilot, while their fibre operators and four matrix rows are common.
 Both exports retain the historical natural capacity one. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveTwoTernaryMatrixNaturalFamily

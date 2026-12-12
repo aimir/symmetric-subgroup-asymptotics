@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveGraph
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAlternatingRank
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularComponents
-import Mathlib.LinearAlgebra.Matrix.BilinearForm
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveGraph
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAlternatingRank
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularComponents
+public import Mathlib.LinearAlgebra.Matrix.BilinearForm
+
+@[expose] public section
 
 /-! Every literal lower shear preserving the actual split quadratic
 form has even component distance. Its intersection is the actual shear

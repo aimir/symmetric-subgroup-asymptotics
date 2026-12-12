@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootStarHom
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateChainStarRootActions
-import SymmetricSubgroupAsymptotics.CFSGAdditiveParameterConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootStarHom
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateChainStarRootActions
+public import SymmetricSubgroupAsymptotics.CFSGAdditiveParameterConjugation
+
+@[expose] public section
 
 /-! Actual forward elementary row conjugators on the full exceptional
 chain-star chart. The primitive integral A2 coefficient is rescaled by
 its proved unit sign. Equality on the whole additive star follows from
 its literal one-coordinate generators. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateChainStarForwardRows

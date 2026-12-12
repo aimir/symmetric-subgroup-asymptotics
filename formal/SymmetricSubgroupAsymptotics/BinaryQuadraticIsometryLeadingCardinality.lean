@@ -10,6 +10,7 @@ has at most 2q elements and its first-column stabilizer at most two.
 Thus its order is at most 4q. All matrices and preserved values are
 literal; no orthogonal-group recognition or order formula is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -60,16 +61,16 @@ theorem det_eq_one [CharP K 2] (a b c : K) (hb : b ≠ 0) (g : isometries a b c)
         ring
   have hd : g.val.val 0 0 * g.val.val 1 1 + g.val.val 0 1 * g.val.val 1 0 = 1 :=
     mul_left_cancel₀ hb (he.trans (mul_one b).symm)
-  simpa only [Matrix.det_fin_two, sub_eq_add_neg, CharTwo.neg_eq] using hd
+  simpa only [Matrix.det_fin_two, sub_eq_add_neg, CharTwo.neg_eq] using! hd
 
 private theorem fixed_first_entries [CharP K 2] (a b c : K) (hb : b ≠ 0)
     (g : isometries a b c)
     (hg : g.val.val *ᵥ Pi.single (0 : Fin 2) 1 = Pi.single (0 : Fin 2) 1) :
     g.val.val 0 0 = 1 ∧ g.val.val 1 0 = 0 ∧ g.val.val 1 1 = 1 := by
   have h0 : g.val.val 0 0 = 1 := by
-    simpa only [Matrix.mulVec_single_one, Matrix.col_apply, Pi.single_eq_same] using congrFun hg 0
+    simpa only [Matrix.mulVec_single_one, Matrix.col_apply, Pi.single_eq_same] using! congrFun hg 0
   have h1 : g.val.val 1 0 = 0 := by
-    simpa [Matrix.mulVec_single_one, Matrix.col_apply, Pi.single_apply] using congrFun hg 1
+    simpa [Matrix.mulVec_single_one, Matrix.col_apply, Pi.single_apply] using! congrFun hg 1
   have hdet := det_eq_one a b c hb g
   rw [Matrix.det_fin_two, h0, h1, one_mul, mul_zero, sub_zero] at hdet
   exact ⟨h0, h1, hdet⟩
@@ -114,7 +115,7 @@ theorem card_le_four_mul_card_of_leading_ne_zero [Finite K] [CharP K 2]
       simpa only [vectorEval, eval, Matrix.mulVec_single_one, Matrix.col_apply,
         Pi.single_eq_same, Pi.single_eq_of_ne (by decide : (0 : Fin 2) ≠ 1),
         h11, one_pow, mul_one, zero_pow (by decide : 2 ≠ 0), mul_zero, zero_mul,
-        add_zero, zero_add] using he⟩
+        add_zero, zero_add] using! he⟩
   have hStabilizerInjective : Function.Injective encodeStabilizer := by
     intro g h he
     have h01 : g.val.val.val 0 1 = h.val.val.val 0 1 :=

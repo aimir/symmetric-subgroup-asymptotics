@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Exact numerics for the primitive outer-order bound

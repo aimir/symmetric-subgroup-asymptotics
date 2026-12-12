@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSourceWordAction
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFieldCovariance
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSourceWordAction
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFieldCovariance
+
+@[expose] public section
 
 /-! The actual diagram-field matrix twist restricts to a semilinear
 equivalence of the SAME original integral image.  Range invariance is
 proved from original tensor covariance and its inverse, not assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -19,7 +24,7 @@ local instance imageTwistInvPair (K : Type) [Field K] (σ : K ≃+* K) :
 local instance imageTwistSymmInvPair (K : Type) [Field K] (σ : K ≃+* K) :
     RingHomInvPair σ.symm.toRingHom σ.toRingHom := RingHomInvPair.of_ringEquiv_symm σ
 
-private theorem image_preserved (K : Type) [Field K] (σ : K ≃+* K)
+theorem image_preserved (K : Type) [Field K] (σ : K ≃+* K)
     (y : Matrix GeckIndex GeckIndex K) (hy : y ∈ (baseChange data K).range) :
     matrixTwist K σ y ∈ (baseChange data K).range := by
   obtain ⟨x,rfl⟩ := hy

@@ -114,28 +114,28 @@ theorem stab0123_fixes_zero (g : Stab0123) : g.1.1.1.1.1 0 = 0 := by
   have hmem : g.1.1.1.1 ∈ MulAction.stabilizer M11 (0 : Fin 11) := g.1.1.1.2
   have hfix := MulAction.mem_stabilizer_iff.mp hmem
   change g.1.1.1.1.1 (0 : Fin 11) = 0
-  simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using hfix
+  simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! hfix
 
 /-- Elements of the final stabilizer fix the second base point. -/
 theorem stab0123_fixes_one (g : Stab0123) : g.1.1.1.1.1 1 = 1 := by
   have hmem : g.1.1.1 ∈ MulAction.stabilizer Stab0 (1 : Fin 11) := g.1.1.2
   have hfix := MulAction.mem_stabilizer_iff.mp hmem
   change g.1.1.1.1.1 (1 : Fin 11) = 1
-  simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using hfix
+  simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! hfix
 
 /-- Elements of the final stabilizer fix the third base point. -/
 theorem stab0123_fixes_two (g : Stab0123) : g.1.1.1.1.1 2 = 2 := by
   have hmem : g.1.1 ∈ MulAction.stabilizer Stab01 (2 : Fin 11) := g.1.2
   have hfix := MulAction.mem_stabilizer_iff.mp hmem
   change g.1.1.1.1.1 (2 : Fin 11) = 2
-  simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using hfix
+  simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! hfix
 
 /-- Elements of the final stabilizer fix the fourth base point. -/
 theorem stab0123_fixes_three (g : Stab0123) : g.1.1.1.1.1 3 = 3 := by
   have hmem : g.1 ∈ MulAction.stabilizer Stab012 (3 : Fin 11) := g.2
   have hfix := MulAction.mem_stabilizer_iff.mp hmem
   change g.1.1.1.1.1 (3 : Fin 11) = 3
-  simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using hfix
+  simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! hfix
 
 /--
 The final four-point stabilizer is trivial, using the checked Witt block

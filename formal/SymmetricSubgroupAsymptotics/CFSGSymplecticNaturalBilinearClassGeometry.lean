@@ -9,6 +9,7 @@ the actual elementary group is transitive on nonzero vectors in every
 positive rank. Rank one is discharged by determinant-one two-coordinate
 normalization, rather than applying the higher-rank theorem there. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

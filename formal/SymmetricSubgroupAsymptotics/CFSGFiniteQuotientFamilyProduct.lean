@@ -1,4 +1,8 @@
-import Mathlib.GroupTheory.NoncommPiCoprod
+module
+
+public import Mathlib.GroupTheory.NoncommPiCoprod
+
+@[expose] public section
 
 /-! A fixed ordered product lifts the coproduct of a finite family whose
 IMAGES commute. The factors themselves need not commute. This is the
@@ -23,7 +27,7 @@ theorem orderedFamilyProduct_image {P : I→Type*} [∀i,Group (P i)]
   symm
   change Finset.univ.noncommProd (fun i=>q (f i (a i)))
     (fun i _ j _ hij=>hc hij (a i) (a j)) = _
-  simpa only [Finset.toList_toFinset,Function.comp_apply] using
+  simpa only [Finset.toList_toFinset,Function.comp_def] using
     (Finset.noncommProd_toFinset (Finset.univ.toList) (fun i=>q (f i (a i)))
       (fun i _ j _ hij=>hc hij (a i) (a j)) (Finset.nodup_toList _))
 

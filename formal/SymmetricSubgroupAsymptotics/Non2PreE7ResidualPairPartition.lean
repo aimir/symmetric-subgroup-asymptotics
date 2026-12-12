@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7ResidualPairMenu
-import SymmetricSubgroupAsymptotics.Non2UnipotentPrefixOutsidePartition
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7ResidualPairMenu
+public import SymmetricSubgroupAsymptotics.Non2UnipotentPrefixOutsidePartition
+
+@[expose] public section
 
 /-!
 # Remove the residual pair sector from the pre-E7 frontier
@@ -11,6 +15,7 @@ estimate is the complementary non-pair residual; the pair row is paid once.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

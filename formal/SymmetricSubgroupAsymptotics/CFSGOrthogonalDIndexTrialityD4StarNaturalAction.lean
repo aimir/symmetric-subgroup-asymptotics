@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4StarLabelInjective
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NaturalCliqueComposition
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4StarLabelInjective
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NaturalCliqueComposition
+
+@[expose] public section
 
 /-! Literal E acts on point/maximal-space labels, and their full
 original star sets transform by the SAME original plane action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace
@@ -28,7 +33,7 @@ theorem naturalPointStarImage_sets (g : elementaryRootGroup K 4) (S : PointStarL
   · intro hP
     let R := naturalPlaneImage K g⁻¹ P
     have he : naturalPlaneImage K g R = P := by
-      simpa only [inv_inv] using naturalPlaneImage_inv_cancel K g⁻¹ P
+      simpa only [inv_inv] using! naturalPlaneImage_inv_cancel K g⁻¹ P
     have hmap : R.val.map (naturalLinearHom K 4 g).toLinearMap = P.val := congrArg Subtype.val he
     refine ⟨R, ?_, he⟩
     constructor

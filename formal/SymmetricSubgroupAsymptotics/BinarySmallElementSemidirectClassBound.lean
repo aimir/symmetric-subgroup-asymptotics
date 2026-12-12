@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.BinaryFiveElementSemidirectClassBound
 of translation orders8 and16 have at most36 and2312 classes. Every
 linear fixed-space and centralizer capacity is proved internally. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinarySmallElementSemidirectClassBound
@@ -16,7 +17,7 @@ variable {N H : Type*} [CommGroup N] [Group H] [Finite N] [Finite H]
 theorem proper_subgroup_card_le (a : ℕ) (hN : Nat.card N=2^a)
     (K : Subgroup N) (hK : K ≠ ⊤) : Nat.card K ≤ 2^(a-1) := by
   have hd : Nat.card K ∣ (2 : ℕ)^a := by
-    simpa only [hN] using K.card_subgroup_dvd_card
+    simpa only [hN] using! K.card_subgroup_dvd_card
   obtain ⟨i,hi,he⟩ := (Nat.dvd_prime_pow Nat.prime_two).mp hd
   have hia : i < a := by
     by_contra hn
@@ -67,14 +68,14 @@ theorem subgroup_class_card_le_thirtySix
   have hA : Nat.card (Additive N)=8 := hN
   have hd : Module.finrank (ZMod p) (Additive N)=3 :=
     FiniteBinarySmallCentralizerBounds.finrank_eq_of_card_pow
-      (K := ZMod p) (V := Additive N) hK 3 (by simpa using hA)
+      (K := ZMod p) (V := Additive N) hK 3 (by simpa using! hA)
   apply subgroup_class_card_le_of_linear_bounds (p := p) φ hφ 4 8
   · intro e he
     have hh := FiniteBinarySmallCentralizerBounds.fixed_card_le hK e he
-    simpa only [hd] using hh
+    simpa only [hd] using! hh
   · exact FiniteBinarySmallCentralizerBounds.centralizer_card_le_eight hK hA
   · intro K hK
-    exact proper_subgroup_card_le 3 (by simpa using hN) K hK
+    exact proper_subgroup_card_le 3 (by simpa using! hN) K hK
   · rw [hN]
     decide
 
@@ -86,14 +87,14 @@ theorem subgroup_class_card_le_twoThousandThreeTwelve
   have hA : Nat.card (Additive N)=16 := hN
   have hd : Module.finrank (ZMod p) (Additive N)=4 :=
     FiniteBinarySmallCentralizerBounds.finrank_eq_of_card_pow
-      (K := ZMod p) (V := Additive N) hK 4 (by simpa using hA)
+      (K := ZMod p) (V := Additive N) hK 4 (by simpa using! hA)
   apply subgroup_class_card_le_of_linear_bounds (p := p) φ hφ 8 288
   · intro e he
     have hh := FiniteBinarySmallCentralizerBounds.fixed_card_le hK e he
-    simpa only [hd] using hh
+    simpa only [hd] using! hh
   · exact FiniteBinarySmallCentralizerBounds.centralizer_card_le_twoEightyEight hK hA
   · intro K hK
-    exact proper_subgroup_card_le 4 (by simpa using hN) K hK
+    exact proper_subgroup_card_le 4 (by simpa using! hN) K hK
   · rw [hN]
     decide
 

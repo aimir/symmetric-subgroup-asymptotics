@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootPlaneAdjacency
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularPlaneAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootPlaneAdjacency
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularPlaneAction
+
+@[expose] public section
 
 /-! The actual original and centre-quotient B automorphism actions
 preserve the exact polar-line adjacency relation. Quotient transport
 uses the proved original odd-B centre equivalence, not an abstract lift
 hypothesis. All original natural plane labels remain unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBIntrinsicLongRoots
@@ -24,8 +29,8 @@ theorem rootAdjacent_map (p : ℕ) [Fact p.Prime] [CharP K p] (h2 : (2 : K) ≠ 
   · intro he
     exact hyn (f.injective (he.trans f.map_one.symm))
   · change f x * f y = f y * f x
-    simpa only [map_mul] using congrArg f hc.eq
-  · simpa only [map_mul] using (automorphism_isLongRootElement_iff p h2 s f (x * y)).mpr hp
+    simpa only [map_mul] using! congrArg f hc.eq
+  · simpa only [map_mul] using! (automorphism_isLongRootElement_iff p h2 s f (x * y)).mpr hp
 
 theorem rootAdjacent_map_iff (p : ℕ) [Fact p.Prime] [CharP K p] (h2 : (2 : K) ≠ 0) (s : ℕ)
     (f : MulAut (elementaryRootGroup K (s + 3)))

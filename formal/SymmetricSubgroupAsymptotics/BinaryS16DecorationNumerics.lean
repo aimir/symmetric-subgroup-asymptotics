@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierParameterSmallSupport
-import SymmetricSubgroupAsymptotics.BinaryCarrierHallProfiles
-import SymmetricSubgroupAsymptotics.BinaryCarrierReserveProfiles
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierParameterSmallSupport
+public import SymmetricSubgroupAsymptotics.BinaryCarrierHallProfiles
+public import SymmetricSubgroupAsymptotics.BinaryCarrierReserveProfiles
+
+@[expose] public section
 
 /-!
 # Numerical absorption of the direct S16 decoration
@@ -13,6 +17,7 @@ absorbed respectively by the `a*N` and `T*N` reserves.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 
@@ -241,7 +246,7 @@ theorem eventually_reserve_bin_decoration :
     (hret.trans (Nat.mul_le_mul_left 4 hsupport))
   have hdec' : (((2*n+2)^(20*Cold) : ℕ) : ℝ) ≤
       (2 : ℝ)^(D*(n : ℝ)*Real.log ((n : ℝ)+2)) := by
-    simpa only [D] using hdec
+    simpa only [D] using! hdec
   have hraw := BinaryCarrierReserveProfiles.card_div_benchmark_le_envelope
     R a T (by omega : 1≤R+2*a+4*T)
   rw [hN] at hraw

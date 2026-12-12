@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPointAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDProjectiveRealization
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPointAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDProjectiveRealization
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+
+@[expose] public section
 
 /-! The original type-D least proper index is bounded above by all
 natural projective points. Only an actual moved point and the scalar
 centre are used, not a singular-orbit count or classical recognition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexUpper
@@ -16,7 +21,7 @@ variable (K : Type) [Field K] [Finite K]
 theorem naturalPoints_card_mul_units (r : ℕ) :
     Nat.card (NaturalPoints K r) * (Nat.card K - 1) = Nat.card K ^ (2 * r) - 1 := by
   simpa only [NaturalPoints, Nat.card_fun, Nat.card_sum, Nat.card_fin, two_mul]
-    using (Projectivization.card K (Index r → K)).symm
+    using! (Projectivization.card K (Index r → K)).symm
 
 theorem elementary_leastProperIndex_le_naturalPoints (s ell : ℕ)
     (hell : LeastProperIndex (elementaryProjective K (s + 4)) ell) :
@@ -52,6 +57,6 @@ theorem typeD_leastProperIndex_mul_field_sub_one (r : ℕ) (hr : 4 ≤ r)
   have hell' : LeastProperIndex (CFSG.Models.D (r - 4 + 4) q) ell := by rw [he]; exact hell
   have h := CFSGOrthogonalDIndexUpper.serreTypeD_leastProperIndex_mul_field_sub_one
     q.Field (r - 4) ell hell'
-  simpa only [he, q.card_field] using h
+  simpa only [he, q.card_field] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGReduction

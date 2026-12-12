@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCommutingTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCommutingTransport
+
+@[expose] public section
 
 /-! A rational zero root bracket gives commutation of the SAME integral
 quadratic root units in every coefficient ring. The two-parameter
 polynomial transport is reused from the checked commuting-word theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCommutingRoots
@@ -22,6 +27,6 @@ theorem roots_commute (K : Type*) [CommRing K] (i j : Fin r)
   have hh := congrArg (fun u : (Matrix I I K)ˣ=>u*canonicalRoot D K false j a*
     canonicalRoot D K false i t) he
   dsimp only [parameterPositiveWord] at hh
-  simpa only [mul_assoc,inv_mul_cancel,mul_one,one_mul] using hh
+  simpa only [mul_assoc,inv_mul_cancel,mul_one,one_mul] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCommutingRoots

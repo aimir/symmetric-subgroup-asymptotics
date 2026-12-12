@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourNormCertificateCoordinates
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormMatrixNegativeAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourNormCertificateCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormMatrixNegativeAction
+
+@[expose] public section
 
 /-! Computable signed root operators on the selected 26 labels equal
 the entries of the same actual folded norm action over every field of
 characteristic two. No word or period certificate is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourNormCertificateRootOperators
@@ -13,7 +18,7 @@ open CFSGFFourE6NormQuotientOppositionLabels CFSGFFourE6NormQuotientCoefficientP
 open CFSGFFourE6NormSimpleCoefficientPilot CFSGFFourE6NormSimpleParameters
 open CFSGFFourE6NormMatrixAction CFSGFFourE6NormMatrixNegativeAction
 open CFSGFFourE6CharacteristicTwoNormImage
-private instance : DecidableEq PairIndex := by unfold PairIndex; infer_instance
+instance : DecidableEq PairIndex := by unfold PairIndex; infer_instance
 
 def signedCoordinate (neg : Bool) (j : Fin 26) : PairIndex :=
   if neg then negativePair (coordinateEquiv j) else coordinateEquiv j

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.TernaryDegreeNineClosure
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryDegreeNineClosure
+
+@[expose] public section
 
 /-!
 # Exact minimal-block data in the high degree-twenty-seven case
@@ -10,6 +14,7 @@ ternary relative rank two.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -52,7 +57,7 @@ theorem highDegreeTwentySeven_minimalBlock_data
   have hrCases : r = 3 ∨ r = 9 := by
     interval_cases r <;> norm_num at hrs ⊢ <;> omega
   letI : Nontrivial D.Fibre :=
-    Finite.one_lt_card_iff_nontrivial.mp (by simpa only [r] using hr)
+    Finite.one_lt_card_iff_nontrivial.mp (by change 1 < r; omega)
   letI : Finite D.Component :=
     Finite.of_surjective
       (originalBlockFibreAction D.map D.map_equivariant D.base).rangeRestrict
@@ -73,7 +78,8 @@ theorem highDegreeTwentySeven_minimalBlock_data
   have hdle : d ≤ 5 := by
     have h := transitiveTernaryHead_stability hChief hPrimitive h18
       (A := A) (Ω := Ω) N
-    simpa only [d, hDegree, ternaryStabilityBound] using h
+    norm_num only [d, hDegree, ternaryStabilityBound] at h ⊢
+    exact h
   have hHigh' : 81 < 20 * d := by
     simpa only [hDegree, d] using hHigh
   have hdExact : d = 5 := by omega

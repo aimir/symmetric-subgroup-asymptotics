@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianIsotropicSpaceAction
-import Mathlib.LinearAlgebra.Projectivization.Cardinality
-import Mathlib.Algebra.Module.Submodule.Equiv
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianIsotropicSpaceAction
+public import Mathlib.LinearAlgebra.Projectivization.Cardinality
+public import Mathlib.Algebra.Module.Submodule.Equiv
+
+@[expose] public section
 
 /-! Exact finite-field point counts prove that reversible isotropic
 incidence transport preserves dimension, including the zero subspace. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization
@@ -55,7 +60,7 @@ def isotropicImagePointsEquiv (S : IsotropicSpace sigma H) :
     PointsInside sigma H S ≃ PointsInside sigma H (isotropicSpaceImage sigma H f hf S) where
   toFun P := ⟨f P.val, (isotropicSpaceEquiv_incidence sigma H hsep f hf S P.val).mpr P.property⟩
   invFun P := ⟨f.symm P.val, (isotropicSpaceEquiv_incidence sigma H hsep f hf S (f.symm P.val)).mp (by
-    simpa only [f.apply_symm_apply] using P.property)⟩
+    simpa only [f.apply_symm_apply] using! P.property)⟩
   left_inv P := Subtype.ext (f.symm_apply_apply P.val)
   right_inv P := Subtype.ext (f.apply_symm_apply P.val)
 

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPairedWordDiagonalNormalization
-import SymmetricSubgroupAsymptotics.CFSGReeFFourUniqueFixedInversionCover
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveDiagonalCentralizer
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBorelIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPairedWordDiagonalNormalization
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourUniqueFixedInversionCover
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveDiagonalCentralizer
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBorelIntersection
+
+@[expose] public section
 
 /-! Actual diagonal-normalizing elements of the original fixed Ree
 source have no positive or inversion factors. All hypotheses of the
 shared unique-Bruhat lemma are discharged in this same group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourFixedDiagonalNormalizer

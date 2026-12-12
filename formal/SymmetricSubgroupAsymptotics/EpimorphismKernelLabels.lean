@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.FusionEpimorphismTransport
+module
+
+public import SymmetricSubgroupAsymptotics.FusionEpimorphismTransport
+
+@[expose] public section
 
 /-! Counting original epimorphisms using labels that determine their
 literal kernels. Each kernel contributes exactly the original target

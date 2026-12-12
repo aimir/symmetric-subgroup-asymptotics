@@ -8,6 +8,7 @@ quotient. A self-centralizing binary kernel of order at most64 suffices:
 one nontrivial mixed commutator cuts its surviving image to order at most32.
 No normal-subgroup census or quotient type list is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical commutatorElement
 namespace SymmetricSubgroupAsymptotics
@@ -64,7 +65,7 @@ private theorem kernelMap_kernel_nontrivial : Nontrivial (kernelMap top N).ker :
   obtain ⟨k,hk⟩ := hex
   let c : G := n * k * n⁻¹ * (k : G)⁻¹
   have hcN : c ∈ N := by
-    simpa only [c,mul_assoc] using
+    simpa only [c,mul_assoc] using!
       N.mul_mem hn ((inferInstance : N.Normal).conj_mem n⁻¹ (N.inv_mem hn) k)
   have hcK : c ∈ top.ker := by
     simp [c,MonoidHom.mem_ker,map_mul,map_inv,MonoidHom.mem_ker.mp k.2]

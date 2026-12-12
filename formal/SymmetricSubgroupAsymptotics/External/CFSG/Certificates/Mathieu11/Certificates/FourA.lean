@@ -89,7 +89,7 @@ theorem rep4A_ambientCentralizer_apply_comm
     Subgroup.mem_centralizer_singleton_iff.mp hg
   have happly := congrArg (fun h : Perm11 => h x) hcomm
   change g (representativePerm rep4AIndex x) = representativePerm rep4AIndex (g x)
-  simpa using happly
+  simpa using! happly
 
 /-- The three fixed points of the 4A representative. -/
 def rep4AFixedPointFinset : Finset (Fin 11) :=
@@ -114,7 +114,7 @@ theorem rep4A_ambientCentralizer_maps_fixedPointFinset
   have hcomm : g * representativePerm rep4AIndex = representativePerm rep4AIndex * g :=
     Subgroup.mem_centralizer_singleton_iff.mp hg
   have happly := congrArg (fun h : Perm11 => h x) hcomm
-  simpa [hx] using happly.symm
+  simpa [hx] using! happly.symm
 
 /- An ambient centralizer element sends the displayed fixed-point set onto itself. -/
 theorem rep4AFixedPointFinset_image_eq_self
@@ -276,7 +276,7 @@ theorem rep4A_cycleA_image_four_mem_cycleAFinset_iff_base
     {g : Perm11} (hg : g ∈ RepresentativeAmbientCentralizer rep4AIndex) :
     g (4 : Fin 11) ∈ rep4ACycleAFinset ↔ g (3 : Fin 11) ∈ rep4ACycleAFinset := by
   have h4 : g (4 : Fin 11) = representativePerm rep4AIndex (g (3 : Fin 11)) := by
-    simpa using rep4A_ambientCentralizer_apply_comm hg (3 : Fin 11)
+    simpa using! rep4A_ambientCentralizer_apply_comm hg (3 : Fin 11)
   rw [h4, rep4A_perm_mem_cycleAFinset_iff]
 
 /- The image of the third point of the first support has the same support side as the first. -/
@@ -285,9 +285,9 @@ theorem rep4A_cycleA_image_nine_mem_cycleAFinset_iff_base
     {g : Perm11} (hg : g ∈ RepresentativeAmbientCentralizer rep4AIndex) :
     g (9 : Fin 11) ∈ rep4ACycleAFinset ↔ g (3 : Fin 11) ∈ rep4ACycleAFinset := by
   have h4 : g (4 : Fin 11) = representativePerm rep4AIndex (g (3 : Fin 11)) := by
-    simpa using rep4A_ambientCentralizer_apply_comm hg (3 : Fin 11)
+    simpa using! rep4A_ambientCentralizer_apply_comm hg (3 : Fin 11)
   have h9 : g (9 : Fin 11) = representativePerm rep4AIndex (g (4 : Fin 11)) := by
-    simpa using rep4A_ambientCentralizer_apply_comm hg (4 : Fin 11)
+    simpa using! rep4A_ambientCentralizer_apply_comm hg (4 : Fin 11)
   rw [h9, rep4A_perm_mem_cycleAFinset_iff, h4, rep4A_perm_mem_cycleAFinset_iff]
 
 /- The image of the fourth point of the first support has the same support side as the first. -/
@@ -296,11 +296,11 @@ theorem rep4A_cycleA_image_seven_mem_cycleAFinset_iff_base
     {g : Perm11} (hg : g ∈ RepresentativeAmbientCentralizer rep4AIndex) :
     g (7 : Fin 11) ∈ rep4ACycleAFinset ↔ g (3 : Fin 11) ∈ rep4ACycleAFinset := by
   have h4 : g (4 : Fin 11) = representativePerm rep4AIndex (g (3 : Fin 11)) := by
-    simpa using rep4A_ambientCentralizer_apply_comm hg (3 : Fin 11)
+    simpa using! rep4A_ambientCentralizer_apply_comm hg (3 : Fin 11)
   have h9 : g (9 : Fin 11) = representativePerm rep4AIndex (g (4 : Fin 11)) := by
-    simpa using rep4A_ambientCentralizer_apply_comm hg (4 : Fin 11)
+    simpa using! rep4A_ambientCentralizer_apply_comm hg (4 : Fin 11)
   have h7 : g (7 : Fin 11) = representativePerm rep4AIndex (g (9 : Fin 11)) := by
-    simpa using rep4A_ambientCentralizer_apply_comm hg (9 : Fin 11)
+    simpa using! rep4A_ambientCentralizer_apply_comm hg (9 : Fin 11)
   rw [h7, rep4A_perm_mem_cycleAFinset_iff, h9, rep4A_perm_mem_cycleAFinset_iff,
     h4, rep4A_perm_mem_cycleAFinset_iff]
 
@@ -310,7 +310,7 @@ theorem rep4A_cycleA_image_four_mem_cycleBFinset_iff_base
     {g : Perm11} (hg : g ∈ RepresentativeAmbientCentralizer rep4AIndex) :
     g (4 : Fin 11) ∈ rep4ACycleBFinset ↔ g (3 : Fin 11) ∈ rep4ACycleBFinset := by
   have h4 : g (4 : Fin 11) = representativePerm rep4AIndex (g (3 : Fin 11)) := by
-    simpa using rep4A_ambientCentralizer_apply_comm hg (3 : Fin 11)
+    simpa using! rep4A_ambientCentralizer_apply_comm hg (3 : Fin 11)
   rw [h4, rep4A_perm_mem_cycleBFinset_iff]
 
 /- The image of the third point of the first support has the same B-side status as the first. -/
@@ -319,9 +319,9 @@ theorem rep4A_cycleA_image_nine_mem_cycleBFinset_iff_base
     {g : Perm11} (hg : g ∈ RepresentativeAmbientCentralizer rep4AIndex) :
     g (9 : Fin 11) ∈ rep4ACycleBFinset ↔ g (3 : Fin 11) ∈ rep4ACycleBFinset := by
   have h4 : g (4 : Fin 11) = representativePerm rep4AIndex (g (3 : Fin 11)) := by
-    simpa using rep4A_ambientCentralizer_apply_comm hg (3 : Fin 11)
+    simpa using! rep4A_ambientCentralizer_apply_comm hg (3 : Fin 11)
   have h9 : g (9 : Fin 11) = representativePerm rep4AIndex (g (4 : Fin 11)) := by
-    simpa using rep4A_ambientCentralizer_apply_comm hg (4 : Fin 11)
+    simpa using! rep4A_ambientCentralizer_apply_comm hg (4 : Fin 11)
   rw [h9, rep4A_perm_mem_cycleBFinset_iff, h4, rep4A_perm_mem_cycleBFinset_iff]
 
 /- The image of the fourth point of the first support has the same B-side status as the first. -/
@@ -330,11 +330,11 @@ theorem rep4A_cycleA_image_seven_mem_cycleBFinset_iff_base
     {g : Perm11} (hg : g ∈ RepresentativeAmbientCentralizer rep4AIndex) :
     g (7 : Fin 11) ∈ rep4ACycleBFinset ↔ g (3 : Fin 11) ∈ rep4ACycleBFinset := by
   have h4 : g (4 : Fin 11) = representativePerm rep4AIndex (g (3 : Fin 11)) := by
-    simpa using rep4A_ambientCentralizer_apply_comm hg (3 : Fin 11)
+    simpa using! rep4A_ambientCentralizer_apply_comm hg (3 : Fin 11)
   have h9 : g (9 : Fin 11) = representativePerm rep4AIndex (g (4 : Fin 11)) := by
-    simpa using rep4A_ambientCentralizer_apply_comm hg (4 : Fin 11)
+    simpa using! rep4A_ambientCentralizer_apply_comm hg (4 : Fin 11)
   have h7 : g (7 : Fin 11) = representativePerm rep4AIndex (g (9 : Fin 11)) := by
-    simpa using rep4A_ambientCentralizer_apply_comm hg (9 : Fin 11)
+    simpa using! rep4A_ambientCentralizer_apply_comm hg (9 : Fin 11)
   rw [h7, rep4A_perm_mem_cycleBFinset_iff, h9, rep4A_perm_mem_cycleBFinset_iff,
     h4, rep4A_perm_mem_cycleBFinset_iff]
 
@@ -399,7 +399,7 @@ theorem rep4A_ambientCentralizer_maps_movedPointFinset
     Subgroup.mem_centralizer_singleton_iff.mp hg
   have happly := congrArg (fun h : Perm11 => h x) hcomm
   have hgpx : g (representativePerm rep4AIndex x) = g x := by
-    simpa [hfix] using happly
+    simpa [hfix] using! happly
   exact hx (g.injective hgpx)
 
 /- An ambient centralizer element sends the displayed moved-point set onto itself. -/
@@ -416,7 +416,7 @@ theorem rep4AMovedPointFinset_image_eq_self
 theorem rep4A_movedPoint_mem_cycleA_or_cycleB
     {x : Fin 11} (hx : x ∈ rep4AMovedPointFinset) :
     x ∈ rep4ACycleAFinset ∨ x ∈ rep4ACycleBFinset := by
-  simpa [rep4AMovedPointFinset] using hx
+  simpa [rep4AMovedPointFinset] using! hx
 
 /-
 An ambient centralizer element sends the first 4-cycle support uniformly to one
@@ -496,7 +496,7 @@ theorem rep4ACycleBFinset_image_eq_B_of_cycleAFinset_image_eq_A
     have hgxMoved := rep4A_ambientCentralizer_maps_movedPointFinset hg hxMoved
     rcases rep4A_movedPoint_mem_cycleA_or_cycleB hgxMoved with hgxA | hgxB
     · have hgxImage : g x ∈ rep4ACycleAFinset.image g := by
-        simpa [hA] using hgxA
+        simpa [hA] using! hgxA
       rw [Finset.mem_image] at hgxImage
       rcases hgxImage with ⟨y, hyA, hgy⟩
       have hyx : y = x := g.injective hgy
@@ -522,7 +522,7 @@ theorem rep4ACycleBFinset_image_eq_A_of_cycleAFinset_image_eq_B
     rcases rep4A_movedPoint_mem_cycleA_or_cycleB hgxMoved with hgxA | hgxB
     · exact hgxA
     · have hgxImage : g x ∈ rep4ACycleAFinset.image g := by
-        simpa [hA] using hgxB
+        simpa [hA] using! hgxB
       rw [Finset.mem_image] at hgxImage
       rcases hgxImage with ⟨y, hyA, hgy⟩
       have hyx : y = x := g.injective hgy
@@ -628,8 +628,8 @@ theorem rep4ARotationParamI_apply_of_swapParam_zero
   have hmemImage : g (3 : Fin 11) ∈ rep4ACycleAFinset.image g :=
     Finset.mem_image.mpr ⟨(3 : Fin 11), by decide, rfl⟩
   have hmemA : g (3 : Fin 11) ∈ rep4ACycleAFinset := by
-    simpa [hPreserve.1] using hmemImage
-  simpa [rep4ARotationParamI, hzero] using rep4ACycleACoord_apply_three_of_mem hmemA
+    simpa [hPreserve.1] using! hmemImage
+  simpa [rep4ARotationParamI, hzero] using! rep4ACycleACoord_apply_three_of_mem hmemA
 
 /- If the two 4-cycle supports are swapped, the recovered `i` coordinate reproduces `g 3`. -/
 theorem rep4ARotationParamI_apply_of_swapParam_one
@@ -640,11 +640,11 @@ theorem rep4ARotationParamI_apply_of_swapParam_one
   have hmemImage : g (3 : Fin 11) ∈ rep4ACycleAFinset.image g :=
     Finset.mem_image.mpr ⟨(3 : Fin 11), by decide, rfl⟩
   have hmemB : g (3 : Fin 11) ∈ rep4ACycleBFinset := by
-    simpa [hSwap.1] using hmemImage
+    simpa [hSwap.1] using! hmemImage
   have hnot : ¬rep4ASwapParam g = 0 := by
     intro hzero
     exact (by decide : (1 : Fin 2) ≠ 0) (hone.symm.trans hzero)
-  simpa [rep4ARotationParamI, hnot] using rep4ACycleBCoord_apply_five_of_mem hmemB
+  simpa [rep4ARotationParamI, hnot] using! rep4ACycleBCoord_apply_five_of_mem hmemB
 
 /- If the two 4-cycle supports are preserved, the recovered `j` coordinate reproduces `g 5`. -/
 theorem rep4ARotationParamJ_apply_of_swapParam_zero
@@ -655,8 +655,8 @@ theorem rep4ARotationParamJ_apply_of_swapParam_zero
   have hmemImage : g (5 : Fin 11) ∈ rep4ACycleBFinset.image g :=
     Finset.mem_image.mpr ⟨(5 : Fin 11), by decide, rfl⟩
   have hmemB : g (5 : Fin 11) ∈ rep4ACycleBFinset := by
-    simpa [hPreserve.2] using hmemImage
-  simpa [rep4ARotationParamJ, hzero] using rep4ACycleBCoord_apply_five_of_mem hmemB
+    simpa [hPreserve.2] using! hmemImage
+  simpa [rep4ARotationParamJ, hzero] using! rep4ACycleBCoord_apply_five_of_mem hmemB
 
 /- If the two 4-cycle supports are swapped, the recovered `j` coordinate reproduces `g 5`. -/
 theorem rep4ARotationParamJ_apply_of_swapParam_one
@@ -667,11 +667,11 @@ theorem rep4ARotationParamJ_apply_of_swapParam_one
   have hmemImage : g (5 : Fin 11) ∈ rep4ACycleBFinset.image g :=
     Finset.mem_image.mpr ⟨(5 : Fin 11), by decide, rfl⟩
   have hmemA : g (5 : Fin 11) ∈ rep4ACycleAFinset := by
-    simpa [hSwap.2] using hmemImage
+    simpa [hSwap.2] using! hmemImage
   have hnot : ¬rep4ASwapParam g = 0 := by
     intro hzero
     exact (by decide : (1 : Fin 2) ≠ 0) (hone.symm.trans hzero)
-  simpa [rep4ARotationParamJ, hnot] using rep4ACycleACoord_apply_three_of_mem hmemA
+  simpa [rep4ARotationParamJ, hnot] using! rep4ACycleACoord_apply_three_of_mem hmemA
 
 /- The displayed 4A candidate recovered from an ambient centralizer element. -/
 def rep4ARecoveredRotation (g : Perm11) : Perm11 :=
@@ -833,11 +833,11 @@ theorem rep4ARecoveredRotation_apply_four_eq_perm_apply_three (g : Perm11) :
     rep4ARecoveredRotation g (4 : Fin 11) =
       representativePerm rep4AIndex (rep4ARecoveredRotation g (3 : Fin 11)) := by
   by_cases hzero : rep4ASwapParam g = 0
-  · simpa [rep4ARecoveredRotation, hzero] using
+  · simpa [rep4ARecoveredRotation, hzero] using!
       rep4ARotation_apply_four_eq_perm_apply_three
         (rep4AFixedParam g) (0 : Fin 2)
         (rep4ARotationParamI g) (rep4ARotationParamJ g)
-  · simpa [rep4ARecoveredRotation, hzero] using
+  · simpa [rep4ARecoveredRotation, hzero] using!
       rep4ARotation_apply_four_eq_perm_apply_three
         (rep4AFixedParam g) (1 : Fin 2)
         (rep4ARotationParamJ g) (rep4ARotationParamI g)
@@ -847,11 +847,11 @@ theorem rep4ARecoveredRotation_apply_nine_eq_perm_apply_four (g : Perm11) :
     rep4ARecoveredRotation g (9 : Fin 11) =
       representativePerm rep4AIndex (rep4ARecoveredRotation g (4 : Fin 11)) := by
   by_cases hzero : rep4ASwapParam g = 0
-  · simpa [rep4ARecoveredRotation, hzero] using
+  · simpa [rep4ARecoveredRotation, hzero] using!
       rep4ARotation_apply_nine_eq_perm_apply_four
         (rep4AFixedParam g) (0 : Fin 2)
         (rep4ARotationParamI g) (rep4ARotationParamJ g)
-  · simpa [rep4ARecoveredRotation, hzero] using
+  · simpa [rep4ARecoveredRotation, hzero] using!
       rep4ARotation_apply_nine_eq_perm_apply_four
         (rep4AFixedParam g) (1 : Fin 2)
         (rep4ARotationParamJ g) (rep4ARotationParamI g)
@@ -861,11 +861,11 @@ theorem rep4ARecoveredRotation_apply_seven_eq_perm_apply_nine (g : Perm11) :
     rep4ARecoveredRotation g (7 : Fin 11) =
       representativePerm rep4AIndex (rep4ARecoveredRotation g (9 : Fin 11)) := by
   by_cases hzero : rep4ASwapParam g = 0
-  · simpa [rep4ARecoveredRotation, hzero] using
+  · simpa [rep4ARecoveredRotation, hzero] using!
       rep4ARotation_apply_seven_eq_perm_apply_nine
         (rep4AFixedParam g) (0 : Fin 2)
         (rep4ARotationParamI g) (rep4ARotationParamJ g)
-  · simpa [rep4ARecoveredRotation, hzero] using
+  · simpa [rep4ARecoveredRotation, hzero] using!
       rep4ARotation_apply_seven_eq_perm_apply_nine
         (rep4AFixedParam g) (1 : Fin 2)
         (rep4ARotationParamJ g) (rep4ARotationParamI g)
@@ -875,11 +875,11 @@ theorem rep4ARecoveredRotation_apply_eight_eq_perm_apply_five (g : Perm11) :
     rep4ARecoveredRotation g (8 : Fin 11) =
       representativePerm rep4AIndex (rep4ARecoveredRotation g (5 : Fin 11)) := by
   by_cases hzero : rep4ASwapParam g = 0
-  · simpa [rep4ARecoveredRotation, hzero] using
+  · simpa [rep4ARecoveredRotation, hzero] using!
       rep4ARotation_apply_eight_eq_perm_apply_five
         (rep4AFixedParam g) (0 : Fin 2)
         (rep4ARotationParamI g) (rep4ARotationParamJ g)
-  · simpa [rep4ARecoveredRotation, hzero] using
+  · simpa [rep4ARecoveredRotation, hzero] using!
       rep4ARotation_apply_eight_eq_perm_apply_five
         (rep4AFixedParam g) (1 : Fin 2)
         (rep4ARotationParamJ g) (rep4ARotationParamI g)
@@ -889,11 +889,11 @@ theorem rep4ARecoveredRotation_apply_six_eq_perm_apply_eight (g : Perm11) :
     rep4ARecoveredRotation g (6 : Fin 11) =
       representativePerm rep4AIndex (rep4ARecoveredRotation g (8 : Fin 11)) := by
   by_cases hzero : rep4ASwapParam g = 0
-  · simpa [rep4ARecoveredRotation, hzero] using
+  · simpa [rep4ARecoveredRotation, hzero] using!
       rep4ARotation_apply_six_eq_perm_apply_eight
         (rep4AFixedParam g) (0 : Fin 2)
         (rep4ARotationParamI g) (rep4ARotationParamJ g)
-  · simpa [rep4ARecoveredRotation, hzero] using
+  · simpa [rep4ARecoveredRotation, hzero] using!
       rep4ARotation_apply_six_eq_perm_apply_eight
         (rep4AFixedParam g) (1 : Fin 2)
         (rep4ARotationParamJ g) (rep4ARotationParamI g)
@@ -903,11 +903,11 @@ theorem rep4ARecoveredRotation_apply_ten_eq_perm_apply_six (g : Perm11) :
     rep4ARecoveredRotation g (10 : Fin 11) =
       representativePerm rep4AIndex (rep4ARecoveredRotation g (6 : Fin 11)) := by
   by_cases hzero : rep4ASwapParam g = 0
-  · simpa [rep4ARecoveredRotation, hzero] using
+  · simpa [rep4ARecoveredRotation, hzero] using!
       rep4ARotation_apply_ten_eq_perm_apply_six
         (rep4AFixedParam g) (0 : Fin 2)
         (rep4ARotationParamI g) (rep4ARotationParamJ g)
-  · simpa [rep4ARecoveredRotation, hzero] using
+  · simpa [rep4ARecoveredRotation, hzero] using!
       rep4ARotation_apply_ten_eq_perm_apply_six
         (rep4AFixedParam g) (1 : Fin 2)
         (rep4ARotationParamJ g) (rep4ARotationParamI g)
@@ -918,7 +918,7 @@ theorem rep4ARecoveredRotation_apply_four
     rep4ARecoveredRotation g (4 : Fin 11) = g (4 : Fin 11) := by
   rw [rep4ARecoveredRotation_apply_four_eq_perm_apply_three,
     rep4ARecoveredRotation_apply_three hg]
-  simpa using (rep4A_ambientCentralizer_apply_comm hg (3 : Fin 11)).symm
+  simpa using! (rep4A_ambientCentralizer_apply_comm hg (3 : Fin 11)).symm
 
 /- The recovered candidate agrees with an ambient centralizer element at `9`. -/
 theorem rep4ARecoveredRotation_apply_nine
@@ -926,7 +926,7 @@ theorem rep4ARecoveredRotation_apply_nine
     rep4ARecoveredRotation g (9 : Fin 11) = g (9 : Fin 11) := by
   rw [rep4ARecoveredRotation_apply_nine_eq_perm_apply_four,
     rep4ARecoveredRotation_apply_four hg]
-  simpa using (rep4A_ambientCentralizer_apply_comm hg (4 : Fin 11)).symm
+  simpa using! (rep4A_ambientCentralizer_apply_comm hg (4 : Fin 11)).symm
 
 /- The recovered candidate agrees with an ambient centralizer element at `7`. -/
 theorem rep4ARecoveredRotation_apply_seven
@@ -934,7 +934,7 @@ theorem rep4ARecoveredRotation_apply_seven
     rep4ARecoveredRotation g (7 : Fin 11) = g (7 : Fin 11) := by
   rw [rep4ARecoveredRotation_apply_seven_eq_perm_apply_nine,
     rep4ARecoveredRotation_apply_nine hg]
-  simpa using (rep4A_ambientCentralizer_apply_comm hg (9 : Fin 11)).symm
+  simpa using! (rep4A_ambientCentralizer_apply_comm hg (9 : Fin 11)).symm
 
 /- The recovered candidate agrees with an ambient centralizer element at `8`. -/
 theorem rep4ARecoveredRotation_apply_eight
@@ -942,7 +942,7 @@ theorem rep4ARecoveredRotation_apply_eight
     rep4ARecoveredRotation g (8 : Fin 11) = g (8 : Fin 11) := by
   rw [rep4ARecoveredRotation_apply_eight_eq_perm_apply_five,
     rep4ARecoveredRotation_apply_five hg]
-  simpa using (rep4A_ambientCentralizer_apply_comm hg (5 : Fin 11)).symm
+  simpa using! (rep4A_ambientCentralizer_apply_comm hg (5 : Fin 11)).symm
 
 /- The recovered candidate agrees with an ambient centralizer element at `6`. -/
 theorem rep4ARecoveredRotation_apply_six
@@ -950,7 +950,7 @@ theorem rep4ARecoveredRotation_apply_six
     rep4ARecoveredRotation g (6 : Fin 11) = g (6 : Fin 11) := by
   rw [rep4ARecoveredRotation_apply_six_eq_perm_apply_eight,
     rep4ARecoveredRotation_apply_eight hg]
-  simpa using (rep4A_ambientCentralizer_apply_comm hg (8 : Fin 11)).symm
+  simpa using! (rep4A_ambientCentralizer_apply_comm hg (8 : Fin 11)).symm
 
 /- The recovered candidate agrees with an ambient centralizer element at `10`. -/
 theorem rep4ARecoveredRotation_apply_ten
@@ -958,7 +958,7 @@ theorem rep4ARecoveredRotation_apply_ten
     rep4ARecoveredRotation g (10 : Fin 11) = g (10 : Fin 11) := by
   rw [rep4ARecoveredRotation_apply_ten_eq_perm_apply_six,
     rep4ARecoveredRotation_apply_six hg]
-  simpa using (rep4A_ambientCentralizer_apply_comm hg (6 : Fin 11)).symm
+  simpa using! (rep4A_ambientCentralizer_apply_comm hg (6 : Fin 11)).symm
 
 /- A displayed 4A rotation restricts to the displayed fixed-point permutation at `0`. -/
 theorem rep4ARotation_apply_zero
@@ -1016,17 +1016,17 @@ theorem rep4ARecoveredRotation_eq_of_ambientCentralizer
     rep4ARecoveredRotation g = g := by
   ext x
   fin_cases x
-  · simpa using congrArg Fin.val (rep4ARecoveredRotation_apply_zero hg)
-  · simpa using congrArg Fin.val (rep4ARecoveredRotation_apply_one hg)
-  · simpa using congrArg Fin.val (rep4ARecoveredRotation_apply_two hg)
-  · simpa using congrArg Fin.val (rep4ARecoveredRotation_apply_three hg)
-  · simpa using congrArg Fin.val (rep4ARecoveredRotation_apply_four hg)
-  · simpa using congrArg Fin.val (rep4ARecoveredRotation_apply_five hg)
-  · simpa using congrArg Fin.val (rep4ARecoveredRotation_apply_six hg)
-  · simpa using congrArg Fin.val (rep4ARecoveredRotation_apply_seven hg)
-  · simpa using congrArg Fin.val (rep4ARecoveredRotation_apply_eight hg)
-  · simpa using congrArg Fin.val (rep4ARecoveredRotation_apply_nine hg)
-  · simpa using congrArg Fin.val (rep4ARecoveredRotation_apply_ten hg)
+  · simpa using! congrArg Fin.val (rep4ARecoveredRotation_apply_zero hg)
+  · simpa using! congrArg Fin.val (rep4ARecoveredRotation_apply_one hg)
+  · simpa using! congrArg Fin.val (rep4ARecoveredRotation_apply_two hg)
+  · simpa using! congrArg Fin.val (rep4ARecoveredRotation_apply_three hg)
+  · simpa using! congrArg Fin.val (rep4ARecoveredRotation_apply_four hg)
+  · simpa using! congrArg Fin.val (rep4ARecoveredRotation_apply_five hg)
+  · simpa using! congrArg Fin.val (rep4ARecoveredRotation_apply_six hg)
+  · simpa using! congrArg Fin.val (rep4ARecoveredRotation_apply_seven hg)
+  · simpa using! congrArg Fin.val (rep4ARecoveredRotation_apply_eight hg)
+  · simpa using! congrArg Fin.val (rep4ARecoveredRotation_apply_nine hg)
+  · simpa using! congrArg Fin.val (rep4ARecoveredRotation_apply_ten hg)
 
 /- Every ambient 4A centralizer element lies in the displayed 192-candidate family. -/
 theorem rep4A_ambientCentralizer_mem_allRotationFinset
@@ -1284,7 +1284,7 @@ theorem rep4ACentralizer_map_mem_preservingRotationFinset
     exact WittDesign.M11_preserves_wittBlocks y
   have hparam : rep4APreservingParam r s i j := by
     apply (rep4ARotation_preserves_wittBlocks_iff r s i j).mp
-    simpa [hp] using hxPres
+    simpa [hp] using! hxPres
   rw [← hp]
   exact rep4ARotation_mem_preservingRotationFinset_of_preservingParam r s i j hparam
 

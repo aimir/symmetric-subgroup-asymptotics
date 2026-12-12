@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGMatrixPairRotation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMatrixPairRotation
+
+@[expose] public section
 
 /-! Exact action of a literal coordinate-pair rotation on every
 standard basis vector. -/

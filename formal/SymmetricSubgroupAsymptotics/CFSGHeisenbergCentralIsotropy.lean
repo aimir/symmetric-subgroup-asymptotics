@@ -1,8 +1,12 @@
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.Algebra.Module.ZMod
-import Mathlib.Algebra.Field.ZMod
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.Algebra.Module.ZMod
+public import Mathlib.Algebra.Field.ZMod
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! An arbitrary proper central intersection forces the half-dimension
 bound in a Heisenberg quotient. The proper intersection need not be zero

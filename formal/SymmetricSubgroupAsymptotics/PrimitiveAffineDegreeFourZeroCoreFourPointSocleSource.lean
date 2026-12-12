@@ -8,6 +8,7 @@ relative head has dimension at most two. The only published input is the
 already explicit McIver--Neumann bound for nonbinary top-carried types. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -36,7 +37,7 @@ theorem degreeFourZeroCore_fourPoint_top_not_isPGroup
       (binaryAffineStabilizerComponent_surjective block P i)
   have hthree : 3 ∣ Nat.card (LocalQuotient block P) := by
     rcases degreeFourZeroCoreTopStabilizerLocalTarget_card block P hr with h3 | h6
-    · simpa only [h3] using (dvd_refl 3)
+    · simpa only [h3] using! (dvd_refl 3)
     · rw [h6]; decide
   obtain ⟨n, hn⟩ := IsPGroup.iff_card.mp hL
   rw [hn] at hthree
@@ -63,7 +64,7 @@ theorem degreeFourZeroCore_fourPoint_quotientSocle_le_two
   apply max_le
   · rw [← hprimary]
     exact degreeFourZeroCore_fourPoint_fullBinary_normalGen_le_two block P hr hs hD hTop N
-  · simpa [hs, degreeFourSocleSlots] using
+  · simpa [hs, degreeFourSocleSlots] using!
       degreeFourZeroCore_nonbinary_normalGen_le_slots block P hMN hr hD (by omega) N
 
 theorem degreeFourZeroCore_fourPoint_binary_relative_head_le_two

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.TraceyOrdinarySporadicSmallRankResidual
-import SymmetricSubgroupAsymptotics.CFSGYSectionGeneration
-import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorTenOrdinaryTail
+module
+
+public import SymmetricSubgroupAsymptotics.TraceyOrdinarySporadicSmallRankResidual
+public import SymmetricSubgroupAsymptotics.CFSGYSectionGeneration
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorTenOrdinaryTail
+
+@[expose] public section
 
 /-! The four original Y-derived central quotients already have proved
 ordinary generating sets of size8,9,10,10. Their actual one-factor
@@ -9,6 +13,7 @@ the same outer quotient and the existing numerical callback. No
 identification, order formula, two-generation or current Tracey input
 is assumed for these literal models. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleYSectionOrdinaryTail

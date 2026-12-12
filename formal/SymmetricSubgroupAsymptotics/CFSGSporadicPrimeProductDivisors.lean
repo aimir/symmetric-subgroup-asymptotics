@@ -7,6 +7,7 @@ the noncommutative model, hence gives a genuine prime divisor of its order.
 Only literal third/fourth relators are used, with no order table or action
 catalogue. Other sporadic models are not asserted to satisfy this route. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSporadicPrimeProductDivisors
 

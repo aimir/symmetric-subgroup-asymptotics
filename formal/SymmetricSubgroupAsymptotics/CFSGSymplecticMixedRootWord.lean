@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticActualRootStabilizers
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticActualRootStabilizers
+
+@[expose] public section
 
 /-! An actual mixed-root word and its faithful original action.
 For orthogonal v,w it is the symmetric rank-two shear. Its invariance
 under w -> w+c*v is proved when 2*b=0, without a characteristic-free
 assertion that would fail in odd characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticTransvectionGeometry

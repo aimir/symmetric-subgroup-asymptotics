@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialMatrices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialMatrices
+
+@[expose] public section
 
 /-! General conjugation entries for actual matrix units with a literal
 monomial value. This preserves all row weights and proves diagonal1

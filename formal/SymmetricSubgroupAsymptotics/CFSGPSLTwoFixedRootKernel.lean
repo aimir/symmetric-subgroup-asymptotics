@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGPSLTwoGeometry
-import SymmetricSubgroupAsymptotics.CFSGPSLTwoWeylWordRigidity
-import SymmetricSubgroupAsymptotics.CFSGPSLTwoRootGenerationRigidity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPSLTwoGeometry
+public import SymmetricSubgroupAsymptotics.CFSGPSLTwoWeylWordRigidity
+public import SymmetricSubgroupAsymptotics.CFSGPSLTwoRootGenerationRigidity
+
+@[expose] public section
 
 /-! The actual PSL2 opposite-pair restriction kernel is killed by the
 constant Weyl word. The residual torus parameter is killed in the original
 central quotient, rather than falsely forced to be a particular SL scalar. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

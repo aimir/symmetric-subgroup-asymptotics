@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMaximalSubspaceNormalization
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStandardCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMaximalSubspaceNormalization
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStandardCoordinates
+
+@[expose] public section
 
 /-! The checked literal normalization words bound EVERY isotropic
 subspace dimension. In natural dimensions4/5 every pair-zero two-plane
 is consequently maximal, as required by the common-opposite witness. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -20,7 +25,7 @@ theorem unitary_isotropic_finrank_le (q : CFSG.PrimePower) (r : ℕ)
     rintro y ⟨x, hx, rfl⟩
     exact hg x hx
   have hd := Submodule.finrank_mono hle
-  simpa only [unitarySubspaceImage_finrank, unitaryStandardSingularSpace_finrank] using hd
+  simpa only [unitarySubspaceImage_finrank, unitaryStandardSingularSpace_finrank] using! hd
 
 theorem unitary_isotropic_maximal_of_finrank (q : CFSG.PrimePower) (r : ℕ)
     (S : Submodule (q.Extension 2) (Fin (r + 1) → q.Extension 2))

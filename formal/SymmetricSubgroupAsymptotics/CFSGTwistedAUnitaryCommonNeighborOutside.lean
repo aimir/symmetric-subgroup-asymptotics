@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeadCorrectionOutside
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryIsotropicPointCoverage
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitarySubspaceAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeadCorrectionOutside
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryIsotropicPointCoverage
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitarySubspaceAction
+
+@[expose] public section
 
 /-! Arbitrary-point transport of the literal outside common-neighbor
 construction by the SAME original natural root word and its inverse.
 No ambient isometry-extension or building-connectivity premise occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
@@ -72,7 +77,7 @@ theorem exists_unitary_common_neighbor_outside (q : CFSG.PrimePower)
     exact hv0 hh
   refine ⟨e.symm v, hu0, ?_, ?_, ?_, ?_⟩
   · have hh : hermitianPair sig H v v = hermitianPair sig H (e.symm v) (e.symm v) := by
-      simpa only [LinearEquiv.apply_symm_apply] using hform (e.symm v) (e.symm v)
+      simpa only [LinearEquiv.apply_symm_apply] using! hform (e.symm v) (e.symm v)
     have hn : hermitianPair sig H v v = 0 := hvnorm
     exact hh.symm.trans hn
   · intro h

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalFieldTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalFieldTwist
+
+@[expose] public section
 
 /-!
 # A genuine equation on the natural image of the ORIGINAL fixed group

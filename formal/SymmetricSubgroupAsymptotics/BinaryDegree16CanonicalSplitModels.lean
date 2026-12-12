@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryDegree16SplitTopClassification
-import SymmetricSubgroupAsymptotics.BinarySelectedAxisAugmentation
-import SymmetricSubgroupAsymptotics.BinaryTwoOrbitAugmentationEquivariantTransport
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryDegree16SplitTopClassification
+public import SymmetricSubgroupAsymptotics.BinarySelectedAxisAugmentation
+public import SymmetricSubgroupAsymptotics.BinaryTwoOrbitAugmentationEquivariantTransport
+
+@[expose] public section
 
 /-!
 # Canonical coordinate models for the degree-sixteen split residual
@@ -12,6 +16,7 @@ with one of three literal coordinate models.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 

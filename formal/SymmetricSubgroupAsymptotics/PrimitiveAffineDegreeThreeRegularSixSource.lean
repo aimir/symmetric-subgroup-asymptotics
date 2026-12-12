@@ -15,6 +15,7 @@ No abstract action replaces the block system: the terminal action below is
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

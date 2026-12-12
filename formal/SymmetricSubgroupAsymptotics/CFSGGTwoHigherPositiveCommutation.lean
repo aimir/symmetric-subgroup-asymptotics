@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveRootMatrices
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic.Abel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveRootMatrices
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! The four higher literal positive root groups commute in characteristic
 three. The constant linear/quadratic coefficient commutations are proved
 over F3 and transported through the prime-ring map. No field elements are
 enumerated and no quotient-fixed-point lifting is presumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoHigherPositiveCommutation
@@ -44,19 +49,19 @@ theorem higher_linear_commute (i j : Fin 4) :
     Commute (positiveLinear R (higherIndex i)) (positiveLinear R (higherIndex j)) := by
   let f : ZMod 3 →+* R := ZMod.castHom (dvd_refl 3) R
   have h := map_commute f _ _ (prime_linear i j)
-  simpa only [map_positiveLinear] using h
+  simpa only [map_positiveLinear] using! h
 
 theorem higher_mixed_commute (i j : Fin 4) :
     Commute (positiveLinear R (higherIndex i)) (positiveQuadratic R (higherIndex j)) := by
   let f : ZMod 3 →+* R := ZMod.castHom (dvd_refl 3) R
   have h := map_commute f _ _ (prime_mixed i j)
-  simpa only [map_positiveLinear,map_positiveQuadratic] using h
+  simpa only [map_positiveLinear,map_positiveQuadratic] using! h
 
 theorem higher_quadratic_commute (i j : Fin 4) :
     Commute (positiveQuadratic R (higherIndex i)) (positiveQuadratic R (higherIndex j)) := by
   let f : ZMod 3 →+* R := ZMod.castHom (dvd_refl 3) R
   have h := map_commute f _ _ (prime_quadratic i j)
-  simpa only [map_positiveQuadratic] using h
+  simpa only [map_positiveQuadratic] using! h
 
 private theorem quadratic_polynomials_commute
     {S B : Type*} [CommRing S] [Ring B] [Algebra S B]

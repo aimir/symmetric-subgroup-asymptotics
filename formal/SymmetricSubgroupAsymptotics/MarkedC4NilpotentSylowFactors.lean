@@ -5,6 +5,7 @@ import Mathlib.Data.Nat.GCD.BigOperators
 /-! Binary/odd factors are constructed from the actual Sylow decomposition
 of a finite nilpotent group. No product chart is assumed as an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.NilpotentSylowFactors
@@ -43,7 +44,7 @@ theorem binary_isPGroup : IsPGroup 2 (Binary G) := by
   letI : Fintype (Sylow (p.1 : ℕ) G) := Fintype.ofFinite _
   apply pi_isPGroup (fun S : Sylow (p.1 : ℕ) G => S)
   intro S
-  simpa only [p.2] using S.isPGroup'
+  simpa only [p.2] using! S.isPGroup'
 
 /-- Every odd-factor cardinal is coprime to four, including the empty
 prime product of a binary nilpotent group. -/
@@ -62,7 +63,7 @@ theorem odd_card_coprime_four : Nat.Coprime (Nat.card (OddFactor G)) 4 := by
   rw [hn]
   have hp : Nat.Coprime (p.1 : ℕ) 2 :=
     (Nat.coprime_primes (Nat.prime_of_mem_primeFactors p.1.2) Nat.prime_two).mpr p.2
-  simpa using hp.pow n 2
+  simpa using! hp.pow n 2
 
 theorem factors_coprime : Nat.Coprime (Nat.card (Binary G)) (Nat.card (OddFactor G)) := by
   letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩

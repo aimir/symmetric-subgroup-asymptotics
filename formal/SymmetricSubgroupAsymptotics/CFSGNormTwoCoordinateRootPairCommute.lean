@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSelectedRootElement
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateAnyNonrootDegreeZero
-import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixMultivariateTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSelectedRootElement
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateAnyNonrootDegreeZero
+public import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixMultivariateTransport
+
+@[expose] public section
 
 /-! Actual root elements of arbitrary signs and pairing zero or one
 commute in EVERY characteristic. The generated-Lie bracket has norm-four
@@ -9,6 +13,7 @@ the SAME integer polynomial words transport the equality to every ring. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootPairCommute
 open CFSGIntegerMatrixPairing CFSGNormTwoRootPairing CFSGSerreQuadraticMatrix
 open CFSGNormTwoGeckIntegralRealization CFSGNormTwoGeckLatticeDegree
@@ -21,7 +26,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
     [(rootPairing A hs hp).IsReduced] [(rootPairing A hs hp).IsIrreducible]
 
 local notation "b₀" => coordinateBase A hd hs hp ho
-private abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
+abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
 
 theorem pair_lie_zero (k l : Roots A)
     (hpair : integerPairing A k.val l.val=0 ∨ integerPairing A k.val l.val=1) :

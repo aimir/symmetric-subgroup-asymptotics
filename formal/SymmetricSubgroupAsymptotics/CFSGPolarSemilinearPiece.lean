@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGPolarLocalFieldCoherence
-import SymmetricSubgroupAsymptotics.CFSGPolarSubspaceSemilinearRestriction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPolarLocalFieldCoherence
+public import SymmetricSubgroupAsymptotics.CFSGPolarSubspaceSemilinearRestriction
+
+@[expose] public section
 
 /-! The proved local projective decomposition yields genuine injective
 semilinear representatives on the original singular subspaces. Their
 ray equation is retained literally, so the overlap field-coherence
 theorem applies to these constructed representatives. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped LinearAlgebra.Projectivization
 namespace SymmetricSubgroupAsymptotics.CFSGPolarSubspacePoints

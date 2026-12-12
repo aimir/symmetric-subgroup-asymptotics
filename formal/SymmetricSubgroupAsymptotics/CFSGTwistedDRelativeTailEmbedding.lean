@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeElementaryGroup
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailVectorAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeElementaryGroup
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailVectorAction
+
+@[expose] public section
 
 /-! The literal relative-root group in rank n+2 embeds in rank n+3
 by adjoining a fixed FIRST hyperbolic pair. Every generator is sent to
 its actual successor-index generator with the same field parameter. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Coefficients
+module
+
+public import SymmetricSubgroupAsymptotics.Coefficients
+
+@[expose] public section
 
 /-!
 # Analytic bounds and absolute convergence for the critical coefficient series

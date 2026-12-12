@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckSimpleRootRanges
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalSimpleParameters
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalParabolicAction
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalOppositeAlignment
-import SymmetricSubgroupAsymptotics.CFSGKernelControlledIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckSimpleRootRanges
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalSimpleParameters
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalParabolicAction
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalOppositeAlignment
+public import SymmetricSubgroupAsymptotics.CFSGKernelControlledIntersection
+
+@[expose] public section
 
 /-! The two full negative simple ranges of the original G2 group are
 its actual negative subgroup intersected with the two minimal positive
@@ -44,7 +48,7 @@ theorem original_negative_inf_simpleParabolic (a : Bool) :
     originalNegative K ⊓ originalSimpleParabolic K a = (originalSimpleHom K true a).range := by
   have hh := congrArg (fun S : Subgroup (fixedRootGenerated K (RingEquiv.refl K)) =>
     S.map (generatedToOriginal K)) (negative_rootPart_inf_parabolicGenerated K a)
-  dsimp only at hh
+  dsimp -failIfUnchanged only at hh
   rw [map_inf_eq_of_kernel_le_right (generatedToOriginal K) _ _
     (original_kernel_le_parabolicGenerated K a), original_negative_range_generated] at hh
   exact hh

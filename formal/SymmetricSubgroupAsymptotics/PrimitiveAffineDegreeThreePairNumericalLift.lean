@@ -12,6 +12,7 @@ the nonzero signed-kernel residual lane.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -185,8 +186,8 @@ noncomputable def margin
       total_growth := N.total_growth
       summed := ?_
       exceptional := prependSignedQuotientGrowth_exceptional block P H G }
-  · simpa only [tau] using N.alpha_eq
-  · simpa only [tau] using N.parameters
+  · simpa only [tau] using! N.alpha_eq
+  · simpa only [tau] using! N.parameters
   · intro b source
     have hraw := S.summed b source
     calc
@@ -199,7 +200,7 @@ noncomputable def margin
               (H.coefficient * G.package.envelope.coldCoefficient b) *
                 (2 : ℝ) ^ ((tau + G.package.envelope.theta) * b))) +
             S.exceptionalRaw b) := by
-        simpa only [S, prependSignedQuotientSummedSource, tau] using hraw
+        simpa only [S, prependSignedQuotientSummedSource, tau] using! hraw
       _ ≤ ((∑ J : Subgroup (Equiv.Perm (Fin b)),
             ((N.D b * (2 : ℝ) ^ ((tau + N.eta) * b)) *
                 completeQuotientWeight (R := G.package.envelope.R) J +

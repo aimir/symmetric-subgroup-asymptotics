@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryPairElements
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryArrayMembership
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryPairElements
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryArrayMembership
+
+@[expose] public section
 
 /-! Sparse-array witnesses stay in the same actual matrix-unit subgroup
 under the original D Coxeter word. The generic HasArray engine is reused. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryArrayMembership

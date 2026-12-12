@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualUniformEpiReserve
 from its canonical current normal; source rank/dN/reserve are derived for
 EVERY actual raw suffix image. Only one suffix schedule is counted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualChosenHistoryPositive
@@ -108,7 +109,7 @@ theorem card_le_suffix
         Nat.card {f : A.val →* (Quotients n G D) 0 // Function.Surjective f} := by
       exact_mod_cast ActualIsolatedFreeEpimorphism.card_le ((Quotients n G D) 0) A.val
     have hw : (∑ j : Fin t,(n j.succ : ℝ))+(n 0 : ℝ)=∑ i : Fin (t+1),(n i : ℝ) := by linarith
-    exact hcard.trans (by simpa only [hw] using hbound)
+    exact hcard.trans (by simpa only [hw] using! hbound)
   have hstep := ActualHistoryStepCount.card_le_sum_epi (fun i => ↥(G i))
     (ActualGlobalMarkGeneratorRank.Marks r) D.rows (fun i => D.normal i 0)
   have hr : (Nat.card (Family D (ActualGlobalMarkGeneratorRank.Marks r)) : ℝ)≤

@@ -94,7 +94,7 @@ theorem subrepresentation_head_le_twice_moving
       CoinducedOrbitFixedHead.fibreFixedSpace H (P : Subgroup G) (rho.comp f) q = ⊥ := by
     intro q hq
     have hnot : ¬ 1 < (inducedOrbitStabilizer H (P : Subgroup G) q.out).index := by
-      simpa only [movingOrbits, Finset.mem_filter, Finset.mem_univ, true_and] using hq
+      simpa only [movingOrbits, Finset.mem_filter, Finset.mem_univ, true_and] using! hq
     have hpos : 0 < (inducedOrbitStabilizer H (P : Subgroup G) q.out).index :=
       Nat.pos_of_ne_zero
         (inducedOrbitStabilizer H (P : Subgroup G) q.out).index_ne_zero_of_finite
@@ -103,7 +103,7 @@ theorem subrepresentation_head_le_twice_moving
       (Subgroup.index_eq_one.mp hindex)
   have h := CoinducedOrbitFixedHead.subrepresentation_head_le_active
     H (P : Subgroup G) (rho.comp f) hunit (movingOrbits H P) hinactive B
-  simpa only [hdim, Nat.mul_comm] using h
+  simpa only [hdim, Nat.mul_comm] using! h
 
 end SymmetricSubgroupAsymptotics.BinaryCoinducedSylowOrbitHead
 

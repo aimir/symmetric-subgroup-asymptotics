@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourDerivedPositiveSylow
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOppositionFixedPositiveNegative
-import Mathlib.GroupTheory.GroupAction.ConjAct
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourDerivedPositiveSylow
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOppositionFixedPositiveNegative
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+
+@[expose] public section
 
 /-! Opposition restricts to the actual derived subgroup by normality.
 Its image of the derived positive Sylow is disjoint from that Sylow.
 The explicit opposition is not asserted to belong to the derived group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -23,7 +28,7 @@ local notation "hp" => E6_positive_definite
 local notation "ho" => CartanMatrix.E₆_off_diag_nonpos
 local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
 
-private instance derived_finite (m : ℕ) : Finite (commutator (originalModelFixed m)) :=
+instance derived_finite (m : ℕ) : Finite (commutator (originalModelFixed m)) :=
   Finite.of_injective (derivedAmbientHom m) (derivedAmbientHom_injective m)
 
 theorem fixed_positive_inf_negative (m : ℕ) : fixedPositive m⊓fixedNegative m=⊥ := by
@@ -65,7 +70,7 @@ theorem derivedNegativeSylow_le_negative (m : ℕ) (hm : 0<m) :
     rw [←fixed_positive_image_eq_fixed_negative]
     exact ⟨u.val,hup,rfl⟩
   change (derivedOppositionAut m u).val∈fixedNegative m
-  simpa only [derivedOppositionAut,MulAut.conjNormal_apply] using hn
+  simpa only [derivedOppositionAut,MulAut.conjNormal_apply] using! hn
 
 theorem derived_opposite_sylows_inf (m : ℕ) (hm : 0<m) :
     (derivedPositiveSylow m hm : Subgroup (commutator (originalModelFixed m)))⊓

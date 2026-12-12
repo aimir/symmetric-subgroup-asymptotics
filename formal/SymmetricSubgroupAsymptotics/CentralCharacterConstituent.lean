@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.RepresentationCoordinateHeads
-import Mathlib.RepresentationTheory.Coinduced
-import Mathlib.RepresentationTheory.Maschke
-import Mathlib.RepresentationTheory.Irreducible
+module
+
+public import SymmetricSubgroupAsymptotics.RepresentationCoordinateHeads
+public import Mathlib.RepresentationTheory.Coinduced
+public import Mathlib.RepresentationTheory.Maschke
+public import Mathlib.RepresentationTheory.Irreducible
+
+@[expose] public section
 
 /-! Every scalar character of an actual central subgroup occurs on an
 irreducible constituent of a nonzero coinduced representation. This

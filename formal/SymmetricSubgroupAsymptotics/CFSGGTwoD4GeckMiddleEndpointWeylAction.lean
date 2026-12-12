@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointRootSections
-import SymmetricSubgroupAsymptotics.ScalarPlaneAxisHom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointRootSections
+public import SymmetricSubgroupAsymptotics.ScalarPlaneAxisHom
+
+@[expose] public section
 
 /-! The actual normalizing short Weyl word swaps the two endpoint axes
 with nonzero primitive coefficients. Full additivity follows from the
 proved characteristic-kernel descent and the two genuine root sections;
 no rank-one group identification is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointWeylAction

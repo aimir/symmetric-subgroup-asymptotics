@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveDirections
-import SymmetricSubgroupAsymptotics.CFSGGTwoExceptionalCoefficients
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveDirections
+public import SymmetricSubgroupAsymptotics.CFSGGTwoExceptionalCoefficients
+
+@[expose] public section
 
 /-! Integral coefficient transport for the six literal positive Weyl
 words. A selected higher-root pilot fixes the actual normalization before
 collecting or fixed-U formulas are asserted. No field elements are
 enumerated and no bad-prime positive-simple generation is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoPositiveWordCoordinates

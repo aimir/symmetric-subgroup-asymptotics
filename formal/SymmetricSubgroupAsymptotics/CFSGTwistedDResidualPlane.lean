@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFrameReduction
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNormOneUnits
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFrameReduction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNormOneUnits
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! The actual final plane left by frame reduction is diagonal or
 antidiagonal, with a literal norm-one extension-field unit as parameter.
 The two components are retained separately, also in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -23,21 +28,21 @@ theorem diagonal_or_antidiagonal (K : Type) [Field K] (A : Mat K 1)
         A (Sum.inr 0) (Sum.inl 0) = (c : K)⁻¹ ∧ A (Sum.inr 0) (Sum.inr 0) = 0) := by
   have h00 : A (Sum.inl 0) (Sum.inl 0) * A (Sum.inr 0) (Sum.inl 0) = 0 := by
     simpa [splitQ, leftPart, rightPart, dotProduct, Matrix.mulVec_single_one, Matrix.col]
-      using hQ (Pi.single (Sum.inl 0) 1)
+      using! hQ (Pi.single (Sum.inl 0) 1)
   have h11 : A (Sum.inl 0) (Sum.inr 0) * A (Sum.inr 0) (Sum.inr 0) = 0 := by
     simpa [splitQ, leftPart, rightPart, dotProduct, Matrix.mulVec_single_one, Matrix.col]
-      using hQ (Pi.single (Sum.inr 0) 1)
+      using! hQ (Pi.single (Sum.inr 0) 1)
   have hs : (A (Sum.inl 0) (Sum.inl 0) + A (Sum.inl 0) (Sum.inr 0)) *
       (A (Sum.inr 0) (Sum.inl 0) + A (Sum.inr 0) (Sum.inr 0)) = 1 := by
     have h := hQ (Pi.single (Sum.inl 0) 1 + Pi.single (Sum.inr 0) 1)
     rw [Matrix.mulVec_add, Matrix.mulVec_single_one, Matrix.mulVec_single_one] at h
-    simpa [splitQ, leftPart, rightPart, dotProduct, Pi.add_apply, Matrix.col] using h
+    simpa [splitQ, leftPart, rightPart, dotProduct, Pi.add_apply, Matrix.col] using! h
   have hc : A (Sum.inl 0) (Sum.inl 0) * A (Sum.inr 0) (Sum.inr 0) +
       A (Sum.inl 0) (Sum.inr 0) * A (Sum.inr 0) (Sum.inl 0) = 1 := by
     linear_combination hs - h00 - h11
   by_cases ha : A (Sum.inl 0) (Sum.inl 0) = 0
   · have hp : A (Sum.inl 0) (Sum.inr 0) * A (Sum.inr 0) (Sum.inl 0) = 1 := by
-      simpa only [ha, zero_mul, zero_add] using hc
+      simpa only [ha, zero_mul, zero_add] using! hc
     have hb : A (Sum.inl 0) (Sum.inr 0) ≠ 0 := by
       intro h
       rw [h, zero_mul] at hp
@@ -49,7 +54,7 @@ theorem diagonal_or_antidiagonal (K : Type) [Field K] (A : Mat K 1)
     exact ⟨Units.mk0 (A (Sum.inl 0) (Sum.inr 0)) hb, Or.inr ⟨ha, rfl, hi, hd⟩⟩
   · have hz : A (Sum.inr 0) (Sum.inl 0) = 0 := (mul_eq_zero.mp h00).resolve_left ha
     have hp : A (Sum.inl 0) (Sum.inl 0) * A (Sum.inr 0) (Sum.inr 0) = 1 := by
-      simpa only [hz, mul_zero, add_zero] using hc
+      simpa only [hz, mul_zero, add_zero] using! hc
     have hd : A (Sum.inr 0) (Sum.inr 0) ≠ 0 := by
       intro h
       rw [h, mul_zero] at hp
@@ -97,7 +102,7 @@ theorem fixed_entries (q : CFSG.PrimePower) (b : (Mat (q.Extension 2) 1)ˣ)
       (tailIndex 1 (Sum.inl 0)) (tailIndex 1 (Sum.inr 0))) =
         tailMatrixHom (q.Extension 2) 1 (b : Mat (q.Extension 2) 1)
           (tailIndex 1 (Sum.inr 0)) (tailIndex 1 (Sum.inl 0)) at ho
-  simpa only [tailMatrixHom_tail_tail] using And.intro hd ho
+  simpa only [tailMatrixHom_tail_tail] using! And.intro hd ho
 
 theorem normOne_of_frobenius_inv (q : CFSG.PrimePower) (c : (q.Extension 2)ˣ)
     (hc : definingFieldAutomorphism q 2 (c : q.Extension 2) = (c : q.Extension 2)⁻¹) :

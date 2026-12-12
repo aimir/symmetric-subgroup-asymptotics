@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.OddMarker
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Algebra.Group.TypeTags.Finite
-import Mathlib.GroupTheory.GroupAction.ConjAct
+module
+
+public import SymmetricSubgroupAsymptotics.OddMarker
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.Group.TypeTags.Finite
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+
+@[expose] public section
 
 /-!
 # The original three-point alternating kernel in ternary coordinates
@@ -18,6 +22,7 @@ and six permutations of the three original points.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.OddMarkerTernaryChart

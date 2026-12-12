@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckGeneratedTriangular
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNegativeLatticeDegree
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixLieTriangularLayer
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSingleDegreeSpan
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeight
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckGeneratedTriangular
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNegativeLatticeDegree
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixLieTriangularLayer
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSingleDegreeSpan
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeight
+
+@[expose] public section
 
 /-! Inside the SAME generated rational Geck Lie algebra, the lattice
 degree of a negative simple root is its actual one-dimensional generator
@@ -23,7 +27,7 @@ variable {n : Type} [Fintype n] [DecidableEq n]
     [(rootPairing A hs hp).IsReduced] [(rootPairing A hs hp).IsIrreducible]
 
 local notation "b₀" => coordinateBase A hd hs hp ho
-private abbrev CoordMat := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) ℚ
+abbrev CoordMat := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) ℚ
 local notation "Mat" => CoordMat A hd hs hp ho
 local notation "w" => weight A hs hp b₀ coordinateHeight
 local notation "ell" => latticeWeight A hs hp b₀

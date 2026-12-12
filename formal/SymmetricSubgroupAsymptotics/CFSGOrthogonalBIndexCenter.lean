@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexForm
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexDeterminant
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBElementaryCenter
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexForm
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexDeterminant
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBElementaryCenter
+
+@[expose] public section
 
 /-! The actual odd-dimensional B elementary group has trivial centre
 in odd positive characteristic. Its scalar centre preserves the actual
 Gram form and has determinant one; both conditions use the SAME matrix. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexCenter
@@ -25,11 +30,11 @@ theorem center_eq_bot (h2 : (2 : K) ≠ 0) (r : ℕ) :
     mul_smul_comm, mul_one, smul_smul] at hf
   have hcc := congrArg (fun M : Mat K (r + 1) => M (middle (r + 1)) (middle (r + 1))) hf
   have hsq : c ^ 2 = 1 := by
-    simpa only [Matrix.smul_apply, smul_eq_mul, gram, middle, mul_one, pow_two] using hcc
+    simpa only [Matrix.smul_apply, smul_eq_mul, gram, middle, mul_one, pow_two] using! hcc
   have hd := elementary_det_eq_one K p (r + 1) u
   rw [hc, Matrix.det_smul, Matrix.det_one, mul_one] at hd
   have hd' : c ^ (2 * (r + 1) + 1) = 1 := by
-    simpa only [Fintype.card_sum, Fintype.card_fin, Fintype.card_unique, two_mul] using hd
+    simpa only [Fintype.card_sum, Fintype.card_fin, Fintype.card_unique, two_mul] using! hd
   have hc1 : c = 1 := by
     have he : c ^ (2 * (r + 1) + 1) = c := by
       rw [pow_add, pow_mul, hsq, one_pow, pow_one, one_mul]

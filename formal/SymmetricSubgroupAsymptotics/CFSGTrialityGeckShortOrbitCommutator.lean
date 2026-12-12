@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortTorusConjugation
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRootSubgroup
-import Mathlib.GroupTheory.Commutator.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortTorusConjugation
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRootSubgroup
+public import Mathlib.GroupTheory.Commutator.Basic
+
+@[expose] public section
 
 /-! The short orbit is an actual additive root parameter subgroup.  Its
 literal fixed-torus commutator has parameter t(a²-1), in every field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical commutatorElement
@@ -34,7 +39,7 @@ theorem shortOrbit_add (K : Type) [CommRing K] (σ : K ≃+* K) (neg : Bool) (t 
       (canonicalRoot rawData K neg 2 (σ t) * canonicalRoot rawData K neg 2 (σ u)) *
       (canonicalRoot rawData K neg 3 (σ (σ t)) * canonicalRoot rawData K neg 3 (σ (σ u))) at hp
   rw [canonicalRoot_add,canonicalRoot_add,canonicalRoot_add] at hp
-  simpa only [shortOrbit,map_add] using hp.symm
+  simpa only [shortOrbit,map_add] using! hp.symm
 
 theorem shortOrbit_zero (K : Type) [CommRing K] (σ : K ≃+* K) (neg : Bool) :
     shortOrbit K σ neg 0 = 1 := by

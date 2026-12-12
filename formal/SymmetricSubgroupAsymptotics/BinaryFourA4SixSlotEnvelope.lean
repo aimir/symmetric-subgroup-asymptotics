@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.BinaryFourFullBlockQuotient
 coordinate is absent; only the actual cyclic quotient acts on this space. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryFourBlockAugmentation

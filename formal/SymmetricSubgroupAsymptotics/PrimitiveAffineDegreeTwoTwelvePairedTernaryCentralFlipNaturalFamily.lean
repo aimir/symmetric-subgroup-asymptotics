@@ -8,6 +8,7 @@ construction. Both retain their exact natural capacity one. Row78
 reconstructs the local ternary rotation from its two listed six-cycles. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairedTernaryCentralFlipNaturalFamily

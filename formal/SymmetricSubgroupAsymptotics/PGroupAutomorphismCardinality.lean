@@ -6,6 +6,7 @@ import Mathlib.Data.Nat.Log
 /-! Actual homomorphisms and automorphisms of a finite p-group are
 determined on a generating set with at most log_p(|G|) entries. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PGroupAutomorphismCardinality
 

@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.Non2PreE7NaturalS4Group
 proved on its five original generator arrays, independently of any family
 nickname, abstract isomorphism or historical classification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FourPairY1ActualFrame
 abbrev Original := Subgroup.closure

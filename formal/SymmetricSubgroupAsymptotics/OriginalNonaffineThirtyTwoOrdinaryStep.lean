@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.OriginalNonaffineMinimumRateOrdinaryStep
-import SymmetricSubgroupAsymptotics.NonaffineSmallDegreeOneHeadOrdinaryAggregate
-import SymmetricSubgroupAsymptotics.PrimitiveSocleSmallDegreeMultipleHeadParameters
-import SymmetricSubgroupAsymptotics.NonaffineSmallDegreeMultipleHeadOrdinaryAggregate
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalNonaffineMinimumRateOrdinaryStep
+public import SymmetricSubgroupAsymptotics.NonaffineSmallDegreeOneHeadOrdinaryAggregate
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleSmallDegreeMultipleHeadParameters
+public import SymmetricSubgroupAsymptotics.NonaffineSmallDegreeMultipleHeadOrdinaryAggregate
+
+@[expose] public section
 
 /-! Original nonaffine imprimitive ordinary induction at LOCAL degree>=32.
 All original coordinates, full-socle charts and quotient trace remain the
@@ -9,6 +13,7 @@ same. Only strictly smaller TRANSITIVE coset/top induction is used.
 Neither pair nor root-generation hypotheses are needed. Exact model
 packets are filled internally; Tits/sporadic witnesses remain literal. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalNonaffineThirtyTwoOrdinaryStep
 open PrimitiveSocleRawStructure TraceyStrictlySmallerTransitiveActions
@@ -73,7 +78,7 @@ theorem genRank_le_ceiling_of_actual_packet (i : block.Points)
           linarith only [hsource,hheadR]
         exact hcost.trans (NonaffineSmallDegreeMultipleHeadOrdinaryAggregate.high_band_cost_le
           r t hr64 hsmall ht 12 B (by norm_num) (le_refl _) hB0 hBR)
-  have hproduct : r*t = n := by simpa only [Nat.card_fin] using block.degree_product
+  have hproduct : r*t = n := by simpa only [Nat.card_fin] using! block.degree_product
   have hproductR : (r : ℝ)*(t : ℝ) = (n : ℝ) := by exact_mod_cast hproduct
   simp only [hproductR] at hreal
   have hh := hreal.trans (Nat.le_ceil ((n : ℝ)/Real.sqrt (Real.logb 2 (n : ℝ))))

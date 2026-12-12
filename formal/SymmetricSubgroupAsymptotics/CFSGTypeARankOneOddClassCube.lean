@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGTypeARankOneSharpClassCube
 model. A small prime-power interval is discharged by arithmetic rather
 than finite action enumeration. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeARankOneOddClassCube
@@ -35,14 +36,14 @@ private theorem odd_small_exponent_one (p e : ℕ) (hp : p.Prime) (he : 0<e)
 
 theorem twice_class_card_le (q : CFSG.PrimePower) (hp : q.prime≠2) :
     2*Nat.card (ConjClasses (CFSG.Models.A 1 q)) ≤ q.order+5 := by
-  have hchar : ringChar q.Field≠2 := by simpa only [ringChar.eq q.Field q.prime] using hp
-  simpa only [q.card_field] using
+  have hchar : ringChar q.Field≠2 := by simpa only [ringChar.eq q.Field q.prime] using! hp
+  simpa only [q.card_field] using!
     SLTwoProjectiveClassHalving.twice_projective_class_card_le q.Field hchar
 
 theorem half_field_square_le_order (q : CFSG.PrimePower) (hq : 3 ≤ q.order) :
     ((q.order+1)/2)^2 ≤ Nat.card (CFSG.Models.A 1 q) := by
   have h : q.order*(q.order-1)*(q.order+1) ≤ 2*Nat.card (CFSG.Models.A 1 q) := by
-    simpa only [q.card_field] using
+    simpa only [q.card_field] using!
       CFSGPSLTwoGeometry.twice_projective_card_ge_classical_order (F:=q.Field)
   have hlo : 2*q.order^2 ≤ q.order*(q.order-1)*(q.order+1) := by
     have hb := Nat.mul_le_mul (Nat.mul_le_mul_left q.order (show 2 ≤ q.order-1 by omega))

@@ -1,10 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOpposedSubgroupKernel
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedParabolics
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedOrbitRootGroups
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSimpleChartWeyl
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortCentralizerCardinality
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeOpposition
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOpposedSubgroupKernel
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedParabolics
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedOrbitRootGroups
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSimpleChartWeyl
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortCentralizerCardinality
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeOpposition
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+
+@[expose] public section
 
 /-! On the actual D4 fixed-root-generated group, injectivity on its
 positive part and disjoint opposite images force a central kernel.
@@ -12,6 +16,7 @@ The strict upper-overgroup test and the parameter-one reflection are
 literal checked matrix words. No full-source faithfulness, diagonal
 recognition, or original automorphism lifting is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -72,7 +77,7 @@ theorem upper_overgroup_opposed_witness (L : Subgroup J)
     exact (signedFixed K sigma true).inv_mem (orbitParameter_one_mem_signedFixed K sigma true a)
   · intro he
     have hconj : (MulAut.conj n) (simpleOne K sigma false a)=(MulAut.conj n) 1 := by
-      simpa only [map_one] using he
+      simpa only [map_one] using! he
     have hraw := congrArg (fun z : J=>z.val) ((MulAut.conj n).injective hconj)
     exact orbitParameter_one_ne_one K sigma a hraw
 

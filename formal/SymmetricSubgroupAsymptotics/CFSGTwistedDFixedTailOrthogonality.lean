@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicTripleBridge
-import SymmetricSubgroupAsymptotics.CFSGTwistedDDoubleTailEmbedding
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicTripleBridge
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDDoubleTailEmbedding
+
+@[expose] public section
 
 /-! Removing a singular head axis preserves the actual quadratic form
 and pairings on its perpendicular space, with the SAME fixed tail. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDFixedTailOrthogonality

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.GaussianEstimates
+module
+
+public import SymmetricSubgroupAsymptotics.GaussianEstimates
+
+@[expose] public section
 
 /-!
 # Exponential Gaussian-sum asymptotics

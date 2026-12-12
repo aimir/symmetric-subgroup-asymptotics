@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PermutationTwicePrimeOrderDegree
-import Mathlib.GroupTheory.GroupAction.Period
-import Mathlib.Data.Nat.GCD.Prime
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationTwicePrimeOrderDegree
+public import Mathlib.GroupTheory.GroupAction.Period
+public import Mathlib.Data.Nat.GCD.Prime
+
+@[expose] public section
 
 /-! A return at twice an odd prime together with nonreturns at the two
 prime factors fixes the exact point period, hence divides the order of
@@ -8,6 +12,7 @@ the SAME acting element. No equality of the whole linear operator with
 one is needed. An injective permutation action then retains this element
 order and pays the sum of its required cycle supports. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PointPeriodTwicePrimeOrder
 

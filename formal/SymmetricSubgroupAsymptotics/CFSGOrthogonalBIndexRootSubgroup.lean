@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationInitialTorusAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBElementaryCenter
-import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBProjectiveRealization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationInitialTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBElementaryCenter
+public import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBProjectiveRealization
+
+@[expose] public section
 
 /-! The original terminal short-root group injects into the actual odd
 B central quotient. Its nonidentity elements are conjugate by the SAME
 actual torus words, so every proper coset action has degree at least q. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexRootSubgroup
@@ -30,7 +35,7 @@ theorem terminal_parameter_zero_of_central (h2 : (2 : K) ≠ 0) (s : ℕ) (a : K
   have he := congrArg (fun M : Mat K (s + 3) =>
     M (pos (s + 3) (lastIndex s)) (middle (s + 3))) hc
   simpa [betaElement_val, betaUnit, shortUnit_val, shortArray, shortSecond,
-    pos, neg, middle, paired, Matrix.single_apply, Matrix.one_apply] using he
+    pos, neg, middle, paired, Matrix.single_apply, Matrix.one_apply] using! he
 
 theorem projectiveTerminalHom_injective (h2 : (2 : K) ≠ 0) (s : ℕ) :
     Function.Injective (projectiveTerminalHom K s) := by

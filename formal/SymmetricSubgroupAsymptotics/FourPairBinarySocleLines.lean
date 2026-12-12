@@ -6,6 +6,7 @@ models. A three-cycle on the three nonidentity elements proves a literal
 Klein line minimal; minimal lines spanning a self-centralizing abelian
 kernel identify the whole socle without an assumed generator bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace FourPairBinarySocleLines

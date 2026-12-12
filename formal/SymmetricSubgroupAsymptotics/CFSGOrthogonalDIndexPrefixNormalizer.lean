@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPrefixFixedSpace
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPrefixFixedSpace
+
+@[expose] public section
 
 /-! Normalizers of the actual D flag-unipotent subgroup preserve all
 positive prefixes of dimension at most r-1. No claim separates the
 remaining hyperbolic pair, or asserts a Sylow or full Borel normalizer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -51,7 +56,7 @@ theorem normalizer_preserves_positivePrefix (s : ℕ)
       rw [Matrix.mulVec_mulVec, hM, ← Matrix.mulVec_mulVec]
     change (A.val : Mat K (s + 4)) *ᵥ ((c.val : Mat K (s + 4)) *ᵥ v - v) ∈
       flagPrefix (K := K) (flagEquiv (s + 4)) k at h
-    simpa only [Matrix.mulVec_sub, hact] using h
+    simpa only [Matrix.mulVec_sub, hact] using! h
 
 theorem normalizer_positive_column_zero (s : ℕ)
     (A : elementaryRootGroup K (s + 4))

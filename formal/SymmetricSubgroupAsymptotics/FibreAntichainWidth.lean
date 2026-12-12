@@ -1,11 +1,16 @@
-import Mathlib.Order.Antichain
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Fintype.Card
+module
+
+public import Mathlib.Order.Antichain
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Fintype.Card
+
+@[expose] public section
 
 /-! Equal fibre labels multiply a base antichain width by the number of
 fibres. This is the dimension coefficient in the induced leading argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics

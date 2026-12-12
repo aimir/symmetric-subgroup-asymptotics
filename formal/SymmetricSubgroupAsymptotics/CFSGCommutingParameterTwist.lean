@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFiniteCommutingParameterHom
-import SymmetricSubgroupAsymptotics.CFSGAdditiveParameterConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFiniteCommutingParameterHom
+public import SymmetricSubgroupAsymptotics.CFSGAdditiveParameterConjugation
+
+@[expose] public section
 
 /-! A literal signed permutation of additive coordinates transports a
 commuting root product.  The proof tests the actual one-coordinate
 parameters and uses their universal property; no invariant total order
 or field-linear fixed-subgroup assumption is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGCommutingParameterTwist
@@ -31,7 +36,7 @@ theorem coefficientMap_single (sigma : K ≃+* K) (p : Equiv.Perm (Fin m))
   · have hji : p.symm j ≠ i := by
       intro he
       apply hj
-      simpa only [p.apply_symm_apply] using congrArg p he
+      simpa only [p.apply_symm_apply] using! congrArg p he
     rw [Pi.single_eq_of_ne hji, Pi.single_eq_of_ne hj, map_zero, mul_zero]
 
 theorem map_parameterHom (sigma : K ≃+* K) (p : Equiv.Perm (Fin m))

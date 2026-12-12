@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.ActualWreathChiefHalfOrderBudget
-import SymmetricSubgroupAsymptotics.ActualBlockWreathEmbedding
-import SymmetricSubgroupAsymptotics.OriginalMinimalBlock
-import SymmetricSubgroupAsymptotics.PermutationPrimeGroupRank
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathChiefHalfOrderBudget
+public import SymmetricSubgroupAsymptotics.ActualBlockWreathEmbedding
+public import SymmetricSubgroupAsymptotics.OriginalMinimalBlock
+public import SymmetricSubgroupAsymptotics.PermutationPrimeGroupRank
+
+@[expose] public section
 
 /-! An independent initial ordinary-compression state on the ORIGINAL
 permutation subgroup and its actual minimal block. The state carries an
@@ -10,6 +14,7 @@ chosen from a Tracey/McIver-Neumann bound. Its quantitative tuple length
 is never used in the ordinary recurrence. Original degree, local component,
 top range, and correlated faithful wreath embedding are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBlockOrdinaryCompressionState
 
@@ -42,7 +47,7 @@ def initialState : ActualWreathCompressionState block.Top block.Points := by
       intro q
       obtain ⟨a, ha⟩ := q.property
       refine ⟨a, Subtype.ext ?_⟩
-      simpa only [ActualBlockWreathEmbedding.embedding] using ha
+      simpa only [ActualBlockWreathEmbedding.embedding] using! ha
     top_pretransitive := block.top_pretransitive
     fullComponent := ActualBlockWreathEmbedding.fullComponent
       block.map block.map_equivariant block.base }
@@ -61,10 +66,10 @@ theorem source_genRank_two_pow_le (i : block.Points) :
       Nat.card block.Component ^ Nat.card block.Points *
         2 ^ (2 * MarkedC4.genRank block.Top) := by
   have hI : 2 ≤ Fintype.card block.Points := by
-    simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have h := ActualWreathChiefHalfOrderBudget.source_genRank_two_pow_le
     (initialState J block) i hI
-  simpa only [Fintype.card_eq_nat_card] using h
+  simpa only [Fintype.card_eq_nat_card] using! h
 
 theorem exists_actual_generating_finset (i : block.Points) :
     ∃ c : ℕ, ActualWreathOrdinaryChiefRecurrence.ChiefCost i (initialState J block) c ∧

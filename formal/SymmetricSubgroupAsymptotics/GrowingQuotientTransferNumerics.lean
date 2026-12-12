@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CompleteQuotientMoment
-import SymmetricSubgroupAsymptotics.FusionNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.CompleteQuotientMoment
+public import SymmetricSubgroupAsymptotics.FusionNumerics
+
+@[expose] public section
 
 /-!
 # Numerical core of growing-parameter quotient transfer
@@ -12,6 +16,7 @@ is allowed to grow with the removed orbit.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -39,7 +44,11 @@ theorem completeQuotientWeight_moment_le {s : ℕ}
         completeQuotientWeight (R := R) J ^ q) ≤
       (subgroupCount (b + q * s) : ℝ) := by
   unfold completeQuotientWeight
-  exact_mod_cast completeQuotientCount_moment_le ρ hρ b q
+  have h := completeQuotientCount_moment_le ρ hρ b q
+  have hf : Fintype.ofFinite (Subgroup (Equiv.Perm (Fin b))) =
+      (inferInstance : Fintype (Subgroup (Equiv.Perm (Fin b)))) := Subsingleton.elim _ _
+  rw [hf] at h
+  exact_mod_cast h
 
 /-- Markov's inequality in the exact form needed here.  The moment bound is
 the proved simultaneous quotient-graph injection, so literal normal axes and

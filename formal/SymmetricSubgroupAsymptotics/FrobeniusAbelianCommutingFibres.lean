@@ -5,6 +5,7 @@ import Mathlib.GroupTheory.SemidirectProduct
 semidirect product is counted. The identity fibre is N squared; every
 other fibre is in actual bijection with N using the difference inverse. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.FrobeniusAbelianCommutingFibres

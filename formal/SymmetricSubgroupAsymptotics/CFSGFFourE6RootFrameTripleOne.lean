@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6RootFrameFibresPilot
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6RootFrameFibresPilot
+
+@[expose] public section
 
 /-! A bounded six-root certificate for the last orthogonal-frame fibre.
 Only positive first roots with zeroth coordinate 1 are selected here.
 This is a root-menu calculation, not a Weyl-word census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGFFourE6RootFrameTripleOne
 open CFSGFFourE6FixedRootFramePilot CFSGIntegerMatrixPairing

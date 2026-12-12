@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixCommutatorSecondLayer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixCommutatorSecondLayer
+
+@[expose] public section
 
 /-! Commuting actual positive units have commuting genuine first-layer
 operators. This uses the exact height-two commutator identity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGradedMatrixCommutingFirstLayers
 open CFSGGradedMatrixGroupFirstLayer CFSGGradedMatrixSubgroups

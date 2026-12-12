@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryAffineDominantPrimeSwitchNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryAffineDominantPrimeSwitchNumerics
+
+@[expose] public section
 
 /-! A uniform exponent128 primary margin for the sharper17/4 entropy.
 All inequalities are proved without enumerating dimensions, primes,
 exponents or group rows. The cubic exponential budget includes the
 critical dimension-one seed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryAffineReducedDominantPrimeNumerics
 open BinaryAffineDominantPrimeSwitchNumerics
@@ -19,7 +24,7 @@ theorem primary_switch_le (q a : ℕ) (hq : 2 ≤ q) (ha : 128 ≤ a)
   have hprod : (128 : ℝ) ≤ ((q : ℝ)-1)*a := by
     have hh := mul_le_mul (by linarith : (1 : ℝ) ≤ (q : ℝ)-1) haR
       (by norm_num : (0 : ℝ) ≤ 128) (by linarith : (0 : ℝ) ≤ (q : ℝ)-1)
-    simpa only [one_mul] using hh
+    simpa only [one_mul] using! hh
   have hden : 0 < 3*((q : ℝ)-1)*a :=
     mul_pos (mul_pos (by norm_num) (by linarith)) ha0
   have hden_large : (384 : ℝ) ≤ 3*((q : ℝ)-1)*a := by nlinarith only [hprod]
@@ -40,7 +45,7 @@ theorem primary_switch_le (q a : ℕ) (hq : 2 ≤ q) (ha : 128 ≤ a)
     have hh := mul_le_mul_of_nonneg_left hlog ha0.le
     nlinarith only [hh]
   have hdim : (rate q a)^2*d ≤ d/192 := by
-    simpa only [div_eq_mul_inv,one_mul,mul_comm] using mul_le_mul_of_nonneg_right husq hd0
+    simpa only [div_eq_mul_inv,one_mul,mul_comm] using! mul_le_mul_of_nonneg_right husq hd0
   have hrad : 0 ≤ d+(a : ℝ)*Real.logb 2 (q : ℝ)+(17/4)/(rate q a) :=
     add_nonneg (add_nonneg hd0 (mul_nonneg ha0.le hlog0))
       (div_nonneg (by norm_num) hu.le)
@@ -64,7 +69,7 @@ theorem cubic_budget (d : ℕ) (hd : 1 ≤ d) :
       obtain ⟨k,rfl⟩ : ∃ k : ℕ, d = k+1 := ⟨d-1,by omega⟩
       nlinarith only [Nat.zero_le (k^3),Nat.zero_le (k^2),Nat.zero_le k]
     calc
-      _ ≤ 2*(4*d*(d+1)*(d+379)+12*d+3075) := by simpa only [Nat.add_assoc] using hstep
+      _ ≤ 2*(4*d*(d+1)*(d+379)+12*d+3075) := by simpa only [Nat.add_assoc] using! hstep
       _ ≤ 2*(3072*2^d) := Nat.mul_le_mul_left _ ih
       _ = 3072*2^(d+1) := by rw [pow_succ]; ring
 

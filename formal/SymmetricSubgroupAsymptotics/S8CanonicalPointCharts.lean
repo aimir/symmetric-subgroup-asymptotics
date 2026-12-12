@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineEightCanonicalCatalogue
 /-! Composition of actual point charts into the fixed degree-eight
 canonical family. No abstract group isomorphism implies a point chart. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8CanonicalPointCharts
@@ -23,7 +24,7 @@ theorem conjugated (U : Subgroup Ambient) (c : Ambient) (hU : Has U) :
     Has (MulAut.conj c • U) := by
   obtain ⟨i, d, hd⟩ := hU
   refine ⟨i, d * c⁻¹, ?_⟩
-  simpa only [map_mul, mul_smul, map_inv, inv_smul_smul] using hd
+  simpa only [map_mul, mul_smul, map_inv, inv_smul_smul] using! hd
 
 end SymmetricSubgroupAsymptotics.S8CanonicalPointCharts
 end

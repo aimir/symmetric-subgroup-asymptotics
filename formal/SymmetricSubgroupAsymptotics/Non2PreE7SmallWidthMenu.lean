@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveRecoveredNumerics
-import SymmetricSubgroupAsymptotics.Non2PreE7RankTailSourceDichotomyClosure
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallWidthFourClassification
-import SymmetricSubgroupAsymptotics.Non2PreE7Y1RankTailDecay
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveRecoveredNumerics
+public import SymmetricSubgroupAsymptotics.Non2PreE7RankTailSourceDichotomyClosure
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallWidthFourClassification
+public import SymmetricSubgroupAsymptotics.Non2PreE7Y1RankTailDecay
+
+@[expose] public section
 
 /-!
 # The finite pre-E7 menu at width four
@@ -19,6 +23,7 @@ actual `C₃`/`A₄` orbits and is not a pointwise affine-action row.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

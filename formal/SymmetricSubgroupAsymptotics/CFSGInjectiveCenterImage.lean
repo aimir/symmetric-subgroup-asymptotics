@@ -1,9 +1,14 @@
-import Mathlib.GroupTheory.Subgroup.Center
-import Mathlib.Algebra.Group.Subgroup.Map
+module
+
+public import Mathlib.GroupTheory.Subgroup.Center
+public import Mathlib.Algebra.Group.Subgroup.Map
+
+@[expose] public section
 
 /-! The intrinsic centre of an injective group image is the image of
 the source centre. This records the exact ambient subgroup maps. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace SymmetricSubgroupAsymptotics.CFSGInjectiveCenterImage
 variable {G H : Type*} [Group G] [Group H]
@@ -29,6 +34,6 @@ theorem center_image (f : G →* H) (hf : Function.Injective f) :
     have he := congrArg (fun y : f.range => y.val)
       (Subgroup.mem_center_iff.mp hz ⟨f a, ⟨a, rfl⟩⟩)
     change f a * z.val = z.val * f a at he
-    simpa only [map_mul, hg] using he
+    simpa only [map_mul, hg] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGInjectiveCenterImage

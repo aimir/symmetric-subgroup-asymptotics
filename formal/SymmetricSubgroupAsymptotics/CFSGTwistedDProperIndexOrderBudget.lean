@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDOriginalOrderUpper
-import SymmetricSubgroupAsymptotics.CFSGTwistedDIndexStarLower
-import SymmetricSubgroupAsymptotics.CFSGTwistedDOuterCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDOriginalOrderUpper
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDIndexStarLower
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDOuterCardinality
+
+@[expose] public section
 
 /-! Actual twisted-D component budgets for each literal proper index.
 The fixed-field matrix order and proved outer reconstruction combine
 before passing to index powers; rank four has a bounded exponent34. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDProperIndexOrderBudget
@@ -44,7 +49,7 @@ theorem typeTwistedD_field_power_le_proper_index (r : ℕ) (hr : 4≤r) (q : CFS
   have hi := projective_field_power_le_proper_index s q (H.map e.toMonoidHom) hmap
   have hidx : (H.map e.toMonoidHom).index=H.index := H.index_map_equiv e
   rw [hidx] at hi
-  simpa only [show s+4-2=s+2 by omega] using hi
+  simpa only [show s+4-2=s+2 by omega] using! hi
 
 theorem typeTwistedD_outer_card_le_field_fourth (r : ℕ) (hr : 4≤r) (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.TwistedD r q)]

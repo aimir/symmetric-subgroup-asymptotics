@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAProjectiveUpperCenter
-import SymmetricSubgroupAsymptotics.CFSGTypeAGoodSylow
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAProjectiveUpperCenter
+public import SymmetricSubgroupAsymptotics.CFSGTypeAGoodSylow
+
+@[expose] public section
 
 /-! The actual defining-characteristic projective upper Sylow, together
 with the exact original U parameter equivalence. Its centre is transported
 through an injective restriction of the original central quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeAProjectiveUpperCenter

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierTerminalFamily
-import SymmetricSubgroupAsymptotics.BinaryCarrierUnitWeights
-import SymmetricSubgroupAsymptotics.BinaryCarrierWordTerminalEnergy
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierTerminalFamily
+public import SymmetricSubgroupAsymptotics.BinaryCarrierUnitWeights
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWordTerminalEnergy
+
+@[expose] public section
 
 /-! A reusable count of actual critical-plus-carrier product subgroups.
 The input certifies every original normal history, and the order bound
@@ -8,6 +12,7 @@ discharges its multiplicity. Physical scales may vary between positions.
 There is one terminal attachment, with the original survival test retained.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

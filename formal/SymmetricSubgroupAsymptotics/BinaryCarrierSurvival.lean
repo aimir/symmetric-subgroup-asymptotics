@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierOriginal
-import SymmetricSubgroupAsymptotics.FusionGoursatCount
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierOriginal
+public import SymmetricSubgroupAsymptotics.FusionGoursatCount
+
+@[expose] public section
 
 /-! A checked carrier gives an exact bijection of the full original
 fixed-axis families. It agrees with literal map/comap transport and retains
 arbitrary predicates and weights on the reconstructed original subgroup.
 This does not assert that a carrier belongs to an earlier counting owner. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

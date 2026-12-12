@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticTernaryModelGeneration
-import SymmetricSubgroupAsymptotics.CFSGSymplecticLargeFieldModelGeneration
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryGenerationReduction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticTernaryModelGeneration
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticLargeFieldModelGeneration
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryGenerationReduction
+
+@[expose] public section
 
 /-! The complete original C family has actual generating pairs. The
 residual excludes the entire C tag while retaining every other previously
 open concrete model obligation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

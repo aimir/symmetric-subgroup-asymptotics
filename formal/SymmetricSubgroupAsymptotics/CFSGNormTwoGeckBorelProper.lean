@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelPowerElements
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterTripleColumns
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelPowerElements
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterTripleColumns
+
+@[expose] public section
 
 /-! Actual nontrivial negative-root elements lie outside the positive
 torus envelope. The witness is the Cartan/positive-root matrix entry,

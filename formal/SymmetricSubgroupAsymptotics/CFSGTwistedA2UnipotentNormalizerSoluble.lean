@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentNormalizerMatrices
-import SymmetricSubgroupAsymptotics.CFSGUpperTriangularSoluble
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentNormalizerMatrices
+public import SymmetricSubgroupAsymptotics.CFSGUpperTriangularSoluble
+
+@[expose] public section
 
 /-! The actual original unipotent normalizer is soluble, by the faithful
 upper-triangular matrix action of its genuine natural-action pullback. -/
@@ -31,7 +35,7 @@ theorem pullbackMatrix_two_injective (q : CFSG.PrimePower) :
   exact Prod.ext hsource helem
 
 theorem originalUnipotent_normalizer_soluble (q : CFSG.PrimePower) (hq : 3 ≤ q.order) :
-    IsSolvable (Subgroup.normalizer (originalUnipotent q : Set (OriginalFixedA 2 q))) := by
+    Group.IsSolvable (Subgroup.normalizer (originalUnipotent q : Set (OriginalFixedA 2 q))) := by
   let N := Subgroup.normalizer (originalUnipotent q : Set (OriginalFixedA 2 q))
   let P := N.comap (pullbackSource 2 q)
   let rho : P →* Mat (q.Extension 2) 2 :=
@@ -45,7 +49,7 @@ theorem originalUnipotent_normalizer_soluble (q : CFSG.PrimePower) (hq : 3 ≤ q
     exact he
   have hupper (p : P) : (rho p).BlockTriangular id :=
     pullback_normalizer_upper q hq p.val p.property
-  letI : IsSolvable P :=
+  letI : Group.IsSolvable P :=
     CFSGUpperUnitriangular.soluble_of_faithful_upper_matrix (q.Extension 2) 3 P rho hinj hupper
   let f : P →* N :=
     { toFun := fun p => ⟨pullbackSource 2 q p.val, p.property⟩
@@ -60,6 +64,6 @@ theorem originalUnipotent_normalizer_soluble (q : CFSG.PrimePower) (hq : 3 ≤ q
       exact g.property
     · apply Subtype.ext
       exact hp
-  exact solvable_of_surjective (f := f) hf
+  exact Group.isSolvable_of_surjective (f := f) hf
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentArrays

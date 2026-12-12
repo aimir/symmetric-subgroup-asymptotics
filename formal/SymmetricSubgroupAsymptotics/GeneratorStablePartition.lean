@@ -6,6 +6,7 @@ generated permutation group. The certificate preserves equality of labels,
 so it works for both pair systems and larger block systems. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 
@@ -22,7 +23,7 @@ def stabilizer : Subgroup (Equiv.Perm X) where
   inv_mem' := by
     intro g hg x y
     change label (g.symm x) = label (g.symm y) ↔ label x = label y
-    simpa only [Equiv.apply_symm_apply] using (hg (g.symm x) (g.symm y)).symm
+    simpa only [Equiv.apply_symm_apply] using! (hg (g.symm x) (g.symm y)).symm
 
 variable (generators : I → Equiv.Perm X)
     (preserves : ∀ i x y,

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianRectangleRatioFixed
-import SymmetricSubgroupAsymptotics.CFSGHermitianPointFunctionals
-import Mathlib.LinearAlgebra.Basis.VectorSpace
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianRectangleRatioFixed
+public import SymmetricSubgroupAsymptotics.CFSGHermitianPointFunctionals
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+
+@[expose] public section
 
 /-! A common ratio on the original orthogonal mixed rays is fixed by
 sigma. The actual rectangle and a nonzero cross-value are constructed
 from the two opposed planes; no norm or scalar condition is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
@@ -44,7 +49,7 @@ theorem hermitian_opposed_common_ratio_fixed (sigma : K ≃+* K) (H : Matrix I I
     rintro _ ⟨j,rfl⟩
     exact hYmem j
   have hdspan : Module.finrank K (Submodule.span K (Set.range Y)) = 2 := by
-    simpa only [Fintype.card_fin] using finrank_span_eq_card hY
+    simpa only [Fintype.card_fin] using! finrank_span_eq_card hY
   have hspan : Submodule.span K (Set.range Y) = Z.val :=
     Submodule.eq_of_le_of_finrank_le hle (by rw [hdZ,hdspan])
   obtain ⟨x,hx,u,hu,hxu,hYx,hYu,hnx,hnu,hpair⟩ :=

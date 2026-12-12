@@ -10,6 +10,9 @@ coordinate kernels.  The coordinate representations and their joint faithful
 action are constructed here; a wreath embedding or a cardinal bound is not
 an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGLinearBlockKernelOrderBudget
@@ -24,7 +27,7 @@ include hzero in
 theorem apply_coordinate (g : G) (v : I → W) (i : I) :
     rho g v i = rho g (Pi.single i (v i)) i := by
   have hh := hzero g (v - Pi.single i (v i)) i (by simp)
-  simpa only [map_sub, Pi.sub_apply, sub_eq_zero] using hh
+  simpa only [map_sub, Pi.sub_apply, sub_eq_zero] using! hh
 
 /-- The action induced on a single block, obtained from its literal coordinate
 projection rather than from a chosen isomorphic group. -/
@@ -65,7 +68,7 @@ theorem card_dvd_block_power [Finite G] [Fintype I] [Finite W]
     Nat.card G ∣ Nat.card (W ≃ₗ[k] W) ^ Fintype.card I := by
   have hh := Subgroup.card_dvd_of_injective (coordinateHom rho hzero)
     (coordinateHom_injective rho hzero hfaithful)
-  simpa only [Nat.card_pi, Finset.prod_const, Finset.card_univ] using hh
+  simpa only [Nat.card_pi, Finset.prod_const, Finset.card_univ] using! hh
 
 /-- A genuine permutation of blocks charges a single factorial, while its
 kernel acts faithfully through the coordinate representations just built. -/
@@ -111,7 +114,7 @@ theorem card_dvd_of_block_chart [Finite G] [Fintype I] [Finite W]
     ((LinearEquiv.conjRingEquiv e).injective.comp hsigma) pi
   intro g v i hi
   apply hker g (e.symm v) i
-  simpa only [e.apply_symm_apply] using hi
+  simpa only [e.apply_symm_apply] using! hi
 
 end Chart
 

@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.Row182OriginalJointData
 The checked (2,1) package keeps its literal twelve-point action and original
 normal denominators. This extension adds no new published premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer
@@ -60,7 +61,7 @@ def previous (D : RemainingData)
     by_cases hadd : j ∈ additionalIndices
     · exact additionalPackage socle primitiveCatalogue j hadd
     · exact D.row j (by simpa only [installedIndices, Finset.mem_union,
-        not_or] using And.intro hold hadd) hbranch
+        not_or] using! And.intro hold hadd) hbranch
 
 def resolution (D : RemainingData)
     (socle : PublishedPrimitiveSocleDichotomyInput)

@@ -45,7 +45,7 @@ theorem schurCapacity_le_four_of_two_charts
   let q := E.kernelImageProjection pi
   apply representationSchurCapacity_le_four_of_degreeTwo_kernel rho tau q
     (E.kernelImageProjection_surjective pi) hdim hfixed
-    (E.kernelImage_finrank_le pi (d := 4) (by simpa using hcard))
+    (E.kernelImage_finrank_le pi (d := 4) (by simpa using! hcard))
   intro S _hS hnonfixed hdegree
   letI : FiniteDimensional (ZMod 2) S := FiniteDimensional.of_injective
     (S.subtype.restrictScalars (ZMod 2)) S.subtype_injective

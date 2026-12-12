@@ -6,6 +6,7 @@ of characteristic2. Every nonscalar trace has at most one original class
 and the only scalar determinant-one matrix is the identity. No class
 formula, model order, subgroup catalogue or numerical capacity is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -70,7 +71,7 @@ theorem scalar_class_card_le_one (hchar : ringChar K=2) :
       rw [ha]
       exact (representative K c.val).property
     have hs : a^2=1 := by
-      simpa [Matrix.scalar_apply,Matrix.det_fin_two,pow_two] using hd
+      simpa [Matrix.scalar_apply,Matrix.det_fin_two,pow_two] using! hd
     have ha1 : a=1 := (sq_eq_one_iff.mp hs).elim id
       (fun h=>h.trans (neg_one_eq_one_iff.mpr hchar))
     exact ha.symm.trans (by rw [ha1,map_one])

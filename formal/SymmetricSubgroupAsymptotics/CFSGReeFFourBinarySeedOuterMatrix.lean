@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleDerivedFiveRootWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleDerivedFiveRootWords
+
+@[expose] public section
 
 /-! Selected two-root norm26 matrix pilot. The only finite computation
 binds the literal outer root word on its26 basis columns. No other seed,
 ordered-chart constraint, centralizer or group equality is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySeedOuterMatrix
 open CFSGFFourNormPrimeFieldWords CFSGReeFFourMiddleDerivedFiveRootWords

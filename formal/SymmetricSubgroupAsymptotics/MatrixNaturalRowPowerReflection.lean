@@ -5,6 +5,7 @@ The certificate retains every column of that row, but never asserts a
 whole-matrix identity. Raw source-column bindings and modular dot checks
 are explicit obligations, separate from any group-generator conclusion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 open scoped Matrix BigOperators
 namespace SymmetricSubgroupAsymptotics.MatrixNaturalRowPowerReflection
@@ -44,7 +45,7 @@ theorem matrix_pow_row_eq (p n : ℕ) (rows : Array String) (i : Fin n)
     induction k with
     | zero =>
       intro _ z
-      simpa only [pow_zero] using (hzero z).symm
+      simpa only [pow_zero] using! (hzero z).symm
     | succ k ih =>
       intro hk z
       rw [pow_succ,Matrix.mul_apply]

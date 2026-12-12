@@ -112,9 +112,9 @@ theorem wreath_normal_generating_pairs (N : Subgroup (C2Wreath.W R)) (hN : N.Nor
     (QuotientGroup.mk' singerKernel) (QuotientGroup.mk'_surjective singerKernel)
     center_eq_bot ?_ ?_ (by decide)
     (PrimePairWreathNormalGenerators.of_prime_card 3 quotient_card) N hN
-  · simpa only [QuotientGroup.ker_mk'] using singerKernel_ne_bot
+  · simpa only [QuotientGroup.ker_mk'] using! singerKernel_ne_bot
   · intro K hK hKb
-    simpa only [QuotientGroup.ker_mk'] using singerKernel_normal_cover K hK hKb
+    simpa only [QuotientGroup.ker_mk'] using! singerKernel_normal_cover K hK hKb
 
 end PrimitiveAffineDegreeTwoPairedEightRow19LinearWreath
 end SymmetricSubgroupAsymptotics

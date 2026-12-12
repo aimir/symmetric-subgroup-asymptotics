@@ -11,6 +11,7 @@ finite bounded-width menu theorem.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -100,7 +101,7 @@ private theorem coefficient_total_polynomial
       a * (c * (d * f) * e) ≤ (a * c * d * e) * f := by
     apply le_of_eq
     ring
-  simpa only [q, k, pow_two] using hmul
+  simpa only [q, k, pow_two] using! hmul
     (Nat.card {N : Subgroup (preE7NonPairAction w U) // N.Normal} : ℝ)
     (Nat.card {N : Subgroup (preE7NonPairAction w U) // N.Normal} : ℝ)
     T.envelope.constant
@@ -118,7 +119,7 @@ noncomputable def actionCertificateOfMargin
     (P : PrimitiveAffineProfile (preE7NonPairAction w U) (Fin w))
     (x : Fin w) (C : P.ElementaryChart hprimitive)
     (T : FixedTargetCompositionTrace (P.complement x))
-    (hnonsolvable : ¬ IsSolvable (P.complement x))
+    (hnonsolvable : ¬ Group.IsSolvable (P.complement x))
     (hmargin : preE7CharacterRho * w ≤
       ((evenWidth w : ℝ) - 2) / 8 -
         (fixedTargetCompositionGamma * T.envelope.abelianLength +
@@ -140,7 +141,7 @@ noncomputable def actionCertificateOfMargin
   coefficient_nonneg := coefficient_nonneg P hprimitive x C T
   complete_fibre := by
     intro b J
-    simpa [coefficient] using
+    simpa [coefficient] using!
       P.completeQuotientWeight_le_nonsolubleEnvelope
         hprimitive x C T hnonsolvable b J
   coefficient_total_polynomial :=
@@ -157,7 +158,7 @@ noncomputable def actionCertificate
     (P : PrimitiveAffineProfile (preE7NonPairAction w U) (Fin w))
     (x : Fin w) (C : P.ElementaryChart hprimitive)
     (T : FixedTargetCompositionTrace (P.complement x))
-    (hnonsolvable : ¬ IsSolvable (P.complement x)) :
+    (hnonsolvable : ¬ Group.IsSolvable (P.complement x)) :
     PreE7NsaprimActionCertificate w U :=
   actionCertificateOfMargin (by omega) hw1024 hprimitive P x C T
     hnonsolvable
@@ -174,7 +175,7 @@ noncomputable def rankTailOwnerSourceData
     (P : PrimitiveAffineProfile (preE7NonPairAction w U) (Fin w))
     (x : Fin w) (C : P.ElementaryChart hprimitive)
     (T : FixedTargetCompositionTrace (P.complement x))
-    (hnonsolvable : ¬ IsSolvable (P.complement x)) :
+    (hnonsolvable : ¬ Group.IsSolvable (P.complement x)) :
     PreE7RankTailOwnerSourceData w U :=
   .ordinary .nsaprim (.semisimple
     ⟨by decide, by decide⟩
@@ -189,7 +190,7 @@ noncomputable def rankTailOwnerSourceDataOfMargin
     (P : PrimitiveAffineProfile (preE7NonPairAction w U) (Fin w))
     (x : Fin w) (C : P.ElementaryChart hprimitive)
     (T : FixedTargetCompositionTrace (P.complement x))
-    (hnonsolvable : ¬ IsSolvable (P.complement x))
+    (hnonsolvable : ¬ Group.IsSolvable (P.complement x))
     (hmargin : preE7CharacterRho * w ≤
       ((evenWidth w : ℝ) - 2) / 8 -
         (fixedTargetCompositionGamma * T.envelope.abelianLength +
@@ -208,7 +209,7 @@ noncomputable def canonicalRankTailOwnerSourceData
     (hprimitive : MulAction.IsPreprimitive
       (preE7NonPairAction w U) (Fin w))
     (P : PrimitiveAffineProfile (preE7NonPairAction w U) (Fin w))
-    (hnonsolvable : ¬ IsSolvable
+    (hnonsolvable : ¬ Group.IsSolvable
       (P.complement ⟨0, by omega⟩)) :
     PreE7RankTailOwnerSourceData w U := by
   letI : Nontrivial (Fin w) := Fin.nontrivial_iff_two_le.mpr (by omega)

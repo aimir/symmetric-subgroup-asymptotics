@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.RepeatedOddMarkerImage
-import SymmetricSubgroupAsymptotics.CocycleLifts
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedOddMarkerImage
+public import SymmetricSubgroupAsymptotics.CocycleLifts
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+@[expose] public section
 
 /-!
 # A literal section of the original repeated-marker contraction
@@ -17,6 +21,7 @@ There are no finiteness, independent-marker, or physical-count premises.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.RepeatedOddMarkerSection

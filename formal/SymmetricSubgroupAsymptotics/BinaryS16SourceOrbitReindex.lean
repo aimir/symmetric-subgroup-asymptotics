@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryS16SourceOrbitPartition
-import SymmetricSubgroupAsymptotics.BinaryS16FusionNaturalPointChart
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16SourceOrbitPartition
+public import SymmetricSubgroupAsymptotics.BinaryS16FusionNaturalPointChart
+
+@[expose] public section
 
 /-!
 # Reindexing the joint S16 profile along the literal source-orbit matching
@@ -22,6 +26,7 @@ identity routes.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 open scoped Classical
@@ -119,7 +124,7 @@ def occurrenceLocalPointEquiv
       Points (subgroup C K) (residualSector C K)
         (occurrenceEquiv C hblocks htarget q).1 :=
   ((data (subgroup C H) (residualSector C H)).localChart q.1 q.2).trans
-    ((Equiv.setCongr
+    ((Set.equivOfEq
         (occurrenceEquiv_orbit C hblocks htarget q).symm).trans
       ((data (subgroup C K) (residualSector C K)).localChart
         (occurrenceEquiv C hblocks htarget q).1

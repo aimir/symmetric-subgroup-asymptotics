@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryZeroCutWideParameters
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryZeroCutWideParameters
+
+@[expose] public section
 
 /-! Numerical consequences of an actual binary section separator.
 The fixed-space bound is retained explicitly, including its role in

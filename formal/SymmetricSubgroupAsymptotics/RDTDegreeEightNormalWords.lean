@@ -6,6 +6,9 @@ of conjugates of retained seeds.  Its finite evaluation is independently
 checked; no normal-generator rank is a certificate premise. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

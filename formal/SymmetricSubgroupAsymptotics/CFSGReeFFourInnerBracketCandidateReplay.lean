@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCharTwoRootWordRewrite
-import SymmetricSubgroupAsymptotics.CFSGReeFFourInnerBracketSquareSupports
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCharTwoRootWordRewrite
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourInnerBracketSquareSupports
+
+@[expose] public section
 
 /-! The ENTIRE EXACT 125-step recorded candidate trace.
 Root and rule arithmetic are deduplicated; no exceptional fixedness is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix

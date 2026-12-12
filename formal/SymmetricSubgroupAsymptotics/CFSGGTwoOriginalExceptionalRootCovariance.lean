@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalExceptionalDividedPowers
-import SymmetricSubgroupAsymptotics.CFSGGTwoImageRealization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalExceptionalDividedPowers
+public import SymmetricSubgroupAsymptotics.CFSGGTwoImageRealization
+
+@[expose] public section
 
 /-! All signed ORIGINAL simple root operators intertwine with the literal
 native seven-space action after long/short exchange. The original short

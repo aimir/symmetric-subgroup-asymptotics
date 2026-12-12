@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.C3PhysicalOwnerFiniteFusion
-import SymmetricSubgroupAsymptotics.ForwardEstimateAlgebra
-import SymmetricSubgroupAsymptotics.C1DegreeNineSourcePatternRelabel
+module
+
+public import SymmetricSubgroupAsymptotics.C3PhysicalOwnerFiniteFusion
+public import SymmetricSubgroupAsymptotics.ForwardEstimateAlgebra
+public import SymmetricSubgroupAsymptotics.C1DegreeNineSourcePatternRelabel
+
+@[expose] public section
 
 /-!
 # Finite continuation for the high-C3 physical owners
@@ -19,6 +23,7 @@ residual row, are unchanged.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -171,8 +176,9 @@ theorem c3PhysicalStructuralOwner_finiteFusionCover
       hChief hWeight hPrimitive h18 hG.1 owner howner
   let j : C3HighFirstOwnerIndex := ⟨d, owner, i⟩
   refine ⟨j, ?_⟩
-  simpa only [j, c3HighFirstOwnerAction, c3HighFirstOwnerWidth,
-    c3HighFirstOwnerPredicate] using hmem
+  simp only [j, c3HighFirstOwnerAction, c3HighFirstOwnerWidth,
+    c3HighFirstOwnerPredicate] at hmem ⊢
+  exact hmem
 
 /-- A pointwise bound for every finite owner/action cell assembles into one
 forward recurrence at the literal deleted complement degree. -/

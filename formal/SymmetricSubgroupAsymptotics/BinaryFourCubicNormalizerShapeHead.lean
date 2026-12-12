@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.BinaryFourCubicNormalizerPointShapes
 /-! Original external local planes retain their exact source and twist.
 Only actual point conjugacy to the tiny normalized shapes is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryFourCubicNormalizerShapeHead

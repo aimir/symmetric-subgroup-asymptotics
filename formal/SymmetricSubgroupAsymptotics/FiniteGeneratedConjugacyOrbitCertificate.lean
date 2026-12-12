@@ -8,6 +8,7 @@ Every row has an actual original-group conjugating word. Four transitions
 certify closure under two actual generators and their inverses. Generation
 then proves that this is the entire original conjugacy class. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteGeneratedConjugacyOrbitCertificate
 
@@ -36,19 +37,19 @@ private theorem preserves_mul (rows : Fin m → G) (g h : G)
     (hg : Preserves rows g) (hh : Preserves rows h) : Preserves rows (g*h) := by
   intro z hz
   have h := hg _ (hh z hz)
-  simpa only [mul_inv_rev, mul_assoc] using h
+  simpa only [mul_inv_rev, mul_assoc] using! h
 
 private def preservingSubgroup (rows : Fin m → G) : Subgroup G where
   carrier := {g | Preserves rows g ∧ Preserves rows g⁻¹}
   one_mem' := by
-    constructor <;> intro z hz <;> simpa only [inv_one,one_mul,mul_one] using hz
+    constructor <;> intro z hz <;> simpa only [inv_one,one_mul,mul_one] using! hz
   mul_mem' := by
     intro g h hg hh
     exact ⟨preserves_mul rows g h hg.1 hh.1,
-      by simpa only [mul_inv_rev] using preserves_mul rows h⁻¹ g⁻¹ hh.2 hg.2⟩
+      by simpa only [mul_inv_rev] using! preserves_mul rows h⁻¹ g⁻¹ hh.2 hg.2⟩
   inv_mem' := by
     intro g hg
-    exact ⟨hg.2, by simpa only [inv_inv] using hg.1⟩
+    exact ⟨hg.2, by simpa only [inv_inv] using! hg.1⟩
 
 variable {x y representative : G} {rows : Fin m → G}
 
@@ -90,7 +91,7 @@ theorem class_card_le (C : Certificate x y representative rows)
     intro z
     obtain ⟨i,hi⟩ := covers C hgen z.val z.property
     exact ⟨i,Subtype.ext hi⟩
-  simpa only [Nat.card_fin] using Nat.card_le_card_of_surjective (classMap C) hs
+  simpa only [Nat.card_fin] using! Nat.card_le_card_of_surjective (classMap C) hs
 
 theorem class_card_eq (C : Certificate x y representative rows)
     (hgen : Subgroup.closure ({x,y} : Set G) = ⊤)

@@ -5,6 +5,7 @@ block frame. No ambient-group replacement, quotient, or capacity premise
 is introduced. For two blocks the pair of coordinates is injective. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.ProductBlockFrame
@@ -33,7 +34,7 @@ def kernelCoordinatePerm (i : I) (u : C.top.ker) : Equiv.Perm F where
       (C.frame.symm (((u⁻¹).1 : Equiv.Perm X) (C.frame p))).2)
       (C.kernel_pair u i x)
     simpa only [C.frame.apply_symm_apply, Subgroup.coe_inv,
-      hu, C.frame.symm_apply_apply] using h.symm
+      hu, C.frame.symm_apply_apply] using! h.symm
   right_inv x := by
     have hu : (u.1 : Equiv.Perm X)
         (((u.1 : Equiv.Perm X)⁻¹) (C.frame (i,x))) = C.frame (i,x) :=
@@ -42,7 +43,7 @@ def kernelCoordinatePerm (i : I) (u : C.top.ker) : Equiv.Perm F where
       (C.frame.symm ((u.1 : Equiv.Perm X) (C.frame p))).2)
       (C.kernel_pair u⁻¹ i x)
     simpa only [C.frame.apply_symm_apply, Subgroup.coe_inv,
-      hu, C.frame.symm_apply_apply] using h.symm
+      hu, C.frame.symm_apply_apply] using! h.symm
 
 /-- Actual fibre restriction is a homomorphism on the original block kernel. -/
 def kernelCoordinate (i : I) : C.top.ker →* Equiv.Perm F where
@@ -57,7 +58,7 @@ def kernelCoordinate (i : I) : C.top.ker →* Equiv.Perm F where
     have hp := congrArg C.frame (C.kernel_pair v i x)
     have hv : C.frame (i,(C.kernelCoordinatePerm i v) x) =
         (v.1 : Equiv.Perm X) (C.frame (i,x)) := by
-      simpa only [C.frame.apply_symm_apply, kernelCoordinatePerm] using hp.symm
+      simpa only [C.frame.apply_symm_apply, kernelCoordinatePerm] using! hp.symm
     change (C.frame.symm (((u*v).1 : Equiv.Perm X) (C.frame (i,x)))).2 =
       (C.frame.symm ((u.1 : Equiv.Perm X)
         (C.frame (i,(C.kernelCoordinatePerm i v) x)))).2

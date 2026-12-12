@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.MarkedC4AbelianColumns
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4AbelianColumns
+
+@[expose] public section
 
 /-!
 # Quotients of a finite abelian `2`-group by column profile
@@ -345,8 +349,12 @@ theorem card_fibre_le (y₀ : ℕ) (K' : Subgroup (sqs T)) :
   -- numerical facts from one member
   have hy₁y₀ : y₁ ≤ y₀ := by
     have h := col_succ_le (T ⧸ K₀.1) 0
-    rw [col_quotient_succ, K₀.2.2, K₀.2.1] at h
-    exact h
+    rw [col_quotient_succ] at h
+    have hcol := col_congr 0 (QuotientGroup.quotientMulEquivOfEq K₀.2.2)
+    calc
+      y₁ = col (sqs T ⧸ (K₀.1.comap (sqs T).subtype)) 0 := hcol.symm
+      _ ≤ col (T ⧸ K₀.1) 0 := h
+      _ = y₀ := K₀.2.1
   have hsupK₀ := card_sup_sqs_mul K₀.1
   rw [K₀.2.1] at hsupK₀
   have hy₀t₀ := (card_map_mk_eq_of (M := K₀.1 ⊔ (sqs T)) le_sup_right hsupK₀).1

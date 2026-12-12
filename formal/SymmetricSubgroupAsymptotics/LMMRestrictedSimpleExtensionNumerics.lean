@@ -5,6 +5,9 @@ extension count: every quotient image, every support, every twist and
 every lift remain charged. The outer logarithm is an explicit actual
 input to this numerical lemma, not replaced by the larger Aut logarithm. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open Filter
@@ -24,7 +27,7 @@ theorem extension_exponent_large_local (B : ℝ) (hB : 0  ≤  B) (ε : ℝ) (h�
         ε*((r*t : ℕ) : ℝ)^2 := by
   have hlim : Tendsto (fun r : ℕ =>
       (B^2+B)*(Real.logb 2 (r : ℝ))^4/(r : ℝ)) atTop (𝓝 0) := by
-    simpa only [one_mul,add_zero,mul_zero,mul_div_assoc] using
+    simpa only [one_mul,add_zero,mul_zero,mul_div_assoc] using!
       ((Real.tendsto_pow_logb_div_mul_add_atTop (b := 2) 1 0 4 one_ne_zero).comp
         tendsto_natCast_atTop_atTop).const_mul (B^2+B)
   obtain ⟨R,hR⟩ := eventually_atTop.mp (hlim.eventually (eventually_lt_nhds hε))

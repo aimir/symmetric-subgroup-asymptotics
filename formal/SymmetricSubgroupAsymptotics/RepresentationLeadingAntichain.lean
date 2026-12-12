@@ -1,9 +1,13 @@
-import Mathlib.RepresentationTheory.Coinvariants
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Data.Finset.Max
-import Mathlib.Order.WellFounded
-import Mathlib.Order.Antichain
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import Mathlib.RepresentationTheory.Coinvariants
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Order.WellFounded
+public import Mathlib.Order.Antichain
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+@[expose] public section
 
 /-!
 # Leading labels of lifts of a coinvariant basis
@@ -177,9 +181,9 @@ theorem exists_basis_lifts [Group G] [Fintype I]
     · intro t _
       by_cases ht : t = j
       · subst t
-        simpa only [Function.update_self] using hb.le
+        simpa only [Function.update_self] using (Fin.le_def.mp hb.le)
       · simp only [Function.update_of_ne ht, le_refl]
-    · exact ⟨j, Finset.mem_univ j, by simpa only [Function.update_self] using hb⟩
+    · exact ⟨j, Finset.mem_univ j, by simpa only [Function.update_self] using (Fin.lt_def.mp hb)⟩
   let basis : Module.Basis I k W :=
     basisOfLinearIndependentOfCardEqFinrank' (fun i => q (f.vector i)) f.independent
       (Module.finrank_eq_card_basis initialBasis).symm
@@ -190,7 +194,7 @@ theorem exists_basis_lifts [Group G] [Fintype I]
 /-- Reflexivity makes the full leading labels distinct as well as an
 antichain. In particular equal full labels are handled by identity raising. -/
 theorem labels_injective {label : I → Fin n} {R : Fin n → Fin n → Prop}
-    (hreflexive : Reflexive R)
+    (hreflexive : ∀ x, R x x)
     (hpairwise : Pairwise (fun i j => ¬ R (label i) (label j))) :
     Function.Injective label := by
   intro i j heq

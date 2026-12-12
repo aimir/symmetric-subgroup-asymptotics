@@ -1,6 +1,10 @@
-import Mathlib.Data.Fintype.Order
-import Mathlib.Data.Finset.Sort
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+@[expose] public section
 
 /-! Pointwise comparison of two permutations of a finite linear order
 forces equality. This supplies the final combinatorial step in block

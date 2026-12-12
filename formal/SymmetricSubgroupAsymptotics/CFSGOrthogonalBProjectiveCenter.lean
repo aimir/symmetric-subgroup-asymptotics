@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBImageRealization
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBElementaryCenter
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticProjectiveCenter
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBImageRealization
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBElementaryCenter
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticProjectiveCenter
+
+@[expose] public section
 
 /-! The actual natural B elementary central quotient is centre-free
 away from characteristic two. The middle coordinate supplies the proved

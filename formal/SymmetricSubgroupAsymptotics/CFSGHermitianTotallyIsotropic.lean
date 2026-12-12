@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianPairTransport
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianPairTransport
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Over a field with a nonidentity coefficient automorphism, a linear
 subspace on which every Hermitian norm vanishes is totally orthogonal.
 The proof uses two scalar tests and never divides by two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -22,7 +27,7 @@ theorem norm_zeroOn_iff_pair_zeroOn (sigma : K ≃+* K)
         hermitianPair sigma H x y + hermitianPair sigma H y x = 0 := by
       have hh := hnorm (x + y) (S.add_mem hx hy)
       simpa only [hermitianPair_add_left, hermitianPair_add_right,
-        hnorm x hx, hnorm y hy, zero_add, add_zero, add_comm] using hh
+        hnorm x hx, hnorm y hy, zero_add, add_zero, add_comm] using! hh
     obtain ⟨a, ha⟩ := hnonfixed
     intro x hx y hy
     have hxy := hsum x hx y hy

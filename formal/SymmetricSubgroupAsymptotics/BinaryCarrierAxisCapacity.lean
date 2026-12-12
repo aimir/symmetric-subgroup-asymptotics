@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.BinaryMarkedGoursatPeel
-import SymmetricSubgroupAsymptotics.PrimeNormalHeadOrder
-import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalDerivedHead
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryMarkedGoursatPeel
+public import SymmetricSubgroupAsymptotics.PrimeNormalHeadOrder
+public import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalDerivedHead
+
+@[expose] public section
 
 /-! Uniform upper capacities for every actual original normal axis.
 One original evaluation-kernel containment and one original derived-normal
 rank bound supply both m and a2. The axis order is retained literally;
 no stored profile, finite normal enumeration or quotient replacement occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

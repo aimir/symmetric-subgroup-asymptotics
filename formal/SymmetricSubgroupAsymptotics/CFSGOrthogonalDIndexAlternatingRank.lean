@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAlternatingEvenDimension
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAlternatingEvenDimension
+
+@[expose] public section
 
 /-! Every alternating bilinear form has even rank, including in
 characteristic two. A genuine complement to its actual kernel reduces

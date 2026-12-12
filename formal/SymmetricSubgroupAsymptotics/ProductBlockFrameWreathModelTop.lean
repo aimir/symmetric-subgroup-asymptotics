@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.ProductBlockFrameWreathEmbedding
 /-! Retain the original physical coordinates while replacing only the
 faithful model of the block top. The original subgroup is unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ProductBlockFrame
 variable {X I F R : Type} {U : Subgroup (Equiv.Perm X)} [Group R] [MulAction R I]
@@ -24,7 +25,7 @@ def wreathEmbeddingOfTop : U →* PermutationalWreathProduct (Equiv.Perm F) R I 
         (C.wreathEmbedding u).left i*(C.wreathEmbedding v).left ((C.top u)⁻¹ i) at h
       change (C.wreathEmbedding (u*v)).left i=
         (C.wreathEmbedding u).left i*(C.wreathEmbedding v).left ((b u)⁻¹ • i)
-      simpa only [htop,← map_inv] using h
+      simpa only [htop,← map_inv] using! h
     · exact b.map_mul u v
 
 @[simp] theorem wreathEmbeddingOfTop_right (u : U) :

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularComponents
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularComponents
+
+@[expose] public section
 
 /-! An isometry in the genuine even-intersection component preserves
 intersection parity relative to EVERY maximal singular reference space.
 This is a direct consequence of the proved quadratic triangle parity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ComponentColor
 open CFSGOrthogonalDIndexSingularComponents CFSGOrthogonalDIndexSingularParity
 open CFSGOrthogonalDIndexSingularTransport

@@ -11,6 +11,9 @@ import SymmetricSubgroupAsymptotics.PrimitiveComponentExhaustionWithoutCompositi
 No bounded primitive correspondence, twelve-point locator, or sixteen-point
 locator is a parameter. All original normal axes and actions are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
 open PrimitiveAffineImprimitiveBlockTransfer

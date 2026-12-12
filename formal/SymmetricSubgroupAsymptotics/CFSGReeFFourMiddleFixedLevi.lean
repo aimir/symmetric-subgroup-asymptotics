@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleRootSections
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddlePositivePreserving
-import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedLeviSections
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateFunctionalRootTail
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRootSubgroupTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleRootSections
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddlePositivePreserving
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedLeviSections
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateFunctionalRootTail
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRootSubgroupTwist
+
+@[expose] public section
 
 /-! Actual diagram-fixed elements preserving the middle functional
 blocks have four original middle parameters. Strict-root normality and
 the six genuine sections discharge every hypothesis of the shared
 fixed-Levi lemma; no fixed-point coverage is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

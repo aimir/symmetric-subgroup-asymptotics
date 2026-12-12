@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierRoutes8
-import SymmetricSubgroupAsymptotics.BinaryCarrierMixedActions
-import SymmetricSubgroupAsymptotics.BinaryCarrierMixedProfileEpimorphism
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRoutes8
+public import SymmetricSubgroupAsymptotics.BinaryCarrierMixedActions
+public import SymmetricSubgroupAsymptotics.BinaryCarrierMixedProfileEpimorphism
+
+@[expose] public section
 
 /-! All seven original degree-eight carriers and five degree-sixteen
 carriers are counted using their fixed master epimorphisms. Original
@@ -9,6 +13,7 @@ source master. Only the word bound uses the masters: physical points,
 normalizers and multiplicity factorials belong to the original targets.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

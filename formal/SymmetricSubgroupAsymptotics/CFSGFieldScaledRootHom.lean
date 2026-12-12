@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGFieldRootTorusConjugacy
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFieldRootTorusConjugacy
+
+@[expose] public section
 
 /-! Scaling the actual additive parameter of a root homomorphism. A
 nonzero scalar preserves both its literal image and injectivity. -/

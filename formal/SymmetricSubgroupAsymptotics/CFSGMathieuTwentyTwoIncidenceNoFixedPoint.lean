@@ -6,6 +6,7 @@ point in the SAME original22-point action. Base-image laws therefore
 reject whole decoder subtrees before any finite incidence calculation.
 No candidate capacity, element census, or outer-order bound is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyTwoIncidenceNoFixedPoint

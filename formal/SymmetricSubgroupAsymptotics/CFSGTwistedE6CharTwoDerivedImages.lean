@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6CharTwoWords
-import SymmetricSubgroupAsymptotics.CFSGA2SingerDerivedImageLift
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6DerivedRootImages
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6CharTwoWords
+public import SymmetricSubgroupAsymptotics.CFSGA2SingerDerivedImageLift
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6DerivedRootImages
+
+@[expose] public section
 
 /-! The selected original E6 matrix commutators lift through the ACTUAL
 fixed-subgroup action to the literal derived fixed subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedA2
@@ -13,7 +18,7 @@ open CFSGExceptionalNormTwoBases CFSGNormTwoRootPairing
 open CFSGA2SingerGeneratedDerived CFSGA2SingerDerivedImageLift
 local instance twistedE6CharTwoDerivedImagesDecEq : DecidableEq (Roots CartanMatrix.E₆) := Classical.decEq _
 
-private theorem selected_le_canonical (q : CFSG.PrimePower) :
+theorem selected_le_canonical (q : CFSG.PrimePower) :
     selectedGroup (charTwoRoots q)≤canonicalElementaryGroup E6Data (q.Extension 2) := by
   apply (Subgroup.closure_le _).mpr
   rintro _ ⟨p,rfl⟩
@@ -40,7 +45,7 @@ theorem exists_charTwoDerivedRoot_image (q : CFSG.PrimePower) [CharP (q.Extensio
   refine ⟨x,?_⟩
   change imageAction q x.val=imageAction q (root q neg 1 1 (one_fixed q))
   rw [imageAction_root_eq_canonical]
-  simpa only [charTwoSelectedAction_root] using hx
+  simpa only [charTwoSelectedAction_root] using! hx
 
 def charTwoDerivedRootLift (q : CFSG.PrimePower) [CharP (q.Extension 2) 2] (neg : Bool) : Derived q :=
   Classical.choose (exists_charTwoDerivedRoot_image q neg)

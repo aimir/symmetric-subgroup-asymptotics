@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryIsometryOrderUpper
-import SymmetricSubgroupAsymptotics.CFSGUnitaryProperIndexOuterUpper
-import SymmetricSubgroupAsymptotics.CFSGUnitaryAdmissibleIndexSquare
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawChart
-import SymmetricSubgroupAsymptotics.UnitaryIsometryOrderCubeNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryIsometryOrderUpper
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryProperIndexOuterUpper
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryAdmissibleIndexSquare
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawChart
+public import SymmetricSubgroupAsymptotics.UnitaryIsometryOrderCubeNumerics
+
+@[expose] public section
 
 /-! The same original unitary component has a stronger uniform order
 cube, using actual isometries and the actual outer group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGUnitaryIsometryComponentOrderCube

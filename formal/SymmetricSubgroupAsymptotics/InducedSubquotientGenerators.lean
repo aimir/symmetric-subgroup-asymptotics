@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.InducedDualEquivalence
-import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
-import SymmetricSubgroupAsymptotics.RepresentationDualSubquotientGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.InducedDualEquivalence
+public import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
+public import SymmetricSubgroupAsymptotics.RepresentationDualSubquotientGenerators
+
+@[expose] public section
 
 /-!
 # Generator bounds for subquotients of induced representations
@@ -45,7 +49,7 @@ theorem dualInduced_uniform
     (Module.Dual (ZMod p) V) rho.dual
   have htransport := UniformSubrepresentationGeneratorBound.of_injective
     hlocal e.symm.toIntertwiningMap e.symm.injective
-  simpa only [Subspace.dual_finrank_eq] using htransport
+  simpa only [Subspace.dual_finrank_eq] using! htransport
 
 /-- The same dual transport for the unconditional half-dimension form of
 Tracey's theorem. -/
@@ -61,7 +65,7 @@ theorem dualInduced_uniform_half
     (Module.Dual (ZMod p) V) rho.dual
   have htransport := UniformSubrepresentationGeneratorBound.of_injective
     hlocal e.symm.toIntertwiningMap e.symm.injective
-  simpa only [Subspace.dual_finrank_eq] using htransport
+  simpa only [Subspace.dual_finrank_eq] using! htransport
 
 /-- The dual of every literal quotient of an induced subrepresentation has
 the same padded generator bound. -/

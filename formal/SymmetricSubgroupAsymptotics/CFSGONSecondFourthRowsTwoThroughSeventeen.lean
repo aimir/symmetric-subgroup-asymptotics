@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CFSGONSelectedSecondFourthRowPilot
 Each row's packed_steps, initial row and final row are separate commands.
 The already checked source columns are reused. No full matrix identity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 open scoped Matrix BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGONSecondFourthRowsTwoThroughSeventeen

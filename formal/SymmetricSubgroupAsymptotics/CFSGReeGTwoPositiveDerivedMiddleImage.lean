@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCommutatorSeeds
-import SymmetricSubgroupAsymptotics.CFSGSquareScalarRigidity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCommutatorSeeds
+public import SymmetricSubgroupAsymptotics.CFSGSquareScalarRigidity
+
+@[expose] public section
 
 /-! The actual c-image of U3-derived is the whole field. A literal
 fixed-torus witness t=x*alpha(x) has c-weight x^2; the checked
 odd-characteristic difference-of-squares theorem then fills the image.
 No cyclic-field, gcd, rank or order assumption is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveDerivedMiddleImage
@@ -74,7 +79,7 @@ theorem middleImage_square_stable (m : ℕ) (x c : Field m) (hc : c∈middleImag
     x^2*c∈middleImage m := by
   by_cases hx : x=0
   · subst x
-    simpa only [zero_pow (by decide : (2:ℕ)≠0),zero_mul] using (middleImage m).zero_mem
+    simpa only [zero_pow (by decide : (2:ℕ)≠0),zero_mul] using! (middleImage m).zero_mem
   · obtain ⟨u,hu,he⟩ := (mem_middleImage_iff m c).mp hc
     let xu : (Field m)ˣ := Units.mk0 x hx
     let t : (Field m)ˣ := xu*unitsAlpha m xu

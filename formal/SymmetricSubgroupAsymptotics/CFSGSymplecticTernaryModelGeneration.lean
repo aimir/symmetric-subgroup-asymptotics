@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticTernaryGeneration
-import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveRealization
-import SymmetricSubgroupAsymptotics.CFSGSimpleGenerationReduction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticTernaryGeneration
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveRealization
+public import SymmetricSubgroupAsymptotics.CFSGSimpleGenerationReduction
+
+@[expose] public section
 
 /-! Transfer the actual ternary elementary pair through the original
 central quotient and checked Serre-model equivalence. This includes C2(3). -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -20,7 +25,7 @@ theorem projective_exists_generating_pair {K : Type} [Field K] [Finite K]
   refine ⟨pi x, pi y, ?_⟩
   have he := congrArg (Subgroup.map pi) hxy
   simpa only [MonoidHom.map_closure, Set.image_insert_eq, Set.image_singleton,
-    Subgroup.map_top_of_surjective pi (QuotientGroup.mk'_surjective _)] using he
+    Subgroup.map_top_of_surjective pi (QuotientGroup.mk'_surjective _)] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticTernaryModelGeneration
 
@@ -37,7 +42,7 @@ theorem typeC_ternary_twoGenerated (s : ℕ) (q : CFSG.PrimePower)
   have he := congrArg (Subgroup.map e.symm.toMonoidHom) hxy
   simpa only [MonoidHom.map_closure, Set.image_insert_eq, Set.image_singleton,
     Subgroup.map_top_of_surjective e.symm.toMonoidHom e.symm.surjective,
-    Finset.coe_insert, Finset.coe_singleton] using he
+    Finset.coe_insert, Finset.coe_singleton] using! he
 
 theorem typeC_ternary_twoGenerated_rank (r : ℕ) (q : CFSG.PrimePower)
     (hr : 2 ≤ r) (hq : q.order = 3) [IsSimpleGroup (CFSG.Models.C r q)] :

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.OrdinaryFrontierClosure
+module
+
+public import SymmetricSubgroupAsymptotics.OrdinaryFrontierClosure
+
+@[expose] public section
 
 /-!
 # Algebra of complete exponential forward estimates
@@ -11,6 +15,7 @@ retain nonnegative forward kernels and a single exponential rate.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

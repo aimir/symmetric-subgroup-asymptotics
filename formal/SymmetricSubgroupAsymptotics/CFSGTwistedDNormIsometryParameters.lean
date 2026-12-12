@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNormPlaneIsometries
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNormOneTorusIndex
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularComponents
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNormPlaneIsometries
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNormOneTorusIndex
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularComponents
+
+@[expose] public section
 
 /-! The actual norm-plane isometry parameter group has at most four
 cosets modulo the retained literal torus rotations. A coefficient and a
 Boolean component encode the whole map; the torus fibre has checked
 index at most two. No orthogonal order formula is invoked. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDNormIsometryParameters
@@ -24,7 +29,7 @@ local instance (q : CFSG.PrimePower) : Finite (normIsometries q) :=
 theorem mem_normOne_of_norm_one (q : CFSG.PrimePower) (c : (q.Extension 2)ˣ)
     (hc : Algebra.norm (fixedField q) (c : q.Extension 2) = 1) : c ∈ normOneUnits q := by
   have h := congrArg (fun x : fixedField q => (x : q.Extension 2)) hc
-  dsimp only at h
+  dsimp -failIfUnchanged only at h
   rw [norm_coe] at h
   change (c : q.Extension 2) * definingFieldAutomorphism q 2 (c : q.Extension 2) = 1 at h
   change c ^ (q.order + 1) = 1
@@ -116,7 +121,7 @@ theorem card_le_twice_normOne (q : CFSG.PrimePower) :
   have h := Nat.card_le_card_of_injective code hi
   have hbool : Nat.card Bool = 2 := by simp
   rw [Nat.card_prod, hbool] at h
-  simpa only [Nat.mul_comm] using h
+  simpa only [Nat.mul_comm] using! h
 
 def retainedRotations (q : CFSG.PrimePower) : Subgroup (normIsometries q) :=
   (retainedResidual q).map (rotationHom q)

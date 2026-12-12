@@ -45,14 +45,14 @@ theorem kernel12_card : Nat.card projective12.ker=3 := by
   apply Nat.le_antisymm
   · exact action_kernel_card_le_three R12.subtype Subtype.val_injective
       projective12 chart12 projective12_intertwine
-  · simpa only [Nat.card_fin] using
+  · simpa only [Nat.card_fin] using!
       Nat.card_le_card_of_injective scalarPowers12 scalarPowers12_injective
 
 theorem kernel14_card : Nat.card projective14.ker=3 := by
   apply Nat.le_antisymm
   · exact action_kernel_card_le_three R14.subtype Subtype.val_injective
       projective14 chart14 projective14_intertwine
-  · simpa only [Nat.card_fin] using
+  · simpa only [Nat.card_fin] using!
       Nat.card_le_card_of_injective scalarPowers14 scalarPowers14_injective
 
 theorem evenKernel14_eq : evenProjective14.ker=projective14.ker := by
@@ -81,7 +81,7 @@ theorem card14 : Nat.card R14=180 := by
       _=Nat.card (alternatingGroup (Fin 5)) :=
         Nat.card_congr (QuotientGroup.quotientKerEquivOfSurjective
           evenProjective14 evenProjective14_surjective).toEquiv
-      _=60 := by simpa only [Nat.card_fin] using (nat_card_alternatingGroup (α := Fin 5))
+      _=60 := by simpa only [Nat.card_fin] using! (nat_card_alternatingGroup (α := Fin 5))
   rw [Subgroup.card_eq_card_quotient_mul_card_subgroup evenProjective14.ker,hc,evenKernel14_card]
 
 end SymmetricSubgroupAsymptotics.PrimitiveSixteenRows12And14KernelOrders

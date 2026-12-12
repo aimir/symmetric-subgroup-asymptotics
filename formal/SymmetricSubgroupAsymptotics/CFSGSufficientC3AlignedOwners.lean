@@ -14,6 +14,7 @@ rows and rank predicates are retained; no sharp universal hSI is produced. -/
 /-! The unchanged four old owner branches cover the actual old-owner sector,
 using the proved bounded menu rather than a global strict-head premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -59,7 +60,7 @@ theorem c3PhysicalStructuralBranchMenu_cover_of_sufficient
     hChief hWeight hgen hindex published8 h18 hG
   exact ⟨c3PhysicalOwnerKindEquiv.symm k, by
     simpa only [c3PhysicalStructuralBranchMenu,
-      Equiv.apply_symm_apply] using hk⟩
+      Equiv.apply_symm_apply] using! hk⟩
 
 end SymmetricSubgroupAsymptotics
 
@@ -86,7 +87,7 @@ theorem degreeSix_alignedAction_quotientConstants_of_sufficient
   letI := hN0
   have hHigh' : 3 * Nat.card (Fin 6) <
       20 * Module.finrank (ZMod 3) (primeRelativeCharacters 3 N0) := by
-    simpa using hHigh
+    simpa using! hHigh
   rcases degreeSix_high_oddIndexOwner_or_binaryBlock_of_sufficient hgen hindex published8 (A := U) (Ω := Fin 6)
       N0 (by simp) hHigh' with hOdd | ⟨ω₀, D, hFibre, hPoints⟩
   · obtain ⟨W⟩ := hOdd
@@ -209,7 +210,7 @@ theorem degreeTwelve_alignedAction_primeBase_or_binaryNine_of_sufficient
   letI := hN0
   have hHigh' : 3 * Nat.card (Fin 12) <
       20 * Module.finrank (ZMod 3) (primeRelativeCharacters 3 N0) := by
-    simpa using hHigh
+    simpa using! hHigh
   obtain ⟨ω₀, D, c, horient, hc, hTopRank, hRank⟩ :=
     degreeTwelve_high_imprimitive_top_geometry_of_sufficient
       hChief hWeight hgen hindex published8 h18
@@ -345,14 +346,14 @@ theorem c3HighAligned_degreeNine_unrestricted_local_bound_of_sufficient
   | nine =>
       let U : Subgroup (Equiv.Perm (Fin 9)) := i.representative
       letI : MulAction.IsPretransitive U (Fin 9) := by
-        simpa only [U, C3HighWidthLabel.width] using
+        simpa only [U, C3HighWidthLabel.width] using!
           (Non2TransitiveActionClass.representative_pretransitive i)
       have hU : IsPGroup 3 U := by
         have h := hj.2
         rw [hkind] at h
         simpa only [U, C3PhysicalOwnerKind.property,
           c3HighFirstOwnerAction, c3HighFirstOwnerWidth,
-          C3HighWidthLabel.width] using h
+          C3HighWidthLabel.width] using! h
       obtain ⟨constant, hconstant, hquotient⟩ :=
         degreeNine_rankBudget_quotientEpimorphism_le_binary
           U (by simp) hU
@@ -435,12 +436,12 @@ theorem c3HighAligned_degreeNine_unrestricted_local_bound_of_sufficient
       rw [fusionWidthCanonicalFamily_card]
       have hbn : b + 9 = n := Nat.sub_add_cancel (by
         simpa [c3HighAlignedFirstOwnerWidth, c3HighFirstOwnerWidth,
-          C3HighWidthLabel.width] using hn)
+          C3HighWidthLabel.width] using! hn)
       rw [hbn] at hphysical
       simpa only [U, c3HighAlignedFirstOwnerAction,
         c3HighAlignedFirstOwnerWidth, c3HighAlignedFirstOwnerPredicate,
         c3HighFirstOwnerAction, c3HighFirstOwnerWidth,
-        C3HighWidthLabel.width, b, ordinarySubgroupRatio] using hphysical
+        C3HighWidthLabel.width, b, ordinarySubgroupRatio] using! hphysical
 
 /-- The unrestricted degree-nine estimate packaged in the common aligned
 local-row interface. -/
@@ -535,7 +536,7 @@ theorem c3PhysicalStructuralOwner_refinedAlignedCover_of_sufficient
       (c3PhysicalOwnerKindEquiv owner) hk i.representative eO himage
   let j0 : C3HighFirstOwnerIndex := ⟨d, owner, i⟩
   let j : C3HighAlignedFirstOwnerIndex := ⟨j0, by
-    simpa only [j0, c3HighFirstOwnerAction] using haligned⟩
+    simpa only [j0, c3HighFirstOwnerAction] using! haligned⟩
   have hexcluded : ¬ C3HighAlignedDegreeThreeTernary j := by
     rintro ⟨hwidth, hkind⟩
     have hwidth' : d.width = 3 := hwidth
@@ -562,7 +563,7 @@ theorem c3PhysicalStructuralOwner_refinedAlignedCover_of_sufficient
   simpa only [j, j0, c3HighAlignedFirstOwnerAction,
     c3HighAlignedFirstOwnerWidth, c3HighAlignedFirstOwnerPredicate,
     c3HighFirstOwnerAction, c3HighFirstOwnerWidth,
-    c3HighFirstOwnerPredicate, hphysical] using hmem
+    c3HighFirstOwnerPredicate, hphysical] using! hmem
 
 /-- Pointwise estimates for the refined cells assemble at the literal
 deleted complement degree. -/

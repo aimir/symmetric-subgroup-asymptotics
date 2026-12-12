@@ -1,11 +1,16 @@
-import Mathlib.LinearAlgebra.Dual.Defs
-import Mathlib.Tactic.Push
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.LinearAlgebra.Dual.Defs
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Two nonproportional linear functionals prescribe arbitrary two
 values. The construction uses one normalized vector and one kernel
 witness, with no finite-field cardinality or dimension premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwoFunctionalPrescription

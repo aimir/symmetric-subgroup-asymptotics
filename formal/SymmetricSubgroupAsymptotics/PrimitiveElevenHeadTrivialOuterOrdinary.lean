@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorOrdinaryRecurrence
-import SymmetricSubgroupAsymptotics.PrimitiveSocleLeastIndexDegreeComparison
-import SymmetricSubgroupAsymptotics.FiniteModelPrimitiveOrdinaryBudget
-import SymmetricSubgroupAsymptotics.TraceyCoarseCeilingMonotonicity
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorOrdinaryRecurrence
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleLeastIndexDegreeComparison
+public import SymmetricSubgroupAsymptotics.FiniteModelPrimitiveOrdinaryBudget
+public import SymmetricSubgroupAsymptotics.TraceyCoarseCeilingMonotonicity
+
+@[expose] public section
 
 /-! A classification-free primitive comparator. The hypotheses are literal
 properties of the SAME selected simple factor. No order formula, index-square
 bound, smaller-action induction or classification callback is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveElevenHeadTrivialOuterOrdinary
 open PrimitiveSocleRawStructure CFSGReduction
@@ -38,7 +43,7 @@ theorem charge_le_ceiling_power (k : ℕ) (hk : 3 ≤ k) :
     k^2+22 ≤ traceyPermutationGeneratorCeiling (7^k) := by
   have hp := polynomial_lt_power k hk
   have hpow : (7^k)^1 ≤ 2^(3*k) := by
-    simpa only [pow_one, pow_mul] using
+    simpa only [pow_one, pow_mul] using!
       (Nat.pow_le_pow_left (by decide : 7 ≤ 2^3) k)
   have hsq : (7^k)^2 = 49^k := by
     calc
@@ -49,8 +54,8 @@ theorem charge_le_ceiling_power (k : ℕ) (hk : 3 ≤ k) :
     Nat.pow_le_pow_left (Nat.sub_le _ _) 2
   have hcert : (charge k-1)^2*(3*k) < 1*(7^k)^2 := by
     have hh := (Nat.mul_le_mul_right (3*k) hsmall).trans_lt
-      (show (charge k)^2*(3*k) < 49^k by simpa only [mul_comm] using hp)
-    simpa only [one_mul, hsq] using hh
+      (show (charge k)^2*(3*k) < 49^k by simpa only [mul_comm] using! hp)
+    simpa only [one_mul, hsq] using! hh
   exact IntegerLogSquareRootCeilingCertificate.le_ceil_of_square
     (7^k) 1 (3*k) (charge k)
     (by
@@ -99,7 +104,7 @@ private theorem sixty_le_degree_of_two (ell : ℕ)
     omega
   · have ha1 : 1 ≤ a := by rw [hk] at ha; omega
     have hp : Nat.card D.Simple ≤ (Nat.card D.Simple)^a := by
-      simpa only [pow_one] using Nat.pow_le_pow_right
+      simpa only [pow_one] using! Nat.pow_le_pow_right
         (Nat.card_pos (α := D.Simple)) ha1
     exact ho.trans (hp.trans_eq he.symm)
 

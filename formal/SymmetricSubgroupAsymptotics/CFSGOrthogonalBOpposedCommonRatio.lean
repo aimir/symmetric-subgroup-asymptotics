@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGPolarOpposedScalarCoherence
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBZeroMiddleProbes
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPolarOpposedScalarCoherence
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBZeroMiddleProbes
+
+@[expose] public section
 
 /-! On the SAME original B positive and negative spaces, maximal-space
 linearity and pointwise fixation force one common mixed scalar.
 All dimensions, disjointness and cross-pairing nondegeneracy are proved
 from the original coordinates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBOpposedCommonRatio
 open CFSGOrthogonalBSerreMatrices CFSGOrthogonalBPositiveSubspace
@@ -24,7 +29,7 @@ theorem negative_finrank (n : ℕ) : Module.finrank K (negativeSubspace K n)=n :
     exact funext (fun i=>congrFun h (neg n i))
   let e := LinearEquiv.ofInjective (negativeEmbedding K n) hi
   simpa only [Module.finrank_pi,Module.finrank_self,Fintype.card_fin,Finset.sum_const,
-    Finset.card_univ,smul_eq_mul,mul_one] using e.finrank_eq.symm
+    Finset.card_univ,smul_eq_mul,mul_one] using! e.finrank_eq.symm
 
 theorem positive_negative_disjoint (n : ℕ) :
     Disjoint (positiveSubspace K n) (negativeSubspace K n) := by

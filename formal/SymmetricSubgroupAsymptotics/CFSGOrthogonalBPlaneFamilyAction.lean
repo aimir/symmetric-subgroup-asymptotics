@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneRootLineLabel
-import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneRootLineLabel
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyAction
+
+@[expose] public section
 
 /-! Every actual automorphism acts on the original natural two-plane
 orbit by its intrinsically recognized long-root subgroup labels. The
 label is injective by the literal displacement-image correspondence.
 No action on polar points or semilinear recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneFamilyAction

@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.DegreeSixHighStructuralOwnerWithoutCatalogue
 /-! The unchanged aligned six-point physical row consumes only the proved
 actual six-point owner split. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped Classical BigOperators
@@ -23,7 +24,7 @@ theorem degreeSix_alignedAction_quotientConstants_without_catalogue
   letI := hN0
   have hHigh' : 3 * Nat.card (Fin 6) <
       20 * Module.finrank (ZMod 3) (primeRelativeCharacters 3 N0) := by
-    simpa using hHigh
+    simpa using! hHigh
   rcases degreeSix_high_oddIndexOwner_or_binaryBlock_without_catalogue hgen hindex published8 (A := U) (Ω := Fin 6)
       N0 (by simp) hHigh' with hOdd | ⟨ω₀, D, hFibre, hPoints⟩
   · obtain ⟨W⟩ := hOdd

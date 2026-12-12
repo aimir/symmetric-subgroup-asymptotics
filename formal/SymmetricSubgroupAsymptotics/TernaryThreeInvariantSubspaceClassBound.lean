@@ -8,6 +8,7 @@ are passed to their actual dual annihilator; no nonzero transitivity
 or invariant complement is assumed. The full linear group order bound
 is obtained from the generic matrix cardinality formula. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -32,7 +33,7 @@ theorem linearEquiv_card_eq_elevenTwoThirtyTwo
   let b := Module.finBasisOfFinrankEq K V (finrank_eq_three hK hV)
   let e := (Matrix.GeneralLinearGroup.toLin' b).trans
     (LinearMap.GeneralLinearGroup.generalLinearEquiv K V)
-  have hKF : Fintype.card K=3 := by simpa only [Nat.card_eq_fintype_card] using hK
+  have hKF : Fintype.card K=3 := by simpa only [Nat.card_eq_fintype_card] using! hK
   rw [Nat.card_congr e.symm.toEquiv,Matrix.card_GL_field,hKF]
   norm_num [Fin.prod_univ_succ]
 
@@ -94,7 +95,7 @@ theorem class_card_le_seventyEight_of_invariant_kernel
     intro v
     have hh := DFunLike.congr_fun hz (eL.symm v)
     change ℓ (eL (eL.symm v))=0 at hh
-    simpa only [eL.apply_symm_apply] using hh
+    simpa only [eL.apply_symm_apply] using! hh
   have hcompat (g : G) (n : N) : τ g (Additive.ofMul n)=Additive.ofMul (φ g n) := by
     apply eL.injective
     change eL (eL.symm (ρ g (eL (Additive.ofMul n))))=ρ g n.toAdd

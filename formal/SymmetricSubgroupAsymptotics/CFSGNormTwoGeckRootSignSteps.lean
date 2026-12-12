@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckQuadraticMembership
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOppositionDegree
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRankOneCells
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckQuadraticMembership
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOppositionDegree
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRankOneCells
+
+@[expose] public section
 
 /-! Actual sign-change steps for homogeneous quadratic elements in the
 positive or negative group. Only a zero excluded height can cross from

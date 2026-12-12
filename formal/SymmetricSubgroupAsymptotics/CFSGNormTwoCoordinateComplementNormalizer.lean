@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateComplementNormalizerBase
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateComplementWord
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBruhatCover
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRootWordMembership
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateComplementNormalizerBase
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateComplementWord
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBruhatCover
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRootWordMembership
+
+@[expose] public section
 
 /-! The actual normalizer of an excluded-simple positive complement is
 the rank-one extension of the FULL positive normalizer. All diagonal

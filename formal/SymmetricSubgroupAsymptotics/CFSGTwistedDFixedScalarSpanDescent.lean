@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticFixedSpanDescent
-import SymmetricSubgroupAsymptotics.CFSGTwistedDDisplacementScalarSpan
-import SymmetricSubgroupAsymptotics.CFSGTwistedAQuadraticTrace
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticFixedSpanDescent
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDDisplacementScalarSpan
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAQuadraticTrace
+
+@[expose] public section
 
 /-! Honest base/extension-field span descent on the actual defining-fixed
 quadratic carrier. Membership, order and intersections are retained;
 the original fixed-F planes are not replaced by ambient K-planes. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDFixedScalarSpanDescent

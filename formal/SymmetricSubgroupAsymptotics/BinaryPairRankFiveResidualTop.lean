@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairSingleCyclicOrbitRankBound
  tops. This reduction retains the actual pair kernel and original top;
  it asserts no exponent condition or normal-F packet for the residual. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical Pointwise
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -59,7 +62,7 @@ theorem rank_five_residual_top_saturation
     exact (hact (u ^ 2) i).symm.trans (hel u i)
   have hall (A : Subgroup U) [A.Normal] (hA : A ≤ F.top.ker) :
       MarkedC4.normalGen A ≤ 2 := by
-    simpa only [Nat.card_fin] using
+    simpa only [Nat.card_fin] using!
       F.normalGen_le_quarter_of_not_elementary hact hU hnon A hA
   have hk := hall F.top.ker le_rfl
   have hadd := F.genRank_le_actual_pair_kernel_add_top

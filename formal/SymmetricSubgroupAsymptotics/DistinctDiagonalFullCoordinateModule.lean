@@ -16,6 +16,7 @@ vector, and their sum is the whole ambient function module.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -108,7 +109,7 @@ private theorem moduleSeparatingFactor_smul_mem
     (i a : ι) (v : ι → V) (hv : v ∈ K) :
     (fun j => moduleSeparatingFactor scalar i a j • v j) ∈ K := by
   by_cases hia : scalar a = scalar i
-  · simpa only [moduleSeparatingFactor, dif_pos hia, one_smul] using hv
+  · simpa only [moduleSeparatingFactor, dif_pos hia, one_smul] using! hv
   · let g := moduleSeparatingPoint scalar i a hia
     have he :
         (fun j => moduleSeparatingFactor scalar i a j • v j) =
@@ -131,10 +132,10 @@ private theorem moduleSeparatingProduct_smul_mem
     (i : ι) (s : Finset ι) (v : ι → V) (hv : v ∈ K) :
     (fun j => (∏ a ∈ s, moduleSeparatingFactor scalar i a j) • v j) ∈ K := by
   induction s using Finset.induction_on with
-  | empty => simpa only [Finset.prod_empty, one_smul] using hv
+  | empty => simpa only [Finset.prod_empty, one_smul] using! hv
   | @insert a s ha ih =>
       have hm := moduleSeparatingFactor_smul_mem scalar K hK i a _ ih
-      simpa only [Finset.prod_insert ha, mul_smul] using hm
+      simpa only [Finset.prod_insert ha, mul_smul] using! hm
 
 /-- The vector supported only at one original coordinate. -/
 def singleCoordinate (i : ι) (v : ι → V) : ι → V :=
@@ -195,7 +196,7 @@ theorem eq_top_of_moduleFullCoordinates_of_injective
     funext j
     by_cases hji : j = i
     · subst j
-      simpa only [singleCoordinate] using hx
+      simpa only [singleCoordinate] using! hx
     · simp only [singleCoordinate, if_neg hji]
   rw [← he]
   exact hsingle

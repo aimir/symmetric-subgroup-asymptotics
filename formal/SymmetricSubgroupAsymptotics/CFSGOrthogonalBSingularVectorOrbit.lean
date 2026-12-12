@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularPositivePivot
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularVectorCleanup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularPositivePivot
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularVectorCleanup
+
+@[expose] public section
 
 /-! Actual root words normalize every original nonzero singular vector
 in B-rank at least two. No equality with a full orthogonal group or
 abstract polar-space transitivity hypothesis is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

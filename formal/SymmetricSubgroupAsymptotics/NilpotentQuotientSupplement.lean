@@ -6,6 +6,9 @@ import Mathlib.Order.Preorder.Finite
 subgroup of its original source. Minimality and the actual Sylow-normalizer
 lift avoid any additional Frattini or splitting hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -28,13 +31,13 @@ theorem exists_nilpotent_subgroup_surjective_nilpotent
     (p := good) (a := (⊤ : Subgroup G)) htop
   have hH : Function.Surjective (f.comp H.subtype) := hmin.1
   refine ⟨H,?_,hH⟩
-  apply ((Group.isNilpotent_of_finite_tfae (G := H)).out 0 3).mpr
+  apply ((Group.isNilpotent_of_finite_tfae (G := H)).out 1 4).mpr
   intro p hp P
   letI : Fact p.Prime := hp
   let Q : Sylow p A := P.mapSurjective hH
   have hall : ∀ (q : ℕ) (_hq : Fact q.Prime) (R : Sylow q A),
       (R : Subgroup A).Normal :=
-    ((Group.isNilpotent_of_finite_tfae (G := A)).out 0 3).mp
+    ((Group.isNilpotent_of_finite_tfae (G := A)).out 1 4).mp
       (inferInstance : Group.IsNilpotent A)
   have hQ : (Q : Subgroup A).Normal := hall p hp Q
   let N : Subgroup H := Subgroup.normalizer (P : Set H)

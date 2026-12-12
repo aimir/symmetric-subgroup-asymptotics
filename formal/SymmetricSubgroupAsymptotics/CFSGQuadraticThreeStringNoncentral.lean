@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Module.LinearMap.End
-import Mathlib.Algebra.Module.Equiv.Basic
-import Mathlib.Tactic.Module
+module
+
+public import Mathlib.Algebra.Module.LinearMap.End
+public import Mathlib.Algebra.Module.Equiv.Basic
+public import Mathlib.Tactic.Module
+
+@[expose] public section
 
 /-! A characteristic-independent noncommuting image witness on a literal
 three-string. Its detected coefficient is one, so the proof does not lose

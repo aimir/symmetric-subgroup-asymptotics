@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PGroupOrderedTransversal
+module
+
+public import SymmetricSubgroupAsymptotics.PGroupOrderedTransversal
+
+@[expose] public section
 
 /-! Compose an actual kernel transversal with an actual quotient
 transversal. The lower representatives lie in the kernel; this is the
 normal-series step for soluble ordered transversals, and does not assume
 the original point stabilizer is subnormal. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -25,7 +30,7 @@ private theorem mem_of_image_mem (q : G →* Q) (K : Subgroup G)
     change q (y*k⁻¹)=1
     rw [map_mul,map_inv,hqk,mul_inv_cancel]
   have h := K.mul_mem (hker he) hk
-  simpa only [inv_mul_cancel_right] using h
+  simpa only [inv_mul_cancel_right] using! h
 
 /-- The actual right transversal obtained by composing lower-kernel and
 upper-quotient coordinates. Every factorization and the full triangular
@@ -52,7 +57,7 @@ theorem orderedTransversal_of_normalQuotient
     let k := y*(U i)⁻¹
     have hk : k∈K := mem_of_image_mem q K hker (by
       change q (y*(U i)⁻¹)∈K.map q
-      simpa only [map_mul,map_inv,hU,hy,mul_inv_cancel_right] using hh)
+      simpa only [map_mul,map_inv,hU,hy,mul_inv_cancel_right] using! hh)
     exact ⟨k,hk,by dsimp [k]; group⟩
   refine ⟨{ le := le_top
             repr := T
@@ -68,16 +73,16 @@ theorem orderedTransversal_of_normalQuotient
   · intro a b hab
     have hup : a.1=b.1 := E.unique a.1 b.1 (by
       have hm := Subgroup.mem_map_of_mem q (D.le hab)
-      simpa only [map_mul,map_inv,hqT] using hm)
+      simpa only [map_mul,map_inv,hqT] using! hm)
     have hlo : a.2=b.2 := D.unique a.2 b.2 (by
-      simpa only [T,hup,mul_inv_rev,mul_assoc,mul_inv_cancel_left,mul_one] using hab)
+      simpa only [T,hup,mul_inv_rev,mul_assoc,mul_inv_cancel_left,mul_one] using! hab)
     exact Prod.ext hup hlo
   · intro a b c hab hbc
     rcases hbc with ⟨hbcI,hbcJ⟩
     rcases hab with habI|⟨habI,habJ⟩
     · obtain ⟨h,hh,e,hec,he⟩ := E.triangular a.1 b.1 c.1 habI hbcI
       obtain ⟨k,hk,hky⟩ := hlift (T a*(T b)⁻¹*T c) e h hh (by
-        simpa only [map_mul,map_inv,hqT] using he)
+        simpa only [map_mul,map_inv,hqT] using! he)
       obtain ⟨h',hh',j,hkj⟩ := D.factor k hk
       refine ⟨h',hh',(e,j),Or.inl hec,?_⟩
       rw [hky,hkj]

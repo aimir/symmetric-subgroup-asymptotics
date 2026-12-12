@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGPolarSubspaceEquivalence
-import Mathlib.GroupTheory.Perm.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPolarSubspaceEquivalence
+public import Mathlib.GroupTheory.Perm.Basic
+
+@[expose] public section
 
 /-! Compatible literal actions on singular points and planes lift
 coherently to an action on all singular subspaces. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPolarSubspacePoints
 open CFSGSingularPlaneTriangle
@@ -30,7 +35,7 @@ def subspaceAction : A →* Equiv.Perm (Subspaces B) where
     apply subspace_ext B
     intro P
     have h := subspacePermutation_incidence B pointHom planeHom hinc horth 1 W P
-    simpa only [map_one,Equiv.Perm.one_apply] using h
+    simpa only [map_one,Equiv.Perm.one_apply] using! h
   map_mul' := by
     intro a b
     apply Equiv.ext

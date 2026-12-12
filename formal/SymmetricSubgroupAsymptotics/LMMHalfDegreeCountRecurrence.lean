@@ -5,6 +5,7 @@ and ONE recursively selected top of degree at most n/2 give subquadratic
 total count. The actual subgroup-cover recurrence must still be proved
 before this lemma can discharge LMM; it is not a new endpoint assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open Filter
@@ -28,7 +29,7 @@ theorem exponential_prefactor_eventually (ε : ℝ) (hε : 0 < ε) :
     (add_two_le_factorial n hn).trans (Nat.le_self_pow (pow_ne_zero 2 (by omega)) _)
   have hpR : (n : ℝ) + 2 ≤ (n.factorial : ℝ) ^ ((Nat.log 2 n + 2) ^ 2) := by
     exact_mod_cast hp
-  exact hpR.trans (by simpa only [one_mul] using hb)
+  exact hpR.trans (by simpa only [one_mul] using! hb)
 
 theorem exists_uniform_exp_bound (a w : ℕ → ℕ)
     (hw : ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop,
@@ -62,7 +63,7 @@ theorem exists_uniform_exp_bound (a w : ℕ → ℕ)
       have hP : 1 ≤ P := Real.one_le_rpow (by norm_num) (by positivity)
       have hBP : 1 ≤ B * P := by
         have hh := mul_le_mul hB hP (by norm_num : (0 : ℝ) ≤ 1) (by linarith only [hB])
-        simpa only [one_mul] using hh
+        simpa only [one_mul] using! hh
       have hterm (k : ℕ) (hk : k ∈ Finset.range (n / 2 + 1)) : (a k : ℝ) ≤ B * P := by
         have hhalf : 2 * k ≤ n := by have hh := Finset.mem_range.mp hk; omega
         have hkn : k < n := by omega

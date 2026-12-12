@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoProjectiveNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoProjectiveNormalizer
+
+@[expose] public section
 
 /-! The full normalizer of the literal rank-two upper Sylow is its
 actual triangular flag subgroup. The reverse inclusion uses only the
 fact that every defining-prime subgroup of triangular matrices has
 diagonal one. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

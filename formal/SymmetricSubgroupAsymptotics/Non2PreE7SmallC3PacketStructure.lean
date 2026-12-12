@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.RepeatedC3TailPhysical
-import SymmetricSubgroupAsymptotics.TernaryHighActionDegrees
-import SymmetricSubgroupAsymptotics.Non2PreE7PhysicalFrontier
-import SymmetricSubgroupAsymptotics.C3PhysicalOwnerFusionCover
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedC3TailPhysical
+public import SymmetricSubgroupAsymptotics.TernaryHighActionDegrees
+public import SymmetricSubgroupAsymptotics.Non2PreE7PhysicalFrontier
+public import SymmetricSubgroupAsymptotics.C3PhysicalOwnerFusionCover
+
+@[expose] public section
 
 /-!
 # The complete degree-three pre-E7 packet
@@ -16,6 +20,7 @@ packet hypothesis.  Thus the retained tail has the uniform `3/20` capacity.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

@@ -12,6 +12,8 @@ only the kernel itself. It supplies the odd-prime ordinary recurrence
 needed by the independent subgroup-counting route. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -71,7 +73,7 @@ theorem normalGen_le_card (hU : IsPGroup p U)
     (permutationFunctionRepresentation (ZMod p) U I) M (1 : U)
   have h' := h.trans (Submodule.finrank_le
     (representationElementFixedSpace (permutationFunctionRepresentation (ZMod p) U I) 1))
-  simpa only [Module.finrank_pi,Nat.card_eq_fintype_card] using h'
+  simpa only [Module.finrank_pi,Nat.card_eq_fintype_card] using! h'
 
 /-- A nontrivial actual transitive top gives the uniform degree/p bound. -/
 theorem normalGen_le_div [Nontrivial I] [MulAction.IsPretransitive U I]

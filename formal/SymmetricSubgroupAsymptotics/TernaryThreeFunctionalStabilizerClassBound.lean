@@ -6,6 +6,7 @@ has a faithful affine chart on its literal nine-element kernel. The
 same stabilizer therefore has at most39 conjugacy classes. There is no
 assumption of transitivity on nonzero functionals or supplied splitting. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

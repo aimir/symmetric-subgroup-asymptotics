@@ -1,9 +1,14 @@
-import Mathlib.Data.Finite.Card
+module
+
+public import Mathlib.SetTheory.Cardinal.NatCard
+
+@[expose] public section
 
 /-! Recognizing a relation by distance two and a common-neighbour count.
 The two geometric alternatives and their numerical bounds are explicit
 theorem inputs; applications must prove them on their original geometry. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGCommonNeighbourRecognition
 variable {L : Type*} (rel : L → L → Prop)
@@ -17,8 +22,8 @@ def commonNeighbourEquiv (f : L ≃ L) (hf : ∀ x y,rel (f x) (f y) ↔ rel x y
     (x y : L) : CommonNeighbours rel x y ≃ CommonNeighbours rel (f x) (f y) where
   toFun z := ⟨f z.val,(hf x z.val).mpr z.property.1,(hf y z.val).mpr z.property.2⟩
   invFun z := ⟨f.symm z.val,
-    (hf x (f.symm z.val)).mp (by simpa only [f.apply_symm_apply] using z.property.1),
-    (hf y (f.symm z.val)).mp (by simpa only [f.apply_symm_apply] using z.property.2)⟩
+    (hf x (f.symm z.val)).mp (by simpa only [f.apply_symm_apply] using! z.property.1),
+    (hf y (f.symm z.val)).mp (by simpa only [f.apply_symm_apply] using! z.property.2)⟩
   left_inv z := Subtype.ext (f.symm_apply_apply z.val)
   right_inv z := Subtype.ext (f.apply_symm_apply z.val)
 
@@ -33,9 +38,9 @@ theorem twoStep_iff (f : L ≃ L) (hf : ∀ x y,rel (f x) (f y) ↔ rel x y)
   · rintro ⟨hne,hn,⟨z,hxz,hyz⟩⟩
     refine ⟨fun h=>hne (congrArg f h),fun h=>hn ((hf x y).mpr h),f.symm z,?_,?_⟩
     · apply (hf x (f.symm z)).mp
-      simpa only [f.apply_symm_apply] using hxz
+      simpa only [f.apply_symm_apply] using! hxz
     · apply (hf y (f.symm z)).mp
-      simpa only [f.apply_symm_apply] using hyz
+      simpa only [f.apply_symm_apply] using! hyz
   · rintro ⟨hne,hn,⟨z,hxz,hyz⟩⟩
     exact ⟨fun h=>hne (f.injective h),fun h=>hn ((hf x y).mp h),f z,
       (hf x z).mpr hxz,(hf y z).mpr hyz⟩

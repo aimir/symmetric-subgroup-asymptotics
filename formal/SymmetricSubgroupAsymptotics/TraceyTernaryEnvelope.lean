@@ -1,7 +1,11 @@
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Data.Real.Sqrt
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-! Literal ternary numerical envelope from Tracey, Definition 1.5.
 
@@ -54,7 +58,7 @@ theorem largestPrimePower_ge_four (n : ℕ) (hn : n≠0) (h3 : ¬3∣n)
     have he : n.factorization 2≤1 := by
       by_contra he
       have hpow : 2^2≤2^n.factorization 2 := Nat.pow_le_pow_right (by decide) (by omega)
-      norm_num at hpow
+      change 4 ≤ 2 ^ n.factorization 2 at hpow
       omega
     simpa [(by decide : Nat.Prime 2).factorization_self] using he)
   have hnle : n≤2 := Nat.le_of_dvd (by decide) hd

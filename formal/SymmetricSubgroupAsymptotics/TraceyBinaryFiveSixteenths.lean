@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.TraceyBinaryFormulaInput
+module
+
+public import SymmetricSubgroupAsymptotics.TraceyBinaryFormulaInput
+
+@[expose] public section
 
 /-!
 # The sharp binary fixed-section budget

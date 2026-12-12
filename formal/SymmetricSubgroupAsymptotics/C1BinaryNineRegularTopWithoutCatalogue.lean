@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.C1DegreeNineRankBudgetWithoutCatalogue
 /-! Preserve the complete original-normal mixed binary-nine physical row;
 only its exact source rank-budget producer is replaced by a proved theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 attribute [-instance] SymmetricSubgroupAsymptotics.originalNormalFintype
 open Filter
@@ -61,7 +62,7 @@ theorem C1BinaryNineTopOwnerWitness.physical_owner_bound_ternaryTop_without_cata
     exact_mod_cast regularTopCharacterMass_le_of_rank 2 (J := J)
       (B := U ⧸ (W.projection.ker ⊔ N.1)) (b / 2) (fun β => by
         have h := epimorphismKernel_binaryCharacterRank_le_half J β.1
-        simpa only [Nat.card_fin] using h)
+        simpa only [Nat.card_fin] using! h)
   calc
     (regularTopCharacterMass 2 J (U ⧸ (W.projection.ker ⊔ N.1)) : ℝ) ≤
         (Nat.card (GroupEpimorphism J (U ⧸ (W.projection.ker ⊔ N.1))) : ℝ) *

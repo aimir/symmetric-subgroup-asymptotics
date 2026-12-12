@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalBasisMatrices
-import Mathlib.Tactic.NormNum
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalBasisMatrices
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! Integral unit-pivot coordinates on the fourteen original G2 vector
 images. The coordinate table has no divisions and works over every

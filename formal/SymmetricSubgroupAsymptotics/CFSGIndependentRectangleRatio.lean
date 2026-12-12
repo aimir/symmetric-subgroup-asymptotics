@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGIndependentPairRayRatio
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIndependentPairRayRatio
+
+@[expose] public section
 
 /-! Two independent component comparisons force the same mixed-ray
 ratio on the two ends of an isotropic rectangle. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

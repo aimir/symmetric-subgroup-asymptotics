@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.NormalKernelIntersectionCard
 identity. The same E, kernel intersection and actual top image occur on
 both sides, including every possible higher cyclic factor. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 
@@ -47,7 +50,7 @@ theorem integral_order_le_four_mul_top_of_large_mixed_cut
     hU i E L hlarge hE hL hLcard
   apply normalIntegralCoinvariantOrder_le_of_actual_intersection_budget
     F.top.rangeRestrict F.top.rangeRestrict_surjective E 4
-  simpa only [MonoidHom.ker_rangeRestrict] using
+  simpa only [MonoidHom.ker_rangeRestrict] using!
     (show Nat.card (E ⊓ F.top.ker : Subgroup U) ≤
       4 * Nat.card (⁅E, (⊤ : Subgroup U)⁆ ⊓ F.top.ker : Subgroup U) by omega)
 

@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualChosenHistorySchedule
 excess-priority plan, retaining original permutation factors under the
 selected physical order. No chosen-order hypothesis is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualSelectedHistoryData
@@ -23,7 +24,7 @@ private theorem remaining_eq_drop {t : ℕ} (l : List (Fin t)) (hlen : l.length=
     apply List.mem_drop_iff_getElem.mpr
     refine ⟨(e.symm i).val-m,by omega,?_⟩
     have hidx : m+((e.symm i).val-m)=(e.symm i).val := by omega
-    simpa only [hidx] using (he (e.symm i)).symm.trans (e.apply_symm_apply i)
+    simpa only [hidx] using! (he (e.symm i)).symm.trans (e.apply_symm_apply i)
   · intro hi
     obtain ⟨j,hj,hget⟩ := List.mem_drop_iff_getElem.mp (List.mem_toFinset.mp hi)
     let k : Fin t := ⟨m+j,by omega⟩
@@ -43,7 +44,7 @@ theorem selectedOrder_get (k : Fin t) :
     selectedOrder n G M J k=(selectedList n G M J)[k.val]'(by
       have hh := ActualTableauPeeling.Plan.length (selectedPlan n G M J)
       have hlen : (selectedList n G M J).length=t := by
-        simpa only [Finset.card_univ,Fintype.card_fin] using hh
+        simpa only [Finset.card_univ,Fintype.card_fin] using! hh
       rw [hlen]
       exact k.isLt) := by
   rfl
@@ -51,7 +52,7 @@ theorem selectedOrder_get (k : Fin t) :
 theorem selected_remaining (m : ℕ) :
     remaining (selectedOrder n G M J) m=((selectedList n G M J).drop m).toFinset := by
   have hlen : (selectedList n G M J).length=t := by
-    simpa only [Finset.card_univ,Fintype.card_fin] using
+    simpa only [Finset.card_univ,Fintype.card_fin] using!
       ActualTableauPeeling.Plan.length (selectedPlan n G M J)
   exact remaining_eq_drop (selectedList n G M J) hlen
     (selectedOrder n G M J) (selectedOrder_get n G M J) m
@@ -66,14 +67,14 @@ def data : Data (fun i => n (selectedOrder n G M J i))
 theorem chosen : Chosen (data n G M J) := by
   intro m i hmi
   have hlen : (selectedList n G M J).length=t := by
-    simpa only [Finset.card_univ,Fintype.card_fin] using
+    simpa only [Finset.card_univ,Fintype.card_fin] using!
       ActualTableauPeeling.Plan.length (selectedPlan n G M J)
   have hm : m.val<(selectedList n G M J).length := by rw [hlen]; exact m.isLt
   have hmax := ActualSelectedOrderPrefix.Plan.tail_maximum (selectedPlan n G M J) m.val hm
   have hmem : selectedOrder n G M J i∈((selectedList n G M J).drop m.val).toFinset := by
     rw [← selected_remaining]
     apply Finset.mem_filter.mpr
-    exact ⟨Finset.mem_univ _,by simpa only [(selectedOrder n G M J).symm_apply_apply] using hmi⟩
+    exact ⟨Finset.mem_univ _,by simpa only [(selectedOrder n G M J).symm_apply_apply] using! hmi⟩
   have hh := hmax (selectedOrder n G M J i) hmem
   rw [← selected_remaining] at hh
   have hhead := (selectedOrder_get n G M J m).symm

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGAxiomMonsterY443ElevenGenerators
-import SymmetricSubgroupAsymptotics.CFSGClassificationTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGAxiomMonsterY443ElevenGenerators
+public import SymmetricSubgroupAsymptotics.CFSGClassificationTransport
+
+@[expose] public section
 
 /-! INTERNAL dispatcher interface for the direct Axiom69 backend. This file
 does NOT construct Classification, change the old Index.Model, or add an

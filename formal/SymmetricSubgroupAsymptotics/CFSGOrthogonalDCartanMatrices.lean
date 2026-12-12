@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreMatrices
-import Mathlib.Tactic.Abel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreMatrices
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! The literal natural D coroots are diagonal. -/
 set_option autoImplicit false

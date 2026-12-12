@@ -7,6 +7,7 @@ row oracle or source realization faithfulness is used. -/
 set_option autoImplicit false
 noncomputable section
 open scoped BigOperators
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBUniformPositiveTables
 open CFSGOrthogonalBSerreMatrices CFSGOrthogonalBOriginalRootCandidates
 open CFSGOrthogonalBFullMatrixCoordinates CFSGOrthogonalBFullBlockCoordinates
@@ -66,10 +67,13 @@ theorem positive_reconstruction (M : Mat ℚ r) (hB : Block ℚ r M)
     (g : ℚ) (hg : 0 ≤ g) (hM : ⁅gradingMatrix r, M⁆ = g • M) :
     Fintype.linearCombination ℚ (positiveMatrix r) (positiveCoordinates r M) = M := by
   have h := reconstruction r M hB
+  rw [Fintype.linearCombination_apply] at h
   have hz := negative_coordinate_zero r M g hg hM
-  simpa only [Fintype.linearCombination_apply, Fintype.sum_sum_type,
-    Fintype.sum_prod_type, Fintype.sum_bool, hz, zero_smul, Finset.sum_const_zero,
-    zero_add, positiveMatrix, positiveCoordinates, fullIndex] using h
+  rw [Fintype.linearCombination_apply]
+  change (∑ j : PositiveIndex r, coordinates ℚ r M (fullIndex r j) •
+    matrix ℚ r (fullIndex r j)) = M
+  simpa only [Fintype.sum_sum_type,Fintype.sum_prod_type,Fintype.sum_bool,
+    hz,zero_smul,Finset.sum_const_zero,zero_add,fullIndex] using h
 
 private theorem simple_mem (i : Fin r) : Block ℚ r (positive ℚ r i) :=
   (block_iff_mem_orthogonal r _).mpr (positive_mem_orthogonal ℚ r i)

@@ -7,6 +7,7 @@ import Mathlib.Tactic.NormNum
 /-! Seven-point odd inversion witness, transported to any order-seven
 permutation. Three disjoint swaps; no group enumeration. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 open Equiv
 namespace SymmetricSubgroupAsymptotics.SevenCycleOddInverter
 

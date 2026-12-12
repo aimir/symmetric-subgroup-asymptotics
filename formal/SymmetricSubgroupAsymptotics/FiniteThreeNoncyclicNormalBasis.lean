@@ -9,6 +9,7 @@ or an actual length-two Jordan chain plus a scalar vector. No canonical
 form theorem is assumed; both bases are constructed from the preceding
 all-field linear lemmas. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteThreeNoncyclicNormalBasis
@@ -25,15 +26,15 @@ theorem repeated_eigenbasis (A : Module.End K V) (c : Basis (Fin 3) K V)
     rcases hab 0 with h0 | h0 <;> rcases hab 1 with h1 | h1 <;>
       rcases hab 2 with h2 | h2 <;> simp_all
   rcases hp with hp | hp | hp
-  · exact ⟨c, d 0, d 2, hd 0, by simpa only [hp] using hd 1, hd 2⟩
+  · exact ⟨c, d 0, d 2, hd 0, by simpa only [hp] using! hd 1, hd 2⟩
   · refine ⟨c.reindex (Equiv.swap 1 2), d 0, d 1, ?_, ?_, ?_⟩
-    · simpa [Module.Basis.reindex_apply, Equiv.swap_apply_def] using hd 0
-    · simpa [Module.Basis.reindex_apply, Equiv.swap_apply_def, hp] using hd 2
-    · simpa [Module.Basis.reindex_apply, Equiv.swap_apply_def] using hd 1
+    · simpa [Module.Basis.reindex_apply, Equiv.swap_apply_def] using! hd 0
+    · simpa [Module.Basis.reindex_apply, Equiv.swap_apply_def, hp] using! hd 2
+    · simpa [Module.Basis.reindex_apply, Equiv.swap_apply_def] using! hd 1
   · refine ⟨c.reindex (Equiv.swap 0 2), d 1, d 0, ?_, ?_, ?_⟩
-    · simpa [Module.Basis.reindex_apply, Equiv.swap_apply_def, hp] using hd 2
-    · simpa [Module.Basis.reindex_apply, Equiv.swap_apply_def] using hd 1
-    · simpa [Module.Basis.reindex_apply, Equiv.swap_apply_def] using hd 0
+    · simpa [Module.Basis.reindex_apply, Equiv.swap_apply_def, hp] using! hd 2
+    · simpa [Module.Basis.reindex_apply, Equiv.swap_apply_def] using! hd 1
+    · simpa [Module.Basis.reindex_apply, Equiv.swap_apply_def] using! hd 0
 
 theorem exists_basis [Module.Finite K V] (A : Module.End K V)
     (hd : Module.finrank K V = 3) (hmin : (minpoly K A).natDegree ≤ 2) :

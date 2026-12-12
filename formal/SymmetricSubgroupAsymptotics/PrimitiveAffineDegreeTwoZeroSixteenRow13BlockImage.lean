@@ -5,6 +5,7 @@ generator is supported on one block, its three-cycle supplies the second
 local direction, and its two Klein lifts move these directions to all blocks. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

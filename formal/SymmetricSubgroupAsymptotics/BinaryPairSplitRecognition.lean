@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryPairAffineCoboundary
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairAffineCoboundary
+
+@[expose] public section
 
 /-!
 # Recognising a literal split pair action
@@ -10,6 +14,7 @@ chart, so no cardinal comparison or ambient independent-flip group enters.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -58,7 +63,7 @@ theorem eq_splitAffineAction_of_translation_mem
     let u : U := ⟨p,hp⟩
     apply Subgroup.subset_closure
     refine ⟨F.top.rangeRestrict u,F.affineTranslation u,htranslation u,?_⟩
-    simpa only [u] using (F.affinePermutation_original u).symm
+    simpa only [u] using! (F.affinePermutation_original u).symm
   · apply (Subgroup.closure_le _).mpr
     rintro p ⟨t,a,ha,rfl⟩
     obtain ⟨u,hu⟩ := F.top.rangeRestrict_surjective t

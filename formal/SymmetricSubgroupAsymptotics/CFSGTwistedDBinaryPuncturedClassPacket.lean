@@ -8,6 +8,7 @@ orbits of size at least24. Removing zero from the SAME annihilator,
 and retaining the SAME projected subgroup, raises the proper-index
 bound to32. The existing class3072 and outer8 bounds then suffice. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDBinaryPuncturedClassPacket
@@ -54,7 +55,7 @@ private theorem semidirect_index_lower (q : CFSG.PrimePower) (hq : q.order=2)
       (fixedLinearHom_preserves_Q 1 q g) v w
   have hlow := NondegenerateBilinearPuncturedAnnihilatorOrbitIndex.natural_orbit_lower_le_punctured_quotient_card_mul_index
     Q.polarBilin (fixedQuadraticForm_nondegenerate 1 q) ρ hρ 24
-    (fun v hv => by simpa only [hq] using norm_slice_le_vectorOrbit 0 q v hv) L J hJ z hz
+    (fun v hv => by simpa only [hq] using! norm_slice_le_vectorOrbit 0 q v hv) L J hJ z hz
   have hcard : Nat.card (fixedSpace 1 q ⧸ J)=
       2^Module.finrank (ZMod 2) (fixedSpace 1 q ⧸ J) := by
     rw [Module.natCard_eq_pow_finrank (K := ZMod 2),Nat.card_zmod]
@@ -102,7 +103,7 @@ private theorem projective_index_lower (q : CFSG.PrimePower) (hq : q.order=2)
   rw [ho] at hb
   have hc := hb.trans (Nat.card_le_card_of_injective
     (fun y : MulAction.orbit (PointParabolic 0 q) x => y.val) Subtype.val_injective)
-  simpa only [Subgroup.index_eq_card] using hc
+  simpa only [Subgroup.index_eq_card] using! hc
 
 theorem typeTwistedD_binary_rank_four_index_lower (q : CFSG.PrimePower) (hq : q.order=2)
     [IsSimpleGroup (CFSG.Models.TwistedD 4 q)]
@@ -131,7 +132,7 @@ theorem scaled_class_cube_le_proper_index (q : CFSG.PrimePower) (hq : q.order=2)
       (by decide : (1:ℕ) ≠ 0) (show q.prime^q.exponent=2^1 from hq)).2
   have hc := CFSGTwistedDBinaryIsometryClassBound.original_class_card_le q hq
   have ho : Nat.card (Outer (CFSG.Models.TwistedD 4 q)) ≤ 8 := by
-    simpa only [he,mul_one] using
+    simpa only [he,mul_one] using!
       CFSGTwistedDOuterCardinality.original_outer_card_le_eight_exponent 0 q hn
   exact ((Nat.mul_le_mul_left 25 (Nat.pow_le_pow_left (Nat.mul_le_mul hc ho) 3)).trans
     (by decide +kernel : 25*((3072:ℕ)*8)^3 ≤ 3^32)).trans

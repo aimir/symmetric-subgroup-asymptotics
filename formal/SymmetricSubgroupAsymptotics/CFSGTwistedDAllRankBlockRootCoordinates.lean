@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicBlockOperators
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDTerminalRootCommutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicBlockOperators
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDTerminalRootCommutation
+
+@[expose] public section
 
 /-! Exact terminal-root coordinates for the block fixing the LAST pair,
 already when the smaller original split-D space has genuine rank two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankBlockRootCoordinates

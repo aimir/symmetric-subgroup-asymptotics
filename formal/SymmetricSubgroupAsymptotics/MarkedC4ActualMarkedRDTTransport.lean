@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualMarkedRDTSource
 /-! Exact rank, normal-budget and epimorphism transport between the SAME
 marked subgroup and its literal bounded-factor RDT source. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualMarkedRDTTransport

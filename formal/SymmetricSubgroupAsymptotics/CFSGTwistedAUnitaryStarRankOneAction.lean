@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarHermitianEquiv
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarPoints
-import SymmetricSubgroupAsymptotics.CFSGTwoPlaneShearAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarHermitianEquiv
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarPoints
+public import SymmetricSubgroupAsymptotics.CFSGTwoPlaneShearAction
+
+@[expose] public section
 
 /-! A normalized rank-one Hermitian coefficient is the ACTUAL natural
 rank-one unitary transvection on its displayed singular vector. The
 formula is proved entrywise in the literal four-coordinate shear and
 retains the original signed pairing in every characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoPairedEightCompleteC
 /-! Only the six natural-module-capacity-two tops need the sharper anchored
 cost. This file binds that cost on EVERY actual nonbinary normal quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer
 namespace DegreeTwoPairedEightSharedTops
@@ -36,7 +37,7 @@ def moduleTwoRow_nonbinary_quotient_envelope
   have ha : Nat.card (interface j).top=2^a*3 := witness.choose_spec
   have hd : Nat.card ((interface j).top ⧸ N) ∣ 2^a*3 := by
     rw [←ha]
-    exact Subgroup.card_dvd_of_surjective (QuotientGroup.mk' N)
+    exact Subgroup.card_dvd_of_surjective (f := (QuotientGroup.mk' N))
       (QuotientGroup.mk'_surjective N)
   exact ternaryOddPart_top_anchor_envelope hZmud lit hd hQ
     ((DegreeTwoPairedEightCompleteCatalogue.completeRow j).topSocle ⟨N,inferInstance⟩)

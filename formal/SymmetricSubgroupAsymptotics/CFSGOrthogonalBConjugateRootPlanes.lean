@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootPlane
-import SymmetricSubgroupAsymptotics.CFSGMatrixConjugateDisplacement
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootPlane
+public import SymmetricSubgroupAsymptotics.CFSGMatrixConjugateDisplacement
+
+@[expose] public section
 
 /-! Every original conjugate long root labels the image of the original
 positive two-plane under the SAME actual conjugator. The label is the
 range of a nonidentity element minus I, not a numerical substitute. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotent

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGCubicTensorEnvelopeDimension
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCubicTensorEnvelopeDimension
+
+@[expose] public section
 
 /-! The seven raised cubic tensor coordinates have base dimension
 at most seven. They are determined by two extension-field entries and
 one entry in a one-dimensional base-field subspace. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGCubicTensorAugmentationDimension

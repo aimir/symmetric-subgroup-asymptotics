@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.OriginalKernelQuotientChart
-import SymmetricSubgroupAsymptotics.CubicBinaryQuotientCoordinates
-import Mathlib.Algebra.Module.ZMod
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalKernelQuotientChart
+public import SymmetricSubgroupAsymptotics.CubicBinaryQuotientCoordinates
+public import Mathlib.Algebra.Module.ZMod
+
+@[expose] public section
 
 /-! Canonical inside-kernel normal quotients. The submodule is defined by
 actual membership in the original normal subgroup; stability is proved from
@@ -18,9 +22,9 @@ variable {G : Type} [Group G]
   (A : Rep (ZMod 2) CyclicThree) (E : OriginalKernelModuleChart top A)
   (N : Subgroup G) [N.Normal] (hN : N ≤ top.ker)
 
-private def normalAddSubgroup : AddSubgroup A where
+def normalAddSubgroup : AddSubgroup A where
   carrier := {a | (E.equiv (Multiplicative.ofAdd a) : G) ∈ N}
-  zero_mem' := by simpa using N.one_mem
+  zero_mem' := by simpa using! N.one_mem
   add_mem' := by
     intro a b ha hb
     change (E.equiv (Multiplicative.ofAdd (a+b)) : G) ∈ N
@@ -29,7 +33,7 @@ private def normalAddSubgroup : AddSubgroup A where
   neg_mem' := by
     intro a ha
     change (E.equiv (Multiplicative.ofAdd (-a)) : G) ∈ N
-    simpa only [ofAdd_neg,map_inv,Subgroup.coe_inv] using N.inv_mem ha
+    simpa only [ofAdd_neg,map_inv,Subgroup.coe_inv] using! N.inv_mem ha
 
 /-- The retained normal subgroup as an actual original vector submodule. -/
 def normalSubmodule : Submodule (ZMod 2) A :=

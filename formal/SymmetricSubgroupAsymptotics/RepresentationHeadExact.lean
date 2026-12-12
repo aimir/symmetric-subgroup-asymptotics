@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.RepresentationFixedExact
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+
+public import SymmetricSubgroupAsymptotics.RepresentationFixedExact
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+
+@[expose] public section
 
 /-! Exact head filtration through original intertwining maps.
 
@@ -9,6 +13,7 @@ that invariant forms extend from a submodule. The kernel and image
 used below are the literal kernel and image of the original map.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.RepresentationHeadExact

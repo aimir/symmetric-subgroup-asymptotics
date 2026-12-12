@@ -1,3 +1,5 @@
+module
+
 /-
 Copyright (c) 2026 Ian Klatzco. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -7,8 +9,10 @@ Authors: Ian Klatzco
 https://github.com/ianklatzco/odd-order-lean/tree/22f7b889b7919c0487057b928079b79baf4f2e00/
 leaneval/finite_group_isSolvable_of_card_eq_prime_pow_mul_prime_pow/Submission.
 Upstream attribution and Apache-2.0 license are retained. -/
-import Mathlib.GroupTheory.SchurZassenhaus
-import Mathlib.GroupTheory.Solvable
+public import Mathlib.GroupTheory.SchurZassenhaus
+public import Mathlib.GroupTheory.Solvable
+
+@[expose] public section
 
 /-!
 # Schur–Zassenhaus conjugacy for solvable kernels
@@ -77,10 +81,10 @@ theorem card_subgroupOf {H M : Subgroup G} (h : H ≤ M) :
 /-- A subgroup meeting the kernel of `f` trivially has the same order as its image. -/
 theorem card_map_of_disjoint_ker {G' : Type*} [Group G'] {f : G →* G'} {K : Subgroup G}
     (h : Disjoint f.ker K) : Nat.card (K.map f) = Nat.card K := by
-  have hinj : Function.Injective (f.restrict K) := by
-    rw [← MonoidHom.ker_eq_bot_iff, MonoidHom.ker_restrict, subgroupOf_eq_bot]
+  have hinj : Function.Injective (f.domRestrict K) := by
+    rw [← MonoidHom.ker_eq_bot_iff, MonoidHom.ker_domRestrict, subgroupOf_eq_bot]
     exact h
-  rw [← MonoidHom.restrict_range]
+  rw [← MonoidHom.domRestrict_range]
   exact (Nat.card_congr (MonoidHom.ofInjective hinj).toEquiv).symm
 
 end Card
@@ -90,8 +94,8 @@ section Solvable
 variable {G : Type*} [Group G]
 
 /-- A subgroup contained in a solvable subgroup is solvable. -/
-theorem isSolvable_of_le {H K : Subgroup G} (hK : IsSolvable K) (hle : H ≤ K) :
-    IsSolvable H := by
+theorem isSolvable_of_le {H K : Subgroup G} (hK : Group.IsSolvable K) (hle : H ≤ K) :
+    Group.IsSolvable H := by
   haveI := hK
   exact solvable_of_surjective (f := (subgroupOfEquivOfLe hle).toMonoidHom)
     (subgroupOfEquivOfLe hle).surjective
@@ -103,7 +107,7 @@ section Conj
 variable {G : Type*} [Group G]
 
 /-- Two successive conjugations are a conjugation by the product. -/
-theorem map_conj_map_conj (H : Subgroup G) (a b : G) :
+theorem map_conj_map_conj_mul (H : Subgroup G) (a b : G) :
     (H.map (MulAut.conj a).toMonoidHom).map (MulAut.conj b).toMonoidHom
       = H.map (MulAut.conj (b * a)).toMonoidHom := by
   have h : (MulAut.conj b).toMonoidHom.comp (MulAut.conj a).toMonoidHom
@@ -239,7 +243,7 @@ private theorem exists_conj_of_coprime_of_isMulCommutative [Finite G] {N H K : S
 the induction hypothesis applies to quotients of `G` and subgroups of `G` (which live in
 different types). -/
 private theorem exists_conj_of_coprime_aux (n : ℕ) :
-    ∀ (G : Type u) [Group G] [Finite G], ∀ {N H K : Subgroup G} [N.Normal] [IsSolvable N],
+    ∀ (G : Type u) [Group G] [Finite G], ∀ {N H K : Subgroup G} [N.Normal] [Group.IsSolvable N],
       Nat.card N ≤ n → (Nat.card N).Coprime N.index →
       IsComplement' N H → IsComplement' N K →
       ∃ g : G, K = H.map (MulAut.conj g).toMonoidHom := by
@@ -267,7 +271,7 @@ private theorem exists_conj_of_coprime_aux (n : ℕ) :
       have hN'lt : N' < N := by
         rw [hN', ← N.range_subtype, MonoidHom.range_eq_map, ← map_commutator,
           map_subtype_lt_map_subtype]
-        exact IsSolvable.commutator_lt_top_of_nontrivial ↥N
+        exact Group.IsSolvable.commutator_lt_top_of_nontrivial ↥N
       -- Complement bookkeeping.
       have hkerφ : (QuotientGroup.mk' N').ker = N' := QuotientGroup.ker_mk' N'
       have hdisjH : Disjoint (QuotientGroup.mk' N').ker H := by
@@ -295,7 +299,7 @@ private theorem exists_conj_of_coprime_aux (n : ℕ) :
           rwa [← hCcard] at h1
       haveI : (N.map (QuotientGroup.mk' N')).Normal :=
         Normal.map ‹N.Normal› _ (QuotientGroup.mk'_surjective N')
-      haveI : IsSolvable (N.map (QuotientGroup.mk' N')) :=
+      haveI : Group.IsSolvable (N.map (QuotientGroup.mk' N')) :=
         solvable_of_surjective ((QuotientGroup.mk' N').subgroupMap_surjective N)
       have hbarbound : Nat.card (N.map (QuotientGroup.mk' N')) ≤ n := by
         have hlt : Nat.card (N.map (QuotientGroup.mk' N')) < Nat.card N := by
@@ -335,8 +339,8 @@ private theorem exists_conj_of_coprime_aux (n : ℕ) :
         · rw [card_subgroupOf hN'M, card_subgroupOf hCM, hCcard, hMcard]
         · rw [card_subgroupOf hN'M, card_subgroupOf hCM, hCcard]
           exact hco.coprime_dvd_left (card_dvd_of_le hN'le)
-      haveI : IsSolvable N' := isSolvable_of_le ‹IsSolvable N› hN'le
-      haveI : IsSolvable (N'.subgroupOf M) :=
+      haveI : Group.IsSolvable N' := isSolvable_of_le ‹Group.IsSolvable N› hN'le
+      haveI : Group.IsSolvable (N'.subgroupOf M) :=
         solvable_of_solvable_injective (f := (subgroupOfEquivOfLe hN'M).toMonoidHom)
           (subgroupOfEquivOfLe hN'M).injective
       have hcoM : (Nat.card (N'.subgroupOf M)).Coprime (N'.subgroupOf M).index := by
@@ -351,7 +355,7 @@ private theorem exists_conj_of_coprime_aux (n : ℕ) :
         omega
       obtain ⟨m, hm⟩ := ih M hMbound hcoM (hsub hH₁M hH₁card) (hsub hKM hKidx)
       refine ⟨(m : G) * g₁, ?_⟩
-      rw [← map_conj_map_conj H g₁ (m : G)]
+      rw [← map_conj_map_conj_mul H g₁ (m : G)]
       exact eq_map_conj_of_subgroupOf_eq_map_conj hH₁M hKM hm
 
 /-- **Schur–Zassenhaus conjugacy, solvable case**: if `N` is a finite solvable normal
@@ -360,7 +364,7 @@ conjugate.
 
 This corresponds to MathComp's `SchurZassenhaus_trans_sol`. -/
 theorem IsComplement'.exists_conj_of_coprime [Finite G] {N H K : Subgroup G} [N.Normal]
-    [IsSolvable N] (hco : (Nat.card N).Coprime N.index)
+    [Group.IsSolvable N] (hco : (Nat.card N).Coprime N.index)
     (hH : IsComplement' N H) (hK : IsComplement' N K) :
     ∃ g : G, K = H.map (MulAut.conj g).toMonoidHom :=
   exists_conj_of_coprime_aux (Nat.card N) G le_rfl hco hH hK

@@ -10,6 +10,9 @@ therefore retains a subdirect embedding, and induction proves the bound.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -55,7 +58,7 @@ theorem height_succ_of_quotient {n : ℕ} {G : Type} [Group G]
     (h : Height n (G ⧸ N)) : Height (n + 1) G := by
   change Height n (G ⧸ finiteGroupSocle G)
   let hs : N ≤ (finiteGroupSocle G).comap (MonoidHom.id G) := by
-    simpa only [Subgroup.comap_id] using hN
+    simpa only [Subgroup.comap_id] using! hN
   let q : (G ⧸ N) →* (G ⧸ finiteGroupSocle G) :=
     QuotientGroup.map N (finiteGroupSocle G) (MonoidHom.id G) hs
   have hq : Function.Surjective q :=
@@ -91,7 +94,7 @@ private theorem socleQuotientProjection_surjective {I : Type}
 
 private theorem socleQuotientMap_injective {I : Type} [Finite I]
     (F : I → Type) [∀ i, Group (F i)] [∀ i, Finite (F i)]
-    [∀ i, IsSolvable (F i)]
+    [∀ i, Group.IsSolvable (F i)]
     {G : Type} [Group G] (f : G →* ∀ i, F i) (hf : Function.Injective f)
     (hs : ∀ i, Function.Surjective (fun g => f g i)) :
     Function.Injective (socleQuotientMap F f hs) := by
@@ -111,8 +114,8 @@ private theorem socleQuotientMap_injective {I : Type} [Finite I]
 
 private theorem height_subdirect (L : ℕ) :
     ∀ (I : Type) [Fintype I] [Nonempty I]
-      (F : I → Type) [∀ i, Group (F i)] [∀ i, Finite (F i)] [∀ i, IsSolvable (F i)]
-      (G : Type) [Group G] [Finite G] [IsSolvable G]
+      (F : I → Type) [∀ i, Group (F i)] [∀ i, Finite (F i)] [∀ i, Group.IsSolvable (F i)]
+      (G : Type) [Group G] [Finite G] [Group.IsSolvable G]
       (f : G →* ∀ i, F i), Function.Injective f →
       (∀ i, Function.Surjective (fun g => f g i)) →
       (∀ i, Height L (F i)) → Height L G := by

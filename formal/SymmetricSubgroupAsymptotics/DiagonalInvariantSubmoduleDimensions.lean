@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.DiagonalInvariantSubmodules
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.Field.ZMod
+module
+
+public import SymmetricSubgroupAsymptotics.DiagonalInvariantSubmodules
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.Field.ZMod
+
+@[expose] public section
 
 /-! The actual stable submodule is linearly equivalent to the product
 of its encoded subspaces on distinct coordinate isotypes. Dimensions and
@@ -11,6 +15,7 @@ one scalar label remain together, including arbitrary correlations in
 their encoded subspace. No dimension or cardinality formula is assumed.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

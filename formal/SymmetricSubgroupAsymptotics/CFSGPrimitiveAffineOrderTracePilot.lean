@@ -3,6 +3,9 @@ import Mathlib.NumberTheory.ArithmeticFunction.Misc
 
 /-! A selected prime-factor order-budget pilot, with no group census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 namespace SymmetricSubgroupAsymptotics.CFSGPrimitiveAffineOrderTracePilot
 
 theorem selected_GL_two_seven : ArithmeticFunction.cardFactors (fullLinearOrder 7 2)=8 := by

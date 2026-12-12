@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.PrimePermutationOrbitFiltration
+module
+
+public import SymmetricSubgroupAsymptotics.PrimePermutationOrbitFiltration
+
+@[expose] public section
 
 /-!
 # One exceptional orbit in the ternary permutation-rank sum
@@ -14,6 +18,7 @@ remain separate structural inputs.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

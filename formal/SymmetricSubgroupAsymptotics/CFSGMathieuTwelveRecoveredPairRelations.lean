@@ -6,6 +6,7 @@ A=x*y. The variable u is the image of x*A*x^-1. Short recovery reconstructs
 the images of x and y. The six pinned relators and the separate product
 link are necessary only; no presentation converse or capacity is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwelveRecoveredPairRelations
@@ -69,7 +70,7 @@ theorem original_pair_relations (r : Fin 7) :
   · exact relator_one
   · exact relator_two
   · exact relator_three
-  · simpa only [pow_one] using relator_four
+  · simpa only [pow_one] using! relator_four
   · exact relator_five
   · rfl
 

@@ -6,6 +6,7 @@ actual faithful affine chart on that subgroup. Restriction is the linear
 part and displacement of one outside element is the translation part.
 No complement, splitting, or classification of the acting group is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.AutomorphismIndexTwoAffineChart

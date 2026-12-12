@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixData
-import SymmetricSubgroupAsymptotics.CFSGIntegralQuadraticRootOperators
-import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixBaseChange
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixData
+public import SymmetricSubgroupAsymptotics.CFSGIntegralQuadraticRootOperators
+public import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixBaseChange
+
+@[expose] public section
 
 /-! Shared integral divided-power and original tensor-base-change
 intertwiners for genuine quadratic-root matrix realizations. -/

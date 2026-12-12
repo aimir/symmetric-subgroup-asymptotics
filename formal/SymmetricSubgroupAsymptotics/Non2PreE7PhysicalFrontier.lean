@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.Non2UnipotentPrefixOutsidePartition
-import SymmetricSubgroupAsymptotics.Non2GrowingPhysicalFrontier
-import SymmetricSubgroupAsymptotics.Non2OwnerCapacityFrontier
-import SymmetricSubgroupAsymptotics.FusionCompleteSourceEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.Non2UnipotentPrefixOutsidePartition
+public import SymmetricSubgroupAsymptotics.Non2GrowingPhysicalFrontier
+public import SymmetricSubgroupAsymptotics.Non2OwnerCapacityFrontier
+public import SymmetricSubgroupAsymptotics.FusionCompleteSourceEnvelope
+
+@[expose] public section
 
 /-!
 # The exact pre-E7 physical frontier
@@ -18,6 +22,7 @@ pre-E7 action cells.  Selected UP actions are absent rather than paid again.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped Classical
@@ -146,7 +151,7 @@ theorem preE7UnresolvedOutside_physical_cover (n : ℕ)
       (ι := fun d => PreE7ActionClass d) 3 n :=
     ⟨⟨w, hmem⟩, a⟩
   refine ⟨j, ?_⟩
-  simpa only [j, a, preE7Action, preE7Predicate] using
+  exact
     (FusionOrbitProfileChart.mem_widthCanonicalFamily_non2Growing
       H hH.1.1 o hw hwn i eO himage)
 
@@ -215,9 +220,7 @@ theorem preE7Unresolved_ownerOrResidual_physical_cover {r : ℕ}
       (ι := fun d => PreE7FirstOwnerIndex (r+1) d) 3 n :=
     ⟨⟨w, hmem⟩, (owner, a)⟩
   refine ⟨j, ?_⟩
-  simpa only [j, a, preE7FirstOwnerAction, preE7Action,
-    preE7FirstOwnerPredicate, non2FirstOwnerAction,
-    non2FirstOwnerPredicate] using
+  exact
     (FusionOrbitProfileChart.mem_widthCanonicalFamily_non2FirstOwner
       (ownerOrResidualEligible Earlier)
       (ownerOrResidualEligible_natural Earlier hEarlier)

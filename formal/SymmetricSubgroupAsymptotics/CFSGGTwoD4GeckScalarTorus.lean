@@ -1,10 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixPowerHom
-import Mathlib.Data.Matrix.Cartan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixPowerHom
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+@[expose] public section
 
 /-! The literal folded G2 torus exponent matrix is unimodular.
 Thus every pair of desired nonzero simple-root scalars is realized;
 no cube-power or norm surjectivity premise is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckScalarTorus

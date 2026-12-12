@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryLowRankFixedRatio
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryLowRankFixedRatio
+
+@[expose] public section
 
 /-! The checked original geometric ratio proof also applies to a literal
 point permutation after constructed field/similitude normalization. No
 normalized permutation is asserted to be an original group automorphism. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
@@ -39,10 +44,10 @@ theorem unitary_lowRank_point_opposed_common_fixed_ratio (q : CFSG.PrimePower) (
     fun x hx y hy => unitaryOppositeSingularSpace_pair_zero q (s+3) x y hx hy⟩
   have hdP : Module.finrank (q.Extension 2) P.val = 2 := by
     change Module.finrank (q.Extension 2) (unitaryStandardSingularSpace q (s+3)) = 2
-    simpa only [unitaryStandardSingularSpace_finrank] using (show (s+3+1)/2 = 2 by omega)
+    simpa only [unitaryStandardSingularSpace_finrank] using! (show (s+3+1)/2 = 2 by omega)
   have hdZ : Module.finrank (q.Extension 2) Z.val = 2 := by
     change Module.finrank (q.Extension 2) (unitaryOppositeSingularSpace q (s+3)) = 2
-    simpa only [unitaryOppositeSingularSpace_finrank] using (show (s+3+1)/2 = 2 by omega)
+    simpa only [unitaryOppositeSingularSpace_finrank] using! (show (s+3+1)/2 = 2 by omega)
   have heps : (-1 : q.Extension 2)^(s+3) ≠ 0 := pow_ne_zero _ (neg_ne_zero.mpr one_ne_zero)
   obtain ⟨t,ht,hratio⟩ := hermitian_rankTwo_opposed_common_ratio sig H
     ((-1 : q.Extension 2)^(s+3)) heps (unitaryNaturalPair_signed_reciprocal q (s+3))

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalPositiveSemilinear
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateOrbitCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalPositiveSemilinear
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateOrbitCardinality
+
+@[expose] public section
 
 /-! An actual original inner torus removes both positive scalar constants
 and preserves every signed simple range. The normalizing element has the

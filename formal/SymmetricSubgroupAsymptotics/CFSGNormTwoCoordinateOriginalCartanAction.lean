@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalDiagramAction
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalAxisPermutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalDiagramAction
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalAxisPermutation
+
+@[expose] public section
 
 /-! The actual simple-axis permutation of an original ambient
 U-preserving automorphism preserves the FULL original Cartan matrix.
 This is a diagram action, not yet a literal-root lifting theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalCartanAction
@@ -38,7 +43,7 @@ private theorem coordinate_offDiagonal (j k : Fin r) (hjk : j≠k) :
     A j k=0 ∨ A j k= -1 := by
   have hh := cartan_zero_or_neg_one A hs hp b₀ s₀ j k hjk
   change (b₀).cartanMatrix (s₀ k) (s₀ j)=0 ∨ (b₀).cartanMatrix (s₀ k) (s₀ j)= -1 at hh
-  simpa only [coordinate_cartan_transpose A hd hs hp ho] using hh
+  simpa only [coordinate_cartan_transpose A hd hs hp ho] using! hh
 
 theorem positiveAut_axes_preserve_cartan (p : ℕ) [Fact p.Prime] [CharP K p]
     [IsSimpleGroup (Projective (cartan b₀ s₀) K)] (i : Fin r)

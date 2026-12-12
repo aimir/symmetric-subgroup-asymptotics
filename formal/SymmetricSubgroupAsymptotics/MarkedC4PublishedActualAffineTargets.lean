@@ -8,6 +8,9 @@ original affine sources remove the unused sixteen-point classification;
 Proposition53 is supplied by its proved binary theorem. Theorem57 remains
 an explicit retained input. No public facade is changed by this module. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
 open PrimitiveAffineImprimitiveBlockTransfer

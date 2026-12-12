@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierFusionNaturalPointChart
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierFusionNaturalPointChart
+
+@[expose] public section
 
 /-!
 # Literal-cell ranges in a fusion-natural point chart
@@ -16,6 +20,7 @@ literal assembled range of the selected slot cell.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -97,7 +102,8 @@ private theorem literalCellReindex_apply
     apply Sigma.ext
     · exact (occurrenceToCell (cells slot) (colors slot)).apply_symm_apply
         ⟨i,c⟩
-    · simp [occurrencePointEquivCellPoint, Equiv.sigmaCongr]
+    · simp [occurrencePointEquivCellPoint, Equiv.sigmaCongr,
+        Equiv.sigmaCongrLeft, Equiv.sigmaCongrRight]
   change (Equiv.sigmaAssoc (fun i c ↦
       mixturePoints (colors slot ⟨i,c⟩)))
       (occurrencePointEquivCellPoint slot
@@ -128,7 +134,7 @@ theorem pointChart_literalCell_apply
   have h := literalCellReindex_apply slot
     (indexed_multiplicity (cells slot) (colors slot)) i c x
   exact congrArg (fun y ↦ assemble ((Equiv.sigmaCongrRight slotChart) y))
-    (by simpa only [literalOccurrenceIndex] using h)
+    (by simpa only [literalOccurrenceIndex] using! h)
 
 /-- One completed-profile block has exactly the literal assembled range of
 its displayed cell.  The left side is in the syntactic form required by the

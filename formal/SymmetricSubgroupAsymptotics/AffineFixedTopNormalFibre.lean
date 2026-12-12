@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.ImageKernelSubgroupFibres
-import SymmetricSubgroupAsymptotics.KernelCocycleGeneratorBound
-import SymmetricSubgroupAsymptotics.OriginalKernelNormalSubrepresentation
-import SymmetricSubgroupAsymptotics.JointElementaryLayerEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.ImageKernelSubgroupFibres
+public import SymmetricSubgroupAsymptotics.KernelCocycleGeneratorBound
+public import SymmetricSubgroupAsymptotics.OriginalKernelNormalSubrepresentation
+public import SymmetricSubgroupAsymptotics.JointElementaryLayerEnvelope
+
+@[expose] public section
 
 /-!
 # Normal-axis fibres over one affine top axis
@@ -16,6 +20,7 @@ retained top.  The invariant intersection is still the exact
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical BigOperators
@@ -37,7 +42,7 @@ theorem natCard_le_mul_of_fibre_le
         (Equiv.sigmaFiberEquiv f).symm]
     _ = ∑ y : Y, Fintype.card {x : X // f x = y} := Fintype.card_sigma
     _ ≤ ∑ _y : Y, C := Finset.sum_le_sum (fun y _ ↦ by
-      simpa only [Nat.card_eq_fintype_card] using h y)
+      simpa only [Nat.card_eq_fintype_card] using! h y)
     _ = Nat.card Y * C := by
       simp [Nat.card_eq_fintype_card]
 

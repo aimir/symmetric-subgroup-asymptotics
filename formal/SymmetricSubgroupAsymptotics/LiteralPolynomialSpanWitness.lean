@@ -43,13 +43,13 @@ theorem polynomial_span :
     · intro i hi
       rw [C.step j i]
       have hx := P.smul_mem (Polynomial.X : k[X]) hi
-      simpa only [e, Module.AEval'.X_smul_of] using hx
+      simpa only [e, Module.AEval'.X_smul_of] using! hx
   have hdelta : ∀ i, e (Pi.single i (1 : k)) ∈ P := by
     intro i
     have heq : (∑ j, C.coefficient i j •
         C.vectors (C.selected j).1 (C.selected j).2) = (Pi.single i 1 : Fin d → k) := by
       funext x
-      simpa only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using C.point_eq i x
+      simpa only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using! C.point_eq i x
     have hm : e (∑ j, C.coefficient i j •
         C.vectors (C.selected j).1 (C.selected j).2) ∈ P := by
       rw [map_sum]
@@ -71,11 +71,11 @@ theorem polynomial_span :
     have hp : (∑ i, v i • e (Pi.single i 1)) ∈ P :=
       P.sum_mem fun i _ ↦ P.smul_of_tower_mem (v i) (hdelta i)
     have heq : (∑ i, v i • e (Pi.single i 1)) = e v := by
-      simpa only [map_sum, map_smul] using congrArg e hdecomp
+      simpa only [map_sum, map_smul] using! congrArg e hdecomp
     exact heq ▸ hp
   apply top_unique
   intro x _
-  simpa only [LinearEquiv.apply_symm_apply] using hall (e.symm x)
+  simpa only [LinearEquiv.apply_symm_apply] using! hall (e.symm x)
 
 include C in
 /-- A recurrence and inverse-matrix certificate for a group-algebra

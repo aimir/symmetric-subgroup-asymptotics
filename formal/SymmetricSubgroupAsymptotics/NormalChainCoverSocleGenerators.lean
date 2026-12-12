@@ -10,6 +10,7 @@ the same bound for every quotient without enumerating quotient socles.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -48,10 +49,10 @@ def ofSurjective (D : NormalSubgroupChainCover G t)
     rcases D.comparable i (N.comap f) (M.comap f)
         (hN.comap f) (hM.comap f) hi hj with h | h
     · left
-      simpa only [Subgroup.map_comap_eq_self_of_surjective hf] using
+      simpa only [Subgroup.map_comap_eq_self_of_surjective hf] using!
         (Subgroup.map_mono (f := f) h)
     · right
-      simpa only [Subgroup.map_comap_eq_self_of_surjective hf] using
+      simpa only [Subgroup.map_comap_eq_self_of_surjective hf] using!
         (Subgroup.map_mono (f := f) h)
 
 /-- One generator per occupied chain suffices; empty chains contribute identity. -/

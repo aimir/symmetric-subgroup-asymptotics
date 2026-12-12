@@ -15,6 +15,7 @@ and ordinary generator counting handles the projective image.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -138,9 +139,9 @@ noncomputable def quotientDatum
       (ProjectiveCentralQuotient.kernelMap_surjective pi hpi M)
   have horiginalDvd : Nat.card pi.ker ∣ 4 := by
     rw [Nat.card_congr rangeEquiv.toEquiv]
-    simpa [C4] using D.kernelCharacter.range.card_subgroup_dvd_card
+    simpa [C4] using! D.kernelCharacter.range.card_subgroup_dvd_card
   have hinducedDvd : Nat.card qpi.ker ∣ 4 :=
-    (Subgroup.card_dvd_of_surjective kmap
+    (Subgroup.card_dvd_of_surjective (f := kmap)
       (ProjectiveCentralQuotient.kernelMap_surjective pi hpi M)).trans
         horiginalDvd
   let chi := cyclicFourEmbeddingOfCardDvdFour qpi.ker
@@ -258,7 +259,7 @@ theorem coefficient_le (hR : Nat.card R ≤ 96) : D.coefficient ≤ 2 ^ 54 := by
   have hR128 : Nat.card R ≤ 2 ^ 7 := hR.trans (by norm_num)
   have hnormal :
       Nat.card {M : Subgroup R // M.Normal} ≤ 2 ^ 49 := by
-    simpa using normalSubgroup_card_le_two_pow_sq 7 hR128
+    simpa using! normalSubgroup_card_le_two_pow_sq 7 hR128
   have hnat :
       24 * Nat.card {M : Subgroup R // M.Normal} ≤ 2 ^ 54 := by
     calc
@@ -277,6 +278,7 @@ theorem complete_bound
     completeQuotientWeight (R := R) J ≤
       D.coefficient * (2 : ℝ) ^
         (Non2UnipotentPrefixFiniteMenu.degreeTwentyFiveCentralSlope * b) := by
+  letI : Fintype (Subgroup R) := Fintype.ofFinite (Subgroup R)
   unfold completeQuotientWeight completeQuotientCount coefficient
   push_cast
   calc

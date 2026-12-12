@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.GroupAction.Transitive
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import Mathlib.GroupTheory.GroupAction.Transitive
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-!
 # Counting original equivariant pairings

@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualAbelianFactorSplit
 Only nonabelian factors satisfy the actual normal-generator quarter bound;
 all abelian factors are constructed into one physical Hall block. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualCaseIWithAbelianFactors

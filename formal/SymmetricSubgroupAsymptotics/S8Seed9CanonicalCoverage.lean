@@ -8,6 +8,7 @@ import SymmetricSubgroupAsymptotics.S8AboveSixteenBinarySeedCanonicalCoverage
 bidirectional ordinary words. Normalizer conjugates retain those charts.
 No canonical correspondence is inferred from the low group orders. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed9CanonicalCoverage

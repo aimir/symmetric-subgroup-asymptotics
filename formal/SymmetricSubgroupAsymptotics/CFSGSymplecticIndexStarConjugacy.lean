@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticIndexStarSubgroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticIndexStarSubgroup
+
+@[expose] public section
 
 /-! Ambient conjugacy of all nonzero parameters of the literal C root
 star. The conjugators are the checked actual determinant-one form
 conjugators, followed by the SAME faithful SL double embedding. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticIndexStarConjugacy
@@ -38,6 +43,6 @@ theorem star_nonidentity_conjugate (s : ℕ) (a b : starRoot K s) (ha : a ≠ 1)
   rw [← hf, ← hg]
   change j A * j (transvectionSL f.toAdd.property) * (j A)⁻¹ = j (transvectionSL g.toAdd.property)
   have he := congrArg j hA
-  simpa only [map_mul, map_inv] using he
+  simpa only [map_mul, map_inv] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticIndexStarConjugacy

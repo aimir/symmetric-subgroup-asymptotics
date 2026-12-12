@@ -10,6 +10,9 @@ the remaining central coordinate is the sum of the three bits.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.DegreeSixThreePairWreathChart
@@ -109,7 +112,7 @@ def pairEmbedding : U →* W where
     · funext i
       have h := congrFun (F.affineTranslation_mul u v) i
       simpa only [PermutationalWreathProduct.mul_left, Pi.mul_apply,
-        permutationFunctionRepresentation_apply, add_comm] using
+        permutationFunctionRepresentation_apply, add_comm] using!
         congrArg Multiplicative.ofAdd h
     · exact F.top.map_mul u v
 

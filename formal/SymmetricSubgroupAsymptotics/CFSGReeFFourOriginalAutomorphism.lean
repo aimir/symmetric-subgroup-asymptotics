@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalExceptionalModel
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldParameters
-import SymmetricSubgroupAsymptotics.CFSGSerreFieldDiagram
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalExceptionalModel
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldParameters
+public import SymmetricSubgroupAsymptotics.CFSGSerreFieldDiagram
+
+@[expose] public section
 
 /-! The prescribed ORIGINAL ReeF4 root powers form an actual involutive
 automorphism of the SAME original F4 Model. The exceptional automorphism
 is composed with the literal defining-field Frobenius power. This applies
 also to m=0, without assuming ordinary F4 simplicity. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
@@ -14,7 +19,7 @@ open CFSG.Models.Chevalley CFSGSerreLocalNilpotence CFSGSerreModelRootGeneration
 open CFSGReeFFourFieldParameters CFSGFFourOriginalExceptionalModel
 local notation "A"=>CartanMatrix.F₄
 
-private def betaModel (m:ℕ):MulAut (Model A (Field m)):=
+def betaModel (m:ℕ):MulAut (Model A (Field m)):=
   CFSGSerreFieldDiagram.modelAutomorphism A (Field m) (Equiv.refl (Fin 4))
     (fun _ _=>rfl) (alphaEquiv m).symm
 

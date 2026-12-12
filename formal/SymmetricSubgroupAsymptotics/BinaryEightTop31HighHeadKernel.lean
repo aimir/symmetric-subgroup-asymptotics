@@ -12,6 +12,9 @@ import SymmetricSubgroupAsymptotics.BinaryPermutationSubgroupRestriction
 action. Completeness comes from its actual regularE8 subgroup and the
 already checked47-space registry, followed by actual31 stability/heads. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryEightTop31HighHeadKernel
 open BinaryEightTop31CoordinateAction

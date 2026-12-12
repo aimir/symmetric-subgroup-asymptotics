@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2DerivedGoodSylow
-import SymmetricSubgroupAsymptotics.CFSGGoodSylowPrimeSurjective
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2DerivedGoodSylow
+public import SymmetricSubgroupAsymptotics.CFSGGoodSylowPrimeSurjective
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
+
+@[expose] public section
 
 /-! Good defining-characteristic Sylow data for the literal original
 CFSG twisted-A2 model. Its actual derived fixed group and its actual
 central quotient are used. The classifier explicitly excludes q=2. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

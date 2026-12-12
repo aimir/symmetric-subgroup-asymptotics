@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.NormalFPacketOfActualCards
 directly into the exact RDT normal-F logarithmic budgets. Separate rounded
 powers for the two factors are unnecessary. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
@@ -13,7 +16,7 @@ private theorem normalF_logb_card_le (n k : ℕ) (hn : 0<n) (hk : n≤2^k) :
     Real.logb 2 (n : ℝ)≤k := by
   apply (Real.logb_le_iff_le_rpow (by norm_num : (1 : ℝ)<2)
     (by exact_mod_cast hn)).mpr
-  simpa only [Real.rpow_natCast,Nat.cast_pow,Nat.cast_ofNat] using
+  simpa only [Real.rpow_natCast,Nat.cast_pow,Nat.cast_ofNat] using!
     (show (n : ℝ)≤(2^k : ℕ) by exact_mod_cast hk)
 
 /-- The product retains cancellation between the two actual order costs. -/

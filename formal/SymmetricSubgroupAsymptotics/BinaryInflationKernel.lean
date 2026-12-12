@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.TerminalCohomology
-import SymmetricSubgroupAsymptotics.PrimeRelativeCharacters
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.TerminalCohomology
+public import SymmetricSubgroupAsymptotics.PrimeRelativeCharacters
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! An actual inflated coboundary determines a relative character on the
 original kernel. Vanishing of this character descends the primitive to the
@@ -8,6 +12,7 @@ original quotient. A linear space of cocycle/primitive pairs gives the
 inflation-kernel dimension bound without selecting representatives linearly
 or assuming a spectral sequence, a split extension, or an odd-order action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open CategoryTheory
 
@@ -163,10 +168,14 @@ theorem binaryH2Pullback_kernel_finrank_le_relativeHead
     Module.finrank (ZMod 2) (binaryH2Pullback β).ker ≤
       Module.finrank (ZMod 2) (primeRelativeCharacters 2 β.ker) := by
   letI : Finite Q := Finite.of_surjective β hβ
-  have hclass := (BinaryInflationKernel.classMap β).finrank_range_add_finrank_ker
+  have hclass := LinearMap.finrank_range_add_finrank_ker (K := ZMod 2)
+    (V := BinaryInflationKernel.primitives β) (V₂ := (binaryH2Pullback β).ker)
+    (BinaryInflationKernel.classMap β)
   rw [LinearMap.range_eq_top.mpr (BinaryInflationKernel.classMap_surjective β),
     finrank_top] at hclass
-  have hrestriction := (BinaryInflationKernel.restriction β).finrank_range_add_finrank_ker
+  have hrestriction := LinearMap.finrank_range_add_finrank_ker (K := ZMod 2)
+    (V := BinaryInflationKernel.primitives β) (V₂ := primeRelativeCharacters 2 β.ker)
+    (BinaryInflationKernel.restriction β)
   have hker := Submodule.finrank_mono
     (BinaryInflationKernel.restriction_ker_le_classMap_ker β hβ)
   have hrange := (LinearMap.range (BinaryInflationKernel.restriction β)).finrank_le

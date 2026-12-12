@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.SchurIsotypicGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.SchurIsotypicGenerators
+
+@[expose] public section
 
 /-! Actual finite module-generating sets convert to a common padded tuple
 length without changing the original carrier or coefficient ring. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.ModuleGeneratedBy

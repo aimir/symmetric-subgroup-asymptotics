@@ -1,9 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourRelativeScalarIndex
-import SymmetricSubgroupAsymptotics.CFSGRectangularMatrixPowerHom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourRelativeScalarIndex
+public import SymmetricSubgroupAsymptotics.CFSGRectangularMatrixPowerHom
+
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+@[expose] public section
 
 /-! The literal four-to-six folded scalar embedding intertwines the two
 integer Cartan exponent maps, in an arbitrary commutative group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

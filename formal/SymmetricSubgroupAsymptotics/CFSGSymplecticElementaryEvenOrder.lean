@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveRealization
-import SymmetricSubgroupAsymptotics.CFSGMatrixPairRotation
-import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearEvenOrder
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveRealization
+public import SymmetricSubgroupAsymptotics.CFSGMatrixPairRotation
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearEvenOrder
+
+@[expose] public section
 
 /-! A literal terminal root word is a noncentral fourth-root of one in
 the actual elementary symplectic group, uniformly in the field and its
@@ -8,6 +12,7 @@ characteristic. Its projective image forces even order. The genuine
 Serre-projective realization transports this to each actual simple
 type-C model. No full symplectic group identification is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
 open CFSG.Models.Chevalley
@@ -46,7 +51,7 @@ theorem terminalWeyl_not_center (K : Type) [Field K] (r : ℕ) :
   obtain ⟨c, hc⟩ := (elementaryRootGroup_center_iff_scalar K r (terminalWeyl K r)).mp h
   have he := congrArg (fun M : Mat K (r + 1) =>
     M (Sum.inr (Fin.last r)) (Sum.inl (Fin.last r))) hc
-  dsimp only at he
+  dsimp -failIfUnchanged only at he
   rw [terminalWeyl_val, CFSGMatrixPairRotation.rotation_entry K _ _ (by intro h; cases h)] at he
   have hz : (c • (1 : Mat K (r + 1))) (Sum.inr (Fin.last r)) (Sum.inl (Fin.last r)) = 0 := by
     simp [Matrix.one_apply]

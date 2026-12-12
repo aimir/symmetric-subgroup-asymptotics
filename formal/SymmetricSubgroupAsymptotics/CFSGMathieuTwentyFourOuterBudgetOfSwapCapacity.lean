@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGMathieuPrimeTwentyThreeOuterNumerics
 /-! Internal consumer of a proved bound on the literal original swap fibre.
 This conditional lemma does not add a capacity premise to T1. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyFourOuterBudgetOfSwapCapacity
 open PrimitiveSocleRawStructure CFSG.Models.Presentations.M24

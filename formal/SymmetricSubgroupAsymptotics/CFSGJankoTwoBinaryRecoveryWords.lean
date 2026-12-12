@@ -3,6 +3,7 @@ import Mathlib.Tactic.FinCases
 
 /-! Exactly32 fixed positive-word nodes for the selected J2 binary-frame recovery. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators

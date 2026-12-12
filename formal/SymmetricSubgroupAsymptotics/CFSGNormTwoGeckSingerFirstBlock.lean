@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylCharTwoRoots
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldRootSteps
-import SymmetricSubgroupAsymptotics.CFSGNormTwoRootStepCoordinates
-import SymmetricSubgroupAsymptotics.CFSGCharacteristicTwoSingerBlocks
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylCharTwoRoots
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldRootSteps
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoRootStepCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGCharacteristicTwoSingerBlocks
+
+@[expose] public section
 
 /-! The first actual A2 three-root Singer block inside the original Geck
 matrices. Roots are constructed by the norm-two addition criterion, and
 all unit/Weyl columns are proved on those SAME roots. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

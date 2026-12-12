@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicBlockOperators
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRetainedForkRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicBlockOperators
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRetainedForkRoots
+
+@[expose] public section
 
 /-! Literal simple-root coordinates of the block fixing the last
 hyperbolic pair. Its terminal fork is the smaller split-D fork, rather
 than either of the two ambient terminal simple roots. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicBlockRootCoordinates

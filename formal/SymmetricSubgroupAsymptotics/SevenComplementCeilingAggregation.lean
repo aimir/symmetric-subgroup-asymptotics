@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryAffineSevenComplementEnvelope
-import SymmetricSubgroupAsymptotics.OddSmallComplementCeilingAggregation
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryAffineSevenComplementEnvelope
+public import SymmetricSubgroupAsymptotics.OddSmallComplementCeilingAggregation
+
+@[expose] public section
 
 /-! The exact natural top ceiling on the complementary interval [7,15].
 Its error is charged to the actual product of the two coprime primary
 powers, not merely to the binary power. No fitted scalar bound is an
 input: the retained Wallis square is proved for the literal choose rate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SevenComplementCeilingAggregation
 open ActualWreathChooseDivisorCapacity
@@ -35,7 +40,7 @@ theorem aggregate_le (a d t v : ℕ) (ha : 6 ≤ a) (hd1 : 1 ≤ d) (hd6 : d ≤
   have hru : r ≤ u := min_le_left _ _
   have hr2 : r^2 ≤ u^2 := (sq_le_sq₀ hr0 hu0).mpr hru
   have huwall : (3*(a : ℝ)+2)*u^2 ≤ 2 := by
-    simpa only [u,primaryRate,show (2 : ℕ)-1 = 1 by decide,Nat.mul_one] using
+    simpa only [u,primaryRate,show (2 : ℕ)-1 = 1 by decide,Nat.mul_one] using!
       CentralBinomialSquareRootBound.normalized_square a
   have hwall : r^2*(3*(a : ℝ)+2) ≤ 2 := by
     have hh := mul_le_mul_of_nonneg_right hr2
@@ -53,7 +58,7 @@ theorem aggregate_le (a d t v : ℕ) (ha : 6 ≤ a) (hd1 : 1 ≤ d) (hd6 : d ≤
     (Nat.ceil_lt_add_one (div_nonneg ht0.le (Real.sqrt_nonneg _))).le
   have hMvR : M*(v : ℝ) ≤ t := by dsimp only [M]; exact_mod_cast hMv
   have hunit : (1 : ℝ) ≤ (t : ℝ)/(M*(v : ℝ)) :=
-    (le_div_iff₀ (mul_pos hM0 hv0)).mpr (by simpa only [one_mul] using hMvR)
+    (le_div_iff₀ (mul_pos hM0 hv0)).mpr (by simpa only [one_mul] using! hMvR)
   have hg : g ≤ (t : ℝ)*b+(t : ℝ)/Real.sqrt L+(t : ℝ)/(M*(v : ℝ)) := by
     change g ≤ (t : ℝ)*b+(⌈(t : ℝ)/Real.sqrt L⌉₊ : ℝ) at hcost
     linarith only [hcost,hceil,hunit]

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarNormalizedCone
-import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoSemilinearVector
-import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoUndoCongruence
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarNormalizedCone
+public import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoSemilinearVector
+public import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoUndoCongruence
+
+@[expose] public section
 
 /-! A literal original-model star stabilizer induces a quadratic-field
 semilinear map on its two-dimensional point vectors. The scalar field,
 cone preservation, axis normalization and coefficient reconstruction
 are all derived from the original automorphism; none is a callback. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -59,7 +64,7 @@ theorem exists_unitaryStar_semilinear_vectors (q : CFSG.PrimePower) (s : ℕ)
   have hgamma : gamma * definingFieldAutomorphism q 2 gamma = a * b := by
     have hh := normalized_cone_offDiagonal_norm (definingFieldAutomorphism q 2) tau
       (fun z => extension_two_pow_twice q z) hcomm E hS hC a b ha hb ha0 hb0 hD0 hD1 1
-    simpa only [CFSGQuadraticNormAdditiveRigidity.norm, map_one, one_mul, mul_one] using hh
+    simpa only [CFSGQuadraticNormAdditiveRigidity.norm, map_one, one_mul, mul_one] using! hh
   have hoff := normalized_cone_offDiagonal_semilinear (definingFieldAutomorphism q 2) tau
     (fun z => extension_two_pow_twice q z) hcomm E hS hC a b ha hb ha0 hb0 hD0 hD1
   obtain ⟨theta, htheta, L, hL, hR⟩ := exists_normalized_cone_vector_map

@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.BinaryRegularTranslationGeneration
 translations on its norm-curve basis and one actual Weyl word taking
 the nonzero translation-fixed vector to the zero basis vertex. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityBinaryMiddleGeneration

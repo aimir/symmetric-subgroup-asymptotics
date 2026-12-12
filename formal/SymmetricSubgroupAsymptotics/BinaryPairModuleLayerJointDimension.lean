@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairModuleLayerHeadDimension
 /-! A joint original-kernel and pair-layer profile controls their combined
 dimension, retaining the same correlated kernel and arbitrary offsets. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 variable {X : Type} [Finite X] {w : ℕ} {U : Subgroup (Equiv.Perm X)}

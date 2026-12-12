@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGCentralCocyclePGroup
-import Mathlib.GroupTheory.Abelianization.Defs
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCentralCocyclePGroup
+public import Mathlib.GroupTheory.Abelianization.Defs
+
+@[expose] public section
 
 /-! A central difference vanishes over a derived image whenever it
 vanishes on the actual kernel. This is ordinary commutator lifting, with
 no p-group, splitting, or fixed-representative premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGCentralCocycleDerived

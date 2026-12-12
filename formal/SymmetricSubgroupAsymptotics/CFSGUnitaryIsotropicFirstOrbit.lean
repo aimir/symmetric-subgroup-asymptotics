@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryNormIsometry
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryNormIsometry
+
+@[expose] public section
 
 /-! The actual first-point orbit lies on the literal Hermitian
 polynomial. Its four-dimensional count uses Schwartz--Zippel and all
 unit-scalar fibres, without a finite unitary action catalogue. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization Matrix
@@ -44,7 +49,7 @@ theorem firstPointOrbit_rank_three_card_le (q : CFSG.PrimePower) :
     nlinarith [Nat.sub_add_cancel (by nlinarith : 1 ≤ q.order ^ 2)]
   have hm := (Nat.mul_le_mul_left (Nat.card (firstPointOrbit q 3)) hd).trans hc
   have hb : Nat.card (firstPointOrbit q 3) * (q.order + 1) ≤ q.order ^ 6 * (q.order + 1) := by
-    simpa only [← pow_mul, Nat.mul_comm] using hm
+    simpa only [← pow_mul, Nat.mul_comm] using! hm
   exact (mul_le_mul_iff_left₀ (Nat.succ_pos q.order)).mp hb
 
 end SymmetricSubgroupAsymptotics.CFSGUnitaryHermitianPolynomial

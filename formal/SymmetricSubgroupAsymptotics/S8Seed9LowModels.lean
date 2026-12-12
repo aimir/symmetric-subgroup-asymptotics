@@ -5,6 +5,7 @@ import Mathlib.Tactic.FinCases
 /-! The original seed, two literal low roots and both actual normalizer conjugates. No
 normalizer fixation or overgroup coverage is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed9LowModels

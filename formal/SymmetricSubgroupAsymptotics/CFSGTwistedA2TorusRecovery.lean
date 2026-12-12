@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2NaturalRootJoin
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2OppositeArrays
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2ColumnAction
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UpperIsometricFactor
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2NormSurjectivity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2NaturalRootJoin
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2OppositeArrays
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2ColumnAction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UpperIsometricFactor
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2NormSurjectivity
+
+@[expose] public section
 
 /-! The TWO actual unipotent subgroups generate every literal torus
 word. Norm surjectivity and explicit first-column elimination construct

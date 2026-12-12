@@ -1,7 +1,11 @@
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Algebra.GroupWithZero.Units.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Module
+module
+
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Algebra.GroupWithZero.Units.Basic
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Module
+
+@[expose] public section
 
 /-! Literal diagonal scaling of homogeneous matrix coefficients. The
 support condition is an integer weight equality on the same basis. -/

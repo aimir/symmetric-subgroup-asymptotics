@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.FiniteTopKernelRankHot
 /-! Cold central-repeat maps, with the whole finite-top sum explicitly
 retained. Every cubic kernel is a subgroup of the same original source. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.ScalarFourCentralTopCoordinates

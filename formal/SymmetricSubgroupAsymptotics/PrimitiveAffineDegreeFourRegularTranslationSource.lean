@@ -17,6 +17,7 @@ residual is consequently `2, 4, 8, 16`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
@@ -58,7 +59,7 @@ theorem degreeFourTranslationCoefficient_bound
       4 * (s : ℝ) ^ 2 / q * (2 : ℝ) ^ 2 + B * 2 := by
     simpa only [A, q, B,
       Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),
-      one_mul, mul_one, Nat.cast_ofNat, Nat.cast_add, Nat.cast_one] using hraw
+      one_mul, mul_one, Nat.cast_ofNat, Nat.cast_add, Nat.cast_one] using! hraw
   have hlogb : 0 ≤ Real.logb 2 (b + 1) :=
     Real.logb_nonneg (by norm_num)
       (by exact_mod_cast (show 1 ≤ b + 1 by omega))
@@ -77,7 +78,7 @@ theorem degreeFourTranslationCoefficient_bound
       _ = affineComponentCoefficientExponent 4 s w b := by
         norm_num [affineComponentCoefficientExponent, q, B, Nat.log]
   calc
-    C ≤ (2 : ℝ) ^ A := by simpa only [A] using hC
+    C ≤ (2 : ℝ) ^ A := by simpa only [A] using! hC
     _ = (2 : ℝ) ^ (A : ℝ) := by
       rw [Real.rpow_natCast]
     _ ≤ (2 : ℝ) ^ affineComponentCoefficientExponent 4 s w b :=
@@ -121,7 +122,7 @@ noncomputable def degreeFourRegularTranslationSource_of_capacity
     (fun v : C₀.V => C₀.equiv.symm (Multiplicative.ofAdd v))
     C₀.equiv.symm.injective
   have hdegree₀ : Nat.card block.Fibre = P.p ^ C₀.d := by
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
       P.degree_eq_prime_pow_finrank C₀.equiv (origin block)
   have hdegree : 4 = P.p ^ C₀.d := hr.symm.trans hdegree₀
   have hpd := prime_pow_positive_injective (d := C₀.d) (e := 2)
@@ -130,9 +131,9 @@ noncomputable def degreeFourRegularTranslationSource_of_capacity
   have hp : P.p = 2 := hpd.1
   have hd : C₀.d = 2 := hpd.2
   have hdim : Module.finrank (ZMod P.p) (chart block P).V = 2 := by
-    simpa only [chart, C₀, PrimitiveAffineProfile.ElementaryChart.d] using hd
+    simpa only [chart, C₀, PrimitiveAffineProfile.ElementaryChart.d] using! hd
   have hw : w = 4 * blocks block := by
-    simpa only [blocks, hr] using width_eq block
+    simpa only [blocks, hr] using! width_eq block
   let S := initialState hTraceyPerm block
   let C := localTranslationChart block P
   let raw := (affineCapacityInput hTraceyHalf hTraceyLog hTraceyRefined block)
@@ -148,7 +149,7 @@ noncomputable def degreeFourRegularTranslationSource_of_capacity
   have hcap : H.capacity ≤ (2 : ℝ) * blocks block / 3 :=
     hcapacity H.capacity href
   have hchartp : (elementaryChart block P).p = 2 := by
-    simpa only [elementaryChart] using hp
+    simpa only [elementaryChart] using! hp
   have heta : Real.logb 2 (elementaryChart block P).p /
       (elementaryChart block P).p * H.capacity ≤
         (blocks block : ℝ) / 3 := by
@@ -231,9 +232,9 @@ noncomputable def degreeFourRegularTranslationSource_of_oddPrime
   have hq3 : 3 ≤ q := by
     have := hq.two_le
     omega
-  have h := href.primeTo q 1 hq hq2 (by norm_num) (by simpa using hdiv)
+  have h := href.primeTo q 1 hq hq2 (by norm_num) (by simpa using! hdiv)
   calc
-    H ≤ (2 : ℝ) * blocks block / q := by simpa using h
+    H ≤ (2 : ℝ) * blocks block / q := by simpa using! h
     _ ≤ (2 : ℝ) * blocks block / 3 :=
       div_le_div_of_nonneg_left (by positivity) (by norm_num)
         (by exact_mod_cast hq3)
@@ -263,7 +264,7 @@ noncomputable def degreeFourRegularTranslationSource_of_binaryPower
   have hs0 : (0 : ℝ) ≤ blocks block := by positivity
   calc
     H ≤ (2 : ℝ) * blocks block * e.choose (e / 2) / (2 : ℝ) ^ e := by
-      simpa only [Nat.reduceSubDiff, Nat.mul_one] using h
+      simpa only [Nat.reduceSubDiff, Nat.mul_one] using! h
     _ = ((2 : ℝ) * blocks block) *
         ((e.choose (e / 2) : ℝ) / (2 : ℝ) ^ e) := by ring
     _ ≤ ((2 : ℝ) * blocks block) * (5 / 16 : ℝ) :=

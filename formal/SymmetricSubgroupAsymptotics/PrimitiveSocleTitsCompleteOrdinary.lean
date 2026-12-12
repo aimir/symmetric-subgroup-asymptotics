@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleTitsActualOrdinaryPacket
-import SymmetricSubgroupAsymptotics.PrimitiveSocleSmallMultipleStrictOrdinary
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleTitsActualOrdinaryPacket
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleSmallMultipleStrictOrdinary
+
+@[expose] public section
 
 /-! Every actual Tits primitive ordinary row, using only strict-smaller
 TRANSITIVE induction for the multifactor branch. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleTitsCompleteOrdinary
 open PrimitiveSocleRawStructure TraceyStrictlySmallerTransitiveActions

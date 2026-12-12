@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveChains
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryElements
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveChains
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryElements
+
+@[expose] public section
 
 /-! Every literal positive simple D root belongs to the same coordinate
 unipotent subgroup. This is a matrix support calculation in every field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDPositiveSimpleUnipotent

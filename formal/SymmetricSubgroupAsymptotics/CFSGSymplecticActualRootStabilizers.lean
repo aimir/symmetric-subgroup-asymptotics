@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticActualNaturalRootLines
-import SymmetricSubgroupAsymptotics.CFSGSymplecticRootLineStabilizers
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticActualNaturalRootLines
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticRootLineStabilizers
+
+@[expose] public section
 
 /-! Root-line geometry bound to the SAME original elementary matrix
 group. The map-normalizer condition is proved from actual conjugation,
 not postulated as an automorphism-recognition input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticTransvectionGeometry
@@ -58,7 +63,7 @@ theorem actualNaturalRootLine_eq_iff (r : ℕ) (hr : 0 < r)
       have h := congrArg (fun g : elementaryRootGroup K (r + 1) => (g.val : Mat K (r + 1)) *ᵥ x) ha.symm
       change ((actualNaturalRootElement r hr v 1).val : Mat K (r + 1)) *ᵥ x =
         ((actualNaturalRootElement r hr w a.toAdd).val : Mat K (r + 1)) *ᵥ x at h
-      simpa only [actualNaturalRootElement_apply] using h
+      simpa only [actualNaturalRootElement_apply] using! h
     exact transvection_eq_imp_smul (r + 1) v w 1 a.toAdd hv one_ne_zero hT
   · rintro ⟨c, hc, hvc⟩
     rw [hvc]

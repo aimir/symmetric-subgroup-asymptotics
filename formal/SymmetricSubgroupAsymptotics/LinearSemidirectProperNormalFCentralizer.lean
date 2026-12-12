@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.QuotientSubgroupProjectionCard
 original normal denominator. Its two factors are the actual z-fixed
 translation axis and the actual top action on B modulo that axis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped commutatorElement
 namespace SymmetricSubgroupAsymptotics.LinearSemidirectCoprimeSocleBounds

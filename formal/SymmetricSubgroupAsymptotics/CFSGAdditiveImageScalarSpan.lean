@@ -1,11 +1,16 @@
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.Algebra.Group.TypeTags.Basic
+module
+
+public import Mathlib.LinearAlgebra.Span.Basic
+public import Mathlib.Algebra.Group.TypeTags.Basic
+
+@[expose] public section
 
 /-! Constructive lifting of a scalar span through an actual additive
 image of a group homomorphism. Scalar multiples of the generators are
 lifted individually; no scalar structure on the image subgroup, fixed
 quotient lifting, or cohomology vanishing is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGAdditiveImageScalarSpan
@@ -38,6 +43,6 @@ theorem span_lifts (phi : G →* Multiplicative V) (v : T → V)
       refine ⟨g, ?_⟩
       rw [smul_smul]
       exact hg
-  simpa only [one_smul] using h 1
+  simpa only [one_smul] using! h 1
 
 end SymmetricSubgroupAsymptotics.CFSGAdditiveImageScalarSpan

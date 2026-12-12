@@ -12,6 +12,7 @@ it does not classify the ambient group by an abstract isomorphism label.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -74,7 +75,7 @@ def axis (N : IntervalAxis U) :
       ⟨N.1.map (QuotientGroup.mk' D.E), inferInstance⟩
       (quotientEquivOfKerLe (QuotientGroup.mk' D.E)
         (QuotientGroup.mk'_surjective D.E) N.1 (by
-          simpa only [QuotientGroup.ker_mk'] using hEN))
+          simpa only [QuotientGroup.ker_mk'] using! hEN))
   · exact .tail (D.tailCoefficient N) (D.tailCoefficient_nonneg N)
       (D.tail_bound N hEN)
 
@@ -108,12 +109,12 @@ noncomputable def numericalData :
     intro b
     change fusionAxisEnvelopeTotal (preE7NonPairAction w U)
       (fun N => (D.axis N).mainCoefficient) ≤ _
-    simpa only [D.axis_mainCoefficient] using D.main_total_bound b
+    simpa only [D.axis_mainCoefficient] using! D.main_total_bound b
   tail_total_bound := by
     intro b
     change fusionAxisEnvelopeTotal (preE7NonPairAction w U)
       (fun N => (D.axis N).tailCoefficient) ≤ _
-    simpa only [D.axis_tailCoefficient] using D.tail_total_bound b
+    simpa only [D.axis_tailCoefficient] using! D.tail_total_bound b
 
 /-- Final source at the construction boundary used by the primitive-affine
 consumer. -/

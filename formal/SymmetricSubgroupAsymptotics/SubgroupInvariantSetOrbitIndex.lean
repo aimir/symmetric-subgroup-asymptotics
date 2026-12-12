@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.GroupTheory.Index
+module
+
+public import Mathlib.GroupTheory.GroupAction.Quotient
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! A full-group orbit is bounded by the orbit under an actual subgroup
 and that same subgroup's index. The invariant-set corollary retains this

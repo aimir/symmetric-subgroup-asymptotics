@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreRootOperatorInvertible
-import Mathlib.Algebra.Module.Equiv.Basic
-import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreRootOperatorInvertible
+public import Mathlib.Algebra.Module.Equiv.Basic
+public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
+
+@[expose] public section
 
 /-! A field automorphism acts semilinearly on the original base-changed
 integral lattice. Every original root polynomial is intertwined with the

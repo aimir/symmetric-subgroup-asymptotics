@@ -7,6 +7,7 @@ ternary kernel is discarded, and its actual signed image acts faithfully
 on two points per block. This applies to both zero and nonzero cores. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

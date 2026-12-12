@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticHeisenbergWords
-import SymmetricSubgroupAsymptotics.CFSGSymplecticHeisenbergCoordinates
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryProjectiveEquiv
-import Mathlib.Algebra.CharP.Two
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticHeisenbergWords
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticHeisenbergCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryProjectiveEquiv
+public import Mathlib.Algebra.CharP.Two
+
+@[expose] public section
 
 /-! In characteristic two the point radical has an additive chart
 (v,c) -> shear(v,c+Q0(v)). Its ACTUAL central coordinate is c, not the
 -2c which vanishes in the odd Heisenberg chart. All elements are literal
 transvection words in the same elementary symplectic group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -113,6 +118,6 @@ theorem projective_central_ne_one (m : ℕ) (hm : 0 < m) (c : K) (hc : c ≠ 0) 
     (1 : Mat K (m+1)) (Sum.inl 0) (Sum.inr 0) at hentry
   rw [firstLongRoot_coe] at hentry
   apply hc
-  simpa [Matrix.transvection, Matrix.smul_single, Matrix.one_apply] using hentry
+  simpa [Matrix.transvection, Matrix.smul_single, Matrix.one_apply] using! hentry
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryPointRadical

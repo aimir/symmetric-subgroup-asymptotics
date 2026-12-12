@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalComplementNormalizer
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOppositeComplementAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalComplementNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOppositeComplementAction
+
+@[expose] public section
 
 /-! The FULL normalizer of the actual original opposite complement is
 N(V) extended by the actual positive simple-root subgroup. This is an
 identity of literal subgroups, with all quotient and opposition maps
 proved, rather than a new parabolic recognition premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOppositeComplementNormalizer
@@ -86,7 +91,7 @@ theorem original_opposite_complement_normalizer
     (fun S : Subgroup (Projective (cartan b₀ s₀) K)=>S.map
       (originalOppositionAut A hd hs hp ho K i).toMonoidHom)
     (original_complement_normalizer A hd hs hp ho K ε hε hA hidentity p i j)
-  dsimp only at hh
+  dsimp -failIfUnchanged only at hh
   simp only [Subgroup.map_sup,Subgroup.map_equiv_normalizer_eq,
     originalOpposition_positive A hd hs hp ho K i,
     originalOpposition_negative_simple A hd hs hp ho K i j] at hh

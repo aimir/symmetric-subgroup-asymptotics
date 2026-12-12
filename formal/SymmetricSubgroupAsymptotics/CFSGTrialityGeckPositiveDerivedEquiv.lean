@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveImageSylow
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveImageSylow
+
+@[expose] public section
 
 /-! The genuine fixed positive matrix group is isomorphic to the SAME
 actual Sylow in the original derived action image. Injectivity uses the

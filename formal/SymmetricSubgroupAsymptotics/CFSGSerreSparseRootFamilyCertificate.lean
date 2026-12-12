@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreFiniteRootFamilyInduction
-import SymmetricSubgroupAsymptotics.CFSGIntegralRootActionEntries
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreFiniteRootFamilyInduction
+public import SymmetricSubgroupAsymptotics.CFSGIntegralRootActionEntries
+
+@[expose] public section
 
 /-! Integral sparse data for the whole-family original-source induction.
 Each action row consists of one target and an integer coefficient. Finite

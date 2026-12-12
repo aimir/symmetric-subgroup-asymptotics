@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSimpleCoordinateAxisPermutation
-import Mathlib.Algebra.BigOperators.Pi
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSimpleCoordinateAxisPermutation
+public import Mathlib.Algebra.BigOperators.Pi
+
+@[expose] public section
 
 /-! Permuting actual additive coordinate axes also permutes their
 complementary coordinate kernels. No scalar linearity is assumed. -/

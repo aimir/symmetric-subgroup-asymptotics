@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckSimpleOrbitFlags
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOrthogonalRootSupport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckSimpleOrbitFlags
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOrthogonalRootSupport
+
+@[expose] public section
 
 /-! The positive E6 roots of zero orbit-excluded degree are EXACTLY
 the one or two simple roots in that orbit. Positivity kills outside
 coordinates; orthogonality and norm two identify the surviving root.
 This is not a root census and has no coefficient-field hypothesis. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

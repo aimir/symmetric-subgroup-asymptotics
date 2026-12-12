@@ -12,6 +12,7 @@ faithful action on six points identifies the group with A6 because its
 literal permutation image has index two in S6. No classification of
 order-360 groups or exceptional small-field isomorphism is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -35,9 +36,9 @@ theorem proper_index_ge_six [IsSimpleGroup G] (hcard : Nat.card G=360)
   have hc : 360≤H.index.factorial := by
     have hb := Nat.card_le_card_of_injective
       (MulAction.toPermHom G (G ⧸ H)) (proper_coset_injective H hH)
-    simpa only [Nat.card_perm,← H.index_eq_card,hcard] using hb
+    simpa only [Nat.card_perm,← H.index_eq_card,hcard] using! hb
   have hf : H.index.factorial≤120 := by
-    simpa only [show Nat.factorial 5=120 by decide] using Nat.factorial_le hi
+    simpa only [show Nat.factorial 5=120 by decide] using! Nat.factorial_le hi
   omega
 
 theorem proper_index_ne_seven (hcard : Nat.card G=360) (H : Subgroup G) : H.index≠7 := by

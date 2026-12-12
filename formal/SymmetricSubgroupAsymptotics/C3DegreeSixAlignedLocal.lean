@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.C3PhysicalOwnerAlignedContinuation
-import SymmetricSubgroupAsymptotics.C1OwnerAggregate
-import SymmetricSubgroupAsymptotics.DegreeSixBinaryBlockEpiBound
+module
+
+public import SymmetricSubgroupAsymptotics.C3PhysicalOwnerAlignedContinuation
+public import SymmetricSubgroupAsymptotics.C1OwnerAggregate
+public import SymmetricSubgroupAsymptotics.DegreeSixBinaryBlockEpiBound
+
+@[expose] public section
 
 /-!
 # Degree-six rows on aligned high-C3 cells
@@ -16,6 +20,7 @@ its literal frame.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

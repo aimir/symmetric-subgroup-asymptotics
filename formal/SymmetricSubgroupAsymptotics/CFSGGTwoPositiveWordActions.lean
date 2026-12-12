@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveRootMatrices
-import SymmetricSubgroupAsymptotics.CFSGGTwoShortRootVectorActions
-import SymmetricSubgroupAsymptotics.CFSGGTwoLongRootVectorActions
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveRootMatrices
+public import SymmetricSubgroupAsymptotics.CFSGGTwoShortRootVectorActions
+public import SymmetricSubgroupAsymptotics.CFSGGTwoLongRootVectorActions
+
+@[expose] public section
 
 /-! Sparse actions of the six actual positive-root polynomials on an
 arbitrary vector. Direct finite matches avoid nested vector-literal
 reduction in later collecting proofs. Only eight coordinate formulas
 are checked for each root, and no field elements are enumerated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.CFSGMathieuTwelveSelectedInvolutionOrbitData
 Every numerical command is confined to ONE row. In particular there is no
 495-row universal decision, no new orbit search, and no class-size claim. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators

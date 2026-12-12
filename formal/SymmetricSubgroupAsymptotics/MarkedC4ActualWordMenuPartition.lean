@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualSelectedTableauPacket
 /-! A literal global partition of the actual physical subdirect family by
 its constructed greedy order and r-independent tableau menu. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualWordMenuPartition
@@ -27,7 +28,7 @@ theorem selectedPlan (weight : Fin t → ℕ) (H : Family F) :
 
 theorem selectedLength (weight : Fin t → ℕ) (H : Family F) :
     (selectedList F weight H).length=t := by
-  simpa only [Finset.card_univ,Fintype.card_fin] using (selectedPlan F weight H).length
+  simpa only [Finset.card_univ,Fintype.card_fin] using! (selectedPlan F weight H).length
 
 def selectedOrder (weight : Fin t → ℕ) (H : Family F) : Equiv.Perm (Fin t) :=
   (finCongr (selectedLength F weight H).symm).trans
@@ -107,7 +108,7 @@ theorem hallFibreMap_injective (weight : Fin t → ℕ) (q : Menu F)
   subst K
   have hJL : J=L := (ActualHallSourceTransport.fibreEquiv E
     (fibreSourceEquiv F weight q H)).injective (by
-      simpa only [hallFibreMap,Sigma.mk.inj_iff,heq_eq_eq,true_and] using he)
+      simpa only [hallFibreMap,Sigma.mk.inj_iff,heq_eq_eq,true_and] using! he)
   subst L
   rfl
 

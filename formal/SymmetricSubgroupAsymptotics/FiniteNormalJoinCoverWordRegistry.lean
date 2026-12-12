@@ -13,6 +13,7 @@ new literal chains must supply their checked cover and word fields directly.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -34,7 +35,7 @@ def mapEquiv {G H : Type*} [Group G] [Group H] {n c : ℕ}
   label := C.label
   conjugator := C.conjugator
   conjugates i := by
-    simpa only [map_mul] using congrArg e (C.conjugates i)
+    simpa only [map_mul] using! congrArg e (C.conjugates i)
 
 end FiniteConjugacyCover
 

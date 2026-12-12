@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.LinearCentralizerTwoPairEvaluation
 image to the complement of the first image plane. This counts sparse
 centralizer charts without enumerating linear groups. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -46,7 +47,7 @@ private theorem two_value_bound {C : Type*} (b : Module.Basis (Fin 4) K V)
       · exact (congrArg (a c) hT0).symm.trans (hcomm c (b 0))
     have hh' : a c (b 2) ∉ Submodule.span K
         (Set.range (fun i : Fin 2 => (b.map (a c)) (Fin.castAdd 2 i))) := by
-      simpa only [← Set.range_comp, Function.comp_def, Module.Basis.map_apply] using hh
+      simpa only [← Set.range_comp, Function.comp_def, Module.Basis.map_apply] using! hh
     rw [heq] at hh'
     exact hh'
   let chart : C → ((u : U) × {v : V // v ∉ Submodule.span K (Set.range (s u))}) :=

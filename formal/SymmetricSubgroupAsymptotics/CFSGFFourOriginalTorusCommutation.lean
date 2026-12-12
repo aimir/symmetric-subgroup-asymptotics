@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalProductTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalProductTorus
+
+@[expose] public section
 
 /-! Each same-Model simple torus is a coordinate image of the actual
 product torus homomorphism. Consequently all simple tori commute, without
 identifying an enlarged normalizer with a torus. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

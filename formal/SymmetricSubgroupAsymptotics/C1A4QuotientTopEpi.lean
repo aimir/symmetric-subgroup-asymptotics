@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.C1TernaryPrimeBaseMass
-import SymmetricSubgroupAsymptotics.FusionEpimorphismTransport
-import SymmetricSubgroupAsymptotics.PrimeElementaryEpimorphismBound
-import Mathlib.GroupTheory.SpecificGroups.Alternating.KleinFour
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
+module
+
+public import SymmetricSubgroupAsymptotics.C1TernaryPrimeBaseMass
+public import SymmetricSubgroupAsymptotics.FusionEpimorphismTransport
+public import SymmetricSubgroupAsymptotics.PrimeElementaryEpimorphismBound
+public import Mathlib.GroupTheory.SpecificGroups.Alternating.KleinFour
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+
+@[expose] public section
 
 /-!
 # Uniform epimorphism bounds for every actual quotient of the natural A4 top
@@ -21,6 +25,7 @@ numerical top-map premise.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical commutatorElement
 
@@ -74,8 +79,25 @@ private theorem permBitValue_mul_of_klein (x y : Equiv.Perm (Fin 4))
     (hx : x = 1 ∨ x.cycleType = {2, 2})
     (hy : y = 1 ∨ y.cycleType = {2, 2}) :
     permBitValue (x * y) = permBitValue x + permBitValue y := by
-  revert x y
-  decide
+  have even_square (g : Equiv.Perm (Fin 4))
+      (hg : g = 1 ∨ g.cycleType = {2, 2}) :
+      Equiv.Perm.sign g = 1 ∧ g ^ 2 = 1 := by
+    rcases hg with rfl | hg
+    · simp
+    constructor
+    · rw [Equiv.Perm.sign_of_cycleType, hg]
+      decide
+    · have ho : orderOf g ∣ 2 := by
+        rw [← Equiv.Perm.lcm_cycleType, hg]
+        decide
+      exact orderOf_dvd_iff_pow_eq_one.mp ho
+  have finite_check : ∀ u v : Equiv.Perm (Fin 4),
+      Equiv.Perm.sign u = 1 → u ^ 2 = 1 →
+      Equiv.Perm.sign v = 1 → v ^ 2 = 1 →
+      permBitValue (u * v) = permBitValue u + permBitValue v := by
+    decide
+  exact finite_check x y (even_square x hx).1 (even_square x hx).2
+    (even_square y hy).1 (even_square y hy).2
 
 private theorem permBitValue_commutator_detects (v : Equiv.Perm (Fin 4))
     (hv : Equiv.Perm.sign v = 1)
@@ -115,7 +137,9 @@ private theorem k4Bit_detects (v : A4)
   apply permBitValue_commutator_detects v (Equiv.Perm.mem_alternatingGroup.mp v.property)
   intro a ha
   let a' : A4 := ⟨a, Equiv.Perm.mem_alternatingGroup.mpr ha⟩
-  simpa [k4Bit, k4BitMul, a4CommutatorElement] using h a'
+  have ha' := h a'
+  simp only [k4Bit, k4BitMul, a4CommutatorElement] at ha'
+  exact ha'
 
 private abbrev Derived (J : Type*) [Group J] := commutator J
 

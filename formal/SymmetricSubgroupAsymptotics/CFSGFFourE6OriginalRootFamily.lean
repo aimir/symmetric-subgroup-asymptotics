@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedPositiveProjection
-import SymmetricSubgroupAsymptotics.CFSGFFourE6RelativeWords
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedRootFamilyCover
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
-import SymmetricSubgroupAsymptotics.CFSGExceptionalRootCountBound
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedPositiveProjection
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6RelativeWords
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedRootFamilyCover
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalRootCountBound
+
+@[expose] public section
 
 /-! The identity-field fixed E6 root-line family projects to the ORIGINAL
 F4 model. Positive fixed lines and their actual relative-word translates
 lie in the folded group, so restriction and projection retain the checked
 family cover without a whole-source faithfulness assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

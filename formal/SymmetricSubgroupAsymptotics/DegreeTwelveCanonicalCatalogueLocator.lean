@@ -11,6 +11,7 @@ The classification proposition below mentions no original pair action,
 normal registry, module registry, capacity, source or numerical bound. Its
 family is pinned to the literal action alphabets of the existing 301 rows. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu

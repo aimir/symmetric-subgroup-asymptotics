@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4PositiveRootIndex
-import SymmetricSubgroupAsymptotics.CFSGSignedCartanReflections
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4PositiveRootIndex
+public import SymmetricSubgroupAsymptotics.CFSGSignedCartanReflections
+
+@[expose] public section
 
 /-! Literal D4 root certificates for the two relative rank-one
 complements. The short reflection is the commuting outer word [0,2,3],
 and the long reflection is [1]. Only the already proved twelve positive
 root coordinates are tested; no ambient fixed-group cover is inferred. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

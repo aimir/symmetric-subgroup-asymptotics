@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoHigherPositiveCommutation
-import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveActionCoordinates
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoHigherPositiveCommutation
+public import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveActionCoordinates
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! The two noncommuting simple/higher collecting rules and the six
 commuting simple/higher pairs, with their literal six-root signs.
 Characteristic three is used by the exact scalar equation 3=0, never
 by dividing a structure constant. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

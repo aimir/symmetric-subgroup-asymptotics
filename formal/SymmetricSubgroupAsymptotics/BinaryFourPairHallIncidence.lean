@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryFourPairProfileUnion
-import SymmetricSubgroupAsymptotics.BinaryResidualOrbitMenu
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryFourPairProfileUnion
+public import SymmetricSubgroupAsymptotics.BinaryResidualOrbitMenu
+
+@[expose] public section
 
 /-!
 # The finite-menu four-pair Hall incidence
@@ -10,6 +14,7 @@ has no supplied transitivity or action-separation assumptions.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

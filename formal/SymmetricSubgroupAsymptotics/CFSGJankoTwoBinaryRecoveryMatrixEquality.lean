@@ -4,6 +4,7 @@ import Mathlib.Tactic.FinCases
 
 /-! Selected whole-matrix equality only; no faithfulness or full generation assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix BigOperators

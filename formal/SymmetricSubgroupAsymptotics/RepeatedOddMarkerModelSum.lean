@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.RepeatedOddMarkerStateFibre
-import SymmetricSubgroupAsymptotics.RepeatedOddMarkerBinaryImageKernel
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedOddMarkerStateFibre
+public import SymmetricSubgroupAsymptotics.RepeatedOddMarkerBinaryImageKernel
+
+@[expose] public section
 
 /-!
 # Exact fixed-image repeated-marker model sum
@@ -12,6 +16,7 @@ No physical labelling, normalizer weight, or desired cardinal is assumed.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

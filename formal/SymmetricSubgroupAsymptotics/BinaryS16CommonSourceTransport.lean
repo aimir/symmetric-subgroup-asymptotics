@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryS16LocalActionAlignment
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16LocalActionAlignment
+
+@[expose] public section
 
 /-!
 # Common-source transport for the direct S16 decoder
@@ -18,6 +22,7 @@ orbit or chart reconstruction argument is needed there.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 open scoped Classical
@@ -373,7 +378,7 @@ theorem model_map_profilePointEquiv_iff
     apply Equiv.ext
     intro x
     apply eK.injective
-    simpa only [Equiv.trans_apply, Equiv.apply_symm_apply] using
+    simpa only [Equiv.trans_apply, Equiv.apply_symm_apply] using!
       congrArg (fun f : ProfilePoints C H ≃ Fin (2 * N) ↦ f (eH.symm x)) hp
   constructor
   · intro hmodel

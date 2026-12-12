@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.FiniteLabelAllocations
-import SymmetricSubgroupAsymptotics.TernaryFullWeightReindex
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteLabelAllocations
+public import SymmetricSubgroupAsymptotics.TernaryFullWeightReindex
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # Exact allocation weights for repeated original markers
@@ -19,6 +23,7 @@ a supplied counting estimate. Exterior normalizers are left untouched.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 attribute [local instance] Fintype.ofFinite

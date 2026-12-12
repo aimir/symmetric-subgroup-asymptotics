@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryPackedMatrix
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedMatrixData
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPackedMatrix
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedMatrixData
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! Twelve ALREADY-CHECKED literal row-support tables repacked as Nat masks.
 No new matrix products or tuple classification are performed by the producer.
 Every decoded entry is independently checked by the Lean kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourPackedOrderedBitMatrices
 open BinaryPackedMatrix CFSGReeFFourBinaryOrderedMatrixData

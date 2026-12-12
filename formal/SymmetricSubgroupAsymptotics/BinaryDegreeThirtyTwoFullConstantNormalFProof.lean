@@ -8,6 +8,9 @@ import SymmetricSubgroupAsymptotics.PGroupGeneratorAbelianizationOrder
 rank-ten template. The actual outer action and arbitrary offsets remain;
 seven scalar planes cover only its order-four derived denominators. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -29,7 +32,7 @@ theorem fullconstant_rank_ten_all_normalF_packet
     (N : Subgroup U) [N.Normal] (hnonab : ¬∀ a b : U ⧸ N,a*b=b*a) :
     ∃ V : Subgroup (U ⧸ N),V.Normal ∧
       commutatorLog V+(5/4 : ℝ)*centralLog V≤16 ∧ centralLog V≤8 := by
-  have hdegree : Nat.card X=32 := by simpa only [Nat.card_fin] using F.card_points
+  have hdegree : Nat.card X=32 := by simpa only [Nat.card_fin] using! F.card_points
   have hAb : Nat.card (Abelianization U)=1024 := by
     have hu := twoGroup_transitive_abelianization_card_le_quarter_add_two U hU
     rw [hdegree] at hu
@@ -56,7 +59,7 @@ theorem fullconstant_rank_ten_all_normalF_packet
   have hspace : F.kernelSpace.map E.originalCoordinateEquiv.toLinearMap=
       BinaryRegularFullConstantPlaneOne.K.space := by
     change (F.ambientAxis F.top.ker).map E.originalCoordinateEquiv.toLinearMap=_ at hS
-    simpa only [F.original_ambientAxis_kernel] using hS
+    simpa only [F.original_ambientAxis_kernel] using! hS
   apply derived_five_twelve_normalF_packet hU hderived
     ((F.original_fullconstant_center_card_le_two E hU hspace).trans (by decide))
     (fun L _ hnon => F.rank_six_top_nonabelian_quotient_center_card_le_256 hU hTopRank L hnon)

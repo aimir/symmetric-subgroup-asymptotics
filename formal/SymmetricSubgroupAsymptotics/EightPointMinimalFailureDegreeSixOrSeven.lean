@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.EightPointHalfDegreeFiniteModelReduction
 No conclusion about the original affine group or its strict IH is used.
 The two unresolved primitive degrees are explicitly retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.EightPointMinimalFailureDegreeSixOrSeven
 open EightPointHalfDegreeFiniteModelReduction

@@ -17,6 +17,7 @@ action-census assumption.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -75,7 +76,7 @@ theorem paddedAction_injective : Function.Injective S.paddedAction :=
 theorem entryParameters :
     PreE7CharacterEntryParameters preE7CharacterRho w S.degree S.eta S.delta
       S.cutoff S.alpha S.theta := by
-  simpa [degree, delta, cutoff, alpha] using
+  simpa [degree, delta, cutoff, alpha] using!
     (preE7Padded_entryParameters_withTail
       (w := w) (v0 := S.sourceDegree) (eta := S.eta) (theta := S.theta)
       S.eta_nonneg S.sourceDegree_two S.exponent_margin S.tail_window)
@@ -109,7 +110,7 @@ noncomputable def certificate :
           completeQuotientWeight (R := preE7NonPairAction w i) J := by
       unfold fusionCompleteSourceSum completeQuotientWeight completeQuotientCount
       rw [Nat.cast_sum]
-      exact Finset.sum_le_sum (fun N _ =>
+      convert Finset.sum_le_sum (s := Finset.univ) (fun N _ =>
         fusionSurvivingEpiCount_le_groupEpimorphism_card
           (preE7NonPairAction w i)
           (preE7NoPairNoC3BroadActionPredicate w i b) N J)

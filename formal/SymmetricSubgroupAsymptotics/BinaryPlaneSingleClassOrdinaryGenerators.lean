@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
 embeds in one GL2(F2) coordinate. Its ordinary rank is at most two, so the
 native linear image costs at most two generators above its actual top. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneSingleClassOrdinaryGenerators

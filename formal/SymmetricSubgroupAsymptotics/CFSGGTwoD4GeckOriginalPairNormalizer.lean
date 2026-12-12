@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalSimpleStabilizer
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPairNormalizer
-import SymmetricSubgroupAsymptotics.CFSGCentralKernelPSubgroupReflection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalSimpleStabilizer
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPairNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGCentralKernelPSubgroupReflection
+
+@[expose] public section
 
 /-! The actual original opposed-pair normalizer pulls back to the literal
 identity-twisted diagonal normalizer. Central p-element separation reflects
@@ -30,8 +34,8 @@ theorem mem_originalPairNormalizer_iff (g : J) :
     intro x y he
     apply Subtype.ext
     apply generatedToOriginal_injOn_positive K _ _ he
-    · simpa only [P,positiveSylow_coe] using x.property
-    · simpa only [P,positiveSylow_coe] using y.property
+    · simpa only [P,positiveSylow_coe] using! x.property
+    · simpa only [P,positiveSylow_coe] using! y.property
   have hsign (neg : Bool) : generatedToOriginal K g ∈ Subgroup.normalizer
       ((rootPart K (RingEquiv.refl K) neg).map (generatedToOriginal K) : Set _) ↔
       g.val ∈ Subgroup.normalizer (signedFixed K (RingEquiv.refl K) neg : Set _) := by

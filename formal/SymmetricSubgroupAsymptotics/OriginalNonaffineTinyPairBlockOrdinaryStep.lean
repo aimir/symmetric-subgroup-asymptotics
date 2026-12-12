@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.OriginalNonaffineSmallPairBlockOrdinaryStep
-import SymmetricSubgroupAsymptotics.NonaffineTinyPairLargeTopOrdinaryAggregate
-import SymmetricSubgroupAsymptotics.NonaffineTinyPairSmallTopOrdinaryCertificates
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalNonaffineSmallPairBlockOrdinaryStep
+public import SymmetricSubgroupAsymptotics.NonaffineTinyPairLargeTopOrdinaryAggregate
+public import SymmetricSubgroupAsymptotics.NonaffineTinyPairSmallTopOrdinaryCertificates
+
+@[expose] public section
 
 /-! Completion of the original paired nonaffine block branch at tiny
 local degrees. The actual index/outer packet controls the SAME quotient;
 no top-action row, stronger induction premise or fictitious simple pair
 is supplied. Every original local degree is covered by the final theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalNonaffineTinyPairBlockOrdinaryStep
 open PrimitiveSocleRawStructure TraceyStrictlySmallerTransitiveActions
@@ -40,7 +45,7 @@ private theorem rank_ceiling_of_real (g r t : ℕ)
     g ≤ traceyPermutationGeneratorCeiling (r*t) := by
   have hc : (r : ℝ)*(t : ℝ)/Real.sqrt (Real.logb 2 ((r : ℝ)*(t : ℝ))) ≤
       (traceyPermutationGeneratorCeiling (r*t) : ℝ) := by
-    simpa only [traceyPermutationGeneratorCeiling,Nat.cast_mul] using
+    simpa only [traceyPermutationGeneratorCeiling,Nat.cast_mul] using!
       (Nat.le_ceil (((r*t : ℕ) : ℝ)/Real.sqrt (Real.logb 2 ((r*t : ℕ) : ℝ))))
   exact_mod_cast h.trans hc
 
@@ -86,10 +91,10 @@ theorem genRank_le_ceiling_of_degree_band (i : block.Points)
   have htop : (MarkedC4.genRank block.Top : ℝ) ≤ traceyPermutationGeneratorCeiling t := by
     letI : MulAction.IsPretransitive block.Top block.Points := block.top_pretransitive
     have hh := rank_of_faithful_transitive_action n hbelow block.Top block.Points
-      block.degrees_ge_two.2 (by simpa only [Nat.card_fin] using block.degrees_lt.2)
+      block.degrees_ge_two.2 (by simpa only [Nat.card_fin] using! block.degrees_lt.2)
     exact_mod_cast hh
   have hI : 2 ≤ Fintype.card block.Points := by
-    simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have hsource := genRank_le_simple_add_outer_rate_of_one_factor (initialState J block) D i hI hk
   simp only [Fintype.card_eq_nat_card] at hsource
   change (MarkedC4.genRank J : ℝ) ≤ (MarkedC4.genRank D.Simple : ℝ)+
@@ -98,7 +103,7 @@ theorem genRank_le_ceiling_of_degree_band (i : block.Points)
     linarith only [hsource,hs,htop]
   have hrate : rate t ≤ (t : ℝ)/2 := min_le_left _ _
   have hhalf := mul_le_mul_of_nonneg_left hrate (show (0 : ℝ) ≤ B by positivity)
-  have hproduct : r*t = n := by simpa only [Nat.card_fin] using block.degree_product
+  have hproduct : r*t = n := by simpa only [Nat.card_fin] using! block.degree_product
   have hresult : MarkedC4.genRank J ≤ traceyPermutationGeneratorCeiling (r*t) := by
     by_cases hr6 : r ≤ 6
     · have hb2 : (B : ℝ) ≤ 2 := by
@@ -124,7 +129,7 @@ theorem genRank_le_ceiling_of_degree_band (i : block.Points)
           nlinarith only [hcost,hhalf,hh]
         exact NonaffineTinyPairSmallTopOrdinaryCertificates.seven_nine_rank_le
           r t (MarkedC4.genRank J) hr7 hr9 ht (by omega) hcost'
-  simpa only [hproduct] using hresult
+  simpa only [hproduct] using! hresult
 
 /-- The actual pair and actual index packet now pay EVERY nonaffine local
 degree, not only a bounded or asymptotic fibre range. -/
@@ -162,7 +167,7 @@ theorem genRank_le_ceiling_of_model {M : Type} [Group M] (e : D.Simple ≃* M)
   obtain ⟨ell,hell⟩ := exists_leastProperIndex D.Simple
   have hm := hpacket ell (CFSGReduction.leastProperIndex_of_mulEquiv e ell hell)
   have horder : ell^2 < Nat.card D.Simple := by
-    simpa only [Nat.card_congr e.toEquiv] using hm.1
+    simpa only [Nat.card_congr e.toEquiv] using! hm.1
   have houter : SufficientOuterOrderBudget ell (Nat.card (Outer D.Simple)) := by
     rw [CFSGReduction.outer_card_congr e]
     exact hm.2

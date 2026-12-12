@@ -8,6 +8,7 @@ At each stage the selected factor maximizes the density of its actual
 coordinate image. The finite selection and the original factor labels are
 constructed; an ordering or a density comparison is not supplied as input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualTableauPeeling
@@ -40,7 +41,7 @@ theorem Plan.labels {density : I → Finset I → ℝ} {S : Finset I} {l : List 
   induction h with
   | nil => rfl
   | @cons S i l hi hmax htail ih =>
-    simpa only [List.toFinset_cons,ih] using Finset.insert_erase hi
+    simpa only [List.toFinset_cons,ih] using! Finset.insert_erase hi
 
 theorem Plan.length {density : I → Finset I → ℝ} {S : Finset I} {l : List I}
     (h : Plan density S l) : l.length=S.card := by

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.TernaryFourAugmentationAffineImage
-import Mathlib.GroupTheory.Perm.Closure
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryFourAugmentationAffineImage
+public import Mathlib.GroupTheory.Perm.Closure
+
+@[expose] public section
 
 /-! Symbolic generation of the actual A4/S4 block complements. The only
 finite word certificate concerns three distinct labels among four, not
 an enumeration of the generated group or its subgroups. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.TernaryFourBlockPermutationGenerators
@@ -58,7 +63,7 @@ theorem alternating_generated :
     have hcycle : g.IsThreeCycle := hg
     obtain ⟨i,hi⟩ := Finset.card_pos.mp (by rw [hcycle.card_support]; decide)
     have hn : i ≠ g i ∧ i ≠ g (g i) ∧ g i ≠ g (g i) := by
-      simpa [List.nodup_cons,not_or,and_assoc] using
+      simpa [List.nodup_cons,not_or,and_assoc] using!
         (hcycle.nodup_iff_mem_support.mpr hi)
     obtain ⟨hij,hik,hjk⟩ := hn
     obtain ⟨w,hwg⟩ := triple_word i (g i) (g (g i)) hij hik hjk
@@ -67,7 +72,7 @@ theorem alternating_generated :
 
 theorem symmetric_generated :
     Subgroup.closure ({c,s} : Set (Equiv.Perm (Fin 4))) = ⊤ := by
-  simpa only [c,s,show finRotate 4 (2 : Fin 4) = 3 from rfl] using
+  simpa only [c,s,show finRotate 4 (2 : Fin 4) = 3 from rfl] using!
     Equiv.Perm.closure_cycle_adjacent_swap
       (isCycle_finRotate_of_le (by decide : 2 ≤ 4))
       (support_finRotate_of_le (by decide : 2 ≤ 4)) (2 : Fin 4)

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierIdentityKernelNaturalizer
-import SymmetricSubgroupAsymptotics.BinaryS16RouteSlotSkeleton
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierIdentityKernelNaturalizer
+public import SymmetricSubgroupAsymptotics.BinaryS16RouteSlotSkeleton
+
+@[expose] public section
 
 /-!
 # Naturality from exposed quotient-identity presentations
@@ -11,6 +15,7 @@ and kernel-first quotient square at the original bundled-slot types.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

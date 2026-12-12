@@ -6,6 +6,7 @@ from rank five onward. The degree-five code and three other coefficient
 capacities are selected polynomial-word calculations, not group or action
 enumerations. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.TypeACoefficientScaledClassEnvelope
 

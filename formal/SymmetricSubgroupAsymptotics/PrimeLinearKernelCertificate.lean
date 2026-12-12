@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.FieldTheory.Finiteness
+module
+
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.FieldTheory.Finiteness
+
+@[expose] public section
 
 /-! Finite decoders certify the kernel of an actual linear map. Only
 kernel vectors must be recovered; selected vectors need not be distinct
@@ -7,6 +11,7 @@ or lie in the kernel. The same interface applies to simultaneous tests
 by taking a product-valued linear map. No matrix-to-group identification
 or numerical rank is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

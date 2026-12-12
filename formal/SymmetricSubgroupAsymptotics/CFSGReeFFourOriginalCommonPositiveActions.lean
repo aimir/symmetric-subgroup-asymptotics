@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentFieldActions
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalCommonPositiveField
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentFieldActions
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalCommonPositiveField
+
+@[expose] public section
 
 /-! Both literal positive simple blocks have the same full field action
 after an original inner adjustment. Middle first-layer faithfulness is
 proved on its actual torus normalizer, not assumed for the original Ree
 automorphism. Signed recovery and the outer-order count remain separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalCommonPositiveActions

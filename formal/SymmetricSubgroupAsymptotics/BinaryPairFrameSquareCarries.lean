@@ -8,6 +8,9 @@ pair frame. The lifts are never assumed to be involutions or to form a
 complement. Their actual squares and their actual derived discrepancies
 are retained in the original kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical commutatorElement
 
@@ -37,7 +40,7 @@ theorem carryDifference_mem_commutator
   have hc : ⁅u⁻¹, v⁻¹⁆ ∈ commutator U :=
     Subgroup.commutator_mem_commutator (Subgroup.mem_top _) (Subgroup.mem_top _)
   simpa only [carryDifference, commutatorElement_def, inv_inv, mul_inv_rev, mul_assoc]
-    using hc
+    using! hc
 
 theorem carryDifference_bits
     (u v : U) (h : F.top u * F.top v = F.top v * F.top u) :

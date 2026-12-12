@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierProfileTransport
-import SymmetricSubgroupAsymptotics.BinaryExceptional16PhysicalProfile
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierProfileTransport
+public import SymmetricSubgroupAsymptotics.BinaryExceptional16PhysicalProfile
+
+@[expose] public section
 
 /-!
 # The proper 16T1086 carrier in literal profile-product coordinates
@@ -12,6 +16,7 @@ the carrier by the product of its four projections.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -41,7 +46,7 @@ def model : Subgroup (Equiv.Perm ModelPoints) :=
 
 theorem model_full : OrbitProfileFull Action 1 model := by
   apply (orbitProfileFullOn_iff Action 1 model).mp
-  simpa only [Equiv.self_trans_symm] using carrier_full.relabel chart.symm
+  simpa only [Equiv.self_trans_symm] using! carrier_full.relabel chart.symm
 
 /-- The same proper carrier as a subgroup of the literal independent action
 product.  The comap is exact because the product action is faithful. -/
@@ -107,7 +112,7 @@ def beta : flatCarrier →* Quotient :=
 theorem beta_surjective : Function.Surjective beta := by
   intro q
   obtain ⟨y,hy⟩ := BinaryNormalTransport16T1086.chart.beta_surjective q
-  exact ⟨actualFlatEquiv y,by simpa [beta] using hy⟩
+  exact ⟨actualFlatEquiv y,by simpa [beta] using! hy⟩
 
 /-- The proper displayed carrier is full on every one of its four mixture
 cells.  No assertion of independence between the cells is made. -/

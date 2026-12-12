@@ -6,6 +6,7 @@ new relation or converse. The checked xSeed and all82 checked transversal
 seeds are reused. Inverse candidate maps apply the inverse seeds in the
 opposite order, as required by the actual original permutation product. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyTwoScalarRelationWords
 open SignedPermutationWordPointEvaluation
 open SignedPermutationWordPointEvaluation.Letter

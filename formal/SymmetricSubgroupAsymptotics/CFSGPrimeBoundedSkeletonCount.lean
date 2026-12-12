@@ -8,6 +8,8 @@ original labels are encoded before their actual nilpotent subdirect sources
 are counted. Every alphabet constant depends only on the cutoff. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -63,7 +65,7 @@ theorem word_family_card_le (p C b : ℕ) [Fact p.Prime] (hp : 3 ≤ p)
   have hlog : ∀ i,Real.logb 2 (Nat.card (U i)) ≤ (C.factorial : ℝ) := fun i => letter_log_le _ _
   have htotal : (∑ i : Fin t,(Nat.card (X i) : ℝ))=(b : ℝ) := by
     have hn := q.val.1.total
-    simpa only [X,Nat.card_fin] using (show (∑ i : Fin t,((q.val.1.degrees i).val : ℝ))=b by exact_mod_cast hn)
+    simpa only [X,Nat.card_fin] using! (show (∑ i : Fin t,((q.val.1.degrees i).val : ℝ))=b by exact_mod_cast hn)
   have hlocal : (Nat.card (ActualWordMenuPartition.Family (Factors q)) : ℝ) ≤
       (t.factorial*(t+1)^((2^C.factorial)*t) : ℕ)*
         (2 : ℝ)^((b : ℝ)^2/16+(t : ℝ)*(C.factorial : ℝ)^2) := by
@@ -84,7 +86,7 @@ theorem word_family_card_le (p C b : ℕ) [Fact p.Prime] (hp : 3 ≤ p)
         omega
       have hh := CFSGOrdinaryLargePrimeSubdirectCount.subdirect_card_le p hp5 X U hU
         (C.factorial : ℝ) C.factorial hlog hcard
-      simpa only [htotal] using hh
+      simpa only [htotal] using! hh
   have htb : t ≤ b := Nat.le_of_lt_succ q.val.1.length.isLt
   have hmenu : t.factorial*(t+1)^((2^C.factorial)*t) ≤
       b.factorial*(b+1)^((2^C.factorial)*b) := by

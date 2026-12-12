@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.NormalSubgroupCentralizerProjection
 /-! Three commuting-pair rectangles give a class-number estimate for any
 actual normal subgroup whose outside centralizers admit one fixed projection. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.NormalSubgroupConjugacyClassCount
@@ -91,7 +94,7 @@ theorem index_mul_class_card_le :
   rw [card_comm_eq_card_conjClasses_mul_card,
     card_comm_eq_card_conjClasses_mul_card] at hr
   have hpart : Nat.card K + Nat.card (Outside K) = Nat.card G := by
-    simpa only [Nat.card_sum] using Nat.card_congr (Equiv.Set.sumCompl (K : Set G))
+    simpa only [Nat.card_sum] using! Nat.card_congr (Equiv.Set.sumCompl (K : Set G))
   have hwhole := K.card_mul_index
   have hpositive := Nat.card_pos (α := K)
   have hscaled := congrArg

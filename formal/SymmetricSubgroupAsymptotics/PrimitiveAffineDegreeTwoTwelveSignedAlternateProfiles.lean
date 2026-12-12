@@ -10,6 +10,7 @@ quotient-socle bounds and the existing cap-one natural modules. The
 historical profiles are retained as endpoint labels, not asserted equal. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

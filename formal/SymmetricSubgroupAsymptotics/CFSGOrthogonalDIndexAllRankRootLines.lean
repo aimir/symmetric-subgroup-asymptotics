@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPairPermutation
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSignedCoordinateRoots
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveChains
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTranspose
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPairPermutation
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSignedCoordinateRoots
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveChains
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTranspose
+
+@[expose] public section
 
 /-! Every chain and upper/lower skew root line belongs to the literal
 natural D group already for rank>=2. A signed SL permutation transports
 the actual terminal root. This supports the genuine D3 tail without
 identifying it with a named low-rank model or using a census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAllRankRootLines

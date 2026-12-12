@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.JointSourceGraphs
-import Mathlib.GroupTheory.Goursat
+module
+
+public import SymmetricSubgroupAsymptotics.JointSourceGraphs
+public import Mathlib.GroupTheory.Goursat
+
+@[expose] public section
 
 /-!
 # Exact pointed-orbit Goursat data

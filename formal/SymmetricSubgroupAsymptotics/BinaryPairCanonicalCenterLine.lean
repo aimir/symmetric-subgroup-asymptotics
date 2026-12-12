@@ -7,6 +7,8 @@ under the same canonical coordinates. Large-kernel faithfulness also
 puts the full original centre in that kernel. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
@@ -32,7 +34,7 @@ theorem original_center_axis_le_canonical_line :
   have he : (fun j => F.bits k (E.canonicalPointLabels.symm j))=
       c • (fun _ : Fin 16 => (1 : ZMod 2)) := by
     funext j
-    simpa only [Pi.smul_apply,smul_eq_mul,mul_one] using
+    simpa only [Pi.smul_apply,smul_eq_mul,mul_one] using!
       F.central_kernel_bits_constant k hk (E.canonicalPointLabels.symm j) (0 : Fin 16)
   rw [he,map_smul,canonical_constant_one_eq_line]
   exact BinaryRegularFullConstantSevenPlanes.line.space.smul_mem c ⟨_,rfl⟩

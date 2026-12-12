@@ -6,6 +6,7 @@ using the shared nested-pair theorem and existing natural-capacity-one
 proofs. Historical catalogue capacities remain visible in each entry. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

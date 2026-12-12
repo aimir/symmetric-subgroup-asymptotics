@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGConjugationActionGraph
-import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryGeneration
-import SymmetricSubgroupAsymptotics.CFSGTypeAVectorTransitivity
-import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
-import Mathlib.Algebra.Group.Equiv.TypeTags
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGConjugationActionGraph
+public import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryGeneration
+public import SymmetricSubgroupAsymptotics.CFSGTypeAVectorTransitivity
+public import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+public import Mathlib.Algebra.Group.Equiv.TypeTags
+
+@[expose] public section
 
 /-! An actual additive root-star chart with elementary row conjugators
 has one nonidentity conjugacy class, hence gives a field-power proper
@@ -10,6 +14,7 @@ index. The acting SL group is used only through its proved generation
 and nonzero-vector transitivity; no SL hom into the ambient group is
 assumed. Concrete exceptional root charts discharge the row equations. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSLRootParameterAction
 open CFSGTypeAElementaryMatrices

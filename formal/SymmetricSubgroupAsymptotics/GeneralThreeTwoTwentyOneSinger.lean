@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.GeneralThreeTwoRowGenerators
-import Mathlib.Logic.Function.Iterate
-import Mathlib.Tactic.Push
+module
+
+public import SymmetricSubgroupAsymptotics.GeneralThreeTwoRowGenerators
+public import Mathlib.Logic.Function.Iterate
+public import Mathlib.Tactic.Push
+
+@[expose] public section
 
 /-! One selected actual matrix generator of the checked order-twenty-one
 complement acts cyclically on the seven nonzero binary vectors. Its
 irreducibility follows from this literal action, not a freely supplied
 extension-field scalar structure. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 
@@ -51,7 +56,7 @@ theorem invariantAddSubgroup_eq_bot_or_top (S : AddSubgroup Vector)
   apply top_le_iff.mp
   intro y _
   by_cases hy0 : y = 0
-  · simpa only [hy0] using S.zero_mem
+  · simpa only [hy0] using! S.zero_mem
   obtain ⟨j,hj⟩ := nonzero_orbit x y hx0 hy0
   rw [← hj]
   exact hiter j.val x hx

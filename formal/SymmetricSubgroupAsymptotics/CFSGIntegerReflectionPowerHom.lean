@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixPowerHom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixPowerHom
+
+@[expose] public section
 
 /-! Integer cocharacter reflections act on finite multiplicative tuples.
 The single-coordinate formula supplies actual torus conjugation proofs;
 no root-system or group-realization assertion is encoded here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGIntegerReflectionPowerHom

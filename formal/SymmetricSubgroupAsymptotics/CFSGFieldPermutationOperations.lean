@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGAffinePlaneFieldReconstruction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGAffinePlaneFieldReconstruction
+
+@[expose] public section
 
 /-! The two field identities supplied by the original incidence
 configurations already force an actual field automorphism. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFieldPermutationOperations
@@ -20,7 +25,7 @@ private theorem map_neg_one (s : F≃F) (h1 : s 1=1)
     have hh : (-1 : F)=1 := s.injective (hm'.trans h1.symm)
     exact hm'.trans hh.symm
   · have hh := congrArg (fun z : F => z-1) hp
-    simpa only [add_sub_cancel_right,zero_sub] using hh
+    simpa only [add_sub_cancel_right,zero_sub] using! hh
 
 theorem map_add (s : F≃F) (h0 : s 0=0) (h1 : s 1=1)
     (hmul : ∀a b,s (a*b)=s a*s b) (hcomp : ∀a,s (1-a)=1-s a)

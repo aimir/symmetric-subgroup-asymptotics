@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCommutingTransport
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalAdjointStrings
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCommutingTransport
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalAdjointStrings
+
+@[expose] public section
 
 /-! Orthogonal actual simple positive root units commute at arbitrary
 parameters over every commutative coefficient ring. -/

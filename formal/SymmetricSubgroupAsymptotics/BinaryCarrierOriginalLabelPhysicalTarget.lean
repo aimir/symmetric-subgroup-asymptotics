@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierProfileTransport
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierProfileTransport
+
+@[expose] public section
 
 /-!
 # Physical carrier targets on a supplied labelled point chart
@@ -15,6 +19,7 @@ target.  Injectivity is only asserted after that chart has been fixed.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

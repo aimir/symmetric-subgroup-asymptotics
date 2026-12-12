@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedQuadraticUnit
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixGroupFirstLayer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedQuadraticUnit
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixGroupFirstLayer
+
+@[expose] public section
 
 /-! A genuine quadratic word in integer height greater than one has
 zero first layer in every characteristic. The integer grading is kept

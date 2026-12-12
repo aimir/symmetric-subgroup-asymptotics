@@ -7,6 +7,9 @@ translation displacement depending only on lower coordinates. Actual
 tower elements toggle a selected bit and fix lower bits; higher errors
 are unrestricted. No regular elementary subgroup is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -64,7 +67,7 @@ private theorem action_pair (u : U) (x : X) :
     F.frame.symm (u • x) =
       (F.top u (F.frame.symm x).1, (F.frame.symm x).2 + F.offset u (F.frame.symm x).1) := by
   have h := F.action_coordinates u (F.frame.symm x).1 (F.frame.symm x).2
-  simpa only [Prod.eta, Equiv.apply_symm_apply] using h
+  simpa only [Prod.eta, Equiv.apply_symm_apply] using! h
 
 @[simp] theorem pairPointEquiv_low_action (u : U) (x : X) (j : Fin n) :
     pairPointEquiv F T (u • x) j.castSucc =
@@ -89,7 +92,7 @@ def ofPairFrame (z : F.top.ker) (hz : ∀ i, F.bits z i = 1) :
         apply T.pointEquiv.injective
         funext j
         have h := hprefix j.castSucc (Fin.castSucc_lt_last j)
-        simpa only [pairPointEquiv_low] using h
+        simpa only [pairPointEquiv_low] using! h
       rw [pairPointEquiv_last_displacement, pairPointEquiv_last_displacement, hbase]
     · intro x y hprefix
       rw [pairPointEquiv_low_action, pairPointEquiv_low,
@@ -97,7 +100,7 @@ def ofPairFrame (z : F.top.ker) (hz : ∀ i, F.bits z i = 1) :
       apply T.displacement (F.top.rangeRestrict u) k
       intro j hj
       have h := hprefix j.castSucc hj
-      simpa only [pairPointEquiv_low] using h
+      simpa only [pairPointEquiv_low] using! h
   flip := by
     intro i
     refine Fin.lastCases ?_ (fun k => ?_) i
@@ -105,7 +108,7 @@ def ofPairFrame (z : F.top.ker) (hz : ∀ i, F.bits z i = 1) :
       intro x
       have hp : F.frame.symm ((z : U) • x) = ((F.frame.symm x).1, (F.frame.symm x).2 + 1) := by
         have h := F.kernel_action z (F.frame.symm x).1 (F.frame.symm x).2
-        simpa only [Prod.eta, Equiv.apply_symm_apply, hz] using h
+        simpa only [Prod.eta, Equiv.apply_symm_apply, hz] using! h
       constructor
       · intro j hj
         have hjn : j.val < n := hj

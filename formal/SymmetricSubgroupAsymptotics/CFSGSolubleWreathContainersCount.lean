@@ -5,6 +5,9 @@ import Mathlib.Tactic.Linarith
 /-! A fixed polynomial logarithmic budget closes the actual wreath-menu
 recurrence. Only elementary tuple counting and integer arithmetic enter. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGSolubleWreathContainers
@@ -64,7 +67,7 @@ theorem primitiveIndex_card_le_budget (n : ℕ) (hn : 1 ≤ n) :
 theorem factorPair_card_le (n : ℕ) : Nat.card (FactorPair n) ≤ n * n := by
   have h := Nat.card_le_card_of_injective
     (Subtype.val : FactorPair n → Fin n × Fin n) Subtype.val_injective
-  simpa only [Nat.card_prod, Nat.card_fin] using h
+  simpa only [Nat.card_prod, Nat.card_fin] using! h
 
 theorem stepIndex_card_le_budget (n : ℕ) (hn : 2 ≤ n)
     (below : ∀ d : Fin n, TransitiveSolubleContainerCover d.val)

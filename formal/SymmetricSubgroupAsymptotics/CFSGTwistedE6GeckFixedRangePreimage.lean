@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckActionRangeTwist
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSourceAction
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeRootGenerated
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckEnvelopeBlocks
-import SymmetricSubgroupAsymptotics.CFSGCentralTwistedRootNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckActionRangeTwist
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSourceAction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeRootGenerated
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckEnvelopeBlocks
+public import SymmetricSubgroupAsymptotics.CFSGCentralTwistedRootNormalizer
+
+@[expose] public section
 
 /-! The full preimage of the fixed ACTUAL action range has central
 twist difference, by the proved matrix-action kernel theorem. Its

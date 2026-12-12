@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalPositiveTorusAction
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalRankTwoTorus
-import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveSixWord
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalPositiveTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalRankTwoTorus
+public import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveSixWord
+
+@[expose] public section
 
 /-! Conjugation of the literal six original positive root words by the
 SAME original torus. The entire word transforms coordinatewise; the
 faithful original/native equivalence is unconditional. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveTorusAction

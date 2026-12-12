@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryPairRepresentation
-import SymmetricSubgroupAsymptotics.BinaryPairSubgroupCuts
-import SymmetricSubgroupAsymptotics.Non2LiftBound
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairRepresentation
+public import SymmetricSubgroupAsymptotics.BinaryPairSubgroupCuts
+public import SymmetricSubgroupAsymptotics.Non2LiftBound
+
+@[expose] public section
 
 /-!
 # Quotient an original kernel chart by an arbitrary original normal subgroup
@@ -17,6 +21,7 @@ original quotient by an abstract isomorphic group.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -27,7 +32,7 @@ variable (π : Q →* B) (A : Rep (ZMod p) B)
 variable (E : OriginalKernelModuleChart π A)
 variable (N : Subgroup Q) [N.Normal]
 
-private def sameKernelEquiv {G C D : Type*} [Group G] [Group C] [Group D]
+def sameKernelEquiv {G C D : Type*} [Group G] [Group C] [Group D]
     (f : G →* C) (g : G →* D) (hf : Function.Surjective f)
     (hg : Function.Surjective g) (hk : f.ker = g.ker) : C ≃* D :=
   (QuotientGroup.liftEquiv f.ker hf rfl).symm.trans

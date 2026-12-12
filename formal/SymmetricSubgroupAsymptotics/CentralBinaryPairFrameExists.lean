@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairFrameKernelTransport
 whose actual kernel contains the global pair flip. This property is not
 asserted for an arbitrary point-stabilizer-cover frame. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -33,7 +36,7 @@ theorem transitive_central_binary_pair_frame_exists
   have hCcenter : C ≤ Subgroup.center U := Subgroup.zpowers_le.mpr hzcenter
   have hCcard : Nat.card C = 2 := (Nat.card_zpowers z).trans hzorder
   letI : C.Normal := ⟨fun a ha b => by
-    simpa only [Subgroup.mem_center_iff.mp (hCcenter ha) b, mul_inv_cancel_right] using ha⟩
+    simpa only [Subgroup.mem_center_iff.mp (hCcenter ha) b, mul_inv_cancel_right] using! ha⟩
   have hz_ne : z ≠ 1 := by
     intro he
     rw [he, orderOf_one] at hzorder

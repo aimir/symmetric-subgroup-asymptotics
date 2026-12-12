@@ -5,6 +5,9 @@ import Mathlib.Algebra.Field.ZMod
 /-! The same original coordinate action kills its invariant state modulo
 the whole original intrinsic radical. No element enumeration is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩

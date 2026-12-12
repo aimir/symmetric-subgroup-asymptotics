@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreRootOperatorInvertible
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.GroupTheory.Subgroup.Center
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreRootOperatorInvertible
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.GroupTheory.Subgroup.Center
+
+@[expose] public section
 
 /-! Canonical actual root witnesses generate the original Model internally.
 Every nontrivial onto quotient therefore has a nontrivial actual root image. -/

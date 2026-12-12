@@ -9,6 +9,9 @@ of size at least three with at least two points outside it. The class
 restriction is both a symmetric Sylow and normal in its full symmetric
 group, contradicting the checked symmetric self-normalizer theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical Pointwise
 
@@ -40,7 +43,7 @@ theorem impossible {X : Type*} [Fintype X] [DecidableEq X]
     intro a
     rw [splitEmbedding_fst_eq_ofSubtype]
     exact class_symmetric_range_le N x ⟨a, rfl⟩
-  have hcsize : 3 ≤ Nat.card C := by simpa only [Nat.card_coe_set_eq] using hsize
+  have hcsize : 3 ≤ Nat.card C := by simpa only [Nat.card_coe_set_eq] using! hsize
   haveI : Nontrivial C := Finite.one_lt_card_iff_nontrivial.mp (by omega)
   obtain ⟨a, b, hab⟩ := exists_pair_ne C
   let t := splitEmbedding C (Equiv.swap a b, (1 : Perm (Cᶜ : Set X)))

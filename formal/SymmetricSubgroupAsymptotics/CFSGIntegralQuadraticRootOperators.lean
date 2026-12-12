@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegralSquareZeroOperators
-import Mathlib.Tactic.Abel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegralSquareZeroOperators
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! Integral coefficients of conjugation by a quadratic root exponential.
 The fourth coefficient is retained on arbitrary matrices. Its vanishing

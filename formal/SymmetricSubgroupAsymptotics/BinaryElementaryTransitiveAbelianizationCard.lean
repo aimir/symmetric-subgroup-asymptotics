@@ -4,6 +4,9 @@ import Mathlib.GroupTheory.Abelianization.Defs
 /-! An actual faithful transitive exponent-two action is regular, and
 its full abelianization has the same order as the original point set. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

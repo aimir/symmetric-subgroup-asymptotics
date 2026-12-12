@@ -109,7 +109,7 @@ private theorem sumValue_point
   have hsigma (v : V) :
       sigma D.swap (sigma (Subgroup.inclusion hHL h') v) =
         sigma (Subgroup.inclusion hHL h) (sigma D.swap v) := by
-    simpa only [map_mul, Module.End.mul_apply] using
+    simpa only [map_mul, Module.End.mul_apply] using!
       congrArg (fun l : L => sigma l v) hmul
   change f.1 ((h : G) * g) +
       sigma D.swap (f.1 ((D.swap : G)⁻¹ * ((h : G) * g))) = _

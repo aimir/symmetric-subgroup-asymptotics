@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairAffineChart
 group. Derived words are flattened by a proved identity, so commutator
 membership never depends on a producer's exponent-sum flag. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical commutatorElement
 

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticTransvectionForm
-import SymmetricSubgroupAsymptotics.CFSGSymplecticFormPreservation
-import Mathlib.Tactic.Abel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticTransvectionForm
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticFormPreservation
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! The checked matrix-form preservation is exactly preservation of
 the natural alternating pairing used to label symplectic root groups. -/

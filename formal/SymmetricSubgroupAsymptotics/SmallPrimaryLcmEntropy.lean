@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimeToSmallComplementEntropy
-import Mathlib.Tactic.IntervalCases
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeToSmallComplementEntropy
+public import Mathlib.Tactic.IntervalCases
+
+@[expose] public section
 
 /-! Exact bounded lcm entropy, independent of any group or action
 catalogue. The finite reduction concerns only the sixty-four integers
 0,...,63. Actual primary-power bounds imply divisibility into this same
 literal lcm, rather than assuming a logarithmic fit. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SmallPrimaryLcmEntropy
 

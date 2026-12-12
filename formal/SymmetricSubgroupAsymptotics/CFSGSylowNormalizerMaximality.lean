@@ -1,4 +1,8 @@
-import Mathlib.GroupTheory.Nilpotent
+module
+
+public import Mathlib.GroupTheory.Nilpotent
+
+@[expose] public section
 
 /-! A finite p-subgroup is Sylow if its normalizer contains no larger
 p-subgroup. This uses the normalizer condition inside the actual original
@@ -40,7 +44,8 @@ def sylowOfNormalizer {G : Type*} [Group G] [Finite G]
     (hN : ∀ P : Subgroup G,IsPGroup p P →
       P≤Subgroup.normalizer (U : Set G) → P≤U) : Sylow p G where
   toSubgroup := U
-  isPGroup' := hU
-  is_maximal' := fun {Q} hQ hUQ => maximal_of_normalizer_pGroups U hN Q hQ hUQ
+  maximal_isPGroup.left := hU
+  maximal_isPGroup.right := fun ⦃Q⦄ hQ hUQ =>
+    le_of_eq (maximal_of_normalizer_pGroups U hN Q hQ hUQ)
 
 end SymmetricSubgroupAsymptotics.CFSGSylowNormalizerMaximality

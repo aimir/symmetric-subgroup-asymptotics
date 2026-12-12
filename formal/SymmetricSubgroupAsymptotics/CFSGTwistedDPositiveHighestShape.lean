@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPositiveDirectionClosure
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveChains
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPositiveDirectionClosure
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveChains
+
+@[expose] public section
 
 /-! An actual D-unipotent matrix commuting with the positive simple
 directions already has the unique highest-root shape. This weakens the
 input of the checked ambient centre calculation, through sparse matrix
 direction propagation, without assuming positive-group generation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

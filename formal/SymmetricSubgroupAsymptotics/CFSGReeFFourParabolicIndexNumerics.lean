@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourWeightedBruhatNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourWeightedBruhatNumerics
+
+@[expose] public section
 
 /-! Arithmetic for the actual middle-parabolic index. Group and cell
 cardinalities are separate structural inputs to the cancellation lemma;
 neither is silently supplied by the numerical budget. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourParabolicIndexNumerics
 
 def indexUpper (q : ℕ) : ℕ := (1+q)*(1+q^3)*(1+q^6)
@@ -33,7 +38,7 @@ theorem indexUpper_square_lt (q : ℕ) (hq : 4≤q) :
     omega
   have hprod := Nat.mul_le_mul (Nat.mul_le_mul (hp 1) (hp 3)) (hp 6)
   have hb : indexUpper q ≤ 8*q^10 := by
-    simpa only [pow_one,indexUpper] using hprod.trans_eq (by ring)
+    simpa only [pow_one,indexUpper] using! hprod.trans_eq (by ring)
   have hsmall : 64<q^4 :=
     (by decide : 64<(4 : ℕ)^4).trans_le (Nat.pow_le_pow_left hq 4)
   calc

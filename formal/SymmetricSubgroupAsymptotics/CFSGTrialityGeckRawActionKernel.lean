@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSourceWordAction
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateImageCentralKernel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSourceWordAction
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateImageCentralKernel
+
+@[expose] public section
 
 /-! Typed raw-action boundaries for the checked D4 coordinate kernel
 theorem. These avoid repeatedly unfolding the source-Cartan realization
 inside later transported-image proofs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

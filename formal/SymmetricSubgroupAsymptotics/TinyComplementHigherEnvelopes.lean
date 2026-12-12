@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.TinyComplementHigherPolynomialBudgets
+module
+
+public import SymmetricSubgroupAsymptotics.TinyComplementHigherPolynomialBudgets
+
+@[expose] public section
 
 /-! Uniform scalar envelopes for the binary tiny-complement family and
 the two genuine dominant-ternary degree shapes. The binary rounding
 term retains the actual top degree three times its binary primary;
 the ternary estimates retain the literal three/six-point top ceilings. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TinyComplementHigherEnvelopes
 open TinyComplementHigherPolynomialBudgets
@@ -18,7 +23,7 @@ theorem binary_envelope_le (d : ℕ) (hd : 4 ≤ d) (M m C u L : ℝ)
   have hdR : (4 : ℝ) ≤ d := by exact_mod_cast hd
   have hM0 : 0 < M := by linarith only [hM]
   have hfirst : m*u ≤ m/3 := by
-    simpa only [div_eq_mul_inv,one_mul] using mul_le_mul_of_nonneg_left hu hm0
+    simpa only [div_eq_mul_inv,one_mul] using! mul_le_mul_of_nonneg_left hu hm0
   have hrest0 : 0 ≤ C-m+1/3 := by linarith only [hmC]
   have hrest := div_le_div_of_nonneg_left hrest0 (by norm_num : (0 : ℝ) < 4) hM
   have hslope := mul_le_mul_of_nonneg_right hmA (by norm_num : (0 : ℝ) ≤ 1/12)

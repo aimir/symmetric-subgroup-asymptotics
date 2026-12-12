@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreSquareZeroMatrixData
-import SymmetricSubgroupAsymptotics.CFSGQuadraticRootDividedPowers
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreSquareZeroMatrixData
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticRootDividedPowers
+
+@[expose] public section
 
 /-! Integral descent for actual rational Serre matrix realizations with
 quadratic root exponentials. The fields below are concrete polynomial
@@ -7,6 +11,7 @@ identities, not an assumed divided-power intertwiner or image theorem. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrix
 open CFSG.Models.Chevalley
 variable {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ)

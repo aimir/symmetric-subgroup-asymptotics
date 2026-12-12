@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.FiniteDoubleCosetAdjunctionCoverage
 Every forest edge is checked in the actual permutation group, with its
 residue in an already certified original128-element Cayley row. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.S8Sylow128DoubleCosets

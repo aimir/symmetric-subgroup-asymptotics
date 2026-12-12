@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierOriginalActions
-import SymmetricSubgroupAsymptotics.BinaryCarrierMixedOrder
-import SymmetricSubgroupAsymptotics.BinaryCriticalCyclicFourHall
-import Mathlib.Algebra.Group.Equiv.TypeTags
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierOriginalActions
+public import SymmetricSubgroupAsymptotics.BinaryCarrierMixedOrder
+public import SymmetricSubgroupAsymptotics.BinaryCriticalCyclicFourHall
+public import Mathlib.Algebra.Group.Equiv.TypeTags
+
+@[expose] public section
 
 /-! The original regular cyclic-four color is added to all twelve carrier
 colors. Master inverse images preserve every original occurrence. A literal
@@ -10,6 +14,7 @@ normalizers and factorials remain those of the original target actions.
 The exact source order exponent is bounded by6T+#P, hence by7T.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.FiniteHighMultiplicityBudget
 /-! The exact cardinal mass of the canonical homogeneous rows pays for
 all high rows simultaneously. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.FiniteIsotypicRowData
@@ -52,6 +55,6 @@ theorem highIndex_card_le_sqrt (a : ℕ)
   have h := MarkedC4.AbelianSectionSize.highMultiplicity_card_le_sqrt
     (fun i => Nat.card (D.simplePart i)) D.multiplicity a D.simple_card_two_le
     (by rw [← D.omega_card_eq_sum]; exact ha)
-  simpa only [highIndex,Nat.card_eq_fintype_card,Fintype.card_subtype] using h
+  simpa only [highIndex,Nat.card_eq_fintype_card,Fintype.card_subtype] using! h
 
 end SymmetricSubgroupAsymptotics.FiniteIsotypicRowData

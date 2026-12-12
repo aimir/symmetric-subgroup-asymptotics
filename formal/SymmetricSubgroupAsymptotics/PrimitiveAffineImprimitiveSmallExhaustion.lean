@@ -13,6 +13,7 @@ cells and returns exactly the finite exceptional list from the manuscript.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -35,7 +36,7 @@ noncomputable def ExactPrimaryDivisor.ofPrimeDvd
   pow_dvd := by
     exact (hq.pow_dvd_iff_le_factorization hs).mpr le_rfl
   pow_succ_not_dvd := by
-    simpa only [Nat.succ_eq_add_one] using
+    simpa only [Nat.succ_eq_add_one] using!
       Nat.pow_succ_factorization_not_dvd hs hq
 
 /-- If no prime at least eleven divides `s`, neither five nor seven divides
@@ -149,7 +150,7 @@ noncomputable def degreeFiveExhaustion
   · let E := ExactPrimaryDivisor.ofPrimeDvd (blocks_ne_zero block)
       (by norm_num : Nat.Prime 3) (dvd_trans (by norm_num : 3 ∣ 9) h9)
     have he : 2 ≤ E.e := by
-      simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using
+      simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using!
         (valuation_ge_of_pow_dvd block (by norm_num : Nat.Prime 3)
           (by norm_num at h9 ⊢; exact h9))
     exact .inl (of_degreeFive_primeThree hTraceyHalf hTraceyLog hTraceyRefined
@@ -158,7 +159,7 @@ noncomputable def degreeFiveExhaustion
   · let E := ExactPrimaryDivisor.ofPrimeDvd (blocks_ne_zero block)
       Nat.prime_two (dvd_trans (by norm_num : 2 ∣ 2 ^ 5) h32)
     have he : 5 ≤ E.e := by
-      simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using
+      simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using!
         (valuation_ge_of_pow_dvd block Nat.prime_two h32)
     exact .inl (of_degreeFive_primeTwo hTraceyHalf hTraceyLog hTraceyRefined
       hTraceyPerm block P hr E.e he E.pow_dvd E.pow_succ_not_dvd)
@@ -176,7 +177,7 @@ noncomputable def degreeFiveExhaustion
       hTraceyPerm block P hr q E.e hqdata.1 hqdata.2.2 E.one_le E.pow_dvd
         E.pow_succ_not_dvd)
   have hdvd : blocks block ∣ 48 := by
-    simpa using dvd_binary_ternary_complement (blocks_ne_zero block)
+    simpa using! dvd_binary_ternary_complement (blocks_ne_zero block)
       (by norm_num) hlarge h5 h7 h9 h32
   have hs2 : 2 ≤ blocks block := block.degrees_ge_two.2
   have hs48 : blocks block ≤ 48 := Nat.le_of_dvd (by norm_num) hdvd
@@ -210,7 +211,7 @@ noncomputable def degreeEightExhaustion
   · let E := ExactPrimaryDivisor.ofPrimeDvd (blocks_ne_zero block)
       (by norm_num : Nat.Prime 3) (dvd_trans (by norm_num : 3 ∣ 9) h9)
     have he : 2 ≤ E.e := by
-      simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using
+      simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using!
         (valuation_ge_of_pow_dvd block (by norm_num : Nat.Prime 3)
           (by norm_num at h9 ⊢; exact h9))
     exact .inl (of_degreeEight_primeThree hTraceyHalf hTraceyLog hTraceyRefined
@@ -219,7 +220,7 @@ noncomputable def degreeEightExhaustion
   · let E := ExactPrimaryDivisor.ofPrimeDvd (blocks_ne_zero block)
       Nat.prime_two (dvd_trans (by norm_num : 2 ∣ 2 ^ 3) h8)
     have he : 3 ≤ E.e := by
-      simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using
+      simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using!
         (valuation_ge_of_pow_dvd block Nat.prime_two h8)
     exact .inl (of_degreeEight_primeTwo hTraceyHalf hTraceyLog hTraceyRefined
       hTraceyPerm block P D hr E.e he E.pow_dvd E.pow_succ_not_dvd)
@@ -232,7 +233,7 @@ noncomputable def degreeEightExhaustion
       hTraceyPerm block P hr q E.e hqdata.1 hqdata.2.2 E.one_le E.pow_dvd
         E.pow_succ_not_dvd)
   have hdvd : blocks block ∣ 12 := by
-    simpa using dvd_binary_ternary_complement (blocks_ne_zero block)
+    simpa using! dvd_binary_ternary_complement (blocks_ne_zero block)
       (by norm_num) hlarge h5 h7 h9 h8
   have hs2 : 2 ≤ blocks block := block.degrees_ge_two.2
   have hs12 : blocks block ≤ 12 := Nat.le_of_dvd (by norm_num) hdvd
@@ -265,7 +266,7 @@ noncomputable def degreeNineExhaustion
   · let E := ExactPrimaryDivisor.ofPrimeDvd (blocks_ne_zero block)
       (by norm_num : Nat.Prime 3) (dvd_trans (by norm_num : 3 ∣ 9) h9)
     have he : 2 ≤ E.e := by
-      simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using
+      simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using!
         (valuation_ge_of_pow_dvd block (by norm_num : Nat.Prime 3)
           (by norm_num at h9 ⊢; exact h9))
     exact .inl (of_degreeNine_primeThree hTraceyHalf hTraceyLog hTraceyRefined
@@ -274,7 +275,7 @@ noncomputable def degreeNineExhaustion
   · let E := ExactPrimaryDivisor.ofPrimeDvd (blocks_ne_zero block)
       Nat.prime_two (dvd_trans (by norm_num : 2 ∣ 2 ^ 4) h16)
     have he : 4 ≤ E.e := by
-      simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using
+      simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using!
         (valuation_ge_of_pow_dvd block Nat.prime_two h16)
     exact .inl (of_degreeNine_primeTwo hTraceyHalf hTraceyLog hTraceyRefined
       hTraceyPerm block P hr E.e he E.pow_dvd E.pow_succ_not_dvd)
@@ -287,7 +288,7 @@ noncomputable def degreeNineExhaustion
       hTraceyPerm block P hr q E.e hqdata.1 hqdata.2.2 E.one_le E.pow_dvd
         E.pow_succ_not_dvd)
   have hdvd : blocks block ∣ 24 := by
-    simpa using dvd_binary_ternary_complement (blocks_ne_zero block)
+    simpa using! dvd_binary_ternary_complement (blocks_ne_zero block)
       (by norm_num) hlarge h5 h7 h9 h16
   have hs2 : 2 ≤ blocks block := block.degrees_ge_two.2
   have hs24 : blocks block ≤ 24 := Nat.le_of_dvd (by norm_num) hdvd
@@ -320,7 +321,7 @@ noncomputable def degreeSixteenExhaustion
   · let E := ExactPrimaryDivisor.ofPrimeDvd (blocks_ne_zero block)
       (by norm_num : Nat.Prime 3) (dvd_trans (by norm_num : 3 ∣ 9) h9)
     have he : 2 ≤ E.e := by
-      simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using
+      simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using!
         (valuation_ge_of_pow_dvd block (by norm_num : Nat.Prime 3)
           (by norm_num at h9 ⊢; exact h9))
     exact .inl (of_degreeSixteen_primeThree hTraceyHalf hTraceyLog hTraceyRefined
@@ -329,7 +330,7 @@ noncomputable def degreeSixteenExhaustion
   · let E := ExactPrimaryDivisor.ofPrimeDvd (blocks_ne_zero block)
       Nat.prime_two (dvd_trans (by norm_num : 2 ∣ 2 ^ 5) h32)
     have he : 5 ≤ E.e := by
-      simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using
+      simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using!
         (valuation_ge_of_pow_dvd block Nat.prime_two h32)
     exact .inl (of_degreeSixteen_primeTwo hTraceyHalf hTraceyLog hTraceyRefined
       hTraceyPerm block P D hr E.e he E.pow_dvd E.pow_succ_not_dvd)
@@ -342,7 +343,7 @@ noncomputable def degreeSixteenExhaustion
       hTraceyPerm block P hr q E.e hqdata.1 hqdata.2.2 E.one_le E.pow_dvd
         E.pow_succ_not_dvd)
   have hdvd : blocks block ∣ 48 := by
-    simpa using dvd_binary_ternary_complement (blocks_ne_zero block)
+    simpa using! dvd_binary_ternary_complement (blocks_ne_zero block)
       (by norm_num) hlarge h5 h7 h9 h32
   have hs2 : 2 ≤ blocks block := block.degrees_ge_two.2
   have hs48 : blocks block ≤ 48 := Nat.le_of_dvd (by norm_num) hdvd

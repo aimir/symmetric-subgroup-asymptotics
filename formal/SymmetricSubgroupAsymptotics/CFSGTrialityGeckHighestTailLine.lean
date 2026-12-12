@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckWordRootIndex
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionHeightMembership
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckWordRootIndex
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionHeightMembership
+
+@[expose] public section
 
 /-! The fifth actual D4 height tail is contained in the literal highest
 long root line. This uses the proved twelve-positive-root indexing,

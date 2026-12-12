@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimeRelativeRadical
-import SymmetricSubgroupAsymptotics.PrimeRelativeHeadChainCapacity
-import SymmetricSubgroupAsymptotics.PrimeSubdirectJointCapacity
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeRelativeRadical
+public import SymmetricSubgroupAsymptotics.PrimeRelativeHeadChainCapacity
+public import SymmetricSubgroupAsymptotics.PrimeSubdirectJointCapacity
+
+@[expose] public section
 
 /-! The actual evaluation-kernel axis consumes the part of the relative
 head not already used by extendible characters. Its relative radical is
 retained with full ambient conjugation, including nonabelian pair cores. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -53,17 +58,23 @@ theorem subdirectRetainedPrimeMap_vanishes_evaluationAxis :
   change primeAbelianizationMap p K (Additive.ofMul (⟨((l : A),1),ha⟩ : K))=0 at hm
   exact LinearMap.congr_fun hm χ
 
+set_option backward.isDefEq.respectTransparency true in
 /-- The retained dimension and complete axis order share one exact budget. -/
 theorem subdirectEvaluationAxis_card_bound :
     letI := Subgroup.normal_goursatFst hA
     p ^ Module.finrank (ZMod p) (subdirectRetainedCharacters p K hA) *
       Nat.card (subdirectEvaluationAxis p K) ≤ Nat.card K.goursatFst := by
   letI := Subgroup.normal_goursatFst hA
-  exact retainedCharacters_subgroup_card_bound p (subdirectRetainedPrimeMap p K hA)
+  letI : AddCommGroup (primeRelativeCharacters p K.goursatFst) := Submodule.addCommGroup _
+  letI : AddCommGroup (subdirectRetainedCharacters p K hA) := Submodule.addCommGroup _
+  have hb := retainedCharacters_subgroup_card_bound p (G := K.goursatFst)
+    (V := subdirectRetainedCharacters p K hA) (L := subdirectEvaluationAxis p K)
+    (subdirectRetainedPrimeMap p K hA)
     (subdirectRetainedPrimeMap_injective p K hA)
     (Subgroup.inclusion (subdirectEvaluationAxis_le p K))
     (Subgroup.inclusion_injective _)
     (subdirectRetainedPrimeMap_vanishes_evaluationAxis p K hA)
+  with_reducible exact hb
 
 /-- After the actual relative radical is removed, the retained dimension
 and remaining quotient rank fit inside the original relative head. -/

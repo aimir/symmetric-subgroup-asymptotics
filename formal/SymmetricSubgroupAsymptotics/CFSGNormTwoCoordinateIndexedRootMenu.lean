@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateFiniteRootMenu
 vectors. Each reflected row has an explicit retained target index;
 coverage still follows from the actual root-word orbit theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateIndexedRootMenu
@@ -55,6 +56,6 @@ theorem positive_roots_card_le :
     exact (Classical.choose_spec (root_has_index A hd hs hp ho row negative step hneg hstep x.val)).symm.trans
       ((congrArg row hi).trans (Classical.choose_spec
         (root_has_index A hd hs hp ho row negative step hneg hstep y.val)))
-  simpa only [Nat.card_eq_fintype_card,Fintype.card_subtype] using Nat.card_le_card_of_injective encode he
+  simpa only [Nat.card_eq_fintype_card,Fintype.card_subtype] using! Nat.card_le_card_of_injective encode he
 
 end SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateIndexedRootMenu

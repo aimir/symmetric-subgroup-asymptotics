@@ -10,6 +10,7 @@ The literal Mathieu22 order-four element is therefore incompatible with
 that factor. No point-degree, known model order, or model recognition
 assumption is used; the SAME internal factor embeds into the original G. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleElementarySylowOrderFourExclusion
 open PrimitiveSocleRawStructure

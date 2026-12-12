@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarPlaneCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStandardCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMaximalSubspaceNormalization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarPlaneCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStandardCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMaximalSubspaceNormalization
+
+@[expose] public section
 
 /-! In the two remaining polar-rank-two dimensions, the literal star
 plane is the literal standard maximal singular space. Thus the checked
 original-group normalization words normalize every maximal space to
 the SAME plane used by coefficient reconstruction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

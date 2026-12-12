@@ -7,6 +7,7 @@ no six-cycle, top group identification, or normal-lattice certificate is
 required. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.NestedPairOriginalNaturalSocles

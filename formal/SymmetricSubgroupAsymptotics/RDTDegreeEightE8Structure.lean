@@ -6,6 +6,9 @@ The scalar and fixed-commutator checks use literal coordinates, without
 action tables or normal-subgroup enumeration. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical commutatorElement
 

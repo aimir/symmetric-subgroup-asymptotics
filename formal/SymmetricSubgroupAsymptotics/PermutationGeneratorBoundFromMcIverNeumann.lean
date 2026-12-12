@@ -7,6 +7,9 @@ McIver--Neumann input already used by the final assembly. The sole
 three-point exception is handled internally by the actual group order.
 No additional published generator statement is imported. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -22,7 +25,7 @@ theorem permutationSubgroupGeneratorBound_of_mcIverNeumann
     have hcard : Nat.card J ≤ 6 := by
       have h := Nat.card_le_card_of_injective
         (Subtype.val : J → Equiv.Perm (Fin 3)) Subtype.val_injective
-      simpa only [Nat.card_perm, Nat.card_fin] using h
+      simpa only [Nat.card_perm, Nat.card_fin] using! h
     have hsmall : S.card ≤ 2 := by
       by_contra hn
       have hthree : 3 ≤ S.card := by omega

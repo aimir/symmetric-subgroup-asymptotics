@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualNormalGeneratorDensity
 every actual normal subgroup has normal rank at most the degree exponent.
 This is the elementary-top branch of the binary excess induction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ElementaryBinaryTransitiveNormalRank
 

@@ -5,6 +5,7 @@ import Mathlib.Tactic.FinCases
 /-! One actual fixed affine row point binding, certified by ordinary words.
 No finite-row completeness, primitive-action or numerical match is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.BinaryThreeAffineRow4Top18Binding

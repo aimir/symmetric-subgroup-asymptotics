@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleGradedKernel
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixStrictPGroup
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleDerivedFiveSurvival
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleGradedKernel
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixStrictPGroup
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleDerivedFiveSurvival
+
+@[expose] public section
 
 /-! The literal derived middle parabolic has a genuine normal 2-kernel.
 The actual order-five word conjugates it nontrivially. No independent
 radical model, irreducibility, known Tits order, or index bound is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleGradedDerivedAction

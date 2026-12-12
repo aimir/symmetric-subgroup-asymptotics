@@ -1,10 +1,16 @@
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.Order.Ring.Int
+
+@[expose] public section
 
 /-! A finite nonnegative coordinate combination has nonpositive image
 when every column occurring in its support has nonpositive image. This
 is an integer-linear statement, before any reduction to a field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators

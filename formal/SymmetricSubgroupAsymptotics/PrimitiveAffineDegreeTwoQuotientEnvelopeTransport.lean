@@ -13,6 +13,7 @@ coefficient.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -45,6 +46,8 @@ theorem completeQuotientWeight_congr
     (J : Subgroup (Equiv.Perm (Fin b))) :
     completeQuotientWeight (R := Q) J =
       completeQuotientWeight (R := Q') J := by
+  letI : Fintype (Subgroup Q) := Fintype.ofFinite (Subgroup Q)
+  letI : Fintype (Subgroup Q') := Fintype.ofFinite (Subgroup Q')
   have hnat : completeQuotientCount (R := Q) J =
       completeQuotientCount (R := Q') J := by
     unfold completeQuotientCount

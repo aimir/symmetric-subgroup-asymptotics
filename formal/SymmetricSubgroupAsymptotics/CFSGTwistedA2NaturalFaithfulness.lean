@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2FieldBasis
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalImageKernel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2FieldBasis
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalImageKernel
+
+@[expose] public section
 
 /-! Exact rank-two source correspondence. The natural action is faithful
 because the ORIGINAL integral tensor space has the explicit eight-vector

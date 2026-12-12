@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGSLProjectivePointRootStar
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationSLChain
-import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSLProjectivePointRootStar
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationSLChain
+public import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+
+@[expose] public section
 
 /-! The actual B SL chain consumes the reusable projective point-root
 star. Its existing literal double embedding is faithful by its first
 matrix block, giving q^(rank-1) proper index for its actual central
 quotient. No odd/even original-model recognition is asserted here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexStar
@@ -50,6 +55,6 @@ theorem projective_field_power_le_proper_index [Finite K] (s : ℕ)
     exact Nat.one_lt_pow (by omega) (Finite.one_lt_card (α:=K)))
   have hh := CFSGConjugateSubgroupDegree.card_le_index_of_nonidentity_conjugate U
     (CFSGSLProjectivePointRootStar.star_nonidentity_conjugate K s f) H hH
-  simpa only [hcard] using hh
+  simpa only [hcard] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexStar

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.C3EpimorphismCharacters
-import SymmetricSubgroupAsymptotics.C1RetainedAnnihilator
+module
+
+public import SymmetricSubgroupAsymptotics.C3EpimorphismCharacters
+public import SymmetricSubgroupAsymptotics.C1RetainedAnnihilator
+
+@[expose] public section
 
 /-!
 # Exhaustive character partition of the trivial-axis regular C3 branch
@@ -12,6 +16,7 @@ part of the retained nonsplit annihilator.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

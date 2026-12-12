@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryExceptionalBlocks
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryExceptionalBlocks
+
+@[expose] public section
 
 /-!
 # The proper degree-sixteen carrier correlation
@@ -9,19 +13,20 @@ Thus the reversible chart retains a proper subdirect core.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryChart16T1086
 
-private def independentRotationPermutationLiteral0 : Equiv.Perm (Fin 16) where
+def independentRotationPermutationLiteral0 : Equiv.Perm (Fin 16) where
   toFun x := (#[3,0,1,2,4,5,6,7,8,9,10,11,12,13,14,15] : Array (Fin 16))[x.val]!
   invFun x := (#[1,2,3,0,4,5,6,7,8,9,10,11,12,13,14,15] : Array (Fin 16))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-private def independentRotationPermutation (i : Fin 1) : Equiv.Perm (Fin 16) :=
+def independentRotationPermutation (i : Fin 1) : Equiv.Perm (Fin 16) :=
   independentRotationPermutationLiteral0
 
 def independentRotation : Equiv.Perm (Fin 16) :=

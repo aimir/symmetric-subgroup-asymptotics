@@ -8,6 +8,8 @@ the genuine scalar-image field has degree two, three or six, and its
 automorphism kernel is linear over that field on the original carrier. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra IsMulCommutative
 

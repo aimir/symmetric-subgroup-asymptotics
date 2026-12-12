@@ -4,6 +4,9 @@ import Mathlib.GroupTheory.GroupAction.Quotient
 /-! A faithful order-seven action on eight actual points has at most two
 orbits. This is an orbit-stabilizer argument, not a permutation census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped BigOperators Classical
 namespace SymmetricSubgroupAsymptotics
@@ -25,9 +28,9 @@ theorem primeSeven_eight_orbit_count
     have hm := MulAction.card_orbit_mul_card_stabilizer_eq_card_group C x
     have hd : Fintype.card (MulAction.orbit C x) ∣ 7 := by
       refine ⟨Fintype.card (MulAction.stabilizer C x), ?_⟩
-      simpa only [Nat.card_eq_fintype_card] using
-        (show Fintype.card C = 7 by simpa only [Nat.card_eq_fintype_card] using hC).symm.trans hm.symm
-    simpa only [Nat.card_eq_fintype_card] using (Nat.dvd_prime (by decide : Nat.Prime 7)).mp hd
+      simpa only [Nat.card_eq_fintype_card] using!
+        (show Fintype.card C = 7 by simpa only [Nat.card_eq_fintype_card] using! hC).symm.trans hm.symm
+    simpa only [Nat.card_eq_fintype_card] using! (Nat.dvd_prime (by decide : Nat.Prime 7)).mp hd
   have hlarge : ∃ q : MulAction.orbitRel.Quotient C X,
       Nat.card (MulAction.orbit C q.out) = 7 := by
     by_contra hh
@@ -43,7 +46,7 @@ theorem primeSeven_eight_orbit_count
       obtain ⟨a, ha⟩ := hx
       have hf := (MulAction.mem_fixedPoints_iff_card_orbit_eq_one).mpr
         (show Fintype.card (MulAction.orbit C q.out) = 1 by
-          simpa only [Nat.card_eq_fintype_card] using hone q)
+          simpa only [Nat.card_eq_fintype_card] using! hone q)
       change a • q.out = x at ha
       change ∀ c : C, c • q.out = q.out at hf
       rw [← ha, hf a, hf g]
@@ -65,11 +68,11 @@ theorem primeSeven_eight_orbit_count
   have hsplit := Finset.sum_erase_add Finset.univ
     (fun o : MulAction.orbitRel.Quotient C X => Nat.card (MulAction.orbit C o.out))
     (Finset.mem_univ q)
-  dsimp only at hsplit
+  try dsimp only at hsplit
   rw [hq, hsum] at hsplit
   have he := Finset.card_erase_of_mem (Finset.mem_univ q)
   simp only [Finset.card_univ] at he
-  simpa only [Finset.card_univ, Nat.card_eq_fintype_card] using
+  simpa only [Finset.card_univ, Nat.card_eq_fintype_card] using!
     (show Fintype.card (MulAction.orbitRel.Quotient C X) ≤ 2 by omega)
 
 end SymmetricSubgroupAsymptotics

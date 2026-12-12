@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorus
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSignedTorusConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorus
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSignedTorusConjugation
+
+@[expose] public section
 
 /-! The SAME literal six-node product torus acts on both signs, with
 inverse Cartan scalar on the negative canonical simple root. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -48,7 +53,7 @@ theorem rawProductTorus_negative_action (K : Type) [Field K] (x : Fin 6→Kˣ) (
       exact hsigned) x j a
   have hpow : powerHom (G := Kˣ) (-CartanMatrix.E₆) x j=(powerHom (G := Kˣ) CartanMatrix.E₆ x j)⁻¹ := by
     simp only [powerHom_apply,Matrix.neg_apply,zpow_neg,Finset.prod_inv_distrib]
-  simpa only [hpow,Units.val_inv_eq_inv_val] using he
+  simpa only [hpow,Units.val_inv_eq_inv_val] using! he
 
 theorem rawProductTorus_signed_action (K : Type) [Field K] (x : Fin 6→Kˣ)
     (neg : Bool) (j : Fin 6) (a : K) :

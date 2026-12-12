@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryRegularKleinWreathCoordinates
 Klein translations admits two colors separating every equality class.
 Only four-point geometry is checked; no subgroup/action census is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -32,7 +35,7 @@ theorem exists_two_color {A : Type} (f : R → A)
     have hs := hinvariant i⁻¹ i (h*i) he
     have hs' : f 1=f h := by
       simpa only [inv_mul_cancel,mul_left_comm,mul_assoc,mul_inv_cancel,
-        mul_one,one_mul] using hs
+        mul_one,one_mul] using! hs
     exact hh hs'.symm
   refine ⟨pairColor h,?_⟩
   intro i j hij hc

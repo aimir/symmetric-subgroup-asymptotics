@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.RDTDegreeEightE8Structure
 Heisenberg action, through its already checked point relabelling. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.RDTDegreeEightE8Action

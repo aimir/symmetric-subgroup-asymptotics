@@ -7,6 +7,7 @@ summands. Associated generators give actual quotient equivalences.
 This is existence of a code; no uniqueness or class-count bound is
 assumed. Zero exponents are retained at this stage. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical DirectSum

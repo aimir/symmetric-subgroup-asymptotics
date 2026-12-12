@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterInversionCoverage
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleParameterHoms
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterFixedRoot
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterInversionCoverage
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleParameterHoms
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterFixedRoot
+
+@[expose] public section
 
 /-! The full actual fixed outer inversion block is the constructed
 additive outer root group, and has exactly q elements. Ordinary source
 coverage, the literal exceptional automorphism, and parameter injectivity
 are all retained; no lifting of fixed points is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -29,7 +34,7 @@ theorem sourceOuterWord_twist (m : ℕ) (a b : Field m) :
       sourceOuterWord (Field m) (beta m b) (alpha m a) := by
   have hc : Commute (modelRoot CartanMatrix.F₄ (Field m) false 0 (beta m b))
       (modelRoot CartanMatrix.F₄ (Field m) false 3 (alpha m a)) := by
-    simpa only [sourceOuterWord,source_root_zero,mul_one,one_mul] using
+    simpa only [sourceOuterWord,source_root_zero,mul_one,one_mul] using!
       source_outer_words_commute (Field m) (beta m b) 0 0 (alpha m a)
   simp only [sourceOuterWord,map_mul,reeAutomorphism_root]
   change modelRoot CartanMatrix.F₄ (Field m) false 3 (alpha m a)*
@@ -76,7 +81,7 @@ theorem fixedOuterInversion_eq_range (m : ℕ) :
       (outerRelativeWeyl m)⁻¹)∈CFSGTwistedE6GeckPositiveTwist.Negative (Field m)
     rw [map_mul,map_mul,map_inv,CFSGReeFFourRelativeWeylRawWords.rawHom_outerRelativeWeyl]
     simpa only [CFSGReeFFourOuterInversionRoots.blockWord,
-      CFSGNormTwoGeckIntegralWord.word_eq_canonicalWord] using hraw.2
+      CFSGNormTwoGeckIntegralWord.word_eq_canonicalWord] using! hraw.2
 
 theorem fixedOuterInversion_card (m : ℕ) : Nat.card (fixedOuterInversion m)=2^(2*m+1) := by
   rw [fixedOuterInversion_eq_range]

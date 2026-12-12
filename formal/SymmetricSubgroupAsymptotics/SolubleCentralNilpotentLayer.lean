@@ -5,12 +5,13 @@ import Mathlib.GroupTheory.Nilpotent
 has a normal nilpotent layer strictly above it. This is a minimal-normal
 pullback with central kernel, not an assumed Fitting theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
 
 theorem exists_normal_nilpotent_strictly_above_central
-    {G : Type} [Group G] [Finite G] [IsSolvable G]
+    {G : Type} [Group G] [Finite G] [Group.IsSolvable G]
     (Z : Subgroup G) [Z.Normal] (hZ : Z≤Subgroup.center G) (hproper : Z≠⊤) :
     ∃ B : Subgroup G,Z<B ∧ B.Normal ∧ Group.IsNilpotent B := by
   let Q := G ⧸ Z

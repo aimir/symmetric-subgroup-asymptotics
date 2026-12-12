@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.FieldFunctionalCoordinateCoefficients
-import Mathlib.LinearAlgebra.Dimension.Free
+module
+
+public import SymmetricSubgroupAsymptotics.FieldFunctionalCoordinateCoefficients
+public import Mathlib.LinearAlgebra.Dimension.Free
+
+@[expose] public section
 
 /-! Genuine scalar-extension reconstruction of arbitrary base-field
 functionals. The reconstructed map is K-linear; the original functional
 is only F-linear. Uniqueness is tested on every K-multiple of a vector. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -51,7 +56,7 @@ theorem linear_lift_unique (f : Module.Dual F K) (hf : f ≠ 0)
   intro t
   have ht := h (t • v)
   change f (L v * t) = f (M v * t)
-  simpa only [map_smul, smul_eq_mul, mul_comm] using ht
+  simpa only [map_smul, smul_eq_mul, mul_comm] using! ht
 
 theorem exists_unique_linear_lift [Module.Finite K V]
     (f : Module.Dual F K) (hf : f ≠ 0) (ℓ : Module.Dual F V) :
@@ -72,6 +77,6 @@ theorem lift_eq_one_of_normalized_restriction
   intro t
   have ht := (hL (t • z)).symm.trans (hz t)
   change f (L z * t) = f (1 * t)
-  simpa only [map_smul, smul_eq_mul, one_mul, mul_one, mul_comm] using ht
+  simpa only [map_smul, smul_eq_mul, one_mul, mul_one, mul_comm] using! ht
 
 end SymmetricSubgroupAsymptotics.FiniteFieldFunctionalLift

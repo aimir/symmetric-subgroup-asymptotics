@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalFoldedEquivalence
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleWords
-import SymmetricSubgroupAsymptotics.CFSGFFourE6AmbientPositiveSylow
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalFoldedEquivalence
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleWords
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6AmbientPositiveSylow
+
+@[expose] public section
 
 /-! The whole original F4 Model embeds in the same literal E6 elementary
 group in characteristic two. Its positive subgroup is defined as the
 full ambient positive preimage, without a simple-generator assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourOriginalAmbientHom

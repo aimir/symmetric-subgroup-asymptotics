@@ -8,6 +8,7 @@ permutations have two11-cycles and ambient centralizer242. The generic
 divisor/Sylow argument then gives normalizer55 and centralizer11. Neither
 an order-eight class census nor an abstract automorphism bound is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyTwoElevenNormalizerCard
@@ -32,7 +33,7 @@ private theorem ambient_centralizer_card (g : CFSG.Models.Mathieu22) (hg : order
   simp only [Multiset.sum_replicate,nsmul_eq_mul,Nat.cast_id,ho] at hs
   have hn1 : n = 1 := by omega
   have hcycle : σ.cycleType = ({11,11} : Multiset ℕ) := by
-    simpa only [hn1,ho] using hn
+    simpa only [hn1,ho] using! hn
   change Nat.card (Subgroup.centralizer ({σ} : Set (Equiv.Perm (Fin 22)))) = 242
   rw [Equiv.Perm.nat_card_centralizer,hcycle]
   norm_num

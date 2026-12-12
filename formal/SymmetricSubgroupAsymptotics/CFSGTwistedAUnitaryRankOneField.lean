@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryLowerOpposite
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPairedRootJoin
-import Mathlib.Algebra.Field.Subfield.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryLowerOpposite
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPairedRootJoin
+public import Mathlib.Algebra.Field.Subfield.Basic
+
+@[expose] public section
 
 /-! The actual rank-one defining-fixed equation is entrywise field
 fixedness. The lift below is to SL2 over the literal fixed subfield of
@@ -56,18 +60,20 @@ def rankOneFixedField (q : CFSG.PrimePower) : Subfield (q.Extension 2) :=
   (definingFieldAutomorphism q 2).toRingHom.eqLocusField (RingHom.id (q.Extension 2))
 
 def rankOneFixedSL (q : CFSG.PrimePower) (g : naturalFixed 1 q) :
-    Matrix.SpecialLinearGroup (Fin 2) (rankOneFixedField q) :=
-  ⟨(fun i j => ⟨(g.val.val : Mat (q.Extension 2) 1) i j, rank_one_fixed_entry q g i j⟩), by
-    rw [Matrix.det_fin_two]
-    apply Subtype.ext
-    change (g.val.val : Mat (q.Extension 2) 1) 0 0 *
-      (g.val.val : Mat (q.Extension 2) 1) 1 1 -
-      (g.val.val : Mat (q.Extension 2) 1) 0 1 *
-      (g.val.val : Mat (q.Extension 2) 1) 1 0 = 1
-    have hd := naturalElementary_det (q.Extension 2) 1 g.val
-    change Matrix.det (g.val.val : Matrix (Fin 2) (Fin 2) (q.Extension 2)) = 1 at hd
-    rw [Matrix.det_fin_two] at hd
-    exact hd⟩
+    Matrix.SpecialLinearGroup (Fin 2) (rankOneFixedField q) := by
+  let A : Matrix (Fin 2) (Fin 2) (q.Extension 2) :=
+    (g.val.val : Mat (q.Extension 2) 1)
+  let B : Matrix (Fin 2) (Fin 2) (rankOneFixedField q) :=
+    fun i j => ⟨A i j, rank_one_fixed_entry q g i j⟩
+  refine ⟨B, ?_⟩
+  change Matrix.det B = 1
+  rw [Matrix.det_fin_two]
+  apply Subtype.ext
+  change A 0 0 * A 1 1 - A 0 1 * A 1 0 = 1
+  have hd := naturalElementary_det (q.Extension 2) 1 g.val
+  change Matrix.det A = 1 at hd
+  rw [Matrix.det_fin_two] at hd
+  exact hd
 
 theorem rankOneFixedSL_map (q : CFSG.PrimePower) (g : naturalFixed 1 q) :
     Matrix.SpecialLinearGroup.map (rankOneFixedField q).subtype (rankOneFixedSL q g) =

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGHeisenbergTransitiveActionIndex
-import SymmetricSubgroupAsymptotics.TernaryPlaneRotationShearTransitivity
-import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHeisenbergTransitiveActionIndex
+public import SymmetricSubgroupAsymptotics.TernaryPlaneRotationShearTransitivity
+public import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! A faithful ACTUAL Heisenberg27 image with two actual normalizing
 rotation/shear elements pays proper index27. A finite compatible
@@ -10,12 +14,13 @@ Heisenberg automorphism, and its quotient automorphism. Its semidirect
 product only COVERS the source; no splitting or normalizer order is
 asserted. All stabilizer factors belong to the SAME pulled-back subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TernaryHeisenbergCompatibleNormalizerIndex
 open CFSGHeisenbergCoordinateGroup
-private abbrev P := ZMod 3
-private abbrev Heis := Element P 1
+abbrev P := ZMod 3
+abbrev Heis := Element P 1
 private abbrev V := P × P
 private abbrev MV := Multiplicative V
 
@@ -80,13 +85,13 @@ private def compatible (f : Heis →* G) : Subgroup (G × (MulAut Heis × MulAut
     constructor
     · intro h
       have he : f h=t.1*f ((t.2.1)⁻¹ h)*t.1⁻¹ := by
-        simpa only [MulAut.apply_inv_self] using ht.1 ((t.2.1)⁻¹ h)
+        simpa only [MulAut.apply_inv_self] using! ht.1 ((t.2.1)⁻¹ h)
       change f ((t.2.1)⁻¹ h)=t.1⁻¹*f h*(t.1⁻¹)⁻¹
       rw [he]
       group
     · intro h
       have he : projection h=t.2.2 (projection ((t.2.1)⁻¹ h)) := by
-        simpa only [MulAut.apply_inv_self] using ht.2 ((t.2.1)⁻¹ h)
+        simpa only [MulAut.apply_inv_self] using! ht.2 ((t.2.1)⁻¹ h)
       change projection ((t.2.1)⁻¹ h)=(t.2.2)⁻¹ (projection h)
       rw [he]
       exact ((t.2.2).symm_apply_apply _).symm
@@ -190,12 +195,12 @@ theorem proper_index_ge_twentySeven [Finite G] [IsSimpleGroup G]
   have hmove : (SemidirectProduct.inl (central (m := 1) c) :
       Heis ⋊[actionHom f] compatible f) • x≠x := by
     change (f (central (m := 1) c)*1) • x≠x
-    simpa only [mul_one] using hx
+    simpa only [mul_one] using! hx
   have hcentre : ¬(central (K := P) (m := 1)).range ≤ M.comap SemidirectProduct.inl := by
     intro hh
     exact hmove (hh ⟨c,rfl⟩)
   have hb : 27 ≤ M.index := by
-    simpa only [Nat.card_zmod,Nat.reduceMul,Nat.reducePow] using
+    simpa only [Nat.card_zmod,Nat.reduceMul,Nat.reducePow] using!
       CFSGHeisenbergTransitiveActionIndex.prime_mul_field_power_le_index
         (actionHom f) 3 hz ht hφ M hcentre
   have ho : M.index=Nat.card (MulAction.orbit (Heis ⋊[actionHom f] compatible f) x) :=

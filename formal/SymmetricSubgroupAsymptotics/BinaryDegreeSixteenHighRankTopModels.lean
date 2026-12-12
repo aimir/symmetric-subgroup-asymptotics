@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.AbelianKernelOrdinaryGeneration
 literal eight-point top actions and a large actual pair-kernel head.
 This does not classify six-generator degree-sixteen actions themselves. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical Pointwise
 
@@ -22,7 +25,7 @@ theorem four_le_genRank_action_conjugate_heisenberg
   letI : MulAction.IsPretransitive G (Fin 8) := ⟨htrans⟩
   letI : Group.IsNilpotent G := hG.isNilpotent
   have hall (N : Subgroup G) [N.Normal] : normalGen N ≤ 4 := by
-    simpa only [Nat.card_fin] using twoGroup_transitive_normalGen_le_quarter_add_two G hG N
+    simpa only [Nat.card_fin] using! twoGroup_transitive_normalGen_le_quarter_add_two G hG N
   have heq : normalGen (⊤ : Subgroup G) = 4 := by
     have hlo := hfour.trans (genRank_le_normalGen_top (G := G))
     have hhi := hall (⊤ : Subgroup G)

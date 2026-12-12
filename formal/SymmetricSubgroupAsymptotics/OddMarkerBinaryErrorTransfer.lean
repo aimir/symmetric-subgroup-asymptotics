@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryPairMomentNormalized
-import SymmetricSubgroupAsymptotics.MarkerZeroDefect
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairMomentNormalized
+public import SymmetricSubgroupAsymptotics.MarkerZeroDefect
+
+@[expose] public section
 
 /-!
 # The odd zero-defect binary-error transfer
@@ -12,6 +16,7 @@ and `2(N-1)`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.OddMarkerBinaryErrorTransfer

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NeighborAdjacency
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NeighborAdjacency
+
+@[expose] public section
 
 /-! The three local coordinate-axis families have literal global
 geometric meanings: a singular three-space top, or an incident-point
 star inside one of the two genuine maximal-extension components.
 This identifies sets of ORIGINAL planes, not just coordinate labels. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

@@ -8,6 +8,7 @@ while its action on the constants is retained. This construction tolerates
 reflection monodromy in the actual group element moving the blocks. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped MonoidAlgebra BigOperators
 

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCenterTorusTests
-import Mathlib.FieldTheory.Finite.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCenterTorusTests
+public import Mathlib.FieldTheory.Finite.Basic
+
+@[expose] public section
 
 /-! Every nonzero independent centre-coordinate scalar is realized
 by an actual Borel conjugator, using finite characteristic-two
 Frobenius surjectivity for the squared first weight. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent
 open CFSGSymplecticSerreMatrices
@@ -18,12 +23,12 @@ theorem exists_left_center_scalar (r : ℕ) (hr : 0 < r) (u : Kˣ) :
     intro x y h
     rcases sq_eq_sq_iff_eq_or_eq_neg.mp h with h | h
     · exact h
-    · simpa only [CharTwo.neg_eq] using h
+    · simpa only [CharTwo.neg_eq] using! h
   obtain ⟨v, hv⟩ := Finite.surjective_of_injective hi (u : K)
   change v ^ 2 = (u : K) at hv
   have hv0 : v ≠ 0 := by
     intro h
-    have hzero : (u : K) = 0 := by simpa only [h, zero_pow (by decide : 2 ≠ 0)] using hv.symm
+    have hzero : (u : K) = 0 := by simpa only [h, zero_pow (by decide : 2 ≠ 0)] using! hv.symm
     exact Units.ne_zero u hzero
   let w : Kˣ := Units.mk0 v hv0
   refine ⟨leftWeightTorus r hr w, ?_⟩
@@ -41,6 +46,6 @@ theorem exists_right_center_scalar (r : ℕ) (hr : 0 < r) (u : Kˣ) :
   let k : Fin (r + 1) := ⟨1, by omega⟩
   refine ⟨coordinateTorusInB r k u, ?_⟩
   intro a b
-  simpa only [mul_comm b (u : K)] using secondTorus_center_action r hr u a b
+  simpa only [mul_comm b (u : K)] using! secondTorus_center_action r hr u a b
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent

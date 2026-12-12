@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckHeightTorusAutomorphism
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeightLayerCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckHeightTorusAutomorphism
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeightLayerCoordinates
+
+@[expose] public section
 
 /-! Every actual E6 exact-height coordinate transforms by its literal
 root character under the genuine product torus. The equality is checked
 on one-coordinate root inclusions and then extended by the Pi universal
 property; there is no coordinate-action hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -74,7 +79,7 @@ private theorem quotientTorus_root (K : Type) [Field K] [Finite K]
   change CFSGE6GeckProductTorus.rawProductTorus K x*rawSelectedRoot K k.val.val a.toAdd*
     (CFSGE6GeckProductTorus.rawProductTorus K x)⁻¹=
       rawSelectedRoot K k.val.val ((rootCharacter K x k.val.val : K)*a.toAdd)
-  simpa only [mul_comm] using product_torus_selected_root_action K x k.val.val a.toAdd
+  simpa only [mul_comm] using! product_torus_selected_root_action K x k.val.val a.toAdd
 
 theorem quotient_coordinate_intertwining (K : Type) [Field K] [Finite K]
     (x : Fin 6→Kˣ) (h : ℤ) (hh : 0<h) (c : ScalarCoordinates K h) :

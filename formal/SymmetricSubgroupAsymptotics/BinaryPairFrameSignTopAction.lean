@@ -16,6 +16,7 @@ the pair frame and does not choose a transitive-group catalogue row.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -124,10 +125,10 @@ noncomputable def coordinateSignFiberTopPerm
       _ = chi := inv_smul_smul u.1 chi⟩
   left_inv i := by
     apply Subtype.ext
-    simpa only [map_inv] using (F.top u.1).symm_apply_apply i.1
+    simpa only [map_inv] using! (F.top u.1).symm_apply_apply i.1
   right_inv i := by
     apply Subtype.ext
-    simpa only [map_inv] using (F.top u.1).apply_symm_apply i.1
+    simpa only [map_inv] using! (F.top u.1).apply_symm_apply i.1
 
 @[simp] theorem coordinateSignFiberTopPerm_apply
     (chi : CoordinateSign F)
@@ -174,7 +175,7 @@ theorem coordinateSignFiber_stabilizer_pretransitive
   intro i j
   obtain ⟨t, ht⟩ := MulAction.exists_smul_eq F.top.range i.1 j.1
   obtain ⟨u, rfl⟩ := F.top.rangeRestrict_surjective t
-  have htop : F.top u i.1 = j.1 := by simpa using ht
+  have htop : F.top u i.1 = j.1 := by simpa using! ht
   have hsign : u • chi = chi := by
     calc
       u • chi = u • coordinateSign F i.1 := congrArg (u • ·) i.2.symm

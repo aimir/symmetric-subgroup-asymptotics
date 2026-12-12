@@ -8,6 +8,9 @@ The primitive fibre and the smaller top are covered independently; their
 full wreath envelope contains every original permutation after recording
 the explicit whole-point relabelling. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGSolubleWreathContainers
@@ -33,10 +36,10 @@ theorem subgroup_relabel_comp {X Y Z : Type} (H : Subgroup (Equiv.Perm X))
 
 theorem step_covers (n : ℕ)
     (below : ∀ d : Fin n, TransitiveSolubleContainerCover d.val) (hn : 2 ≤ n)
-    (U : Subgroup (Equiv.Perm (Fin n))) (hU : IsSolvable U)
+    (U : Subgroup (Equiv.Perm (Fin n))) (hU : Group.IsSolvable U)
     (htrans : MulAction.IsPretransitive U (Fin n)) :
     ∃ i : StepIndex n below, U ≤ stepGroup n below i := by
-  letI solubleWreathCover_original : IsSolvable U := hU
+  letI solubleWreathCover_original : Group.IsSolvable U := hU
   letI solubleWreathCover_transitive : MulAction.IsPretransitive U (Fin n) := htrans
   letI solubleWreathCover_points : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.mpr hn
   by_cases hprim : MulAction.IsPreprimitive U (Fin n)
@@ -55,29 +58,29 @@ theorem step_covers (n : ℕ)
     let eF : B.Fibre ≃ Fin r := Fintype.equivFin _
     let eI : B.Points ≃ Fin s := Fintype.equivFin _
     have hrs : r * s = n := by
-      simpa only [r, s, ← Nat.card_eq_fintype_card, Nat.card_fin] using B.degree_product
+      simpa only [r, s, ← Nat.card_eq_fintype_card, Nat.card_fin] using! B.degree_product
     have hr : 2 ≤ r := by
-      simpa only [r, ← Nat.card_eq_fintype_card] using B.degrees_ge_two.1
+      simpa only [r, ← Nat.card_eq_fintype_card] using! B.degrees_ge_two.1
     have hs : 2 ≤ s := by
-      simpa only [s, ← Nat.card_eq_fintype_card] using B.degrees_ge_two.2
+      simpa only [s, ← Nat.card_eq_fintype_card] using! B.degrees_ge_two.2
     have hrlt : r < n := by
-      simpa only [r, ← Nat.card_eq_fintype_card, Nat.card_fin] using B.degrees_lt.1
+      simpa only [r, ← Nat.card_eq_fintype_card, Nat.card_fin] using! B.degrees_lt.1
     have hslt : s < n := by
-      simpa only [s, ← Nat.card_eq_fintype_card, Nat.card_fin] using B.degrees_lt.2
+      simpa only [s, ← Nat.card_eq_fintype_card, Nat.card_fin] using! B.degrees_lt.2
     let p : FactorPair n := ⟨(⟨r, hrlt⟩, ⟨s, hslt⟩), hr, hs, hrs⟩
-    letI solubleWreathCover_component : IsSolvable B.Component :=
+    letI solubleWreathCover_component : Group.IsSolvable B.Component :=
       solvable_of_surjective
         (originalBlockFibreAction B.map B.map_equivariant B.base).rangeRestrict_surjective
-    letI solubleWreathCover_actualTop : IsSolvable B.Top :=
+    letI solubleWreathCover_actualTop : Group.IsSolvable B.Top :=
       solvable_of_surjective B.topMap.rangeRestrict_surjective
     let R := labelledActionImage (A := B.Component) eF
     let T := labelledActionImage (A := B.Top) eI
     letI solubleWreathCover_localFinitePoints : Nontrivial (Fin r) := Fin.nontrivial_iff_two_le.mpr hr
     letI solubleWreathCover_localPrimitive : MulAction.IsPreprimitive R (Fin r) :=
       (labelledAction_preprimitive_iff (A := B.Component) eF).mp B.component_preprimitive
-    letI solubleWreathCover_localSoluble : IsSolvable R :=
+    letI solubleWreathCover_localSoluble : Group.IsSolvable R :=
       solvable_of_surjective (labelledActionHom (A := B.Component) eF).rangeRestrict_surjective
-    letI solubleWreathCover_topSoluble : IsSolvable T :=
+    letI solubleWreathCover_topSoluble : Group.IsSolvable T :=
       solvable_of_surjective (labelledActionHom (A := B.Top) eI).rangeRestrict_surjective
     have hTtrans : MulAction.IsPretransitive T (Fin s) :=
       (labelledAction_pretransitive_iff (A := B.Top) eI).mp B.top_pretransitive

@@ -1,6 +1,7 @@
 import SymmetricSubgroupAsymptotics.Row62OriginalQuartetFrame
 import SymmetricSubgroupAsymptotics.LiteralCyclicOrbitWitness
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Row62OriginalNaturalTwo
 open Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer

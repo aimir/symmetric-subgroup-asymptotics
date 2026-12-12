@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.Suzuki
-import Mathlib.Algebra.CharP.Reduced
+module
+
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.Suzuki
+public import Mathlib.Algebra.CharP.Reduced
+
+@[expose] public section
 
 /-! Exact defining-field parameters of the pinned Suzuki matrices.
 The twist is the actual iterated Frobenius on GF(2^(2m+1)); it is not an

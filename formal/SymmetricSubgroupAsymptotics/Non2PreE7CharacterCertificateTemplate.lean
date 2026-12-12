@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7NoPairNoC3EarlierComparators
-import SymmetricSubgroupAsymptotics.BinaryCharacterEnvelope
-import SymmetricSubgroupAsymptotics.KovacsPraegerAbelianization
-import SymmetricSubgroupAsymptotics.FusionQuotientComparator
-import SymmetricSubgroupAsymptotics.TrivialQuotientComparator
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7NoPairNoC3EarlierComparators
+public import SymmetricSubgroupAsymptotics.BinaryCharacterEnvelope
+public import SymmetricSubgroupAsymptotics.KovacsPraegerAbelianization
+public import SymmetricSubgroupAsymptotics.FusionQuotientComparator
+public import SymmetricSubgroupAsymptotics.TrivialQuotientComparator
+
+@[expose] public section
 
 /-!
 # The character-certificate template for the pre-E7 earlier owners
@@ -38,6 +42,7 @@ not an axiom.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -234,7 +239,7 @@ theorem binaryLinearCharacterSet_card_le
     apply Subtype.ext
     ext x
     have := DFunLike.congr_fun h' ⟨Φ x, x, rfl⟩
-    simpa [Φ] using congrArg Units.val this
+    exact congrArg Units.val this
   have hcard := (Nat.card_le_card_of_injective e he).trans_eq
     (addChar_additive_card_eq A)
   exact (by exact_mod_cast hcard : (Nat.card S : ℝ) ≤ Nat.card A).trans hcardA
@@ -503,7 +508,7 @@ private theorem prod_card_le_two_rpow {n : ℕ} (c : Fin n → ℕ) (s : ℝ) (b
     ((∏ i, c i : ℕ) : ℝ) ≤ (2 : ℝ) ^ (((n : ℝ) * s) * b) := by
   push_cast
   calc ∏ i, (c i : ℝ) ≤ ∏ _i : Fin n, (2 : ℝ) ^ (s * b) :=
-        Finset.prod_le_prod (fun i _ => Nat.cast_nonneg _) (fun i _ => hc i)
+        Finset.prod_le_prod₀ (fun i _ => Nat.cast_nonneg _) (fun i _ => hc i)
     _ = ((2 : ℝ) ^ (s * b)) ^ n := by simp
     _ = (2 : ℝ) ^ (((n : ℝ) * s) * b) := by
         rw [← Real.rpow_mul_natCast (by norm_num)]
@@ -674,6 +679,7 @@ theorem card_groupEpimorphism_le_completeQuotientWeight
     fusionGroupEpimorphism_card_congr (MulEquiv.refl J) e
   have haxis : Nat.card (GroupEpimorphism J (R ⧸ M.1)) ≤
       completeQuotientCount (R := R) J := by
+    letI : Fintype (Subgroup R) := Fintype.ofFinite _
     unfold completeQuotientCount
     exact Finset.single_le_sum
       (fun M _ => Nat.zero_le (Nat.card (GroupEpimorphism J (R ⧸ M.1))))

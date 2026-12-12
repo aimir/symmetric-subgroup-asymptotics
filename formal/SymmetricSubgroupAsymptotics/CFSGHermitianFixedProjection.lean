@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianOpposedPointFixation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianOpposedPointFixation
+
+@[expose] public section
 
 /-! Fixed points of one singular space determine the complementary
 component of any represented singular point, up to a nonzero scalar.
 The scalar is pulled back through the genuine field involution. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -48,6 +53,6 @@ theorem hermitian_fixed_projection_proportional
     exact add_right_cancel (ha.symm.trans (zero_add (c * hermitianPair sigma H x w)).symm))
   refine ⟨sigma.symm c, ?_, sub_eq_zero.mp hzero⟩
   intro h
-  exact hc (by simpa only [sigma.apply_symm_apply, map_zero] using congrArg sigma h)
+  exact hc (by simpa only [sigma.apply_symm_apply, map_zero] using! congrArg sigma h)
 
 end SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan

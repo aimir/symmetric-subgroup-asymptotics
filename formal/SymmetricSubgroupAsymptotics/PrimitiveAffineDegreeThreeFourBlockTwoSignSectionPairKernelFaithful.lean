@@ -10,6 +10,7 @@ theorem rules this out.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -56,11 +57,11 @@ theorem degreeThreeFourBlockTwoSign_exists_isotype_ne_one
     have hsign : signScalar
         (Multiplicative.ofAdd (C.frame.bits k i)) = 1 := by
       simpa only [degreeThreeFourBlockTranslationScalar,
-        RingEquiv.apply_symm_apply, map_one, scalar, C] using hi'
+        RingEquiv.apply_symm_apply, map_one, scalar, C] using! hi'
     have hmul : Multiplicative.ofAdd (C.frame.bits k i) = 1 := by
       apply signScalar_injective
-      simpa only [signScalar_one] using hsign
-    simpa using congrArg Multiplicative.toAdd hmul
+      simpa only [signScalar_one] using! hsign
+    simpa using! congrArg Multiplicative.toAdd hmul
   apply hk
   apply C.frame.bitsHom_injective
   rw [map_one]
@@ -121,7 +122,7 @@ private theorem degreeThreeFourBlockTwoSignSection_encode_le_of_action_eq_one
     rw [map_sub, map_smul]
     change scalar i k * e (x.1 i) - e (x.1 i) = _
     have hxyi' : e (x.1 i) = y.1 i := by
-      simpa only [E, pointwiseScalarEquiv_apply, x] using hxyi
+      simpa only [E, pointwiseScalarEquiv_apply, x] using! hxyi
     rw [hxyi']
   have hsupport : diagonalOperator scalar k y.1 - y.1 =
       (a.1 k - 1) • y.1 := by
@@ -133,7 +134,7 @@ private theorem degreeThreeFourBlockTwoSignSection_encode_le_of_action_eq_one
     · have hyi : y.1 i = 0 := by
         have hz0 : extension scalar a z i = 0 := by
           simp [DiagonalInvariantSubmodules.extension, hi]
-        simpa only [y] using hz0
+        simpa only [y] using! hz0
       change scalar i k * y.1 i - y.1 i =
         (a.1 k - 1) * y.1 i
       rw [hyi]

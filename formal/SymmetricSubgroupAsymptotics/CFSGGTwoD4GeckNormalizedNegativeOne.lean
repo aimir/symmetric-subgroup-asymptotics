@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalSimpleStabilizer
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckSimpleRootRanges
-import SymmetricSubgroupAsymptotics.CFSGCentralRootNegativeOneRigidity
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortRankOneConstraint
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRankOneConstraint
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalSimpleStabilizer
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckSimpleRootRanges
+public import SymmetricSubgroupAsymptotics.CFSGCentralRootNegativeOneRigidity
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortRankOneConstraint
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRankOneConstraint
+
+@[expose] public section
 
 /-! Literal rank-one constraints fix the negative parameter minus one
 once positive one is fixed. Central p-element separation reflects the
@@ -34,7 +38,7 @@ theorem generated_weyl_root_conjugation (a : Bool) (t : K) :
       (generatedWeylElement K a)⁻¹ = simpleGeneratedHom K true a (Multiplicative.ofAdd (-t)) := by
   apply Subtype.ext
   have hword : canonicalWord rawData K (orbitWord a) = (generatedWeylElement K a).val := by
-    simpa only [generatedWeylElement,Subgroup.coe_mul,simpleGeneratedHom_val,orbitParameter] using
+    simpa only [generatedWeylElement,Subgroup.coe_mul,simpleGeneratedHom_val,orbitParameter] using!
       orbit_word_parameter K (RingEquiv.refl K) a
   change (generatedWeylElement K a).val*(simpleGeneratedHom K false a (Multiplicative.ofAdd t)).val*
     (generatedWeylElement K a).val⁻¹ = (simpleGeneratedHom K true a (Multiplicative.ofAdd (-t))).val
@@ -62,8 +66,8 @@ theorem negative_one_fixed (f : MulAut (Projective CartanMatrix.G₂ K)) (a : Bo
     intro x y he
     apply Subtype.ext
     apply generatedToOriginal_injOn_positive K _ _ he
-    · simpa only [P,positiveSylow_coe] using x.property
-    · simpa only [P,positiveSylow_coe] using y.property
+    · simpa only [P,positiveSylow_coe] using! x.property
+    · simpa only [P,positiveSylow_coe] using! y.property
   apply CFSGCentralRootNegativeOneRigidity.negative_one_fixed (generatedToOriginal K) P hP
     (generatedToOriginal_kernel_le_center K) (simpleGeneratedHom K false a)
     (simpleGeneratedHom K true a) (originalSimpleHom_injective K true a)

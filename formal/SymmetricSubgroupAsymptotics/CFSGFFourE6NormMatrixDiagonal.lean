@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormMatrixAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormMatrixAction
+
+@[expose] public section
 
 /-! A genuine diagonal ambient matrix is diagonal on the proved
 orbit-sum basis. This only compares literal matrix entries; it does not
 identify any normalizer or diagonal subgroup with a torus. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix

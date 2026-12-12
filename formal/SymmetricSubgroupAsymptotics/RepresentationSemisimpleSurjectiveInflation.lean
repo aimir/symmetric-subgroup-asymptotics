@@ -17,7 +17,7 @@ theorem representation_isSemisimpleModule_comp
     (sigma : Representation k H V) [IsSemisimpleModule k[H] sigma.asModule] :
     IsSemisimpleModule k[G] (Representation.asModule (sigma.comp gamma)) := by
   let phi := MonoidAlgebra.mapDomainRingHom k gamma
-  letI : RingHomSurjective phi := ⟨Finsupp.mapDomain_surjective hgamma⟩
+  letI : RingHomSurjective phi := ⟨monoidAlgebra_mapDomainRingHom_surjective (k := k) gamma hgamma⟩
   let f : Representation.asModule (sigma.comp gamma) →ₛₗ[phi] sigma.asModule := {
     toFun := fun x => x
     map_add' := fun _ _ => rfl

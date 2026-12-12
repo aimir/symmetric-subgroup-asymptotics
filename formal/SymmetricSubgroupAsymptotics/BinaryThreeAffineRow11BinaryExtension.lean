@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.FiniteGeneratorWord
 /-! One actual involution word in a fixed linear row, retaining the literal
 point action. No row-order metadata occurs in this proof. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryThreeAffineRow11BinaryExtension
 open BinaryThreeAffineRowActions

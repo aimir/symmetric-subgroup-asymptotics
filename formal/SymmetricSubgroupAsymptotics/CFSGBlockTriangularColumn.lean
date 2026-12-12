@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+@[expose] public section
 
 /-! An invertible block-triangular matrix has a nonzero diagonal-block
 part in each column. Blocks may have arbitrary size. -/
@@ -29,7 +33,7 @@ theorem blockColumn_nonzero (weight : I → L) (A : (Matrix I I K)ˣ)
   have hi := inverse_upper weight A hA
   have hc (i : I) (hij : weight i = weight j) : (A : Matrix I I K) i j = 0 := by
     have hh := congrFun hz i
-    simpa only [blockColumn, if_pos hij, Pi.zero_apply] using hh
+    simpa only [blockColumn, if_pos hij, Pi.zero_apply] using! hh
   have hp : ((↑(A⁻¹) : Matrix I I K) * (A : Matrix I I K)) j j = 0 := by
     rw [Matrix.mul_apply]
     apply Finset.sum_eq_zero
@@ -40,7 +44,7 @@ theorem blockColumn_nonzero (weight : I → L) (A : (Matrix I I K)ˣ)
     · rw [hA h, mul_zero]
   have hone : ((↑(A⁻¹) : Matrix I I K) * (A : Matrix I I K)) j j = 1 := by
     have hh := congrArg (fun M : Matrix I I K => M j j) (Units.inv_mul A)
-    simpa only [Matrix.one_apply_eq] using hh
+    simpa only [Matrix.one_apply_eq] using! hh
   exact one_ne_zero (hone.symm.trans hp)
 
 end SymmetricSubgroupAsymptotics.CFSGBlockTriangularColumn

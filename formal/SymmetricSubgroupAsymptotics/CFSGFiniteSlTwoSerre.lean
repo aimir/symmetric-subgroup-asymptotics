@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Lie.Sl2
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Algebra.Lie.Sl2
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! The two Serre powers follow from actual finite-dimensional sl₂ data.
 This is a representation theorem, not a recognition or source-faithfulness

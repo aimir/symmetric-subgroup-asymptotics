@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryCoordinateFixedTopCardBounds
 denominator axis is shared by every factor; arbitrary top-image normals
 are distinguished from normals in the pair kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryHeisenbergCoordinateTemplate
 open BinaryHeisenbergEightNaturalHeads
@@ -31,9 +34,9 @@ theorem top_card_le {k c : ℕ} (K : BinaryCoordinateSpace 8 k)
       rho (BinaryEightOriginalRowActions.heisenbergRow i) (K.inclusion (Pi.single j 1)) -
         K.inclusion (Pi.single j 1) ∈ C.space} = n) :
     Nat.card {t : H // topPredicate K.space C.space t} ≤ n := by
-  simpa only [true_and] using
+  simpa only [true_and] using!
     BinaryCoordinateFixedTopCardBounds.top_card_le rho K C rowEquiv (fun _ => True) n
-      (by simpa only [Nat.card_eq_fintype_card, true_and] using hc)
+      (by simpa only [Nat.card_eq_fintype_card, true_and] using! hc)
 
 theorem central_top_card_le {k c : ℕ} (K : BinaryCoordinateSpace 8 k)
     (C : BinaryCoordinateSpace 8 c) (n : ℕ)

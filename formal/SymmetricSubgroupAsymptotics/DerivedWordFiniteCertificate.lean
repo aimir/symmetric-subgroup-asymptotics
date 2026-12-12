@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.DerivedGeneratorWords
-import SymmetricSubgroupAsymptotics.FiniteGeneratorNormality
-import SymmetricSubgroupAsymptotics.FiniteGroupCertificates
-import SymmetricSubgroupAsymptotics.FiniteQuotientInvariantCertificates
+module
+
+public import SymmetricSubgroupAsymptotics.DerivedGeneratorWords
+public import SymmetricSubgroupAsymptotics.FiniteGeneratorNormality
+public import SymmetricSubgroupAsymptotics.FiniteGroupCertificates
+public import SymmetricSubgroupAsymptotics.FiniteQuotientInvariantCertificates
+
+@[expose] public section
 
 /-! Small derived-group certificates on the original generator closure.
 Only the derived subgroup is enumerated. Its generators are actual derived
@@ -10,6 +14,7 @@ generator conjugates and commutators are located among those same rows.
 These obligations prove normality, equality with the actual derived group,
 and its exact cardinality without an ambient group enumeration. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 

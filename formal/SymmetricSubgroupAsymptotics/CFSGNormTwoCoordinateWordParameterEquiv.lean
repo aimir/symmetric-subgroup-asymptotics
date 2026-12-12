@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateAllRootParameters
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateAllRootParameters
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! A displayed actual negative-simple Weyl-word chart parametrizes its
 literal integral-degree root line additively. The subgroup identification

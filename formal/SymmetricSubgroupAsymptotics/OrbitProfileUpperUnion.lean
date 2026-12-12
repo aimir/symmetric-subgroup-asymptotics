@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.OrbitProfileUpperWeights
+module
+
+public import SymmetricSubgroupAsymptotics.OrbitProfileUpperWeights
+
+@[expose] public section
 
 /-! An upper bound for a finite union of original physical profiles.
 The actual subgroup is recovered by forgetting the chosen profile. This
 map is onto even when profiles overlap, so no action-separation or unique
 presentation hypothesis is needed for the upper bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

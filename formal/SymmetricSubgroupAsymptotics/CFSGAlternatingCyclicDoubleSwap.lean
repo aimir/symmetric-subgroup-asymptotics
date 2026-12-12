@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGAlternatingDoubleSwapGeneration
 double transposition and its third translate supply an adjacent three-cycle;
 all coordinates are in the same literal `ZMod (4*k+1)` action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -14,7 +17,7 @@ open CFSGAlternatingCyclicReflection CFSGPermutationCrossSwapWords
 theorem rotation_isCycle (k : ℕ) (hk : 1 ≤ k) : (rotation k).IsCycle := by
   letI : Fact (1 < 4 * k + 1) := ⟨by omega⟩
   refine ⟨0, ?_, ?_⟩
-  · simpa only [rotation_apply, zero_add] using (one_ne_zero : (1 : Cycle k) ≠ 0)
+  · simpa only [rotation_apply, zero_add] using! (one_ne_zero : (1 : Cycle k) ≠ 0)
   · intro y _
     refine ⟨(y.val : ℤ), ?_⟩
     rw [zpow_natCast, rotation_pow_apply, zero_add, ZMod.natCast_zmod_val]
@@ -36,7 +39,7 @@ theorem coordinates_injective (k : ℕ) (hk : 2 ≤ k) :
   have hv := congrArg ZMod.val h
   simpa only [coordinates,
     ZMod.val_natCast_of_lt (show i.val < 4 * k + 1 by omega),
-    ZMod.val_natCast_of_lt (show j.val < 4 * k + 1 by omega)] using hv
+    ZMod.val_natCast_of_lt (show j.val < 4 * k + 1 by omega)] using! hv
 
 theorem coordinates_shift (k : ℕ) (i : Fin 4) :
     (rotation k ^ 3) (coordinates k ⟨i.val, by omega⟩) =

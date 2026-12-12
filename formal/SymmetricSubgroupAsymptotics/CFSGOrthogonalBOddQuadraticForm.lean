@@ -6,6 +6,7 @@ import Mathlib.Tactic.Ring
 Its polar form is exactly the original preserved Gram form; the factor
 two is explicit and never discarded in the hyperbolic coordinates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

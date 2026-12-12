@@ -8,6 +8,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairLayerHead8T22Kernel13
 actual kernel templates. This is a statement about the original group
 and its literal point module, with arbitrary original affine lifts. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 

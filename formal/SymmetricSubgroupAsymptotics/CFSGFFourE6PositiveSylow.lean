@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6GoodSylow
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6GoodSylow
+
+@[expose] public section
 
 /-! A named actual Sylow of the folded F4 matrix group is exactly its
 intersection with E6 U. This exposes the existing regular-element Sylow
@@ -12,7 +16,7 @@ open CFSGFFourSerreMatrices CFSGFFourE6GoodSylow CFSGFFourE6RootSubgroups
 open CFSGFFourE6RegularPositive CFSGFFourE6AmbientPositiveSylow
 open CFSGRegularElementSylowIntersection CFSGSerreQuadraticMatrix
 
-private def intersectionPositiveSylow (K : Type) [Field K] [Finite K]
+def intersectionPositiveSylow (K : Type) [Field K] [Finite K]
     (p : ℕ) [Fact p.Prime] [CharP K p] : Sylow p (FoldedInAmbient K) :=
   intersectionSylow (ambientSylow K p) (FoldedInAmbient K) (regularAmbient K)
     (regularAmbient_positive K) (foldedRegular_mem K) (regularAmbient_unique K)

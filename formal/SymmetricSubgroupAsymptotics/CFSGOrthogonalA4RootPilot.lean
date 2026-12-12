@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootGenerators
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.Algebra.BigOperators.Pi
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootGenerators
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+public import Mathlib.Algebra.BigOperators.Pi
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! Ten explicit positive norm-two vectors in an actual A4 principal
 chain, orthogonal to any coordinate orthogonal to that chain. This is a
 small lattice witness, independent of a root census or representation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix BigOperators
@@ -44,7 +49,7 @@ theorem vector_injective (e : Fin 4↪n) : Function.Injective (vector e) := by
   apply coefficients_injective
   funext j
   have hh := congrFun he (e j)
-  simpa only [vector_restrict] using hh
+  simpa only [vector_restrict] using! hh
 
 theorem vector_nonnegative (e : Fin 4↪n) (t : Fin 10) (j : n) :
     0≤vector e t j := by
@@ -55,7 +60,7 @@ theorem vector_nonnegative (e : Fin 4↪n) (t : Fin 10) (j : n) :
   intro i _
   simp only [Pi.smul_apply,smul_eq_mul,Pi.single_apply]
   split_ifs
-  · simpa only [mul_one] using coefficients_nonnegative t i
+  · simpa only [mul_one] using! coefficients_nonnegative t i
   · simp
 
 theorem vector_norm (A : Matrix n n ℤ) (e : Fin 4↪n)

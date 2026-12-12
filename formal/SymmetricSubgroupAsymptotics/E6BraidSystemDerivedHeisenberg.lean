@@ -7,6 +7,7 @@ ACTUAL ambient commutator if its first selected adjacent cube is nontrivial.
 All paired inverters are actual selected even words. No ambient finiteness,
 generation, simplicity, full-Y quotient or root faithfulness is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.E6BraidSystemDerivedHeisenberg
 open InvolutionBraidPresentation E6BraidSystemDerivedWords
@@ -86,7 +87,7 @@ private theorem conjugation_fixed {K : Type*} [Group K] (x y : K) (hc : Commute 
   simp only [E6BraidSystemWordAlgebra.eval_pair,E6BraidSystemWordAlgebra.raw_c,
     (E6BraidSystemWordAlgebra.generator_commutes S 1 5 rfl).eq]
   exact pair_inverts _ _ _ (S.square 5)
-    (by simpa only [pow_two] using E6BraidSystemWordAlgebra.theta_square S)
+    (by simpa only [pow_two] using! E6BraidSystemWordAlgebra.theta_square S)
     ((E6BraidSystemWordAlgebra.generator_commutes S 1 5 rfl).mul_right
       (E6BraidSystemWordAlgebra.theta_commutes_one S))
 

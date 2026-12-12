@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryDerivedCover
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2OriginalDerivedGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryDerivedCover
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2OriginalDerivedGeneration
+
+@[expose] public section
 
 /-! The literal dimension-three fixed matrices cover the original
 derived source when q >= 3.  This uses the proved rank-two root-word

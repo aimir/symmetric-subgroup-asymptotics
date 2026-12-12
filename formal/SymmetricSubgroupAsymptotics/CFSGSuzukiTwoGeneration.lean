@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiTwistedWeylExtraction
-import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentSaturation
-import SymmetricSubgroupAsymptotics.CFSGSuzukiZeroFirstBruhat
-import SymmetricSubgroupAsymptotics.CFSGTypeAPrimitiveUnitSquare
-import SymmetricSubgroupAsymptotics.CFSGTwoGenerationBasic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiTwistedWeylExtraction
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentSaturation
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiZeroFirstBruhat
+public import SymmetricSubgroupAsymptotics.CFSGTypeAPrimitiveUnitSquare
+public import SymmetricSubgroupAsymptotics.CFSGTwoGenerationBasic
+
+@[expose] public section
 
 /-! Two actual matrices generate every Suzuki model with its original
 positive parameter. The pair is a primitive original torus and U(1,0)W.
@@ -10,6 +14,7 @@ A commutator supplies a nonzero first coordinate, torus conjugation
 supplies all first coordinates, and actual U commutators supply the centre.
 No classification of subgroups, order formula, or BN-pair is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical CharTwo commutatorElement
@@ -47,13 +52,13 @@ theorem model_le_of_torus_twistedWeyl (m : ℕ) (hm : 1≤m)
       (((c : Field m)*theta m (c : Field m))⁻¹)
       (by
         intro x y
-        simpa only [Units.val_inv_eq_inv_val] using original_torus_conjugation m c x y)
+        simpa only [Units.val_inv_eq_inv_val] using! original_torus_conjugation m c x y)
       _ b hsum hcomm
   have hW : weylElement m∈H := by
     have hu : unipotentElement m 1 0∈H := hU ⟨1,0,rfl⟩
     have hh := H.mul_mem (H.inv_mem hu) hS
     change (unipotentElement m 1 0)⁻¹*(unipotentElement m 1 0*weylElement m)∈H at hh
-    simpa only [inv_mul_cancel_left] using hh
+    simpa only [inv_mul_cancel_left] using! hh
   exact model_le_of_unipotent_weyl m H hU hW
 
 /-- This equality is in the original GL4 ambient space, with the exact

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6HeisenbergStableRootFamilies
-import SymmetricSubgroupAsymptotics.CFSGHeisenbergCoordinateGroup
-import Mathlib.Algebra.CharP.Two
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6HeisenbergStableRootFamilies
+public import SymmetricSubgroupAsymptotics.CFSGHeisenbergCoordinateGroup
+public import Mathlib.Algebra.CharP.Two
+
+@[expose] public section
 
 /-! The literal diagram-fixed ten-coordinate array has four singleton
 coordinates and three paired coordinates. In characteristic two the
@@ -8,6 +12,7 @@ paired contributions to the Heisenberg cocycle cancel. Thus the paired
 coordinates are genuine radical directions, not three more symplectic
 pairs. This is only a coordinate pilot; no Levi orbit/index is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGFFourBinaryRadicalCoordinates
 open CFSGHeisenbergCoordinateGroup
@@ -35,9 +40,9 @@ theorem assemble_injective : Function.Injective
   intro p q he
   apply Prod.ext
   · have hh := congrArg singleCoordinates he
-    simpa only [singleCoordinates_assemble] using hh
+    simpa only [singleCoordinates_assemble] using! hh
   · have hh := congrArg pairCoordinates he
-    simpa only [pairCoordinates_assemble] using hh
+    simpa only [pairCoordinates_assemble] using! hh
 
 theorem assemble_partner (a : Fin 4 → K) (u : Fin 3 → K) (i : Fin 10) :
     assemble a u (partner i) = assemble a u i := by
@@ -51,7 +56,6 @@ theorem assemble_dot [CommRing K] [CharP K 2]
     simp only [dot, Fin.sum_univ_succ, assemble, Matrix.cons_val_zero,
       Matrix.cons_val_succ, Fin.sum_univ_zero, add_zero]
     norm_num
-    rw [show (Fin.succ (2 : Fin 3) : Fin 4) = 3 by decide]
     ring
   rw [he, CharTwo.two_eq_zero, zero_mul, add_zero]
 

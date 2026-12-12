@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryS16FixedLiteralNaturality
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16FixedLiteralNaturality
+
+@[expose] public section
 
 /-!
 # Native point assembly for the direct S16 fibre reflection
@@ -9,6 +13,7 @@ native point square used by the ambient embedding.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 open scoped Classical

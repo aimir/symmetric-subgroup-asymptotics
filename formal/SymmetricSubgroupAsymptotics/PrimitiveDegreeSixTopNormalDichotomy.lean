@@ -63,13 +63,13 @@ private theorem smallQuotient_of_equiv {G H : Type} [Group G] [Group H]
 private theorem alternating_noncommutative (n : ℕ) (hn : 5 ≤ n) :
     ¬ IsMulCommutative (alternatingGroup (Fin n)) := by
   rw [alternatingGroup.isMulCommutative_iff_card_le_three]
-  simpa using (show ¬ n ≤ 3 by omega)
+  simpa using! (show ¬ n ≤ 3 by omega)
 
 private theorem alternating_noAbelian (n : ℕ) (hn : 5 ≤ n)
     (N : Subgroup (alternatingGroup (Fin n))) (hN : N.Normal)
     (hc : IsMulCommutative N) : N=⊥ := by
-  letI := alternatingGroup.isSimpleGroup (α := Fin n) (by simpa using hn)
-  rcases IsSimpleGroup.eq_bot_or_eq_top_of_normal N hN with h | h
+  letI := alternatingGroup.isSimpleGroup (α := Fin n) (by simpa using! hn)
+  rcases (haveI := hN; IsSimpleGroup.eq_bot_or_eq_top_of_normal N) with h | h
   · exact h
   · have hfull : IsMulCommutative (alternatingGroup (Fin n)) :=
       IsMulCommutative.of_comm fun x y => by
@@ -82,8 +82,8 @@ private theorem alternating_smallQuotient (n : ℕ) (hn : 5 ≤ n)
     (N : Subgroup (alternatingGroup (Fin n))) (hN : N.Normal) (hne : N≠⊥) :
     Nat.card (alternatingGroup (Fin n) ⧸ N) ≤ 2 := by
   letI := hN
-  letI := alternatingGroup.isSimpleGroup (α := Fin n) (by simpa using hn)
-  have htop := (IsSimpleGroup.eq_bot_or_eq_top_of_normal N hN).resolve_left hne
+  letI := alternatingGroup.isSimpleGroup (α := Fin n) (by simpa using! hn)
+  have htop := ((haveI := hN; IsSimpleGroup.eq_bot_or_eq_top_of_normal N)).resolve_left hne
   rw [htop, ← Subgroup.index_eq_card, Subgroup.index_top]
   decide
 
@@ -93,7 +93,7 @@ private theorem symmetric_noAbelian (n : ℕ) (hn : 5 ≤ n)
   by_contra hne
   have ha : alternatingGroup (Fin n) ≤ N := by
     rcases AlternatingSymmetricNormalChain.symmetric_normal_classification
-      (by simpa using hn) N hN with h | h | h
+      (by simpa using! hn) N hN with h | h | h
     · exact (hne h).elim
     · have hcanonical : N =
           @alternatingGroup (Fin n) (Fin.fintype n) (instDecidableEqFin n) :=
@@ -114,7 +114,7 @@ private theorem symmetric_smallQuotient (n : ℕ) (hn : 5 ≤ n)
   letI : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.mpr (by omega)
   letI := hN
   rcases AlternatingSymmetricNormalChain.symmetric_normal_classification
-    (by simpa using hn) N hN with h | h | h
+    (by simpa using! hn) N hN with h | h | h
   · exact (hne h).elim
   · have hcanonical : N =
         @alternatingGroup (Fin n) (Fin.fintype n) (instDecidableEqFin n) :=

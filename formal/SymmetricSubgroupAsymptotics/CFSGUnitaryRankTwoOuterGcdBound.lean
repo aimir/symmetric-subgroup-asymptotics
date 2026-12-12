@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2OuterOrder
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoLayerOrbitCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2OuterOrder
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoLayerOrbitCardinality
+
+@[expose] public section
 
 /-! The actual projective rank-two torus kernel lies in its first-weight
 kernel. Its gcd(3,q+1) cardinal bound refines the original outer count;
 no projective centre formula or abstract automorphism classification is
 assumed. The only simplicity premise is for the same original model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
@@ -43,7 +48,7 @@ theorem rankTwoProjectiveTorus_kernel_le_firstWeight
   change rankTwoFirstWeightHom q z = 1
   apply Units.ext
   simpa [rankTwoFirstWeightHom_val,firstWeight,
-    CFSGTwistedA2UnipotentArrays.upperArray] using hw
+    CFSGTwistedA2UnipotentArrays.upperArray] using! hw
 
 theorem rankTwoProjectiveTorus_kernel_card_le_gcd
     (q : CFSG.PrimePower) (hq : 3 ≤ q.order) :

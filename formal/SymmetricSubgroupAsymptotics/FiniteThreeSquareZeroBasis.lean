@@ -8,6 +8,7 @@ import Lean.Elab.Tactic.Omega
 has a literal basis consisting of one length-two chain and one kernel
 vector. All statements hold over arbitrary fields. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteThreeSquareZeroBasis
@@ -51,20 +52,20 @@ theorem exists_basis (N : Module.End K V) (hd : Module.finrank K V = 3)
     intro c hc
     have hrel : c 0 • v + c 1 • N v + c 2 • (u : V) = 0 := by
       simpa only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_two] using hc
+        Matrix.cons_val_two] using! hc
     have hNrel : c 0 • N v = 0 := by
       have hh := congrArg N hrel
-      simpa only [map_add, map_smul, hsq v, hu0, smul_zero, add_zero, map_zero] using hh
+      simpa only [map_add, map_smul, hsq v, hu0, smul_zero, add_zero, map_zero] using! hh
     have hc0 : c 0 = 0 := (smul_eq_zero.mp hNrel).resolve_right hv
     have hker : c 1 • w + c 2 • u = 0 := by
       apply Subtype.ext
       change c 1 • N v + c 2 • (u : V) = 0
-      simpa only [hc0, zero_smul, zero_add] using hrel
+      simpa only [hc0, zero_smul, zero_add] using! hrel
     obtain ⟨hc1, hc2⟩ := LinearIndependent.pair_iff.mp hu _ _ hker
     intro i
     fin_cases i <;> simp_all
   let b := basisOfLinearIndependentOfCardEqFinrank' ![v, N v, (u : V)] hi
-    (by simpa only [Fintype.card_fin] using hd.symm)
+    (by simpa only [Fintype.card_fin] using! hd.symm)
   refine ⟨b, ?_, ?_, ?_⟩ <;>
     simp only [b, coe_basisOfLinearIndependentOfCardEqFinrank', Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_two]

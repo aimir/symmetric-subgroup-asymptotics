@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBHighestRootLine
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotentCenter
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBBorelPowerElements
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotentNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBHighestRootLine
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotentCenter
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBBorelPowerElements
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotentNormalizer
+
+@[expose] public section
 
 /-! A nonzero highest-root element intrinsically recovers its SAME
 root line as the defining-prime-power elements in its double centralizer.
 No full natural centralizer calculation or polar-label premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotent
@@ -62,11 +67,11 @@ theorem doubleCentralizer_map_iff {G : Type*} [Group G] (p : ℕ)
     · rw [← map_pow, hk, map_one]
     · intro z hz
       have hz' : Commute (e.symm z) a := by
-        simpa only [e.symm_apply_apply] using hz.map e.symm
-      simpa only [e.apply_symm_apply] using (ht (e.symm z) hz').map e
+        simpa only [e.symm_apply_apply] using! hz.map e.symm
+      simpa only [e.apply_symm_apply] using! (ht (e.symm z) hz').map e
   constructor
   · intro h
-    simpa only [f.symm_apply_apply] using hf f.symm (f x) (f y) h
+    simpa only [f.symm_apply_apply] using! hf f.symm (f x) (f y) h
   · exact hf f x y
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotent

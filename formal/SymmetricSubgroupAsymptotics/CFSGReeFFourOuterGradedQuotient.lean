@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixAssociatedUnitHom
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixStrictNormal
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixStrictPGroup
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterParabolicFlag
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixAssociatedUnitHom
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixStrictNormal
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixStrictPGroup
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterParabolicFlag
+
+@[expose] public section
 
 /-! The actual outer parabolic has a literal normal graded two-kernel.
 Its associated image is defined by the same matrix homomorphism, with
 an exact kernel equality. No Levi or rank-one recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOuterGradedQuotient
@@ -21,7 +26,7 @@ open CFSGFFourOriginalMiddleWords
 local notation "A" => CartanMatrix.E₆
 local notation "hs" => CartanMatrix.E₆_transpose
 local notation "hp" => E6_positive_definite
-private instance : DecidableEq (CFSGNormTwoRootPairing.Roots A) := Classical.decEq _
+instance : DecidableEq (CFSGNormTwoRootPairing.Roots A) := Classical.decEq _
 local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
 
 def outerWeight : GeckIndex → ℤ := weight A hs hp E6Base insideHeight

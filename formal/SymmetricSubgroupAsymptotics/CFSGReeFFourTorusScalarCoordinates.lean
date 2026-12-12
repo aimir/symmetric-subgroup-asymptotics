@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorusScalarSurjectivity
-import SymmetricSubgroupAsymptotics.SemilinearScalarPairRigidity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorusScalarSurjectivity
+public import SymmetricSubgroupAsymptotics.SemilinearScalarPairRigidity
+
+@[expose] public section
 
 /-! Exact scalar coordinates for the actual fixed torus, and its outer
 reflection. These are coordinate identities, independent of quotient
 automorphisms or root-group reconstruction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

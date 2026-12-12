@@ -6,6 +6,7 @@ Its exact chart is the previously checked diagonal quotient module,
 retaining two trivial types and two copies of the binary-plane type. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryFourBlockAugmentation

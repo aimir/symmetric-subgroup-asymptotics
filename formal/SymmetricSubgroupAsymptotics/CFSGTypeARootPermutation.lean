@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeATransvectionSubgroups
-import Mathlib.Algebra.Group.Subgroup.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeATransvectionSubgroups
+public import Mathlib.Algebra.Group.Subgroup.Finite
+
+@[expose] public section
 
 /-! Actual PSL automorphisms permute the full original point-root and
 hyperplane-root groups. Containment follows from original rank-one product
 geometry; equality follows from their independently proved equal finite
 parameter cardinalities. No orientation is chosen in this statement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeARootPermutation

@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.PrimitiveSmallExceptionalSocleFactors
 image. In particular no noncommutative finite simple group can occur as
 such a constituent. The proof uses the literal GL order divisor. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -14,7 +17,7 @@ theorem solvable_of_faithful_dimension_le_two
     {S W : Type} [Group S] [Finite S] [AddCommGroup W] [Module (ZMod 2) W]
     [FiniteDimensional (ZMod 2) W]
     (tau : Representation (ZMod 2) S W) (hf : Function.Injective tau)
-    (hd : Module.finrank (ZMod 2) W ≤ 2) : IsSolvable S := by
+    (hd : Module.finrank (ZMod 2) W ≤ 2) : Group.IsSolvable S := by
   let b := Module.finBasis (ZMod 2) W
   let phi : S →* Matrix.GeneralLinearGroup (Fin (Module.finrank (ZMod 2) W)) (ZMod 2) :=
     (Matrix.GeneralLinearGroup.toLin' b).symm.toMonoidHom.comp tau.asGroupHom
@@ -41,7 +44,7 @@ theorem three_le_dimension_of_noncommutative_simple
     (tau : Representation (ZMod 2) S W) (hf : Function.Injective tau)
     (hnc : ¬ IsMulCommutative S) : 3 ≤ Module.finrank (ZMod 2) W := by
   by_contra hd
-  letI : IsSolvable S := solvable_of_faithful_dimension_le_two tau hf (by omega)
+  letI : Group.IsSolvable S := solvable_of_faithful_dimension_le_two tau hf (by omega)
   exact hnc (isMulCommutative_iff.mpr (IsSimpleGroup.comm_iff_isSolvable.mpr inferInstance))
 
 end SymmetricSubgroupAsymptotics.CFSGSmallBinaryLinearSolubility

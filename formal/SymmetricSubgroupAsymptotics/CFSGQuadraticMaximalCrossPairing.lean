@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticMaximalSingularGallery
-import Mathlib.Tactic.Push
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticMaximalSingularGallery
+public import Mathlib.Tactic.Push
+
+@[expose] public section
 
 /-! An actual maximal singular space cannot be perpendicular to an
 external singular vector. In particular disjoint maximal singular spaces
 pair nondegenerately. This uses inclusion maximality and the quadratic
 zero condition, without a split ambient dimension or a characteristic guard. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGQuadraticMaximalCrossPairing

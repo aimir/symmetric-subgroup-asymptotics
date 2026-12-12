@@ -1,8 +1,12 @@
-import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
-import Mathlib.LinearAlgebra.Isomorphisms
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Data.ZMod.Basic
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
+public import Mathlib.LinearAlgebra.Isomorphisms
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-!
 # Quadratic realizations in characteristic two
@@ -52,7 +56,7 @@ theorem quadraticRealization_same_kernel (Q : QuadraticForm (ZMod 2) E)
     (f g : QuadraticRealizations Q q) : f.1.ker = g.1.ker := by
   rw [quadraticRealization_kernel Q q hq f, quadraticRealization_kernel Q q hq g]
 
-private def realizationLinearEquiv (Q : QuadraticForm (ZMod 2) E)
+def QuadraticRealization.realizationLinearEquiv (Q : QuadraticForm (ZMod 2) E)
     (q : QuadraticForm (ZMod 2) V) (hq : q.polarBilin.SeparatingLeft)
     (f g : QuadraticRealizations Q q) : V ≃ₗ[ZMod 2] V :=
   (f.1.quotKerEquivOfSurjective f.2.1).symm.trans
@@ -62,8 +66,8 @@ private def realizationLinearEquiv (Q : QuadraticForm (ZMod 2) E)
 private theorem realizationLinearEquiv_apply (Q : QuadraticForm (ZMod 2) E)
     (q : QuadraticForm (ZMod 2) V) (hq : q.polarBilin.SeparatingLeft)
     (f g : QuadraticRealizations Q q) (x : E) :
-    realizationLinearEquiv Q q hq f g (f.1 x) = g.1 x := by
-  simp only [realizationLinearEquiv, LinearEquiv.trans_apply,
+    QuadraticRealization.realizationLinearEquiv Q q hq f g (f.1 x) = g.1 x := by
+  simp only [QuadraticRealization.realizationLinearEquiv, LinearEquiv.trans_apply,
     LinearMap.quotKerEquivOfSurjective_symm_apply, Submodule.quotEquivOfEq_mk,
     LinearMap.quotKerEquivOfSurjective_apply_mk]
 
@@ -71,10 +75,10 @@ private theorem realizationLinearEquiv_apply (Q : QuadraticForm (ZMod 2) E)
 def quadraticRealizationIsometry (Q : QuadraticForm (ZMod 2) E)
     (q : QuadraticForm (ZMod 2) V) (hq : q.polarBilin.SeparatingLeft)
     (f g : QuadraticRealizations Q q) : q.IsometryEquiv q where
-  toLinearEquiv := realizationLinearEquiv Q q hq f g
+  toLinearEquiv := QuadraticRealization.realizationLinearEquiv Q q hq f g
   map_app' y := by
     obtain ⟨x, rfl⟩ := f.2.1 y
-    change q (realizationLinearEquiv Q q hq f g (f.1 x)) = q (f.1 x)
+    change q (QuadraticRealization.realizationLinearEquiv Q q hq f g (f.1 x)) = q (f.1 x)
     rw [realizationLinearEquiv_apply]
     exact (congrArg (fun t : QuadraticForm (ZMod 2) E => t x) g.2.2).trans
       (congrArg (fun t : QuadraticForm (ZMod 2) E => t x) f.2.2).symm
@@ -96,7 +100,7 @@ theorem quadraticRealizationIsometry_unique (Q : QuadraticForm (ZMod 2) E)
   obtain ⟨x, rfl⟩ := f.2.1 y
   exact (he x).trans (quadraticRealizationIsometry_apply Q q hq f g x).symm
 
-private def isometryRealization (Q : QuadraticForm (ZMod 2) E)
+def QuadraticRealization.isometryRealization (Q : QuadraticForm (ZMod 2) E)
     (q : QuadraticForm (ZMod 2) V) (f : QuadraticRealizations Q q)
     (e : q.IsometryEquiv q) : QuadraticRealizations Q q :=
   ⟨e.toLinearEquiv.toLinearMap.comp f.1,
@@ -111,7 +115,7 @@ def quadraticRealizationEquiv (Q : QuadraticForm (ZMod 2) E)
     (q : QuadraticForm (ZMod 2) V) (hq : q.polarBilin.SeparatingLeft)
     (f : QuadraticRealizations Q q) : QuadraticRealizations Q q ≃ q.IsometryEquiv q where
   toFun g := quadraticRealizationIsometry Q q hq f g
-  invFun e := isometryRealization Q q f e
+  invFun e := QuadraticRealization.isometryRealization Q q f e
   left_inv g := by
     apply Subtype.ext
     ext x
@@ -120,7 +124,7 @@ def quadraticRealizationEquiv (Q : QuadraticForm (ZMod 2) E)
     apply DFunLike.ext
     intro y
     obtain ⟨x, rfl⟩ := f.2.1 y
-    exact quadraticRealizationIsometry_apply Q q hq f (isometryRealization Q q f e) x
+    exact quadraticRealizationIsometry_apply Q q hq f (QuadraticRealization.isometryRealization Q q f e) x
 
 /-- Nonempty realization fibres have exactly the orthogonal-group cardinal. -/
 theorem quadraticRealization_card (Q : QuadraticForm (ZMod 2) E)

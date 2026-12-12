@@ -1,18 +1,24 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeRootGenerated
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSimpleBracketDegrees
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSingleDegreeSpan
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixCommutingFirstLayers
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeight
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPositiveFirstLayer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeRootGenerated
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSimpleBracketDegrees
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSingleDegreeSpan
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixCommutingFirstLayers
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeight
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPositiveFirstLayer
+
+@[expose] public section
 
 /-! The paired/singleton middle edge is detected in every characteristic
 by ONE literal lattice-degree projection. The two adjacent brackets have
 different integral degrees, so characteristic two cannot cancel them. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleRootNoncommutation
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 open CFSGTwistedE6GeckDiagramCovariance CFSGTwistedE6GeckRelativeRootGenerated
 open CFSGExceptionalNormTwoBases CFSGExceptionalCartanPositiveDefinite
 open CFSGNormTwoGeckSimpleBracketDegrees CFSGNormTwoGeckLatticeDegree
@@ -23,7 +29,7 @@ open CFSGSerreQuadraticMatrix
 local notation "A" => CartanMatrix.E₆
 local notation "hs" => CartanMatrix.E₆_transpose
 local notation "hp" => E6_positive_definite
-private abbrev E (K : Type) [Field K] (i : Fin 6) : Matrix GeckIndex GeckIndex K :=
+abbrev E (K : Type) [Field K] (i : Fin 6) : Matrix GeckIndex GeckIndex K :=
   fieldRoot rawData K false i
 private abbrev ell := latticeWeight A hs hp E6Base
 private abbrev degree (i j : Fin 6) := (E6Index i : CFSGNormTwoRootPairing.Roots A).val+
@@ -39,7 +45,7 @@ private theorem middle_degrees_ne : degree 2 3≠degree 4 3 := by
 
 theorem middle_bracket_ne_zero (K : Type) [Field K] : ⁅E K 2+E K 4,E K 3⁆≠0 := by
   intro hz
-  have h : ⁅E K 2,E K 3⁆+⁅E K 4,E K 3⁆=0 := by simpa only [add_lie] using hz
+  have h : ⁅E K 2,E K 3⁆+⁅E K 4,E K 3⁆=0 := by simpa only [add_lie] using! hz
   have hh := congrArg (degreePart ell (degree 2 3)) h
   rw [map_add,degreePart_eq ell (degree 2 3) _
     (simple_bracket_support A hs hp E6Base E6Index K 2 3),
@@ -51,7 +57,7 @@ theorem middle_bracket_ne_zero (K : Type) [Field K] : ⁅E K 2+E K 4,E K 3⁆≠
 
 private theorem firstLayer_simple (K : Type) [Field K] (i : Fin 6) :
     firstLayer w (canonicalRoot rawData K false i 1)=E K i := by
-  simpa only [one_smul] using simple_firstLayer A hs hp E6Base E6Index coordinateHeight
+  simpa only [one_smul] using! simple_firstLayer A hs hp E6Base E6Index coordinateHeight
     (simple_height A CartanMatrix.E₆_diag hs hp CartanMatrix.E₆_off_diag_nonpos) K i 1
 
 theorem middle_parameter_not_commute (K : Type) [Field K] :

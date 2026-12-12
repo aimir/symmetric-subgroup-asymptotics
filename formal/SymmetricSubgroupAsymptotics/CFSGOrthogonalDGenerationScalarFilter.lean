@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationPrimitiveRootSaturation
-import SymmetricSubgroupAsymptotics.CFSGTwoRootExtraction
-import SymmetricSubgroupAsymptotics.CFSGTypeAFiniteFieldScalars
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationPrimitiveRootSaturation
+public import SymmetricSubgroupAsymptotics.CFSGTwoRootExtraction
+public import SymmetricSubgroupAsymptotics.CFSGTypeAFiniteFieldScalars
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Primitive scalar filtering for the nonbinary D candidate. Unlike
 the C long-root filter, the retained parameter scales by g itself; the

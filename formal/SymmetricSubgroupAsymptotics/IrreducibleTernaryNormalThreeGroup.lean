@@ -24,7 +24,7 @@ def normalFixed : Subrepresentation rho where
     smul_mem' := by intro a v hv n; rw [map_smul,hv n] }
   apply_mem_toSubmodule g v hv n := by
     let m : N := ⟨g⁻¹*n.val*g,by
-      simpa only [inv_inv] using Subgroup.Normal.conj_mem (inferInstance : N.Normal)
+      simpa only [inv_inv] using! Subgroup.Normal.conj_mem (inferInstance : N.Normal)
         (n.val) n.property g⁻¹⟩
     have he : n.val*g=g*m.val := by dsimp only [m]; group
     change rho n.val (rho g v)=rho g v
@@ -61,7 +61,7 @@ theorem eq_bot_of_faithful_irreducible
     intro w
     have hw : w∈normalFixed rho N := by rw [htop]; trivial
     have hh := hw ⟨n,hn⟩
-    simpa only [map_one,Module.End.one_apply] using hh
+    simpa only [map_one,Module.End.one_apply] using! hh
   exact hfaithful he
 
 end SymmetricSubgroupAsymptotics.IrreducibleTernaryNormalThreeGroup

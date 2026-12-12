@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryS16CanonicalMixedBlockTable
-import SymmetricSubgroupAsymptotics.BinaryS16DirectPhysicalTarget
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16CanonicalMixedBlockTable
+public import SymmetricSubgroupAsymptotics.BinaryS16DirectPhysicalTarget
+
+@[expose] public section
 
 /-!
 # The concrete mixed physical key for one direct S16 support fibre
@@ -18,6 +22,7 @@ are discharged here.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 
@@ -106,17 +111,41 @@ def ReflectsTargetSubgroup : Prop :=
     BinaryS16DirectPhysicalTarget.subgroup C H =
       BinaryS16DirectPhysicalTarget.subgroup C K
 
+set_option backward.isDefEq.respectTransparency true in
 /-- Literal target-subgroup reflection implies reflection of the complete
 retained-bin target key. -/
 theorem reflectsPhysicalKey_of_reflectsTargetSubgroup
     (hreflect : ReflectsTargetSubgroup C) :
     ReflectsPhysicalKey C := by
   intro H K hblocks htarget
-  apply hreflect hblocks
-  have hsubgroup := congrArg (fun t : Target N C.1.1 ↦ t.2.1) htarget
-  simpa only [BinaryS16DirectPhysicalTarget.target,
-    BinaryS16DirectPhysicalTarget.reindexTarget_subgroup,
-    targetSubgroup] using hsubgroup
+  apply hreflect (H := H) (K := K) hblocks
+  have hH : (BinaryS16DirectPhysicalTarget.target C H).2.1 = targetSubgroup C H := by
+    dsimp only [BinaryS16DirectPhysicalTarget.target, targetSubgroup]
+    exact BinaryS16DirectPhysicalTarget.reindexTarget_subgroup
+      (M := BinaryCarrierActualDecoratedProducer.wordParameter
+        (BinaryS16DirectPhysicalTarget.slot C H))
+      (N := N)
+      (Cold := BinaryS16JointOrbitData.oldSupport
+        (BinaryS16DirectPhysicalTarget.subgroup C H)
+        (BinaryS16DirectPhysicalTarget.residualSector C H))
+      (Cold' := C.1.1)
+      (BinaryS16DirectPhysicalTarget.parameter_eq C H)
+      (BinaryS16DirectPhysicalTarget.oldSupport_eq C H)
+      (BinaryS16DirectPhysicalTarget.rawTarget C H)
+  have hK : (BinaryS16DirectPhysicalTarget.target C K).2.1 = targetSubgroup C K := by
+    dsimp only [BinaryS16DirectPhysicalTarget.target, targetSubgroup]
+    exact BinaryS16DirectPhysicalTarget.reindexTarget_subgroup
+      (M := BinaryCarrierActualDecoratedProducer.wordParameter
+        (BinaryS16DirectPhysicalTarget.slot C K))
+      (N := N)
+      (Cold := BinaryS16JointOrbitData.oldSupport
+        (BinaryS16DirectPhysicalTarget.subgroup C K)
+        (BinaryS16DirectPhysicalTarget.residualSector C K))
+      (Cold' := C.1.1)
+      (BinaryS16DirectPhysicalTarget.parameter_eq C K)
+      (BinaryS16DirectPhysicalTarget.oldSupport_eq C K)
+      (BinaryS16DirectPhysicalTarget.rawTarget C K)
+  exact hH.symm.trans ((congrArg (fun t : Target N C.1.1 ↦ t.2.1) htarget).trans hK)
 
 /-- Concrete physical-key reflection gives the pair injection required by
 the mixed physical encoder.  We state injectivity with explicit arguments so
@@ -153,7 +182,7 @@ theorem keyFibre_subsingleton_of_physicalKey_injective
         (blocks C) (BinaryS16DirectPhysicalTarget.target C) d t) := by
   apply keyFibre_subsingleton_of_blocks_target_injective
     (blocks C) (BinaryS16DirectPhysicalTarget.target C)
-  · simpa only [physicalKey] using hinjective
+  · simpa only [physicalKey] using! hinjective
 
 /-- The concrete reflection obligation also gives the key-fibre statement
 used by dependent-profile aggregation. -/
@@ -187,7 +216,7 @@ def physicalEncodingOfPhysicalKeyInjective {hN : 4 ≤ N}
   blocks := blocks C
   target := BinaryS16DirectPhysicalTarget.target C
   joint_injective := by
-    simpa only [physicalKey] using hinjective
+    simpa only [physicalKey] using! hinjective
 
 /-- Reflection is the only mathematical input needed to construct the mixed
 physical encoding on one support fibre. -/

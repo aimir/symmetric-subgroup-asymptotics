@@ -5,6 +5,9 @@ import Mathlib.Analysis.SpecialFunctions.Log.Base
 /-! Ordinary finite-group rank is bounded by the base-two logarithm
 of the actual order. No normal-generation or permutation-rank input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFiniteRankCardinality
 variable (G : Type*) [Group G] [Finite G]
@@ -15,7 +18,7 @@ theorem rank_le_logb_card : (Group.rank G : ℝ) ≤ Real.logb 2 (Nat.card G) :=
   have hlog := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
     (pow_pos (by norm_num : (0 : ℝ) < 2) _) hpow
   have hs : (S.card : ℝ) ≤ Real.logb 2 (Nat.card G) := by
-    simpa only [Real.logb_pow, Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2), mul_one] using hlog
+    simpa only [Real.logb_pow, Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2), mul_one] using! hlog
   have hr : (Group.rank G : ℝ) ≤ S.card := by exact_mod_cast Group.rank_le hS
   exact hr.trans hs
 

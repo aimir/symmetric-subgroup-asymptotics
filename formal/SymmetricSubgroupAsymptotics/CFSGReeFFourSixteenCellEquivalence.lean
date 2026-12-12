@@ -8,6 +8,7 @@ inside one cell are separated by opposed-subgroup coordinates. Coverage
 uses the original short-word cover and its genuine sign factorization.
 No whole-group order or class count is asserted here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourSixteenCellEquivalence

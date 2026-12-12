@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.ActualWreathOrdinaryChiefRecurrence
-import SymmetricSubgroupAsymptotics.MinimalNormalIsotypicRelativeOrdinaryGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathOrdinaryChiefRecurrence
+public import SymmetricSubgroupAsymptotics.MinimalNormalIsotypicRelativeOrdinaryGenerators
+
+@[expose] public section
 
 /-! A local isotypic nonabelian minimal normal costs ONE genuine simple
 ordinary rank in the actual correlated wreath source, independent of the
@@ -7,6 +11,7 @@ number of blocks and diagonal kernel factors. The original coordinate
 origins, actual quotient state and supported factor marking are retained.
 No direct-product independence or simple two-generation is inferred. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.ActualWreathIsotypicNonabelianOrdinaryStep
@@ -56,7 +61,7 @@ private theorem local_noncommutative (j : J) (hnc : ¬ IsMulCommutative T) :
   have hh := congrArg (fun z : phi.ker => e z j)
     (isMulCommutative_iff.mp hA
       (e.symm (Pi.mulSingle j x)) (e.symm (Pi.mulSingle j y)))
-  simpa only [map_mul,Pi.mul_apply,MulEquiv.apply_symm_apply,Pi.mulSingle_eq_same] using hh
+  simpa only [map_mul,Pi.mul_apply,MulEquiv.apply_symm_apply,Pi.mulSingle_eq_same] using! hh
 
 include e hT in
 theorem genRank_le_simple_add_next (j : J) (hnc : ¬ IsMulCommutative T)

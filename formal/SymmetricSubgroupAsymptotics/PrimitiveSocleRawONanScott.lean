@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.ZmudFaithfulCharacterInput
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
-import SymmetricSubgroupAsymptotics.OuterWreathPermutationCompression
-import SymmetricSubgroupAsymptotics.PrimitiveCatalogueClassificationAssembly
-import SymmetricSubgroupAsymptotics.PrimitiveSocleDegreeFormNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.ZmudFaithfulCharacterInput
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+public import SymmetricSubgroupAsymptotics.OuterWreathPermutationCompression
+public import SymmetricSubgroupAsymptotics.PrimitiveCatalogueClassificationAssembly
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleDegreeFormNumerics
+
+@[expose] public section
 
 /-!
 Bare structural O'Nan--Scott data, separated from the outer logarithmic
@@ -16,6 +20,7 @@ is the ordinary outer-automorphism/factor-permutation structure; no
 permutation compression or numerical outer estimate is imported here.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure
 

@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGOddNilpotentBoundedSkeletonCount
 quadratic bound with an `O_C(b log b)` error. No unrestricted subgroup
 estimate is used in this conversion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGNilpotentCountBudgets
@@ -54,7 +57,7 @@ theorem odd_nilpotent_card_le (C b : ℕ) :
   by_cases hb : b = 0
   · subst b
     simpa only [Nat.cast_zero, zero_pow (by decide : 2 ≠ 0), zero_div,
-      mul_zero, zero_mul, add_zero, Real.rpow_zero] using
+      mul_zero, zero_mul, add_zero, Real.rpow_zero] using!
       zero_family_card_le_one (fun O => Group.IsNilpotent O ∧
         ¬ 2 ∣ Nat.card O ∧ OrbitCutoffFamilies.OrbitCutoff C O)
   · have hp := odd_native_prefactor_le C b (by omega)
@@ -76,7 +79,7 @@ theorem odd_nilpotent_card_le (C b : ℕ) :
           (2 : ℝ) ^ ((b : ℝ) ^ 2 / 16 + b * (C.factorial : ℝ) ^ 2) ≤
         (2 : ℝ) ^ (oddMenuCoefficient C * b * degreeLog b +
           ((b : ℝ) ^ 2 / 16 + b * (C.factorial : ℝ) ^ 2)) := by
-      simpa only [Nat.cast_mul, Nat.cast_add, Nat.cast_pow, Nat.cast_one] using hpow
+      simpa only [Nat.cast_mul, Nat.cast_add, Nat.cast_pow, Nat.cast_one] using! hpow
     exact hn.trans (hnative.trans
       (Real.rpow_le_rpow_of_exponent_le (by norm_num) hcost))
 

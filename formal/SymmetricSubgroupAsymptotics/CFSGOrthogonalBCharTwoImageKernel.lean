@@ -1,15 +1,20 @@
-import SymmetricSubgroupAsymptotics.CFSGNormalKernelFixedVector
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCharTwoEquivalence
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBImageRealization
-import SymmetricSubgroupAsymptotics.CFSGSymplecticNaturalVectorOrbit
-import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearPointAction
-import SymmetricSubgroupAsymptotics.CFSGUnitConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormalKernelFixedVector
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCharTwoEquivalence
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBImageRealization
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticNaturalVectorOrbit
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearPointAction
+public import SymmetricSubgroupAsymptotics.CFSGUnitConjugation
+
+@[expose] public section
 
 /-! The characteristic-two natural B action on the SAME original Serre
 image is faithful. A kernel element fixes a terminal natural basis vector;
 kernel normality and actual B/C vector transitivity then force it to be
 the identity. No C simplicity or odd-characteristic commutant is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix TensorProduct CharTwo
@@ -51,25 +56,25 @@ private theorem terminal_kernel_fixed (r : ℕ) (g : elementaryRootGroup K (r + 
   rw [hy] at hcomm
   have hrow := elementary_le_rowSubgroup K (r + 1) g.property
   have hdiag : (g.val : Mat K (r + 1)) (middle (r + 1)) (middle (r + 1)) = 1 := by
-    simpa only [middle, if_pos rfl] using hrow (middle (r + 1))
+    simpa only [middle, if_pos rfl] using! hrow (middle (r + 1))
   change upperBlock K (Fin (r + 1) ⊕ Fin (r + 1)) (g.val : Mat K (r + 1)) *ᵥ
     Pi.single (Sum.inl i) 1 = Pi.single (Sum.inl i) 1
   rw [Matrix.mulVec_single_one]
   funext j
   have he := congrArg (fun M : Mat K (r + 1) => M (Sum.inl j) (middle (r + 1))) hcomm
-  dsimp only at he
+  dsimp -failIfUnchanged only at he
   rw [Matrix.mul_single_apply_same] at he
   by_cases hj : j = Sum.inl i
   · subst j
     rw [Matrix.single_mul_apply_same, hdiag] at he
     simpa only [upperBlock, Matrix.submatrix_apply, Matrix.col, pos, mul_one,
-      one_mul, Pi.single_eq_same] using he
+      one_mul, Pi.single_eq_same] using! he
   · have hj' : (Sum.inl j : Index (r + 1)) ≠ pos (r + 1) i := by
       intro heq
       exact hj (Sum.inl.inj heq)
     rw [Matrix.single_mul_apply_of_ne 1 _ _ _ _ hj'] at he
     simpa only [upperBlock, Matrix.submatrix_apply, Matrix.col, pos, mul_one,
-      Pi.single_eq_of_ne hj] using he
+      Pi.single_eq_of_ne hj] using! he
 
 theorem restrictionRepresentation_nonzero_orbit (r : ℕ) (hr : 0 < r)
     (v : Fin (r + 1) ⊕ Fin (r + 1) → K) (hv : v ≠ 0) :
@@ -79,7 +84,7 @@ theorem restrictionRepresentation_nonzero_orbit (r : ℕ) (hr : 0 < r)
   have hv₀ : v₀ ≠ 0 := by
     intro h
     have he := congrFun h (Sum.inl (Fin.last r))
-    have hzero : (1 : K) = 0 := by simpa only [v₀, Pi.single_eq_same, Pi.zero_apply] using he
+    have hzero : (1 : K) = 0 := by simpa only [v₀, Pi.single_eq_same, Pi.zero_apply] using! he
     exact one_ne_zero hzero
   obtain ⟨a, ha⟩ := CFSGSymplecticSerreMatrices.exists_elementary_mulVec_first_basis K r hr v hv
   obtain ⟨b, hb⟩ := CFSGSymplecticSerreMatrices.exists_elementary_mulVec_first_basis K r hr v₀ hv₀

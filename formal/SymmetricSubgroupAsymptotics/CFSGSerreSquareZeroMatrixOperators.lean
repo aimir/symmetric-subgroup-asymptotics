@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreSquareZeroMatrixData
-import SymmetricSubgroupAsymptotics.CFSGIntegralSquareZeroOperators
-import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixBaseChange
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreSquareZeroMatrixData
+public import SymmetricSubgroupAsymptotics.CFSGIntegralSquareZeroOperators
+public import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixBaseChange
+
+@[expose] public section
 
 /-! Shared integral divided-power and original tensor-base-change
 intertwiners for genuine square-zero matrix realizations. -/

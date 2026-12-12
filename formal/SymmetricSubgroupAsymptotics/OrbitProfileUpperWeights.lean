@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.OrbitProfileUpperAssembly
+module
+
+public import SymmetricSubgroupAsymptotics.OrbitProfileUpperAssembly
+
+@[expose] public section
 
 /-! Real-valued original profile weights for insertion of a proved model
 count. These are the same normalizers and occurrence factorials as in the
 exact atlas cardinal identity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

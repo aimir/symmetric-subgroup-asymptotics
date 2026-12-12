@@ -1,7 +1,11 @@
-import Mathlib.GroupTheory.SemidirectProduct
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import Mathlib.GroupTheory.SemidirectProduct
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-!
 # Centralizers of an abelian translation group
@@ -12,6 +16,7 @@ the much smaller complement, without enumerating the affine group.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -33,7 +38,7 @@ theorem mem_centralizer_iff (g : V ⋊[φ] H) :
       ((Subgroup.mem_centralizer_iff.mp hg) (inl v) ⟨v, rfl⟩)
     simp only [mul_left, left_inl, right_inl, map_one, MulAut.one_apply] at h
     have : g.left * v = g.left * φ g.right v := by
-      simpa only [mul_comm v g.left] using h
+      simpa only [mul_comm v g.left] using! h
     exact (mul_left_cancel this).symm
   · intro hg
     rw [Subgroup.mem_centralizer_iff]

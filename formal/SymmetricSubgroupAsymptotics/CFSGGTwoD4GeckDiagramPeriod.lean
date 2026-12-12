@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMatrixTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMatrixTwist
+
+@[expose] public section
 
 /-! The literal D4 diagram action has period three on the whole actual
 matrix algebra and its units. The proof reads the genuine coordinate
 permutation and does not use source or image faithfulness. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -44,14 +49,14 @@ local instance : DecidableEq (CFSGNormTwoRootPairing.Roots (CartanMatrix.D 4)) :
       intro j
       fin_cases j <;> rfl
     apply congrArg k.val
-    simpa only [Equiv.apply_symm_apply] using
+    simpa only [Equiv.apply_symm_apply] using!
       (ht (trialityPermutation.symm (trialityPermutation.symm (trialityPermutation.symm i)))).symm
 
 theorem matrixTwist_thrice (K : Type) [CommRing K] (M : Matrix GeckIndex GeckIndex K) :
     matrixTwist K (RingEquiv.refl K)
       (matrixTwist K (RingEquiv.refl K) (matrixTwist K (RingEquiv.refl K) M)) = M := by
   have hi (i : GeckIndex) : trialityIndex.symm (trialityIndex.symm (trialityIndex.symm i)) = i := by
-    simpa only [Equiv.apply_symm_apply] using
+    simpa only [Equiv.apply_symm_apply] using!
       (trialityIndex_thrice (trialityIndex.symm (trialityIndex.symm (trialityIndex.symm i)))).symm
   apply Matrix.ext
   intro i j

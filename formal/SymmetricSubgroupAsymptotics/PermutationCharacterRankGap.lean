@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.PermutationTwoGroupRank
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationTwoGroupRank
+
+@[expose] public section
 
 /-!
 # A local rank gap on the original invariant points
@@ -10,6 +14,7 @@ No equality classification or subgroup-rank monotonicity is used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.PermutationCharacterRankSplit

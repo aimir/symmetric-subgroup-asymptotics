@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGMatrixPairRotationAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMatrixPairRotationAction
+
+@[expose] public section
 
 /-! Disjoint coordinate rotations commute and their product has fourth
 power one. These identities hold over every commutative ring. -/

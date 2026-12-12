@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalSourceActionTables
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalSignedActionEntries
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalSourceActionTables
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalSignedActionEntries
+
+@[expose] public section
 
 /-! Actual source action on all52 integral family vectors. The signed
 28-slot source tables are converted to the four original H generators;

@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Tactic.Module
+module
+
+public import Mathlib.Algebra.Algebra.Basic
+public import Mathlib.Tactic.Module
+
+@[expose] public section
 
 /-! The ordered product of three quadratic root polynomials has a
 literal cubic coefficient. All coefficients are integral expressions;

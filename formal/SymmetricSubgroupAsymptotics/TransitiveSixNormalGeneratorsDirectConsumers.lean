@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.TransitiveSixNormalGeneratorChartsDirectCons
 /-! Isolated direct six-point and coarse twelve-point consumer route. Original records,
 finite index sets and all certificate declarations are imported unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 
@@ -51,7 +52,7 @@ theorem normal_generating_pairs
   obtain ⟨D⟩ := originalMinimalBlock_nonempty (A := P) (0 : Fin 6) hp
   obtain ⟨hf,hi⟩ := D.degrees_ge_two
   have hprod : Nat.card D.Fibre * Nat.card D.Points = 6 := by
-    simpa only [Nat.card_fin] using D.degree_product
+    simpa only [Nat.card_fin] using! D.degree_product
   have hcases : (Nat.card D.Fibre = 2 ∧ Nat.card D.Points = 3) ∨
       (Nat.card D.Fibre = 3 ∧ Nat.card D.Points = 2) := by
     have hsmall : Nat.card D.Fibre = 2 ∨ Nat.card D.Points = 2 := by

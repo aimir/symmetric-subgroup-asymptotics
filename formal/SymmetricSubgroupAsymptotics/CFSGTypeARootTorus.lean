@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryMatrices
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldSquareSpan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryMatrices
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldSquareSpan
+
+@[expose] public section
 
 /-! Actual diagonal-torus extraction of one full type-A root group.
 All elements are literal determinant-one matrices; parameters and
@@ -83,7 +87,9 @@ theorem all_parameters_of_torus [Finite F]
   have hpow : ∀ k : ℕ,m*(g : F)^(2*k)∈B := by
     intro k
     induction k with
-    | zero => simpa only [Nat.mul_zero,pow_zero,mul_one] using hM
+    | zero =>
+      change elementary hij (m*(g : F)^(2*0))∈H
+      simpa only [Nat.mul_zero,pow_zero,mul_one] using hM
     | succ k ih =>
       have he : m*(g : F)^(2*(k+1))=(g : F)^2*(m*(g : F)^(2*k)) := by
         rw [Nat.mul_add,pow_add]

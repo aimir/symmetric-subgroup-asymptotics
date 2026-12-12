@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOpposedFlagIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOpposedFlagIntersection
+
+@[expose] public section
 
 /-! Unique U6*T2 and B6*w0*U6 factors in the actual original G2 model.
 These are injectivity statements, proved from the actual native complete flag;
 no surjectivity of fixed points or classification of a fixed group is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoOriginalBigCellUniqueness

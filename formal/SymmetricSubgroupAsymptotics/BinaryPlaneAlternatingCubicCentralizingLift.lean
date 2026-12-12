@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryPlaneAlternatingNormalKlein
 lift of the inverse cycle kills the actual cubic-kernel inversion
 character. No order-three complement is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneAlternatingCubicCentralizingLift
@@ -21,7 +24,7 @@ private theorem automorphism_square {K : Type} [Group K] [Finite K]
       haveI : Subsingleton (MulAut K) := (Nat.card_eq_one_iff_unique.mp hc).1
       exact Subsingleton.elim _ _
     rw [ha,one_pow]
-  · simpa only [hc] using (pow_card_eq_one' (x := a))
+  · simpa only [hc] using! (pow_card_eq_one' (x := a))
 
 /-- The lift centralizes every element of the actual odd kernel. Its
 cube has not been assumed trivial, and is not needed for normalization. -/

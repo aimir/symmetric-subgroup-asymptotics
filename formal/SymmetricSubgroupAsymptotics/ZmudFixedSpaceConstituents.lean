@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.ZmudFaithfulCharacterInput
-import Mathlib.RepresentationTheory.Maschke
-import Mathlib.Order.Preorder.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.ZmudFaithfulCharacterInput
+public import Mathlib.RepresentationTheory.Maschke
+public import Mathlib.Order.Preorder.Finite
+
+@[expose] public section
 
 /-! Irreducible extraction for the finite complex faithful-character proof.
 A tuple of nonzero envelopes which excludes fixed vectors for every actual

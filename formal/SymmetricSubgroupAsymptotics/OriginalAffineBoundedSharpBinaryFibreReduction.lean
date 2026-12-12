@@ -7,6 +7,7 @@ is now paid by its actual translation quotient and two-coordinate bound.
 The separate global small sporadic failed action is retained literally;
 it is not asserted to be a subquotient of the given source. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalAffineBoundedSharpBinaryFibreReduction
 open TraceySharpHalfDegreeNumerics EightPointHalfDegreeFiniteModelReduction

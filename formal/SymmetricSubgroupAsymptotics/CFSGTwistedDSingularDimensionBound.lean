@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDSingularTailDimension
-import SymmetricSubgroupAsymptotics.CFSGTwistedDSingularNegativeHalf
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDSingularTailDimension
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDSingularNegativeHalf
+
+@[expose] public section
 
 /-! An actual fixed-space singular submodule has dimension at most
 r-1 in natural rank r. The final fixed plane is an anisotropic norm
 plane, and literal relative words normalize the first singular axis
 before each exact fixed-tail dimension drop. This includes q=2. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDSingularDimensionBound
@@ -19,7 +24,7 @@ open CFSGOrthogonalDIndexBundledQuadratic CFSGOrthogonalDIndexPrefixPerpendicula
 local instance (n : ℕ) (q : CFSG.PrimePower) :
     Module.Finite (fixedField q) (fixedSpace n q) := Module.Finite.of_finite
 
-private theorem zero_ne_last (n : ℕ) : (0 : Fin (n + 2)) ≠ last n := by
+theorem zero_ne_last (n : ℕ) : (0 : Fin (n + 2)) ≠ last n := by
   intro h
   have hv := congrArg Fin.val h
   change 0 = n + 1 at hv
@@ -44,7 +49,7 @@ theorem exists_normalize_subspace (n : ℕ) (q : CFSG.PrimePower)
       ∀ x ∈ P.map (fixedLinearHom n q g).toLinearMap, fixedQuadraticForm n q x = 0 := by
   obtain ⟨v, hv, hv0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hP
   have hvQ := congrArg (fun a : fixedField q => (a : q.Extension 2)) (hs v hv)
-  dsimp only at hvQ
+  dsimp -failIfUnchanged only at hvQ
   rw [fixedQuadraticForm_apply] at hvQ
   obtain ⟨g, hg⟩ := CFSGTwistedDAllRankSingularOrbit.exists_normalize_all n q v.val v.property hvQ
     (fun he => hv0 (Subtype.ext he))
@@ -67,13 +72,13 @@ theorem base_singular_axis_bound (q : CFSG.PrimePower)
     rw [hs _ (P.add_mem hu hv), hs _ hu, hs _ hv]
     ring
   have hn := congrArg (fun a : fixedField q => (a : q.Extension 2)) hp
-  dsimp only at hn
+  dsimp -failIfUnchanged only at hn
   rw [fixedQuadraticForm_polar, splitQuadraticForm_polar] at hn
   change CFSGOrthogonalDIndexPolarForm.polar (q.Extension 2)
     (Pi.single (Sum.inl (0 : Fin 2)) 1) v.val = 0 at hn
   rw [polar_positive_basis] at hn
   have hQ := congrArg (fun a : fixedField q => (a : q.Extension 2)) (hs v hv)
-  dsimp only at hQ
+  dsimp -failIfUnchanged only at hQ
   rw [fixedQuadraticForm_apply] at hQ
   have hneg (i : Fin 1) : v.val (Sum.inr i.castSucc) = 0 := by
     have hi : i = 0 := Subsingleton.elim _ _

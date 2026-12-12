@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeadCorrectionGeneral
-import SymmetricSubgroupAsymptotics.CFSGFiniteHermitianPerpLattice
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeadCorrectionGeneral
+public import SymmetricSubgroupAsymptotics.CFSGFiniteHermitianPerpLattice
+
+@[expose] public section
 
 /-! The actual joint-perpendicular correction is not trapped in a
 subspace W unless W's perpendicular lies in the original two-point span.
 This discharges range noncontainment by literal Hermitian duality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
@@ -19,7 +24,7 @@ private theorem pairKernel_eq_perp_span {K I : Type*} [Field K] [Fintype I]
     obtain ⟨a, rfl⟩ := Submodule.mem_span_singleton.mp hy
     have hx0 : hermitianPair sigma H e x = 0 := hx
     have hh := hermitianPair_smul sigma H a 1 e x
-    simpa only [one_smul, mul_one, hx0, mul_zero] using hh
+    simpa only [one_smul, mul_one, hx0, mul_zero] using! hh
   · intro x hx
     exact hx e (Submodule.mem_span_singleton_self e)
 

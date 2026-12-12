@@ -43,7 +43,7 @@ def signFiberWreathEmbedding
   map_one' := by
     apply PermutationalWreathProduct.ext
     · funext i
-      simpa only using congrArg Multiplicative.ofAdd
+      simpa only using! congrArg Multiplicative.ofAdd
         (congrFun F.affineTranslation_one i.1)
     · rfl
   map_mul' u v := by
@@ -54,11 +54,11 @@ def signFiberWreathEmbedding
         F.affineTranslation u.1 i.1 +
           F.affineTranslation v.1 (u⁻¹ • i).1
       have hact : (u⁻¹ • i).1 = (F.top u.1)⁻¹ i.1 := by
-        simpa only [Subgroup.coe_inv, map_inv] using
+        simpa only [Subgroup.coe_inv, map_inv] using!
           coordinateSignFiberTopPerm_apply F chi u⁻¹ i
       rw [hact]
       have h := congrFun (F.affineTranslation_mul u.1 v.1) i.1
-      simpa only [permutationFunctionRepresentation_apply, add_comm] using h
+      simpa only [permutationFunctionRepresentation_apply, add_comm] using! h
     · rfl
 
 /-- The monomial ternary module supported on one literal sign fibre. -/
@@ -108,7 +108,7 @@ theorem signFiberRepresentation_single
       intro h
       apply hj
       have := congrArg (u • ·) h
-      simpa only [smul_inv_smul] using this
+      simpa only [smul_inv_smul] using! this
     simp [signFiberRepresentation_apply, Pi.single_apply, hj, hpre]
 
 /-- A binary group has order invertible in `F3`. -/
@@ -166,7 +166,7 @@ theorem signFiber_uniformSubrepresentationGeneratorBound_one
       intro h
       apply hj
       have := congrArg (u.1 • ·) h
-      simpa only [smul_inv_smul] using this
+      simpa only [smul_inv_smul] using! this
     simp [signFiberRepresentation_apply, hj, hpre]
 
 /-- Record the signed fibre action in the faithful permutation wreath on
@@ -185,7 +185,7 @@ def signFiberPermutationWreathEmbedding
   map_one' := by
     apply PermutationalWreathProduct.ext
     · funext i
-      simpa only using congrArg Multiplicative.ofAdd
+      simpa only using! congrArg Multiplicative.ofAdd
         (congrFun F.affineTranslation_one i.1)
     · exact map_one (coordinateSignFiberTopHom F chi)
   map_mul' u v := by
@@ -199,11 +199,11 @@ def signFiberPermutationWreathEmbedding
       have hact : (((coordinateSignFiberTopHom F chi) u)⁻¹ i).1 =
           (F.top u.1)⁻¹ i.1 := by
         rw [← map_inv]
-        simpa only [Subgroup.coe_inv, map_inv] using
+        simpa only [Subgroup.coe_inv, map_inv] using!
           coordinateSignFiberTopPerm_apply F chi u⁻¹ i
       rw [hact]
       have h := congrFun (F.affineTranslation_mul u.1 v.1) i.1
-      simpa only [permutationFunctionRepresentation_apply, add_comm] using h
+      simpa only [permutationFunctionRepresentation_apply, add_comm] using! h
     · exact map_mul (coordinateSignFiberTopHom F chi) u v
 
 /-- The reduced permutation-wreath formula is exactly the original signed
@@ -242,7 +242,7 @@ theorem signFiber_uniformSubrepresentationGeneratorBound_one_of_card_three
   let P : Sylow 3 (MulAction.stabilizer G chi) := Classical.choice inferInstance
   have hPtrans : MulAction.IsPretransitive P J := by
     apply sylow_isPretransitive_of_card_eq_prime_pow (a := 1) P
-    simpa only [pow_one] using hcard
+    simpa only [pow_one] using! hcard
   let f : P →* PermutationalWreathProduct
       (Multiplicative (ZMod 2)) (Equiv.Perm J) J :=
     (signFiberPermutationWreathEmbedding F chi).comp P.toSubgroup.subtype
@@ -268,7 +268,7 @@ theorem signFiber_uniformSubrepresentationGeneratorBound_one_of_card_three
     have hfix : u • i = i := by
       change coordinateSignFiberTopHom F chi u.1 i = i
       simpa only [f, signFiberPermutationWreathEmbedding,
-        MonoidHom.comp_apply, PermutationalWreathProduct.one_right] using
+        MonoidHom.comp_apply, PermutationalWreathProduct.one_right] using!
         congrArg (fun q : Equiv.Perm J ↦ q i) hright
     exact hij (hfix.symm.trans hu)
   let uH : H := ⟨f u, ⟨u, rfl⟩⟩
@@ -280,18 +280,18 @@ theorem signFiber_uniformSubrepresentationGeneratorBound_one_of_card_three
     Finite.one_lt_card_iff_nontrivial.mpr inferInstance
   have hdiv : Nat.card H ∣ 48 := by
     have hd := Subgroup.card_subgroup_dvd_card H
-    have hJcard : Nat.card J = 3 := by simpa only [J] using hcard
+    have hJcard : Nat.card J = 3 := by simpa only [J] using! hcard
     rw [PermutationalWreathProduct.natCard_eq,
       Nat.card_congr Multiplicative.toAdd, Nat.card_zmod,
       Nat.card_perm, hJcard] at hd
     norm_num at hd
     exact hd
-  have hapow : 3 ^ a ∣ 48 := by simpa only [ha] using hdiv
+  have hapow : 3 ^ a ∣ 48 := by simpa only [ha] using! hdiv
   have hale : a ≤ 1 := by
     have := (Nat.prime_three.pow_dvd_iff_le_factorization
       (by norm_num : 48 ≠ 0)).mp hapow
     have hfac : (Nat.factorization 48) 3 = 1 := by decide +kernel
-    simpa only [hfac] using this
+    simpa only [hfac] using! this
   have haone : a = 1 := by
     rw [ha] at hHone
     have hapos : 0 < a := by
@@ -312,7 +312,7 @@ theorem signFiber_uniformSubrepresentationGeneratorBound_one_of_card_three
   have hrestriction : UniformSubrepresentationGeneratorBound
       ((signFiberRepresentation F chi).comp P.toSubgroup.subtype) 1 := by
     rw [signFiberRepresentation_eq_permutationWreath]
-    simpa only [MonoidHom.comp_apply, f, H] using
+    simpa only [MonoidHom.comp_apply, f, H] using!
       hPuniform
   exact hrestriction.of_subgroup_restriction
     (signFiberRepresentation F chi) P

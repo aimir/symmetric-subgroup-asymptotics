@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCoxeter
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCoxeter
+
+@[expose] public section
 
 /-! The actual ordered chain-prefix action, proved by its exact
 successor recurrence. Natural-coordinate basis vectors avoid dependent
@@ -24,13 +28,17 @@ theorem chain_step_left (K : Type) [Field K] (r k : ℕ) (hk : k < r) (side : Bo
     ((simpleWeyl K (r + 1) (⟨k, hk⟩ : Fin r).castSucc).val : Mat K (r + 1)) *ᵥ
       naturalCoordinateBasis K r side k = naturalCoordinateBasis K r side (k + 1) := by
   have h := simpleWeyl_chain_basis_left K r side (⟨k, hk⟩ : Fin r)
-  simpa only [← naturalCoordinateBasis_val] using h
+  simpa only [← naturalCoordinateBasis_val,
+    show ((⟨k, hk⟩ : Fin r).castSucc).val = k from rfl,
+    show ((⟨k, hk⟩ : Fin r).succ).val = k + 1 from rfl] using h
 
 theorem chain_step_right (K : Type) [Field K] (r k : ℕ) (hk : k < r) (side : Bool) :
     ((simpleWeyl K (r + 1) (⟨k, hk⟩ : Fin r).castSucc).val : Mat K (r + 1)) *ᵥ
       naturalCoordinateBasis K r side (k + 1) = -naturalCoordinateBasis K r side k := by
   have h := simpleWeyl_chain_basis_right K r side (⟨k, hk⟩ : Fin r)
-  simpa only [← naturalCoordinateBasis_val] using h
+  simpa only [← naturalCoordinateBasis_val,
+    show ((⟨k, hk⟩ : Fin r).castSucc).val = k from rfl,
+    show ((⟨k, hk⟩ : Fin r).succ).val = k + 1 from rfl] using h
 
 theorem chain_step_other (K : Type) [Field K] (r k : ℕ) (hk : k < r) (side : Bool)
     (j : ℕ) (hjr : j ≤ r) (hjk : j ≠ k) (hjk' : j ≠ k + 1) :

@@ -1,10 +1,15 @@
-import Mathlib.Data.Nat.Log
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! Converting a literal field-power proper-index lower bound and a
 quadratic matrix-dimension upper bound into a logarithmic order ceiling. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.FieldRankIndexOrderNumerics
 
 theorem rank_le_log_index (q r m : ℕ) (hq : 2 ≤ q) (hindex : q^r ≤ m) :

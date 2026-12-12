@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.PermutationPairOrbitMarks
-import SymmetricSubgroupAsymptotics.OddCriticalProfiles
-import SymmetricSubgroupAsymptotics.PrimeRelativeCharacters
-import Mathlib.LinearAlgebra.LinearIndependent.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationPairOrbitMarks
+public import SymmetricSubgroupAsymptotics.OddCriticalProfiles
+public import SymmetricSubgroupAsymptotics.PrimeRelativeCharacters
+public import Mathlib.LinearAlgebra.LinearIndependent.Basic
+
+@[expose] public section
 
 /-!
 # Original scalar characters and ordered independent pair-orbit marks
@@ -14,6 +18,7 @@ are finite marks of the original subgroup for weighted profile assembly.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 attribute [local instance] Fintype.ofFinite

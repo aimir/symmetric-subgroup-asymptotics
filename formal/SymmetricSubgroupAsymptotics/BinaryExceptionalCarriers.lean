@@ -1,10 +1,14 @@
-import SymmetricSubgroupAsymptotics.BinaryCheckedTransport
-import SymmetricSubgroupAsymptotics.BinaryExceptionalBlocks
-import SymmetricSubgroupAsymptotics.BinaryExceptional16Proper
-import SymmetricSubgroupAsymptotics.BinaryExceptional8T16
-import SymmetricSubgroupAsymptotics.BinaryExceptional8T20
-import SymmetricSubgroupAsymptotics.BinaryExceptional8T21
-import SymmetricSubgroupAsymptotics.BinaryExceptional16T1086
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCheckedTransport
+public import SymmetricSubgroupAsymptotics.BinaryExceptionalBlocks
+public import SymmetricSubgroupAsymptotics.BinaryExceptional16Proper
+public import SymmetricSubgroupAsymptotics.BinaryExceptional8T16
+public import SymmetricSubgroupAsymptotics.BinaryExceptional8T20
+public import SymmetricSubgroupAsymptotics.BinaryExceptional8T21
+public import SymmetricSubgroupAsymptotics.BinaryExceptional16T1086
+
+@[expose] public section
 
 /-!
 # Certified exceptional binary carriers
@@ -16,6 +20,7 @@ transport theorems apply with an arbitrary untouched exterior group.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

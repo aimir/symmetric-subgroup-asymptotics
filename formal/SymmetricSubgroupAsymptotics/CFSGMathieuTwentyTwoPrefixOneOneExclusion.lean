@@ -7,6 +7,7 @@ SHA c469ec5a513e2eb29d1f6fc4d53e86368a016cf59d1fffff8a2c751df27d4237.
 No diagnostic count is trusted: every rejection below needs the primary
 kernel check. Nothing is asserted for other prefixes or exponent branches. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyTwoPrefixOneOneExclusion

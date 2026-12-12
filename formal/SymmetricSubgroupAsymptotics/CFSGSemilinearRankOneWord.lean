@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Ring.Aut
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Algebra.Group.TypeTags.Hom
+module
+
+public import Mathlib.Algebra.Ring.Aut
+public import Mathlib.Algebra.Field.Basic
+public import Mathlib.Algebra.Group.TypeTags.Hom
+
+@[expose] public section
 
 /-! Group-only interfaces for projected rank-one words. They keep the
 abstract word algebra separate from large original-model quotient types. -/
@@ -21,9 +25,9 @@ theorem image_rank_one_word {K G : Type*} [Field K] [Group G]
     f (u (Multiplicative.ofAdd 1)*(v (Multiplicative.ofAdd 1))⁻¹*u (Multiplicative.ofAdd 1))=
       u (Multiplicative.ofAdd (t : K))*v (Multiplicative.ofAdd (-(t : K)⁻¹))*u (Multiplicative.ofAdd (t : K)) := by
   have hp : f (u (Multiplicative.ofAdd 1))=u (Multiplicative.ofAdd (t : K)) := by
-    simpa only [map_one,mul_one] using hpos 1
+    simpa only [map_one,mul_one] using! hpos 1
   have hn : f (v (Multiplicative.ofAdd 1))=v (Multiplicative.ofAdd ((t : K)⁻¹)) := by
-    simpa only [map_one,mul_one] using hneg 1
+    simpa only [map_one,mul_one] using! hneg 1
   rw [map_mul,map_mul,map_inv,hp,hn]
   have hi : (v (Multiplicative.ofAdd ((t : K)⁻¹)))⁻¹=v (Multiplicative.ofAdd (-(t : K)⁻¹)) :=
     (map_inv v (Multiplicative.ofAdd ((t : K)⁻¹))).symm

@@ -7,6 +7,7 @@ import Mathlib.GroupTheory.GroupAction.Quotient
 case. A transitive action of order1320 has a stabilizer of order110, while
 perfectness makes its literal faithful permutation image even. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics

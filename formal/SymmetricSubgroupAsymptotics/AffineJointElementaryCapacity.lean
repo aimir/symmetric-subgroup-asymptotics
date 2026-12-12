@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.AffineNormalGraphFibre
-import SymmetricSubgroupAsymptotics.CocycleGeneratorBound
+module
+
+public import SymmetricSubgroupAsymptotics.AffineNormalGraphFibre
+public import SymmetricSubgroupAsymptotics.CocycleGeneratorBound
+
+@[expose] public section
 
 /-!
 # Joint affine elementary capacity from invariant and normal-graph codes
@@ -17,6 +21,7 @@ graph in the exact quotient section.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
 noncomputable section
 open scoped BigOperators Classical
@@ -149,6 +154,7 @@ noncomputable def toJointCapacity :
   coefficient := coefficient p pi A E D
   coefficient_nonneg := coefficient_nonneg p pi A E D
   fixed_top_fibre := by
+    letI : Fintype (Subgroup G) := Fintype.ofFinite _
     intro top
     have hpoint : ∀ N : {N : {N : Subgroup G // N.Normal} //
         elementaryLayerTopAxis pi hpi N = top},
@@ -170,7 +176,7 @@ noncomputable def toJointCapacity :
           (Nat.card {N : {N : Subgroup G // N.Normal} //
             elementaryLayerTopAxis pi hpi N = top} : ℝ) *
             (Nat.card A : ℝ) ^ (D.g + 1) := by
-        simpa [nsmul_eq_mul, Nat.card_eq_fintype_card] using hsum
+        simpa [nsmul_eq_mul, Nat.card_eq_fintype_card] using! hsum
       _ ≤ ((Nat.card A : ℝ) ^ D.H *
           (p : ℝ) ^ (D.H * (D.v / p))) *
           (Nat.card A : ℝ) ^ (D.g + 1) := by

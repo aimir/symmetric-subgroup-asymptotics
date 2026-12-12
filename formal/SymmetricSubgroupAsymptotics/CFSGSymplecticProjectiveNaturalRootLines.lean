@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveRootLift
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveRootLift
+
+@[expose] public section
 
 /-! Faithful natural root parameters and projective-point labels in
 the original central quotient. Equality lifts are proved from the
 actual common fixed vector; no recognition certificate is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticTransvectionGeometry
@@ -68,7 +73,7 @@ theorem projectiveNaturalRootLine_eq_iff (r : ℕ) (hr : 0 < r)
       apply LinearEquiv.ext
       intro x
       have h := congrArg (fun g : elementaryRootGroup K (r + 1) => (g.val : Mat K (r + 1)) *ᵥ x) hLift
-      simpa only [actualNaturalRootElement_apply] using h
+      simpa only [actualNaturalRootElement_apply] using! h
     exact transvection_eq_imp_smul (r + 1) v w 1 a.toAdd hv one_ne_zero hT
   · rintro ⟨c, hc, hvc⟩
     rw [hvc]
@@ -81,6 +86,6 @@ theorem projectiveNaturalRootElement_conjugation (r : ℕ) (hr : 0 < r)
       projectiveNaturalRootHom r hr ((g.val : Mat K (r + 1)) *ᵥ v) (Multiplicative.ofAdd a) := by
   let q := QuotientGroup.mk' (Subgroup.center (elementaryRootGroup K (r + 1)))
   have h := congrArg q (actualNaturalRootElement_conjugation r hr g v a)
-  simpa only [map_mul, map_inv] using h
+  simpa only [map_mul, map_inv] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticTransvectionGeometry

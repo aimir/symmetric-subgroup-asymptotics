@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.DihedralFiveNormalChain
-import SymmetricSubgroupAsymptotics.FiniteNormalChainGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.DihedralFiveNormalChain
+public import SymmetricSubgroupAsymptotics.FiniteNormalChainGenerators
+
+@[expose] public section
 
 /-! Every odd-prime dihedral group has the normal chain consisting of
 the bottom subgroup, rotations, and the whole group. This uniform version
 uses a nonzero rotation commutator and no normal-subgroup census. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -85,7 +90,7 @@ theorem normal_total (hp : 2 < p) (A B : Subgroup (DihedralGroup p))
   · left; rw [hA]; exact bot_le
   · rcases normal_eq_bot_or_rotations_or_top hp B hB with hB | hB | hB
     · right; rw [hB]; exact bot_le
-    · left; simpa only [hA, hB] using (le_rfl : (rotations (p := p)) ≤ rotations)
+    · left; simpa only [hA, hB] using! (le_rfl : (rotations (p := p)) ≤ rotations)
     · left; rw [hB]; exact le_top
   · right; rw [hA]; exact le_top
 

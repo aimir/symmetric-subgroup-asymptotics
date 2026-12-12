@@ -9,6 +9,8 @@ does not assume that the kernel is a monomial ideal or that the outer
 extension splits. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 open BinaryBooleanFourPolynomialCoordinates
@@ -65,7 +67,7 @@ theorem rank_nine_elementary_kernel_finrank_le_twelve
       flipIndex i (e ((u i)⁻¹ • e.symm x)) at hh
     simp only [smul_inv_smul,Equiv.apply_symm_apply] at hh
     have he := congrArg (flipIndex i) hh
-    simpa only [flipIndex_involutive i (e ((u i)⁻¹ • e.symm x))] using he.symm
+    simpa only [flipIndex_involutive i (e ((u i)⁻¹ • e.symm x))] using! he.symm
   have hcomm (g : F.top.range) (i : Fin 4) : Commute g (u i) :=
     TransitiveTwoRegularOrbitChart.commutative_of_pow_two hpow g (u i)
   have hd := boolean_four_translation_head_five_dimension_le_twelve

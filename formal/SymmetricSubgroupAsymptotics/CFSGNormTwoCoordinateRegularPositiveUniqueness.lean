@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRegularLeadingBorel
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRegularLeadingWord
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBruhatCover
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRegularLeadingBorel
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRegularLeadingWord
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBruhatCover
+
+@[expose] public section
 
 /-! A positive element with every simple leading coordinate nonzero
 belongs to a unique conjugate of the actual positive group. The proof
@@ -22,7 +26,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀ i, A i i = 2)
     [Fintype (Roots A)] [DecidableEq (Roots A)] [(rootPairing A hs hp).IsIrreducible]
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
-private abbrev Mat (K : Type) := Matrix ((b₀).support ⊕ Roots A) ((b₀).support ⊕ Roots A) K
+abbrev Mat (K : Type) := Matrix ((b₀).support ⊕ Roots A) ((b₀).support ⊕ Roots A) K
 
 theorem mem_normalizer_of_regular_conjugate (K : Type) [Field K] [Finite K]
     (g u : (Mat A hd hs hp ho K)ˣ)

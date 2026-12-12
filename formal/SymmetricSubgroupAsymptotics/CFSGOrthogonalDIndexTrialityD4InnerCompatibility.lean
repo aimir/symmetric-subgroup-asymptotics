@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NaturalCliqueComposition
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4RootCompletionAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPlaneActionFaithful
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NaturalCliqueComposition
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4RootCompletionAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPlaneActionFaithful
+
+@[expose] public section
 
 /-! The original projective inner automorphism action is exactly the
 literal natural elementary action on the SAME quadratic plane carrier. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

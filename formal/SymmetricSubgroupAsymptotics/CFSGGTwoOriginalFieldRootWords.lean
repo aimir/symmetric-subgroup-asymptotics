@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveRootWords
-import SymmetricSubgroupAsymptotics.CFSGSerreFieldDiagram
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveRootWords
+public import SymmetricSubgroupAsymptotics.CFSGSerreFieldDiagram
+
+@[expose] public section
 
 /-! The actual identity-diagram field-tensor automorphism on the SAME
 original Model fixes the literal Weyl words and acts on every one of the
 six positive root parameters by that field automorphism. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoOriginalFieldRootWords

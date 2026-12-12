@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGProjectiveAffineChart
-import SymmetricSubgroupAsymptotics.CFSGProjectiveCoordinateHyperplanes
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveAffineChart
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveCoordinateHyperplanes
+
+@[expose] public section
 
 /-! The actual affine permutation induced by a collineation fixing the
 coordinate points. No coordinatewise or semilinear form is presumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical LinearAlgebra.Projectivization
@@ -11,14 +16,14 @@ namespace SymmetricSubgroupAsymptotics.CFSGProjectiveAffineChart
 open CFSGProjectiveFrameCoordinates
 variable {F n : Type*} [Field F] [Fintype n] [DecidableEq n]
 
-private theorem outside_image
+theorem outside_image
     (f : collineationGroup (F:=F) (n:=Unit⊕n))
     (hf : ∀i : Unit⊕n,f.val (basisPoint (F:=F) i)=basisPoint (F:=F) i)
     (p : Point (F:=F) (n:=n)) (hp : p∉(infinity (F:=F) (n:=n)).projectivization) :
     f.val p∉(infinity (F:=F) (n:=n)).projectivization := by
   exact fun he => hp ((mem_coordinateHyperplane_image_iff f hf (Sum.inl ()) p).mp he)
 
-private theorem outside_inverse
+theorem outside_inverse
     (f : collineationGroup (F:=F) (n:=Unit⊕n))
     (hf : ∀i : Unit⊕n,f.val (basisPoint (F:=F) i)=basisPoint (F:=F) i)
     (p : Point (F:=F) (n:=n)) (hp : p∉(infinity (F:=F) (n:=n)).projectivization) :
@@ -26,7 +31,7 @@ private theorem outside_inverse
   intro he
   apply hp
   have hh := (mem_coordinateHyperplane_image_iff f hf (Sum.inl ()) (f.val.symm p)).mpr he
-  simpa only [Equiv.apply_symm_apply] using hh
+  simpa only [Equiv.apply_symm_apply] using! hh
 
 def complementEquiv
     (f : collineationGroup (F:=F) (n:=Unit⊕n))
@@ -57,6 +62,6 @@ theorem affinePermutation_coord_zero_iff
   have hh := mem_coordinateHyperplane_image_iff f hf (Sum.inr i) (point v)
   rw [←point_affinePermutation f hf v] at hh
   simpa only [point,Submodule.mk_mem_projectivization_iff,mem_coordinateHyperplane,
-    vector_coord] using hh
+    vector_coord] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGProjectiveAffineChart

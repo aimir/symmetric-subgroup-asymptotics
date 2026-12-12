@@ -10,6 +10,9 @@ carry the mathematical obligation, using small table-backed permutations.
 Relators7 and9 are unexponentiated words required to equal identity.
 No proof resource setting is raised. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyThreePresentationWords
@@ -141,22 +144,22 @@ theorem all_relators : ∀ r ∈ CFSG.Models.Presentations.M23.relators,
   simp only [CFSG.Models.Presentations.M23.relators, List.mem_cons, List.not_mem_nil,
     or_false] at hr
   rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · simpa only [map_pow, FreeGroup.lift_apply_of, generators_zero] using relator_zero
-  · simpa only [map_pow, FreeGroup.lift_apply_of, generators_one] using relator_one
+  · simpa only [map_pow, FreeGroup.lift_apply_of, generators_zero] using! relator_zero
+  · simpa only [map_pow, FreeGroup.lift_apply_of, generators_one] using! relator_one
   · simpa only [map_pow, map_mul, FreeGroup.lift_apply_of, generators_zero, generators_one]
-      using relator_two
+      using! relator_two
   · simpa only [map_pow, map_mul, FreeGroup.lift_apply_of, generators_zero, generators_one]
-      using relator_three
+      using! relator_three
   · simpa only [CFSG.Models.commWord, map_pow, map_mul, map_inv, FreeGroup.lift_apply_of,
-      generators_zero, generators_one] using relator_four
+      generators_zero, generators_one] using! relator_four
   · simpa only [map_pow, map_mul, map_inv, pow_one, FreeGroup.lift_apply_of,
-      generators_zero, generators_one] using relator_five
+      generators_zero, generators_one] using! relator_five
   · simpa only [seventhWord, map_pow, map_mul, map_inv, pow_one, FreeGroup.lift_apply_of,
-      generators_zero, generators_one] using relator_six
+      generators_zero, generators_one] using! relator_six
   · simpa only [map_pow, map_mul, FreeGroup.lift_apply_of, generators_zero, generators_one]
-      using relator_seven
+      using! relator_seven
   · simpa only [ninthWord, map_pow, map_mul, map_inv, pow_one, FreeGroup.lift_apply_of,
-      generators_zero, generators_one] using relator_eight
+      generators_zero, generators_one] using! relator_eight
 
 theorem y_ne_one : y ≠ 1 := by
   have hmove : y.val (0 : Fin 23) ≠ 0 := by

@@ -8,6 +8,7 @@ gives that top an actual faithful four-point complement action. Its class
 count is at most five and the original subgroup has at most twenty classes.
 No splitting of the subgroup, top enlargement or stabilizer census occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -21,7 +22,7 @@ private theorem conjugate_translation (φ : H →* MulAut N)
   apply SemidirectProduct.ext
   · change (x.left * φ x.right n) * φ (x.right * 1) (φ x.right⁻¹ x.left⁻¹) = φ x.right n
     have hcancel : φ x.right (φ x.right⁻¹ x.left⁻¹) = x.left⁻¹ := by
-      simpa only [φ.map_inv x.right] using MulAut.apply_inv_self N (φ x.right) x.left⁻¹
+      simpa only [φ.map_inv x.right] using! MulAut.apply_inv_self N (φ x.right) x.left⁻¹
     rw [mul_one, hcancel]
     calc
       (x.left * φ x.right n) * x.left⁻¹ = (x.left * x.left⁻¹) * φ x.right n := by ac_rfl
@@ -49,7 +50,7 @@ theorem projected_preserves_intersection (φ : H →* MulAut N)
   · intro hn
     have hh := forward h⁻¹ (φ h.val n) hn
     change φ h.val⁻¹ (φ h.val n) ∈ K at hh
-    simpa only [map_inv, MulAut.inv_apply_self] using hh
+    simpa only [map_inv, MulAut.inv_apply_self] using! hh
   · exact forward h n
 
 theorem subgroup_class_card_le_twenty_of_intersection_card_four
@@ -82,6 +83,6 @@ theorem subgroup_class_card_le_twenty_of_intersection_card_four
     (Nat.card_le_card_of_surjective (@ConjClasses.mk π.ker _) ConjClasses.mk_surjective).trans
       ((AbelianSemidirectSubgroupCentralizerBound.kernel_card_le_intersection φ L).trans_eq hfour)
   exact (conjugacyClass_card_le_kernel_mul_range π).trans
-    (by simpa using Nat.mul_le_mul hker htop)
+    (by simpa using! Nat.mul_le_mul hker htop)
 
 end SymmetricSubgroupAsymptotics.AbelianSemidirectPlaneKernelClassBound

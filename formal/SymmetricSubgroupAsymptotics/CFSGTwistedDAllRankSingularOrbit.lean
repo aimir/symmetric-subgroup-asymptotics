@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankZeroLastNormalization
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankZeroLastReduction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDAllRankQuadraticPreservation
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRankTwoSingularOrbit
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankZeroLastNormalization
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankZeroLastReduction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDAllRankQuadraticPreservation
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRankTwoSingularOrbit
+
+@[expose] public section
 
 /-! Literal relative-root singular-vector normalization in all ranks
 at least three, and the exact all-rank dispatcher with the genuine
 rank-two norm/Weyl proof. No fixed-group presentation is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -41,7 +46,7 @@ theorem exists_normalize_singular (n : ℕ) (q : CFSG.PrimePower)
       ((a.val : Mat (q.Extension 2) (n + 3)) *ᵥ v) =
         (↑(a.val⁻¹) : Mat (q.Extension 2) (n + 3)) *ᵥ 0 at he
     simpa only [Matrix.mulVec_mulVec, Units.inv_mul, Matrix.one_mulVec,
-      Matrix.mulVec_zero] using he
+      Matrix.mulVec_zero] using! he
   obtain ⟨b, hb⟩ := CFSGTwistedDAllRankZeroLastNormalization.exists_normalize
     n q w hw hap han hwQ hw0
   refine ⟨b * a, ?_⟩

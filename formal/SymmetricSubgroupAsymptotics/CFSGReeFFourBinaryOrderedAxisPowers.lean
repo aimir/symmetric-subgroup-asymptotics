@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedPrefixMatrices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedPrefixMatrices
+
+@[expose] public section
 
 /-! Forward/backward prefix matrices are genuine mutual inverses because
 the ORIGINAL root words are inverse group words. This transports arbitrary
 parameter powers to the same literal conjugated axis matrix, without
 using matrix faithfulness, arbitrary group recognition or finite cases. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedAxisPowers

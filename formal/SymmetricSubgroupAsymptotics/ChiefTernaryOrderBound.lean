@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.SubgroupSeriesValuation
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import SymmetricSubgroupAsymptotics.SubgroupSeriesValuation
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 /-! A safe order bound for the weight of an actual chosen chief series.
 The order valuation is only an upper bound: nonabelian factors still have
 zero chief weight, including when their order is divisible by three. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 variable {R:Type} [Group R] [Finite R]

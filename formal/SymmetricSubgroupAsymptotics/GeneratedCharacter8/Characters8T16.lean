@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryNormalCharacterCriterion
-import Mathlib.Algebra.Group.TransferInstance
-import SymmetricSubgroupAsymptotics.GeneratedNormal8.Registry8T16
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryNormalCharacterCriterion
+public import Mathlib.Algebra.Group.TransferInstance
+public import SymmetricSubgroupAsymptotics.GeneratedNormal8.Registry8T16
+
+@[expose] public section
 
 /-! Exact recorded centres and central involution subgroups of the
 original quotients for 8T16. Analytic character counting is separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 noncomputable section
@@ -16,7 +21,7 @@ abbrev state := BinaryNormal8T16.N0.state
 structure Row where
   index : Fin 32
   deriving DecidableEq,Fintype
-private def rowEquiv : Row ≃ state.Row where
+def rowEquiv : Row ≃ state.Row where
   toFun x := ⟨x.index⟩
   invFun x := ⟨x.index⟩
   left_inv _ := rfl
@@ -45,8 +50,8 @@ local instance : Group Row := by
 
 def centreGenerator : Row := ⟨(18 : Fin 32)⟩
 def omegaGenerator : Row := ⟨(18 : Fin 32)⟩
-private def centreRows (j : Fin 2) : Row := ⟨((if j.val < 1 then 0 else 18) : Fin 32)⟩
-private def omegaRows (j : Fin 2) : Row := ⟨((if j.val < 1 then 0 else 18) : Fin 32)⟩
+def centreRows (j : Fin 2) : Row := ⟨((if j.val < 1 then 0 else 18) : Fin 32)⟩
+def omegaRows (j : Fin 2) : Row := ⟨((if j.val < 1 then 0 else 18) : Fin 32)⟩
 
 def centreCertificate : FiniteCayleyCertificate (fun _ : Fin 1 => centreGenerator) 2 where
   elements := centreRows
@@ -102,7 +107,7 @@ theorem omegaGenerator_original : originalRowEquiv
 
 def criterion : BinaryNormalCharacterCriterion Row 8 where
   dimension := 1
-  cardinal := by simpa using omega_card
+  cardinal := by simpa using! omega_card
   gap := by decide +kernel
 
 def originalEquiv : Row ≃* (BinaryNormal8T16.Source ⧸ BinaryNormal8T16.N0.kernel) := by

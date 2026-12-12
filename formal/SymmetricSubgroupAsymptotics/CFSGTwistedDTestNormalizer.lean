@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAmbientSylowFlag
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDPartialFlagUpper
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBorelSoluble
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAmbientSylowFlag
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDPartialFlagUpper
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBorelSoluble
+
+@[expose] public section
 
 /-! The normalizer of any actual defining-p subgroup containing the
 chain/folded-fork tests is soluble. Genuine D component parity supplies
 the final triangular step; no fixed-group recognition is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -41,9 +46,9 @@ theorem normalizer_triangular (p : ℕ) [Fact p.Prime] [CharP K p]
 theorem normalizer_soluble (p : ℕ) [Fact p.Prime] [CharP K p]
     (P : Subgroup (elementaryRootGroup K (s + 4))) (hP : IsPGroup p P)
     (hT : ∀ i, testRoot K s i ∈ P) :
-    IsSolvable (Subgroup.normalizer (P : Set (elementaryRootGroup K (s + 4)))) := by
+    Group.IsSolvable (Subgroup.normalizer (P : Set (elementaryRootGroup K (s + 4)))) := by
   let N := Subgroup.normalizer (P : Set (elementaryRootGroup K (s + 4)))
-  letI : IsSolvable (borel K (s + 4)) := borel_soluble K (s + 4)
+  letI : Group.IsSolvable (borel K (s + 4)) := borel_soluble K (s + 4)
   let f : N →* borel K (s + 4) :=
     { toFun := fun g => ⟨g.val, normalizer_triangular K s p P hP hT g.val g.property⟩
       map_one' := Subtype.ext rfl

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.BinaryTopNormalRegistry
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryTopNormalRegistry
+
+@[expose] public section
 
 /-! The exact normal-step tests can be checked in the displayed quotient
 image. This avoids evaluating group words for products in the source row
 group; the tested kernel remains the kernel of the same actual homomorphism. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.BinaryTopKernelData
 
 variable {G ι : Type*} [Group G] (S : BinaryTopKernelData G)

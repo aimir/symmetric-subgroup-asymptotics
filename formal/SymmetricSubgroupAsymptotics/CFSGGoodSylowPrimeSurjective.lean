@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGGoodSylowPrime
-import SymmetricSubgroupAsymptotics.SylowActualNormalizerLift
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGoodSylowPrime
+public import SymmetricSubgroupAsymptotics.SylowActualNormalizerLift
+
+@[expose] public section
 
 /-! Good Sylow data descends through the actual surjective homomorphism.
 Normalizer surjectivity is the proved Frattini lifting theorem for the
@@ -44,7 +48,7 @@ theorem goodSylowPrime_surjective {G H : Type*} [Group G] [Finite G] [Group H]
   refine ⟨hprime,Q,f g,?_,?_⟩
   · let N := Subgroup.normalizer (P : Set G)
     let M := Subgroup.normalizer (((P : Subgroup G).map f) : Set H)
-    letI goodSylowPrimeSurjectiveNormalizer : IsSolvable N := hsol
+    letI goodSylowPrimeSurjectiveNormalizer : Group.IsSolvable N := hsol
     let fn : N →* M :=
       { toFun := fun x => ⟨f x.val,
           (P : Subgroup G).le_normalizer_map f ⟨x.val,x.property,rfl⟩⟩
@@ -54,7 +58,7 @@ theorem goodSylowPrime_surjective {G H : Type*} [Group G] [Finite G] [Group H]
       intro y
       obtain ⟨x,hx,hxy⟩ := SylowActualNormalizerLift.exists_lift f hf P y.val y.property
       exact ⟨⟨x,hx⟩,Subtype.ext hxy⟩
-    exact solvable_of_surjective (f := fn) hfn
+    exact Group.isSolvable_of_surjective (f := fn) hfn
   · exact two_conjugates_generate_surjective f hf (P : Subgroup G) g hgen
 
 end SymmetricSubgroupAsymptotics.CFSGReduction

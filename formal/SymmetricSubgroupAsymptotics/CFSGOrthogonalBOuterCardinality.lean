@@ -1,10 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBAutomorphismCardinality
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSpecialIsometryIndex
-import SymmetricSubgroupAsymptotics.CFSGOuterCardinalityCancellation
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBProjectiveEquiv
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBProjectiveRealization
-import Lean.Elab.Tactic.Omega
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBAutomorphismCardinality
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSpecialIsometryIndex
+public import SymmetricSubgroupAsymptotics.CFSGOuterCardinalityCancellation
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBProjectiveEquiv
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBProjectiveRealization
+public import Lean.Elab.Tactic.Omega
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+
+@[expose] public section
 
 /-! Actual inner/outer cancellation for the SAME odd-B projective
 model. The checked polar reconstruction bounds Aut by SO times field
@@ -12,6 +16,7 @@ automorphisms; the checked actual SO/elementary index is at most two.
 The actual elementary centre is trivial. No recognition callback or
 extra scalar-kernel factor is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBOuterCardinality

@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.NonaffineTripleSmallDegreeOrdinaryAggregate
 local degrees 20 through 31. Its actual outer quotient, rather than a
 separate quotient bound, enters the original block recurrence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalNonaffineTripleSmallDegreeOrdinaryStep
 open PrimitiveSocleRawStructure TraceyStrictlySmallerTransitiveActions
@@ -46,8 +47,8 @@ theorem genRank_le_ceiling (i : block.Points)
   have hdegree := PrimitiveSocleLeastIndexDegreeComparison.least_index_le_degree D ell hell
   have hlog : Real.logb 2 (r : ℝ) ≤ 5 := by
     have hh := IntegerLogSquareRootCeilingCertificate.log_upper r 1 5 (by omega) (by decide)
-      (by simpa only [pow_one] using (show r ≤ 2^5 by omega))
-    simpa only [Nat.cast_one,div_one] using hh
+      (by simpa only [pow_one] using! (show r ≤ 2^5 by omega))
+    simpa only [Nat.cast_one,div_one] using! hh
   have hout : (Nat.card (Outer D.Simple) : ℝ) ≤ 32 := by
     have h := houter.log_six_of_le hell0 hdegree
     linarith only [h,hlog]
@@ -58,7 +59,7 @@ theorem genRank_le_ceiling (i : block.Points)
   have hlogOut : Real.logb 2 (Nat.card (Outer D.Simple) : ℝ) ≤ 5 := by
     have h := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
       (by exact_mod_cast (Nat.card_pos (α := Outer D.Simple))) hout
-    simpa only [h32] using h
+    simpa only [h32] using! h
   have hb : (B : ℝ) ≤ 5 := by
     rw [hB]
     exact (ActualWreathUniformLocalOrderCost.cardFactors_le_logb
@@ -67,9 +68,9 @@ theorem genRank_le_ceiling (i : block.Points)
   have htop : (MarkedC4.genRank block.Top : ℝ) ≤ traceyPermutationGeneratorCeiling t := by
     letI : MulAction.IsPretransitive block.Top block.Points := block.top_pretransitive
     exact_mod_cast rank_of_faithful_transitive_action n hbelow block.Top block.Points
-      block.degrees_ge_two.2 (by simpa only [Nat.card_fin] using block.degrees_lt.2)
+      block.degrees_ge_two.2 (by simpa only [Nat.card_fin] using! block.degrees_lt.2)
   have hI : 2 ≤ Fintype.card block.Points := by
-    simpa only [Fintype.card_eq_nat_card] using ht
+    simpa only [Fintype.card_eq_nat_card] using! ht
   have hsource := genRank_le_simple_add_outer_rate_of_one_factor (initialState J block) D i hI hk
   simp only [Fintype.card_eq_nat_card] at hsource
   change (MarkedC4.genRank J : ℝ) ≤ (MarkedC4.genRank D.Simple : ℝ)+
@@ -78,10 +79,10 @@ theorem genRank_le_ceiling (i : block.Points)
   have hcost : (MarkedC4.genRank J : ℝ) ≤ 3+(B : ℝ)*rate t+traceyPermutationGeneratorCeiling t := by
     linarith only [hsource,hsR,htop]
   have hnum := NonaffineTripleSmallDegreeOrdinaryAggregate.cost_le r t hr hsmall ht B hb
-  have hproduct : r*t = n := by simpa only [Nat.card_fin] using block.degree_product
+  have hproduct : r*t = n := by simpa only [Nat.card_fin] using! block.degree_product
   have hceil : (r : ℝ)*(t : ℝ)/Real.sqrt (Real.logb 2 ((r : ℝ)*(t : ℝ))) ≤
       (traceyPermutationGeneratorCeiling n : ℝ) := by
-    simpa only [←hproduct,traceyPermutationGeneratorCeiling,Nat.cast_mul] using
+    simpa only [←hproduct,traceyPermutationGeneratorCeiling,Nat.cast_mul] using!
       Nat.le_ceil (((r*t : ℕ) : ℝ)/Real.sqrt (Real.logb 2 ((r*t : ℕ) : ℝ)))
   exact_mod_cast (hcost.trans hnum).trans hceil
 

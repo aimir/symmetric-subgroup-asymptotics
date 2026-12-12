@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalCentralKernel
-import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedGeneratedGroup
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalOppositeAlignment
-import SymmetricSubgroupAsymptotics.CFSGE6GeckGeneratedParabolics
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalCentralKernel
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedGeneratedGroup
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalOppositeAlignment
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckGeneratedParabolics
+
+@[expose] public section
 
 /-! Exact fixed-root-generated coordinates for the ORIGINAL F4 quotient.
 The literal subgroup equality gives a surjective projection; the actual
@@ -82,7 +86,7 @@ theorem generatedToOriginal_kernel_le_center (K : Type) [Field K] [Finite K]
   apply Subgroup.mem_center_iff.mpr
   intro x
   apply (foldedEquiv K).injective
-  simpa only [map_mul] using Subgroup.mem_center_iff.mp hc (foldedEquiv K x)
+  simpa only [map_mul] using! Subgroup.mem_center_iff.mp hc (foldedEquiv K x)
 
 theorem original_kernel_le_upperGenerated (K : Type) [Field K] [Finite K]
     (p : ℕ) [Fact p.Prime] [CharP K p] [IsSimpleGroup (Projective CartanMatrix.F₄ K)] :

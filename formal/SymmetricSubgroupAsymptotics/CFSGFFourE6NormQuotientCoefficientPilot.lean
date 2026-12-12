@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientRootMatching
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientRootMatching
+
+@[expose] public section
 
 /-! Selected finite coefficient pilot for positive short node 1 and
 positive long node 2. The entries are the normalized simply-laced

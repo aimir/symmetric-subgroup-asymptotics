@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleScalarColumn
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeMiddleField
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleScalarColumn
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeMiddleField
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! The actual original-source column and genuine diagonal residual
 kill the remaining negative middle scalar. The full signed middle field
 action follows from the already proved native torus-normalizer rigidity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalSignedMiddleField
@@ -43,7 +48,7 @@ theorem negativeMiddleAction_eq_fieldAut (m : ℕ) (hm : 0<m) (f : pairStabilize
   obtain ⟨c,hscaled,hcoord⟩ := exists_negative_middle_scaled_common_field m hm f tau hfields
   have hec := negative_middle_scalar_eq_one m hm f tau hfields c hcoord
   subst c
-  simpa only [inv_one,map_one,one_mul] using hscaled
+  simpa only [inv_one,map_one,one_mul] using! hscaled
 
 theorem original_negative_middle_field_action (m : ℕ) (hm : 0<m) (f : pairStabilizer m hm)
     (tau : Field m ≃+* Field m) (hfields : positiveLayerDescription m hm f tau tau)

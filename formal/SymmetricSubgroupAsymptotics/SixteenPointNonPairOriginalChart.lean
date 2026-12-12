@@ -7,6 +7,7 @@ a pair frame. The point chart is retained for the original normal and
 stabilizer transports. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 

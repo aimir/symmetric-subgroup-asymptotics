@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.Sylow
-import Mathlib.GroupTheory.Subgroup.Center
+module
+
+public import Mathlib.GroupTheory.Sylow
+public import Mathlib.GroupTheory.Subgroup.Center
+
+@[expose] public section
 
 /-! The union of the centres of Sylow p-subgroups is intrinsically
 preserved by every automorphism of a finite group. Actual-model proofs

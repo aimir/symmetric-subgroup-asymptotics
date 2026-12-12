@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCoordinateLongRoots
-import Mathlib.LinearAlgebra.Matrix.Permutation
-import Mathlib.Algebra.Group.Units.Hom
-import Mathlib.GroupTheory.Perm.Sign
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCoordinateLongRoots
+public import Mathlib.LinearAlgebra.Matrix.Permutation
+public import Mathlib.Algebra.Group.Units.Hom
+public import Mathlib.GroupTheory.Perm.Sign
+
+@[expose] public section
 
 /-! Every simultaneous permutation of the positive and negative
 coordinate pairs belongs to the SAME elementary C subgroup. Adjacent

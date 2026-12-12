@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualFullPhysicalWordZero
 positive step pays only the uniform epi polynomial; the terminal Case-I
 cost and the vertical P(r) are paid ONCE. No recurrence/count is input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualFixedHistoryBound
@@ -33,7 +34,7 @@ theorem peelFactor_one_le (lit : RDTTheorem46BinaryInput) (C B r : ℕ) :
       have hr : (0 : ℝ)≤r := Nat.cast_nonneg _
       linarith
     · exact ActualNormalFMarkedPeel.kappa4_nonneg lit (2+C)
-  simpa only [one_mul] using mul_le_mul (le_max_right (ActualNormalFMarkedPeel.kappa3 lit (2+C)) 1) hp
+  simpa only [one_mul] using! mul_le_mul (le_max_right (ActualNormalFMarkedPeel.kappa3 lit (2+C)) 1) hp
     (by norm_num : (0 : ℝ) ≤ 1) (le_trans (by norm_num) (le_max_right _ _))
 
 /-- Final bound for every chosen fixed ORIGINAL history. The hypotheses
@@ -66,7 +67,7 @@ theorem card_le
       (show (0 : ℝ)≤1 by norm_num).trans (VerticalHallBase.polynomial_one_le r)
     have he := le_mul_of_one_le_right hp0 (stoppingCost_one_le C B)
     have hh := hz.trans (mul_le_mul_of_nonneg_right he (by positivity))
-    simpa [envelope] using hh
+    simpa [envelope] using! hh
   | succ t ih =>
     intro n G D hD hpositive hcut hG htrans hB
     by_cases hz : normalPriority (n 0) (G 0) ⟨(D.rows 0).val 0,D.normal 0 0⟩=0

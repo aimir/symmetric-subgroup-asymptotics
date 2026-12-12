@@ -5,6 +5,7 @@ import Mathlib.GroupTheory.GroupAction.Basic
 Only the point orbit is needed; no closure of the permutation group or
 normal-subgroup registry is part of the certificate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

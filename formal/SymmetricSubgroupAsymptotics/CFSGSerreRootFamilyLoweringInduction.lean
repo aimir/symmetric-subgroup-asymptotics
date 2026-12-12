@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreFiniteRootActionTable
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreFiniteRootActionTable
+
+@[expose] public section
 
 /-! The lowering half of a whole finite-family source certificate.
 If raises are known below height N, actual nonzero-scalar parent paths

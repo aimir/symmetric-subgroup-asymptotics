@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleLayerCounts
-import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleEndpointOrbit
-import SymmetricSubgroupAsymptotics.AutomorphismSubgroupInversionJoin
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleLayerCounts
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleEndpointOrbit
+public import SymmetricSubgroupAsymptotics.AutomorphismSubgroupInversionJoin
+
+@[expose] public section
 
 /-! The actual nonzero endpoint orbit is paid by the SAME preserving join.
 Adjoining the actual central-modulo-radical involution preserves that same
 endpoint image because its proved action is inversion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleLayerOrbit

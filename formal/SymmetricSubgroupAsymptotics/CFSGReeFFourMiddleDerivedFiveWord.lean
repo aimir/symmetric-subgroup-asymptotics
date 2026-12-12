@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.FourCycleInvolutionFiveProduct
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFixedLaw
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleWeylConstantWord
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylInvolutions
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleParabolicCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.FourCycleInvolutionFiveProduct
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFixedLaw
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleWeylConstantWord
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylInvolutions
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleParabolicCardinality
+
+@[expose] public section
 
 /-! A literal order-five word in the derived fixed group, for every m.
 It is obtained from the checked middle multiplication and constant Weyl
 identity. No Suzuki recognition, known group order, or claim that this
 odd-order word survives the full derived-centre quotient is made. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleDerivedFiveWord
@@ -25,7 +30,7 @@ private theorem parameter_zero (m : ℕ) : fixedMiddleParameter m (0,0) = 1 := b
   apply Subtype.ext
   change fixedMiddleWord m 0 0 = 1
   simpa only [fixedMiddleWord, map_zero, zero_pow (by decide : 2 ≠ 0),
-    zero_mul, add_zero] using middleWord_zero m
+    zero_mul, add_zero] using! middleWord_zero m
 
 def fourCycle (m : ℕ) : originalModelFixed m := fixedMiddleParameter m (1,0)
 
@@ -33,23 +38,23 @@ theorem fourCycle_square (m : ℕ) :
     (fourCycle m)^2 = fixedMiddleParameter m (0,1) := by
   rw [pow_two]
   change fixedMiddleParameter m (1,0)*fixedMiddleParameter m (1,0) = _
-  simpa only [map_one, CharTwo.add_self_eq_zero, zero_add, one_mul] using
+  simpa only [map_one, CharTwo.add_self_eq_zero, zero_add, one_mul] using!
     fixedMiddleParameter_mul m 1 0 1 0
 
 theorem fourCycle_cube (m : ℕ) :
     (fourCycle m)^3 = fixedMiddleParameter m (1,1) := by
   rw [pow_succ, fourCycle_square]
   change fixedMiddleParameter m (0,1)*fixedMiddleParameter m (1,0) = _
-  simpa only [map_zero, zero_add, add_zero, mul_zero] using
+  simpa only [map_zero, zero_add, add_zero, mul_zero] using!
     fixedMiddleParameter_mul m 0 1 1 0
 
 theorem fourCycle_four (m : ℕ) : (fourCycle m)^4 = 1 := by
   have hz : (fixedMiddleParameter m (0,1))^2 = 1 := by
     rw [pow_two, fixedMiddleParameter_mul]
-    simpa only [map_zero, zero_add, CharTwo.add_self_eq_zero, zero_mul, add_zero] using
+    simpa only [map_zero, zero_add, CharTwo.add_self_eq_zero, zero_mul, add_zero] using!
       parameter_zero m
   rw [← fourCycle_square] at hz
-  simpa only [← pow_mul] using hz
+  simpa only [← pow_mul] using! hz
 
 theorem middleWeyl_square (m : ℕ) : (middleFixedWeyl m)^2 = 1 := by
   have hi : (middleFixedWeyl m)⁻¹ = middleFixedWeyl m :=

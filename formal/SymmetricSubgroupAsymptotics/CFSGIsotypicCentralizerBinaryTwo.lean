@@ -9,6 +9,8 @@ dividing six and is soluble. No classification of six-dimensional linear
 groups is an input. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra
 namespace SymmetricSubgroupAsymptotics.CFSGIsotypicCentralizerBinaryTwo
@@ -62,7 +64,7 @@ theorem binary_twofold_centralizer_soluble
     (tau : Representation (ZMod 2) S W) (hirr : Representation.IsIrreducible tau)
     (hf : Function.Injective tau) (hnc : ¬ IsMulCommutative S)
     (hd : Module.finrank (ZMod 2) W = 3) :
-    IsSolvable (linearCentralizer (repeated (I:=Fin 2) tau)) := by
+    Group.IsSolvable (linearCentralizer (repeated (I:=Fin 2) tau)) := by
   letI : Finite (linearCentralizer (repeated (I:=Fin 2) tau)) :=
     Finite.of_injective (fun e : linearCentralizer (repeated (I:=Fin 2) tau) =>
       (e.val : (Fin 2 → W) → (Fin 2 → W))) (by

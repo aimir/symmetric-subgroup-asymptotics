@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6SimpleGeneratedParameters
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddlePairedCollecting
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleFactorInjective
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6SimpleGeneratedParameters
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddlePairedCollecting
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleFactorInjective
+
+@[expose] public section
 
 /-! The original F4 middle commutator retains its literal a^2 b and
 coefficient-one -ab factors. Their positive matrix witnesses and actual
 positive projection injection recover the second original factor. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical commutatorElement
@@ -98,7 +103,7 @@ theorem original_middleFactor_snd_eq (K : Type) [Field K] [Finite K]
   have hproj : generatedToOriginal K x.val=generatedToOriginal K y.val := by
     change generatedToOriginal K (middleLongInGenerated K r*middleShortInGenerated K a)=
       generatedToOriginal K (middleLongInGenerated K r'*middleShortInGenerated K a')
-    simpa only [map_mul,middleLongInGenerated_original,middleShortInGenerated_original] using he
+    simpa only [map_mul,middleLongInGenerated_original,middleShortInGenerated_original] using! he
   have hxy : x=y := rootPart_positive_original_injective K p hproj
   have hraw := congrArg (fun z : U=>z.val.val) hxy
   change (middleLongInGenerated K r).val*(middleShortInGenerated K a).val=
@@ -123,6 +128,6 @@ theorem original_middle_commutator (K : Type) [Field K] [Finite K]
     rw [simpleInGenerated_val,simpleInGenerated_val,middleLongInGenerated_val,middleShortInGenerated_val]
     exact middle_paired_commutator K (RingEquiv.refl K) a b rfl
   simpa only [map_commutatorElement,map_mul,simpleInGenerated_original,
-    middleLongInGenerated_original,middleShortInGenerated_original] using congrArg (generatedToOriginal K) hJ
+    middleLongInGenerated_original,middleShortInGenerated_original] using! congrArg (generatedToOriginal K) hJ
 
 end SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalMiddleFactors

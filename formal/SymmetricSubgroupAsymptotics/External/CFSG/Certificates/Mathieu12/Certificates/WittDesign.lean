@@ -212,7 +212,7 @@ theorem mem_wittBlockList_of_mem_wittBlocks {B : Block} (hB : B ∈ wittBlocks) 
 /-- Any member of `wittBlockList` is one of the indexed candidate blocks. -/
 theorem exists_wittBlockAt_eq_get (i : Fin wittBlockList.length) :
     ∃ j : Fin 132, wittBlockList.get i = wittBlockAt j := by
-  let j : Fin 132 := ⟨i.1, by simpa [wittBlockList_length] using i.2⟩
+  let j : Fin 132 := ⟨i.1, by simpa [wittBlockList_length] using! i.2⟩
   refine ⟨j, ?_⟩
   unfold wittBlockAt
   congr
@@ -614,7 +614,7 @@ theorem outside_commuting_pairings_eq_id (f : Outside → Outside)
     have hfixed : sigma0 (f 0) = f 0 := by
       have h := hcomm 0
       have h0 : sigma0 0 = 0 := by decide
-      simpa [h0] using h.symm
+      simpa [h0] using! h.symm
     exact (sigma0_fixed_iff (f 0)).mp hfixed
   · have hcomm : CommutesWithOutside f sigma1 :=
       CommutesWithOutside.mul
@@ -623,7 +623,7 @@ theorem outside_commuting_pairings_eq_id (f : Outside → Outside)
     have hfixed : sigma1 (f 1) = f 1 := by
       have h := hcomm 1
       have h1 : sigma1 1 = 1 := by decide
-      simpa [h1] using h.symm
+      simpa [h1] using! h.symm
     exact (sigma1_fixed_iff (f 1)).mp hfixed
   · have hcomm : CommutesWithOutside f sigma2 :=
       CommutesWithOutside.mul
@@ -632,7 +632,7 @@ theorem outside_commuting_pairings_eq_id (f : Outside → Outside)
     have hfixed : sigma2 (f 2) = f 2 := by
       have h := hcomm 2
       have h2 : sigma2 2 = 2 := by decide
-      simpa [h2] using h.symm
+      simpa [h2] using! h.symm
     exact (sigma2_fixed_iff (f 2)).mp hfixed
   · have hcomm : CommutesWithOutside f sigma3 :=
       CommutesWithOutside.mul
@@ -641,7 +641,7 @@ theorem outside_commuting_pairings_eq_id (f : Outside → Outside)
     have hfixed : sigma3 (f 3) = f 3 := by
       have h := hcomm 3
       have h3 : sigma3 3 = 3 := by decide
-      simpa [h3] using h.symm
+      simpa [h3] using! h.symm
     exact (sigma3_fixed_iff (f 3)).mp hfixed
   · have hcomm : CommutesWithOutside f sigma4 :=
       CommutesWithOutside.mul
@@ -650,7 +650,7 @@ theorem outside_commuting_pairings_eq_id (f : Outside → Outside)
     have hfixed : sigma4 (f 4) = f 4 := by
       have h := hcomm 4
       have h4 : sigma4 4 = 4 := by decide
-      simpa [h4] using h.symm
+      simpa [h4] using! h.symm
     exact (sigma4_fixed_iff (f 4)).mp hfixed
   · have hcomm : CommutesWithOutside f sigma5 :=
       CommutesWithOutside.mul
@@ -659,7 +659,7 @@ theorem outside_commuting_pairings_eq_id (f : Outside → Outside)
     have hfixed : sigma5 (f 5) = f 5 := by
       have h := hcomm 5
       have h5 : sigma5 5 = 5 := by decide
-      simpa [h5] using h.symm
+      simpa [h5] using! h.symm
     exact (sigma5_fixed_iff (f 5)).mp hfixed
 
 /-- The outside coordinates as points of the degree-12 action. -/
@@ -775,7 +775,7 @@ theorem fixed_five_preserves_wittBlocks_fixes_six (g : Perm12)
     g 6 = 6 := by
   have hB : ({0, 1, 2, 3, 4, g 6} : Block) ∈ wittBlocks := by
     have hB0 := hg.1 ({0, 1, 2, 3, 4, 6} : Block) (by decide)
-    simpa [blockMap, h0, h1, h2, h3, h4] using hB0
+    simpa [blockMap, h0, h1, h2, h3, h4] using! hB0
   exact (seed_block_mem_iff (g 6)).mp hB
 
 /-- A permutation fixing `{0,1,2,3,4,6}` sends outside points to outside points. -/
@@ -786,41 +786,41 @@ theorem perm_maps_outsidePoint (g : Perm12)
   rw [isOutsidePoint_iff]
   constructor
   · intro h
-    have : g (outsidePoint i) = g 0 := by simpa [h0] using h
+    have : g (outsidePoint i) = g 0 := by simpa [h0] using! h
     have hi : outsidePoint i = 0 := g.injective this
     have hout := outsidePoint_isOutside i
     rw [isOutsidePoint_iff] at hout
     exact hout.1 hi
   constructor
   · intro h
-    have : g (outsidePoint i) = g 1 := by simpa [h1] using h
+    have : g (outsidePoint i) = g 1 := by simpa [h1] using! h
     have hi : outsidePoint i = 1 := g.injective this
     have hout := outsidePoint_isOutside i
     rw [isOutsidePoint_iff] at hout
     exact hout.2.1 hi
   constructor
   · intro h
-    have : g (outsidePoint i) = g 2 := by simpa [h2] using h
+    have : g (outsidePoint i) = g 2 := by simpa [h2] using! h
     have hi : outsidePoint i = 2 := g.injective this
     have hout := outsidePoint_isOutside i
     rw [isOutsidePoint_iff] at hout
     exact hout.2.2.1 hi
   constructor
   · intro h
-    have : g (outsidePoint i) = g 3 := by simpa [h3] using h
+    have : g (outsidePoint i) = g 3 := by simpa [h3] using! h
     have hi : outsidePoint i = 3 := g.injective this
     have hout := outsidePoint_isOutside i
     rw [isOutsidePoint_iff] at hout
     exact hout.2.2.2.1 hi
   constructor
   · intro h
-    have : g (outsidePoint i) = g 4 := by simpa [h4] using h
+    have : g (outsidePoint i) = g 4 := by simpa [h4] using! h
     have hi : outsidePoint i = 4 := g.injective this
     have hout := outsidePoint_isOutside i
     rw [isOutsidePoint_iff] at hout
     exact hout.2.2.2.2.1 hi
   · intro h
-    have : g (outsidePoint i) = g 6 := by simpa [h6] using h
+    have : g (outsidePoint i) = g 6 := by simpa [h6] using! h
     have hi : outsidePoint i = 6 := g.injective this
     have hout := outsidePoint_isOutside i
     rw [isOutsidePoint_iff] at hout
@@ -856,7 +856,7 @@ theorem outsideMap_commutes_tau0123 (g : Perm12) (hg : PreservesWittBlocks g)
   have hMapped :
       ({0, 1, 2, 3, outsidePoint (outsideMap g i),
         outsidePoint (outsideMap g (tau0123 i))} : Block) ∈ wittBlocks := by
-    simpa [blockMap, h0, h1, h2, h3, ← hi, ← hit] using hImage
+    simpa [blockMap, h0, h1, h2, h3, ← hi, ← hit] using! hImage
   exact (quad0123_pair_mem_iff (outsideMap g i) (outsideMap g (tau0123 i))).mp hMapped
 
 /-- A block-preserving fixed-five permutation commutes with `tau0124` on outside points. -/
@@ -874,7 +874,7 @@ theorem outsideMap_commutes_tau0124 (g : Perm12) (hg : PreservesWittBlocks g)
   have hMapped :
       ({0, 1, 2, 4, outsidePoint (outsideMap g i),
         outsidePoint (outsideMap g (tau0124 i))} : Block) ∈ wittBlocks := by
-    simpa [blockMap, h0, h1, h2, h4, ← hi, ← hit] using hImage
+    simpa [blockMap, h0, h1, h2, h4, ← hi, ← hit] using! hImage
   exact (quad0124_pair_mem_iff (outsideMap g i) (outsideMap g (tau0124 i))).mp hMapped
 
 /-- A block-preserving fixed-five permutation commutes with `tau0134` on outside points. -/
@@ -892,7 +892,7 @@ theorem outsideMap_commutes_tau0134 (g : Perm12) (hg : PreservesWittBlocks g)
   have hMapped :
       ({0, 1, 3, 4, outsidePoint (outsideMap g i),
         outsidePoint (outsideMap g (tau0134 i))} : Block) ∈ wittBlocks := by
-    simpa [blockMap, h0, h1, h3, h4, ← hi, ← hit] using hImage
+    simpa [blockMap, h0, h1, h3, h4, ← hi, ← hit] using! hImage
   exact (quad0134_pair_mem_iff (outsideMap g i) (outsideMap g (tau0134 i))).mp hMapped
 
 /-- A block-preserving fixed-five permutation commutes with `tau0234` on outside points. -/
@@ -910,7 +910,7 @@ theorem outsideMap_commutes_tau0234 (g : Perm12) (hg : PreservesWittBlocks g)
   have hMapped :
       ({0, 2, 3, 4, outsidePoint (outsideMap g i),
         outsidePoint (outsideMap g (tau0234 i))} : Block) ∈ wittBlocks := by
-    simpa [blockMap, h0, h2, h3, h4, ← hi, ← hit] using hImage
+    simpa [blockMap, h0, h2, h3, h4, ← hi, ← hit] using! hImage
   exact (quad0234_pair_mem_iff (outsideMap g i) (outsideMap g (tau0234 i))).mp hMapped
 
 /-- A block-preserving fixed-five permutation commutes with `tau1234` on outside points. -/
@@ -928,7 +928,7 @@ theorem outsideMap_commutes_tau1234 (g : Perm12) (hg : PreservesWittBlocks g)
   have hMapped :
       ({1, 2, 3, 4, outsidePoint (outsideMap g i),
         outsidePoint (outsideMap g (tau1234 i))} : Block) ∈ wittBlocks := by
-    simpa [blockMap, h1, h2, h3, h4, ← hi, ← hit] using hImage
+    simpa [blockMap, h1, h2, h3, h4, ← hi, ← hit] using! hImage
   exact (quad1234_pair_mem_iff (outsideMap g i) (outsideMap g (tau1234 i))).mp hMapped
 
 /--
@@ -949,11 +949,11 @@ theorem fixed_five_preserves_wittBlocks_eq_one (g : Perm12)
   apply Equiv.ext
   intro x
   fin_cases x
-  · simpa using h0
-  · simpa using h1
-  · simpa using h2
-  · simpa using h3
-  · simpa using h4
+  · simpa using! h0
+  · simpa using! h1
+  · simpa using! h2
+  · simpa using! h3
+  · simpa using! h4
   · have hmap := houtside (0 : Outside)
     have happly := outsideMap_apply g h0 h1 h2 h3 h4 h6 (0 : Outside)
     have hp : outsidePoint (0 : Outside) = 5 := by decide
@@ -962,7 +962,7 @@ theorem fixed_five_preserves_wittBlocks_eq_one (g : Perm12)
       _ = outsidePoint (outsideMap g 0) := happly.symm
       _ = outsidePoint (0 : Outside) := by rw [hmap]
       _ = 5 := hp
-  · simpa using h6
+  · simpa using! h6
   · have hmap := houtside (1 : Outside)
     have happly := outsideMap_apply g h0 h1 h2 h3 h4 h6 (1 : Outside)
     have hp : outsidePoint (1 : Outside) = 7 := by decide

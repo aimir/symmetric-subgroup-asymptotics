@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.PermutationSectionNormalGenerators
 /-! Ordinary generator bounds for the actual kernel supported on a primitive
 head orbit.  Its image is normal in the actual primitive permutation image. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -81,7 +84,7 @@ theorem primitiveNormal_genRank_bound_all
   · exact (primitiveNormal_genRank_bound hgen U hprimitive N hlarge).trans (by omega)
   · have hlog : 1 ≤ Nat.log2 (Fintype.card X) := by
       rw [Nat.log2_eq_log_two]
-      exact (Nat.le_log_iff_pow_le (by decide : 1 < 2) (by omega)).mpr (by simpa using hr)
+      exact (Nat.le_log_iff_pow_le (by decide : 1 < 2) (by omega)).mpr (by simpa using! hr)
     exact (smallPermutationNormal_genRank_bound U N (by omega)).trans (by omega)
 
 /-- The ordinary kernel rank adds to that of the actual image. -/

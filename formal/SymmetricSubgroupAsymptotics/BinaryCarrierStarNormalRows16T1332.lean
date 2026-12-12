@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierAboveDerivedRows16
-import SymmetricSubgroupAsymptotics.BinaryCarrierStarCrossingRows16T1332
-import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalRows16T1332
-import SymmetricSubgroupAsymptotics.BinaryCarrierStarIntermediate16T1332
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierAboveDerivedRows16
+public import SymmetricSubgroupAsymptotics.BinaryCarrierStarCrossingRows16T1332
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalRows16T1332
+public import SymmetricSubgroupAsymptotics.BinaryCarrierStarIntermediate16T1332
+
+@[expose] public section
 
 /-! Exhaustive row alternatives for every normal axis of the literal
 original 16T1332 group. The four branches retain the actual containments
@@ -9,6 +13,7 @@ relative to D and R_D. Exact profiles are used in the two branches inside
 D; the other branches retain their proved upper rows. No normal is
 identified with a numerical label, and no weight or owner claim is made. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierStarNormalRows16T1332
@@ -31,11 +36,11 @@ theorem intermediate_actualRow_three_cases (N : NormalAxis Original)
       PrimeDerivedOrderTwoProfiles.profile N.1 = (3,5,3,1,4,1) :=
     BinaryCarrierStarIntermediate16T1332.normal_profile N.1 hRN hND
   rcases hp with h | h | h
-  · exact Or.inl (by simpa only [rowOfProfile, Nat.cast_one] using
+  · exact Or.inl (by simpa only [rowOfProfile, Nat.cast_one, Nat.cast_ofNat] using
       actualRow_eq_of_profile (A := factor) N (1,3,1,1,4,3) h)
-  · exact Or.inr (Or.inl (by simpa only [rowOfProfile, Nat.cast_one] using
+  · exact Or.inr (Or.inl (by simpa only [rowOfProfile, Nat.cast_one, Nat.cast_ofNat] using
       actualRow_eq_of_profile (A := factor) N (2,4,2,1,4,2) h))
-  · exact Or.inr (Or.inr (by simpa only [rowOfProfile, Nat.cast_one] using
+  · exact Or.inr (Or.inr (by simpa only [rowOfProfile, Nat.cast_one, Nat.cast_ofNat] using
       actualRow_eq_of_profile (A := factor) N (3,5,3,1,4,1) h))
 
 /-- N=D belongs to the above-derived branch and N=R to the small branch.

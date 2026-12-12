@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.CyclicSylowTwoTransitivePowerAction
 /-! A cyclic binary seed inside a nonbinary faithful transitive2-power
 point action lies inside a strictly larger actual binary subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

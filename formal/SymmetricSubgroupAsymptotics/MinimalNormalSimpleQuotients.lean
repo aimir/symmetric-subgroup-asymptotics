@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.ChiefConjugateIntersections
-import SymmetricSubgroupAsymptotics.MaximalNormalQuotient
-import Mathlib.GroupTheory.IsPerfect
+module
+
+public import SymmetricSubgroupAsymptotics.ChiefConjugateIntersections
+public import SymmetricSubgroupAsymptotics.MaximalNormalQuotient
+public import Mathlib.GroupTheory.IsPerfect
+
+@[expose] public section
 
 /-! A finite nonabelian minimal normal subgroup has literal jointly faithful
 surjections onto simple perfect groups. We use the ambient conjugates of one

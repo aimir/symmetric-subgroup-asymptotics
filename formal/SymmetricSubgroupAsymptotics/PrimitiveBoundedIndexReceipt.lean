@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.PrimitiveBoundedIndexRows5To11
-import SymmetricSubgroupAsymptotics.PrimitiveBoundedIndexRows12To18
-import SymmetricSubgroupAsymptotics.PrimitiveBoundedIndexRows19To24
-import SymmetricSubgroupAsymptotics.PrimitiveBoundedIndexRows25To29
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveBoundedIndexRows5To11
+public import SymmetricSubgroupAsymptotics.PrimitiveBoundedIndexRows12To18
+public import SymmetricSubgroupAsymptotics.PrimitiveBoundedIndexRows19To24
+public import SymmetricSubgroupAsymptotics.PrimitiveBoundedIndexRows25To29
+
+@[expose] public section
 
 /-!
 # Complete bounded primitive quotient-index receipt
@@ -12,6 +16,7 @@ single large kernel reduction.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace SymmetricSubgroupAsymptotics
 

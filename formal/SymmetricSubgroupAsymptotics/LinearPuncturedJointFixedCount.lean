@@ -7,6 +7,7 @@ punctured action. When that action is transitive, the joint commuting
 fixed-point count is |G| times the sum of the class counts of G and one
 actual nonzero stabilizer. No capacity or orbit-count premise is hidden. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators

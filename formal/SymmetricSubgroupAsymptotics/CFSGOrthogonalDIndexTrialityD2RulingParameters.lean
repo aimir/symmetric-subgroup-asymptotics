@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2RulingPlanes
-import Mathlib.LinearAlgebra.Span.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2RulingPlanes
+public import Mathlib.LinearAlgebra.Span.Basic
+
+@[expose] public section
 
 /-! The residual ruling plane remembers exactly its original factor
 line. Thus its projective parameter has no unproved identification or
 extra scalar ambiguity. The inclusion statement also covers zero. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2Coordinates
@@ -22,7 +27,7 @@ theorem columnPlane_le_iff_factor_line_le (u v : Fin 2 → K) :
     funext i
     have hh := congrArg (fun A : Matrix (Fin 2) (Fin 2) K => A i 0) hp
     change v i * p 0 = u i * 1 at hh
-    simpa only [Pi.smul_apply, smul_eq_mul, mul_one, mul_comm] using hh
+    simpa only [Pi.smul_apply, smul_eq_mul, mul_one, mul_comm] using! hh
   · intro h A hA
     have hm : u ∈ Submodule.span K {v} := h (Submodule.mem_span_singleton_self _)
     obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp hm
@@ -45,7 +50,7 @@ theorem rowPlane_le_iff_factor_line_le (u v : Fin 2 → K) :
     funext j
     have hh := congrArg (fun A : Matrix (Fin 2) (Fin 2) K => A 0 j) hp
     change p 0 * v j = 1 * u j at hh
-    simpa only [Pi.smul_apply, smul_eq_mul, one_mul] using hh
+    simpa only [Pi.smul_apply, smul_eq_mul, one_mul] using! hh
   · intro h A hA
     have hm : u ∈ Submodule.span K {v} := h (Submodule.mem_span_singleton_self _)
     obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp hm

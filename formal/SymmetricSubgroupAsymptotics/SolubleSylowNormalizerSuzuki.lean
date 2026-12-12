@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.MarkedC4AschbacherGuralnickSolubleGeneration
 Sylow-normalizer conjugate pairs. The primitive factor, radical-free
 socle, original normalizer and quotient steps are unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.SolubleSylowNormalizerGeneration
@@ -22,8 +25,8 @@ private theorem suzuki_quotient_card_lt {G : Type} [Group G] [Finite G]
   conv_rhs => rw [Subgroup.card_eq_card_quotient_mul_card_subgroup N]
   exact (lt_mul_iff_one_lt_right Nat.card_pos).mpr (N.one_lt_card_iff_ne_bot.mpr hN)
 
-theorem soluble_suzuki_witness (G : Type) [Group G] [Finite G] [IsSolvable G] :
-    ∃ (S : Subgroup G) (g : G), IsSolvable S ∧ Intravariant S ∧
+theorem soluble_suzuki_witness (G : Type) [Group G] [Finite G] [Group.IsSolvable G] :
+    ∃ (S : Subgroup G) (g : G), Group.IsSolvable S ∧ Intravariant S ∧
       Subgroup.normalizer (S : Set G) = S ∧ solubleRadical G ≤ S ∧
         Subgroup.closure ((S : Set G) ∪ S.map (MulAut.conj g).toMonoidHom) = ⊤ := by
   refine ⟨⊤, 1, inferInstance, ?_, Subgroup.normalizer_eq_top ⊤, le_top, ?_⟩
@@ -42,11 +45,11 @@ theorem suzuki_witness_of_simple_normalizerPairs
     (leaf : ∀ (T : Type) [Group T] [Finite T] [IsSimpleGroup T],
       ¬ IsMulCommutative T → ∃ p, SolubleSylowNormalizerPrime T p)
     (G : Type) [Group G] [Finite G] :
-    ∃ (S : Subgroup G) (g : G), IsSolvable S ∧ Intravariant S ∧
+    ∃ (S : Subgroup G) (g : G), Group.IsSolvable S ∧ Intravariant S ∧
       Subgroup.normalizer (S : Set G) = S ∧ solubleRadical G ≤ S ∧
         Subgroup.closure ((S : Set G) ∪ S.map (MulAut.conj g).toMonoidHom) = ⊤ := by
   suffices aux : ∀ n : ℕ, ∀ (A : Type) [Group A] [Finite A], Nat.card A = n →
-      ∃ (S : Subgroup A) (g : A), IsSolvable S ∧ Intravariant S ∧
+      ∃ (S : Subgroup A) (g : A), Group.IsSolvable S ∧ Intravariant S ∧
         Subgroup.normalizer (S : Set A) = S ∧ solubleRadical A ≤ S ∧
           Subgroup.closure ((S : Set A) ∪ S.map (MulAut.conj g).toMonoidHom) = ⊤ by
     exact aux (Nat.card G) G rfl

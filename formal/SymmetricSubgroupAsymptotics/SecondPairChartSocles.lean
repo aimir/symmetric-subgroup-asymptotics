@@ -5,6 +5,7 @@ Only the original point images need literal certificates. The inner
 three-pair action and two possible six-cycle words are checked once. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

@@ -5,6 +5,7 @@ import Mathlib.Tactic.FinCases
 points. No full group table, closure enumeration, or diagnostic receipt
 is used as proof evidence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyTwoElevenWords

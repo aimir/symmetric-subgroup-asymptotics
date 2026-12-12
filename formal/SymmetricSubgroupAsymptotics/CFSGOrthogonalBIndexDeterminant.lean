@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationElements
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.Algebra.CharP.Reduced
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationElements
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.Algebra.CharP.Reduced
+
+@[expose] public section
 
 /-! Every actual B root has determinant one in positive characteristic.
 Its additive parameter has exponent p, while Frobenius is injective on
 the field. This proves determinant one on the SAME generated subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexDeterminant
 open CFSGOrthogonalBSerreMatrices CFSGOrthogonalBGenerationElements

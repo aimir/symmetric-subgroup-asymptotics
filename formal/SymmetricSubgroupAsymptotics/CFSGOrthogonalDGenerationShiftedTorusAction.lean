@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationShiftedRoot
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationStarTorus
-import SymmetricSubgroupAsymptotics.CFSGDiagonalUnitRootAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationShiftedRoot
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationStarTorus
+public import SymmetricSubgroupAsymptotics.CFSGDiagonalUnitRootAction
+
+@[expose] public section
 
 /-! The actual star torus and its Weyl conjugate scale e2-e1 by g^-1
 and g respectively. Both are diagonal in the SAME original coordinates,
 so they commute. These are the second endpoint's one-root filter data. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationShiftedTorusAction
@@ -85,7 +90,7 @@ theorem conjugatedStarDiagonal_values (s : ℕ) (g : Kˣ) :
     inverse_at (cyclePerm (s + 2)) _ _ (cyclePerm_shift (s + 2) true 1 (by omega))
   have hv := starDiagonal_first_values K s g
   simpa only [conjugatedStarDiagonal, Function.comp_apply, h3p, h1p, h1n, h3n]
-    using And.intro hv.2.2.1 (And.intro hv.1 (And.intro hv.2.1 hv.2.2.2.1))
+    using! And.intro hv.2.2.1 (And.intro hv.1 (And.intro hv.2.1 hv.2.2.2.1))
 
 theorem starTorus_shifted_conjugation (s : ℕ) (g : Kˣ) (a : K) :
     starTorus K s g * shiftedShortRoot K s a * (starTorus K s g)⁻¹ =

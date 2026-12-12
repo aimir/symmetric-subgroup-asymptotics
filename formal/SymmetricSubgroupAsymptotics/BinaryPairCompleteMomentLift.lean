@@ -36,7 +36,7 @@ private theorem variable_cold_sum_le
       _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
         (fun J _ _ => hcold J)
   rw [←Finset.sum_filter_add_sum_filter_not Finset.univ hot]
-  exact add_le_add (by simpa only [BinaryKernelRankTailNumerics.raw,one_mul] using hh) hc
+  exact add_le_add (by simpa only [BinaryKernelRankTailNumerics.raw,one_mul] using! hh) hc
 
 private theorem coefficient_le {Q R : Type} [Group Q] [Finite Q] [Group R] [Finite R]
     (m t : ℕ) (hQ : Nat.card Q ≤ 2^m) (hR : Nat.card R ≤ 2^t) :

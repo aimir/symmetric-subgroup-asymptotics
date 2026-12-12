@@ -7,6 +7,9 @@ full original abelianization whenever the exact relative-head extension
 bound saturates. The original lifts are arbitrary, and the original top
 need not be elementary or split off from the pair kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -61,7 +64,7 @@ theorem abelianization_pow_two_of_radical_square_carries
     (F.top_lift_tuple_full u hgen)
   · intro k
     exact F.physical_kernel_pow_two ⟨k.val, by
-      simpa only [MonoidHom.ker_rangeRestrict] using k.property⟩
+      simpa only [MonoidHom.ker_rangeRestrict] using! k.property⟩
   · intro j
     have hr := (hR _).mp (hcarry j)
     rw [hrad] at hr

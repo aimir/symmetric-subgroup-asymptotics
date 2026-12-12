@@ -1,7 +1,12 @@
-import SymmetricSubgroupAsymptotics.BinaryActionRegistry8
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryActionRegistry8
+
+@[expose] public section
 
 /-! All original index-two transitive children of b8_4, checked by generator bits. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 noncomputable section

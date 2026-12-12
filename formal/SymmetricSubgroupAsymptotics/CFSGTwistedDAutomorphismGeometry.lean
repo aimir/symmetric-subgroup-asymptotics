@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDLinearReconstruction
-import SymmetricSubgroupAsymptotics.CFSGTwistedDGlobalFieldComponent
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFieldNormalization
-import SymmetricSubgroupAsymptotics.CFSGQuadraticMaximalPieceRestriction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDLinearReconstruction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDGlobalFieldComponent
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFieldNormalization
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticMaximalPieceRestriction
+
+@[expose] public section
 
 /-! Every actual automorphism of the original nonsplit D model has
 a field-linear factorization on its actual singular points. The common
@@ -9,6 +13,7 @@ field component, all local pieces, and the global similitude are proved
 internally. The conclusion supplies the geometric encoding for the
 outer-order count; it does not assert that count. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDAutomorphismGeometry

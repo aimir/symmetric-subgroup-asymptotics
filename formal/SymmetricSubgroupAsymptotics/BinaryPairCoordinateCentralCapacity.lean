@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairCoordinateCenterCapacity
 /-! Coordinate transport retaining the actual top-centre restriction for
 zero-top-image denominators. The original kernel space remains exact. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics

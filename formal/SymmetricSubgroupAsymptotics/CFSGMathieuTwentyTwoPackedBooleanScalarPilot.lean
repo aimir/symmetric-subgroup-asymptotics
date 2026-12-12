@@ -7,6 +7,7 @@ literal/range Nat lists and Bool comparisons. Every22-point row is encoded in a1
 constructed in raw960Check. Typed range and original-group semantics enter
 only AFTER its Bool equality, via the separately checked encoding bridge. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyTwoPackedBooleanScalarPilot
 open FiniteListBooleanReflection CFSGMathieuTwentyTwoPackedPointMaps

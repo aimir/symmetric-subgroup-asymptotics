@@ -27,6 +27,7 @@ Only state distinctness remains an emitter-side finite check.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -311,7 +312,7 @@ noncomputable def tuple
     have hquot : QuotientGroup.mk' D.generalKernel q = 1 := by
       apply D.generalFamily_faithful hZmud
       intro j
-      simpa only [inflatedGeneral, MonoidHom.comp_apply] using hgeneral j
+      simpa only [inflatedGeneral, MonoidHom.comp_apply] using! hgeneral j
     have hlin : q ∈ ⨅ j, (D.linear j).ker := by
       rw [Subgroup.mem_iInf]
       intro j
@@ -321,7 +322,7 @@ noncomputable def tuple
     have hbot : q ∈ (⨅ j, (D.linear j).ker) ⊓ D.generalKernel :=
       ⟨hlin, hK⟩
     rw [D.kernel_inf] at hbot
-    simpa only [Subgroup.mem_bot] using hbot
+    simpa only [Subgroup.mem_bot] using! hbot
 
 noncomputable def certificate
     (hZmud : ZmudFaithfulCharacterTupleInput) :
@@ -648,7 +649,7 @@ noncomputable def toAxes
   axes :=
     { state := fun j h ↦
         ⟨(D.state j h).toLinearZmud.certificate hZmud, ⟨rfl, rfl⟩, by
-          simpa only [PreE7LinearZmudTupleData.certificate_slope] using
+          simpa only [PreE7LinearZmudTupleData.certificate_slope] using!
             D.state_capacity j h⟩ }
 
 @[simp] theorem toAxes_degree
@@ -737,11 +738,11 @@ noncomputable def toMenuData
   axes := D.axes.toAxes hZmud
   main_state_total_bound := by
     intro b
-    simpa only [PreE7FiniteQcharZmudAxes.toAxes_mainCoefficient] using
+    simpa only [PreE7FiniteQcharZmudAxes.toAxes_mainCoefficient] using!
       D.main_state_total_bound b
   tail_state_total_bound := by
     intro b
-    simpa only [PreE7FiniteQcharZmudAxes.toAxes_tailCoefficient] using
+    simpa only [PreE7FiniteQcharZmudAxes.toAxes_tailCoefficient] using!
       D.tail_state_total_bound b
 
 @[simp] theorem toMenuData_degree

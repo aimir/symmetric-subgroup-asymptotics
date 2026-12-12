@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.TransitiveBlockQuotient
-import SymmetricSubgroupAsymptotics.ImprimitiveBlockEvaluation
+module
+
+public import SymmetricSubgroupAsymptotics.TransitiveBlockQuotient
+public import SymmetricSubgroupAsymptotics.ImprimitiveBlockEvaluation
+
+@[expose] public section
 
 /-! A cover of the original point stabilizer makes the literal action on
 the original block fibre primitive. Its faithful permutation image is the

@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCommonNeighborOutsideGeneral
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOddProjection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCommonNeighborOutsideGeneral
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOddProjection
+
+@[expose] public section
 
 /-! Uniform odd-dimensional reconstruction in the literal signed unitary coordinates. The finite field may have order two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootTorusConjugation
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHighestRootCentral
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelEnvelope
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateOrbitCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootTorusConjugation
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHighestRootCentral
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelEnvelope
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateOrbitCardinality
+
+@[expose] public section
 
 /-! The literal torus normalizes every original lattice-root subgroup,
 and the literal Borel normalizes the dominant-root subgroup. These are

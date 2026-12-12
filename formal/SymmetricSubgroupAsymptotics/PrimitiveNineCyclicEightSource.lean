@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.Non2PreE7CompleteSourceRankTailBridge
 quotient uses KP on every original quotient axis. Its full normal-menu
 coefficient is at most2^8, absorbed by the proved outer-factor allowance. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu

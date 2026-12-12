@@ -15,6 +15,9 @@ axes use finite coordinate envelopes. No lift offset or split extension
 is selected; the exact excess-one adapter supplies the derived-denominator
 and full quotient-abelianization hypotheses. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 open BinaryRegularEightNaturalRegistry (chart0 chart22 chart23 chart30)
@@ -80,9 +83,9 @@ theorem top29_kernel30_all_normal_unit
     have hp := normalF_unit_packet_of_actual_product_bound (⊤ : Subgroup (U ⧸ N)) 8 4
       (by simpa only [MarkedC4.RDTNormalFInterface.targetCommutator,
         MarkedC4.RDTNormalFInterface.targetCentralizer,Subgroup.coe_top,
-        Subgroup.centralizer_univ] using (Nat.mul_le_mul hderived hcenter).trans hprod)
+        Subgroup.centralizer_univ] using! (Nat.mul_le_mul hderived hcenter).trans hprod)
       (by simpa only [MarkedC4.RDTNormalFInterface.targetCentralizer,
-        Subgroup.coe_top,Subgroup.centralizer_univ] using hcenter.trans hzc)
+        Subgroup.coe_top,Subgroup.centralizer_univ] using! hcenter.trans hzc)
     exact ⟨⊤,inferInstance,hp.1,hp.2⟩
   have small (hsmall : Nat.card (F.ambientAxis N) < 8) :
       ∃ W : Subgroup (U ⧸ N), W.Normal ∧
@@ -91,7 +94,7 @@ theorem top29_kernel30_all_normal_unit
         MarkedC4.ActualNormalFMarkedPeel.centralLog W ≤ 4 := by
     let A := F.literalTopAxis BinaryEightTop29CoordinateAction.H hH N
     have hAs : A.toSubmodule = F.ambientAxis N := F.literalTopAxis_space _ hH N
-    rcases BinaryEightTop29SmallAxes.small_space A (by simpa only [hAs] using hsmall) with
+    rcases BinaryEightTop29SmallAxes.small_space A (by simpa only [hAs] using! hsmall) with
       hzero | htwo | hone
     · have haxis : F.ambientAxis N = chart0.space := hAs.symm.trans hzero
       have hz : Nat.card (Subgroup.center (U ⧸ N)) ≤ 2^1 := by

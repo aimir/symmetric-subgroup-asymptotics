@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.GrowingQuotientHotAggregate
+module
+
+public import SymmetricSubgroupAsymptotics.GrowingQuotientHotAggregate
+
+@[expose] public section
 
 /-!
 # Absorbing a subexponential growing menu mass
@@ -10,6 +14,7 @@ absorbed into arbitrarily small `w*n` or `n^2` exponents.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical

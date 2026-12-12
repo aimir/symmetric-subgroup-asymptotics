@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4NormTwo
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDiagramIntegral
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticDiagramIntertwining
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSourceCoefficients
-import SymmetricSubgroupAsymptotics.CFSGSerreConcreteDiagrams
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4NormTwo
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDiagramIntegral
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticDiagramIntertwining
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSourceCoefficients
+public import SymmetricSubgroupAsymptotics.CFSGSerreConcreteDiagrams
+
+@[expose] public section
 
 /-! A quadratic Geck realization of the PINNED original D4 Serre source,
 with genuine triality covariance on its rational quotient, original
@@ -10,6 +14,7 @@ integral lattice and every tensor base change. The exact source-Cartan
 transport is proved; no source injectivity or fixed-group recognition
 is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped TensorProduct

@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMiddleTorusAction
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleScalarSurjectivity
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorusGroup
-import SymmetricSubgroupAsymptotics.CFSGSuzukiBorelSemidirectHom
-import SymmetricSubgroupAsymptotics.CFSGSuzukiCentralAnnihilatorIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMiddleTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleScalarSurjectivity
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorusGroup
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiBorelSemidirectHom
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiCentralAnnihilatorIndex
+
+@[expose] public section
 
 /-! The actual Suzuki unipotent middle chart and an inverse-scalar
 slice of the genuine Ree torus give a semidirect-product homomorphism
 into the SAME original Ree F4 group. Only the central source must be
 faithful; no whole Levi identification or Suzuki simplicity is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSuzukiBorelHom
@@ -49,7 +54,7 @@ theorem extensionHom_central_injective (m : ℕ) (hm : 0 < m) :
     Function.Injective (fun c : Multiplicative (Field m) =>
       extensionHom m hm (SemidirectProduct.inl (centralHom m c))) := by
   intro c d h
-  dsimp only at h
+  dsimp -failIfUnchanged only at h
   rw [extensionHom_inl,extensionHom_inl] at h
   exact centralHom_injective m (originalMiddleEmbedding_injective m hm h)
 

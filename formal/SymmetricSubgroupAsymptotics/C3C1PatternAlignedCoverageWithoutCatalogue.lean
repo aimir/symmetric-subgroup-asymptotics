@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.C1DegreeNinePatternDeletionWithoutCatalogue
 /-! The exact aligned nine-point source restriction uses the proved
 unchanged rank budget on the same deleted model and complement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics

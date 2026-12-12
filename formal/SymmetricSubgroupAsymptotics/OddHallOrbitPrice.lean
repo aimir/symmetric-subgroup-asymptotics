@@ -5,6 +5,9 @@ import Mathlib.Algebra.Field.ZMod
 /-! Literal Mackey orbits of an actual odd Hall subgroup each pay the
 odd part of the original index. No orbit or Hall subgroup is substituted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics

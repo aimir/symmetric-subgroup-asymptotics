@@ -1,6 +1,7 @@
 import SymmetricSubgroupAsymptotics.OddDerivedKernelProperRelativeHead
 import SymmetricSubgroupAsymptotics.PrimeSectionalCharacterRank
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OddKernelCyclicUpperRelativeHead
 local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
@@ -26,12 +27,12 @@ theorem relative_head_le_one {B R : Type} [Group B] [Finite B] [Group R] [Finite
       (Subgroup.inclusion_injective (inf_le_right : M ⊓ beta.ker≤beta.ker))
   obtain ⟨a,ha⟩ := hP.exists_card_eq
   have hzero : Module.finrank (ZMod 2) (PrimeCharacters 2 (M ⊓ beta.ker : Subgroup B))=0 := by
-    have hd := primeCharacters_pow_finrank_dvd_card 2 (M ⊓ beta.ker : Subgroup B)
+    have hd := primeCharacters_pow_finrank_dvd_card' 2 (M ⊓ beta.ker : Subgroup B)
     rw [ha] at hd
     by_contra hn
     have hp : 2∣2^Module.finrank (ZMod 2)
         (PrimeCharacters 2 (M ⊓ beta.ker : Subgroup B)) := by
-      simpa using Nat.pow_dvd_pow 2 (show 1≤Module.finrank (ZMod 2)
+      simpa using! Nat.pow_dvd_pow 2 (show 1≤Module.finrank (ZMod 2)
         (PrimeCharacters 2 (M ⊓ beta.ker : Subgroup B)) from by omega)
     have ht : 2∣3^a := hp.trans hd
     have : 2∣3 := Nat.prime_two.dvd_of_dvd_pow ht

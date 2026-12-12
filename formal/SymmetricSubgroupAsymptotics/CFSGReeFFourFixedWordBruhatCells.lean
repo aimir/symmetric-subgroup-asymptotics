@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPairedModelWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPairedModelWords
+
+@[expose] public section
 
 /-! A fixed original cell admits an actual exceptional-fixed paired word,
 with its original diagonal-normalizer residual retained. Applying the
@@ -6,6 +10,7 @@ proved original cover gives an envelope-word-positive cell in the same
 fixed original Model. The envelope and positive factors are not asserted
 fixed here; that requires the subsequent unique-factor descent. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

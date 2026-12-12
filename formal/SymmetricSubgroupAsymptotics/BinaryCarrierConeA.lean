@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierConeData
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierConeData
+
+@[expose] public section
 
 /-! Exact square certificate for the cone j ≥ 2ell. The two null
 directions are removed by a polynomial identity, not by a PSD assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierCone

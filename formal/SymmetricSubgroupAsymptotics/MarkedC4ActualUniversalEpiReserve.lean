@@ -7,6 +7,7 @@ maximal original tail, degree split, abelian physical block, and R/P source
 geometry are all derived. Only ordinary structural literature and actual
 original quotient maps / selected-target invariants remain as inputs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualUniversalEpiReserve
@@ -88,6 +89,6 @@ open ActualNormalFMarkedPeel ActualMarkZeroNormalRank ActualNonabelianTailLabels
     (by omega) hbinary hcard hfull (tail_full F r A tail htail)
     Q hQ hQcard TQ hTQ d hnormal hb₃ hb₄ hwidth hexcess hzcap hsource hd
   have hw : (((∑ i : Fin t,(n i : ℝ))+w)-w)=(∑ i : Fin t,(n i : ℝ)) := by ring
-  simpa only [hw] using hbound
+  simpa only [hw] using! hbound
 
 end SymmetricSubgroupAsymptotics.MarkedC4.ActualUniversalEpiReserve

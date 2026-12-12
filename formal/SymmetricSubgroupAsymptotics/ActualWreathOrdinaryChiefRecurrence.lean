@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.ActualWreathElementaryOrdinaryStep
-import SymmetricSubgroupAsymptotics.MinimalNormalChartOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.WreathNonabelianChiefOrdinaryStep
-import SymmetricSubgroupAsymptotics.PrimitiveSocleCentralizerRegular
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathElementaryOrdinaryStep
+public import SymmetricSubgroupAsymptotics.MinimalNormalChartOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.WreathNonabelianChiefOrdinaryStep
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleCentralizerRegular
+
+@[expose] public section
 
 /-! A genuine ordinary-generator recurrence along actual local chief
 compressions. Every next state is the existing faithful compressed quotient.
@@ -10,6 +14,7 @@ are genuine ranks of selected internal simple factors. The relation stores
 the actual finite trace, never an assumed numerical rank inequality.
 No Tracey/MN input, simple two-generation, or nonabelian '+1' is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ActualWreathOrdinaryChiefRecurrence
 open PermutationalWreathProduct
@@ -77,7 +82,7 @@ source, with only the genuine final top rank left over. -/
 theorem genRank_le_cost_add_top {i : I} {S : ActualWreathCompressionState Q I} {n : ℕ}
     (h : ChiefCost i S n) : MarkedC4.genRank S.A ≤ n + MarkedC4.genRank Q := by
   induction h with
-  | terminal S hD => simpa only [zero_add] using terminal_rank S hD
+  | terminal S hD => simpa only [zero_add] using! terminal_rank S hD
   | vanishing S D' phi hphi hmin hz n next ih =>
       exact (vanishing_rank S phi hphi hz).trans ih
   | elementary S D' phi hphi hmin C n next ih =>

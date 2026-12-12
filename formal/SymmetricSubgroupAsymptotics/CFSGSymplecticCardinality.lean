@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticRankOneCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticRankOneCardinality
+
+@[expose] public section
 
 /-! The exact natural symplectic order follows from the proved rank-one
 column chart and the literal hyperbolic-pair stabilizer recurrence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticStabilizerCoordinates
@@ -22,11 +27,11 @@ variable (K : Type) [Field K] [Finite K]
       apply Units.ext
       ext i j
       cases i <;> exact Fin.elim0 ‹Fin 0›
-    simpa only [Nat.zero_mul, pow_zero, Finset.range_zero, Finset.prod_empty, one_mul] using hzero
+    simpa only [Nat.zero_mul, pow_zero, Finset.range_zero, Finset.prod_empty, one_mul] using! hzero
   | succ n ih =>
     cases n with
     | zero =>
-      simpa [Finset.prod_range_succ, Nat.mul_comm] using elementary_rankOne_card K
+      simpa [Finset.prod_range_succ, Nat.mul_comm] using! elementary_rankOne_card K
     | succ r =>
       rw [elementary_card_recurrence K (r + 1) (by omega), ih,
         Finset.prod_range_succ (fun i : ℕ => Nat.card K ^ (2 * (i + 1)) - 1) (r + 1)]

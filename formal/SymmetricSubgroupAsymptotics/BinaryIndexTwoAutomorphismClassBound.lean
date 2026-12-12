@@ -7,6 +7,7 @@ of order eight and index two embeds in its literal affine semidirect
 group. The checked all-subgroup affine-eight estimate gives24 classes.
 The module structure is restricted from the same original module. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

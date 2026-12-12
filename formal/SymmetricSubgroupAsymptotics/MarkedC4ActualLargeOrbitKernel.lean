@@ -6,6 +6,7 @@ forgets the small original orbits; its kernel is retained as a subgroup on
 the same original points. It has only small orbits, including fixed points
 on the omitted large orbits. No encoding or counting bound is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualLargeOrbitKernel
@@ -16,7 +17,7 @@ def largePoints : SubMulAction G (Fin b) where
   carrier := {x | C ≤ Nat.card (MulAction.orbit G x)}
   smul_mem' g x hx := by
     change C ≤ Nat.card (MulAction.orbit G (g • x))
-    simpa only [MulAction.orbit_smul] using hx
+    simpa only [MulAction.orbit_smul] using! hx
 
 def projection : G →* Equiv.Perm (largePoints G C) :=
   MulAction.toPermHom G (largePoints G C)
@@ -75,9 +76,9 @@ theorem orbitCutoff (hC : 2 ≤ C) :
 
 /-- The target core belongs to the same bounded-orbit soluble family used
 by the fixed-cutoff reduction. -/
-def solubleTarget [IsSolvable G] (hC : 2 ≤ C) :
+def solubleTarget [Group.IsSolvable G] (hC : 2 ≤ C) :
     OrbitCutoffFamilies.SolubleFamily C b := by
-  letI : IsSolvable (retained G C) :=
+  letI : Group.IsSolvable (retained G C) :=
     solvable_of_solvable_injective
       (f := Subgroup.inclusion (retained_le G C))
       (Subgroup.inclusion_injective _)

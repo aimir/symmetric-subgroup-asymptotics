@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryGeneralLinearMatchingPrimeMultiplicity
-import SymmetricSubgroupAsymptotics.BinaryAffineJointSelectedWindowNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryGeneralLinearMatchingPrimeMultiplicity
+public import SymmetricSubgroupAsymptotics.BinaryAffineJointSelectedWindowNumerics
+
+@[expose] public section
 
 /-! The actual GL orders in dimensions at most six have one shared
 small prime support. The finite reductions concern seven integer order
 divisibilities and one integer factorization, never linear-group elements,
 subgroups, action tables or group-classification rows. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryGeneralLinearSmallPrimeSupport
 open BinaryAffineJointSelectedWindowNumerics BinaryGeneralLinearMatchingPrimeMultiplicity
@@ -28,7 +33,7 @@ theorem GL_primeFactors_subset (d : ℕ) (hd : d ≤ 6) :
       ({2,3,5,7,31} : Finset ℕ) := by
   have hh := Nat.primeFactors_mono (GL_card_dvd_six d hd)
     (Nat.card_pos (α := Matrix.GeneralLinearGroup (Fin 6) (ZMod 2))).ne'
-  simpa only [GL_six_primeFactors] using hh
+  simpa only [GL_six_primeFactors] using! hh
 
 theorem matchingMultiplicity_eq_zero (d q : ℕ) (hd : d ≤ 6)
     (hq : q ∉ ({2,3,5,7,31} : Finset ℕ)) : matchingMultiplicity d q = 0 := by

@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.ActualRankGeneratingTuple
 correlations and lifts survive the fixed-image count. The quotient tuple
 has genuine ordinary rank, bounded by its regular-local action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ActualFullWreathSimpleKernelRecurrence
 open PermutationalWreathProduct ActualFullWreathFamily

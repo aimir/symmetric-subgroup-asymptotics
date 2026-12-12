@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeARootGeometryAction
-import SymmetricSubgroupAsymptotics.CFSGProjectiveIncidence
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeARootGeometryAction
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveIncidence
+
+@[expose] public section
 
 /-! The incidence graph of original projective points and hyperplanes is
 recovered intrinsically from distinct root groups with nontrivial
 intersection. The actual automorphism permutation preserves this graph. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization
@@ -78,10 +83,10 @@ theorem graph_adj_iff_roots (hn : 3≤Fintype.card n) (x y : Vertex (F:=F) (n:=n
       constructor
       · intro h
         refine ⟨Sum.inr_ne_inl,?_⟩
-        simpa only [inf_comm] using (labels_inf_ne_bot_iff hn p f).mpr h
+        simpa only [inf_comm] using! (labels_inf_ne_bot_iff hn p f).mpr h
       · rintro ⟨_,h⟩
         apply (labels_inf_ne_bot_iff hn p f).mp
-        simpa only [inf_comm] using h
+        simpa only [inf_comm] using! h
     | inr g =>
       change False ↔ Sum.inr f≠Sum.inr g ∧ hyperplaneLabel f ⊓ hyperplaneLabel g≠⊥
       constructor
@@ -96,7 +101,7 @@ theorem rootPermutation_graph_iff (p : ℕ) [Fact p.Prime] [CharP F p] (hn : 3�
     (a : MulAut (PSL (F:=F) (n:=Fin d))) (x y : Vertex (F:=F) (n:=Fin d)) :
     (graph (F:=F) (n:=Fin d)).Adj (rootPermutationHom p hn a x) (rootPermutationHom p hn a y) ↔
       (graph (F:=F) (n:=Fin d)).Adj x y := by
-  have hdim : 3≤Fintype.card (Fin d) := by simpa using hn
+  have hdim : 3≤Fintype.card (Fin d) := by simpa using! hn
   rw [graph_adj_iff_roots hdim,graph_adj_iff_roots hdim,
     rootLabel_rootPermutation,rootLabel_rootPermutation,
     ←Subgroup.map_inf _ _ _ a.injective]
@@ -123,8 +128,8 @@ def rootGraphEquiv (p : ℕ) [Fact p.Prime] [CharP F p] (hn : 3≤d)
 omit [Finite F] in
 theorem graph_connected (hn : 3≤d) : (graph (F:=F) (n:=Fin d)).Connected := by
   letI : Nonempty (Fin d) := ⟨⟨0,by omega⟩⟩
-  exact CFSGIncidenceOrientation.connected _ (common_hyperplane (by simpa using hn))
-    (hyperplane_has_point (by simpa using (show 2≤d by omega)))
+  exact CFSGIncidenceOrientation.connected _ (common_hyperplane (by simpa using! hn))
+    (hyperplane_has_point (by simpa using! (show 2≤d by omega)))
 
 end Automorphisms
 end SymmetricSubgroupAsymptotics.CFSGTypeARootIncidenceGraph

@@ -25,8 +25,8 @@ theorem binary_quotient (P : Subgroup G) (hP : Nat.card P=3)
   have hp := D.card_mul_index
   rw [Subgroup.index_eq_card,hm,hG] at hp
   have hc : m*Nat.card (G ⧸ D)=2^k := Nat.eq_of_mul_eq_mul_left
-    (by decide : 0<3) (by simpa only [Nat.mul_assoc] using hp)
-  have hqd : Nat.card (G ⧸ D)∣2^k := ⟨m,by simpa only [Nat.mul_comm] using hc.symm⟩
+    (by decide : 0<3) (by simpa only [Nat.mul_assoc] using! hp)
+  have hqd : Nat.card (G ⧸ D)∣2^k := ⟨m,by simpa only [Nat.mul_comm] using! hc.symm⟩
   obtain ⟨n,hn⟩ := hqd
   intro x
   refine ⟨k,?_⟩
@@ -39,11 +39,11 @@ theorem retained_le_of_binary_quotient (P : Subgroup G) (hP : Nat.card P=3)
   let p : P := ⟨g,hg⟩
   have hp : g^3=1 := by
     have hh := congrArg Subtype.val (pow_card_eq_one' (x := p))
-    simpa only [hP,Subgroup.coe_pow,Subgroup.coe_one] using hh
+    simpa only [hP,Subgroup.coe_pow,Subgroup.coe_one] using! hh
   apply (QuotientGroup.eq_one_iff (N := N) g).mp
   apply (hbinary.powEquiv (by decide : Nat.Coprime 2 3)).injective
   have hc := congrArg (QuotientGroup.mk' N) hp
-  simpa only [IsPGroup.powEquiv_apply,map_pow,map_one,one_pow] using hc
+  simpa only [IsPGroup.powEquiv_apply,map_pow,map_one,one_pow] using! hc
 
 theorem binary_iff_retained_le (P : Subgroup G) (hP : Nat.card P=3)
     (k : ℕ) (hG : Nat.card G=3*2^k) (N : Subgroup G) [N.Normal] :

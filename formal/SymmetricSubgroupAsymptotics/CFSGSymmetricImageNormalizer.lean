@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CFSGSymmetricSylowSelfNormalizer
 map with two-group kernel has a two-group normalizer. The actual action
 image, rather than a guessed ambient Sylow identity, is sufficient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGSymmetricImageNormalizer

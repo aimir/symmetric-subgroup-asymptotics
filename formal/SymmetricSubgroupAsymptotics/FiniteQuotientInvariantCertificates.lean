@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimeRelativeHeadChainCapacity
-import Mathlib.GroupTheory.Subgroup.Centralizer
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeRelativeHeadChainCapacity
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+
+@[expose] public section
 
 /-! Finite generator tests for invariants of the actual quotient G/N.
 The center is counted through its original preimage; the derived group is
 the image of the original derived group. No abstract target group is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 
@@ -37,7 +42,6 @@ theorem quotient_generators_full
     (generators : ι → G) (hgen : Subgroup.closure (Set.range generators)=⊤) :
     Subgroup.closure (Set.range (fun i => QuotientGroup.mk' N (generators i)))=⊤ := by
   have h := congrArg (fun S : Subgroup G => S.map (QuotientGroup.mk' N)) hgen
-  dsimp only at h
   rw [MonoidHom.map_closure,
     Subgroup.map_top_of_surjective _ (QuotientGroup.mk'_surjective N)] at h
   have hs : (QuotientGroup.mk' N) '' Set.range generators =
@@ -104,7 +108,7 @@ theorem commutator_le_of_generator_commutators
     rw [← map_commutatorElement]
     exact (QuotientGroup.eq_one_iff (N := N) _).mpr (hcomm i j)
   letI : IsMulCommutative (Subgroup.closure S) :=
-    Subgroup.isMulCommutative_closure hpair
+    Subgroup.isMulCommutative_closure (fun x hx y hy _ => hpair x hx y hy)
   have hQ (x y : G ⧸ N) : x*y=y*x := by
     have hx : x ∈ Subgroup.closure S := by rw [hS]; trivial
     have hy : y ∈ Subgroup.closure S := by rw [hS]; trivial

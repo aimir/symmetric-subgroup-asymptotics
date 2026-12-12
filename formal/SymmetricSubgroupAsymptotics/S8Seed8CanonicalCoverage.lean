@@ -21,6 +21,7 @@ import SymmetricSubgroupAsymptotics.S8Seed8HighChunk7
 are interchanged by the selected normalizer; their one incomparable join
 contains an actual larger binary subgroup. Original points are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed8CanonicalCoverage
@@ -315,7 +316,7 @@ theorem low_or_escape_of_conjugate (U Q : Subgroup Ambient) (hQU : Q ≤ U)
   · exact Or.inl ⟨i, c, hi⟩
   · right
     have h := PermutationPrimePowerSeedEscape.conjugate 2 16 c⁻¹ _ hescape
-    simpa only [map_inv, inv_smul_smul] using h
+    simpa only [map_inv, inv_smul_smul] using! h
 
 theorem seed_isPGroup : IsPGroup 2 H :=
   IsPGroup.of_card (n := 4) BinaryMenuCayley8T8.exact_card

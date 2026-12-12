@@ -1,10 +1,17 @@
-import SymmetricSubgroupAsymptotics.SubnormalElementaryAbelianIrreducible
-import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.SubnormalElementaryAbelianIrreducible
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
+@[expose] public section
 
 /-! A normal prime-order subgroup that contains its own centralizer
 lies in every nontrivial subnormal subgroup. This uses the actual
 subnormal chain, not a classification of subnormal subgroups. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.PrimeSelfCentralizingSubnormal

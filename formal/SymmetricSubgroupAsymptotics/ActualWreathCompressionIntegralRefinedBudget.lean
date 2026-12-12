@@ -17,6 +17,7 @@ exactly the convention used in the finite affine-capacity table.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -160,7 +161,7 @@ theorem envelope_eta_le_integralRefinedFactorBudget
       let a := Module.finrank (ZMod C.p) C.V
       have hfloor : h ≤ Nat.floor ((a : ℝ) * rate C.p) := by
         apply Nat.le_floor
-        simpa only [hh, a] using hcapacity.1
+        simpa only [hh, a] using! hcapacity.1
       have hslope : 0 ≤ Real.logb 2 C.p / C.p :=
         div_nonneg
           (Real.logb_nonneg (by norm_num)
@@ -235,7 +236,7 @@ theorem envelope_eta_le_integralRefinedFactorBudget_card
     (hcapacity : T.CapacityRateBound rate) :
     T.envelope.eta ≤
       integralRefinedWeightedFactorBudget rate (Nat.card S.D) := by
-  simpa only [T.localFactorOrderProduct_eq_card] using
+  simpa only [T.localFactorOrderProduct_eq_card] using!
     T.envelope_eta_le_integralRefinedFactorBudget hintegral rate hrate hcapacity
 
 /-- Divisor form used by the finite catalogue rows. -/

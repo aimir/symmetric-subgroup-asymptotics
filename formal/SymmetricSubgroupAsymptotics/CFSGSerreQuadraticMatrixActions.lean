@@ -1,11 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixOperators
-import SymmetricSubgroupAsymptotics.CFSGSerreSquareZeroMatrixActions
-import SymmetricSubgroupAsymptotics.CFSGSquareZeroConjugation
-import SymmetricSubgroupAsymptotics.CFSGSerreImageRepresentation
-import SymmetricSubgroupAsymptotics.CFSGSerreModelRootGeneration
-import SymmetricSubgroupAsymptotics.CFSGInvariantSubmoduleAction
-import SymmetricSubgroupAsymptotics.CFSGAlgebraConjugationAction
-import SymmetricSubgroupAsymptotics.CFSGGeneratedActionRange
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixOperators
+public import SymmetricSubgroupAsymptotics.CFSGSerreSquareZeroMatrixActions
+public import SymmetricSubgroupAsymptotics.CFSGSquareZeroConjugation
+public import SymmetricSubgroupAsymptotics.CFSGSerreImageRepresentation
+public import SymmetricSubgroupAsymptotics.CFSGSerreModelRootGeneration
+public import SymmetricSubgroupAsymptotics.CFSGInvariantSubmoduleAction
+public import SymmetricSubgroupAsymptotics.CFSGAlgebraConjugationAction
+public import SymmetricSubgroupAsymptotics.CFSGGeneratedActionRange
+
+@[expose] public section
 
 /-! Quadratic natural-root actions on the SAME original integral image.
 The fourth coefficient is cancelled only by the explicit image-vanishing
@@ -100,7 +104,7 @@ theorem elementaryGroup_le_imageStabilizer :
         ((U neg i t)⁻¹) y∈(baseChange D K).range := by
       rw [root_inv D K U hU hUi]
       exact root_preserves_image D K U hU hUi hfour neg i (-t) y hy
-    simpa only [map_inv] using hh
+    simpa only [map_inv,LinearEquiv.coe_inv] using hh
 
 def elementaryToImageStabilizer : elementaryGroup K U→*stabilizer (baseChange D K).range where
   toFun u := ⟨CFSGAlgebraConjugationAction.action K (Matrix I I K) u.val,

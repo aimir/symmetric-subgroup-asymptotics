@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.OriginalAffineBlockCharacteristicHead
-import SymmetricSubgroupAsymptotics.PrimitiveAffineComplementGLDivisibility
-import SymmetricSubgroupAsymptotics.FiniteGroupPrimeMultiplicityGenerators
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalAffineBlockCharacteristicHead
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineComplementGLDivisibility
+public import SymmetricSubgroupAsymptotics.FiniteGroupPrimeMultiplicityGenerators
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 /-! Actual affine quotient orders divide their defining GL orders, in
 every characteristic. The prime-multiplicity bound retains the SAME
 complement quotient used by the ordinary chief trace. The selected
 ternary cubic order is a scalar product certificate, not a group census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.OriginalAffineQuotientPrimeMultiplicity
@@ -52,7 +57,7 @@ theorem ternary_GL_three_cardFactors :
       (Nat.card (Matrix.GeneralLinearGroup (Fin 3) (ZMod 3))) = 9 := by
   have hh : Nat.card (Matrix.GeneralLinearGroup (Fin 3) (ZMod 3)) =
       ∏ i : Fin 3, (3^3-3^(i : ℕ)) := by
-    simpa only [Fintype.card_eq_nat_card,Nat.card_zmod] using
+    simpa only [Fintype.card_eq_nat_card,Nat.card_zmod] using!
       (Matrix.card_GL_field (𝔽 := ZMod 3) 3)
   rw [hh]
   change ArithmeticFunction.cardFactors 11232 = 9

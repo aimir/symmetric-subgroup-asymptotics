@@ -9,6 +9,7 @@ rotation and an extra last-to-second edge. A single twelve-dimensional
 recurrence and inverse certificate covers all coordinate realizations. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped MonoidAlgebra BigOperators
 

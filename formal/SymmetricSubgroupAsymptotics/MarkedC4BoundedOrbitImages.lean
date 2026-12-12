@@ -7,6 +7,7 @@ Indexing by ALL original points intentionally repeats equal orbits: the
 socle-height maximum is unchanged, and no orbit partition or enumeration
 hypothesis enters this construction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.BoundedOrbitImages
@@ -43,7 +44,7 @@ theorem subdirect_injective : Function.Injective (subdirect G) := by
   exact hx
 
 /-- Every factor is a quotient of the actual soluble source. -/
-theorem image_solvable [IsSolvable G] (x : Fin b) : IsSolvable (Image G x) :=
+theorem image_solvable [Group.IsSolvable G] (x : Fin b) : Group.IsSolvable (Image G x) :=
   solvable_of_surjective (f := projection G x) (projection_surjective G x)
 
 /-- The physical cutoff bounds EACH actual permutation image by the same
@@ -54,7 +55,7 @@ theorem image_card_le_factorial {C : ℕ}
   have hi : Nat.card (Image G x) ≤ Nat.card (Equiv.Perm (Fiber G x)) :=
     Nat.card_le_card_of_injective Subtype.val Subtype.val_injective
   have hc : Fintype.card (Fiber G x) ≤ C := by
-    simpa only [Nat.card_eq_fintype_card] using (hG x).le
+    simpa only [Nat.card_eq_fintype_card] using! (hG x).le
   calc
     Nat.card (Image G x) ≤ Nat.card (Equiv.Perm (Fiber G x)) := hi
     _ = (Fintype.card (Fiber G x)).factorial := by

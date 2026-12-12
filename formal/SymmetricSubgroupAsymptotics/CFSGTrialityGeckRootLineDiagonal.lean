@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckNormalizerEnvelopeTwist
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeWordEnvelope
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionHeightMembership
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBorelRootNormalization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckNormalizerEnvelopeTwist
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeWordEnvelope
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionHeightMembership
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBorelRootNormalization
+
+@[expose] public section
 
 /-! Track precisely the diagonal factors which normalize every actual
 root line. This is stronger than membership in the simultaneous U/V
@@ -70,7 +74,7 @@ theorem same_action_word_ratio_mem (K : Type) [Field K]
   have hlin : linearAction (w ++ inverseWord v) = 1 := by
     rw [linearAction_append,linearAction_inverseWord,he,mul_inv_cancel]
   have hh := identity_word_mem_rootLineDiagonal K (w ++ inverseWord v) hlin
-  simpa only [wordUnit_append,wordUnit_inverseWord] using hh
+  simpa only [wordUnit_append,wordUnit_inverseWord] using! hh
 
 theorem exists_relative_matrix_factor (K : Type) [Field K]
     (w : List (Fin 4))

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.TerminalEstimates
+module
+
+public import SymmetricSubgroupAsymptotics.TerminalEstimates
+
+@[expose] public section
 
 /-!
 # A terminal estimate with the Hall quadratic coefficient
@@ -10,6 +14,7 @@ no subgroup-count or profile-coverage conclusion.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

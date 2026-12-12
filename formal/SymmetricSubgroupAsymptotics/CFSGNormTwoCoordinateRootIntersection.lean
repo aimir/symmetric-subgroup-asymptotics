@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootSubgroup
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNegativeWordCoefficients
-import SymmetricSubgroupAsymptotics.CFSGGradedQuadraticFirstCoefficient
-import SymmetricSubgroupAsymptotics.CFSGNormTwoRootDegreeSeparation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootSubgroup
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNegativeWordCoefficients
+public import SymmetricSubgroupAsymptotics.CFSGGradedQuadraticFirstCoefficient
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoRootDegreeSeparation
+
+@[expose] public section
 
 /-! Distinct ORIGINAL root subgroups intersect trivially in every field.
 The proof projects onto the literal first root degree, before any possible
@@ -50,12 +54,12 @@ theorem eq_one_of_mem_two_roots (K : Type) [Field K] (k l : Roots A) (hkl : k≠
       1+a • firstCoefficient A hs hp b₀ s₀ K p.val.1 p.val.2+
         a^2 • secondCoefficient A hs hp b₀ s₀ K p.val.1 p.val.2 := by
     rw [←ha]
-    simpa only [rootWord,word_eq_canonicalWord] using hleft
+    simpa only [rootWord,word_eq_canonicalWord] using! hleft
   have hright' : (x : Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K)=
       1+b • firstCoefficient A hs hp b₀ s₀ K q.val.1 q.val.2+
         b^2 • secondCoefficient A hs hp b₀ s₀ K q.val.1 q.val.2 := by
     rw [←hb]
-    simpa only [rootWord,word_eq_canonicalWord] using hright
+    simpa only [rootWord,word_eq_canonicalWord] using! hright
   have hz := first_zero_of_distinct_quadratic ell k.val l.val
     (a • firstCoefficient A hs hp b₀ s₀ K p.val.1 p.val.2)
     (a^2 • secondCoefficient A hs hp b₀ s₀ K p.val.1 p.val.2)

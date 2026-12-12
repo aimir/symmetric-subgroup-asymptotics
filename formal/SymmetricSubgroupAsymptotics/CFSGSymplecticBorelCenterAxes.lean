@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBorelCenterFourCases
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBorelCenterFourCases
+
+@[expose] public section
 
 /-! The two actual centre axes are nontrivial, disjoint, and
 normalized by the SAME original Borel. These facts make the four-case
 calculation available to intrinsic minimal-normal subgroup arguments. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent
 open CFSGSymplecticSerreMatrices CFSGTwoWeightAdditiveSubgroups
@@ -56,7 +61,7 @@ theorem borel_le_normalizer_longCenterAxis (r : ℕ) (hr : 0 < r) :
   have he := borel_centerParameter_conjugation r hr b a 0
   apply (mem_longCenterAxis_iff r hr _).mpr
   refine ⟨a * ((b.val.val : Mat K (r + 1)) (Sum.inl 0) (Sum.inl 0)) ^ 2, ?_⟩
-  simpa only [zero_mul] using he
+  simpa only [zero_mul] using! he
 
 theorem borel_le_normalizer_shortCenterAxis (r : ℕ) (hr : 0 < r) :
     borel K (r + 1) ≤ Subgroup.normalizer
@@ -66,12 +71,12 @@ theorem borel_le_normalizer_shortCenterAxis (r : ℕ) (hr : 0 < r) :
   obtain ⟨c, rfl⟩ := (mem_shortCenterAxis_iff r hr x).mp hx
   let b : borel K (r + 1) := ⟨g, hg⟩
   have he := borel_centerParameter_conjugation r hr b 0 c
-  dsimp only at he
+  dsimp -failIfUnchanged only at he
   apply (mem_shortCenterAxis_iff r hr _).mpr
   refine ⟨c * ((b.val.val : Mat K (r + 1)) (Sum.inl 0) (Sum.inl 0)) *
     ((b.val.val : Mat K (r + 1)) (Sum.inl (⟨1, by omega⟩ : Fin (r + 1)))
       (Sum.inl (⟨1, by omega⟩ : Fin (r + 1)))), ?_⟩
-  simpa only [zero_mul, b] using he
+  simpa only [zero_mul, b] using! he
 
 omit [Finite K] in
 theorem centerAxes_disjoint (r : ℕ) (hr : 0 < r) :

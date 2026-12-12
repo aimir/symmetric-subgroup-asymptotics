@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorRootStarOrdinaryTail
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorRootStarOrdinaryTail
+
+@[expose] public section
 
 /-! A literal finite root-generator count at most four times the
 prime-field index dimension pays the ordinary one-factor tail. The
 prime power regrouped inside the proof is arithmetic bookkeeping only:
 no action over that regrouped field, or new group model, is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorRootCountIndexOrdinaryTail
 open PrimitiveSocleRawStructure
@@ -27,7 +32,7 @@ theorem genRank_le_linear_log (hk : D.factorCount = 1)
   have hindex' : ∀ H : Subgroup D.Simple, H ≠ ⊤ → q'.order ^ (2-1) ≤ H.index := by
     intro H hH
     simpa only [q', CFSG.PrimePower.order, show (2 : ℕ)-1 = 1 by decide,
-      pow_one, pow_mul] using hindex H hH
+      pow_one, pow_mul] using! hindex H hH
   exact PrimitiveSocleOneFactorRootStarOrdinaryTail.genRank_le_linear_log
     D hk q' 2 (by decide) S hS hcard' hindex' ell hell houter
 

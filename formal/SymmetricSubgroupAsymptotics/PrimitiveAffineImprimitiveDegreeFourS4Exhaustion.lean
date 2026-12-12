@@ -10,6 +10,7 @@ integral retained capacity, so no rounded real estimate is assumed.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -59,7 +60,7 @@ theorem dvd_binary_ternary_five_bounded
         rw [Nat.Prime.factorization_self Nat.prime_two,
           Nat.factorization_eq_zero_of_not_dvd (by norm_num : ¬ 2 ∣ 3),
           Nat.factorization_eq_zero_of_not_dvd (by norm_num : ¬ 2 ∣ 5)]
-        simpa using hv
+        simpa using! hv
       · have hvnot : ¬ b + 1 ≤ s.factorization 3 := by
           intro hv
           exact h3 (((by norm_num : Nat.Prime 3).pow_dvd_iff_le_factorization hs).mpr hv)
@@ -76,7 +77,7 @@ theorem dvd_binary_ternary_five_bounded
         rw [Nat.factorization_eq_zero_of_not_dvd (by norm_num : ¬ 3 ∣ 2),
           Nat.Prime.factorization_self (by norm_num : Nat.Prime 3),
           Nat.factorization_eq_zero_of_not_dvd (by norm_num : ¬ 3 ∣ 5)]
-        simpa using hv
+        simpa using! hv
       · have hvnot : ¬ c + 1 ≤ s.factorization 5 := by
           intro hv
           exact h5 (((by norm_num : Nat.Prime 5).pow_dvd_iff_le_factorization hs).mpr hv)
@@ -93,7 +94,7 @@ theorem dvd_binary_ternary_five_bounded
         rw [Nat.factorization_eq_zero_of_not_dvd (by norm_num : ¬ 5 ∣ 2),
           Nat.factorization_eq_zero_of_not_dvd (by norm_num : ¬ 5 ∣ 3),
           Nat.Prime.factorization_self (by norm_num : Nat.Prime 5)]
-        simpa using hv
+        simpa using! hv
     · rw [Nat.factorization_eq_zero_of_not_dvd hps]
       exact Nat.zero_le _
   · rw [Nat.factorization_eq_zero_of_not_prime _ hp]
@@ -176,10 +177,10 @@ private theorem budget_twentyFour_largePrime
         _ ≤ q ^ e := Nat.pow_le_pow_right (by omega) he) (by norm_num)
   have h2' : ActualWreathCompressionTower.traceyPrimaryRate
       (blocks block) q e 2 ≤ (blocks block : ℝ) / 7 := by
-    simpa only [blocks] using h2
+    simpa only [blocks] using! h2
   have h3' : ActualWreathCompressionTower.traceyPrimaryRate
       (blocks block) q e 3 ≤ (blocks block : ℝ) / 7 := by
-    simpa only [blocks] using h3
+    simpa only [blocks] using! h3
   have hgamma := fixedTargetCompositionGamma_lt_seventeen_thirtyTwo.le
   have hr3 := ActualWreathCompressionTower.traceyPrimaryRate_nonneg
     (blocks block) q e 3
@@ -200,7 +201,7 @@ noncomputable def of_degreeFour_twentyFour_largePrime
   apply of_traceyPrimary hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
     block P q e 24 hq he hdiv hmax (by norm_num) hcomponent
   apply smallAffine_even_budget_margin 4 (blocks block) w
-      (by simpa only [hr] using width_eq block) (width_even block hr)
+      (by simpa only [hr] using! width_eq block) (width_even block hr)
       (65 / 224) _
   · unfold preE7CharacterRho
     norm_num
@@ -219,10 +220,10 @@ private theorem budget_twentyFour_fiveTwo
     (by norm_num) hpow (by norm_num)
   have h2' : ActualWreathCompressionTower.traceyPrimaryRate
       (blocks block) 5 e 2 ≤ (blocks block : ℝ) / 25 := by
-    simpa only [blocks] using h2
+    simpa only [blocks] using! h2
   have h3' : ActualWreathCompressionTower.traceyPrimaryRate
       (blocks block) 5 e 3 ≤ (blocks block : ℝ) / 25 := by
-    simpa only [blocks] using h3
+    simpa only [blocks] using! h3
   have hgamma := fixedTargetCompositionGamma_lt_seventeen_thirtyTwo.le
   have hr3 := ActualWreathCompressionTower.traceyPrimaryRate_nonneg
     (blocks block) 5 e 3
@@ -242,7 +243,7 @@ noncomputable def of_degreeFour_twentyFour_fiveTwo
   apply of_traceyPrimary hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
     block P 5 e 24 (by norm_num) (by omega) hdiv hmax (by norm_num) hcomponent
   apply smallAffine_even_budget_margin 4 (blocks block) w
-      (by simpa only [hr] using width_eq block) (width_even block hr)
+      (by simpa only [hr] using! width_eq block) (width_even block hr)
       (13 / 160) _
   · unfold preE7CharacterRho
     norm_num
@@ -322,11 +323,11 @@ noncomputable def of_degreeFour_twentyFour_twoPrimary
     block P q₁ e₁ q₂ e₂ 24 hq₁ he₁ hdiv₁ hmax₁ hq₂ he₂
       hdiv₂ hmax₂ (by norm_num) hcomponent
   apply smallAffine_even_budget_margin 4 (blocks block) w
-      (by simpa only [hr] using width_eq block) (width_even block hr) k _
+      (by simpa only [hr] using! width_eq block) (width_even block hr) k _
       (by
         convert hnum using 1
         all_goals norm_num)
-  simpa only [degreeFourS4MixedRate] using hbudget
+  simpa only [degreeFourS4MixedRate] using! hbudget
 
 private theorem primePowerRate_two_nine_s4
     (e : ℕ) (he : 9 ≤ e) :
@@ -372,7 +373,7 @@ noncomputable def of_degreeFour_twentyFour_binaryPrimePowerNine
   apply of_traceyPrimePower hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
     block P 2 e 24 Nat.prime_two (by omega) hs (by norm_num) hcomponent
   apply smallAffine_even_budget_margin 4 (blocks block) w
-      (by simpa only [hr] using width_eq block) (width_even block hr)
+      (by simpa only [hr] using! width_eq block) (width_even block hr)
       (6065 / 16384) _
   · unfold preE7CharacterRho
     norm_num
@@ -434,7 +435,7 @@ noncomputable def of_degreeFour_twentyFour_ternaryPrimePowerTwo
   apply of_traceyPrimePower hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
     block P 3 e 24 (by norm_num) (by omega) hs (by norm_num) hcomponent
   apply smallAffine_even_budget_margin 4 (blocks block) w
-      (by simpa only [hr] using width_eq block) (width_even block hr)
+      (by simpa only [hr] using! width_eq block) (width_even block hr)
       (281 / 768) _
   · unfold preE7CharacterRho
     norm_num
@@ -524,7 +525,7 @@ private theorem budget_twentyFour_binaryEleven
     (by norm_num) hpow (by norm_num)
   have h3' : ActualWreathCompressionTower.traceyPrimaryRate
       (blocks block) 2 e 3 ≤ (blocks block : ℝ) / 2048 := by
-    simpa only [blocks] using h3
+    simpa only [blocks] using! h3
   have hgamma := fixedTargetCompositionGamma_lt_seventeen_thirtyTwo.le
   have hr3 := ActualWreathCompressionTower.traceyPrimaryRate_nonneg
     (blocks block) 2 e 3
@@ -544,7 +545,7 @@ noncomputable def of_degreeFour_twentyFour_binaryEleven
   apply of_traceyPrimary hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
     block P 2 e 24 Nat.prime_two (by omega) hdiv hmax (by norm_num) hcomponent
   apply smallAffine_even_budget_margin 4 (blocks block) w
-      (by simpa only [hr] using width_eq block) (width_even block hr)
+      (by simpa only [hr] using! width_eq block) (width_even block hr)
       ((237 / 640 : ℝ) + 17 / 65536) _
   · unfold preE7CharacterRho
     norm_num
@@ -612,17 +613,17 @@ noncomputable def of_integralTwoTraceyPrimary
       n hn hcomponent
   · let T := tower hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P
     apply ActualWreathCompressionTower.capacityRateBound_min _ _ T
-    · simpa only [Fintype.card_eq_nat_card] using
+    · simpa only [Fintype.card_eq_nat_card] using!
         (ActualWreathCompressionTower.capacityRateBound_traceyPrimary
           q₁ e₁ hq₁ he₁
-          (by simpa only [Fintype.card_eq_nat_card] using hdiv₁)
-          (by simpa only [Fintype.card_eq_nat_card] using hmax₁) T)
-    · simpa only [Fintype.card_eq_nat_card] using
+          (by simpa only [Fintype.card_eq_nat_card] using! hdiv₁)
+          (by simpa only [Fintype.card_eq_nat_card] using! hmax₁) T)
+    · simpa only [Fintype.card_eq_nat_card] using!
         (ActualWreathCompressionTower.capacityRateBound_traceyPrimary
           q₂ e₂ hq₂ he₂
-          (by simpa only [Fintype.card_eq_nat_card] using hdiv₂)
-          (by simpa only [Fintype.card_eq_nat_card] using hmax₂) T)
-  · simpa only [degreeFourS4MixedRate] using hmargin
+          (by simpa only [Fintype.card_eq_nat_card] using! hdiv₂)
+          (by simpa only [Fintype.card_eq_nat_card] using! hmax₂) T)
+  · simpa only [degreeFourS4MixedRate] using! hmargin
 
 noncomputable def of_degreeFour_twentyFour_eighteen
     (hr : Nat.card block.Fibre = 4)
@@ -636,10 +637,10 @@ noncomputable def of_degreeFour_twentyFour_eighteen
       (by rw [hs]; norm_num) (by rw [hs]; norm_num)
       (by norm_num) (by norm_num) (by rw [hs]; norm_num)
       (by rw [hs]; norm_num) (by norm_num) hcomponent
-  have hw : w = 72 := by simpa only [hr, hs] using width_eq block
+  have hw : w = 72 := by simpa only [hr, hs] using! width_eq block
   have hbudget : integralRefinedWeightedFactorBudget
       (degreeFourS4MixedRate (blocks block) 2 1 3 2) 24 ≤ 215 / 32 := by
-    simpa only [hs, rateEighteen] using integralBudget_eighteen
+    simpa only [hs, rateEighteen] using! integralBudget_eighteen
   calc
     preE7CharacterRho * w = (1 / 8192 : ℝ) * 72 := by rw [hw]; rfl
     _ ≤ ((72 : ℝ) - 18) / 8 - 215 / 32 := by norm_num
@@ -647,7 +648,7 @@ noncomputable def of_degreeFour_twentyFour_eighteen
         integralRefinedWeightedFactorBudget
           (degreeFourS4MixedRate (blocks block) 2 1 3 2) 24 := by
       have hew : evenWidth w = 72 := by simp [hw, evenWidth, halfDegree]
-      have hs' : Nat.card block.Points = 18 := by simpa only [blocks] using hs
+      have hs' : Nat.card block.Points = 18 := by simpa only [blocks] using! hs
       rw [hew, hs']
       linarith
 
@@ -675,7 +676,7 @@ noncomputable def degreeFourTwentyFourExhaustion
   · let E := ExactPrimaryDivisor.ofPrimeDvd (blocks_ne_zero block)
       (by norm_num : Nat.Prime 5) (dvd_trans (by norm_num : 5 ∣ 5 ^ 2) h25)
     have he : 2 ≤ E.e := by
-      simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using
+      simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using!
         (valuation_ge_of_pow_dvd block (by norm_num : Nat.Prime 5) h25)
     exact .inl (of_degreeFour_twentyFour_fiveTwo hTraceyHalf hTraceyLog
       hTraceyRefined hTraceyPerm block P hr hcomponent E.e he E.pow_dvd
@@ -687,7 +688,7 @@ noncomputable def degreeFourTwentyFourExhaustion
       let E₅ := ExactPrimaryDivisor.ofPrimeDvd (blocks_ne_zero block)
         (by norm_num : Nat.Prime 5) h5
       have he₂ : 3 ≤ E₂.e := by
-        simpa only [E₂, ExactPrimaryDivisor.ofPrimeDvd] using
+        simpa only [E₂, ExactPrimaryDivisor.ofPrimeDvd] using!
           (valuation_ge_of_pow_dvd block Nat.prime_two h8)
       exact .inl (of_degreeFour_twentyFour_twoPrimary hTraceyHalf hTraceyLog
         hTraceyRefined hTraceyPerm block P hr hcomponent 5 E₅.e 2 E₂.e
@@ -701,7 +702,7 @@ noncomputable def degreeFourTwentyFourExhaustion
         let E₅ := ExactPrimaryDivisor.ofPrimeDvd (blocks_ne_zero block)
           (by norm_num : Nat.Prime 5) h5
         have he₃ : 2 ≤ E₃.e := by
-          simpa only [E₃, ExactPrimaryDivisor.ofPrimeDvd] using
+          simpa only [E₃, ExactPrimaryDivisor.ofPrimeDvd] using!
             (valuation_ge_of_pow_dvd block (by norm_num : Nat.Prime 3) h9)
         exact .inl (of_degreeFour_twentyFour_twoPrimary hTraceyHalf hTraceyLog
           hTraceyRefined hTraceyPerm block P hr hcomponent 5 E₅.e 3 E₃.e
@@ -720,7 +721,7 @@ noncomputable def degreeFourTwentyFourExhaustion
   · have hlarge5 : ¬ ∃ q : ℕ, q.Prime ∧ q ∣ blocks block ∧ 5 ≤ q := by
       rintro ⟨q, hq, hqdiv, hq5⟩
       by_cases hqeq : q = 5
-      · exact h5 (by simpa [hqeq] using hqdiv)
+      · exact h5 (by simpa [hqeq] using! hqdiv)
       · have hqne6 : q ≠ 6 := by
           intro hq6
           subst q
@@ -735,10 +736,10 @@ noncomputable def degreeFourTwentyFourExhaustion
             let E₃ := ExactPrimaryDivisor.ofPrimeDvd (blocks_ne_zero block)
               (by norm_num : Nat.Prime 3) h3
             have he₂ : 2 ≤ E₂.e := by
-              simpa only [E₂, ExactPrimaryDivisor.ofPrimeDvd] using
+              simpa only [E₂, ExactPrimaryDivisor.ofPrimeDvd] using!
                 (valuation_ge_of_pow_dvd block Nat.prime_two h4)
             have he₃ : 2 ≤ E₃.e := by
-              simpa only [E₃, ExactPrimaryDivisor.ofPrimeDvd] using
+              simpa only [E₃, ExactPrimaryDivisor.ofPrimeDvd] using!
                 (valuation_ge_of_pow_dvd block (by norm_num : Nat.Prime 3) h9)
             exact .inl (of_degreeFour_twentyFour_twoPrimary hTraceyHalf hTraceyLog
               hTraceyRefined hTraceyPerm block P hr hcomponent 2 E₂.e 3 E₃.e
@@ -752,7 +753,7 @@ noncomputable def degreeFourTwentyFourExhaustion
               let E₃ := ExactPrimaryDivisor.ofPrimeDvd (blocks_ne_zero block)
                 (by norm_num : Nat.Prime 3) h3
               have he₃ : 3 ≤ E₃.e := by
-                simpa only [E₃, ExactPrimaryDivisor.ofPrimeDvd] using
+                simpa only [E₃, ExactPrimaryDivisor.ofPrimeDvd] using!
                   (valuation_ge_of_pow_dvd block (by norm_num : Nat.Prime 3) h27)
               exact .inl (of_degreeFour_twentyFour_twoPrimary hTraceyHalf hTraceyLog
                 hTraceyRefined hTraceyPerm block P hr hcomponent 2 E₂.e 3 E₃.e
@@ -774,13 +775,13 @@ noncomputable def degreeFourTwentyFourExhaustion
         · let E := ExactPrimaryDivisor.ofPrimeDvd (blocks_ne_zero block)
             (by norm_num : Nat.Prime 3) h3
           have he : 2 ≤ E.e := by
-            simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using
+            simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using!
               (valuation_ge_of_pow_dvd block (by norm_num : Nat.Prime 3) h9)
           have hdvd : blocks block ∣ 3 ^ E.e := by
-            simpa only [pow_zero, one_mul] using
+            simpa only [pow_zero, one_mul] using!
               (dvd_binary_ternary_bounded (a := 0) (b := E.e)
                 (blocks_ne_zero block) hlarge5
-                  (by simpa only [Nat.zero_add, pow_one] using h2)
+                  (by simpa only [Nat.zero_add, pow_one] using! h2)
                   E.pow_succ_not_dvd)
           have hs : blocks block = 3 ^ E.e := Nat.dvd_antisymm hdvd E.pow_dvd
           exact .inl (of_degreeFour_twentyFour_ternaryPrimePowerTwo hTraceyHalf
@@ -789,7 +790,7 @@ noncomputable def degreeFourTwentyFourExhaustion
         · let E := ExactPrimaryDivisor.ofPrimeDvd (blocks_ne_zero block)
             Nat.prime_two (dvd_trans (by norm_num : 2 ∣ 2 ^ 11) h2048)
           have he : 11 ≤ E.e := by
-            simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using
+            simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using!
               (valuation_ge_of_pow_dvd block Nat.prime_two h2048)
           exact .inl (of_degreeFour_twentyFour_binaryEleven hTraceyHalf hTraceyLog
             hTraceyRefined hTraceyPerm block P hr hcomponent E.e he E.pow_dvd
@@ -800,11 +801,11 @@ noncomputable def degreeFourTwentyFourExhaustion
           have hk : blocks block = 3 * k := by
             have hk0 := Classical.choose_spec h3
             change blocks block = 3 * k at hk0
-            simpa [Nat.mul_comm] using hk0
+            simpa [Nat.mul_comm] using! hk0
           have hkdiv : k ∣ 2 ^ 10 := by
             have hmul : 3 * k ∣ 3 * 2 ^ 10 := by
               rw [hk] at hdvd
-              simpa [Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc] using hdvd
+              simpa [Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc] using! hdvd
             exact Nat.dvd_of_mul_dvd_mul_left (by norm_num : 0 < 3) hmul
           let a := Classical.choose ((Nat.dvd_prime_pow Nat.prime_two).mp hkdiv)
           have haspec := Classical.choose_spec
@@ -814,21 +815,21 @@ noncomputable def degreeFourTwentyFourExhaustion
       · let E := ExactPrimaryDivisor.ofPrimeDvd (blocks_ne_zero block)
           Nat.prime_two (dvd_trans (by norm_num : 2 ∣ 2 ^ 9) h512)
         have he : 9 ≤ E.e := by
-          simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using
+          simpa only [E, ExactPrimaryDivisor.ofPrimeDvd] using!
             (valuation_ge_of_pow_dvd block Nat.prime_two h512)
         have hdvd : blocks block ∣ 2 ^ E.e := by
-          simpa only [pow_zero, mul_one] using
+          simpa only [pow_zero, mul_one] using!
             (dvd_binary_ternary_bounded (a := E.e) (b := 0)
               (blocks_ne_zero block) hlarge5 E.pow_succ_not_dvd
-                (by simpa only [Nat.zero_add, pow_one] using h3))
+                (by simpa only [Nat.zero_add, pow_one] using! h3))
         have hs : blocks block = 2 ^ E.e := Nat.dvd_antisymm hdvd E.pow_dvd
         exact .inl (of_degreeFour_twentyFour_binaryPrimePowerNine hTraceyHalf
           hTraceyLog hTraceyRefined hTraceyPerm block P hr hcomponent E.e he hs)
       · have hdvd : blocks block ∣ 2 ^ 8 := by
-          simpa only [pow_zero, mul_one] using
+          simpa only [pow_zero, mul_one] using!
             (dvd_binary_ternary_bounded (a := 8) (b := 0)
               (blocks_ne_zero block) hlarge5 h512
-                (by simpa only [Nat.zero_add, pow_one] using h3))
+                (by simpa only [Nat.zero_add, pow_one] using! h3))
         let a := Classical.choose ((Nat.dvd_prime_pow Nat.prime_two).mp hdvd)
         have haspec := Classical.choose_spec
           ((Nat.dvd_prime_pow Nat.prime_two).mp hdvd)
@@ -836,7 +837,7 @@ noncomputable def degreeFourTwentyFourExhaustion
         have ha1 : 1 ≤ a := by
           by_contra ha0
           have ha0' : a = 0 := by omega
-          have hs1 : blocks block = 1 := by simpa [ha0'] using hsa
+          have hs1 : blocks block = 1 := by simpa [ha0'] using! hsa
           have hs2 := block.degrees_ge_two.2
           change 2 ≤ blocks block at hs2
           omega

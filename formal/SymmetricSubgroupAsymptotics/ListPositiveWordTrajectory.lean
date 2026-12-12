@@ -6,6 +6,7 @@ All composition/reversal algebra is proved with operators and vectors
 abstract, so a concrete certificate never converts a long raw-matrix
 composition applied to a literal vector. No operator order is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.ListPositiveWordTrajectory
 

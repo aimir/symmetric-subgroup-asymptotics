@@ -1,14 +1,19 @@
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Rank-one decomposition of literal two-by-two Hermitian matrices.
 The diagonal coefficient belongs to the fixed field by the displayed
 entry equation. This works in characteristic two and requires neither
 norm surjectivity nor a classification of any classical group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -43,7 +48,7 @@ theorem hermitian_det_zero_rankOne (sigma : K ≃+* K)
   have h11 : sigma (A 1 1) = A 1 1 := hA 1 1
   rw [Matrix.det_fin_two] at hdet
   by_cases ha : A 0 0 = 0
-  · have hprod : A 0 1 * A 1 0 = 0 := by simpa only [ha, zero_mul, zero_sub, neg_eq_zero] using hdet
+  · have hprod : A 0 1 * A 1 0 = 0 := by simpa only [ha, zero_mul, zero_sub, neg_eq_zero] using! hdet
     have h01 : A 0 1 = 0 := by
       rcases mul_eq_zero.mp hprod with h | h
       · exact h

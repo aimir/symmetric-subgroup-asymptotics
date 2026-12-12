@@ -8,6 +8,7 @@ has exactly the SAME bilinear polar pairing as the native elementary
 symplectic model on the identical paired coordinate index. The equality
 retains the actual quadratic form; only its polar group is identified. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix BigOperators

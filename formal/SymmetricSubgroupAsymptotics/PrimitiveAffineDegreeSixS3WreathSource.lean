@@ -15,6 +15,7 @@ bottom axis uses the ternary cyclic dual on the second derived subgroup.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

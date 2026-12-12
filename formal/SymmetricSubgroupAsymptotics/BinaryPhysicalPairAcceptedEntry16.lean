@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryDegree16SplitFrontier
-import SymmetricSubgroupAsymptotics.BinaryPhysicalPairParameters
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryDegree16SplitFrontier
+public import SymmetricSubgroupAsymptotics.BinaryPhysicalPairParameters
+
+@[expose] public section
 
 /-!
 # Even physical pair certificates enter the degree-sixteen direct recurrence
@@ -11,6 +15,7 @@ same-source moments into the common `AcceptedEntry` interface.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

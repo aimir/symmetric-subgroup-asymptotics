@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourCompleteOuterBudget
-import SymmetricSubgroupAsymptotics.CFSGTrialityCompleteSufficientSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourCompleteOuterBudget
+public import SymmetricSubgroupAsymptotics.CFSGTrialityCompleteSufficientSimpleIndex
+
+@[expose] public section
 
 /-! The ORIGINAL F4 branch now leaves the sufficient-simple-index
 callback completely. Triality and twisted E6 remain discharged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

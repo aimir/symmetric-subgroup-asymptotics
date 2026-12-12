@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCardinality
-import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveRealization
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCardinality
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveRealization
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
+
+@[expose] public section
 
 /-! The checked hyperbolic-pair cardinality recurrence supplies a sharper
 actual C order upper bound than the full matrix space. This uses the
 literal elementary group and its central quotient, in every characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticSharpOrderUpper
@@ -39,6 +44,6 @@ theorem typeC_order_le_quadratic_power (r : ℕ) (hr : 2≤r) (q : CFSG.PrimePow
       Nat.card (elementaryRootGroup q.Field (s+2)) :=
     Nat.card_le_card_of_surjective (QuotientGroup.mk' (Subgroup.center (elementaryRootGroup q.Field (s+2))))
       (QuotientGroup.mk'_surjective _)
-  exact hquot.trans (by simpa only [q.card_field] using elementary_card_le_quadratic_power q.Field (s+2))
+  exact hquot.trans (by simpa only [q.card_field] using! elementary_card_le_quadratic_power q.Field (s+2))
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticSharpOrderUpper

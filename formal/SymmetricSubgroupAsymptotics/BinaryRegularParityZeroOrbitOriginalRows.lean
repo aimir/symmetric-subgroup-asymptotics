@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairOriginalCoordinateRepresentation
 /-! The checked three literal rows for each parity section value are
 actual elements of the SAME original regular-K46 zero model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryRegularParityZeroOrbitOriginalRows
 open BinarySplitRegular46ParityZeroStabilizer

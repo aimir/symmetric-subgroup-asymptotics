@@ -12,6 +12,7 @@ published Žmud and pre-E7 character statements used by the common lift.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

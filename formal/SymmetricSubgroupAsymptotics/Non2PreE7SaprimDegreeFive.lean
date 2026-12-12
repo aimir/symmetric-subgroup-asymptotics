@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveInstances
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelNumerics
-import SymmetricSubgroupAsymptotics.Non2PreE7AffineModel
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveInstances
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelNumerics
+public import SymmetricSubgroupAsymptotics.Non2PreE7AffineModel
+
+@[expose] public section
 
 /-!
 # The two degree-five SAPRIM actions
@@ -13,6 +17,7 @@ regular `C2` comparator.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -47,7 +52,7 @@ private theorem cyclicFive_epi_le {b : ℕ}
       Nat.card (J →* Multiplicative (ZMod 5)) :=
     Nat.card_le_card_of_injective Subtype.val Subtype.val_injective
   have hr : Module.finrank (ZMod 5) (PrimeCharacters 5 J) ≤ b / 5 := by
-    simpa only [Nat.card_fin] using
+    simpa only [Nat.card_fin] using!
       permutation_primeCharacterRank_le 5 J (Fin b)
   calc
     (Nat.card (GroupEpimorphism J (Multiplicative (ZMod 5))) : ℝ) ≤
@@ -60,7 +65,7 @@ private theorem cyclicFive_epi_le {b : ℕ}
     _ ≤ (2 : ℝ) ^ ((Real.logb 2 5 / 5) * b) :=
       DerivedHead.pow_floor_div_le_rpow 5 b (by norm_num)
 
-private theorem dihedralFive_epi_le {b : ℕ}
+theorem dihedralFive_epi_le {b : ℕ}
     (J : Subgroup (Equiv.Perm (Fin b))) :
     (Nat.card (GroupEpimorphism J (DihedralGroup 5)) : ℝ) ≤
       (Nat.card (DihedralGroup 5 ≃* DihedralGroup 5) : ℝ) *
@@ -106,7 +111,7 @@ def c2RegularAction : Multiplicative (ZMod 2) →* Equiv.Perm (Fin 2) :=
 theorem c2RegularAction_injective : Function.Injective c2RegularAction :=
   c2PointEquiv.permCongrHom.injective.comp MulAction.toPerm_injective
 
-private theorem dihedralSign_surjective :
+theorem dihedralSign_surjective :
     Function.Surjective (dihedralSign (ℓ := 5)) := by
   intro x
   have hx : x = 1 ∨ x = Multiplicative.ofAdd (1 : ZMod 2) := by
@@ -116,7 +121,7 @@ private theorem dihedralSign_surjective :
   · exact ⟨DihedralGroup.r 0, rfl⟩
   · exact ⟨DihedralGroup.sr 0, rfl⟩
 
-private theorem dihedralSign_ker_le_normal (N : Subgroup (DihedralGroup 5))
+theorem dihedralSign_ker_le_normal (N : Subgroup (DihedralGroup 5))
     (hN : N.Normal) (hne : N ≠ ⊥) :
     (dihedralSign (ℓ := 5)).ker ≤ N := by
   letI : Fact (Nat.Prime 5) := ⟨by norm_num⟩
@@ -156,7 +161,7 @@ def model : PreE7NormalComparatorModel w i where
   tailSlope := Real.logb 2 5 / 5
   tailConstant := 1
   tailConstant_nonneg := zero_le_one
-  tail := fun b J => by simpa using cyclicFive_epi_le J
+  tail := fun b J => by simpa using! cyclicFive_epi_le J
   comparator_window := by
     rw [S.degree]
     unfold preE7CharacterRho evenWidth halfDegree

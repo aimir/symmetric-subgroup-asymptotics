@@ -11,6 +11,7 @@ full S5 case uses a literal full cycle and adjacent swap. No assertion that
 two unrelated groups of equal order are isomorphic is used, nor any finite
 action catalogue or global permutation-generator hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.NaturalDegreeFiveSocleOrdinaryGenerators
@@ -24,11 +25,11 @@ theorem symmetric_genRank_le_two (n : ℕ) (hn : 2 ≤ n) :
   let τ := Equiv.swap x (g x)
   let S : Finset (Equiv.Perm (Fin n)) := {g,τ}
   have hgen : Subgroup.closure (S : Set (Equiv.Perm (Fin n))) = ⊤ := by
-    simpa only [S,Finset.coe_insert,Finset.coe_singleton,g,τ] using
+    simpa only [S,Finset.coe_insert,Finset.coe_singleton,g,τ] using!
       Equiv.Perm.closure_cycle_adjacent_swap (isCycle_finRotate_of_le hn)
         (support_finRotate_of_le hn) x
   have hcard : S.card ≤ 2 := by
-    simpa only [S,Finset.card_singleton] using
+    simpa only [S,Finset.card_singleton] using!
       Finset.card_insert_le g ({τ} : Finset (Equiv.Perm (Fin n)))
   exact (MarkedC4.genRank_le hgen).trans hcard
 
@@ -43,7 +44,7 @@ theorem genRank_le_two_of_actual_index_square (ell : ℕ) (hell : LeastProperInd
   have hell5 : 5 ≤ ell := nonabelianSimple_leastProperIndex_five_le
     (fun hh => D.noncommutative (isMulCommutative_iff.mpr hh)) hell.1
   have helln := PrimitiveSocleLeastIndexDegreeComparison.least_index_le_degree D ell hell
-  have helln' : ell ≤ 5 := by simpa only [Nat.card_fin] using helln
+  have helln' : ell ≤ 5 := by simpa only [Nat.card_fin] using! helln
   have he : ell = 5 := le_antisymm helln' hell5
   subst ell
   have hpower := primitiveSocle_power_le_degree (by decide : 5 ≤ 5) horder (D.degreeForm hell)
@@ -71,14 +72,14 @@ theorem genRank_le_two_of_actual_index_square (ell : ℕ) (hell : LeastProperInd
   have hJlower : 60 ≤ Nat.card J := by
     have hh := Nat.card_le_card_of_injective
       (finiteGroupSocle J).subtype (finiteGroupSocle J).subtype_injective
-    simpa only [hN] using hh
+    simpa only [hN] using! hh
   have hJupper : 2 * Nat.card J ≤ 120 := by
     have hi := J.one_lt_index_of_ne_top hfull
     have hh := (Nat.mul_le_mul_right (Nat.card J) hi).trans_eq J.index_mul_card
-    simpa only [Nat.card_perm,Nat.card_fin] using hh
+    simpa only [Nat.card_perm,Nat.card_fin] using! hh
   have hJ : Nat.card J = 60 := by omega
   have hprod : Nat.card (finiteGroupSocle J) * Nat.card (J ⧸ finiteGroupSocle J) = Nat.card J := by
-    simpa only [(finiteGroupSocle J).index_eq_card] using (finiteGroupSocle J).card_mul_index
+    simpa only [(finiteGroupSocle J).index_eq_card] using! (finiteGroupSocle J).card_mul_index
   rw [hN,hJ] at hprod
   have hQ : Nat.card (J ⧸ finiteGroupSocle J) = 1 := by omega
   have hQrank := FiniteGroupBinaryOrderGenerators.genRank_le_of_card_le_two_pow

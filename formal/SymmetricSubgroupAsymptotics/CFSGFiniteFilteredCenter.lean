@@ -1,6 +1,10 @@
-import Mathlib.GroupTheory.Subgroup.Center
-import Lean.Elab.Tactic.Omega
-import Mathlib.Tactic.Group
+module
+
+public import Mathlib.GroupTheory.Subgroup.Center
+public import Lean.Elab.Tactic.Omega
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Finite filtration descent for actual central elements. Each step
 removes a central factor in T and retains an actual next-tail remainder. -/

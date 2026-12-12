@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedOriginalProjection
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedPositiveSylow
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalOppositeAlignment
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedOriginalProjection
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedPositiveSylow
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalOppositeAlignment
+
+@[expose] public section
 
 /-! Literal J embeds into the same natural derived-image preimage used
 for opposite-pair alignment. Its negative root part maps onto the exact

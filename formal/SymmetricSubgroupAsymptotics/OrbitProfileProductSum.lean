@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.OrbitProfileProduct
+module
+
+public import SymmetricSubgroupAsymptotics.OrbitProfileProduct
+
+@[expose] public section
 
 /-! Splitting two classes of original orbit occurrences preserves literal
 coordinate fullness and arbitrary predicates on the whole subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.OrbitProfileProductSum

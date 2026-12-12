@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveFirstConstraint
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySecondGlobalEntry
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveFirstConstraint
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySecondGlobalEntry
+
+@[expose] public section
 
 /-! The second checked entry removes the third Boolean parameter in the
 SAME actual positive code. The column proof is reused, not duplicated.
 No original equality is inferred from equality of representation matrices. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveSecondConstraint
@@ -34,7 +39,8 @@ theorem chart_outer_commute (u : originalModelFixed 0) (b : Fin 12 → Bool)
     have he : wordValue (Field 0) outerLetters=(outerInvolution 0).val :=
       outerLetters_value 0
     rw [he]
-    exact hx.map (originalModelFixed 0).subtype
+    change u.val * (outerInvolution 0).val = (outerInvolution 0).val * u.val
+    exact congrArg (fun z : originalModelFixed 0 => z.val) hx.eq
   have hm := wordMatrix_commute_of_wordValue_commute (Field 0) _ _ hv
   rw [encoded_word_matrix,outer_seed_matrix] at hm
   exact hm
@@ -53,7 +59,7 @@ theorem first_three_bits_zero_of_commute (u : originalModelFixed 0)
     outerMatrix*chartMatrix (bitValues b)) 0 4=0 at he
   rw [second_global_commutator_entry] at he
   have h2 : bitValues b 2=0 := by
-    simpa [bitValues,h01.1,h01.2] using he
+    simpa [bitValues,h01.1,h01.2] using! he
   exact ⟨h01.1,h01.2,bool_scalar_zero (b 2) h2⟩
 
 theorem exists_positive_code_first_three_bits_zero (u : originalModelFixed 0)

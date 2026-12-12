@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
-import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
-import Mathlib.Tactic.FieldSimp
+module
+
+public import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+public import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-! Calculus-free monotonicity of the coarse permutation ceiling above2.
 This is scalar arithmetic, not a published permutation-generator input.
 The proof uses the actual logarithm and retains ceiling rounding. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TraceyCoarseCeilingMonotonicity
 
@@ -33,14 +38,14 @@ theorem quotient_mono {x y : ℝ} (hx2 : 2 ≤ x) (hxy : x ≤ y) :
   have hlog2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
   have hbase : x^2*Real.logb 2 y ≤ y^2*Real.logb 2 x := by
     have hh := div_le_div_of_nonneg_right hcross hlog2.le
-    simpa only [Real.logb,mul_div_assoc] using hh
+    simpa only [Real.logb,mul_div_assoc] using! hh
   have hlx : 0 < Real.logb 2 x := Real.logb_pos (by norm_num) (by linarith only [hx2])
   have hly : 0 < Real.logb 2 y := Real.logb_pos (by norm_num) (by linarith only [hx2,hxy])
   have hsx : 0 < Real.sqrt (Real.logb 2 x) := Real.sqrt_pos.mpr hlx
   have hsy : 0 < Real.sqrt (Real.logb 2 y) := Real.sqrt_pos.mpr hly
   apply (div_le_div_iff₀ hsx hsy).mpr
   apply (sq_le_sq₀ (mul_nonneg hx.le hsy.le) (mul_nonneg hy.le hsx.le)).mp
-  simpa only [mul_pow,Real.sq_sqrt hlx.le,Real.sq_sqrt hly.le] using hbase
+  simpa only [mul_pow,Real.sq_sqrt hlx.le,Real.sq_sqrt hly.le] using! hbase
 
 /-- Integer ceiling rounding preserves this monotonicity. -/
 theorem ceiling_mono {m n : ℕ} (hm : 2 ≤ m) (hmn : m ≤ n) :

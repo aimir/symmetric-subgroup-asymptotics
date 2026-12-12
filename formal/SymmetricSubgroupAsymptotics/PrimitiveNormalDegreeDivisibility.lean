@@ -6,6 +6,7 @@ trivial or has order divisible by the actual point degree. In particular
 an odd-order normal subgroup cannot survive at even primitive degree.
 No group-recognition or catalogue premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveNormalDegreeDivisibility

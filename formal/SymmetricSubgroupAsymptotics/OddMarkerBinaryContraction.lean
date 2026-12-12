@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.OddMarker
-import Mathlib.GroupTheory.PGroup
+module
+
+public import SymmetricSubgroupAsymptotics.OddMarker
+public import Mathlib.GroupTheory.PGroup
+
+@[expose] public section
 
 /-! The original natural S3 marker over an arbitrary binary exterior.
 The forced A3 kernel uses an elementwise power `4^k`, so no exponent-four
@@ -8,6 +12,7 @@ the entire exterior image. Arbitrary original predicates and weights are
 evaluated after exact inverse reconstruction; no physical C2 normalizer
 is substituted for the original S3 normalizer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

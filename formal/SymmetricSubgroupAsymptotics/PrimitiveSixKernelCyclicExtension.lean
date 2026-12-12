@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.NormalGeneratingTuplesExtension
 singleton normal-generation bound. An actual finite cyclic top then gives
 two generators for each original normal subgroup, retaining every N. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSixKernelCyclicExtension
 open Non2UnipotentPrefixFiniteMenu

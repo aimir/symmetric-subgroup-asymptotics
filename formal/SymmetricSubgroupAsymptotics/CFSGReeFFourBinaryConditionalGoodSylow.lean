@@ -9,6 +9,9 @@ original outer involution's derived membership. Generation is proved by
 the same actual positive/negative Sylows; an internal conjugating element
 is obtained by Sylow conjugacy, never by asserting opposition lies in D. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryConditionalGoodSylow
@@ -25,9 +28,9 @@ private instance derived_finite : Finite D :=
 an internal Sylow-conjugacy witness. -/
 theorem derived_goodSylowPrime (hxD : outerInvolution 0 ∈ D) : GoodSylowPrime D 2 := by
   have hsol : ∃ Q : Sylow 2 D,
-      IsSolvable (Subgroup.normalizer (Q : Set D)) := by
+      Group.IsSolvable (Subgroup.normalizer (Q : Set D)) := by
     refine ⟨positiveSylow 0, ?_⟩
-    change IsSolvable (Subgroup.normalizer ((positiveSylow 0 : Subgroup D) : Set D))
+    change Group.IsSolvable (Subgroup.normalizer ((positiveSylow 0 : Subgroup D) : Set D))
     rw [positiveSylow_coe]
     exact derivedPositive_normalizer_solvable
   exact goodSylowPrime_of_two_p_subgroups_and_exists_soluble_normalizer

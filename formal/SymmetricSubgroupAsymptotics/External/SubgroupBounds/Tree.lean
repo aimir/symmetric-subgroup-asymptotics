@@ -15,6 +15,8 @@ import Mathlib.Data.Fintype.BigOperators
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 
 /-!
 # Finite branching trees
@@ -77,7 +79,7 @@ theorem leaf_product_bound [∀ s, Nonempty (Choice s)]
   induction r generalizing s q with
   | zero =>
       have h := hq PUnit.unit
-      simpa [Path, branchProduct] using h
+      simpa [Path, branchProduct] using! h
   | succ r ih =>
       let b : ℕ := Fintype.card (Choice s)
       have hbNat : 0 < b := Fintype.card_pos
@@ -95,7 +97,7 @@ theorem leaf_product_bound [∀ s, Nonempty (Choice s)]
         have hz := hq zx
         change q ≤ ((Fintype.card (Choice s) *
           branchProduct Choice next z : ℕ) : ℚ) at hz
-        simpa only [Nat.cast_mul, b, mul_comm] using hz
+        simpa only [Nat.cast_mul, b, mul_comm] using! hz
       calc
         q = ∑ _x : Choice s, q / (b : ℚ) := by
           simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]

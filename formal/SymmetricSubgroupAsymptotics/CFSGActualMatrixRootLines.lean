@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGMonomialUnitRootAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMonomialUnitRootAction
+
+@[expose] public section
 
 /-! Full parameter root lines witnessed inside the same literal matrix
 unit subgroup. A conjugation coefficient is paid by rescaling the

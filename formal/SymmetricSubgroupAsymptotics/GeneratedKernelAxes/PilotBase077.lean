@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.BinaryCoordinateRegistry
-import SymmetricSubgroupAsymptotics.BinaryFiniteCoordinateAction
-import SymmetricSubgroupAsymptotics.BinaryNormalGeneratorChecks
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.Pilot046
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCoordinateRegistry
+public import SymmetricSubgroupAsymptotics.BinaryFiniteCoordinateAction
+public import SymmetricSubgroupAsymptotics.BinaryNormalGeneratorChecks
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.Pilot046
+
+@[expose] public section
 
 /-! Complete invariant axes for one literal correlated flip module.
 Reversible charts, actual generator stability and sparse orbit joins are
 kernel checked. No normal-lift enumeration is a proof premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 set_option linter.unusedVariables false
@@ -49,26 +54,26 @@ theorem rowPermutation_injective : Function.Injective rowPermutation := by
   intro g h he
   apply BinaryTopSource046.originalEquiv.injective
   apply Subtype.ext
-  simpa only [rowPermutation_eq_original] using he
+  simpa only [rowPermutation_eq_original] using! he
 theorem rowPermutation_mul (g h : Source) :
     rowPermutation (g*h)=rowPermutation g*rowPermutation h := by
-  simpa only [permutation_eq_row] using permutation.map_mul g h
+  simpa only [permutation_eq_row] using! permutation.map_mul g h
 theorem row_mul_eq_iff (g h k : Source) :
     g*h=k ↔ rowPermutation g*rowPermutation h=rowPermutation k := by
   constructor
   · intro he
-    simpa only [rowPermutation_mul] using congrArg rowPermutation he
+    simpa only [rowPermutation_mul] using! congrArg rowPermutation he
   · intro he
     apply rowPermutation_injective
-    simpa only [rowPermutation_mul] using he
+    simpa only [rowPermutation_mul] using! he
 theorem row_commute_iff (g h : Source) :
     g*h=h*g ↔ rowPermutation g*rowPermutation h=rowPermutation h*rowPermutation g := by
   constructor
   · intro he
-    simpa only [rowPermutation_mul] using congrArg rowPermutation he
+    simpa only [rowPermutation_mul] using! congrArg rowPermutation he
   · intro he
     apply rowPermutation_injective
-    simpa only [rowPermutation_mul] using he
+    simpa only [rowPermutation_mul] using! he
 
 theorem action_numeric (g : Source) :
     action g=binaryPermutationRepresentation 8 (rowPermutation g) := by

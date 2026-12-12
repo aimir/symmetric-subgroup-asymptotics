@@ -66,12 +66,12 @@ theorem degreeFourZeroCore_noncentralBinary_normalGen_le_schurSlots
   let hsemiP : IsSemisimpleModule
       (ZMod P.p)[Q ⧸ A] sigma.asModule := by
     simpa only [Q, A, C, sigma, DegreeFourBinarySocle,
-      DegreeFourBinarySocleChart] using
+      DegreeFourBinarySocleChart] using!
       (selectedPrimeSoclePart_quotientRepresentation_isSemisimple
         P.p (G := DegreeFourRetainedQuotient N)
         (fun M ↦ ¬ M ≤ Subgroup.center (DegreeFourRetainedQuotient N)))
   letI : IsSemisimpleModule (ZMod C.p)[Q ⧸ A] sigma.asModule := by
-    simpa only [hCp] using hsemiP
+    simpa only [hCp] using! hsemiP
   letI : Module (ZMod C.p) T.toSubmodule := T.toSubmodule.module
   letI : FiniteDimensional (ZMod C.p) T.toSubmodule :=
     FiniteDimensional.finiteDimensional_submodule T.toSubmodule
@@ -80,7 +80,7 @@ theorem degreeFourZeroCore_noncentralBinary_normalGen_le_schurSlots
       (T.asSubmodule.subtype.restrictScalars (ZMod C.p))
       T.asSubmodule.subtype_injective
   let hfiniteTargetP : FiniteDimensional (ZMod P.p) T.asSubmodule := by
-    simpa only [hCp] using
+    simpa only [hCp] using!
       (inferInstance : FiniteDimensional (ZMod C.p) T.asSubmodule)
   letI : FiniteDimensional (ZMod P.p) T.asSubmodule := hfiniteTargetP
   letI : FiniteDimensional (ZMod C.p) (sigma.asModule ⧸ T.asSubmodule) :=
@@ -88,7 +88,7 @@ theorem degreeFourZeroCore_noncentralBinary_normalGen_le_schurSlots
       (T.asSubmodule.mkQ.restrictScalars (ZMod C.p))
       T.asSubmodule.mkQ_surjective
   have hcoinv : Module.finrank (ZMod C.p) sigma.Coinvariants = 0 := by
-    simpa only [hCp, C, sigma] using
+    simpa only [hCp, C, sigma] using!
       (degreeFourBinarySocle_coinvariants_eq_zero block P N)
   have hnonfixed : ∀ S : Submodule (ZMod C.p)[Q ⧸ A] sigma.asModule,
       [IsSimpleModule (ZMod C.p)[Q ⧸ A] S] →
@@ -101,12 +101,12 @@ theorem degreeFourZeroCore_noncentralBinary_normalGen_le_schurSlots
     degreeFourBinaryTargetSection_finrank_le_twice_blocks block P hr N
   have htop0 : 2 * Module.finrank (ZMod C.p)
       (sigma.asModule ⧸ T.toSubmodule) ≤ Nat.card block.Points := by
-    simpa only [C, sigma, T] using
+    simpa only [C, sigma, T] using!
       degreeFourBinaryTopQuotient_twice_finrank_le_blocks
         block P hr hD N
   have htop : 2 * Module.finrank (ZMod C.p)
       (sigma.asModule ⧸ T.asSubmodule) ≤ Nat.card block.Points := by
-    simpa only [Subrepresentation.asSubmodule] using htop0
+    simpa only [Subrepresentation.asSubmodule] using! htop0
   have hgen : RepresentationGeneratedBy sigma
       (degreeFourZeroCoreSchurSlots (Nat.card block.Points)) := by
     apply degreeFourZeroCore_semisimple_generated_of_schur_filtration
@@ -115,17 +115,17 @@ theorem degreeFourZeroCore_noncentralBinary_normalGen_le_schurSlots
     · intro S hsimpleC hS hSE
       letI : IsSimpleModule (ZMod C.p)[Q ⧸ A] S := hsimpleC
       let hsimpleP : IsSimpleModule (ZMod P.p)[Q ⧸ A] S := by
-        simpa only [hCp] using hsimpleC
+        simpa only [hCp] using! hsimpleC
       letI : IsSimpleModule (ZMod P.p)[Q ⧸ A] S := hsimpleP
-      simpa only [hCp] using
+      simpa only [hCp] using!
         (degreeFourBinaryTranslation_schurThree_le_blocks
           block P hTraceyPerm hr hs N S (hnonfixed S) hS hSE)
     · intro S hsimpleC hS hSE
       letI : IsSimpleModule (ZMod C.p)[Q ⧸ A] S := hsimpleC
       let hsimpleP : IsSimpleModule (ZMod P.p)[Q ⧸ A] S := by
-        simpa only [hCp] using hsimpleC
+        simpa only [hCp] using! hsimpleC
       letI : IsSimpleModule (ZMod P.p)[Q ⧸ A] S := hsimpleP
-      simpa only [hCp] using
+      simpa only [hCp] using!
         (degreeFourBinaryTranslation_schurTwo_le_blocks
           block P hTraceyPerm hr hs N S (hnonfixed S) hS hSE)
   let W : Subrepresentation sigma :=
@@ -155,7 +155,7 @@ theorem degreeFourZeroCore_noncentralBinary_normalGen_le_schurSlots
       e.symm.toIntertwiningMap e.symm.surjective hgen
   exact normalGen_le_of_elementaryNormalSubrepresentation_generated
     A C A le_rfl (degreeFourZeroCoreSchurSlots (Nat.card block.Points))
-    (by simpa only [W] using hgenW)
+    (by simpa only [W] using! hgenW)
 
 /-- Exact five-slot noncentral-socle upgrade on the eight-block frame. -/
 noncomputable def degreeFourZeroCoreEightNoncentralSocleUpgrade
@@ -174,7 +174,7 @@ noncomputable def degreeFourZeroCoreEightNoncentralSocleUpgrade
               block P hTraceyPerm hr hD (Or.inl hs) K
           have hp : P.p = 2 := degreeFour_profilePrime_eq_two block P hr
           simpa only [DegreeFourBinarySocle, hp, hs,
-            degreeFourZeroCoreSchurSlots] using hbinary)
+            degreeFourZeroCoreSchurSlots] using! hbinary)
   exact (degreeFourZeroCoreNoncentralSocleUpgrade_of_bounds
     (framePoints := 8) block P bounds) hr hD hs hhead N hretained
 
@@ -195,7 +195,7 @@ noncomputable def degreeFourZeroCoreSixteenNoncentralSocleUpgrade
               block P hTraceyPerm hr hD (Or.inr hs) K
           have hp : P.p = 2 := degreeFour_profilePrime_eq_two block P hr
           simpa only [DegreeFourBinarySocle, hp, hs,
-            degreeFourZeroCoreSchurSlots] using hbinary)
+            degreeFourZeroCoreSchurSlots] using! hbinary)
   exact (degreeFourZeroCoreNoncentralSocleUpgrade_of_bounds
     (framePoints := 16) block P bounds) hr hD hs hhead N hretained
 

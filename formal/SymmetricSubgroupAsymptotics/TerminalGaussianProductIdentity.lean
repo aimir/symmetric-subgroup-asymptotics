@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.TerminalGraphClassification
-import SymmetricSubgroupAsymptotics.TerminalGaussian
-import SymmetricSubgroupAsymptotics.ComplementCount
-import SymmetricSubgroupAsymptotics.AbelianProductGraphClassification
+module
+
+public import SymmetricSubgroupAsymptotics.TerminalGraphClassification
+public import SymmetricSubgroupAsymptotics.TerminalGaussian
+public import SymmetricSubgroupAsymptotics.ComplementCount
+public import SymmetricSubgroupAsymptotics.AbelianProductGraphClassification
+
+@[expose] public section
 
 /-! The terminal Gaussian weight is the exact count of binary quotient
 graphs over a fixed actual exterior. Summing over all actual exterior
 subgroups counts all subgroups of the original binary product exactly.
 No projection onto the first factor is required to be full. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

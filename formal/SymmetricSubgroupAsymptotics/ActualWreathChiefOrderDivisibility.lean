@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.ActualWreathCharacteristicChiefProfile
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathCharacteristicChiefProfile
+
+@[expose] public section
 
 /-! The elementary prime-power order product divides the ACTUAL local
 component order along the same finite chief trace. This strengthens the
 existing order inequality without modifying its checked profile source. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ActualWreathChiefOrderDivisibility
 open PermutationalWreathProduct ActualWreathCharacteristicChiefProfile
@@ -27,7 +32,7 @@ theorem divisible_profile_of_chiefCost
         total := by simp
         order_bound := ?_
         elementary_order_dvd := by simp }⟩
-      simpa only [List.map_nil, List.prod_nil, pow_zero, one_mul] using
+      simpa only [List.map_nil, List.prod_nil, pow_zero, one_mul] using!
         (Nat.card_pos (α := S.D))
   | vanishing S D' phi hphi hmin hz n next ih =>
       obtain ⟨P⟩ := ih
@@ -37,7 +42,7 @@ theorem divisible_profile_of_chiefCost
         total := P.total
         order_bound := P.order_bound.trans (Nat.card_le_card_of_surjective phi hphi)
         elementary_order_dvd :=
-          P.elementary_order_dvd.trans (Subgroup.card_dvd_of_surjective phi hphi) }⟩
+          P.elementary_order_dvd.trans (Subgroup.card_dvd_of_surjective (f := phi) hphi) }⟩
   | elementary S D' phi hphi hmin C n next ih =>
       obtain ⟨P⟩ := ih
       refine ⟨{
@@ -81,7 +86,7 @@ theorem divisible_profile_of_chiefCost
         total := ?_
         order_bound := ?_
         elementary_order_dvd :=
-          P.elementary_order_dvd.trans (Subgroup.card_dvd_of_surjective phi hphi) }⟩
+          P.elementary_order_dvd.trans (Subgroup.card_dvd_of_surjective (f := phi) hphi) }⟩
       · have ht := P.total
         omega
       · calc

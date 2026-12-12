@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CFSGOrdinaryLargeOrbitDegree
 forgetting the same fixed original points. Both generator alphabets stay
 inside the same actual soluble container. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -20,7 +23,7 @@ theorem FixedPointsWitness.mono {b m : ℕ} {J K : Subgroup (PermutationGroup b)
 abbrev NilpotentFixedTargets (b m : ℕ) :=
   {K : Subgroup (PermutationGroup b) // Group.IsNilpotent K ∧ FixedPointsWitness b m K}
 abbrev RetainedInside (C b m : ℕ) (D : Subgroup (PermutationGroup b)) :=
-  {K : Subgroup (PermutationGroup b) // IsSolvable K ∧
+  {K : Subgroup (PermutationGroup b) // Group.IsSolvable K ∧
     OrbitCutoffFamilies.OrbitCutoff C K ∧ FixedPointsWitness b m K ∧ K≤D}
 
 /-- All fixed points survive nilpotent-core selection; no new labels are
@@ -34,7 +37,7 @@ theorem retained_inside_card_le_nilpotent_fixed (C b m : ℕ)
     (fun K => K.property.2.2.2)
     (fun K => Group.IsNilpotent K ∧ FixedPointsWitness b m K)
   intro J
-  letI : IsSolvable J.val := J.property.1
+  letI : Group.IsSolvable J.val := J.property.1
   obtain ⟨K,S,hK,hS,hgen⟩ := OrdinaryNilpotentGeneration.bounded_orbit_nilpotent_core_generation
     KovacsPraegerAbelianizationProof.kovacsPraegerAbelianizationBound J.val J.property.2.1
   refine ⟨K,S,⟨?_,?_⟩,hS,hgen⟩
@@ -50,20 +53,20 @@ so the next stage still uses the small soluble-container alphabet. -/
 theorem family_card_le_retained_inside_mul_power
     {C b m : ℕ} {rate : ℝ} (hC : 2≤C)
     (D : Subgroup (PermutationGroup b))
-    (htuple : ∀ G : Subgroup (PermutationGroup b),IsSolvable G →
+    (htuple : ∀ G : Subgroup (PermutationGroup b),Group.IsSolvable G →
       ∃ t : Fin (⌈rate*(Nat.card (largePoints G C) : ℝ)⌉₊) → G,
         Subgroup.closure (Set.range t∪(projection G C).ker)=⊤) :
     Nat.card {G : Subgroup (PermutationGroup b) //
-      IsSolvable G ∧ G≤D ∧ Nat.card (largePoints G C)=m} ≤
+      Group.IsSolvable G ∧ G≤D ∧ Nat.card (largePoints G C)=m} ≤
       Nat.card (RetainedInside C b m D) * Nat.card D^(⌈rate*(m : ℝ)⌉₊) := by
   let A := {G : Subgroup (PermutationGroup b) //
-    IsSolvable G ∧ G≤D ∧ Nat.card (largePoints G C)=m}
+    Group.IsSolvable G ∧ G≤D ∧ Nat.card (largePoints G C)=m}
   apply CFSGOrdinarySubgroupUpperReduction.family_card_le_core_mul_power D
     (fun G : A => G.val) Subtype.val_injective (fun G => G.property.2.1)
-    (fun K => IsSolvable K ∧ OrbitCutoffFamilies.OrbitCutoff C K ∧
+    (fun K => Group.IsSolvable K ∧ OrbitCutoffFamilies.OrbitCutoff C K ∧
       FixedPointsWitness b m K ∧ K≤D)
   intro G
-  letI : IsSolvable G.val := G.property.1
+  letI : Group.IsSolvable G.val := G.property.1
   obtain ⟨t,ht⟩ := htuple G.val G.property.1
   have hm := G.property.2.2
   have hlen : ⌈rate*(Nat.card (largePoints G.val C) : ℝ)⌉₊=⌈rate*(m : ℝ)⌉₊ :=
@@ -77,7 +80,7 @@ theorem family_card_le_retained_inside_mul_power
         fun _ hx _ hg => fixes_large G.val C hx hg⟩
     · exact (retained_le G.val C).trans G.property.2.1
   · exact (Finset.card_image_le).trans (by simp)
-  · simpa only [S,Finset.coe_image,Finset.coe_univ,Set.image_univ] using hu
+  · simpa only [S,Finset.coe_image,Finset.coe_univ,Set.image_univ] using! hu
 
 /-- A genuine two-stage ordinary count with a support-sensitive nilpotent
 core. Only the final sharp count of these smaller supported nilpotent
@@ -85,11 +88,11 @@ sources remains; neither stage uses the all-subgroup upper theorem. -/
 theorem family_card_le_nilpotent_fixed_mul_power
     {C b m : ℕ} {rate : ℝ} (hC : 2≤C)
     (D : Subgroup (PermutationGroup b))
-    (htuple : ∀ G : Subgroup (PermutationGroup b),IsSolvable G →
+    (htuple : ∀ G : Subgroup (PermutationGroup b),Group.IsSolvable G →
       ∃ t : Fin (⌈rate*(Nat.card (largePoints G C) : ℝ)⌉₊) → G,
         Subgroup.closure (Set.range t∪(projection G C).ker)=⊤) :
     Nat.card {G : Subgroup (PermutationGroup b) //
-      IsSolvable G ∧ G≤D ∧ Nat.card (largePoints G C)=m} ≤
+      Group.IsSolvable G ∧ G≤D ∧ Nat.card (largePoints G C)=m} ≤
       Nat.card (NilpotentFixedTargets b m) *
         Nat.card D^(OrdinaryNilpotentGeneration.nilpotentControlCutoff C*Nat.sqrt (2*b)+
           ⌈rate*(m : ℝ)⌉₊) := by

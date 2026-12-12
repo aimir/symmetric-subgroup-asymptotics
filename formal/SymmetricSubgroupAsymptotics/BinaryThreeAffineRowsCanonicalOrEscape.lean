@@ -19,6 +19,7 @@ import Mathlib.Tactic.FinCases
 charts, or contains a larger actual transitive binary subgroup. Every finite
 witness module must exist and pass before this assembly can be checked. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.BinaryThreeAffineRowsCanonicalOrEscape

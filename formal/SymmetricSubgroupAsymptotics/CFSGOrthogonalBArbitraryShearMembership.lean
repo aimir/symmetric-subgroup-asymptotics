@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGAlternatingMatrixParameters
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexShears
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingMatrixParameters
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexShears
+
+@[expose] public section
 
 /-! Actual membership for an arbitrary alternating paired-coordinate
 shear in the SAME original B elementary subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBArbitraryShearMembership
 open CFSGOrthogonalBSerreMatrices CFSGOrthogonalBIndexShears CFSGMatrixShearUnits

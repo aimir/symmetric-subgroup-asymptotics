@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.PrimitiveCompositionBoundedRows2To11
-import SymmetricSubgroupAsymptotics.PrimitiveCompositionBoundedRows12To20
-import SymmetricSubgroupAsymptotics.PrimitiveCompositionBoundedRows21To27
-import SymmetricSubgroupAsymptotics.PrimitiveCompositionBoundedRows28To36
-import SymmetricSubgroupAsymptotics.PrimitiveCompositionBoundedRows37To44
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveCompositionBoundedRows2To11
+public import SymmetricSubgroupAsymptotics.PrimitiveCompositionBoundedRows12To20
+public import SymmetricSubgroupAsymptotics.PrimitiveCompositionBoundedRows21To27
+public import SymmetricSubgroupAsymptotics.PrimitiveCompositionBoundedRows28To36
+public import SymmetricSubgroupAsymptotics.PrimitiveCompositionBoundedRows37To44
+
+@[expose] public section
 
 /-!
 # Complete bounded primitive three-tenths receipt
@@ -14,6 +18,7 @@ large evaluator reduction.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace SymmetricSubgroupAsymptotics
 

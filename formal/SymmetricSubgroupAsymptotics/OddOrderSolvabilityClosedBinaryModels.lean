@@ -12,6 +12,9 @@ source word recovery and genuine source units remain unchanged. Only the
 odd-order-solvability argument replaces the old classification parameter.
 The final extended-classifier AG consumer supplies it internally. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OddOrderSolvabilityClosedBinaryModels
 open CFSGReduction
@@ -38,28 +41,28 @@ theorem goodSylowPrime_of_literal_guide {G : Type} [Group G]
   have hrot : (rotation a b)^10=1 := by
     apply representation_injective hpacket hx
     simpa only [a,b,map_pow,map_one,map_rotation,representation_pinnedX,representation_pinnedY]
-      using hrotation
+      using! hrotation
   have hrec : (recoveryIndices.map (seeds a b)).prod=b := by
     apply representation_injective hpacket hx
     simpa only [a,b,map_list_prod,List.map_map,Function.comp_def,map_seed,
-      representation_pinnedX,representation_pinnedY] using hrecovery
+      representation_pinnedX,representation_pinnedY] using! hrecovery
   have ht : t^2=1 := by
-    have haa : a*a=1 := by simpa only [pow_two] using ha
+    have haa : a*a=1 := by simpa only [pow_two] using! ha
     change ((conjugator a b)⁻¹*a*(conjugator a b))^2=1
     rw [pow_two]
     calc
       _=(conjugator a b)⁻¹*(a*a)*(conjugator a b) := by group
       _=1 := by rw [haa]; simp only [mul_one,inv_mul_cancel]
   have Fu : Frame (pair a z) := halfProductFrame a t ha ht 5
-    (by simpa only [show (2:ℕ)*5=10 by decide] using hrot)
+    (by simpa only [show (2:ℕ)*5=10 by decide] using! hrot)
   let v : Bool → CFSG.Models.Presentations.J1.Model := fun j => b⁻¹*pair a z j*b
   have Fv : Frame v := by
-    simpa only [MulEquiv.coe_toMonoidHom,MulAut.conj_apply,inv_inv] using
+    simpa only [MulEquiv.coe_toMonoidHom,MulAut.conj_apply,inv_inv] using!
       Fu.map (MulAut.conj b⁻¹).toMonoidHom
   let P := Subgroup.closure (Set.range (pair a z))
   let Q := Subgroup.closure (Set.range v)
   have hbinv : b^2=b⁻¹ := eq_inv_of_mul_eq_one_left
-    (by simpa only [pow_succ,pow_two] using hb)
+    (by simpa only [pow_succ,pow_two] using! hb)
   have hseed : ∀ i : Fin 4,seeds a b i∈P⊔Q := by
     intro i
     fin_cases i
@@ -99,7 +102,7 @@ theorem goodSylowPrime (hodd : OddOrderSolvability)
   apply goodSylowPrime_of_literal_guide hodd CFSGJankoOneSevenMatrices.relatorPacket
     CFSGJankoOneSevenMatrices.unitA_ne_one
   · simpa only [rotation,secondInvolution,conjugator,
-      CFSGJankoOneSevenMatrices.rotation,CFSGJankoOneSevenMatrices.conjugator] using
+      CFSGJankoOneSevenMatrices.rotation,CFSGJankoOneSevenMatrices.conjugator] using!
       CFSGJankoOneSevenMatrices.rotation_tenth
   · have hs : seeds CFSGJankoOneSevenMatrices.unitA CFSGJankoOneSevenMatrices.unitB=
         CFSGJankoOneSevenMatrices.seeds := by
@@ -107,7 +110,7 @@ theorem goodSylowPrime (hodd : OddOrderSolvability)
       fin_cases i <;> simp [seeds,CFSGJankoOneSevenMatrices.seeds,rotation,
         secondInvolution,conjugator,CFSGJankoOneSevenMatrices.rotation,
         CFSGJankoOneSevenMatrices.conjugator]
-    simpa only [hs,recoveryIndices,CFSGJankoOneSevenMatrices.recoveryIndices] using
+    simpa only [hs,recoveryIndices,CFSGJankoOneSevenMatrices.recoveryIndices] using!
       CFSGJankoOneSevenMatrices.recovery_product
 
 end JankoOne
@@ -128,9 +131,9 @@ theorem goodSylowPrime (hodd : OddOrderSolvability)
     apply rho_injective
     rw [map_pow,map_one,image_a]
     exact unitA_square
-  have hai : a⁻¹=a := inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using ha)
+  have hai : a⁻¹=a := inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using! ha)
   have hAi : unitA⁻¹=unitA := inv_eq_of_mul_eq_one_right
-    (by simpa only [pow_two] using unitA_square)
+    (by simpa only [pow_two] using! unitA_square)
   have hb : b^3=1 := by
     apply rho_injective
     rw [map_pow,map_one,image_b]
@@ -151,7 +154,7 @@ theorem goodSylowPrime (hodd : OddOrderSolvability)
     apply rho_injective
     dsimp [r,t]
     simp only [map_pow,map_mul,map_inv,map_one,image_a,image_b]
-    simpa only [CFSG.Models.commWord,hAi,mul_assoc] using commutator_twelfth
+    simpa only [CFSG.Models.commWord,hAi,mul_assoc] using! commutator_twelfth
   let U : Subgroup G := Subgroup.zpowers a ⊔ Subgroup.zpowers z
   let V : Subgroup G := U.map (MulAut.conj b⁻¹).toMonoidHom
   have hU : IsPGroup 2 U := InvertingBinaryCyclicJoin.involution_rotation_binary a t ha ht hr
@@ -253,8 +256,8 @@ theorem goodSylowPrime (hodd : OddOrderSolvability)
     [Finite Model] (hn : ¬IsMulCommutative Model) : GoodSylowPrime Model 2 := by
   exact OddOrderSolvabilityBinaryGenerators.matrix_model_goodSylowTwo_of_binary_powers
     hodd 2 28 rows1 rows2 hn 1 2
-    (by simpa only [show (2 : ℕ)^1=2 by decide] using CFSGRuBinaryMatrixPowerIdentities.first_square)
-    (by simpa only [show (2 : ℕ)^2=4 by decide] using CFSGRuBinaryMatrixPowerIdentities.second_fourth)
+    (by simpa only [show (2 : ℕ)^1=2 by decide] using! CFSGRuBinaryMatrixPowerIdentities.first_square)
+    (by simpa only [show (2 : ℕ)^2=4 by decide] using! CFSGRuBinaryMatrixPowerIdentities.second_fourth)
 
 end Ru
 
@@ -265,8 +268,8 @@ theorem goodSylowPrime (hodd : OddOrderSolvability)
     [Finite Model] (hn : ¬IsMulCommutative Model) : GoodSylowPrime Model 2 := by
   exact OddOrderSolvabilityBinaryGenerators.matrix_model_goodSylowTwo_of_binary_powers
     hodd 3 154 rows1 rows2 hn 1 2
-    (by simpa only [show (2 : ℕ)^1=2 by decide] using CFSGONBinaryMatrixPowerIdentities.first_square)
-    (by simpa only [show (2 : ℕ)^2=4 by decide] using CFSGONBinaryMatrixPowerIdentities.second_fourth)
+    (by simpa only [show (2 : ℕ)^1=2 by decide] using! CFSGONBinaryMatrixPowerIdentities.first_square)
+    (by simpa only [show (2 : ℕ)^2=4 by decide] using! CFSGONBinaryMatrixPowerIdentities.second_fourth)
 
 end ON
 
@@ -279,8 +282,8 @@ theorem goodSylowPrime (hodd : OddOrderSolvability)
     hodd 3 64 rows1 rows2 hn 7 8
     CFSGSuzOddRotationBrayMatrixIdentities.first_square
     CFSGSuzOddRotationBrayMatrixIdentities.second_cube
-    (by simpa only [show 2*7+1=(15 : ℕ) by decide] using CFSGSuzOddRotationBrayMatrixIdentities.rotation_fifteenth)
-    (by simpa only [show 7+1=(8 : ℕ) by decide,show 2^8=(256 : ℕ) by decide] using CFSGSuzOddRotationBrayMatrixIdentities.bray_binary_power)
+    (by simpa only [show 2*7+1=(15 : ℕ) by decide] using! CFSGSuzOddRotationBrayMatrixIdentities.rotation_fifteenth)
+    (by simpa only [show 7+1=(8 : ℕ) by decide,show 2^8=(256 : ℕ) by decide] using! CFSGSuzOddRotationBrayMatrixIdentities.bray_binary_power)
 
 end Suz
 end SymmetricSubgroupAsymptotics.OddOrderSolvabilityClosedBinaryModels

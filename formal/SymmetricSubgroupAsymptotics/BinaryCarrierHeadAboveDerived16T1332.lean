@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierStarTransport16T1332
-import SymmetricSubgroupAsymptotics.PrimeDerivedStarHead
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierStarTransport16T1332
+public import SymmetricSubgroupAsymptotics.PrimeDerivedStarHead
+
+@[expose] public section
 
 /-! Every original 16T1332 normal subgroup above its actual derived
 subgroup obeys the uniform star-family bound. This does not claim coverage
 of the remaining normal axes or of physical weighted carrier rows. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierHeadAboveDerived16T1332

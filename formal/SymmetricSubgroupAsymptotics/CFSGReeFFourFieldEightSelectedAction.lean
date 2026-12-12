@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourNormCertificateAction
-import SymmetricSubgroupAsymptotics.CFSGFFourNormCertificateSparseWords
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightWordEvaluation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourNormCertificateAction
+public import SymmetricSubgroupAsymptotics.CFSGFFourNormCertificateSparseWords
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightWordEvaluation
+
+@[expose] public section
 
 /-! The actual original fixed-source action evaluates the selected
 endomorphism word. Its fixed-group and field identifications are literal;
 no equality is inferred from a separate recognized group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightSelectedAction

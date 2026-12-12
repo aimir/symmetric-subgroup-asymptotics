@@ -312,7 +312,7 @@ theorem innerOmega_nonfixed_schurSocleMultiplicity_le_end_finrank
   letI : FiniteDimensional (ZMod 2) X :=
     Module.Finite.of_finite
   letI : IsSimpleModule (ZMod 2)[GQ] rhoX.asModule :=
-    IsSimpleModule.congr (submoduleRepresentationModuleEquiv omega X).symm
+    IsSimpleModule.congr (N := X) (submoduleRepresentationModuleEquiv omega X).symm
   letI : IsSimpleModule (ZMod 2)[G] (inflatedRepresentation gamma rhoX).asModule :=
     representation_comp_isSimpleModule gamma hgamma rhoX
   letI : IsSimpleModule (ZMod 2)[G] XG :=
@@ -381,7 +381,8 @@ theorem innerOmega_nonfixed_schurSocleMultiplicity_le_end_finrank
         (A := outer.asModule) (X := X) :=
     schurSocleMultiplicity_eq_of_source_linearEquiv
       (submoduleRepresentationModuleEquiv omega X).symm
-  have hendG := moduleFinrankOverEnd_eq_of_linearEquiv (k := ZMod 2) eXmodule
+  have hendG := moduleFinrankOverEnd_eq_of_linearEquiv (k := ZMod 2) (R := (ZMod 2)[G])
+    (X := (inflatedRepresentation gamma rhoX).asModule) (V := XG) eXmodule
   have hendInflate := representationFinrankOverEnd_comp_eq
     gamma hgamma rhoX
   have hendQ := moduleFinrankOverEnd_eq_of_linearEquiv
@@ -425,7 +426,7 @@ theorem outerOmega_nonfixed_schurSocleMultiplicity_le_two_mul_end_finrank
   letI : FiniteDimensional (ZMod 2) X :=
     Module.Finite.of_finite
   letI : IsSimpleModule (ZMod 2)[GQ] rhoX.asModule :=
-    IsSimpleModule.congr (submoduleRepresentationModuleEquiv omega X).symm
+    IsSimpleModule.congr (N := X) (submoduleRepresentationModuleEquiv omega X).symm
   letI : IsSimpleModule (ZMod 2)[G] (inflatedRepresentation gamma rhoX).asModule :=
     representation_comp_isSimpleModule gamma hgamma rhoX
   letI : IsSimpleModule (ZMod 2)[G] XG :=
@@ -497,7 +498,8 @@ theorem outerOmega_nonfixed_schurSocleMultiplicity_le_two_mul_end_finrank
         (binaryKernelOmegaConjugationRepresentation
           (R.rawQuotientMap N))
         (R.rawKernelOmegaInnerImageIntertwiner N).ker.asSubmodule).symm
-  have hendG := moduleFinrankOverEnd_eq_of_linearEquiv (k := ZMod 2) eXmodule
+  have hendG := moduleFinrankOverEnd_eq_of_linearEquiv (k := ZMod 2) (R := (ZMod 2)[G])
+    (X := (inflatedRepresentation gamma rhoX).asModule) (V := XG) eXmodule
   have hendInflate := representationFinrankOverEnd_comp_eq
     gamma hgamma rhoX
   have hendQ := moduleFinrankOverEnd_eq_of_linearEquiv

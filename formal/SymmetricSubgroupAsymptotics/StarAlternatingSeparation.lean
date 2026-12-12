@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.StarAlternatingHead
+module
+
+public import SymmetricSubgroupAsymptotics.StarAlternatingHead
+
+@[expose] public section
 
 /-! The whole star family separates the original coordinate space when
 its horizontal space is nontrivial. Pulling that family back through an
 original evaluation map therefore proves the map injective; no basis or
 quotient-dimension assumption is required in advance. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGMatrixFlagSubgroups
-import SymmetricSubgroupAsymptotics.CFSGUpperTriangularSoluble
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMatrixFlagSubgroups
+public import SymmetricSubgroupAsymptotics.CFSGUpperTriangularSoluble
+
+@[expose] public section
 
 /-! Solubility of the actual matrix-unit group preserving a specified
 complete coordinate flag, transported to the existing triangular proof. -/
@@ -23,6 +27,7 @@ theorem borelUnits_soluble (e : I≃Fin m) : IsSolvable
   · intro g i j hij
     change (g.val : Matrix I I K) (e.symm i) (e.symm j)=0
     apply g.property
+    change j < i at hij
     simpa only [Equiv.apply_symm_apply] using hij
 
 end SymmetricSubgroupAsymptotics.CFSGMatrixFlagSubgroups

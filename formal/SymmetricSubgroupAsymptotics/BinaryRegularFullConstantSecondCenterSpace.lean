@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryCoordinateDisplacementBasis
 fixed space. This identifies the same correlated subspace, rather than
 substituting its cardinality or independently projecting its layers. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxHeartbeats 2000000
 noncomputable section
@@ -65,7 +68,7 @@ theorem fixed_mem_room
         BinaryRegularFullConstantPlaneOne.action BinaryRegularFullConstantPlaneOne.plane.space => x.val) he)
   have hcard : Nat.card (binaryCoordinateFixedDisplacements BinaryRegularFullConstantPlaneOne.K
       BinaryRegularFullConstantPlaneOne.action BinaryRegularFullConstantPlaneOne.plane.space)≤Nat.card room.space := by
-    simpa only [room.card] using BinaryRegularFullConstantPlaneOne.fixed_card_le
+    simpa only [room.card] using! BinaryRegularFullConstantPlaneOne.fixed_card_le
   obtain ⟨x,hx⟩ := (hf.bijective_of_nat_card_le hcard).surjective v
   exact (congrArg (fun x : binaryCoordinateFixedDisplacements BinaryRegularFullConstantPlaneOne.K
     BinaryRegularFullConstantPlaneOne.action BinaryRegularFullConstantPlaneOne.plane.space => x.val) hx) ▸ x.property

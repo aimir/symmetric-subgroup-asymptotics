@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.InducedElementOrbitHead
-import SymmetricSubgroupAsymptotics.InducedDoubleCosetIndices
+module
+
+public import SymmetricSubgroupAsymptotics.InducedElementOrbitHead
+public import SymmetricSubgroupAsymptotics.InducedDoubleCosetIndices
+
+@[expose] public section
 
 /-! Restate the actual-element bound as the number of actual cyclic orbits
 on the original subgroup cosets. The existing double-coset/orbit equivalence
 uses inversion and retains the original subgroup; no classification input
 or existence of a special cyclic subgroup is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

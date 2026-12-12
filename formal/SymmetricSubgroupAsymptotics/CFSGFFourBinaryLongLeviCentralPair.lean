@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryLongLeviRootActions
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryLongLeviRootActions
+
+@[expose] public section
 
 /-! The actual folded long Levi generator introduces the genuine
 central a*t^2 correction on its paired radical coordinate. The proof
 collects the same actual X/Y root products, retaining the literal centre;
 it does not infer this correction from a proposed quadratic module. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -21,12 +26,12 @@ local notation "hd" => CartanMatrix.E₆_diag
 local notation "hs" => CartanMatrix.E₆_transpose
 local notation "hp" => E6_positive_definite
 local notation "ho" => CartanMatrix.E₆_off_diag_nonpos
-private abbrev U (K : Type) [CommRing K] := (Matrix Index Index K)ˣ
-private abbrev px (K : Type) [CommRing K] (i : Fin 10) (t : K) : U K :=
+abbrev U (K : Type) [CommRing K] := (Matrix Index Index K)ˣ
+abbrev px (K : Type) [CommRing K] (i : Fin 10) (t : K) : U K :=
   xHom A hd hs hp ho configuration K i (Multiplicative.ofAdd t)
-private abbrev py (K : Type) [CommRing K] (i : Fin 10) (t : K) : U K :=
+abbrev py (K : Type) [CommRing K] (i : Fin 10) (t : K) : U K :=
   yNegative A hd hs hp ho configuration K i (Multiplicative.ofAdd t)
-private abbrev pz (K : Type) [CommRing K] (t : K) : U K :=
+abbrev pz (K : Type) [CommRing K] (t : K) : U K :=
   zHom A hd hs hp ho configuration K (Multiplicative.ofAdd t)
 
 private theorem conjugate_from_commutator {G : Type*} [Group G] (g x y : G)
@@ -45,7 +50,7 @@ private theorem normalized_single_collect (K : Type) [CommRing K]
   have hd0 : dot (Pi.single j s) (Pi.single j t)=s*t := by
     simp [dot,Pi.single_apply]
   have h := collecting A hd hs hp ho configuration K (Pi.single j t) (Pi.single j s)
-  simpa only [hx,hy,hd0] using h
+  simpa only [hx,hy,hd0] using! h
 
 theorem long_positive_conjugate_pair (K : Type) [CommRing K] [CharP K 2] (a t : K) :
     canonicalRoot realizationData K false 2 a*(px K 6 t*px K 8 t)*
@@ -63,7 +68,7 @@ theorem long_positive_conjugate_pair (K : Type) [CommRing K] [CharP K 2] (a t : 
   have hcollect : py K 8 (a*t)*px K 8 t=px K 8 t*py K 8 (a*t)*pz K (a*t^2) := by
     have h := normalized_single_collect K 8 (a*t) t
     have he : (a*t)*t=a*t^2 := by ring
-    simpa only [he] using h
+    simpa only [he] using! h
   have hz : Commute (pz K (a*t^2)) (py K 6 (a*t)) :=
     (y_central A hd hs hp ho configuration K 6 (-(a*t)) (a*t^2)).symm
   have hy : Commute (py K 8 (a*t)) (py K 6 (a*t)) :=

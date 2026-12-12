@@ -9,6 +9,7 @@ middle subgroup. The quotient image is only an additive subgroup over
 the prime field. No invariance of the radical intersection under the
 naked projected subgroup is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -36,7 +37,7 @@ theorem centralParameters_proper_card_mul_prime_le (q : CFSG.PrimePower) (t : �
     have hk0 : k = 0 := by omega
     apply hC
     apply Subgroup.index_eq_one.mp
-    simpa only [hk0, pow_zero] using hk
+    simpa only [hk0, pow_zero] using! hk
   have hp : q.prime ≤ C.index := by
     rw [hk]
     exact Nat.le_self_pow (Nat.ne_of_gt hkpos) q.prime
@@ -109,14 +110,14 @@ theorem higherUnitary_semidirect_coupled_index (q : CFSG.PrimePower) (s : ℕ)
       (radicalMiddleAutHom q (s + 2)) (fixedRadicalParameterHom q (s + 2))
       (fixedRadicalParameterHom_surjective q (s + 2)) (centralRadicalHom q (s + 2))
       (centralRadicalHom_range_eq_kernel q (s + 2)) M
-    simpa only [hZ, higherUnitaryVector_card] using hh
+    simpa only [hZ, higherUnitaryVector_card] using! hh
   have hO : (q.order ^ 2 - 1) * q.order ^ (2 * s + 3) ≤
       (q.order ^ (s + 3)) ^ 2 := by
     let v : Fin (s + 3) → q.Extension 2 := Pi.single 0 1
     have hv : v ≠ 0 := by
       intro hh
       have hh0 := congrFun hh 0
-      exact one_ne_zero (by simpa only [v, Pi.single_eq_same, Pi.zero_apply] using hh0)
+      exact one_ne_zero (by simpa only [v, Pi.single_eq_same, Pi.zero_apply] using! hh0)
     calc
       _ ≤ Nat.card (unitaryVectorOrbit q s v) := trace_slice_le_unitaryVectorOrbit q s v hv
       _ ≤ Nat.card (Fin (s + 3) → q.Extension 2) :=

@@ -5,6 +5,7 @@ import Mathlib.Tactic.FinCases
 /-! ONE selected actual J1 word/e0 prime19 orbit. Ninety-five original
 matrix-vector steps are separately checked. No whole-word order claimed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGJankoOneSelectedPrimeNineteen

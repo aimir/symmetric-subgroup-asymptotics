@@ -18,6 +18,7 @@ generator criterion with the Schur-division-ring denominator retained.
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+attribute [local instance] Fintype.ofFinite
 noncomputable section
 open scoped Classical MonoidAlgebra
 
@@ -84,7 +85,7 @@ private theorem isotypicCentralProjector_apply_of_mem_of_ne
   have hv := congrArg Subtype.val happ
   simpa only [IsSemisimpleModule.endRingEquiv,
     IsSemisimpleModule.endAlgEquiv, iSupIndep.algEquiv,
-    iSupIndep.ringEquiv, LinearMap.zero_apply] using hv
+    iSupIndep.ringEquiv, LinearMap.zero_apply] using! hv
 
 omit [Module.Finite R M] in
 /-- The component projector is central in the whole `R`-endomorphism
@@ -259,7 +260,7 @@ theorem semisimple_moduleGeneratedBy_of_schurRatio_le
           schurSocleMultiplicity (k := k) (R := R) (A := M) (X := S) ≤
         Module.finrank k (Module.End R S) *
           (t * Module.finrank (Module.End R S) S) := by
-    simpa only [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm] using hnat
+    simpa only [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm] using! hnat
   exact Nat.le_of_mul_le_mul_left hfactor
     (Module.finrank_pos (R := k) (M := Module.End R S))
 
@@ -292,7 +293,7 @@ theorem semisimple_representationGeneratedBy_of_schurCapacity_le
       (schurCapacity_bddAbove (k := k) (R := k[G])
         (A := sigma.asModule))
       (Set.mem_insert_of_mem 0 ⟨S, hS, rfl⟩)).trans hcap
-  simpa only [ModuleGeneratedBy, RepresentationGeneratedBy] using hgen
+  simpa only [ModuleGeneratedBy, RepresentationGeneratedBy] using! hgen
 
 end RepresentationCriterion
 

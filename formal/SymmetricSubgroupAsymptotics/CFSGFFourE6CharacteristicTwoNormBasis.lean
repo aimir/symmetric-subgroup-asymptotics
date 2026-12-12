@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGInvolutionNormPairCoordinates
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormPairRepresentatives
-import Mathlib.LinearAlgebra.StdBasis
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGInvolutionNormPairCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormPairRepresentatives
+public import Mathlib.LinearAlgebra.StdBasis
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+
+@[expose] public section
 
 /-! A literal 26-vector orbit-sum basis for the actual norm-image module
 in characteristic two. Coverage uses only the already complete E6 root
@@ -18,7 +22,7 @@ open CFSGTwistedE6WeylChamber CFSGTwistedE6DiagramRootOrthogonality
 open CFSGExceptionalNormTwoBases CFSGExceptionalCartanPositiveDefinite
 open CFSGNormTwoRootPairing CFSGNormTwoCoordinateDiagramIndices CFSGSerreDiagram
 local instance : DecidableEq (Roots CartanMatrix.E₆) := Classical.decEq _
-private instance : Fintype PairIndex := by unfold PairIndex;infer_instance
+instance : Fintype PairIndex := by unfold PairIndex;infer_instance
 
 private def rootRepresentative (r:rootRepresentatives) : Roots CartanMatrix.E₆ :=
   ⟨r.val,rootRepresentatives_norm r.val r.property⟩
@@ -127,10 +131,10 @@ theorem normBasis_val (K:Type) [Field K] [CharP K 2] (j:PairIndex) :
       (pairVector (R:=K) diagramIndex selectedRepresentative j)=Pi.single j 1 :=
     coordinates_pairVector diagramIndex selectedRepresentative selectedRepresentative_injective
       selectedRepresentative_disjoint j
-  have hh := congrArg (normCoordinateEquiv K).symm hj
-  rw [LinearEquiv.symm_apply_apply] at hh
-  rw [←hh]
-  rfl
+  have hh := ((normCoordinateEquiv K).symm_apply_apply
+    (pairVector (R:=K) diagramIndex selectedRepresentative j)).symm.trans
+      (congrArg (normCoordinateEquiv K).symm hj)
+  exact congrArg Subtype.val hh.symm
 
 theorem characteristicNormImage_finrank (K:Type) [Field K] [CharP K 2] :
     Module.finrank K (characteristicNormImage K)=26 := by

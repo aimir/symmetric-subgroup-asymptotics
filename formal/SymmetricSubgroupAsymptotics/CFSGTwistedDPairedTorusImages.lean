@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPairedTorusWords
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPairedRootImages
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDForkNodeTori
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPairedTorusWords
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPairedRootImages
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDForkNodeTori
+
+@[expose] public section
 
 /-! The natural image of the original paired fixed torus word. Both
 terminal factors and their field parameters are retained literally. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDPairedTorusImages
@@ -44,19 +49,7 @@ theorem nodeWord_image (s : ℕ) (q : CFSG.PrimePower) (i : Fin (s + 4))
       elementaryImageAction (q.Extension 2) (s + 4) (rank_ge_four s)
         (nodeTorus (q.Extension 2) (s + 2) i c) := by
   simp only [nodeWord, nodeTorus, map_mul, root_image]
-  let ν : elementaryRootGroup (q.Extension 2) (s + 4) →*
-      ((orthogonalBaseChange (q.Extension 2) (s + 4) (rank_ge_four s)).range ≃ₗ[q.Extension 2]
-        (orthogonalBaseChange (q.Extension 2) (s + 4) (rank_ge_four s)).range) :=
-    elementaryImageAction (q.Extension 2) (s + 4) (rank_ge_four s)
-  change ν (naturalRoot s q false i ((c : q.Extension 2) - 1)) *
-      ν (naturalRoot s q true i 1) *
-      ν (naturalRoot s q false i ((c : q.Extension 2)⁻¹ - 1)) *
-      ν (naturalRoot s q true i (-(c : q.Extension 2))) =
-    ν (naturalRoot s q false i ((c : q.Extension 2) - 1) *
-      naturalRoot s q true i 1 *
-      naturalRoot s q false i ((c : q.Extension 2)⁻¹ - 1) *
-      naturalRoot s q true i (-(c : q.Extension 2)))
-  rw [ν.map_mul, ν.map_mul, ν.map_mul]
+  rfl
 
 theorem pairedTorus_image (s : ℕ) (q : CFSG.PrimePower) (c : (q.Extension 2)ˣ) :
     fixedImageAction s q (pairedTorus s q c) =

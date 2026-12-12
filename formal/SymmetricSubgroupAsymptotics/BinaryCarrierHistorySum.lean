@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierHistoryEnergy
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierHistoryEnergy
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 
 /-! Summing the certified quadratic reserve over complete histories.
 Every history keeps its original nonnegative weight and its own row/colour
 assignment. No bound on the sum or independence of those assignments is assumed.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

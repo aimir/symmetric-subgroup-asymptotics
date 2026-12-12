@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoRootPairing
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoRootPairing
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Actual simply-laced pairing bounds in a norm-two positive-definite lattice.
 These constrain the later Geck root strings without a finite-type assumption. -/
@@ -19,8 +23,11 @@ theorem norm_eq_zero_iff (x : n→ℤ) : integerPairing A x x=0 ↔ x=0 := by
     have hcx : castVector x≠0 := by
       intro h
       apply hne
-      apply castVector_injective
-      simpa [castVector] using h
+      funext a
+      change x a=0
+      have ha:=congrFun h a
+      change (x a:ℚ)=0 at ha
+      exact_mod_cast ha
     have hpos : (0:ℚ)<(integerPairing A x x:ℚ) := by
       rw [←cast_pairing]
       simpa only [rationalPairing,Matrix.toBilin'_apply',star_trivial] using
@@ -37,8 +44,11 @@ theorem norm_nonneg (x : n→ℤ) : 0 ≤ integerPairing A x x := by
   have hcx : castVector x≠0 := by
     intro h
     apply hx
-    apply castVector_injective
-    simpa [castVector] using h
+    funext a
+    change x a=0
+    have ha:=congrFun h a
+    change (x a:ℚ)=0 at ha
+    exact_mod_cast ha
   have hpos : (0:ℚ)<(integerPairing A x x:ℚ) := by
     rw [←cast_pairing]
     simpa only [rationalPairing,Matrix.toBilin'_apply',star_trivial] using

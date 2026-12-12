@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeElementaryGroup
-import SymmetricSubgroupAsymptotics.CFSGCommutingPairedWord
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDTerminalRootCommutation
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationForkAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDMatrixWeylParity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeElementaryGroup
+public import SymmetricSubgroupAsymptotics.CFSGCommutingPairedWord
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDTerminalRootCommutation
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationForkAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDMatrixWeylParity
+
+@[expose] public section
 
 /-! The literal paired Weyl word is a product of four original sparse
 coordinate rotations in every rank at least two. Only terminal-node
 commutation is used, so the rank-three base is retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankPairedWeyl
@@ -38,7 +43,7 @@ theorem weyl_eq_nodes (n : ℕ) (q : CFSG.PrimePower) :
       K n (e i) (e j) (t i) (t j)).eq
   have h := congrArg (fun g : elementaryRootGroup K (n + 2) => g.val)
     (CFSGCommutingPairedWord.four_pairs a b hc)
-  simpa [weyl, pairedRoot, a, b, e, t, simpleWeyl, map_neg, map_one] using h
+  simpa [weyl, pairedRoot, a, b, e, t, simpleWeyl, map_neg, map_one] using! h
 
 theorem penWeyl_val (K : Type) [Field K] (n : ℕ) :
     ((simpleWeyl K (n + 2) (pen n)).val : Mat K (n + 2)) =

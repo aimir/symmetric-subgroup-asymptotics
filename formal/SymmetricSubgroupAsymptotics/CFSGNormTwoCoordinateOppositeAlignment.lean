@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeWord
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateDisjoint
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeWord
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateDisjoint
+
+@[expose] public section
 
 /-! The actual positive Borel is transitive on conjugates of the positive
 subgroup having trivial intersection with it. This uses the literal

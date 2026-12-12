@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryPlaneOddKernelMultiplicityUniform
-import SymmetricSubgroupAsymptotics.BinaryPlaneRankOneOddGenerator
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPlaneOddKernelMultiplicityUniform
+public import SymmetricSubgroupAsymptotics.BinaryPlaneRankOneOddGenerator
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+
+@[expose] public section
 
 /-! A nonzero actual odd layer with one literal coordinate-kernel class
 is one actual cyclic group of order three. Its displayed generator acts
 nontrivially on every coordinate. No external cubic or F4 action is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneSingleKernelCubic
@@ -29,7 +34,7 @@ theorem kernel_eq_bot (i : I) : localKernel C i = ⊥ := by
   intro j
   have hj : g ∈ localKernel C j :=
     ((hsingle i).trans (hsingle j).symm) ▸ hg
-  simpa only [map_one] using hj
+  simpa only [map_one] using! hj
 
 include hsingle in
 theorem localLinear_injective (i : I) : Function.Injective (localLinear C i) :=
@@ -82,7 +87,7 @@ theorem generator_local_nontrivial (hO : oddKernel C ≠ ⊥) (i : I) :
   have hn : cubicGenerator ≠ 1 := by decide +kernel
   apply hn
   simpa only [generator,BinaryPlaneRankOneOddGenerator.generator,
-    MulEquiv.apply_symm_apply,map_one] using hh
+    MulEquiv.apply_symm_apply,map_one] using! hh
 
 include hsingle in
 theorem generator_local_fixedFree (hO : oddKernel C ≠ ⊥) (i : I) (v : Plane)

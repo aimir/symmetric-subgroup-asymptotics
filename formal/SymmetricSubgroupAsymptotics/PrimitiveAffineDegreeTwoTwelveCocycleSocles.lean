@@ -65,9 +65,9 @@ theorem row4_range : row4Action.range = Row4Top := by
         exact Subgroup.subset_closure (Set.mem_range_self 0)
       · rw [row4_bindings.2]
         exact Subgroup.subset_closure (Set.mem_range_self 1)
-    | one => simpa only [map_one] using T.one_mem
-    | mul g h _ _ hg hh => simpa only [map_mul] using T.mul_mem hg hh
-    | inv g _ hg => simpa only [map_inv] using T.inv_mem hg
+    | one => simpa only [map_one] using! T.one_mem
+    | mul g h _ _ hg hh => simpa only [map_mul] using! T.mul_mem hg hh
+    | inv g _ hg => simpa only [map_inv] using! T.inv_mem hg
   apply le_antisymm
   · rintro _ ⟨g,rfl⟩
     exact hmem g

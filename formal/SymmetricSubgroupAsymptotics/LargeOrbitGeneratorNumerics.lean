@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
+public import Mathlib.Analysis.Complex.ExponentialBounds
+
+@[expose] public section
 
 /-! A uniform scalar recurrence for actual soluble block compression.
 The constant is deliberately coarse. Its logarithmic denominator is
 retained through a block step instead of being replaced by a constant. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.LargeOrbitGeneratorNumerics
@@ -62,7 +67,7 @@ theorem induced_ceiling_le_five (s : ℕ) (hs : 2 ≤ s) :
   have hsqrtle : Real.sqrt (Real.logb 2 s) ≤ s := by
     exact (Real.sqrt_le_iff).mpr ⟨by positivity, logb_le_square hsreal⟩
   have hunit : (1 : ℝ) ≤ s / Real.sqrt (Real.logb 2 s) :=
-    (le_div_iff₀ hsqrt).mpr (by simpa using hsqrtle)
+    (le_div_iff₀ hsqrt).mpr (by simpa using! hsqrtle)
   have hceil := (Nat.ceil_lt_add_one
     (show 0 ≤ 4 * (1 : ℝ) * s / Real.sqrt (Real.logb 2 s) by positivity)).le
   unfold traceyInducedGeneratorCeiling
@@ -146,7 +151,7 @@ theorem block_recurrence (r s : ℕ) (hr : 2 ≤ r) (hs : 2 ≤ s) :
     rw [Nat.cast_mul, Real.logb_mul (by linarith : (r : ℝ) ≠ 0)
       (by linarith : (s : ℝ) ≠ 0)]
   rw [hlog, Nat.cast_mul]
-  simpa only [mul_assoc] using hfirst.trans hscaled
+  simpa only [mul_assoc] using! hfirst.trans hscaled
 
 end SymmetricSubgroupAsymptotics.LargeOrbitGeneratorNumerics
 

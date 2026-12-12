@@ -1,15 +1,20 @@
-import SymmetricSubgroupAsymptotics.PrimitiveOrdinaryBoundedOneFactorCFSGReduction
-import SymmetricSubgroupAsymptotics.PrimitiveSocleFFourAllDegreeOrdinary
-import SymmetricSubgroupAsymptotics.PrimitiveSocleGTwoAllDegreeOrdinary
-import SymmetricSubgroupAsymptotics.PrimitiveSocleTrialityAllDegreeOrdinary
-import SymmetricSubgroupAsymptotics.PrimitiveSocleReeGTwoAllDegreeOrdinary
-import SymmetricSubgroupAsymptotics.PrimitiveSocleReeFFourAllDegreeOrdinary
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveOrdinaryBoundedOneFactorCFSGReduction
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleFFourAllDegreeOrdinary
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleGTwoAllDegreeOrdinary
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleTrialityAllDegreeOrdinary
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleReeGTwoAllDegreeOrdinary
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleReeFFourAllDegreeOrdinary
+
+@[expose] public section
 
 /-! Every original primitive ordinary branch is filled except literal
 Tits/sporadic models or a bounded, one-factor unitary action. The latter
 retains its genuine field-power index and excludes the already proved
 binary rank-three case. No model or bounded-action callback is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveOrdinaryUnitaryCFSGReduction
 open PrimitiveSocleRawStructure TraceyStrictlySmallerTransitiveActions
@@ -54,22 +59,22 @@ theorem genRank_le_ceiling_or_actual_remaining_model
       rank hr q hs ell hm
     have hd := PrimitiveSocleLeastIndexDegreeComparison.least_index_le_degree D ell hell
     refine Or.inr ⟨D,.twistedA rank q hr hs,Or.inr ⟨hk,hsmall,?_,?_⟩,⟨e⟩⟩
-    · simpa only [Nat.card_fin] using hp.trans hd
+    · simpa only [Nat.card_fin] using! hp.trans hd
     · exact fun h => hunpaid (Or.inr h)
   | F4 q =>
-    exact Or.inl (by simpa only [Nat.card_fin] using
+    exact Or.inl (by simpa only [Nat.card_fin] using!
       PrimitiveSocleFFourAllDegreeOrdinary.genRank_le_ceiling D hk q e)
   | G2 q hs =>
-    exact Or.inl (by simpa only [Nat.card_fin] using
+    exact Or.inl (by simpa only [Nat.card_fin] using!
       PrimitiveSocleGTwoAllDegreeOrdinary.genRank_le_ceiling D hk q hs e)
   | trialityD4 q =>
-    exact Or.inl (by simpa only [Nat.card_fin] using
+    exact Or.inl (by simpa only [Nat.card_fin] using!
       PrimitiveSocleTrialityAllDegreeOrdinary.genRank_le_ceiling D hk q e)
   | reeG2 m hm =>
-    exact Or.inl (by simpa only [Nat.card_fin] using
+    exact Or.inl (by simpa only [Nat.card_fin] using!
       PrimitiveSocleReeGTwoAllDegreeOrdinary.genRank_le_ceiling D hk m hm e)
   | reeF4 m hm =>
-    exact Or.inl (by simpa only [Nat.card_fin] using
+    exact Or.inl (by simpa only [Nat.card_fin] using!
       PrimitiveSocleReeFFourAllDegreeOrdinary.genRank_le_ceiling D hk m hm e)
   | E6 q =>
     letI : IsSimpleGroup (CFSG.Models.E6 q) := e.symm.isSimpleGroup

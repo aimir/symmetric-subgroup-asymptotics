@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSignedSimple
-import SymmetricSubgroupAsymptotics.CFSGSignedRootPermutationAgreement
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalComplementNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSignedSimple
+public import SymmetricSubgroupAsymptotics.CFSGSignedRootPermutationAgreement
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalComplementNormalizer
+
+@[expose] public section
 
 /-! The positive and negative literal simple-root permutations of one
 original automorphism agree. The detection uses actual source-root
 commutation and noncommutation, including characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSignedPermutation
@@ -71,8 +76,8 @@ theorem originalSimpleHom_positive_range [Finite K] [Nontrivial (Fin r)]
     exact ⟨Multiplicative.ofAdd 1, Multiplicative.ofAdd 1,
       same_index_not_commute A hd hs hp ho K p i j hdisj⟩
   · intro j
-    simpa only [originalSimpleHom_positive_range] using hpos j
+    simpa only [originalSimpleHom_positive_range] using! hpos j
   · intro j
-    simpa only [originalSimpleHom_negative_range] using hneg j
+    simpa only [originalSimpleHom_negative_range] using! hneg j
 
 end SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSignedPermutation

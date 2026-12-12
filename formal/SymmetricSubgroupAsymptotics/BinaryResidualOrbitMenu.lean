@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryExteriorOrbitMenu
-import SymmetricSubgroupAsymptotics.BinaryPairE8Profile
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryExteriorOrbitMenu
+public import SymmetricSubgroupAsymptotics.BinaryPairE8Profile
+
+@[expose] public section
 
 /-!
 # The binary exterior menu with the original E8 colour removed
@@ -12,6 +16,7 @@ singleton, pair, and E8 orbits.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

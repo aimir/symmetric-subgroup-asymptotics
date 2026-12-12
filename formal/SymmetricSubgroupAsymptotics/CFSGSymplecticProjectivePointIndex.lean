@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryCenter
-import SymmetricSubgroupAsymptotics.CFSGSymplecticRootParameters
-import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveRealization
-import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearPointAction
-import SymmetricSubgroupAsymptotics.CFSGQuotientActionIndexUpper
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryCenter
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticRootParameters
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveRealization
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearPointAction
+public import SymmetricSubgroupAsymptotics.CFSGQuotientActionIndexUpper
+
+@[expose] public section
 
 /-! Actual projective point stabilizers in the elementary symplectic
 central quotient. A moved point suffices for the upper index bound;
 no transitivity or full symplectic-group recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped LinearAlgebra.Projectivization Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
@@ -52,7 +57,7 @@ theorem terminal_root_moves_natural_point (r : ℕ) :
   have he := congrFun ha (Sum.inl (Fin.last r))
   simpa [elementaryRoot, rootTransvection, rootMatrix, positive,
     Matrix.add_mulVec, Matrix.mulVec_single_one, Matrix.col, Matrix.single,
-    Matrix.one_apply, Pi.single_apply] using he
+    Matrix.one_apply, Pi.single_apply] using! he
 
 theorem exists_proper_subgroup_of_natural_point_index [Finite K] (r : ℕ) :
     ∃ H : Subgroup (elementaryProjective K (r + 1)), H ≠ ⊤ ∧

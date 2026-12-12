@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.AlternatingFourBinaryActualPolynomialUniform
 an actual regular flip. Their common binary chart retains the constant
 local factor, whose cube is proved to be one. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneFaithfulTopOperatorChart
@@ -57,11 +60,11 @@ theorem exists_chart (C : Subgroup Frame) (hinj : Function.Injective (top C))
   have hL : L^3=1 := by
     let q : BinaryPlaneZeroOddDichotomy.stabilizer C := ⟨g,by
       change (g : Frame).right 0=0
-      simpa only [base_zero] using hgb⟩
+      simpa only [base_zero] using! hgb⟩
     have hq : q^3=1 := Subtype.ext hgc
     have hh := congrArg (BinaryPlaneZeroOddDichotomy.localStabilizer C) hq
     simpa only [map_pow,map_one,BinaryPlaneZeroOddDichotomy.localStabilizer,
-      q,L,base_zero] using hh
+      q,L,base_zero] using! hh
   obtain ⟨rflip,hrflip⟩ := flip_regular
   refine ⟨F,g,l rflip,L,hL,?_,?_⟩
   · intro v i
@@ -72,7 +75,7 @@ theorem exists_chart (C : Subgroup Frame) (hinj : Function.Injective (top C))
     have he := congrArg (fun z : C => (z : Frame).right (label 1)) hh
     have hi : (g : Frame).right (label r)=label t := by
       simpa only [Subgroup.coe_mul,PermutationalWreathProduct.mul_right,
-        htop,Equiv.Perm.mul_apply,regular_apply,mul_one,hgb] using he
+        htop,Equiv.Perm.mul_apply,regular_apply,mul_one,hgb] using! he
     have hs : t=s := by
       apply label.injective
       rw [← hi]

@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleFiveCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleFiveCoordinates
+
+@[expose] public section
 
 /-! Coordinates on the SAME actual ordinary middle complement. The
 bijection and product law are derived from its proved word range. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleCoordinateEquiv

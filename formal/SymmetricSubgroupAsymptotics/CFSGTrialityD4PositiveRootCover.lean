@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4PositiveRootOrbits
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4PositiveRootOrbits
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Exhaustiveness of the displayed positive D4 triality root orbits.
 A proved integer energy identity bounds the four coordinates; only the
 24 bounded coordinate cases are then checked. No exporter or assumed
 root census is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityD4PositiveRootCover

@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4CoprimeGridEquivariance
 the two compressed physical permutation images. No split/equivariance
 or kernel-injectivity premise is supplied by the caller. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.NilpotentCompressedEquiv
@@ -30,7 +31,7 @@ private theorem fixes_of_kernels (p : Binary G) (o : OddFactor G)
   have hz := (CoprimePhysicalGrid.orbitGrid (factors_coprime G) z.1.out).injective hgrid
   have hv := congrArg Subtype.val hz
   change (equiv G).symm (p,o) • (z.2 : X)=(z.2 : X) at hv
-  simpa only [hzval] using hv
+  simpa only [hzval] using! hv
 
 def map : G →* BinaryImage G X × OddImage G X :=
   (((binaryAction G X).rangeRestrict).comp
@@ -66,7 +67,7 @@ theorem map_injective : Function.Injective (map G X) := by
   apply FaithfulSMul.eq_of_smul_eq_smul (α := X)
   intro x
   have h := fixes_of_kernels G X (equiv G g).1 (equiv G g).2 hp ho x
-  simpa only [Prod.mk.eta,MulEquiv.symm_apply_apply,one_smul] using h
+  simpa only [Prod.mk.eta,MulEquiv.symm_apply_apply,one_smul] using! h
 
 /-- Concrete binary/odd physical image equivalence for this original group. -/
 def groupEquiv : G ≃* BinaryImage G X × OddImage G X :=

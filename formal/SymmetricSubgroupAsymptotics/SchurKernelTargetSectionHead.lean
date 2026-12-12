@@ -68,7 +68,7 @@ theorem schur_target_isotypic_finrank_eq
         k).finrank_eq
   have he1 := (e.restrictScalars k).finrank_eq
   have he := he0.trans he1
-  simpa [Module.finrank_pi_fintype, Nat.mul_comm] using he
+  simpa [Module.finrank_pi_fintype, Nat.mul_comm] using! he
 
 /-- A uniform head bound on a representation section bounds the complete
 isotypic row in its target, while the simple model and its action kernel may

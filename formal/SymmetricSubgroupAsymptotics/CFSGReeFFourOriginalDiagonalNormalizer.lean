@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedDiagonalNormalizer
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPairDiagonal
-import SymmetricSubgroupAsymptotics.CFSGReeFFourShortPairedWeylMenu
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedDiagonalNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPairDiagonal
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourShortPairedWeylMenu
+
+@[expose] public section
 
 /-! Elementwise diagonal-normalizer descent to the SAME original Ree
 quotient. Only elements are lifted through the proved surjection;
 no automorphism of the quotient is lifted. Equal word actions retain
 the actual diagonal residual. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalDiagonalNormalizer

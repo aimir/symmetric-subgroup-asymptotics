@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairLiftCarryExponent
 lifts of the literal original top generators. Its balanced derived words are
 bound to the same actual commutator subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame.HeisenbergPhiZeroOuterCarries
 

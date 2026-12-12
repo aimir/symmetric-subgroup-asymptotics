@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.IrreducibleAbelianSemidirectNormalGenerators
-import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
+module
+
+public import SymmetricSubgroupAsymptotics.IrreducibleAbelianSemidirectNormalGenerators
+public import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
+
+@[expose] public section
 
 /-! Ordinary generation in an actual irreducible abelian semidirect
 product. One nonidentity translation, together with ordinary generators
 of the complement, generates the entire original semidirect product.
 No faithful action or normal-generation surrogate is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.IrreducibleAbelianSemidirectOrdinaryGenerators
@@ -33,7 +38,7 @@ theorem closure_insert_translation (hirr : IrreducibleAbelianSemidirect.Irreduci
     intro h w hw
     change (inl (φ h w) : V⋊[φ]H)∈K
     rw [inl_aut]
-    simpa only [map_inv] using K.mul_mem (K.mul_mem (hH h) hw) (K.inv_mem (hH h))
+    simpa only [map_inv] using! K.mul_mem (K.mul_mem (hH h) hw) (K.inv_mem (hH h))
   have hvS : v∈S := Subgroup.subset_closure (Finset.mem_insert_self _ _)
   have hSne : S≠⊥ := by
     intro hb

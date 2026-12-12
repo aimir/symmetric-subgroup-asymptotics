@@ -6,6 +6,9 @@ import Mathlib.Data.Fintype.Card
 The restriction and recovery are literal, so different ambient subgroups
 are not identified merely because they are abstractly isomorphic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -72,7 +75,7 @@ theorem supported_nilpotent_card_le {X : Type} [Finite X] (T : Set X) :
     (congrArg Subtype.val h)
   change (J.val.comap f).map f=(L.val.comap f).map f at he
   simpa only [Subgroup.map_comap_eq_self (hrange J),
-    Subgroup.map_comap_eq_self (hrange L)] using he
+    Subgroup.map_comap_eq_self (hrange L)] using! he
 
 /-- Point relabelling preserves the number of nilpotent permutation
 subgroups, rather than just comparing their abstract group types. -/
@@ -121,14 +124,14 @@ theorem nilpotent_fixed_card_le (b m : ℕ) :
     letI : Fintype T.val := Fintype.ofFinite _
     have hc : Fintype.card ↥(T.valᶜ)=b-m := by
       rw [Fintype.card_compl_set]
-      simpa only [Fintype.card_fin,Nat.card_eq_fintype_card] using
+      simpa only [Fintype.card_fin,Nat.card_eq_fintype_card] using!
         congrArg (fun a : ℕ => b-a) T.property
     let e : ↥(T.valᶜ) ≃ Fin (b-m) :=
       (Fintype.equivFin ↥(T.valᶜ)).trans (Equiv.cast (congrArg Fin hc))
     exact (supported_nilpotent_card_le T.val).trans_eq (nilpotent_card_eq_of_equiv e)
   have hI : Nat.card I≤2^b := by
     have h := Nat.card_le_card_of_injective (fun T : I => T.val) Subtype.val_injective
-    simpa only [Nat.card_eq_fintype_card,Fintype.card_set,Fintype.card_fin] using h
+    simpa only [Nat.card_eq_fintype_card,Fintype.card_set,Fintype.card_fin] using! h
   calc
     _ ≤ Nat.card (Σ T : I,P T) := Nat.card_le_card_of_injective code hinj
     _ = ∑ T : I,Nat.card (P T) := Nat.card_sigma

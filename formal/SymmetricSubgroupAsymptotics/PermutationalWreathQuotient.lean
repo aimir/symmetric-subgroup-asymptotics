@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PermutationalWreathProduct
-import SymmetricSubgroupAsymptotics.SemisimpleSubdirectChart
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationalWreathProduct
+public import SymmetricSubgroupAsymptotics.SemisimpleSubdirectChart
+
+@[expose] public section
 
 /-!
 # Quotients of a permutational wreath embedding
@@ -13,6 +17,7 @@ Scott induction in `SemisimpleSubdirectChart`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedVariables false
 noncomputable section
 open scoped Classical

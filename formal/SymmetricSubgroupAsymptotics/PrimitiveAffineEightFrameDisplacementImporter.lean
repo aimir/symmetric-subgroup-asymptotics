@@ -12,6 +12,7 @@ semantic cyclic-orbit head registry.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -92,7 +93,7 @@ noncomputable def ofBinaryCoordinateCertificates
   displacement_le i :=
     (certificate i).le_generatorDisplacementSpan
   codim_le i := by
-    simpa only [(certificate i).finrank] using codim_le i
+    simpa only [(certificate i).finrank] using! codim_le i
 
 end BinaryCoordinates
 

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCharTwoRange
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCharTwoQuadratic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCharTwoRange
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCharTwoQuadratic
+
+@[expose] public section
 
 /-! Actual characteristic-two B/C elementary-group equivalence. The map
 is hyperplane restriction, its image is proved from literal root formulas,
 and its kernel is eliminated by the transpose quadratic form. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCharTwoEquivalence

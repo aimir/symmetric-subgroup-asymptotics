@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.C3TrivialLowNormalized
-import SymmetricSubgroupAsymptotics.FusionPhysicalUnion
+module
+
+public import SymmetricSubgroupAsymptotics.C3TrivialLowNormalized
+public import SymmetricSubgroupAsymptotics.FusionPhysicalUnion
+
+@[expose] public section
 
 /-!
 # Complete regular-C3 physical frontier
@@ -11,6 +15,7 @@ branch is isolated as the sole remaining degree-three physical obligation.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

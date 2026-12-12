@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.BinaryHeisenbergEightSquareCarryData
 operators on the original source. The axis is the whole actual outer
 kernel, and no replacement normal subgroup or action is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics

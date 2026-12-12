@@ -8,6 +8,7 @@ points. The existing finite-abelian structure theorem supplies its actual
 cyclic factors; disjoint regular coordinate actions cost the sum, not the
 product, of their orders. No explicit model classification is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -73,7 +74,7 @@ theorem smallAbelian_noncyclic_faithful_permutation_six
     rw [Nat.card_congr e.toEquiv,Nat.card_eq_fintype_card,Fintype.card_pi]
     simp only [Fintype.card_multiplicative,ZMod.card]
   have hsum : (∑ i,n i)≤6 := cyclicProduct_sum_le_six_of_order_eight_or_nine
-    n (fun i => hn i) hI (by simpa only [hprod] using hG)
+    n (fun i => hn i) hI (by simpa only [hprod] using! hG)
   letI : Nonempty I := Fintype.card_pos_iff.mp (by omega)
   have hpos : 0<∑ i,n i := Finset.sum_pos (fun i _ => by have hi:=hn i;omega)
     Finset.univ_nonempty

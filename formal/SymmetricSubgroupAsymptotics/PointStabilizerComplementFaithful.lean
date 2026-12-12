@@ -3,6 +3,7 @@ import Mathlib.GroupTheory.GroupAction.SubMulAction.OfStabilizer
 /-! Restricting a faithful action's point stabilizer to the complement
 of that point remains faithful. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.PointStabilizerComplementFaithful
 
 theorem faithfulSMul (G X : Type) [Group G] [MulAction G X] [FaithfulSMul G X]

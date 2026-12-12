@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGExceptionalOrthogonalA4Roots
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOrthogonalTransport
-import SymmetricSubgroupAsymptotics.CFSGExceptionalNormTwoBases
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalOrthogonalA4Roots
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOrthogonalTransport
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalNormTwoBases
+
+@[expose] public section
 
 /-! Ten actual positive roots centralize every lattice-labelled root
 in each pinned E6/E7/E8 system. The explicit A4 witness is transported
 by actual original reflection words and normalized only by root signs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGExceptionalUniformCommutingRoots

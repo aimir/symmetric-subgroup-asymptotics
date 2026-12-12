@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.ExceptionalGaussianBound
+module
+
+public import SymmetricSubgroupAsymptotics.ExceptionalGaussianBound
+
+@[expose] public section
 
 /-!
 # The complete terminal Gaussian double sum
@@ -10,6 +14,7 @@ where it is at least the critical quotient rank.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 
@@ -35,7 +40,7 @@ theorem terminal_gaussianCoefficient_lower (r k : ℕ) (hk : k ≤ r) :
       _ = ∏ _i ∈ Finset.range k, (2 : ℚ)^(r-k) := by
         simp [← pow_mul, Nat.mul_comm]
       _ ≤ _ := by
-        apply Finset.prod_le_prod
+        apply Finset.prod_le_prod₀
         · intro i hi
           positivity
         · intro i hi

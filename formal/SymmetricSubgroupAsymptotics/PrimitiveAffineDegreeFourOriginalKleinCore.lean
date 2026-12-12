@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.BinaryFourSymmetricKleinNormalCover
 binary subgroup of the original U, even for an unsplit extension. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

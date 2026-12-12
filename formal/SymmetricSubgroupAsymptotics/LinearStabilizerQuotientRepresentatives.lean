@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.InvariantKernelQuotientRepresentatives
 linear maps. No multiplication table or group instance on the row index
 is needed; the original group is bound separately by reversible rows. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -36,7 +39,7 @@ theorem linear_stabilizer_count_le_of_quotient_representatives
     · intro h
       convert R.sub_mem h hd using 1 <;> abel
     · intro h
-      simpa only [sub_add_cancel] using R.add_mem hd h
+      simpa only [sub_add_cancel] using! R.add_mem hd h
   let e : {i : Fin r // A i v - v ∈ R} ≃
       {i : Fin r // A i (sectionMap (projection v)) - sectionMap (projection v) ∈ R} := {
     toFun i := ⟨i.val, (hiff i.val).mp i.property⟩

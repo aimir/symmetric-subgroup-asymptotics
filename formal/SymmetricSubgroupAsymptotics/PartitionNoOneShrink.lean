@@ -7,6 +7,7 @@ import Mathlib.Data.Finite.Card
 smaller. The two least parts are shrunk, with a separate singleton rule;
 the checked list inverse retains all multiplicity information. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PartitionNoOneShrink
@@ -26,7 +27,7 @@ theorem sortedParts_ge_two {n : ℕ} (p : NoOnes n) :
 
 theorem sortedParts_sum {n : ℕ} (p : NoOnes n) : (sortedParts p).sum = n := by
   have h := congrArg Multiset.sum (Multiset.sort_eq p.val.parts (· ≤ ·))
-  simpa only [Multiset.sum_coe, p.val.parts_sum] using h
+  simpa only [Multiset.sum_coe, p.val.parts_sum] using! h
 
 theorem sortedParts_ne_nil {n : ℕ} (hn : 2 ≤ n) (p : NoOnes n) :
     sortedParts p ≠ [] := by
@@ -61,7 +62,7 @@ theorem shrinkPartition_injective {n : ℕ} (hn : 2 ≤ n) :
   apply Subtype.ext
   apply Nat.Partition.ext
   have hc := congrArg (fun l : List ℕ => (l : Multiset ℕ)) hs
-  simpa only [sortedParts, Multiset.sort_eq] using hc
+  simpa only [sortedParts, Multiset.sort_eq] using! hc
 
 theorem noOnes_card_le {n : ℕ} (hn : 2 ≤ n) :
     Nat.card (NoOnes n) ≤ Nat.card (Nat.Partition (n-2)) :=

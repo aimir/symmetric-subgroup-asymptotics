@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveTF
 TF Xc group. The original graph target generators and sixteen base vectors
 are matched on the original eight coordinates; no normal census is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FourPairY2TFImage
 open FourPairY2GraphPilot TwoFourDiagonal NaturalS4 SemidirectProduct

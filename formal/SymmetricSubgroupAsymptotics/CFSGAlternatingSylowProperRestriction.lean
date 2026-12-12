@@ -8,6 +8,9 @@ import SymmetricSubgroupAsymptotics.CFSGPermutationSylowRestriction
 alternating Sylow to an invariant subset is a symmetric Sylow. Parity is
 adjusted by an actual pure complementary element of the SAME ambient Sylow. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical Pointwise
 

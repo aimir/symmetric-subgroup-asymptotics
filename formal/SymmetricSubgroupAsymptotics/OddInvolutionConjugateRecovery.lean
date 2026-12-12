@@ -1,9 +1,14 @@
-import Mathlib.Algebra.Group.Subgroup.Basic
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Basic
+
+@[expose] public section
 
 /-! An actual odd product of two involutions recovers one involution
 from the other and its conjugate. This is a literal group-word identity;
 no dihedral-group recognition or element-order completeness is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.OddInvolutionConjugateRecovery
 variable {G : Type*} [Group G]
 
@@ -12,8 +17,8 @@ variable {G : Type*} [Group G]
 theorem recovery (t s : G) (k : ℕ) (ht : t ^ 2 = 1) (hs : s ^ 2 = 1)
     (hodd : (t * s) ^ (2 * k + 1) = 1) :
     t = s * ((t * s * t) * s) ^ k := by
-  have hti : t⁻¹ = t := inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using ht)
-  have hsi : s⁻¹ = s := inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using hs)
+  have hti : t⁻¹ = t := inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using! ht)
+  have hsi : s⁻¹ = s := inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using! hs)
   have hpower : (t * s) ^ (2 * k) = (t * s)⁻¹ := by
     have he : (t * s) ^ (2 * k) * (t * s) = (t * s)⁻¹ * (t * s) := by
       rw [← pow_succ, hodd, inv_mul_cancel]

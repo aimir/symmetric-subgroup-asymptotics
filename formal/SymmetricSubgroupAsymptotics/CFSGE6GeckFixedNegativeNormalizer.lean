@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedUpperNormalizer
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeOpposition
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRootGeneratedPGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedUpperNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeOpposition
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRootGeneratedPGroup
+
+@[expose] public section
 
 /-! The normalizer of the actual fixed negative root part inside J
 lies in the ambient negative normalizer. Conjugation by the SAME fixed
 relative opposition transfers the proved positive regularity argument.
 Its square is not assumed to be one. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

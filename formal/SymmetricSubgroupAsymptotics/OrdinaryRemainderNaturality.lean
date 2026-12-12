@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.OrdinaryRemainderAssembly
-import SymmetricSubgroupAsymptotics.FusionOrbitPointing
-import SymmetricSubgroupAsymptotics.FiniteFirstOwnership
+module
+
+public import SymmetricSubgroupAsymptotics.OrdinaryRemainderAssembly
+public import SymmetricSubgroupAsymptotics.FusionOrbitPointing
+public import SymmetricSubgroupAsymptotics.FiniteFirstOwnership
+
+@[expose] public section
 
 /-! Relabelling preserves the complete critical family and its literal
 complement. The odd branch retains both the singleton and full natural S3
@@ -8,6 +12,7 @@ marker, with the original positive-rank guard. A physical invariant predicate
 pulls back through the actual orbit action and its complete complement to
 original-normalizer naturality. No owner cover or counting bound is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 
@@ -52,25 +57,19 @@ private theorem embedding_cast_compatible {A B : Type u} {X : Type v} (h : A = B
       relabelSubgroup e (criticalSubgroupEmbedding n H) := by
   revert H
   by_cases hn : n % 2 = 0
-  · have hdec : instDecidableEqNat (n % 2) 0 = Decidable.isTrue hn :=
-      Subsingleton.elim _ _
-    have htype : CriticalSubgroups n = EvenCriticalSubgroupsOn (n / 2) n :=
-      if_pos hn
+  · have htype : CriticalSubgroups n = EvenCriticalSubgroupsOn (n / 2) n := if_pos hn
     have hcompat := embedding_cast_compatible htype
-      (⟨Subtype.val,Subtype.val_injective⟩ :
+      (⟨Subtype.val, Subtype.val_injective⟩ :
         EvenCriticalSubgroupsOn (n / 2) n ↪ Subgroup (Equiv.Perm (Fin n)))
       (assembledOrbitProfilesOnRelabel _ _ e) (relabelSubgroup e) (fun _ => rfl)
-    simp only [criticalSubgroupEmbedding,criticalSubgroupRelabel,CriticalSubgroups,hdec]
+    simp [criticalSubgroupEmbedding, criticalSubgroupRelabel, CriticalSubgroups, hn]
     exact hcompat
-  · have hdec : instDecidableEqNat (n % 2) 0 = Decidable.isFalse hn :=
-      Subsingleton.elim _ _
-    have htype : CriticalSubgroups n = OddCriticalSubgroupsOn (n / 2) n :=
-      if_neg hn
+  · have htype : CriticalSubgroups n = OddCriticalSubgroupsOn (n / 2) n := if_neg hn
     have hcompat := embedding_cast_compatible htype
-      (⟨Subtype.val,Subtype.val_injective⟩ :
+      (⟨Subtype.val, Subtype.val_injective⟩ :
         OddCriticalSubgroupsOn (n / 2) n ↪ Subgroup (Equiv.Perm (Fin n)))
       (assembledOrbitProfilesOnRelabel _ _ e) (relabelSubgroup e) (fun _ => rfl)
-    simp only [criticalSubgroupEmbedding,criticalSubgroupRelabel,CriticalSubgroups,hdec]
+    simp [criticalSubgroupEmbedding, criticalSubgroupRelabel, CriticalSubgroups, hn]
     exact hcompat
 
 theorem isCriticalSubgroup_relabel (n : ℕ) (e : Equiv.Perm (Fin n))

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalReversal
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalRealization
-import SymmetricSubgroupAsymptotics.CFSGSerreConcreteDiagrams
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalReversal
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalRealization
+public import SymmetricSubgroupAsymptotics.CFSGSerreConcreteDiagrams
+
+@[expose] public section
 
 /-! Intertwining of the literal ORIGINAL rational Serre diagram map with
 the explicit signed anti-diagonal Lie map. Equality is proved on all
@@ -11,6 +15,7 @@ set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
 
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedANaturalMatrices
 open CFSG.Models.Chevalley CFSGSerreLocalNilpotence
 

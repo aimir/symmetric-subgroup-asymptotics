@@ -6,6 +6,7 @@ with a block exchange is contained in the scalar/swap upper, contained
 in the quarter-turn upper, or is the whole upper. Only explicit words in
 this fixed eight-element group are checked; no subgroup census is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TwoTripleBinaryUpperRecognition
 open SemidirectProduct

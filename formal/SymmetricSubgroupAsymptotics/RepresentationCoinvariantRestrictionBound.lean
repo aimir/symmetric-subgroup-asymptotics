@@ -5,6 +5,9 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 a bound for the same vector space, not a claim that submodule heads are
 monotone under ambient vector-space inclusions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

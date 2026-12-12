@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.FusionCompleteQuotientTransfer
+module
+
+public import SymmetricSubgroupAsymptotics.FusionCompleteQuotientTransfer
+
+@[expose] public section
 
 /-!
 # Summing literal normal-axis envelopes on one complete source
@@ -11,6 +15,7 @@ identification is introduced.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

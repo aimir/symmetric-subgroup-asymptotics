@@ -13,6 +13,7 @@ without replacing the correlated translation group by a coordinate product.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped MonoidAlgebra
 
@@ -84,7 +85,7 @@ theorem degreeFourBinaryTargetSection_finrank_le_twice_blocks
   have hHA : H ⊓ A = H := inf_eq_left.mpr inf_le_left
   let targetEquiv : Multiplicative T.toSubmodule ≃* H := by
     simpa only [T, H, DegreeFourBinaryTargetSection,
-      DegreeFourBinaryTranslationIntersection] using
+      DegreeFourBinaryTranslationIntersection] using!
       ((degreeFourBinaryTargetIntersectionEquiv block P N).symm.trans
         (MulEquiv.subgroupCongr hHA))
   have hcardTH : Nat.card T.toSubmodule = Nat.card H := by
@@ -159,7 +160,7 @@ theorem degreeFourBinaryTopQuotient_twice_finrank_le_blocks
     have hq := QuotientGroup.eq_one_iff (N := Vbar) (a.1 : Q)
     exact (hmem.trans (and_iff_right a.2)).trans hq.symm
   have hkerRange : proj.ker = f.rangeRestrict.ker := by
-    simpa only [MonoidHom.ker_rangeRestrict] using hker
+    simpa only [MonoidHom.ker_rangeRestrict] using! hker
   let e : Multiplicative (sigma.asModule ⧸ T.toSubmodule) ≃* f.range :=
     (QuotientGroup.liftEquiv proj.ker hproj rfl).symm.trans
       (QuotientGroup.liftEquiv proj.ker
@@ -180,7 +181,7 @@ theorem degreeFourBinaryTopQuotient_twice_finrank_le_blocks
     dsimp only [L, degreeFiveRetainedBlockKernel]
     rw [Subgroup.map_sup, QuotientGroup.map_mk'_self, sup_bot_eq]
   have hretained : degreeFiveRetainedBlockKernel block P N = Vbar := by
-    simpa only [Vbar] using
+    simpa only [Vbar] using!
       degreeFourZeroCore_retainedBlockKernel_eq_translationImage
         block P hr hD N
   have hmapV : L.map (QuotientGroup.mk' N.1) = Vbar :=
@@ -196,7 +197,7 @@ theorem degreeFourBinaryTopQuotient_twice_finrank_le_blocks
       topEquiv.toMonoidHom topEquiv.injective
   have hsection : PrimeSectionalRankBound C.p (Q ⧸ Vbar)
       (Nat.card block.Points / 2) := by
-    simpa only [hC2] using hsectionC
+    simpa only [hC2] using! hsectionC
   letI : Finite C.V := Finite.of_injective
     (fun v : C.V ↦ C.equiv.symm (Multiplicative.ofAdd v))
     C.equiv.symm.injective
@@ -213,7 +214,7 @@ theorem degreeFourBinaryTopQuotient_twice_finrank_le_blocks
     rw [← primeCharacterRank_multiplicative C.p
       (sigma.asModule ⧸ T.toSubmodule)]
     exact hrank
-  simpa only [Nat.mul_comm] using
+  simpa only [Nat.mul_comm] using!
     (Nat.le_div_iff_mul_le (by norm_num : 0 < 2)).mp hfinrank
 
 end PrimitiveAffineImprimitiveBlockTransfer

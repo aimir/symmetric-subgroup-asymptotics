@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexRankTwoSpaces
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexSingularTail
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailVectorAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularVectorOrbit
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAllRankQuadraticForm
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexRankTwoSpaces
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexSingularTail
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailVectorAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularVectorOrbit
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAllRankQuadraticForm
+
+@[expose] public section
 
 /-! Actual elementary words carry every maximal singular space to the
 positive space OR a literal one-pair-crossed space. This is not the false
@@ -10,6 +14,7 @@ claim that all maximal singular spaces lie in one elementary orbit.
 Every subspace is singular for the original Q, including in characteristic
 two, and every tail lift is an actual original root-group homomorphism. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

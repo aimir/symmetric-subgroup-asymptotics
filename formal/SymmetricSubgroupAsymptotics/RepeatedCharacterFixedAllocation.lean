@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.RepeatedCharacterPresentations
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedCharacterPresentations
+
+@[expose] public section
 
 /-!
 # Collapse only a specified collection of coordinate equalities
@@ -12,6 +16,7 @@ collapse one selected duplicate pair without deleting other duplicates.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.RepeatedCharacterFixedAllocation

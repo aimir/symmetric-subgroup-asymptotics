@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.ExceptionalGaussianBound
-import SymmetricSubgroupAsymptotics.AnalyticGeneratingFunction
-import SymmetricSubgroupAsymptotics.FusionNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.ExceptionalGaussianBound
+public import SymmetricSubgroupAsymptotics.AnalyticGeneratingFunction
+public import SymmetricSubgroupAsymptotics.FusionNumerics
+
+@[expose] public section
 
 /-!
 # Original benchmark ratios for even-width pointing

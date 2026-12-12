@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleUpper
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRegularArrays
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralDerived
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnitRootTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleUpper
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRegularArrays
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralDerived
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnitRootTwist
+
+@[expose] public section
 
 /-! A genuine regular upper element in every original defining-fixed
 natural upper group. Every adjacent entry is nonzero. The construction
@@ -55,7 +59,8 @@ theorem exists_regular_upper_one (q : CFSG.PrimePower) :
         Fin.ext_iff]
   have hf : a ∈ naturalFixed 1 q := by
     change diagramFieldUnitHom (q.Extension 2) 1 (definingFieldAutomorphism q 2).toRingHom
-      (naturalRootUnit (q.Extension 2) 1 false 0 1) = _
+      (naturalRootUnit (q.Extension 2) 1 false 0 1) =
+        naturalRootUnit (q.Extension 2) 1 false 0 1
     have hrev : (0 : Fin 1).rev = 0 := Subsingleton.elim _ _
     simpa only [hrev, map_one] using CFSGTwistedA2UnitRootTwist.simpleUnit_twist
       (q.Extension 2) (definingFieldAutomorphism q 2) 1 false 0 1

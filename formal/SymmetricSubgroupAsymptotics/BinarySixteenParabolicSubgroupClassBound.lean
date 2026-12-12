@@ -8,6 +8,7 @@ intersections use the actual192 centralizer bound. This gives772 for
 every actual subgroup on16 binary translations, without a group census
 or conjugacy-class monotonicity under subgroup inclusion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -82,11 +83,11 @@ theorem subgroup_class_card_le_sevenSeventyTwo (hp : p=2) (hN : Nat.card N=16)
           ((AbelianSemidirectSubgroupCentralizerBound.kernel_card_le_intersection φ L).trans hsmall)
       have ht := projected_class_card_le hp hN ψ hψ
       exact (conjugacyClass_card_le_kernel_mul_range π).trans
-        (by simpa using Nat.mul_le_mul hk ht)
+        (by simpa using! Nat.mul_le_mul hk ht)
     · have hle : Nat.card K ≤ 8 := BinarySmallElementSemidirectClassBound.proper_subgroup_card_le
-        4 (by simpa using hN) K hK
+        4 (by simpa using! hN) K hK
       have hdiv : Nat.card K ∣ (2:ℕ)^4 := by
-        simpa only [hN,show (2:ℕ)^4=16 by decide] using K.card_subgroup_dvd_card
+        simpa only [hN,show (2:ℕ)^4=16 by decide] using! K.card_subgroup_dvd_card
       obtain ⟨i,hi,he⟩ := (Nat.dvd_prime_pow Nat.prime_two).mp hdiv
       have hilow : 3 ≤ i := by
         by_contra h

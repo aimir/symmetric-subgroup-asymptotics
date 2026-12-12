@@ -11,6 +11,7 @@ relabeling, preserving its length definitionally.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -98,7 +99,7 @@ theorem bound_of_equiv
     (MulAction.isPreprimitive_congr g.surjective
       (show Function.Bijective f from e.bijective)).mp hprimitive
   let tV : SubnormalCompositionSeries V := t.mapEquiv g
-  simpa only [tV, SubnormalCompositionSeries.mapEquiv_length] using
+  simpa only [tV, SubnormalCompositionSeries.mapEquiv_length] using!
     hcomp r hr V hV tV
 
 end PrimitiveCompositionLengthInput

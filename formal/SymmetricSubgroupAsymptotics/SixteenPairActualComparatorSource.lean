@@ -9,6 +9,7 @@ six. McIver--Neumann, already retained by T1, bounds the number of original
 normal axes using their actual degree32 action. No sixteen-point locator,
 primitivity, affine assumption, or new published input is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.SixteenPairActualComparatorSource
@@ -117,7 +118,7 @@ def data : PreE7DegreeTwoPairSummedSource 32
       intro J _
       unfold fusionCompleteSourceSum completeQuotientWeight completeQuotientCount
       rw [Nat.cast_sum]
-      exact Finset.sum_le_sum (fun N _ =>
+      convert Finset.sum_le_sum (s := Finset.univ) (fun N _ =>
         fusionSurvivingEpiCount_le_groupEpimorphism_card (preE7PairAction 16 p) P N J)
     apply hphysical.trans
     apply (moment_bound p F hMN b).trans_eq

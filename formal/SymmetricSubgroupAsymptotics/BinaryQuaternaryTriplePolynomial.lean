@@ -13,6 +13,7 @@ the polynomial PID theorem. The finite certificates contain only the
 displayed recurrences and their inverse matrix. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped MonoidAlgebra BigOperators
 

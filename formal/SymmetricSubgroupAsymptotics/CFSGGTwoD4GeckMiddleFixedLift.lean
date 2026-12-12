@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckDiagramPeriod
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckHighestDiagramFixed
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckHeightTwist
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeEquiv
-import SymmetricSubgroupAsymptotics.FiniteOrderFixedCentralDefect
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckDiagramPeriod
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckHighestDiagramFixed
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckHeightTwist
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeEquiv
+public import SymmetricSubgroupAsymptotics.FiniteOrderFixedCentralDefect
+
+@[expose] public section
 
 /-! An actual middle radical word with diagram-fixed first coefficient
 is itself fixed in characteristic different from three. Its actual
@@ -10,6 +14,7 @@ highest-root defect is pointwise fixed and has no three-torsion. This
 proves genuine fixedness of each lift, rather than assuming descent of
 quotient fixed points. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalRootColumn
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortParameterWeyl
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalRootColumn
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortParameterWeyl
+
+@[expose] public section
 
 /-! The literal short orbit restricts to its outer-zero adjoint triple
 as a single quadratic rank-one root unit. The other two orthogonal
@@ -48,9 +52,9 @@ private theorem other_outer_cartan (K : Type) [Field K] (i : Fin 3) (hi : i≠0)
     · decide
     · decide
   cases neg
-  · simpa only [hc,abs_zero,Int.cast_zero,mul_zero,zero_smul,add_zero] using
+  · simpa only [hc,abs_zero,Int.cast_zero,mul_zero,zero_smul,add_zero] using!
       positive_cartan_general A hs hp Base Index K (outerNode i) (Index 0) t
-  · simpa only [hc,abs_zero,Int.cast_zero,mul_zero,zero_smul,add_zero] using
+  · simpa only [hc,abs_zero,Int.cast_zero,mul_zero,zero_smul,add_zero] using!
       negative_cartan_general A hs hp Base Index K (outerNode i) (Index 0) t
 
 private theorem other_outer_roots (K : Type) [Field K] (i : Fin 3) (hi : i≠0)

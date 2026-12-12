@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckCentralTwistedCellFactors
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeWordTwist
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeRootGenerated
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckCentralTwistedCellFactors
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeWordTwist
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeRootGenerated
+
+@[expose] public section
 
 /-! The actual positive/inversion decomposition of a fixed positive E6
 element has fixed factors. This is a consequence of unique enlarged-
 envelope/inversion coordinates, not exactness of a fixed-point functor.
 The coefficient automorphism is arbitrary. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -40,7 +45,7 @@ theorem exists_fixed_positive_inversion_factors (K : Type) [Field K] [Finite K]
         (wordUnit A hs hp E6Base E6Index K (expandRelative r))⁻¹∈Positive K := by
   let W := wordUnit A hs hp E6Base E6Index K (expandRelative r)
   have hW : unitTwist K sigma W=W := by
-    simpa only [W,word_eq_canonicalWord] using
+    simpa only [W,word_eq_canonicalWord] using!
       CFSGTwistedE6GeckRelativeWordTwist.relative_word_fixed K sigma r
   obtain ⟨p,hpW,v,hprod⟩ := exists_positive_inversion_factors K (expandRelative r) u
   let b : envelopePart K := ⟨W*p*W⁻¹,positive_le_envelope K hpW⟩

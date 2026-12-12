@@ -22,6 +22,9 @@ middle kernels; the augmentation kernel uses the independent joint
 bound and all small kernels use the uniform order theorem. No sixteen-
 point subgroup or affine lift census is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 open BinaryRegularEightNaturalRegistry
@@ -63,9 +66,9 @@ theorem regular_rank_five_all_normal_quotients_unit
     rw [hK,chart0.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · change MarkedC4.normalGen F.top.ker ≤ 1 at hhead
     have hTop := F.top_isPGroup hU
@@ -83,198 +86,198 @@ theorem regular_rank_five_all_normal_quotients_unit
     rw [hK,chart2.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · change F.kernelSpace=chart3.space at hK
     have hu := F.kernelSpace_card_mul_top
     rw [hK,chart3.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · change F.kernelSpace=chart4.space at hK
     have hu := F.kernelSpace_card_mul_top
     rw [hK,chart4.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · change F.kernelSpace=chart5.space at hK
     have hu := F.kernelSpace_card_mul_top
     rw [hK,chart5.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · change F.kernelSpace=chart6.space at hK
     have hu := F.kernelSpace_card_mul_top
     rw [hK,chart6.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · change F.kernelSpace=chart7.space at hK
     have hu := F.kernelSpace_card_mul_top
     rw [hK,chart7.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · change F.kernelSpace=chart8.space at hK
     have hu := F.kernelSpace_card_mul_top
     rw [hK,chart8.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · change F.kernelSpace=chart9.space at hK
     have hu := F.kernelSpace_card_mul_top
     rw [hK,chart9.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · change F.kernelSpace=chart10.space at hK
     have hu := F.kernelSpace_card_mul_top
     rw [hK,chart10.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · change F.kernelSpace=chart11.space at hK
     have hu := F.kernelSpace_card_mul_top
     rw [hK,chart11.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · change F.kernelSpace=chart12.space at hK
     have hu := F.kernelSpace_card_mul_top
     rw [hK,chart12.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · change F.kernelSpace=chart13.space at hK
     have hu := F.kernelSpace_card_mul_top
     rw [hK,chart13.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · change F.kernelSpace=chart14.space at hK
     have hu := F.kernelSpace_card_mul_top
     rw [hK,chart14.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · change F.kernelSpace=chart15.space at hK
     have hu := F.kernelSpace_card_mul_top
     rw [hK,chart15.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · change F.kernelSpace=chart16.space at hK
     have hu := F.kernelSpace_card_mul_top
     rw [hK,chart16.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · change F.kernelSpace=chart17.space at hK
     have hu := F.kernelSpace_card_mul_top
     rw [hK,chart17.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · change F.kernelSpace=chart18.space at hK
     have hu := F.kernelSpace_card_mul_top
     rw [hK,chart18.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · change F.kernelSpace=chart19.space at hK
     have hu := F.kernelSpace_card_mul_top
     rw [hK,chart19.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · change F.kernelSpace=chart20.space at hK
     have hu := F.kernelSpace_card_mul_top
     rw [hK,chart20.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · change F.kernelSpace=chart21.space at hK
     have hu := F.kernelSpace_card_mul_top
     rw [hK,chart21.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · change F.kernelSpace=chart22.space at hK
     have hu := F.kernelSpace_card_mul_top
     rw [hK,chart22.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · change F.kernelSpace=chart23.space at hK
     have hu := F.kernelSpace_card_mul_top
     rw [hK,chart23.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · change F.kernelSpace=chart24.space at hK
     exact F.regular_middle_kernel_unit_normalF_packet hU hrank hH 6
@@ -337,63 +340,63 @@ theorem regular_rank_five_all_normal_quotients_unit
     rw [hK,chart38.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · change F.kernelSpace=chart39.space at hK
     have hu := F.kernelSpace_card_mul_top
     rw [hK,chart39.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · change F.kernelSpace=chart40.space at hK
     have hu := F.kernelSpace_card_mul_top
     rw [hK,chart40.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · change F.kernelSpace=chart41.space at hK
     have hu := F.kernelSpace_card_mul_top
     rw [hK,chart41.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · change F.kernelSpace=chart42.space at hK
     have hu := F.kernelSpace_card_mul_top
     rw [hK,chart42.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · change F.kernelSpace=chart43.space at hK
     have hu := F.kernelSpace_card_mul_top
     rw [hK,chart43.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · change F.kernelSpace=chart44.space at hK
     have hu := F.kernelSpace_card_mul_top
     rw [hK,chart44.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · change F.kernelSpace=chart45.space at hK
     exact F.regular45_rank_five_unit_normalF_packet hU hrank hH
@@ -403,9 +406,9 @@ theorem regular_rank_five_all_normal_quotients_unit
     rw [hK,chart46.card,ht] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
 
 end SymmetricSubgroupAsymptotics.BinaryPairFrame

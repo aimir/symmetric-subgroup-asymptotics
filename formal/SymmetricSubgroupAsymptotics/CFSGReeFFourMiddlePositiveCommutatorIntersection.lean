@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddlePositiveIntersectionNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddlePositiveIntersectionNormalizer
+
+@[expose] public section
 
 /-! Opaque selected-point boundaries for the SAME original positive
 commutator. Generic comp/subtype transport prevents kernel reduction
 through its fixed-root word when applying the actual strict-kernel fact. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourMiddlePositiveCommutatorIntersection

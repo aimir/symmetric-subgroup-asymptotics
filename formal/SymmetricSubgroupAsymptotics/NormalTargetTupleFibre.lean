@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryStructuredEpiFibre
 target. The exponential base is its actual centralizer, not the center of
 the whole target. All indices remain in the original source quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -28,7 +31,7 @@ theorem centralizerPreimage_maps_to_centralizer (f : G →* Q)
     have hi := (Subgroup.mem_centralizer_iff.mp hc)
       ((QuotientGroup.mk' H) (x i)) (Set.mem_range_self i)
     have hi' := congrArg (QuotientGroup.lift H f hkill) hi
-    simpa only [map_mul, QuotientGroup.lift_mk] using hi'
+    simpa only [map_mul, QuotientGroup.lift_mk] using! hi'
   rwa [← Subgroup.centralizer_closure, himage] at he
 
 /-- The displayed tuple's normal commutator maps to exactly [F,Q] when

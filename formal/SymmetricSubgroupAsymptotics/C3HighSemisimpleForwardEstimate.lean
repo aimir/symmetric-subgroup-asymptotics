@@ -9,6 +9,7 @@ semisimple source, the existing outer-factor estimate and coarse subgroup
 estimate. Every original quotient axis and the untouched C3 complement are
 retained; there is no high-owner estimate premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped Classical BigOperators
@@ -84,7 +85,7 @@ theorem numerator_bound (hOuter : SemisimpleOuterFactorPermutationBound) :
     have := (Finset.mem_Ico.mp hw).2
     omega
   simpa only [coefficient,zero_mul,zero_add,one_mul,hwb,Nat.cast_add,Nat.cast_ofNat]
-    using (data w i).coefficient_bound hOuter (n-w)
+    using! (data w i).coefficient_bound hOuter (n-w)
 
 theorem mass (hOuter : SemisimpleOuterFactorPermutationBound) :
     GrowingMenuMassBound 10 coefficient divisor :=
@@ -98,9 +99,9 @@ theorem parameters : GrowingQuotientParameterBound preE7CharacterRho
     (ρ := preE7CharacterRho) (fun w i => (data w i).seedDegree) (fun _ _ => (0 : ℝ))
     (by norm_num [preE7CharacterRho]) (by norm_num [preE7CharacterRho])
     (fun _ _ => le_rfl) (fun w i => (data w i).seedDegree_two_le)
-    (by intro w i; simpa only [sub_zero] using (data w i).padded_margin)
+    (by intro w i; simpa only [sub_zero] using! (data w i).padded_margin)
   simpa only [degree,delta,cutoff,SemisimpleRoundingFusionData.degree,
-    SemisimpleRoundingFusionData.delta,SemisimpleRoundingFusionData.cutoff,zero_add] using h
+    SemisimpleRoundingFusionData.delta,SemisimpleRoundingFusionData.cutoff,zero_add] using! h
 
 theorem physical
     (hindex : PrimitiveSocleRawStructure.PublishedSimpleIndexBounds)

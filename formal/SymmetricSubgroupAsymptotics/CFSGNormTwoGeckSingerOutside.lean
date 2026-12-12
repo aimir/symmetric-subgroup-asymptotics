@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSingerSecondBlock
-import SymmetricSubgroupAsymptotics.CFSGNormTwoA2WeightCases
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSingerSecondBlock
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoA2WeightCases
+
+@[expose] public section
 
 /-! Actual Singer power-seven columns for each of the seven weights
 outside the six A2 roots. Successor columns remain in the same word. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -27,7 +32,7 @@ private theorem successor_fixed {K M : Type*} [CommRing K] [AddCommGroup M] [Mod
     (f : Module.End K M) (x y : M) (hx : (f^7) x=x) (hxy : f x=y) : (f^7) y=y := by
   have hh := DFunLike.congr_fun ((Commute.refl f).pow_left 7).eq x
   change (f^7) (f x)=f ((f^7) x) at hh
-  simpa only [hx,hxy] using hh
+  simpa only [hx,hxy] using! hh
 
 private theorem singer_apply (K : Type*) [CommRing K] (i j : Fin r)
     (v : b.support⊕Roots A→K) :

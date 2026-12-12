@@ -1,5 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDCartanMatrices
-import Mathlib.Data.Matrix.Cartan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDCartanMatrices
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+@[expose] public section
 
 /-! Integer weights of the literal D coroots agree with the precise
 untransposed pinned D table, including its two terminal fork nodes. -/

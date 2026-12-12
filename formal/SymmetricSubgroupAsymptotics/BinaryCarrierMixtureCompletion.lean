@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierParameterUnion
-import SymmetricSubgroupAsymptotics.BinaryCarrierParameterSmallSupport
-import SymmetricSubgroupAsymptotics.BinaryCarrierHallProfiles
-import SymmetricSubgroupAsymptotics.BinaryCarrierReserveProfiles
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierParameterUnion
+public import SymmetricSubgroupAsymptotics.BinaryCarrierParameterSmallSupport
+public import SymmetricSubgroupAsymptotics.BinaryCarrierHallProfiles
+public import SymmetricSubgroupAsymptotics.BinaryCarrierReserveProfiles
+
+@[expose] public section
 
 /-!
 # Completion of the original finite-alphabet binary mixture
@@ -17,6 +21,7 @@ does not classify all binary permutation groups or close T1, nonbinary
 fusion, odd-degree markers, or physical owner exclusions.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierMixtureCompletion

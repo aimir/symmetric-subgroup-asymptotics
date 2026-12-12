@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
-import SymmetricSubgroupAsymptotics.UnitLogOrdinaryGeneratorTail
-import SymmetricSubgroupAsymptotics.ActualWreathUniformLocalOrderCost
-import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
+module
+
+public import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+public import SymmetricSubgroupAsymptotics.UnitLogOrdinaryGeneratorTail
+public import SymmetricSubgroupAsymptotics.ActualWreathUniformLocalOrderCost
+public import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
+
+@[expose] public section
 
 /-! Uniform arithmetic for sharp outer-order bounds on generating pairs.
 The small ranges are integer inequalities, not an action catalogue. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SmallSharpOuterPairNumerics
 open IntegerLogSquareRootCeilingCertificate
@@ -34,12 +39,12 @@ theorem five_le_ceiling (n : ℕ) (hn : 7≤n) :
   · by_cases hsmall : n≤8
     · change 5≤⌈(n:ℝ)/Real.sqrt (Real.logb 2 (n:ℝ))⌉₊
       apply le_ceil_of_square n 1 3 5 (by omega) (by decide) (by decide)
-      · simpa using hsmall
+      · simpa using! hsmall
       · have hnR : 7≤n := hn
         nlinarith
     · change 5≤⌈(n:ℝ)/Real.sqrt (Real.logb 2 (n:ℝ))⌉₊
       apply le_ceil_of_square n 1 5 5 (by omega) (by decide) (by decide)
-      · simpa using (show n≤32 by omega)
+      · simpa using! (show n≤32 by omega)
       · have hnR : 9≤n := by omega
         nlinarith
 

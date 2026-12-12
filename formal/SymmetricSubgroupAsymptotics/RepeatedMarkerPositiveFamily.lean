@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.RepeatedMarkerPositiveParameters
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerPositiveParameters
+
+@[expose] public section
 
 /-!
 # The actual complete positive-defect marker family
@@ -17,6 +21,7 @@ complete, and arbitrary original ownership predicates are retained.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

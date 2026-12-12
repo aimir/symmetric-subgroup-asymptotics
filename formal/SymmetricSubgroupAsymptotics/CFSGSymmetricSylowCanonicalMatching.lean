@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGTwoGroupTranspositionMatching
 Every point has at most one partner. The unmatched set has at most one
 point, and the full normalizer preserves the resulting involution. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -19,7 +22,7 @@ def partner (x : X) : X := if h : HasPartner P x then h.choose else x
 omit [Finite X] in
 theorem partner_spec {x : X} (hx : HasPartner P x) :
     partner P x ≠ x ∧ Equiv.swap x (partner P x) ∈ P := by
-  simpa only [partner, dif_pos hx] using hx.choose_spec
+  simpa only [partner, dif_pos hx] using! hx.choose_spec
 
 omit [Finite X] in
 theorem partner_of_not {x : X} (hx : ¬HasPartner P x) : partner P x = x :=
@@ -30,10 +33,10 @@ theorem partner_involutive : Function.Involutive (partner P) := by
   by_cases hx : HasPartner P x
   · obtain ⟨hne, hmem⟩ := partner_spec P hx
     have hy : HasPartner P (partner P x) :=
-      ⟨x, hne.symm, by simpa only [Equiv.swap_comm] using hmem⟩
+      ⟨x, hne.symm, by simpa only [Equiv.swap_comm] using! hmem⟩
     obtain ⟨hne', hmem'⟩ := partner_spec P hy
     exact (CFSGTwoGroupTranspositionMatching.swap_partner_unique P P.isPGroup'
-      hne hne'.symm (by simpa only [Equiv.swap_comm] using hmem) hmem').symm
+      hne hne'.symm (by simpa only [Equiv.swap_comm] using! hmem) hmem').symm
   · rw [partner_of_not P hx, partner_of_not P hx]
 
 def matching : Perm X := {
@@ -65,7 +68,7 @@ theorem unmatched_subsingleton : {x : X | ¬HasPartner P x}.Subsingleton := by
   have hflips := CFSGInvolutionPairFlipGroup.flips_le_sylow t ht P hc
   have hm := hflips (CFSGInvolutionPairFlipGroup.swap_mem t ht x)
   have hm' : Equiv.swap x y ∈ P := by
-    simpa only [t, Equiv.swap_apply_left] using hm
+    simpa only [t, Equiv.swap_apply_left] using! hm
   exact hx ⟨y, Ne.symm hxy, hm'⟩
 
 omit [Finite X] in
@@ -94,7 +97,7 @@ theorem normalizer_preserves_partner (g : Perm X)
       have hh := hasPartner_image P g⁻¹
         ((Subgroup.normalizer (P : Set (Perm X))).inv_mem hg) h
       change HasPartner P (g.symm (g x)) at hh
-      exact hx (by simpa only [g.symm_apply_apply] using hh)
+      exact hx (by simpa only [g.symm_apply_apply] using! hh)
     rw [partner_of_not P hx, partner_of_not P hgx]
 
 theorem matching_fixedPoints_subsingleton : {x : X | matching P x = x}.Subsingleton := by

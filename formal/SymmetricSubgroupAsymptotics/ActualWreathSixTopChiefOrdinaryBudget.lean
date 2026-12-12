@@ -7,6 +7,7 @@ nonabelian factor ranks, never a normal-generation replacement. In local
 order dividing six the whole base costs at most four ordinary generators
 above the actual top. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ActualWreathSixTopChiefOrdinaryBudget
 open FiniteGroupPrimeMultiplicityGenerators
@@ -23,7 +24,7 @@ theorem cost_le_two_cardFactors {i : I} {S : ActualWreathCompressionState Q I} {
   | vanishing S D' phi hphi hmin hz n next ih =>
       exact ih.trans (Nat.mul_le_mul_left 2 (cardFactors_mono_of_dvd
         (Nat.card_pos (α := D')).ne' (Nat.card_pos (α := S.D)).ne'
-        (Subgroup.card_dvd_of_surjective phi hphi)))
+        (Subgroup.card_dvd_of_surjective (f := phi) hphi)))
   | elementary S D' phi hphi hmin C n next ih =>
       have hc := InducedMinimumSmallPrimeMultipleCapacity.six_index
         (S.topPointStabilizer i) (ActualWreathAffineCapacity.localRepresentation S phi C i)

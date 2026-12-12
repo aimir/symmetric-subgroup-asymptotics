@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterWedgeRootData
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCharTwoSimpleConjugation
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePairCommute
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSimpleRootParametrization
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordRootElementSign
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterWedgeRootData
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCharTwoSimpleConjugation
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePairCommute
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSimpleRootParametrization
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordRootElementSign
+
+@[expose] public section
 
 /-! Genuine root-unit A3 actions on the six selected node-1 E6 roots.
 The positive action adds two disjoint strings; Weyl transport has its
 integral signs removed only after characteristic two is installed.
 Nothing here asserts fixedness of an individual root parameter. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix
@@ -99,6 +104,6 @@ theorem weyl_conjugate (K : Type) [CommRing K] [CharP K 2]
       [leftStar.step j] (wedgeRoot k).val=(wedgeRoot (wedgeSwap j k)).val :=
     CFSGReeFFourOuterWedgeRootData.reflected_root j k
   rw [href] at h
-  simpa only [CFSGSerreQuadraticWeylWord.canonicalWord,mul_one,hsign,one_mul] using h
+  simpa only [CFSGSerreQuadraticWeylWord.canonicalWord,mul_one,hsign,one_mul] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGReeFFourOuterWedgeRootActions

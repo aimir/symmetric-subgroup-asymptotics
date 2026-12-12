@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightThreeImages
-import SymmetricSubgroupAsymptotics.CFSGSerreRootLoweringComparison
-import SymmetricSubgroupAsymptotics.CFSGSerreCrossNodeCommutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightThreeImages
+public import SymmetricSubgroupAsymptotics.CFSGSerreRootLoweringComparison
+public import SymmetricSubgroupAsymptotics.CFSGSerreCrossNodeCommutation
+
+@[expose] public section
 
 /-! All twelve opposite simple lowerings on the three height-three
 original F4 paths. Each result is an integral combination of displayed
@@ -38,7 +42,7 @@ theorem opposite_seven (neg:Bool) (i:Fin 4) :
   rw [hl,weight_five] at h
   have h31:⁅rootVector A neg 3,rootVector A neg 1⁆=0:=
     rootVector_lie_zero_of_cartan_zero A neg 3 1 (by decide)
-  fin_cases i
+  fin_cases i <;> simp only [Fin.reduceFinMk, Matrix.cons_val]
   · change ⁅oppositeVector A neg 0,⁅rootVector A neg 3,(rootVectors neg 5).val⁆⁆=
       0+⁅rootVector A neg 3,(0:L)+0⁆ at h
     simpa only [zero_add,lie_zero] using h
@@ -63,7 +67,7 @@ private theorem outer_lower_middle_two (neg:Bool) (i:Fin 4) (hi1:i≠1) (hi2:i�
 theorem opposite_eight (neg:Bool) (i:Fin 4) :
     ⁅oppositeVector A neg i,(rootVectors neg 8).val⁆=
       (![0,-(rootVectors neg 5).val,0,0]:Fin 4→L) i := by
-  fin_cases i
+  fin_cases i <;> simp only [Fin.reduceFinMk, Matrix.cons_val]
   · change ⁅oppositeVector A neg 0,stringVector neg 2⁆=0
     exact outer_lower_middle_two neg 0 (by decide) (by decide)
   · change ⁅oppositeVector A neg 1,(rootVectors neg 8).val⁆= -(rootVectors neg 5).val
@@ -87,7 +91,7 @@ theorem opposite_nine (neg:Bool) (i:Fin 4) :
   rw [hl,weight_six] at h
   have h20:⁅rootVector A neg 2,rootVector A neg 0⁆=0:=
     rootVector_lie_zero_of_cartan_zero A neg 2 0 (by decide)
-  fin_cases i
+  fin_cases i <;> simp only [Fin.reduceFinMk, Matrix.cons_val]
   · change ⁅oppositeVector A neg 0,⁅rootVector A neg 2,(rootVectors neg 6).val⁆⁆=
       0+⁅rootVector A neg 2,0+(-1:ℚ) • rootVector A neg 1⁆ at h
     simpa only [zero_add,lie_smul,neg_one_smul,lie_neg,←path_five] using h

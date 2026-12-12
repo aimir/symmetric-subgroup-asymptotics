@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleNegativeRootWords
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveMatrixWordValues
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleNegativeRootWords
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveMatrixWordValues
+
+@[expose] public section
 
 /-! Negative membership of the bounded middle four-coordinate family
 under the actual middle relative word, in one coordinate realization. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedOrbitRootGroups
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSimpleChartWeyl
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNegativeFunctionalIntersection
-import SymmetricSubgroupAsymptotics.CFSGFixedSubgroupConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedOrbitRootGroups
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSimpleChartWeyl
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNegativeFunctionalIntersection
+public import SymmetricSubgroupAsymptotics.CFSGFixedSubgroupConjugation
+
+@[expose] public section
 
 /-! The reverse integral flag recognizes the full negative orbit-zero
 subgroup. A genuinely fixed simple Weyl word identifies its fixed part
@@ -60,7 +64,7 @@ private theorem root_group_map {G : Type*} [Group G] (K : Type) [Field K]
     · change x (-t)∈(X:Set G)
       rw [hX]
       exact ⟨-t,rfl⟩
-    · simpa only [neg_neg] using he (-t)
+    · simpa only [neg_neg] using! he (-t)
 
 theorem orbit_word_map_positive (K : Type) [Field K] (a : Bool) :
     (orbitRootGroup K a).map (MulAut.conj (canonicalWord rawData K (orbitWord a))).toMonoidHom=
@@ -108,7 +112,7 @@ theorem negative_inf_orbitFlag (K : Type) [Field K] (a : Bool) :
       -orbitHeight a (CFSGNormTwoGeckLatticeDegree.latticeWeight A hs hp Base j)))=
       (orbitRootGroup K a).map (MulAut.conj (oppositionUnit A hs hp Base K)).toMonoidHom at hh
   rw [orbit_opposition_map] at hh
-  simpa only [orbitFlag,CFSGNormTwoGeckQuadraticMembership.height_latticeWeight] using hh
+  simpa only [orbitFlag,CFSGNormTwoGeckQuadraticMembership.height_latticeWeight] using! hh
 
 def fixedOrbitNegative (q : CFSG.PrimePower) (a : Bool) :
     Subgroup (Matrix GeckIndex GeckIndex (q.Extension 3))ˣ :=

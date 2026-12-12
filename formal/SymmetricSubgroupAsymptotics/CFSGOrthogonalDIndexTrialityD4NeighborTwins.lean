@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NeighborFibers
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4RootPoints
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingTwins
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NeighborFibers
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4RootPoints
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingTwins
+
+@[expose] public section
 
 /-! The true twins in the ORIGINAL D4 neighbour graph are precisely
 the fibres of its three actual flag coordinates. The quotient relation
 is therefore intrinsic; this still does not assert global coherence of
 the three directions at different original root planes. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

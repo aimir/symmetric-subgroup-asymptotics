@@ -7,6 +7,9 @@ group chooses one containing soluble group, and its actual relative tuple
 is recorded there. This removes only the soluble-container use of LMM;
 the nonsoluble pre-E7 menu remains a different counting obligation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open Filter
@@ -27,7 +30,7 @@ theorem cover_eventually_exp_bound (ε : ℝ) (hε : 0 < ε) :
     have h := (Real.tendsto_pow_logb_div_mul_add_atTop (b := 2)
       1 (-2) 4 (by norm_num)).comp
         (tendsto_atTop_add_const_right _ 2 tendsto_natCast_atTop_atTop)
-    simpa [Function.comp_def, mul_div_assoc] using h.const_mul 4096
+    simpa [Function.comp_def, mul_div_assoc] using! h.const_mul 4096
   filter_upwards [hlim.eventually (gt_mem_nhds hε), eventually_ge_atTop 1] with b hb hb1
   have hb0 : (0 : ℝ) < b := by exact_mod_cast hb1
   have hratio := (div_le_iff₀ hb0).mp hb.le
@@ -44,7 +47,7 @@ theorem words_bound (b l : ℕ) :
         (2 : ℝ) ^ (2 * b * l) := by
   let E := CFSGSolubleFullContainerCover.cover b
   have ho (i : E.Index) : (Fintype.card (E.group i) : ℝ) ≤ (2 : ℝ) ^ (2 * b) := by
-    letI : IsSolvable (E.group i) := E.soluble i
+    letI : Group.IsSolvable (E.group i) := E.soluble i
     have h := SolubleContainerOrder.factor_order
       ElementaryDixonOrderProof.WithoutCatalogue.dixonOrder_of_primitive_inputs
         (Fin b) (E.group i)
@@ -72,11 +75,11 @@ theorem moment_le_of_relative_tuples {C l b : ℕ} (hC : 2 ≤ C)
   let K : ∀ G : SolublePermutationSubgroup b, Subgroup G.val :=
     fun G => (projection G.val C).ker
   let P : Subgroup (PermutationGroup b) → Prop :=
-    fun J => IsSolvable J ∧ OrbitCutoffFamilies.OrbitCutoff C J
+    fun J => Group.IsSolvable J ∧ OrbitCutoffFamilies.OrbitCutoff C J
   letI : Fintype (ContainerRelativeEncoding.Target P) :=
     inferInstanceAs (Fintype (OrbitCutoffFamilies.SolubleFamily C b))
   have hP (G : SolublePermutationSubgroup b) : P ((K G).map G.val.subtype) := by
-    letI : IsSolvable G.val := G.property
+    letI : Group.IsSolvable G.val := G.property
     exact (solubleTarget G.val C hC).property
   have hs := ContainerRelativeEncoding.moment_le E.group
     (fun G : SolublePermutationSubgroup b => G.val) Subtype.val_injective
@@ -110,7 +113,7 @@ theorem exists_cutoff_moment_le (h62 : PublishedProposition62)
   intro b r
   apply moment_le_of_relative_tuples hC
   intro G
-  letI : IsSolvable G.val := G.property
+  letI : Group.IsSolvable G.val := G.property
   exact ht b G.val
 
 theorem code_cost_le (ε rate : ℝ) (b r : ℕ)
@@ -158,7 +161,7 @@ theorem marked_bound (h62 : PublishedProposition62) (δ : ℝ) (hδ : 0 < δ) :
   have hb' : (8 : ℝ) / δ ≤ b :=
     (Nat.le_ceil _).trans (by exact_mod_cast hb)
   have hlarge : (8 : ℝ) ≤ δ * b := by
-    simpa only [mul_comm] using (div_le_iff₀ hδ).mp hb'
+    simpa only [mul_comm] using! (div_le_iff₀ hδ).mp hb'
   have hlinear : 2 * ((b : ℝ) + r) ≤ (δ / 4) * ((b : ℝ) + r) ^ 2 := by
     have hmul := mul_nonneg (show 0 ≤ δ * ((b : ℝ) + r) - 8 by nlinarith)
       (add_nonneg hb0 hr0)

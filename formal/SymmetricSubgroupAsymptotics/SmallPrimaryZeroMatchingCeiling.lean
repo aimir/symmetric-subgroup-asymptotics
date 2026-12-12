@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.SmallPrimaryZeroMatchingMargins
-import SymmetricSubgroupAsymptotics.OddSmallComplementCeilingAggregation
+module
+
+public import SymmetricSubgroupAsymptotics.SmallPrimaryZeroMatchingMargins
+public import SymmetricSubgroupAsymptotics.OddSmallComplementCeilingAggregation
+
+@[expose] public section
 
 /-! A uniform zero-matching ceiling step from bounded actual lcm
 entropy. The natural ceiling error is retained as one extra primary
 denominator charge. No fitting conclusion or top-degree census is an
 input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SmallPrimaryZeroMatchingCeiling
 open SmallPrimaryZeroMatchingMargins
@@ -58,7 +63,7 @@ theorem aggregate_le (M d t : ℕ) (hM : 11 ≤ M) (hd : 1 ≤ d) (hMt : M ≤ t
       rw [show (8 : ℝ) = 2^3 by norm_num,Real.logb_pow,
         Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),mul_one]
       norm_num
-    simpa only [heq,L] using hh
+    simpa only [heq,L] using! hh
   have hL0 : 0 < L := by linarith only [hL]
   have hscaled := envelope_le M d hM hd C L hC0 hC hL hentropy
   have hratio : Real.sqrt ((d : ℝ)+L)/Real.sqrt L = Real.sqrt (1+(d : ℝ)/L) := by
@@ -68,7 +73,7 @@ theorem aggregate_le (M d t : ℕ) (hM : 11 ≤ M) (hd : 1 ≤ d) (hMt : M ≤ t
   have hceil : (⌈(t : ℝ)/Real.sqrt L⌉₊ : ℝ) ≤ (t : ℝ)/Real.sqrt L+1 :=
     (Nat.ceil_lt_add_one (div_nonneg ht0.le (Real.sqrt_nonneg _))).le
   have hunit : (1 : ℝ) ≤ (t : ℝ)/(M : ℝ) :=
-    (le_div_iff₀ hM0).mpr (by simpa only [one_mul] using hMtR)
+    (le_div_iff₀ hM0).mpr (by simpa only [one_mul] using! hMtR)
   have hg : g ≤ (t : ℝ)*C/(M : ℝ)+(t : ℝ)/Real.sqrt L+(t : ℝ)/(M : ℝ) := by
     change g ≤ (t : ℝ)*C/(M : ℝ)+(⌈(t : ℝ)/Real.sqrt L⌉₊ : ℝ) at hcost
     linarith only [hcost,hceil,hunit]

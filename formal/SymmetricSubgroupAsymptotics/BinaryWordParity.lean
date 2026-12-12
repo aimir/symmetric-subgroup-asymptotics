@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryRowCharacters
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Algebra.BigOperators.Pi
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryRowCharacters
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Algebra.BigOperators.Pi
+
+@[expose] public section
 
 /-!
 # Shared word-parity certificates for all binary characters
@@ -11,6 +15,7 @@ linear pairing below proves all assignment-specific parent equations at
 once. Neither a Frattini-rank assertion nor a declared order is required.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics

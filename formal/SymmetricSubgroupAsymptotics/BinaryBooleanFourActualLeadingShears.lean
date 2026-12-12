@@ -7,6 +7,8 @@ import SymmetricSubgroupAsymptotics.BinaryFiveQuadraticPairMonomialWidth
 leading shear vectors and all smaller supports in its actual coordinates. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics

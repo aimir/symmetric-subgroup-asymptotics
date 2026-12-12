@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.FixedProductRelatorTransport
 letter maps retain an arbitrary typed shadow, so packed Nat point maps
 need only their actual forward/inverse bindings. No capacity is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.FixedProductSignedWordPointEncoding
 open SignedPermutationWordPointEvaluation SignedPermutationWordPointEncoding
@@ -23,7 +26,7 @@ private theorem eval_map {G H : Type*} [Group G] [Group H]
 
 theorem lift_asFreeWord {G : Type*} [Group G] (x y : G) (w : List Letter) :
     FreeGroup.lift (pair x y) (asFreeWord w) = eval x y w := by
-  simpa only [asFreeWord,FreeGroup.lift_apply_of,pair_zero,pair_one] using
+  simpa only [asFreeWord,FreeGroup.lift_apply_of,pair_zero,pair_one] using!
     eval_map (FreeGroup.lift (pair x y)) (FreeGroup.of 0) (FreeGroup.of 1) w
 
 def replacement : Letter → List Letter

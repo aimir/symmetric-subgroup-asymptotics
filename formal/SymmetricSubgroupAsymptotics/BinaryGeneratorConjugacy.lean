@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinarySylowCoverage
+module
+
+public import SymmetricSubgroupAsymptotics.BinarySylowCoverage
+
+@[expose] public section
 
 /-!
 # Conjugacy from original generators and exact finite indices
@@ -10,6 +14,7 @@ No whole-row correspondence or global registry-coverage premise is needed.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics
@@ -21,7 +26,7 @@ original overgroup cardinality. The formula is valid without assuming the
 whole ambient group is finite. -/
 theorem subgroup_card_mul_relIndex_of_le {K U : Subgroup G} (hKU : K ≤ U) :
     Nat.card K * K.relIndex U = Nat.card U := by
-  simpa only [Subgroup.relIndex_bot_left] using
+  simpa only [Subgroup.relIndex_bot_left] using!
     Subgroup.relIndex_mul_relIndex (⊥ : Subgroup G) K U bot_le hKU
 
 /-- One literal inclusion and equal finite cardinality suffice to prove
@@ -58,7 +63,7 @@ theorem generated_target_le_conjugate {ι : Type*} (generators : ι → G)
   have h := Subgroup.smul_mem_pointwise_smul
     (MulAut.conj g⁻¹ (generators j)) (MulAut.conj g) K (hgens j)
   change MulAut.conj g (MulAut.conj g⁻¹ (generators j)) ∈ MulAut.conj g • K at h
-  simpa [MulAut.conj_apply,mul_assoc] using h
+  simpa [MulAut.conj_apply,mul_assoc] using! h
 
 /-- The exporter-facing index-two bridge, for an arbitrary actual finite
 source action and a target given by its original generating permutations. -/

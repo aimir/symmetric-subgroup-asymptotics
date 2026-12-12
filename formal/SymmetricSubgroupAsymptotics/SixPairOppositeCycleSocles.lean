@@ -9,6 +9,7 @@ that surjection. The original pair-kernel bound contributes one more.
 Only fixed displayed point identities are checked by finite reduction. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

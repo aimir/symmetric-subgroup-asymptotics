@@ -1,14 +1,19 @@
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Tactic.Abel
-import Lean.Elab.Tactic.Omega
-import Mathlib.Data.Fintype.Card
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Tactic.Abel
+public import Lean.Elab.Tactic.Omega
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 /-! Literal affine fibres of a nonzero finite-field linear functional.
 An explicit vector of functional value one supplies both the splitting
 and the uniform fibre count; no rank or counting premise is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGLinearFunctionalFibres
 variable {K I : Type} [Field K] [Fintype I]
@@ -42,11 +47,11 @@ variable {K I : Type} [Field K] [Fintype I]
     have hzero : w = 0 := by
       funext i
       exact isEmptyElim i
-    have hz : (0 : K) = 1 := by simpa only [hzero, map_zero] using hw
+    have hz : (0 : K) = 1 := by simpa only [hzero, map_zero] using! hw
     exact zero_ne_one hz
   have hsplit : Nat.card K ^ Fintype.card I = Nat.card K * Nat.card L.ker := by
     have h := Nat.card_congr (splitEquiv L w hw)
-    simpa only [Nat.card_fun, Nat.card_eq_fintype_card (α := I), Nat.card_prod] using h
+    simpa only [Nat.card_fun, Nat.card_eq_fintype_card (α := I), Nat.card_prod] using! h
   have hpow : Nat.card K ^ Fintype.card I =
       Nat.card K * Nat.card K ^ (Fintype.card I - 1) := by
     conv_lhs => rw [show Fintype.card I = (Fintype.card I - 1) + 1 by omega]

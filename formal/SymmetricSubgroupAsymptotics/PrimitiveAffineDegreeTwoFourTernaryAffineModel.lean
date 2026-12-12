@@ -7,6 +7,7 @@ displayed action on twelve points; the original core and quotient are
 constructed through the actual group equivalence. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

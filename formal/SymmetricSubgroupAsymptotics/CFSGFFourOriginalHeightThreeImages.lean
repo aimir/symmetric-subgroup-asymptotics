@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightTwoImage
-import SymmetricSubgroupAsymptotics.CFSGSerreImageNegativeWeightRaising
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleLowering
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightTwoImage
+public import SymmetricSubgroupAsymptotics.CFSGSerreImageNegativeWeightRaising
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleLowering
+
+@[expose] public section
 
 /-! Nonvanishing of the next three SAME original source images.
 Single raising steps use negative Cartan weight. The double middle
@@ -10,6 +14,7 @@ faithfulness theorem for the complete source. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightThreeImages
 open CFSG.Models.Chevalley CFSGFFourSerreMatrices CFSGNormTwoRootPairing

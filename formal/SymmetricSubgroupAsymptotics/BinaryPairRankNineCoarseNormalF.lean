@@ -10,6 +10,9 @@ import SymmetricSubgroupAsymptotics.PGroupElementaryAbelianizationRank
 top image instead of requiring that image to vanish. All original normal
 denominators remain literal. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 open MarkedC4.ActualNormalFMarkedPeel
@@ -26,7 +29,7 @@ theorem rank_nine_coarse_derived_all_normal_unit
     (N : Subgroup U) [N.Normal] (hnonab : ¬∀ a b : U ⧸ N,a*b=b*a) :
     ∃ V : Subgroup (U ⧸ N),V.Normal ∧
       commutatorLog V+centralLog V≤16 ∧ centralLog V≤8 := by
-  have hdegree : Nat.card X=32 := by simpa only [Nat.card_fin] using F.card_points
+  have hdegree : Nat.card X=32 := by simpa only [Nat.card_fin] using! F.card_points
   have hcenter : Nat.card (Subgroup.center U)≤32 := by
     have hc := Nat.card_le_card_of_injective
       (fun z : Subgroup.center U => (z : U) • F.frame (0,0))
@@ -62,7 +65,7 @@ theorem rank_nine_order_budget_top_1024_all_normal_unit
     (N : Subgroup U) [N.Normal] (hnonab : ¬∀ a b : U ⧸ N,a*b=b*a) :
     ∃ V : Subgroup (U ⧸ N),V.Normal ∧
       commutatorLog V+centralLog V≤16 ∧ centralLog V≤8 := by
-  have hdegree : Nat.card X=32 := by simpa only [Nat.card_fin] using F.card_points
+  have hdegree : Nat.card X=32 := by simpa only [Nat.card_fin] using! F.card_points
   have hexp := binary_degree_thirty_two_rank_nine_abelianization_exponent U hU hdegree hrank
   have hAb : Nat.card (Abelianization U)=512 := by
     rw [pGroup_abelianization_card_eq_pow_genRank 2 hU hexp,hrank]

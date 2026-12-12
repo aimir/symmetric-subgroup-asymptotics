@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.Tactic.Group
+module
+
+public import Mathlib.GroupTheory.Coset.Card
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! A product of literal subgroups with trivial intersection has the
 full product cardinality inside the ambient group. No normality needed. -/

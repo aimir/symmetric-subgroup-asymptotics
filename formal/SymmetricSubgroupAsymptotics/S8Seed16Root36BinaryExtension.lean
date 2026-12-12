@@ -7,6 +7,7 @@ import Mathlib.Tactic.FinCases
 Only ordinary words, a literal power equation, seed nonmembership and
 normalizer equations are checked. No abstract row correspondence is input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.S8Seed16Root36BinaryExtension
 open S8Seed16LeftCosets FiniteNormalizerPElementExtension
@@ -63,7 +64,7 @@ theorem element_mem_adjoin : extensionElement ∈
     (H ⊔ Subgroup.closure {representatives (S8Seed16NormalizerRoots.roots 36)} : Subgroup Ambient) := by
   rw [← inclusion_equation]
   have h := inclusionWord.eval_mem_closure sourceGenerators
-  simpa only [sourceGenerators, Matrix.range_cons, Subgroup.closure_union, sup_comm] using h
+  simpa only [sourceGenerators, Matrix.range_cons, Subgroup.closure_union, sup_comm] using! h
 
 abbrev extendedSeed : Subgroup Ambient := H ⊔ Subgroup.zpowers extensionElement
 

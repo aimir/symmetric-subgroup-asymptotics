@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryTransitivePowerSevenCriterion
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryTransitivePowerSevenCriterion
+
+@[expose] public section
 
 /-!
 # Rechecking original character entries at widths four, eight and sixteen
@@ -11,6 +15,7 @@ a conversion at arbitrary physical widths.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

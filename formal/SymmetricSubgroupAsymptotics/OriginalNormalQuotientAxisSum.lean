@@ -5,6 +5,8 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 menu of the actual quotient. The inequality is only an injective menu
 transport of equal literal epimorphism cardinalities. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] Fintype.ofFinite
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.OriginalNormalQuotientAxisInjection

@@ -1,5 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoSerreRepresentation
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDInvariantForm
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoSerreRepresentation
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDInvariantForm
+public import Mathlib.Algebra.Lie.OfAssociative
+
+@[expose] public section
 
 /-! The SAME original G₂ rational image preserves the D4 hyperbolic form.
 Consequently its quadratic fourth coefficient vanishes on the image, even
@@ -7,6 +12,7 @@ though this coefficient does not vanish on arbitrary eight by eight matrices. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoSerreMatrices
 open CFSG.Models.Chevalley
 
@@ -48,7 +54,7 @@ open CFSG.Models.Chevalley
     | H i=>
       rw [rationalRepresentation_H]
       have he : ⁅positive ℚ i,negative ℚ i⁆=cartan ℚ i := by
-        simpa only [if_pos rfl] using EF ℚ i i
+        simpa using EF ℚ i i
       rw [←he]
       exact T.lie_mem (positive_mem_orthogonal i) (negative_mem_orthogonal i)
     | E i=>rw [rationalRepresentation_E];exact positive_mem_orthogonal i

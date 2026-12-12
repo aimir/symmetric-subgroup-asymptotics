@@ -9,6 +9,7 @@ quaternary image maps and checked natural-module certificates. Row31 uses
 the common polynomial operator with its two literal generating chains. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

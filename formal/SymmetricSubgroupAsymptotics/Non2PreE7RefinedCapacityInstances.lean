@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7RefinedCapacityTemplate
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7RefinedCapacityTemplate
+
+@[expose] public section
 
 /-!
 # The nine refined-capacity families as certificate instances
@@ -16,6 +20,7 @@ exhibit its certificate when the corresponding literal source data exist.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

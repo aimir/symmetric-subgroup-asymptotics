@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryAffineJointSelectedWindowNumerics
-import Mathlib.Tactic.IntervalCases
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryAffineJointSelectedWindowNumerics
+public import Mathlib.Tactic.IntervalCases
+
+@[expose] public section
 
 /-! Exact bounded scalar residuals for the joint binary affine charge.
 This is a finite integer calculation after two selected pilots and a
@@ -7,6 +11,7 @@ universal proof of the ceiling conversion. Each dimension is checked in
 a separate kernel reduction. No group catalogue, permutation input,
 floating-point computation, or completion of the unpaid cases is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryAffineJointBoundedWindows
 open BinaryAffineJointSelectedWindowNumerics NaturalSquareRootQuotientCeiling

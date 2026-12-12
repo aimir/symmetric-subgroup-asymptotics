@@ -5,11 +5,14 @@ import SymmetricSubgroupAsymptotics.PrimitiveSocleRawONanScottProof
 The nonaffine alternative is impossible because its actual socle has a
 nonabelian simple quotient. No quantitative published input is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSolublePrimitiveCoarse
 open PrimitiveSocleRawStructure
 variable {G X : Type} [Group G] [Finite G] [Finite X] [MulAction G X]
-    [FaithfulSMul G X] [Nontrivial X] [MulAction.IsPreprimitive G X] [IsSolvable G]
+    [FaithfulSMul G X] [Nontrivial X] [MulAction.IsPreprimitive G X] [Group.IsSolvable G]
 
 theorem affineProfile : Nonempty (PrimitiveAffineProfile G X) := by
   obtain ⟨D | P⟩ := publishedONanScottStructure G X
@@ -19,7 +22,7 @@ theorem affineProfile : Nonempty (PrimitiveAffineProfile G X) := by
     have hf : Function.Surjective f := by
       intro t
       exact ⟨D.socleEquiv.symm (fun _ => t), by simp [f]⟩
-    letI : IsSolvable D.Simple := solvable_of_surjective (f := f) hf
+    letI : Group.IsSolvable D.Simple := solvable_of_surjective (f := f) hf
     exact False.elim (D.noncommutative (isMulCommutative_iff.mpr
       (IsSimpleGroup.comm_iff_isSolvable.mpr inferInstance)))
   · exact ⟨P⟩

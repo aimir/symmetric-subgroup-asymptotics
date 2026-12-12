@@ -5,6 +5,7 @@ import Mathlib.Tactic.FinCases
 transport. Only the fixed fibre and one moving fibre are labelled by hand;
 the other two labels are transported by the original group element. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryFourCubicFibreTransportGauge
@@ -40,14 +41,14 @@ theorem pointMap_injective
   subst j
   refine Prod.ext ?_ rfl
   fin_cases i
-  · exact fixed.injective (Subtype.ext (by simpa [pointMap] using h))
-  · exact moving.injective (Subtype.ext (by simpa [pointMap] using h))
+  · exact fixed.injective (Subtype.ext (by simpa [pointMap] using! h))
+  · exact moving.injective (Subtype.ext (by simpa [pointMap] using! h))
   · apply moving.injective
     apply Subtype.ext
-    exact (MulAction.injective (s^2)) (by simpa [pointMap] using h)
+    exact (MulAction.injective (s^2)) (by simpa [pointMap] using! h)
   · apply moving.injective
     apply Subtype.ext
-    exact (MulAction.injective s) (by simpa [pointMap] using h)
+    exact (MulAction.injective s) (by simpa [pointMap] using! h)
 
 def pointEquiv
     (hs : ∀ x : X, block (s • x) = blockCycle (block x))
@@ -66,7 +67,7 @@ theorem pointMap_rotation (hs3 : s^3 = 1)
     pointMap block s fixed moving (BinaryFourCubicNormalizerPointShapes.rotation z) =
       s • pointMap block s fixed moving z := by
   have htriple (x : X) : s • (s • (s • x)) = x := by
-    simpa [pow_succ, mul_smul] using congrArg (fun a : G => a • x) hs3
+    simpa [pow_succ, mul_smul] using! congrArg (fun a : G => a • x) hs3
   rcases z with ⟨v,b⟩
   fin_cases b <;>
     simp [pointMap, BinaryFourCubicNormalizerPointShapes.rotation, rotate,

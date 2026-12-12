@@ -1,15 +1,20 @@
-import SymmetricSubgroupAsymptotics.CentralBinomialSquareRootBound
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.CentralBinomialSquareRootBound
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! A scalar budget for successive actual binary-block steps. No group
 generation theorem is assumed. The finite squared Wallis estimate pays
 each central coefficient by 5/6; the sum has coefficient one. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.BinaryChainCentralBinomialBudget

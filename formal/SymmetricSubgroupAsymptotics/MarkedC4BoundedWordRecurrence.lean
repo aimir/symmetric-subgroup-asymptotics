@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.MarkedC4PeelRecurrence
-import SymmetricSubgroupAsymptotics.MarkedC4AsymptoticTransfer
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4PeelRecurrence
+public import SymmetricSubgroupAsymptotics.MarkedC4AsymptoticTransfer
+
+@[expose] public section
 
 /-!
 # The bounded-word recurrence with an explicit error
@@ -11,6 +15,7 @@ bounded-word induction.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -44,8 +49,7 @@ theorem normalized_le (b r : ℕ) :
   have hE : ∀ n, 1 ≤ E n := by
     intro n
     apply Real.one_le_rpow
-    · dsimp [E]
-      have hn0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+    · have hn0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
       have hr0 : (0 : ℝ) ≤ r := Nat.cast_nonneg r
       linarith
     · exact D.A_nonneg
@@ -60,7 +64,7 @@ theorem normalized_le (b r : ℕ) :
         (1 + ∑ k ∈ Finset.range n, D.normalized k r) := by
     intro n hn
     exact D.recurrence n r hn
-  simpa only [E] using
+  simpa only [E] using!
     (normalized_peel_recurrence_le (fun n => D.normalized n r) E
       (D.zero r) hE hEmono hrec b)
 
@@ -97,7 +101,7 @@ theorem count_le_explicit (b r : ℕ) :
     _ ≤ (2 : ℝ) ^ markedF b r *
         (X ^ D.A * ((b : ℝ) + 1)) ^ b := by
       apply mul_le_mul_of_nonneg_left
-      · simpa only [X] using hnorm
+      · simpa only [X] using! hnorm
       · positivity
     _ ≤ (2 : ℝ) ^ markedF b r * (X ^ (D.A + 1)) ^ b :=
       mul_le_mul_of_nonneg_left hfactorPow (by positivity)

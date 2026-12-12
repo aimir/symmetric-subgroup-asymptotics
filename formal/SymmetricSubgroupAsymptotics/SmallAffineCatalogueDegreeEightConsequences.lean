@@ -6,6 +6,9 @@ other two degrees; no representative facts or new correspondence fields are
 introduced. The equivalence below records the exact narrowed boundary. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu

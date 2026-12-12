@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.DiagonalFullSubmoduleWeights
+module
+
+public import SymmetricSubgroupAsymptotics.DiagonalFullSubmoduleWeights
+
+@[expose] public section
 
 /-! Reindex original coordinate sets without changing the full-subspace
 weight. The canonical factor depends only on the number of coordinates;
@@ -6,6 +10,7 @@ this reindexing does not change the actual source group or identify its
 different sign isotypes. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

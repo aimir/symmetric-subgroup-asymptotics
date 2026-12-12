@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleCentralExtensionData
 /-! The literal middle-node torus belongs to the actual source normalizer
 and acts with weight one on its highest-root scalar centre. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleScalarTorus

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveHeightTorus
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedDiagonalCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveHeightTorus
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedDiagonalCardinality
+
+@[expose] public section
 
 /-! The genuine fixed diagonal has no nonidentity fixed point in the
 full positive subgroup for m>0. All ambient height coordinates have
 nontrivial actual torus characters, so the checked height kernels force
 an invariant element through the filtration to its trivial last tail. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -56,7 +61,7 @@ theorem positive_eq_one_of_fixed_torus (m : ℕ) (hm : 0<m) (u : fixedPositive m
       have hzero := coordinate_eq_one_of_fixed_torus m hm h hh x hx
       have hnext := coordinateHom_kernel_le m h hh hzero
       change u∈tail m (h+1) at hnext
-      simpa only [h,Nat.cast_succ,add_assoc] using hnext
+      simpa only [h,Nat.cast_succ,add_assoc] using! hnext
   have hend := htail (rootHeightBound A)
   rw [terminal_tail_eq_bot,Subgroup.mem_bot] at hend
   exact hend

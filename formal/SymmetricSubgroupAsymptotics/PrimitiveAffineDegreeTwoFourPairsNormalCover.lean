@@ -6,6 +6,7 @@ Only a literal small permutation quotient and a normal-cover property are
 needed. The all-original-normal-quotient one-slot interval is proved here;
 it is not supplied as a catalogue field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace Non2UnipotentPrefixFiniteMenu
@@ -69,11 +70,11 @@ def characterModel_of_equiv {U : PreE7NonPairActionClass 8}
     intro g hg
     have hx : e.symm g ∈ f.ker := by
       change q (e (e.symm g)) = 1
-      simpa only [e.apply_symm_apply] using hg
+      simpa only [e.apply_symm_apply] using! hg
     rw [hf] at hx
     have hx1 := Subgroup.mem_bot.mp hx
     have he := congrArg e hx1
-    simpa only [e.apply_symm_apply, e.map_one] using he
+    simpa only [e.apply_symm_apply, e.map_one] using! he
   apply characterModel f hd hfne
   intro N hN hNb x hx
   let M := N.map e.toMonoidHom

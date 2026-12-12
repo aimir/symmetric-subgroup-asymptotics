@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalCommutantClassification
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4Inclusion
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootComponents
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexCrossingSpaces
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalCommutantClassification
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4Inclusion
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootComponents
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexCrossingSpaces
+
+@[expose] public section
 
 /-! The extra matrix in the natural Lie commutant crosses exactly one
 hyperbolic pair. The literal D4 elementary component excludes it, also

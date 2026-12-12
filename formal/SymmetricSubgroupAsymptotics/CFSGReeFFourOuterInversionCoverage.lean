@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckOuterInversionGroup
-import SymmetricSubgroupAsymptotics.CFSGE6GeckOuterTripleFixed
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalInversionFactors
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylRawWords
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalPositiveDiagramImage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckOuterInversionGroup
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckOuterTripleFixed
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalInversionFactors
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylRawWords
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalPositiveDiagramImage
+
+@[expose] public section
 
 /-! Every element of the same original F4 outer inversion subgroup is
 a literal product of its two outer simple roots. Coverage is obtained
 from the raw three-root chart and actual diagram fixedness, rather than
 from an assumed source root factorization. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -49,7 +54,7 @@ theorem rawHom_mem_outerInversion (m : ℕ)
   have hn := hg.2
   change rawHom (Field m) (outerRelativeWeyl m*g*(outerRelativeWeyl m)⁻¹)∈Negative (Field m) at hn
   rw [map_mul,map_mul,map_inv,rawHom_outerRelativeWeyl] at hn
-  simpa only [blockWord,word_eq_canonicalWord] using hn
+  simpa only [blockWord,word_eq_canonicalWord] using! hn
 
 theorem exists_source_outer_parameters (m : ℕ)
     (g : Model CartanMatrix.F₄ (Field m)) (hg : g∈modelInversion m (outerRelativeWeyl m)) :

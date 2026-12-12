@@ -8,6 +8,9 @@ The recovered original y word is retained explicitly. The generic helper
 states its literal obligations; the final endpoint supplies them from
 the separate seven-dimensional certificate leaf. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGJankoOneBinaryFrameGoodSylow
 open CFSGJankoOnePresentationGenerators CFSGJankoOneLiteralRepresentation
@@ -48,28 +51,28 @@ theorem goodSylowPrime_of_literal_guide {G : Type} [Group G]
   have hrot : (rotation a b)^10=1 := by
     apply representation_injective hpacket hx
     simpa only [a,b,map_pow,map_one,map_rotation,representation_pinnedX,representation_pinnedY]
-      using hrotation
+      using! hrotation
   have hrec : (recoveryIndices.map (seeds a b)).prod=b := by
     apply representation_injective hpacket hx
     simpa only [a,b,map_list_prod,List.map_map,Function.comp_def,map_seed,
-      representation_pinnedX,representation_pinnedY] using hrecovery
+      representation_pinnedX,representation_pinnedY] using! hrecovery
   have ht : t^2=1 := by
-    have haa : a*a=1 := by simpa only [pow_two] using ha
+    have haa : a*a=1 := by simpa only [pow_two] using! ha
     change ((conjugator a b)⁻¹*a*(conjugator a b))^2=1
     rw [pow_two]
     calc
       _=(conjugator a b)⁻¹*(a*a)*(conjugator a b) := by group
       _=1 := by rw [haa]; simp only [mul_one,inv_mul_cancel]
   have Fu : Frame (pair a z) := halfProductFrame a t ha ht 5
-    (by simpa only [show (2:ℕ)*5=10 by decide] using hrot)
+    (by simpa only [show (2:ℕ)*5=10 by decide] using! hrot)
   let v : Bool → CFSG.Models.Presentations.J1.Model := fun j => b⁻¹*pair a z j*b
   have Fv : Frame v := by
-    simpa only [MulEquiv.coe_toMonoidHom,MulAut.conj_apply,inv_inv] using
+    simpa only [MulEquiv.coe_toMonoidHom,MulAut.conj_apply,inv_inv] using!
       Fu.map (MulAut.conj b⁻¹).toMonoidHom
   let P := Subgroup.closure (Set.range (pair a z))
   let Q := Subgroup.closure (Set.range v)
   have hbinv : b^2=b⁻¹ := eq_inv_of_mul_eq_one_left
-    (by simpa only [pow_succ,pow_two] using hb)
+    (by simpa only [pow_succ,pow_two] using! hb)
   have hseed : ∀ i : Fin 4,seeds a b i∈P⊔Q := by
     intro i
     fin_cases i
@@ -109,7 +112,7 @@ theorem goodSylowPrime (hCFSG : CFSG.CFSGClassification)
   apply goodSylowPrime_of_literal_guide hCFSG CFSGJankoOneSevenMatrices.relatorPacket
     CFSGJankoOneSevenMatrices.unitA_ne_one
   · simpa only [rotation,secondInvolution,conjugator,
-      CFSGJankoOneSevenMatrices.rotation,CFSGJankoOneSevenMatrices.conjugator] using
+      CFSGJankoOneSevenMatrices.rotation,CFSGJankoOneSevenMatrices.conjugator] using!
       CFSGJankoOneSevenMatrices.rotation_tenth
   · have hs : seeds CFSGJankoOneSevenMatrices.unitA CFSGJankoOneSevenMatrices.unitB=
         CFSGJankoOneSevenMatrices.seeds := by
@@ -117,7 +120,7 @@ theorem goodSylowPrime (hCFSG : CFSG.CFSGClassification)
       fin_cases i <;> simp [seeds,CFSGJankoOneSevenMatrices.seeds,rotation,
         secondInvolution,conjugator,CFSGJankoOneSevenMatrices.rotation,
         CFSGJankoOneSevenMatrices.conjugator]
-    simpa only [hs,recoveryIndices,CFSGJankoOneSevenMatrices.recoveryIndices] using
+    simpa only [hs,recoveryIndices,CFSGJankoOneSevenMatrices.recoveryIndices] using!
       CFSGJankoOneSevenMatrices.recovery_product
 
 end SymmetricSubgroupAsymptotics.CFSGJankoOneBinaryFrameGoodSylow

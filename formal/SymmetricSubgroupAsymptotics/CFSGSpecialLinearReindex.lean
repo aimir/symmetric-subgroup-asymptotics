@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryMatrices
-import Mathlib.LinearAlgebra.Matrix.Reindex
-import Mathlib.Data.Matrix.Basis
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryMatrices
+public import Mathlib.LinearAlgebra.Matrix.Reindex
+public import Mathlib.Data.Matrix.Basis
+
+@[expose] public section
 
 /-! Simultaneous row/column reindexing as an actual special-linear
 homomorphism, retaining elementary parameters and natural vector action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

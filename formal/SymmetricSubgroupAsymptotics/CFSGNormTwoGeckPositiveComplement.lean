@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckCollectingCentrality
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckCommutingRoots
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylSquareTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckCollectingCentrality
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckCommutingRoots
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylSquareTorus
+
+@[expose] public section
 
 /-! The actual positive complement relative to a simple root.
 Its generators are the other simple positive units and their literal

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreDiagramRootConjugacy
-import SymmetricSubgroupAsymptotics.CFSGSerreFieldTensor
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreDiagramRootConjugacy
+public import SymmetricSubgroupAsymptotics.CFSGSerreFieldTensor
+
+@[expose] public section
 
 /-! Composition of the actual field-tensor action and actual integral
 diagram action on the original elementary model. -/
@@ -40,7 +44,7 @@ theorem conjugate_model_eq :
         (p.symm i) (σ.symm t) u (rootEquiv_isRootElement A K negative (p.symm i) (σ.symm t))
       have hr' : (ambientAutomorphism A K p hA σ u).toLinearMap =
           rootOperator A K negative i t := by
-        simpa only [Equiv.apply_symm_apply, RingEquiv.apply_symm_apply] using hr
+        simpa only [IsRootElement, Equiv.apply_symm_apply, RingEquiv.apply_symm_apply] using hr
       exact hr'.trans hg.symm
     exact ⟨u, hu, he⟩
 

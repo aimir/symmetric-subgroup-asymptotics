@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.RepeatedOddMarkerImageSum
-import SymmetricSubgroupAsymptotics.OrbitProfileProductSum
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedOddMarkerImageSum
+public import SymmetricSubgroupAsymptotics.OrbitProfileProductSum
+
+@[expose] public section
 
 /-!
 # Exact physical profiles with repeated original S3 markers
@@ -13,6 +17,7 @@ divided by a physical normalizer, and no desired count is assumed.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -191,8 +196,8 @@ theorem physicalDegree :
     rw [← Nat.card_eq_fintype_card]
     exact Nat.card_fin 3
   rw [Fintype.sum_sum_type]
-  simpa only [Fintype.sum_unique,multiplicity,hmarker] using
-    congrArg (fun n => n + ∑ a, m a * Fintype.card (Ω a)) (Nat.mul_comm g 3)
+  simp only [Fintype.sum_unique,multiplicity,hmarker]
+  exact congrArg (fun n => n + ∑ a, m a * Fintype.card (Ω a)) (Nat.mul_comm g 3)
 
 theorem action_transitive
     (htrans : ∀ a (x y : Ω a), ∃ u : U a, (u : Equiv.Perm (Ω a)) x=y) :

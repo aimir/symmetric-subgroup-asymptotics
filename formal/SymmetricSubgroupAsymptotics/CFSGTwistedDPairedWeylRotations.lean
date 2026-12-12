@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPairedWeyl
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationForkAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDMatrixWeylParity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPairedWeyl
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationForkAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDMatrixWeylParity
+
+@[expose] public section
 
 /-! The actual relative terminal Weyl word is a product of four sparse
 coordinate rotations. This uses the checked chain and fork identities,
 rather than a finite-entry expansion of the six-root product. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDPairedWeylRotations

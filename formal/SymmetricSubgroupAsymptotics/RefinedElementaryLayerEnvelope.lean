@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.FixedTargetElementaryLayerEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.FixedTargetElementaryLayerEnvelope
+
+@[expose] public section
 
 /-!
 # A generator-sensitive complete envelope for one elementary layer
@@ -16,6 +20,7 @@ only its exponent is sharpened.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -88,6 +93,7 @@ theorem completeQuotientWeight_le
       elementaryLayerEnvelopeConstant p π A E *
         (p : ℝ) ^ (H.capacity * ((b : ℝ) / p)) *
         completeQuotientWeight (R := B) J := by
+  letI : Fintype (Subgroup G) := Fintype.ofFinite _
   letI : Fintype {N : Subgroup G // N.Normal} :=
     Subtype.fintype Subgroup.Normal
   unfold completeQuotientWeight completeQuotientCount

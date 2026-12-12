@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+
+@[expose] public section
 
 /-! The literal quotient by the full centre is functorial under an
 actual group equivalence, without any simplicity assumption. -/

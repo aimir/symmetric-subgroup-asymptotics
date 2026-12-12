@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.ActualWreathChiefDivisorWeights
-import Mathlib.Algebra.Order.Ring.Pow
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathChiefDivisorWeights
+public import Mathlib.Algebra.Order.Ring.Pow
+
+@[expose] public section
 
 /-! The actual prime-power divisor rates already dominate one. Thus
 replacing a constructed divisor weight by its raw rate retains the floor
 one paying genuine nonabelian ordinary ranks; it is never discarded as
 an asymptotic error. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ActualDivisorWeightRateBounds
 open ActualWreathChiefDivisorWeights
@@ -29,11 +34,11 @@ theorem one_le_divisorRate (t q e p : ℕ) (ht : 2 ≤ t) (hq : q.Prime)
     have hsquare : (1 : ℝ) ≤
         ((t : ℝ)*Real.sqrt (2/(3*((q : ℝ)-1)*e)))^2 := by
       rw [mul_pow,Real.sq_sqrt (by positivity),←mul_div_assoc]
-      exact (le_div_iff₀ hden).mpr (by simpa only [one_mul] using hnum)
+      exact (le_div_iff₀ hden).mpr (by simpa only [one_mul] using! hnum)
     exact (sq_le_sq₀ (by norm_num : (0 : ℝ) ≤ 1)
-      (mul_nonneg (by positivity) (Real.sqrt_nonneg _))).mp (by simpa using hsquare)
+      (mul_nonneg (by positivity) (Real.sqrt_nonneg _))).mp (by simpa using! hsquare)
   · exact (le_div_iff₀ (by positivity : (0 : ℝ) < (q : ℝ)^e)).mpr
-      (by simpa only [one_mul] using hpow)
+      (by simpa only [one_mul] using! hpow)
 
 theorem divisorWeight_le_divisorRate (t q e p : ℕ) (ht : 2 ≤ t) (hq : q.Prime)
     (he : 1 ≤ e) (hd : q^e ∣ t) : divisorWeight t q e p ≤ divisorRate t q e p := by

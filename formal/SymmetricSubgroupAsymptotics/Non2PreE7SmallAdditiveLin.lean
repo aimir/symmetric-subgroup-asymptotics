@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7LinearThreeGroup
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveS4
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7LinearThreeGroup
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveS4
+
+@[expose] public section
 
 /-!
 # LIN: `SL₂(3)` and `GL₂(3)` on their eight nonzero vectors (D0387)
@@ -17,6 +21,7 @@ The family is exactly these two actual degree-eight actions.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

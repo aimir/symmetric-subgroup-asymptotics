@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixGroupFirstLayer
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixGroupFirstLayer
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 /-! Ordered positive matrix products have the sum of their actual leading
 coefficients. Removing an ordered product with the same first layer leaves

@@ -1,7 +1,12 @@
-import Mathlib.LinearAlgebra.StdBasis
+module
+
+public import Mathlib.LinearAlgebra.StdBasis
+
+@[expose] public section
 
 /-! Literal coordinate support characterizes spans of coordinate vectors. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -19,9 +24,9 @@ theorem mem_span_single_image (I : Set n) (v : n→F) :
   constructor
   · intro hv i hi
     by_contra hne
-    exact hi (hv (Finsupp.mem_support_iff.mpr (by simpa only [Pi.basisFun_repr] using hne)))
+    exact hi (hv (Finsupp.mem_support_iff.mpr (by simpa only [Pi.basisFun_repr] using! hne)))
   · intro hv i hi
     by_contra hni
-    exact (Finsupp.mem_support_iff.mp hi) (by simpa only [Pi.basisFun_repr] using hv i hni)
+    exact (Finsupp.mem_support_iff.mp hi) (by simpa only [Pi.basisFun_repr] using! hv i hni)
 
 end SymmetricSubgroupAsymptotics

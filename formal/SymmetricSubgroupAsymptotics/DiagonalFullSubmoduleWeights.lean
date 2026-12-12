@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.DiagonalFullSubmoduleEquiv
-import SymmetricSubgroupAsymptotics.DiagonalInvariantSubmoduleDimensions
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import SymmetricSubgroupAsymptotics.DiagonalFullSubmoduleEquiv
+public import SymmetricSubgroupAsymptotics.DiagonalInvariantSubmoduleDimensions
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+
+@[expose] public section
 
 /-!
 # Exact full-coordinate ternary weights on distinct isotypes
@@ -13,6 +17,7 @@ introduced; all correlations inside one isotype remain in its factor.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

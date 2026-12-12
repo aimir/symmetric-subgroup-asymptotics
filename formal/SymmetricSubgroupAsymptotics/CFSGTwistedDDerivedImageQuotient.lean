@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CFSGTwistedDPartialFlagGeometry
 /-! The exact natural preimage maps onto the SAME original Derived
 action image and contains every retained chain/folded-fork test. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDDerivedImageQuotient

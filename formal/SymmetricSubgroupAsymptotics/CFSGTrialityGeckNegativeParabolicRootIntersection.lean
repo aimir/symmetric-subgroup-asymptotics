@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckNegativeOrbitRootGroups
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedParabolics
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckNegativeOrbitRootGroups
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedParabolics
+
+@[expose] public section
 
 /-! The genuine fixed negative group meets each actual positive minimal
 parabolic in precisely the corresponding negative relative root group.

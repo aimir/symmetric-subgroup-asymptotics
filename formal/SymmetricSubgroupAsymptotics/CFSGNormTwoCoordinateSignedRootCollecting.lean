@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootCollectingTransport
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRaisedRoot
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWordIdentity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootCollectingTransport
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRaisedRoot
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWordIdentity
+
+@[expose] public section
 
 /-! Actual simple-versus-positive-root commutators are root elements
 of the sum root, with one integral unit sign valid in all characteristics.

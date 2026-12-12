@@ -7,6 +7,7 @@ is written beta*n*sqrt(n). Only n>=2 is assumed from the paper; degree
 zero and one and enlargement of beta to a nonnegative constant are proved.
 This input is an ordinary unmarked symmetric-group subgroup bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.MarkedC4.OrdinarySubgroupUpper
 

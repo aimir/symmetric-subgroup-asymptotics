@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingAxisAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingAxisAction
+
+@[expose] public section
 
 /-! Equivariant coordinates transport ENTIRE original fibres under
 axis actions, so the original q-cliques are not replaced by points. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingEdges
 variable {X Y : Type*}
 

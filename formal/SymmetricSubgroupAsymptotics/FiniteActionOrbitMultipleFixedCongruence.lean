@@ -6,6 +6,7 @@ actual action degree is congruent to its fixed-point count modulo q.
 This is the orbit decomposition argument, with no p-group or semisimple
 assumption. The caller supplies actual orbit divisibility. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteActionOrbitMultipleFixedCongruence
@@ -42,7 +43,7 @@ theorem card_modEq_card_fixedPoints
       · exact (hb (by
           rw [key]
           apply (ZMod.natCast_eq_zero_iff _ q).mpr
-          simpa only [Nat.card_eq_fintype_card] using hdiv b hfix)).elim
+          simpa only [Nat.card_eq_fintype_card] using! hdiv b hfix)).elim
     _=_ := by simp
 
 end SymmetricSubgroupAsymptotics.FiniteActionOrbitMultipleFixedCongruence

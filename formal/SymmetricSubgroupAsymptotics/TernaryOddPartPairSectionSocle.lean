@@ -46,7 +46,7 @@ theorem binarySocle_normalGen_le_four_of_pairSection
   let sigma : Representation (ZMod 2) (Q ⧸ E) C.V := C.quotientRepresentation.ρ
   letI : Finite C.V := Module.finite_of_finite (ZMod 2)
   letI : IsSemisimpleModule (ZMod 2)[Q ⧸ E] sigma.asModule := by
-    simpa only [E, C, sigma] using
+    simpa only [E, C, sigma] using!
       selectedPrimeSoclePart_quotientRepresentation_isSemisimple 2 (G := Q) (fun _ ↦ True)
   let f : Multiplicative C.V →* Q := E.subtype.comp C.equiv.symm.toMonoidHom
   have hf : Function.Injective f := E.subtype_injective.comp C.equiv.symm.injective
@@ -70,10 +70,10 @@ theorem binarySocle_normalGen_le_four_of_pairSection
     semisimple_representationGeneratedBy_of_schurCapacity_le sigma 4 hcapacity
   have hnormal : MarkedC4.normalGen E ≤ 4 :=
     normalGen_le_of_elementaryQuotientRepresentation_generated E C 4 hgen
-  simpa only [E, true_and] using hnormal
+  simpa only [E, true_and] using! hnormal
 
 theorem socleNormalGeneratorBound_four_of_isSolvable_pairSection
-    {Q B : Type} [Group Q] [Finite Q] [IsSolvable Q] [Group B] [Finite B]
+    {Q B : Type} [Group Q] [Finite Q] [Group.IsSolvable Q] [Group B] [Finite B]
     (pi : Q →* B) {K : Rep (ZMod 2) B} [Finite K]
     (F : OriginalKernelModuleChart pi K)
     (hsection : PrimeSectionalRankBound 2 Q 12)

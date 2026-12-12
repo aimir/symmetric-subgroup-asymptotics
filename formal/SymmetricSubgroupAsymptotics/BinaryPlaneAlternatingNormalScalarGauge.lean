@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.BinaryPlaneRankOneOddGenerator
 /-! One shared chart for the actual NORMAL V4 complement and actual cubic
 kernel. This avoids independently choosing two incompatible gauge lifts. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneAlternatingNormalScalarGauge

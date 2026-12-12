@@ -1,5 +1,9 @@
-import Mathlib.Tactic.Group
-import SymmetricSubgroupAsymptotics.CFSGHeisenbergSymplecticQuotient
+module
+
+public import Mathlib.Tactic.Group
+public import SymmetricSubgroupAsymptotics.CFSGHeisenbergSymplecticQuotient
+
+@[expose] public section
 
 /-! Every nontrivial normal subgroup of the explicit Heisenberg group
 meets its actual centre. Thus an actual homomorphism faithful on the

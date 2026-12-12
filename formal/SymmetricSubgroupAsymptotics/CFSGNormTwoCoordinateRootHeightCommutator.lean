@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightFiltration
-import SymmetricSubgroupAsymptotics.CFSGIntegerPairingPositiveDescent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightFiltration
+public import SymmetricSubgroupAsymptotics.CFSGIntegerPairingPositiveDescent
+
+@[expose] public section
 
 /-! Actual root commutators increase the SUM of their integer heights
 inside the Geck matrix image-U. In particular a positive root acts

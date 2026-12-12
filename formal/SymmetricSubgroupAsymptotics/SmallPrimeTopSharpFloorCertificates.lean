@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.TinyPrimeTopSharpFloorNumerics
 At20 the integer logarithm ceiling5 is too coarse; the actual inequality
 20^2<=2^9 gives log_2(20)<=9/2 before taking square roots. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SmallPrimeTopSharpFloorCertificates
 open TraceySharpHalfDegreeNumerics

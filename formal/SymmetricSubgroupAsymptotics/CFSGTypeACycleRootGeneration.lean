@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryGeneration
-import Mathlib.GroupTheory.Perm.Cycle.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryGeneration
+public import Mathlib.GroupTheory.Perm.Cycle.Basic
+
+@[expose] public section
 
 /-! All scalar roots on one actual directed coordinate cycle generate
 SL. Paths are handled uniformly by powers of that original permutation,
 not by a finite-dimensional list of cases. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -25,7 +30,7 @@ theorem eq_top_of_cycle_roots (hn : 2≤Fintype.card n)
     exact Nat.not_dvd_of_pos_of_lt hk hkn hd
   have hmove : ∀ i : n,i≠σ i := by
     intro i
-    simpa only [pow_one] using hnear i 1 (by decide) (by omega)
+    simpa only [pow_one] using! hnear i 1 (by decide) (by omega)
   have hcomm : ∀ x y : SL (n:=n) (F:=F),x∈H→y∈H→⁅x,y⁆∈H := by
     intro x y hx hy
     rw [commutatorElement_def]
@@ -39,7 +44,7 @@ theorem eq_top_of_cycle_roots (hn : 2≤Fintype.card n)
       intro i hk hkn a
       by_cases hk0 : k=0
       · subst k
-        simpa only [zero_add,pow_one] using hEdge i (hmove i) a
+        simpa only [zero_add,pow_one] using! hEdge i (hmove i) a
       have hkpos : 0<k := Nat.pos_of_ne_zero hk0
       have hklt : k<Fintype.card n := by omega
       let j := (σ^k) i
@@ -50,7 +55,7 @@ theorem eq_top_of_cycle_roots (hn : 2≤Fintype.card n)
       have hc := hcomm (elementary hij a) (elementary hjk (1 : F))
         (ih i hkpos hklt a) (hEdge j hjk 1)
       rw [elementary_commutator hij hjk hik,mul_one] at hc
-      simpa only [he] using hc
+      simpa only [he] using! hc
   apply CFSGTypeAElementaryGeneration.eq_top_of_elementary H
   intro i j hij a
   obtain ⟨k,hkn,hk⟩ := hσ.exists_pow_eq (Finset.mem_univ i) (Finset.mem_univ j)
@@ -61,6 +66,6 @@ theorem eq_top_of_cycle_roots (hn : 2≤Fintype.card n)
     rw [hz,pow_zero,Equiv.Perm.one_apply] at hk
     exact hij hk
   have hp := hPath k i hkpos hkn a
-  simpa only [hk] using hp
+  simpa only [hk] using! hp
 
 end SymmetricSubgroupAsymptotics.CFSGTypeACycleRootGeneration

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.PrimeRelativeHeadChain
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeRelativeHeadChain
+
+@[expose] public section
 
 /-! A surjective map on an original ambient subgroup identifies its
 literal ambient normal section with the actual target, via its exact
@@ -21,7 +25,8 @@ theorem normalSectionMap_kernel_eq : (normalChainMap B N).ker=π.ker := by
     rw [hB] at hb
     obtain ⟨m,hm,he⟩ := hb
     have hmn : m=n := Subtype.ext he
-    simpa only [hmn] using hm
+    rw [hmn] at hm
+    exact hm
   · intro h
     have hb : (n:A)∈B := by rw [hB]; exact ⟨n,h,rfl⟩
     exact Subtype.ext ((QuotientGroup.eq_one_iff (N:=B) (n:A)).mpr hb)

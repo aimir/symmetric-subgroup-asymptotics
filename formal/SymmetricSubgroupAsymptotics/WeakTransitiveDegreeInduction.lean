@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.ActualWreathChiefUnitMinimumRate
 /-! A constant-parameter ordinary degree induction and its genuine top
 transport. No exact Tracey ceiling or global permutation input is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.WeakTransitiveDegreeInduction
@@ -55,7 +56,7 @@ theorem primitive_step (A : ℕ) (K : ℝ) (hK : 1 ≤ K)
       _ ≤ K * n := hscaled
       _ ≤ (4 * K) * n := mul_le_mul_of_nonneg_right (by linarith only [hK]) (Nat.cast_nonneg n)
   have hh := (le_div_iff₀ hs).mpr hnorm
-  simpa only [rate,mul_div_assoc] using hh
+  simpa only [rate,mul_div_assoc] using! hh
 
 theorem block_step (F K C : ℝ) (hF : 0 ≤ F) (hK : 1 ≤ K) (hC : 4 * K ≤ C)
     (r t : ℕ) (hr : 2 ≤ r) (ht : 2 ≤ t)
@@ -79,7 +80,7 @@ theorem block_step (F K C : ℝ) (hF : 0 ≤ F) (hK : 1 ≤ K) (hC : 4 * K ≤ C
   have hrate : ActualWreathChiefUnitMinimumRate.rate t ≤ rate t := min_le_right _ _
   have hg : g ≤ (F + C) * (t : ℝ) / v := by
     have hh := hsource.trans (add_le_add (mul_le_mul_of_nonneg_left hrate hF) htop)
-    simpa only [rate,←add_mul,mul_div_assoc,T,v] using hh
+    simpa only [rate,←add_mul,mul_div_assoc,T,v] using! hh
   have hwu : w / v ≤ u := by
     apply (div_le_iff₀ hv).mpr
     exact ImprimitiveTopLogarithmicScaling.sqrt_log_add_le_mul_sqrt_log L hL.le t ht
@@ -104,6 +105,6 @@ theorem block_step (F K C : ℝ) (hF : 0 ≤ F) (hK : 1 ≤ K) (hC : 4 * K ≤ C
     rw [Nat.cast_mul,Real.logb_mul (by linarith only [hrR] : (r : ℝ) ≠ 0)
       (by linarith only [htR] : (t : ℝ) ≠ 0)]
   have hh := (le_div_iff₀ hw).mpr hfinal
-  simpa only [rate,hlog,mul_div_assoc,w] using hh
+  simpa only [rate,hlog,mul_div_assoc,w] using! hh
 
 end SymmetricSubgroupAsymptotics.WeakTransitiveDegreeInduction

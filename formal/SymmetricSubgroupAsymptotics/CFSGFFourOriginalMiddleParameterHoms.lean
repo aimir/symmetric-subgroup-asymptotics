@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleWords
+
+@[expose] public section
 
 /-! Additive parameter homomorphisms for the same original F4 roots and
 the two literal middle Weyl conjugates. These require no simplicity of
 the ordinary F4 projective group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

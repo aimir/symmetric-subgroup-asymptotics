@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPullbackTransport
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRegularUpper
-import SymmetricSubgroupAsymptotics.CFSGRegularUpperNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPullbackTransport
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRegularUpper
+public import SymmetricSubgroupAsymptotics.CFSGRegularUpperNormalizer
+
+@[expose] public section
 
 /-! An ORIGINAL upper-normalizer lift is triangular in every rank and
 every characteristic. All hypotheses of the generic intrinsic-flag

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCharTwo
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationImageNoncentral
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBProjectiveRealization
-import SymmetricSubgroupAsymptotics.CFSGSimpleGenerationReduction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCharTwo
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationImageNoncentral
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBProjectiveRealization
+public import SymmetricSubgroupAsymptotics.CFSGSimpleGenerationReduction
+
+@[expose] public section
 
 /-! Characteristic-two original type-B generation. Descent is through
 the ACTUAL original-image action range and that range's centre. No
 scalar-centralizer or faithful odd-dimensional natural action is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCharTwoModels

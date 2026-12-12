@@ -5,6 +5,9 @@ the acting group changes through a specified homomorphism. The zero target
 is separated explicitly; no semisimplicity or characteristic assumption is
 used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

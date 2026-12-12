@@ -1,4 +1,9 @@
-import SymmetricSubgroupAsymptotics.SaddleKernel
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+public import SymmetricSubgroupAsymptotics.SaddleKernel
+
+@[expose] public section
 
 /-!
 # Quantified outer-arc and Gaussian-tail bounds

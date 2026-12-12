@@ -1,5 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalBasisMatrixPilot
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalFourteenFamily
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalBasisMatrixPilot
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalFourteenFamily
+public import Mathlib.Algebra.Lie.OfAssociative
+
+@[expose] public section
 
 /-! Sparse integral matrix images for the original divided-power G2
 basis family. Coefficients two and three are evaluated integrally first;
@@ -7,6 +12,7 @@ rational cancellation is used only to identify rational vector images. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoOriginalBasisMatrices
 open CFSGGTwoOriginalBasisMatrixPilot CFSGGTwoOriginalPositiveSerreStrings
 open CFSGGTwoSerreMatrices CFSG.Models.Chevalley

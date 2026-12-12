@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGWeylWordBruhatCover
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGWeylWordBruhatCover
+
+@[expose] public section
 
 /-! A group-generic word-cell closure constructor requiring only that the
 actual simple Weyl squares lie in B. No order-four presentation, abstract
 Coxeter group, or supplied Bruhat decomposition is needed. The concrete
 local left-simple multiplication step remains an explicit obligation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGWeylWordBruhatSquareCover
 open CFSGWeylWordBruhatCover
@@ -29,6 +34,6 @@ theorem closure_le_wordCells (B : Subgroup G) (simple : I → G)
       rw [hinv]
       have hh := wordCells_left_borel B simple (B.inv_mem (hsquare i))
         (wordCells_left_simple B simple hstep i ih)
-      simpa only [mul_assoc] using hh
+      simpa only [mul_assoc] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGWeylWordBruhatSquareCover

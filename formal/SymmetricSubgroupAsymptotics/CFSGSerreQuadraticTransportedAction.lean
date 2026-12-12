@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRoots
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSourceCoefficients
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSourceImageRange
-import SymmetricSubgroupAsymptotics.CFSGSubmoduleActionKernelTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRoots
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSourceCoefficients
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSourceImageRange
+public import SymmetricSubgroupAsymptotics.CFSGSubmoduleActionKernelTransport
+
+@[expose] public section
 
 /-! Transporting only the literal source Cartan matrix leaves the root
 units unchanged. The raw elementary group therefore acts on the SAME
@@ -25,14 +29,14 @@ variable (K : Type) [Field K]
       fieldSecond (transportSource h D) K neg i*baseChange (transportSource h D) K x*
         fieldSecond (transportSource h D) K neg i=0)
 
-private theorem root_val (neg : Bool) (i : Fin n) (t : K) :
+theorem root_val (neg : Bool) (i : Fin n) (t : K) :
     (canonicalRoot D K neg i t : Matrix I I K)=
       1+t • fieldRoot (transportSource h D) K neg i+
         t^2 • fieldSecond (transportSource h D) K neg i := by
   rw [←transported_root_eq h D K neg i t]
   exact canonicalRoot_val (transportSource h D) K neg i t
 
-private theorem root_inv_val (neg : Bool) (i : Fin n) (t : K) :
+theorem root_inv_val (neg : Bool) (i : Fin n) (t : K) :
     (↑((canonicalRoot D K neg i t)⁻¹) : Matrix I I K)=
       1-t • fieldRoot (transportSource h D) K neg i+
         t^2 • fieldSecond (transportSource h D) K neg i := by

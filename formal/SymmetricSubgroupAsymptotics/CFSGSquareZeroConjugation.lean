@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegralSquareZeroOperators
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.NoncommRing
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegralSquareZeroOperators
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.NoncommRing
+
+@[expose] public section
 
 /-! Integral square-zero adjoint exponentials are actual conjugations
 by transvections in every characteristic. -/

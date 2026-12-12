@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.SchurPGroupCapacity
+module
+
+public import SymmetricSubgroupAsymptotics.SchurPGroupCapacity
+
+@[expose] public section
 
 /-! A normal defining-characteristic p-subgroup is invisible in an actual
 irreducible finite representation. Faithfulness therefore makes it
@@ -7,6 +11,7 @@ normal subgroup's actual invariant subspace is preserved by the whole
 group by Mathlib's normal-invariants lemma. No classification or
 ordinary-generator assertion is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.IrreducibleLinearNormalPSubgroup
 
@@ -29,7 +34,7 @@ theorem normal_p_subgroup_le_kernel (N : Subgroup H) [N.Normal]
     intro hbot
     apply hv
     have hm : v ∈ (⊥ : Submodule (ZMod p) V) := hbot ▸ hvW
-    simpa only [Submodule.mem_bot] using hm)
+    simpa only [Submodule.mem_bot] using! hm)
   intro n hn
   change rho n = 1
   apply LinearMap.ext

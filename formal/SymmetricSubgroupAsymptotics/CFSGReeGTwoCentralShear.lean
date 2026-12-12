@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoMiddleShearRigidity
-import SymmetricSubgroupAsymptotics.CFSGCentralCocyclePGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoMiddleShearRigidity
+public import SymmetricSubgroupAsymptotics.CFSGCentralCocyclePGroup
+
+@[expose] public section
 
 /-! An actual U3 automorphism fixing a and c has a central difference.
 The checked centralDifferenceHom makes that difference a genuine hom;
 its additive first-coordinate factor is the actual d-shear. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoCentralShear
@@ -23,9 +28,9 @@ theorem central_difference_eq (m : ℕ) (f : MulAut (fixedPositiveGroup m))
   have hcoords : productCoordinates m (coordinates m u) ![0,0,d]=coordinates m (f u) := by
     funext i
     fin_cases i
-    · simpa only [productCoordinates,Matrix.cons_val_zero,add_zero] using (hfirst u).symm
+    · simpa only [productCoordinates,Matrix.cons_val_zero,add_zero] using! (hfirst u).symm
     · simpa only [productCoordinates,Matrix.cons_val_one,Matrix.cons_val_zero,
-        add_zero,zero_mul,sub_zero] using (hmiddle u).symm
+        add_zero,zero_mul,sub_zero] using! (hmiddle u).symm
     · change coordinates m u 2+d-0*coordinates m u 1-0^2*alphaEquiv m (coordinates m u 0)=
         coordinates m (f u) 2
       dsimp only [d]
@@ -51,7 +56,7 @@ theorem central_difference_mem (m : ℕ) (f : MulAut (fixedPositiveGroup m))
   rw [central_difference_eq m f hfirst hmiddle u,←centralHom_range]
   exact ⟨_,rfl⟩
 
-private def differenceToCenter (m : ℕ) (f : MulAut (fixedPositiveGroup m))
+def differenceToCenter (m : ℕ) (f : MulAut (fixedPositiveGroup m))
     (hfirst : ∀u : fixedPositiveGroup m,coordinates m (f u) 0=coordinates m u 0)
     (hmiddle : ∀u : fixedPositiveGroup m,coordinates m (f u) 1=coordinates m u 1) :
     fixedPositiveGroup m →* Subgroup.center (fixedPositiveGroup m) :=

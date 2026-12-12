@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGMonomialUnitCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMonomialUnitCoordinates
+
+@[expose] public section
 
 /-! Strict grading support transported by an actual monomial unit.
 The coefficient is retained and only its support is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGMonomialWeightedSupport

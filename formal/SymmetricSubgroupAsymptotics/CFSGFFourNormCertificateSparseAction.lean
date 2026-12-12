@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourNormCertificateSparseRootOperators
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourNormCertificateSparseRootOperators
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+
+@[expose] public section
 
 /-! Sparse evaluation of one actual signed root matrix. The sum visits
 only its displayed coefficient positions; no word matrix is built. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGFFourNormCertificateSparseAction
 open CFSGFFourNormCertificateRootOperators CFSGFFourNormCertificateSparseRootOperators

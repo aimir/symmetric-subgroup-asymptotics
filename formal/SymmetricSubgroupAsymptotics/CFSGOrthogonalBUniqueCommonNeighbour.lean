@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGPolarCommonNeighbourUnique
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootPlaneAdjacency
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularPlaneAction
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPolarCommonNeighbourUnique
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootPlaneAdjacency
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularPlaneAction
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-! The disjoint rank-one cross-pairing case has at most one common
 Gamma01 neighbour on the SAME actual B singular two-planes. No finite
 count/classification input or rank-three exclusion is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneFamilyAction
@@ -64,6 +69,6 @@ theorem common_neighbours_card_le_one (s : ℕ) (P Q : SingularPlanes (K := K) s
   let f : {R : SingularPlanes (K := K) s //
     PlaneAdjacent s P.val R.val ∧ PlaneAdjacent s Q.val R.val} → Fin 1 := fun _ => 0
   have hf : Function.Injective f := fun _ _ _ => Subsingleton.elim _ _
-  simpa only [Nat.card_fin] using Nat.card_le_card_of_injective f hf
+  simpa only [Nat.card_fin] using! Nat.card_le_card_of_injective f hf
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneFamilyAction

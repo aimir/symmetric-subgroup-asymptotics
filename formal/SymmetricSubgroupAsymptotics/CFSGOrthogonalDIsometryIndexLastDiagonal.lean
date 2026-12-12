@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexLastSquares
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexComponentMatrices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexLastSquares
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexComponentMatrices
+
+@[expose] public section
 
 /-! Literal paired GL lifts fix the actual positive subspace, hence
 belong to the genuine even component. The remaining determinant
 parameter therefore defines a homomorphism into that SAME component. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

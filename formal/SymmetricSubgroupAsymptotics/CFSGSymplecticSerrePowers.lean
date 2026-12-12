@@ -1,11 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticPositiveSerreSupport
-import SymmetricSubgroupAsymptotics.CFSGSquareZeroAdjoint
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticPositiveSerreSupport
+public import SymmetricSubgroupAsymptotics.CFSGSquareZeroAdjoint
+
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+@[expose] public section
 
 /-! The two remaining Serre-power identities hold for the actual
 symplectic matrices in every rank. Only target-side square-zero and support
 identities are used; no injectivity of the source Serre quotient is used. -/
 set_option autoImplicit false
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
+attribute [local instance 100] LieRing.ofAssociativeRing
 variable (R : Type*) [CommRing R] (r : ℕ)
 
 theorem B_offdiag_cases (i j : Fin r) (hij : i ≠ j) :

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineOrdinaryGeneratorRank
-import SymmetricSubgroupAsymptotics.PrimitiveAffinePrimeDegreeSource
-import SymmetricSubgroupAsymptotics.MetacyclicNormalGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineOrdinaryGeneratorRank
+public import SymmetricSubgroupAsymptotics.PrimitiveAffinePrimeDegreeSource
+public import SymmetricSubgroupAsymptotics.MetacyclicNormalGenerators
+
+@[expose] public section
 
 /-! Every faithful primitive affine action of prime degree has at most
 two ordinary generators. The actual cyclic point stabilizer is used,
 so every prime degree at least five satisfies the literal half-degree
 bound without any permutation-generator input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffinePrimeOrdinaryGenerators
 
@@ -18,7 +23,7 @@ include P in
 theorem genRank_le_two (hprimitive : MulAction.IsPreprimitive G (Fin n)) (hn : n.Prime) :
     MarkedC4.genRank G≤2 := by
   letI : Nontrivial (Fin n) := Finite.one_lt_card_iff_nontrivial.mp
-    (by simpa only [Nat.card_fin] using hn.one_lt)
+    (by simpa only [Nat.card_fin] using! hn.one_lt)
   let x : Fin n := ⟨0,hn.pos⟩
   letI : IsCyclic (P.complement x) := P.complement_isCyclic_of_degree_prime x hn
   exact (P.genRank_le_complement_add_one hprimitive x).trans

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.OddZeroDefectCoverage
+module
+
+public import SymmetricSubgroupAsymptotics.OddZeroDefectCoverage
+
+@[expose] public section
 
 /-!
 # Complete intrinsic repeated-marker owner bounds
@@ -11,6 +15,7 @@ natural-marker coverage theorem.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

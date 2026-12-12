@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.OriginalBlockOrdinaryCompressionState
-import SymmetricSubgroupAsymptotics.ActualWreathChiefOrderDivisibility
-import SymmetricSubgroupAsymptotics.PrimitiveAffineOrdinaryGeneratorRank
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBlockOrdinaryCompressionState
+public import SymmetricSubgroupAsymptotics.ActualWreathChiefOrderDivisibility
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineOrdinaryGeneratorRank
+
+@[expose] public section
 
 /-! The first characteristic position for an ACTUAL primitive affine
 block component is its literal regular translation subgroup. The tail
@@ -8,6 +12,7 @@ is the actual quotient by translations, with a proved p^(d^2) order
 bound from its faithful linear complement. No composition-length input,
 permutation-generator input, or desired aggregate estimate is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalAffineBlockCharacteristicHead
 open ActualWreathCharacteristicChiefProfile ActualWreathChiefOrderDivisibility
@@ -42,7 +47,7 @@ def translationChart : ElementaryMinimalNormalChart (QuotientGroup.mk' P.V).ker 
 def headCharge (i : block.Points) : ElementaryCharge (Fintype.card block.Points) :=
   actualCharge (OriginalBlockOrdinaryCompressionState.initialState J block)
     (QuotientGroup.mk' P.V) (translationChart J block P) i (by
-      simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2)
+      simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2)
 
 theorem headCharge_prime (i : block.Points) : (headCharge J block P i).p = P.p := rfl
 
@@ -55,7 +60,7 @@ theorem fibre_card_eq_prime_pow_dimension :
   let C := P.elementaryChart block.component_preprimitive
   letI : Finite C.V := Finite.of_injective
     (fun v : C.V => C.equiv.symm (Multiplicative.ofAdd v)) C.equiv.symm.injective
-  simpa only [translationDimension, PrimitiveAffineProfile.ElementaryChart.d] using
+  simpa only [translationDimension, PrimitiveAffineProfile.ElementaryChart.d] using!
     P.degree_eq_prime_pow_finrank C.equiv (origin J block)
 
 omit [Fintype block.Points] in
@@ -67,7 +72,7 @@ theorem translation_kernel_minimal :
     refine ⟨inferInstance, hne, ?_⟩
     intro K hK hKne hKV
     exact (P.minimal block.component_preprimitive K hK hKV).resolve_left hKne
-  simpa only [QuotientGroup.ker_mk'] using hm
+  simpa only [QuotientGroup.ker_mk'] using! hm
 
 omit [Fintype block.Points] in
 theorem translation_quotient_card_le :
@@ -101,7 +106,7 @@ theorem exists_translation_head_and_tail (i : block.Points) :
       MarkedC4.genRank J ≤ (headCharge J block P i).capacity + c +
         MarkedC4.genRank block.Top := by
   have hI : 2 ≤ Fintype.card block.Points := by
-    simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   obtain ⟨c, hc, hprof⟩ := exists_divisible_profile (quotientState J block P) i hI
   have hhead : ActualWreathOrdinaryChiefRecurrence.ChiefCost i
       (OriginalBlockOrdinaryCompressionState.initialState J block)

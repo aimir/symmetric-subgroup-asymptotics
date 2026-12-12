@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2UnipotentPrefixPhysicalEstimate
-import SymmetricSubgroupAsymptotics.ForwardEstimateAlgebra
+module
+
+public import SymmetricSubgroupAsymptotics.Non2UnipotentPrefixPhysicalEstimate
+public import SymmetricSubgroupAsymptotics.ForwardEstimateAlgebra
+
+@[expose] public section
 
 /-!
 # Complete forward estimate for the physical E7 owner
@@ -10,6 +14,7 @@ ambient-degree interface used by the final ordinary-frontier assembly.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical

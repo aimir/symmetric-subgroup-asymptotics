@@ -28,6 +28,7 @@ genuine automorphism images by the original action's fixed-point theorem.
 The finite-index image count allows overlaps, so no ownership or disjointness
 hypothesis is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -118,7 +119,7 @@ theorem map_second_mem_acceptedAt
 theorem fixedAutomorphisms_card_le_fortyFour :
     Nat.card (fixedAutomorphisms firstElement) ≤ 44 := by
   have hg : Subgroup.closure ({secondElement,firstElement} : Set CFSG.Models.Mathieu22) = ⊤ := by
-    simpa only [Set.pair_comm] using CFSGMathieuTwentyTwoSylowOuterNormalization.closure_pair_eq_top
+    simpa only [Set.pair_comm] using! CFSGMathieuTwentyTwoSylowOuterNormalization.closure_pair_eq_top
   have h := FiniteIndexedAutomorphismImageCapacity.fixedAutomorphisms_card_le_sum
     secondElement firstElement hg acceptedAt (by
       intro f

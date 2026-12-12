@@ -8,6 +8,7 @@ coefficient words. A word of length d records a monic polynomial of degree
 d+1 with constant coefficient one. Enumeration is over coefficient words,
 never over matrices or group elements. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.BinaryWeightedMultisetCodes
 
 def words (n : ℕ) : Finset (List Bool) :=
@@ -45,7 +46,7 @@ theorem mem_codes_weight (m : Multiset (List Bool)) : m ∈ codes (weight m) := 
     apply Finset.mem_biUnion.mpr
     refine ⟨l, (mem_words_iff l l.length).mpr rfl, ?_⟩
     apply Finset.mem_image.mpr
-    exact ⟨m, by simpa only [Nat.add_sub_cancel_left] using ih, rfl⟩
+    exact ⟨m, by simpa only [Nat.add_sub_cancel_left] using! ih, rfl⟩
 
 theorem card_codes_four : (codes 4).card = 18 := by decide +kernel
 

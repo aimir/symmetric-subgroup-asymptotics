@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineFourNativeLinearKernel
-import SymmetricSubgroupAsymptotics.WreathCompressionImageCoordinates
-import SymmetricSubgroupAsymptotics.FourPointBlockZeroOddOrdinaryInduction
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineFourNativeLinearKernel
+public import SymmetricSubgroupAsymptotics.WreathCompressionImageCoordinates
+public import SymmetricSubgroupAsymptotics.FourPointBlockZeroOddOrdinaryInduction
+
+@[expose] public section
 
 /-! The zero actual odd kernel costs no independent linear base positions
 for a primitive four-point component. Its literal native local linear image
@@ -8,6 +12,7 @@ is the SAME profile complement, which has no normal binary subgroup. Full
 component normality then makes the entire linear block kernel vanish.
 No published generator theorem or quantitative tuple choice is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite

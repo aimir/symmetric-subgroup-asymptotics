@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalFieldAgreement
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalParameterFaithful
-import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorusParameters
-import SymmetricSubgroupAsymptotics.CFSGTwoFieldSemilinearCosetIndex
-import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyStabilizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalFieldAgreement
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalParameterFaithful
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorusParameters
+public import SymmetricSubgroupAsymptotics.CFSGTwoFieldSemilinearCosetIndex
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyStabilizer
+
+@[expose] public section
 
 /-! The actual opposed-Sylow stabilizer has faithful compatible
 semilinear simple-parameter data. Both the field formula and faithfulness
 are proved on the original group; no automorphism is lifted to J. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckStabilizerParameters

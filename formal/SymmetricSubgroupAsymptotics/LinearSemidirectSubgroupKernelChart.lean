@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.LinearSemidirectUniformNormalGenerators
-import SymmetricSubgroupAsymptotics.RepresentationDualSubquotientGenerators
-import Mathlib.Algebra.Module.ZMod
+module
+
+public import SymmetricSubgroupAsymptotics.LinearSemidirectUniformNormalGenerators
+public import SymmetricSubgroupAsymptotics.RepresentationDualSubquotientGenerators
+public import Mathlib.Algebra.Module.ZMod
+
+@[expose] public section
 
 /-! The elementary kernel chart of an arbitrary subgroup of a linear
 semidirect product. Its coordinate space is the retained translation
@@ -29,7 +33,7 @@ def translationAddSubgroup : AddSubgroup V where
   carrier := {v | (inl (Multiplicative.ofAdd v) : Model rho) ∈ K}
   zero_mem' := by
     change (inl (1 : Multiplicative V) : Model rho) ∈ K
-    simpa only [map_one] using K.one_mem
+    simpa only [map_one] using! K.one_mem
   add_mem' := by
     intro v w hv hw
     change (inl (Multiplicative.ofAdd v * Multiplicative.ofAdd w) : Model rho) ∈ K
@@ -118,7 +122,7 @@ def inclusion :
     rw [conjugate_translation] at hc
     exact hc
 
-theorem inclusion_injective : Function.Injective (inclusion rho K) :=
+theorem inclusion_injective : Function.Injective (inclusion rho K).toLinearMap.toFun :=
   fun _ _ h => Subtype.ext h
 
 def imageRepresentation : Representation (ZMod p) (Image rho K) V :=

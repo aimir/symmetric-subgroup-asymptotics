@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckAdjacentPair
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckAdjacentCartanSign
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOffDiagonalCollecting
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckAdjacentPair
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckAdjacentCartanSign
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOffDiagonalCollecting
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Reversing the adjacent simple labels reverses the root parameter in
 the actual Weyl-conjugated root word. The A2 pair-word and square-sign
 identities supply the equality integrally over every coefficient ring. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoGeckAdjacentWeylExchange

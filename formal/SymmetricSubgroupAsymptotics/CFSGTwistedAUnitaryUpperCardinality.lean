@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperProductCard
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperCardBases
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralRadical
-import Mathlib.Algebra.BigOperators.Intervals
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperProductCard
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperCardBases
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralRadical
+public import Mathlib.Algebra.BigOperators.Intervals
+
+@[expose] public section
 
 /-! The exact order q^(r(r+1)/2) of the literal defining-fixed upper
 subgroup. Each step counts the actual central kernel, vector quotient,
 and smaller upper factor on the same matrices. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -32,10 +37,10 @@ theorem naturalUnipotent_card_sum (q : CFSG.PrimePower) (r : ℕ) :
   induction r using Nat.strong_induction_on with
   | h r ih =>
     cases r with
-    | zero => simpa using naturalUnipotent_card_zero q
+    | zero => simpa using! naturalUnipotent_card_zero q
     | succ r =>
       cases r with
-      | zero => simpa [Finset.sum_range_succ] using naturalUnipotent_card_one q
+      | zero => simpa [Finset.sum_range_succ] using! naturalUnipotent_card_one q
       | succ s =>
         change Nat.card (naturalUnipotent (s + 2) q) = _
         rw [naturalUnipotent_card_step, fixedRadical_card, ih s (by omega), ← pow_add]

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7TwoFourDiagonalCS
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7TwoFourDiagonalCS
+
+@[expose] public section
 
 /-!
 # The class `Xg`
@@ -14,6 +18,7 @@ rotations by `a` fill `Δ_e`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 
@@ -107,7 +112,7 @@ theorem conjXg_injective (e : Fin 3) : Function.Injective (conjXg e) := by
   intro x y h
   have := congrArg Subtype.val h
   change mE e * (x : W4) * (mE e)⁻¹ = mE e * (y : W4) * (mE e)⁻¹ at this
-  exact Subtype.ext (by simpa using this)
+  exact Subtype.ext (by simpa using! this)
 
 instance : Finite Xg := inferInstance
 
@@ -219,6 +224,7 @@ theorem projG_normal_cover (N : Subgroup Xg) (hN : N.Normal) (hNb : N ≠ ⊥) :
       congr 1
       refine Prod.ext ?_ ?_ <;> simp [h2]
     · exact ⟨_, hw1k, _, hw2k, h1, h2, by rw [← hwW]; exact w.2, by
+        change w ∈ N at hwN
         convert hwN using 1
         exact Subtype.ext hwW.symm⟩
   obtain ⟨u1, hu1, u2, hu2, hu1n, hu2n, huX, huN⟩ := hboth

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7Sns2Menu
-import SymmetricSubgroupAsymptotics.BinaryMixtureAbsorption
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7Sns2Menu
+public import SymmetricSubgroupAsymptotics.BinaryMixtureAbsorption
+
+@[expose] public section
 
 /-!
 # The normalized SNS2 menu mass
@@ -17,6 +21,7 @@ assumption.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -53,7 +58,7 @@ private theorem eventually_const_le_two_rpow
   have hnpos : (0 : ℝ) < n := by
     exact_mod_cast (show 0 < n by omega)
   have hexp' : (2 : ℝ) ^ (-gamma * n) ≤ 1 / (n : ℝ) := by
-    simpa using hexp
+    simpa using! hexp
   have hCn : C ≤ (n : ℝ) :=
     (Nat.le_ceil C).trans
       (by exact_mod_cast (le_max_right 1 ⌈C⌉₊).trans hn)
@@ -172,7 +177,7 @@ theorem preE7Sns2_normalizedMenuMass
     have hceil : 8 / gamma ≤ (n : ℝ) :=
       (Nat.le_ceil (8 / gamma)).trans
         (by exact_mod_cast (le_max_right 1 ⌈8 / gamma⌉₊).trans hn)
-    simpa [mul_comm] using (div_le_iff₀ hgamma).mp hceil
+    simpa [mul_comm] using! (div_le_iff₀ hgamma).mp hceil
   have hlinear : 2 * (w : ℝ) ≤ gamma / 4 * w * n := by
     nlinarith
   have hlog0 : 0 ≤ Real.log ((n : ℝ) + 2) :=
@@ -196,7 +201,7 @@ theorem preE7Sns2_normalizedMenuMass
     have hsquare' :
         (c * Real.log ((n : ℝ) + 2)) ^ 2 ≤
           delta ^ 2 * (Real.sqrt (n : ℝ)) ^ 2 := by
-      simpa [mul_pow] using hsquare
+      simpa [mul_pow] using! hsquare
     rw [hdeltaSq, hsqrtSq] at hsquare'
     nlinarith
   have houter :

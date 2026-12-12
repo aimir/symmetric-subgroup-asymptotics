@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.OrbitProfileFromOrbits
+module
+
+public import SymmetricSubgroupAsymptotics.OrbitProfileFromOrbits
+
+@[expose] public section
 
 /-!
 # Full profiles and the images on the literal original orbits
@@ -9,6 +13,7 @@ an iff with no product-independence, action-separation, or counting input.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -38,7 +43,7 @@ theorem orbit_image_chart (hH : OrbitProfileFullOn U e H)
     rw [← hH.orbit_eq_block htrans i j x,hx,
       o.orbit_eq_orbit_out Quotient.out_eq']
   let c : Ω i ≃ o.orbit :=
-    (Equiv.ofInjective (fun y : Ω i => e ⟨i,j,y⟩) hinj).trans (Equiv.setCongr hb)
+    (Equiv.ofInjective (fun y : Ω i => e ⟨i,j,y⟩) hinj).trans (Set.equivOfEq hb)
   have hc (y : Ω i) : (c y : X) = e ⟨i,j,y⟩ := rfl
   have htransport (h : H) (u : U i)
       (hu : ∀ y : Ω i, (h : Equiv.Perm X) (e ⟨i,j,y⟩) =

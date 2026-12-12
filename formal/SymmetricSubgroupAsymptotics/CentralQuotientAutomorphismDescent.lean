@@ -1,12 +1,17 @@
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.GroupTheory.Subgroup.Center
-import Mathlib.Algebra.Group.Action.End
+module
+
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.GroupTheory.Subgroup.Center
+public import Mathlib.Algebra.Group.Action.End
+
+@[expose] public section
 
 /-! Automorphisms descend to an actual group-valued quotient whose kernel
 is the FULL intrinsic centre. The quotient target need not be abelian.
 This is descent of existing source automorphisms, not an assertion that
 arbitrary target automorphisms lift. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CentralQuotientAutomorphismDescent

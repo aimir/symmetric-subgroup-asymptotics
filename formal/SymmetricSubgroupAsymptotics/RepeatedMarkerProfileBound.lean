@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.RepeatedMarkerAllocationWeights
-import SymmetricSubgroupAsymptotics.TernarySubspaceEnvelope
-import Mathlib.Combinatorics.Enumerative.Composition
-import Mathlib.Analysis.SpecialFunctions.Log.Base
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerAllocationWeights
+public import SymmetricSubgroupAsymptotics.TernarySubspaceEnvelope
+public import Mathlib.Combinatorics.Enumerative.Composition
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+
+@[expose] public section
 
 /-!
 # Complete positive-profile bound for repeated markers
@@ -13,6 +17,7 @@ The ternary estimate retains the exact singleton factor.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 attribute [local instance] Fintype.ofFinite
@@ -73,7 +78,7 @@ theorem profile_term_le (a : PositiveProfile (Q := Q) g) :
     (fun q => a.property.1 q)
   rw [profile_excess g a] at hp
   apply le_trans _ hp
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · intro q _
     positivity
   · intro q _

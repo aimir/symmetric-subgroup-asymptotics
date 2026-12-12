@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySylowExtensions
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPenultimateWordOuterInvolution
-import SymmetricSubgroupAsymptotics.CFSGReeFFourReducedPositiveIntersection
-import SymmetricSubgroupAsymptotics.SubgroupActionIntersectionTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySylowExtensions
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPenultimateWordOuterInvolution
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourReducedPositiveIntersection
+public import SymmetricSubgroupAsymptotics.SubgroupActionIntersectionTransport
+
+@[expose] public section
 
 /-! Every non-opposite retained binary relative position has a nontrivial
 intersection INSIDE the SAME derived group. The checked cardinality table
 handles positions 0..13; position 14 retains the WHOLE actual outer involution.
 No individual E6 root is declared fixed, and no automorphism is extended. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryRelativeIntersection

@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.PrimeCharacterSubgroupCapacity
 /-! The full-image branch uses the order of the actual abelianization.
 No extension of F_p-valued characters from a subgroup is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TwelvePointRemainingStructural
 

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedCorrespondence
-import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryMatrices
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalReversal
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedCorrespondence
+public import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryMatrices
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalReversal
+
+@[expose] public section
 
 /-! Actual highest and opposite root units in the three-dimensional
 natural elementary group. Their source lifts use the original A2 group,

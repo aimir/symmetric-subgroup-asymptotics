@@ -5,6 +5,7 @@ import Mathlib.Tactic.Abel
 /-! The fixed-free branch of the dynamic four-by-four frame. All normal
 subgroups and characters remain in the original action group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer

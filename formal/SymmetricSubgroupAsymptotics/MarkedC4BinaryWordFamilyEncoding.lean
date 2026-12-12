@@ -6,6 +6,7 @@ physical word family and a b!-sized original-label alphabet. The word count
 retains every literal subgroup and every C4-character weight. Its subsequent
 Case-I/II enumeration remains a distinct theorem to prove. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.BinaryWordFamilyEncoding
@@ -35,7 +36,7 @@ mark r has never been reinterpreted as an orbit or subgroup multiplicity. -/
 theorem moment_le (C b r : ℕ) :
     (∑ G : Source C b,(Nat.card (G.1 →* Multiplicative (ZMod 4)) : ℝ)^r) ≤
       (b.factorial : ℝ)*wordCount C b r := by
-  simpa only [FiniteOrbitWordShapes.label_alphabet_card,wordCount] using
+  simpa only [FiniteOrbitWordShapes.label_alphabet_card,wordCount] using!
     (encoding C b).homMoment_sum_le r
 
 end SymmetricSubgroupAsymptotics.MarkedC4.BinaryWordFamilyEncoding

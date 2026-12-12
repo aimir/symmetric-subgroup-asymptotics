@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGRightInvariantImageCardinality
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.GroupTheory.GroupAction.ConjAct
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGRightInvariantImageCardinality
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Actual conjugate-subgroup image sizes charged to their pointwise
 centralizers. The conjugating subgroup need not normalize the target. -/

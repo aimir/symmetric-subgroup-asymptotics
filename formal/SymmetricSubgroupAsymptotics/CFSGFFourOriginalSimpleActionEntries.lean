@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalRootFamilyProfile
-import SymmetricSubgroupAsymptotics.CFSGIntegralRootActionEntries
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalRootFamilyProfile
+public import SymmetricSubgroupAsymptotics.CFSGIntegralRootActionEntries
+
+@[expose] public section
 
 /-! Actual base rows for the whole F4 source-family certificate.
 Cartan raises and simple opposite lowerings are the original Cartan/EF

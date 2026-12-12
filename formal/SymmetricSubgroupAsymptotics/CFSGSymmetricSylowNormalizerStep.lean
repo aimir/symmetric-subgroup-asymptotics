@@ -6,6 +6,9 @@ canonical matching centralizer maps onto the symmetric group on its
 two-cycles, with two-group kernel. Self-normalization in that smaller
 symmetric group forces self-normalization upstairs by Sylow maximality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -63,7 +66,7 @@ theorem normalizer_eq_self_of_cycle_action
     have hp := hqN.map C.subtype
     rw [← he, Subgroup.map_subgroupOf_eq_of_le hNC] at hp
     exact hp
-  exact P.is_maximal' hN Subgroup.le_normalizer
+  exact P.maximal_isPGroup.eq_of_ge hN Subgroup.le_normalizer
 
 theorem matching_cycle_degree_lt (hpos : 0 < Fintype.card X) :
     Fintype.card (matching P).cycleFactorsFinset < Fintype.card X := by

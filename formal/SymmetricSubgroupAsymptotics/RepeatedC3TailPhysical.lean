@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.RepeatedC3TailExtraction
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedC3TailExtraction
+
+@[expose] public section
 
 /-!
 # Simultaneous physical chart for all regular C3 orbits
@@ -10,6 +14,7 @@ points a preferred regular orbit nor replaces the tail action.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -63,7 +68,7 @@ def pointMap : ModelPoints (regularCount G) (tailDegree G) → X
   | ⟨.inl _, j, x⟩ => (regularChart G j x : X)
   | ⟨.inr _, _, x⟩ => (tailIndex G x).2.1
 
-private theorem pointMap_injective : Function.Injective (pointMap G) := by
+theorem pointMap_injective : Function.Injective (pointMap G) := by
   rintro ⟨i,j,x⟩ ⟨k,l,y⟩ h
   cases i with
   | inl ui =>
@@ -116,7 +121,7 @@ private theorem pointMap_injective : Function.Injective (pointMap G) := by
           subst l
           rfl
 
-private theorem pointMap_surjective : Function.Surjective (pointMap G) := by
+theorem pointMap_surjective : Function.Surjective (pointMap G) := by
   intro x
   let o : OrbitProfileFromOrbits.Orbit G := Quotient.mk'' x
   have hx : x ∈ o.orbit :=
@@ -132,7 +137,7 @@ private theorem pointMap_surjective : Function.Surjective (pointMap G) := by
     change ((regularChart G j) a : X) = x
     have ha := congrArg Subtype.val
       ((regularChart G j).apply_symm_apply z)
-    simpa only [a] using ha
+    simpa only [a] using! ha
   · let r : TailOrbit G := ⟨o,hregular⟩
     let z : TailPoint G := ⟨r,⟨x,hx⟩⟩
     let a : Fin (tailDegree G) := (tailIndex G).symm z
@@ -141,7 +146,7 @@ private theorem pointMap_surjective : Function.Surjective (pointMap G) := by
     change ((tailIndex G) a).2.1 = x
     have ha := congrArg (fun q : TailPoint G => q.2.1)
       ((tailIndex G).apply_symm_apply z)
-    simpa only [a, z] using ha
+    simpa only [a, z] using! ha
 
 /-- The complete physical chart with every regular triple retained and the
 literal complementary action merged into one block. -/
@@ -335,7 +340,7 @@ theorem tailCoordinate_range :
       intro x
       simp [tailCoordinate]
     rw [he]
-    simpa only [Equiv.symm_symm] using hh
+    simpa only [Equiv.symm_symm] using! hh
 
 /-- Projecting the simultaneous physical subgroup to the retained tail is
 the literal tail image, with only the finite index chart changed. -/
@@ -383,7 +388,7 @@ theorem modelSubgroup_tailRankCapped
         2 * tailDegree G / 9
   rw [hcongr]
   exact (Nat.le_div_iff_mul_le (by norm_num : 0 < 9)).2 (by
-    simpa only [tailDegree, ternaryCharacterRank, Nat.mul_comm] using hrank)
+    simpa only [tailDegree, ternaryCharacterRank, Nat.mul_comm] using! hrank)
 
 /-- A literal `3/20` capacity on every normal pair in every retained tail
 orbit gives the sharp simultaneous tail cap.  This is the form used after
@@ -413,7 +418,7 @@ theorem modelSubgroup_tailRankCapped_threeTwentieths
         3 * tailDegree G / 20
   rw [hcongr]
   exact (Nat.le_div_iff_mul_le (by norm_num : 0 < 20)).2 (by
-    simpa only [tailDegree, ternaryCharacterRank, Nat.mul_comm] using hrank)
+    simpa only [tailDegree, ternaryCharacterRank, Nat.mul_comm] using! hrank)
 
 /-- The physical point degree splits exactly into all retained regular
 triples and the literal complementary tail. -/

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckIntegralCoefficients
-import SymmetricSubgroupAsymptotics.CFSGSerreCubicMatrixOperators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckIntegralCoefficients
+public import SymmetricSubgroupAsymptotics.CFSGSerreCubicMatrixOperators
+
+@[expose] public section
 
 /-! The ORIGINAL G2 rational map and the literal integral cubic
 coefficients form genuine cubic realization data. This gives a map of
 the least original integral lattice and every tensor base change;
 faithfulness and a projective group comparison are separate obligations. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -72,18 +77,18 @@ def realizationData : CFSGSerreCubicMatrix.Data CartanMatrix.G₂ CFSGGTwoD4Geck
   generator_cast := by
     intro g
     cases g with
-    | H i=>simpa only [integerGenerator,rationalRepresentation_H] using map_integerH i
-    | E i=>simpa only [integerGenerator,rationalRepresentation_E,Bool.false_eq_true,if_false] using map_integerRoot false i
-    | F i=>simpa only [integerGenerator,rationalRepresentation_F,if_true] using map_integerRoot true i
+    | H i=>simpa only [integerGenerator,rationalRepresentation_H] using! map_integerH i
+    | E i=>simpa only [integerGenerator,rationalRepresentation_E,Bool.false_eq_true,if_false] using! map_integerRoot false i
+    | F i=>simpa only [integerGenerator,rationalRepresentation_F,if_true] using! map_integerRoot true i
   root_square neg i := by
-    simpa only [integerGenerator_root] using (integer_cubic neg i).1
+    simpa only [integerGenerator_root] using! (integer_cubic neg i).1
   root_mul_second neg i := by
-    simpa only [integerGenerator_root] using (integer_cubic neg i).2.1
+    simpa only [integerGenerator_root] using! (integer_cubic neg i).2.1
   second_mul_root neg i := by
-    simpa only [integerGenerator_root] using (integer_cubic neg i).2.2.1
+    simpa only [integerGenerator_root] using! (integer_cubic neg i).2.2.1
   root_mul_third neg i := by
-    simpa only [integerGenerator_root] using (integer_cubic neg i).2.2.2.1
+    simpa only [integerGenerator_root] using! (integer_cubic neg i).2.2.2.1
   third_mul_root neg i := by
-    simpa only [integerGenerator_root] using (integer_cubic neg i).2.2.2.2
+    simpa only [integerGenerator_root] using! (integer_cubic neg i).2.2.2.2
 
 end SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckIntegralRealization

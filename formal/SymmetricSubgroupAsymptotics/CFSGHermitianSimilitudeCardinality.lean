@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianSimilitudeGroup
-import Mathlib.Algebra.Group.Subgroup.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianSimilitudeGroup
+public import Mathlib.Algebra.Group.Subgroup.Finite
+
+@[expose] public section
 
 /-! The actual multiplier fibre and its uniform finite cardinal bound.
 No similitude splitting or norm surjectivity is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianSimilitudeGroup
@@ -24,13 +29,13 @@ theorem multiplier_eq_one_iff (sigma : K ≃+* K) (H : (Matrix I I K)ˣ)
     apply multiplier_unique sigma H i₀ e.val
     · exact multiplier_spec sigma H e
     · intro v w
-      simpa only [Units.val_one, one_mul] using he v w
+      simpa only [Units.val_one, one_mul] using! he v w
 
 def kernelEquivIsometries (sigma : K ≃+* K) (H : (Matrix I I K)ˣ) (i₀ : I) :
     (multiplierHom sigma H i₀).ker ≃* isometries sigma H where
   toFun e := ⟨e.val.val, (multiplier_eq_one_iff sigma H i₀ e.val).mp e.property⟩
   invFun e := ⟨⟨e.val, 1, one_ne_zero, fun v w => by
-      simpa only [one_mul] using e.property v w⟩,
+      simpa only [one_mul] using! e.property v w⟩,
     (multiplier_eq_one_iff sigma H i₀ _).mpr e.property⟩
   left_inv e := by apply Subtype.ext; apply Subtype.ext; rfl
   right_inv e := by apply Subtype.ext; rfl

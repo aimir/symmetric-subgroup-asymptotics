@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMiddleParabolic
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalOrderLower
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMiddleParabolic
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalOrderLower
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+
+@[expose] public section
 
 /-! The strict least-index square on the pinned original Ree model.
 The original proper parabolic keeps the full quotient kernel, and the
 opposed Sylow lower bound belongs to that same model. Tits is separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalIndexSquare
 open PrimitiveSocleRawStructure CFSGReeFFourOriginalMiddleParabolic

@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.CentralPrimeFactorQuotientSocles
-import SymmetricSubgroupAsymptotics.CyclicImageNormalAxisGenerators
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoCentralProductModels
-import SymmetricSubgroupAsymptotics.NaturalFourNormalChains
-import SymmetricSubgroupAsymptotics.DihedralNormalGenerators
-import SymmetricSubgroupAsymptotics.DirectProductNormalGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.CentralPrimeFactorQuotientSocles
+public import SymmetricSubgroupAsymptotics.CyclicImageNormalAxisGenerators
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoCentralProductModels
+public import SymmetricSubgroupAsymptotics.NaturalFourNormalChains
+public import SymmetricSubgroupAsymptotics.DihedralNormalGenerators
+public import SymmetricSubgroupAsymptotics.DirectProductNormalGenerators
+
+@[expose] public section
 
 /-! The exact central ternary products needed by full four-block modules.
 S3 × C3 has cyclic image C2 × C3 and a noncentral rotation core. S4 × C3
@@ -11,6 +15,7 @@ then uses its actual Klein kernel and actual pairing map. Thus its bound is
 one, although the two factors have separate one-generator bounds. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

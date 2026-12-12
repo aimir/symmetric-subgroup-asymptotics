@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CoefficientIntegral
-import SymmetricSubgroupAsymptotics.SaddleAssembly
+module
+
+public import SymmetricSubgroupAsymptotics.CoefficientIntegral
+public import SymmetricSubgroupAsymptotics.SaddleAssembly
+
+@[expose] public section
 
 /-!
 # Quantitative shifted coefficient ratio at the same saddle

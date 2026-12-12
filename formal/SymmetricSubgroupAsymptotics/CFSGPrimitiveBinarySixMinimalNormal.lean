@@ -8,6 +8,8 @@ minimal normal subgroup is simple. Its ambient centralizer is soluble,
 and hence trivial in the absence of abelian normal subgroups. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra IsMulCommutative
 
@@ -43,10 +45,10 @@ theorem minimal_normal_isSimple
     rw [Module.finrank_pi_fintype] at hh
     have hdim : n * Module.finrank (ZMod 2) U.toSubmodule = Module.finrank (ZMod 2) V := by
       simpa only [Finset.sum_const, Finset.card_univ, Fintype.card_fin,
-        nsmul_eq_mul, Nat.cast_id] using hh
+        nsmul_eq_mul, Nat.cast_id] using! hh
     exact hdim.trans hd
   have hdiv : Module.finrank (ZMod 2) U.toSubmodule ∣ 6 :=
-    ⟨n, by simpa only [mul_comm] using hprod.symm⟩
+    ⟨n, by simpa only [mul_comm] using! hprod.symm⟩
   obtain ⟨C⟩ := PrimitiveSocleONanScottHelpers.chart_of_minimalNormal_nonempty E hE hnc
   let tauP : Representation (ZMod 2) (Fin C.factorCount → C.Simple) U.toSubmodule :=
     tau.comp C.equiv.symm.toMonoidHom
@@ -80,13 +82,13 @@ theorem normal_centralizer_eq_bot
     exact Subtype.ext (hf hab)
   have hss := CliffordRawRestriction.proved.semisimple rho hrho E
   have hdiv : Module.finrank (ZMod 2) V ∣ 6 := by rw [hd]
-  letI : IsSolvable (CFSGIrreducibleLinearCentralizer.linearCentralizer rhoE) :=
+  letI : Group.IsSolvable (CFSGIrreducibleLinearCentralizer.linearCentralizer rhoE) :=
     CFSGIsotypicSimpleCentralizerSix.isotypic_simple_centralizer_soluble
       rhoE hfE hnc hdiv hss hiso
   let D := Subgroup.centralizer (E : Set G)
   have hc (d : D) (a : E) : (d : G) * a = a * d :=
     ((Subgroup.mem_centralizer_iff.mp d.property) a a.property).symm
-  letI : IsSolvable D := solvable_of_solvable_injective
+  letI : Group.IsSolvable D := solvable_of_solvable_injective
     (f := commutingSubgroupHom rho E D hc)
     (commutingSubgroupHom_injective rho hf E D hc)
   exact CFSGNoAbelianNormalRadical.soluble_normal_eq_bot hNo D

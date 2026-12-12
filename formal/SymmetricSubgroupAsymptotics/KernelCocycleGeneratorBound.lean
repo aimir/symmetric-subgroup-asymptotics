@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CocycleLifts
+module
+
+public import SymmetricSubgroupAsymptotics.CocycleLifts
+
+@[expose] public section
 
 /-!
 # Kernel cocycles are determined by a generating tuple
@@ -9,6 +13,7 @@ the literal kernel which agree on generators agree on the whole source.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -27,7 +32,7 @@ private theorem kernelCocycle_value_one (pi : Q →* B) (f₀ : J →* Q)
   have h := z.2 1 1
   simp only [map_one, mul_one, inv_one] at h
   exact mul_left_cancel (show (z.1 1 : Q) * (z.1 1 : Q) =
-      (z.1 1 : Q) * 1 by simpa using h.symm)
+      (z.1 1 : Q) * 1 by simpa using! h.symm)
 
 private theorem kernelCocycle_value_inv (pi : Q →* B) (f₀ : J →* Q)
     (z : KernelCocycle pi f₀) (x : J) :

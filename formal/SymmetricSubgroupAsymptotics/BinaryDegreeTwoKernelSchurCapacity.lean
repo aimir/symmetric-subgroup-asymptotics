@@ -69,7 +69,7 @@ theorem representationSchurCapacity_le_four_of_degreeTwo_kernel
     have hprod : 12 ≤ Module.finrank (ZMod 2) S *
         (4 * Module.finrank (Module.End (ZMod 2)[G] S) S) := by
       have h := Nat.mul_le_mul_left 4 hdegree
-      simpa only [schurSimpleProductDegree, Nat.mul_left_comm] using h
+      simpa only [schurSimpleProductDegree, Nat.mul_left_comm] using! h
     exact Nat.le_of_mul_le_mul_left ((hoccupied.trans hdim).trans hprod)
       (Module.finrank_pos (R := ZMod 2) (M := S))
 

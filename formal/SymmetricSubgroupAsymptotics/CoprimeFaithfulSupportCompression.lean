@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.MarkedC4CoprimeGridEquivariance
 supports whose total size is at most the original faithful degree. Every
 coordinate comes from an original orbit stabilizer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical BigOperators
 
@@ -42,7 +45,7 @@ theorem fixes_original (a : A) (b : B)
     rw [CoprimeGridEquivariance.grid_equivariant]
     exact Prod.ext (ha z.1 _) (hb z.1 _)
   have hz := (CoprimePhysicalGrid.orbitGrid hcop z.1.out).injective hgrid
-  simpa only [hzval] using congrArg Subtype.val hz
+  simpa only [hzval] using! congrArg Subtype.val hz
 
 variable [FaithfulSMul (A × B) X]
 

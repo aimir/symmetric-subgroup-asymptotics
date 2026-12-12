@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.C3ResidualClosure
-import SymmetricSubgroupAsymptotics.FusionWidthContinuation
-import SymmetricSubgroupAsymptotics.ForwardEstimateAlgebra
+module
+
+public import SymmetricSubgroupAsymptotics.C3ResidualClosure
+public import SymmetricSubgroupAsymptotics.FusionWidthContinuation
+public import SymmetricSubgroupAsymptotics.ForwardEstimateAlgebra
+
+@[expose] public section
 
 /-!
 # A complete forward estimate for the residual C3 row
@@ -11,6 +15,7 @@ the complete forward-estimate object used by final frontier assembly.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical

@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6HeisenbergPositiveLeviClosure
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryFixedRadicalRange
-import SymmetricSubgroupAsymptotics.CFSGFFourE6DiagramFixed
-import Mathlib.Algebra.Group.Subgroup.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6HeisenbergPositiveLeviClosure
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryFixedRadicalRange
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6DiagramFixed
+public import Mathlib.Algebra.Group.Subgroup.Finite
+
+@[expose] public section
 
 /-! The actual positive Levi parameters normalize the SAME full root
 chart and its actual diagram-fixed radical. Fixed-coordinate coverage
 pays the intersection equality; no parabolic recognition or splitting is
 an input. Finiteness is used only to upgrade one-sided conjugation closure. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalGroup
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryFixedMovingSpan
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalRadical
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalGroup
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryFixedMovingSpan
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalRadical
+
+@[expose] public section
 
 /-! The actual defining-fixed radical subgroup and its surjective vector
 quotient. This is an intersection with the literal two-step array group,

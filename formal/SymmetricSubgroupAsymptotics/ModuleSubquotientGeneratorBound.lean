@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.SchurIsotypicGenerators
 /-! Uniform submodule generation bounds all literal subquotient targets. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.ModuleGeneratedBy
@@ -30,7 +31,7 @@ theorem of_subquotient (n : ℕ)
   have hmap := congrArg (Submodule.map q) hv
   rw [Submodule.map_top, LinearMap.range_eq_top.mpr hq, Submodule.map_span] at hmap
   rw [← Set.range_comp] at hmap
-  simpa only [Function.comp_apply] using hmap
+  simpa only [Function.comp_apply] using! hmap
 
 end SymmetricSubgroupAsymptotics.ModuleGeneratedBy
 

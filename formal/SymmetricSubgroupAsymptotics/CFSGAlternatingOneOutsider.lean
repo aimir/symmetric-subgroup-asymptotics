@@ -8,6 +8,9 @@ base uses two explicit five-point involution identities; larger cycles use
 the uniform checked identities. Even total degree prevents a common fixed
 outsider, and actual supported alternating generation completes the proof. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

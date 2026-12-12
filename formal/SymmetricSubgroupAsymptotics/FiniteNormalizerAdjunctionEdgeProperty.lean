@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.FiniteNormalizerAdjunctionProperty
 transport. Invariance under the full ambient normalizer is not required. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 

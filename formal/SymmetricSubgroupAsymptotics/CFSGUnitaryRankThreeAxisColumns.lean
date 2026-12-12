@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.CentralExtensionLayerOrbitIndex
 charts in one literal radical-normalizer orbit. The scalar component is
 the actual conjugate-ratio image; no full SU2 shell assertion is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

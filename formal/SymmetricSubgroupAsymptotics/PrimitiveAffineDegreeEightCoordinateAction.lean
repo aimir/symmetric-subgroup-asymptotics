@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeEightLinearEmbedding
-import SymmetricSubgroupAsymptotics.ElementaryZModAutomorphismCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeEightLinearEmbedding
+public import SymmetricSubgroupAsymptotics.ElementaryZModAutomorphismCoordinates
+
+@[expose] public section
 
 /-! Actual degree-eight translation coordinates and the intertwined matrix
 action of the actual point stabilizer. This strengthens the faithful matrix
 embedding by keeping its action on the original regular subgroup. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Matrix
 
@@ -35,7 +40,7 @@ theorem translationCoordinates_degreeEight_nonempty
   letI : Module (ZMod 2) C.V := C.module
   letI : FiniteDimensional (ZMod 2) C.V := C.finiteDimensional
   have hfin : Module.finrank (ZMod 2) C.V = 3 := by
-    simpa only [ElementaryChart.d] using
+    simpa only [ElementaryChart.d] using!
       (Q.degreeEight_prime_dimension hprimitive x hdegree).2
   let basis : Module.Basis (Fin 3) (ZMod 2) C.V :=
     Module.finBasisOfFinrankEq (ZMod 2) C.V hfin

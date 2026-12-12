@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.ActualWreathChiefWeightedPrimeBudget
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathChiefWeightedPrimeBudget
+
+@[expose] public section
 
 /-! Constructed characteristic weights from ACTUAL prime-power divisors
 of the original top degree. The matching characteristic uses the proved
@@ -7,6 +11,7 @@ and real-logarithmic bounds are simultaneously retained. The floor one
 pays genuine nonabelian ordinary ranks on the SAME chief trace.
 No desired aggregate inequality is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ActualWreathChiefDivisorWeights
 open PermutationalWreathProduct ActualWreathCharacteristicChiefProfile
@@ -28,17 +33,17 @@ theorem capacity_le_divisorWeight {t : ℕ} (c : ElementaryCharge t)
     (c.capacity : ℝ) ≤ (c.dimension : ℝ)*divisorWeight t q e c.p := by
   have ha : (0 : ℝ) ≤ c.dimension := by positivity
   have hhalf : (c.capacity : ℝ) ≤ (c.dimension : ℝ)*((t : ℝ)/2) := by
-    simpa only [mul_div_assoc] using c.half
+    simpa only [mul_div_assoc] using! c.half
   have hlog : (c.capacity : ℝ) ≤
       (c.dimension : ℝ)*(2*(t : ℝ)/Real.sqrt (Real.logb 2 (t : ℝ))) := by
     convert c.logarithmic using 1 <;> ring
   have hbase : (c.capacity : ℝ) ≤ (c.dimension : ℝ)*divisorRate t q e c.p := by
     by_cases hp : c.p = q
-    · have hd' : c.p^e ∣ t := by simpa only [hp] using hd
+    · have hd' : c.p^e ∣ t := by simpa only [hp] using! hd
       have hh := c.primary e he hd'
-      simpa only [divisorRate,if_pos hp,hp,mul_assoc] using hh
+      simpa only [divisorRate,if_pos hp,hp,mul_assoc] using! hh
     · have hh := c.primeTo q e hq (Ne.symm hp) hd
-      simpa only [divisorRate,if_neg hp,mul_div_assoc] using hh
+      simpa only [divisorRate,if_neg hp,mul_div_assoc] using! hh
   have hmin : (c.capacity : ℝ) ≤ (c.dimension : ℝ)*
       min ((t : ℝ)/2)
         (min (2*(t : ℝ)/Real.sqrt (Real.logb 2 (t : ℝ))) (divisorRate t q e c.p)) := by

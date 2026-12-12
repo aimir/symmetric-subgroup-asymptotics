@@ -7,6 +7,9 @@ import Mathlib.Data.Nat.Prime.Pow
 /-! A prime-index original block quotient is cyclic. Every outside element
 therefore reaches the chosen original fibre by one of its integer powers. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimeCyclePointBlocks
 open PermutationCharacterRankSplit
@@ -22,7 +25,7 @@ def selected : SubMulAction D.subgroup X where
     rw [D.map_equivariant,hx]
     change (a : G) • ((1 : G) : G ⧸ D.subgroup) = ((1 : G) : G ⧸ D.subgroup)
     rw [MulAction.Quotient.smul_coe]
-    simpa only [smul_eq_mul,mul_one] using
+    simpa only [smul_eq_mul,mul_one] using!
       (QuotientGroup.eq.mpr (by simp) :
         ((a : G) : G ⧸ D.subgroup) = ((1 : G) : G ⧸ D.subgroup))
 

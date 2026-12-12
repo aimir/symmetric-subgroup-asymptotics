@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPositiveSupport
-import Mathlib.LinearAlgebra.Matrix.Reindex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPositiveSupport
+public import Mathlib.LinearAlgebra.Matrix.Reindex
+
+@[expose] public section
 
 /-! The actual interchange of positive and negative coordinate labels
 sends E_i to -F_i, including both terminal coefficients. This transfers

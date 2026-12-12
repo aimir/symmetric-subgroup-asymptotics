@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.Non2LiftBound
-import SymmetricSubgroupAsymptotics.PrimeAbelianization
-import Mathlib.RepresentationTheory.Intertwining
+module
+
+public import SymmetricSubgroupAsymptotics.Non2LiftBound
+public import SymmetricSubgroupAsymptotics.PrimeAbelianization
+public import Mathlib.RepresentationTheory.Intertwining
+
+@[expose] public section
 
 /-!
 # A regular-module bound on the same original kernel
@@ -15,6 +19,7 @@ The lift corollary retains the full module and H1 factors.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -26,9 +31,9 @@ variable {J B Q : Type} [Group J] [Group B] [Group Q]
 def regularKernelCharacter (β : J →* B) (M : Rep (ZMod p) B)
     (F : M.ρ.IntertwiningMap (Representation.leftRegular (ZMod p) B))
     (f : EquivariantKernelHom β M) : PrimeCharacters p β.ker where
-  toFun x := F (f.1 x) 1
-  map_zero' := by simp only [map_zero, Finsupp.zero_apply]
-  map_add' x y := by simp only [map_add, Finsupp.add_apply]
+  toFun x := (F (f.1 x)).coeff 1
+  map_zero' := by simp only [map_zero, MonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+  map_add' x y := by simp only [map_add, MonoidAlgebra.coeff_add, Finsupp.add_apply]
 
 /-- Equivariance recovers each coefficient from the identity coefficient
 on an actual conjugate in the same original kernel. -/
@@ -42,16 +47,15 @@ theorem regularKernelCharacter_injective (β : J →* B)
   apply AddMonoidHom.ext
   intro x
   apply hF
-  apply Finsupp.ext
-  intro b
+  ext b
   obtain ⟨j, hj⟩ := hβ b⁻¹
   have he := DFunLike.congr_fun h
     (Additive.ofMul (quotientKernelConjugate β j x.toMul))
-  change F (f.1 (Additive.ofMul (quotientKernelConjugate β j x.toMul))) 1 =
-    F (g.1 (Additive.ofMul (quotientKernelConjugate β j x.toMul))) 1 at he
+  change (F (f.1 (Additive.ofMul (quotientKernelConjugate β j x.toMul)))).coeff 1 =
+    (F (g.1 (Additive.ofMul (quotientKernelConjugate β j x.toMul)))).coeff 1 at he
   rw [f.2 j x.toMul, g.2 j x.toMul, F.isIntertwining, F.isIntertwining] at he
-  rw [Representation.ofMulAction_apply, Representation.ofMulAction_apply] at he
-  change F (f.1 x) ((β j)⁻¹ * 1) = F (g.1 x) ((β j)⁻¹ * 1) at he
+  rw [Representation.coeff_ofMulAction, Representation.coeff_ofMulAction] at he
+  change (F (f.1 x)).coeff ((β j)⁻¹ * 1) = (F (g.1 x)).coeff ((β j)⁻¹ * 1) at he
   rwa [hj, inv_inv, mul_one] at he
 
 /-- A regular embedding costs the scalar-character count of the actual

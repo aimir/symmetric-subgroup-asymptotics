@@ -28,13 +28,13 @@ theorem card_le_fortyEight
       intro v w hvw
       have hh := congrArg (rho g⁻¹) hvw
       have hh' : (rho g⁻¹*rho g) v=(rho g⁻¹*rho g) w := hh
-      simpa only [←map_mul,inv_mul_cancel,map_one,Module.End.one_apply] using hh'
+      simpa only [←map_mul,inv_mul_cancel,map_one,Module.End.one_apply] using! hh'
     have hcross : rho g (c g j • b i)=rho g (c g i • b j) := by
       rw [map_smul,map_smul,he,he,hij,smul_smul,smul_smul,mul_comm]
     have hsame := hcancel hcross
     have hz := congrArg (fun v : V => b.repr v i) hsame
     have hz' : c g j=0 := by
-      simpa [Module.Basis.repr_self_apply,Ne.symm hne] using hz
+      simpa [Module.Basis.repr_self_apply,Ne.symm hne] using! hz
     exact hc g j hz'
   let route (g : G) : Equiv.Perm (Fin 3) :=
     Equiv.ofBijective (p g) ⟨hinj g,Finite.surjective_of_injective (hinj g)⟩

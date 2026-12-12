@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRootFamily
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSectionParameterTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRootFamily
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSectionParameterTwist
+
+@[expose] public section
 
 /-! A positive diagram-fixed actual root line has a nonidentity element
 in the ORIGINAL model. The literal singleton section at parameter one
 is fixed; the actual root-line chart and fixed-U projective injectivity
 preserve its nontriviality in every characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

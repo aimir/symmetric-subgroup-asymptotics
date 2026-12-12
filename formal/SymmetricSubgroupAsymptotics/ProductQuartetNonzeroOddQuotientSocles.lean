@@ -11,6 +11,9 @@ import SymmetricSubgroupAsymptotics.ProductBlockFrameTransitiveTop
 The cyclic, regular-Klein, dihedral and alternating charts exhaust its
 possible orders. No row catalogue, normal census or socle callback occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ProductBlockFrame
 open BinaryPlanePermutationAffineEquiv BinaryPlaneWreathActualOddKernel
@@ -57,14 +60,14 @@ variable {X : Type} [Finite X] {T : Subgroup (Equiv.Perm X)}
         have he : g^n.val=b := congrArg Subtype.val hn
         rw [he]
         exact hb
-      have hB : IsPGroup 2 B := IsPGroup.of_card (n := 2) (by simpa using h4)
+      have hB : IsPGroup 2 B := IsPGroup.of_card (n := 2) (by simpa using! h4)
       exact C.cyclic_nonbinary_quotientSocle (MulEquiv.refl B) (Equiv.refl (Fin 4))
         (fun _ _ => rfl) g 0 hcycle hB N hQ
     · letI : IsKleinFour B := hklein
       letI : IsKleinFour R := kleinR
       obtain ⟨e⟩ := (IsKleinFour.nonempty_mulEquiv : Nonempty (B ≃* R))
       have hcard : Fintype.card B=Fintype.card (Fin 4) := by
-        simpa only [Nat.card_eq_fintype_card,Fintype.card_fin] using h4
+        simpa only [Nat.card_eq_fintype_card,Fintype.card_fin] using! h4
       let c := TransitiveRegularBlockChart.chart (0 : Fin 4) (htrans 0) hcard e
       exact C.klein_nonbinary_quotientSocle e c
         (TransitiveRegularBlockChart.chart_equivariant (0 : Fin 4) (htrans 0) hcard e) N hQ

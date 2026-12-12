@@ -10,6 +10,7 @@ linear anchor with binary kernel, preserving its central binary residual.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -33,7 +34,7 @@ theorem binaryPrimary_mul_odd_ker (χ ψ : G →* A)
     have hχone : χ g = 1 := orderOf_eq_one_iff.mp
       (Nat.eq_one_of_dvd_coprimes (hn.pow_left a)
         (orderOf_dvd_of_pow_eq_one htwo) (orderOf_dvd_of_pow_eq_one hnχ))
-    exact ⟨hχone, by simpa only [hχone, one_mul] using h⟩
+    exact ⟨hχone, by simpa only [hχone, one_mul] using! h⟩
   · rintro ⟨hχone, hψone⟩
     rw [hχone, hψone, one_mul]
 

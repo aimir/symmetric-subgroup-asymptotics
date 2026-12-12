@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBase
-import SymmetricSubgroupAsymptotics.CFSGIntegerHeightSign
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBase
+public import SymmetricSubgroupAsymptotics.CFSGIntegerHeightSign
+
+@[expose] public section
 
 /-! The original coordinate base has an actual integral height functional
 that is one on every simple root. -/

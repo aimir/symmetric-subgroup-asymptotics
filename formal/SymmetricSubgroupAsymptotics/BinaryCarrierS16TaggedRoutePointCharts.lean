@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierS16TaggedPositiveRoutes
-import SymmetricSubgroupAsymptotics.BinaryCarrierFusionNaturalPointChart
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierS16TaggedPositiveRoutes
+public import SymmetricSubgroupAsymptotics.BinaryCarrierFusionNaturalPointChart
+
+@[expose] public section
 
 /-!
 # Point charts retained by the tagged positive S16 routes
@@ -18,6 +22,7 @@ carrier by a product.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

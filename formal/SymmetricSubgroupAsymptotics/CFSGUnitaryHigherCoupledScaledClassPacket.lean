@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.CFSGUnitaryProperIndexOuterUpper
 give a coupled index. Together with the proved isometry and outer-order
 bounds this pays the scaled class packet without a class census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGUnitaryHigherCoupledScaledClassPacket

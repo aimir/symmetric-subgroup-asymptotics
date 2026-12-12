@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveOuterOrderRoundingGap
 normalizer exclude the last quotient order nine in degree nine. The actual
 socle quotient therefore has order at most eight, without any C336 row. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure
@@ -18,7 +19,7 @@ theorem NonaffineData.degreeNine_quotient_card_le_eight
   have hk := D.factorCount_one_of_degree_lt_twentyFive hindex (by simp)
   obtain ⟨ell,_,hf,he,hlog⟩ := D.oneFactor_quotient_log_bound hk hindex
   have hpow := quotientOrder_twoPow_le_cube_of_log (by omega) hlog
-  have he' : ell ≤ 9 := by simpa only [Nat.card_fin] using he
+  have he' : ell ≤ 9 := by simpa only [Nat.card_fin] using! he
   have hcube : 2 ^ Nat.card (G ⧸ finiteGroupSocle G) ≤ 729 :=
     hpow.trans (Nat.pow_le_pow_left he' 3)
   have hten : Nat.card (G ⧸ finiteGroupSocle G) < 10 := by

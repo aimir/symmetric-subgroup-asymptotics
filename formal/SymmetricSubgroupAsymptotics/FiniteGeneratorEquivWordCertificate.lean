@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FiniteGeneratorWord
-import Mathlib.Algebra.Group.Subgroup.Pointwise
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteGeneratorWord
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+
+@[expose] public section
 
 /-! Bidirectional generator words certify the exact image of one literal
 generated subgroup under a specified ambient equivalence. In particular,
@@ -7,6 +11,7 @@ an actual point conjugator can be checked without enumerating either group
 or comparing their orders. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

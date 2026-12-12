@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryAffineDominantPrimeSwitchNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryAffineDominantPrimeSwitchNumerics
+
+@[expose] public section
 
 /-! A generic zero-matching endpoint tail. The support condition is not
 asserted here: the actual matching coefficient must genuinely vanish.
 The integer threshold64 and the uniform quadratic margin are proved,
 without a prime list or enumeration of top degrees. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ZeroMatchingPrimeEnvelopeNumerics
 
@@ -44,7 +49,7 @@ theorem envelope_le (M d : ℕ) (hM : 64 ≤ M) (hd1 : 1 ≤ d) (hd6 : d ≤ 6)
       rw [show (64 : ℝ) = 2^6 by norm_num,Real.logb_pow,
         Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),mul_one]
       norm_num
-    simpa only [heq] using hh
+    simpa only [heq] using! hh
   have hlog0 : 0 ≤ Real.logb 2 (M : ℝ) := by linarith
   have hrad0 : 0 ≤ (d : ℝ)+Real.logb 2 (M : ℝ)+8*v :=
     add_nonneg (add_nonneg hd0 hlog0) (mul_nonneg (by norm_num) hv0)

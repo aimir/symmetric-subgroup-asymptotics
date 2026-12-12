@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoRootPairing
-import Mathlib.Tactic.NormNum
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoRootPairing
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! Separation of ORIGINAL integer root degrees. Equalities are tested
 in the norm-two lattice before reducing any coefficient characteristic. -/

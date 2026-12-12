@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PrimitiveOrdinaryLieCFSGReduction
-import SymmetricSubgroupAsymptotics.OriginalAffineArbitraryTopOrdinaryStep
-import SymmetricSubgroupAsymptotics.OriginalNonaffineOrdinaryLieCFSGReduction
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveOrdinaryLieCFSGReduction
+public import SymmetricSubgroupAsymptotics.OriginalAffineArbitraryTopOrdinaryStep
+public import SymmetricSubgroupAsymptotics.OriginalNonaffineOrdinaryLieCFSGReduction
+
+@[expose] public section
 
 /-! The actual all-transitive ordinary degree-induction step. The SAME
 original action is primitive, or its actual minimal block has a primitive
@@ -9,6 +13,7 @@ proved sources. A failure retains literal Tits/sporadic data on the
 original primitive action or actual original block component. No global
 Tracey input or finite-model generator callback is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.TransitiveOrdinaryLieCFSGReduction
@@ -38,7 +43,7 @@ theorem genRank_le_ceiling_or_actual_finite_model
     MarkedC4.genRank J ≤ traceyPermutationGeneratorCeiling n ∨
       ActualFiniteModelResidual J := by
   letI : Nontrivial (Fin n) := Finite.one_lt_card_iff_nontrivial.mp
-    (by simpa only [Nat.card_fin] using (show 1 < n by omega))
+    (by simpa only [Nat.card_fin] using! (show 1 < n by omega))
   by_cases hp : MulAction.IsPreprimitive J (Fin n)
   · rcases PrimitiveOrdinaryLieCFSGReduction.genRank_le_ceiling_or_actual_remaining_model
       hCFSG n hn J hp hbelow with h | h
@@ -55,7 +60,7 @@ theorem genRank_le_ceiling_or_actual_finite_model
     | inr P =>
       letI : MulAction.IsPretransitive block.Top block.Points := block.top_pretransitive
       have htop := rank_of_faithful_transitive_action n hbelow block.Top block.Points
-        block.degrees_ge_two.2 (by simpa only [Nat.card_fin] using block.degrees_lt.2)
+        block.degrees_ge_two.2 (by simpa only [Nat.card_fin] using! block.degrees_lt.2)
       exact Or.inl (OriginalAffineArbitraryTopOrdinaryStep.genRank_le_ceiling
         J block P block.base htop)
     | inl D =>

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOpposedPeelingOrderedParameters
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveCardinality
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryAbelianGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOpposedPeelingOrderedParameters
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveCardinality
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryAbelianGenerators
+
+@[expose] public section
 
 /-! Eight literal opposed peels cover the actual fixed positive group.
 At m=0 the genuine inversion blocks are the two/four-power blocks,
 so the resulting domain has four binary and four two-bit parameters.
 No BFS enumeration, group-order inference, or centre assertion is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

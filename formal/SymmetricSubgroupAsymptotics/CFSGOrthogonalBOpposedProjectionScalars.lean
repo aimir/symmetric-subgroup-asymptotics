@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBOpposedCommonRatio
-import SymmetricSubgroupAsymptotics.CFSGPolarPointFunctionals
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBMiddleNormDichotomy
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBOpposedCommonRatio
+public import SymmetricSubgroupAsymptotics.CFSGPolarPointFunctionals
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBMiddleNormDichotomy
+
+@[expose] public section
 
 /-! Fixing the points of both original opposed coordinate spaces
 forces two actual nonzero paired projection scalars. No fixation of
 mixed points and no equality between these scalars is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators

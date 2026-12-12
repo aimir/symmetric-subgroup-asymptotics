@@ -1,10 +1,15 @@
-import Mathlib.GroupTheory.Index
+module
+
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! Exact cardinal factorization for a subgroup and the kernel and image of
 one homomorphism. The kernel is parameterized by an actual injective map;
 the subgroup is kept fixed throughout. Surjectivity onto the ambient target
 is not required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

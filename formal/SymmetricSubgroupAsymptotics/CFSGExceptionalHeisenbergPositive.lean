@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergProduct
-import SymmetricSubgroupAsymptotics.CFSGHeisenbergKernelRigidity
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootCardinality
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightQuotient
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergProduct
+public import SymmetricSubgroupAsymptotics.CFSGHeisenbergKernelRigidity
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootCardinality
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightQuotient
+
+@[expose] public section
 
 /-! The ordered root-product homomorphism lands in the literal positive
 group and is faithful there. Faithfulness follows from its actual central
 root parameter and the proved nondegenerate commutator pairing. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergPositive
@@ -57,7 +62,7 @@ theorem rawHom_injective : Function.Injective (rawHom A hd hs hp ho C K) := by
   intro a b he
   have he':zHom A hd hs hp ho C K a=zHom A hd hs hp ho C K b := by
     change rawHom A hd hs hp ho C K (central a)=rawHom A hd hs hp ho C K (central b) at he
-    simpa only [rawHom_central] using he
+    simpa only [rawHom_central] using! he
   exact selected_positive_rootHom_injective A hd hs hp ho K C.zRoot.val C.positive_z he'
 
 theorem positiveHom_injective : Function.Injective (positiveHom A hd hs hp ho C K) := by

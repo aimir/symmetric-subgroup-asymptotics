@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDR11CommonNeighbours
-import SymmetricSubgroupAsymptotics.CFSGTwistedDDisjointCommonNeighbours
-import SymmetricSubgroupAsymptotics.CFSGTwistedAQuadraticTrace
-import Mathlib.Tactic.Linarith
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDR11CommonNeighbours
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDDisjointCommonNeighbours
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAQuadraticTrace
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! The actual fixed-field R11 relation is recognized by adjacency and
 common-neighbour cardinality. Original rank four uses the genuine
 nonsplit Witt-three bound one; higher ranks use (q+1)^2. There is no
 split-D4 triality identification in this recognition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDR11Recognition
@@ -23,7 +28,7 @@ private theorem fourth_power_gt_bound (q : ℕ) (hq : 2 ≤ q) : (q + 1) ^ 2 < q
   have hm : 2 * q ≤ q * q := Nat.mul_le_mul_right q hq
   have hs : q + 1 < q ^ 2 := by nlinarith
   have h := Nat.pow_lt_pow_left hs (by decide : 2 ≠ 0)
-  simpa only [← pow_mul] using h
+  simpa only [← pow_mul] using! h
 
 theorem recognitionBound_lt_chart_size (s : ℕ) (q : CFSG.PrimePower) :
     recognitionBound s q < q.order ^ (2 * (s + 1)) := by

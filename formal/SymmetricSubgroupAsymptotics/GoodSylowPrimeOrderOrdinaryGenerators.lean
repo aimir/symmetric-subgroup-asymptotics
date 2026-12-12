@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGGoodSylowPrime
-import SymmetricSubgroupAsymptotics.TwoConjugateSubgroupsOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.FiniteGroupPrimeMultiplicityGenerators
-import SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGoodSylowPrime
+public import SymmetricSubgroupAsymptotics.TwoConjugateSubgroupsOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.FiniteGroupPrimeMultiplicityGenerators
+public import SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
+
+@[expose] public section
 
 /-! An actual conjugate-Sylow generation witness pays ordinary generators
 using the order of a selected Sylow of the SAME original source. Sylow
 conjugacy preserves its actual rank, and an explicit surjection retains
 the derived/central-quotient passage used by original Lie models. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.GoodSylowPrimeOrderOrdinaryGenerators
@@ -20,7 +25,7 @@ private theorem rank_surjective {M : Type} [Group M]
   have hT : Subgroup.closure ((S.image f : Finset M) : Set M) = ⊤ := by
     have he := congrArg (Subgroup.map f) hgen
     simpa only [Finset.coe_image,MonoidHom.map_closure,
-      Subgroup.map_top_of_surjective f hf] using he
+      Subgroup.map_top_of_surjective f hf] using! he
   exact (MarkedC4.genRank_le hT).trans (Finset.card_image_le.trans hS.le)
 
 theorem genRank_le_selected_cardFactors (p : ℕ)

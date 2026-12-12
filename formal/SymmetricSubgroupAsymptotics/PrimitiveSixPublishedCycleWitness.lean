@@ -7,6 +7,7 @@ order five; the six-point degree makes that permutation a single cycle.
 A conjugacy is returned on the original point set, not an abstract model. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

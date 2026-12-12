@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4NilpotentCompressedCutoff
 /-! The product field on the EXACT bounded nilpotent middle count of the
 relative row. Both actual image orbit cutoffs are derived from the source. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.BoundedNilpotentProductReduction

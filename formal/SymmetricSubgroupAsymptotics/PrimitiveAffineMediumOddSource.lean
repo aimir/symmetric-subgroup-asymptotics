@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDimensionOrderTailSource
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineDimensionOrderTailSource
+
+@[expose] public section
 
 /-!
 # Catalogue-free medium odd affine owners
@@ -11,6 +15,7 @@ the action degree, so no affine-group census is used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -49,7 +54,7 @@ theorem ElementaryChart.dimension_eq_of_degree_eq_prime_pow
     (fun v : C.V => C.equiv.symm (Multiplicative.ofAdd v))
     C.equiv.symm.injective
   have hdegree : w = P.p ^ C.d := by
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
       P.degree_eq_prime_pow_finrank C.equiv x
   exact (prime_pow_positive_injective P.p_prime hq C.d_pos he
     (hdegree.symm.trans hw)).2
@@ -63,7 +68,7 @@ open PrimitiveAffineDimensionOrderTailSource
 
 variable {w : ℕ} {U : PreE7NonPairActionClass w}
 
-private noncomputable def source121 {U : PreE7NonPairActionClass 121}
+noncomputable def source121 {U : PreE7NonPairActionClass 121}
     (P : PrimitiveAffineProfile (preE7NonPairAction 121 U) (Fin 121))
     (hprimitive : MulAction.IsPreprimitive
       (preE7NonPairAction 121 U) (Fin 121))
@@ -81,7 +86,7 @@ private noncomputable def source121 {U : PreE7NonPairActionClass 121}
     (by norm_num)
   exact toRankTailOwnerSource P D hprimitive x hgen
 
-private noncomputable def source125 {U : PreE7NonPairActionClass 125}
+noncomputable def source125 {U : PreE7NonPairActionClass 125}
     (P : PrimitiveAffineProfile (preE7NonPairAction 125 U) (Fin 125))
     (hprimitive : MulAction.IsPreprimitive
       (preE7NonPairAction 125 U) (Fin 125))
@@ -99,7 +104,7 @@ private noncomputable def source125 {U : PreE7NonPairActionClass 125}
     (by norm_num)
   exact toRankTailOwnerSource P D hprimitive x hgen
 
-private noncomputable def source169 {U : PreE7NonPairActionClass 169}
+noncomputable def source169 {U : PreE7NonPairActionClass 169}
     (P : PrimitiveAffineProfile (preE7NonPairAction 169 U) (Fin 169))
     (hprimitive : MulAction.IsPreprimitive
       (preE7NonPairAction 169 U) (Fin 169))
@@ -117,7 +122,7 @@ private noncomputable def source169 {U : PreE7NonPairActionClass 169}
     (by norm_num)
   exact toRankTailOwnerSource P D hprimitive x hgen
 
-private noncomputable def source243 {U : PreE7NonPairActionClass 243}
+noncomputable def source243 {U : PreE7NonPairActionClass 243}
     (P : PrimitiveAffineProfile (preE7NonPairAction 243 U) (Fin 243))
     (hprimitive : MulAction.IsPreprimitive
       (preE7NonPairAction 243 U) (Fin 243))
@@ -135,7 +140,7 @@ private noncomputable def source243 {U : PreE7NonPairActionClass 243}
     (by norm_num)
   exact toRankTailOwnerSource P D hprimitive x hgen
 
-private noncomputable def source289 {U : PreE7NonPairActionClass 289}
+noncomputable def source289 {U : PreE7NonPairActionClass 289}
     (P : PrimitiveAffineProfile (preE7NonPairAction 289 U) (Fin 289))
     (hprimitive : MulAction.IsPreprimitive
       (preE7NonPairAction 289 U) (Fin 289))

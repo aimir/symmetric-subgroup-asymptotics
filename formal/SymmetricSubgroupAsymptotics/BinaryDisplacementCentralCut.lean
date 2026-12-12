@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryDisplacementSectionBounds
-import SymmetricSubgroupAsymptotics.LinearMapEvaluationSeparator
-import SymmetricSubgroupAsymptotics.SchurPGroupCapacity
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryDisplacementSectionBounds
+public import SymmetricSubgroupAsymptotics.LinearMapEvaluationSeparator
+public import SymmetricSubgroupAsymptotics.SchurPGroupCapacity
+
+@[expose] public section
 
 /-! A genuine central cut in the original section, obtained by separating
 the entire original displacement image. Its quotient fixed dimension is
@@ -8,6 +12,7 @@ computed exactly. The final section theorem proves its line-slice inputs
 from the original binary permutation action rather than assuming a cut
 capacity or a separator. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 open LinearMapEvaluationSeparator

@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckStabilizerParameters
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalProductTorusAction
-import SymmetricSubgroupAsymptotics.CFSGSemilinearRootCosetIndex
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckStabilizerParameters
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalProductTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGSemilinearRootCosetIndex
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+
+@[expose] public section
 
 /-! Literal original G2 inner tori lie in the signed-label kernel and
 realize the surjective two-scalar Cartan map. Once the actual common-field
 and faithful-parameter dependencies are checked, their range has index
 at most the actual field-automorphism count. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckTorusStabilizer
@@ -50,7 +55,7 @@ theorem product_torus_lift_action (x : Fin 2→Kˣ) (i : Fin 2) (a : K) :
   change originalProductTorus K x*positiveParameter K i a*(originalProductTorus K x)⁻¹=_
   have he := originalProductTorus_simple_action K x false (axisBool i) a
   simpa only [positiveParameter,parameterScalar_val,Bool.false_eq_true,if_false,
-    axisIndex_axisBool,mul_comm] using he
+    axisIndex_axisBool,mul_comm] using! he
 
 theorem product_torus_inner (x : (productTorusSimpleHom K p).range) :
     (x.val.val.val : MulAut (Projective CartanMatrix.G₂ K))∈
@@ -65,6 +70,6 @@ theorem product_torus_index_le :
   have hi := scalar_lift_index_le (positiveParameter K) (simpleStabilizerAction K p)
     (parameters_faithful K p) (semilinear_parameters K p)
     (productTorusSimpleHom K p) (powerHom (G:=Kˣ) relativeCartan) (product_torus_lift_action K p)
-  simpa only [range_index_eq_one,one_mul] using hi
+  simpa only [range_index_eq_one,one_mul] using! hi
 
 end SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckTorusStabilizer

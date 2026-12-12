@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.ActualWreathChiefWeightedPrimeBudget
-import SymmetricSubgroupAsymptotics.MarkedC4AbelianSectionSize
-import SymmetricSubgroupAsymptotics.LargeOrbitGeneratorNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathChiefWeightedPrimeBudget
+public import SymmetricSubgroupAsymptotics.MarkedC4AbelianSectionSize
+public import SymmetricSubgroupAsymptotics.LargeOrbitGeneratorNumerics
+
+@[expose] public section
 
 /-! Uniform ordinary-generator costs on the SAME actual correlated
 chief trace, charged to its genuine local group order. Elementary layers
@@ -8,6 +12,7 @@ use the proved half/real-log capacities; nonabelian internal-factor ranks
 use the checked ordinary prime-multiplicity bound, never an assumed +1
 or simple two-generation theorem. No permutation input is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.ActualWreathUniformLocalOrderCost
@@ -16,12 +21,12 @@ open ActualWreathChiefWeightedPrimeBudget ActualWreathCharacteristicChiefProfile
 theorem cardFactors_le_logb (N : ℕ) (hN : N ≠ 0) :
     (ArithmeticFunction.cardFactors N : ℝ) ≤ Real.logb 2 (N : ℝ) := by
   have hnat : 2^ArithmeticFunction.cardFactors N ≤ N := by
-    simpa only [ArithmeticFunction.cardFactors_apply,MarkedC4.AbelianSectionSize.omega] using
+    simpa only [ArithmeticFunction.cardFactors_apply,MarkedC4.AbelianSectionSize.omega] using!
       MarkedC4.AbelianSectionSize.two_pow_omega_le hN
   have hreal : (2 : ℝ)^ArithmeticFunction.cardFactors N ≤ (N : ℝ) := by exact_mod_cast hnat
   have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
     (by positivity : (0 : ℝ) < (2 : ℝ)^ArithmeticFunction.cardFactors N) hreal
-  simpa only [Real.logb_pow,Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),mul_one] using hh
+  simpa only [Real.logb_pow,Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),mul_one] using! hh
 
 private theorem weightedOrder_const (c : ℝ) (M : ℕ) :
     weightedOrder (fun _ => c) M = (ArithmeticFunction.cardFactors M : ℝ)*c := by
@@ -53,8 +58,8 @@ theorem genRank_le_half_local_log :
       Real.logb 2 (Nat.card S.D : ℝ)*(Fintype.card I : ℝ)/2+MarkedC4.genRank Q := by
   have ht : (2 : ℝ) ≤ Fintype.card I := by exact_mod_cast hI
   have hh := uniform_rate S i hI ((Fintype.card I : ℝ)/2) (by linarith only [ht])
-    (fun c => by simpa only [mul_div_assoc] using c.half)
-  simpa only [mul_div_assoc] using hh
+    (fun c => by simpa only [mul_div_assoc] using! c.half)
+  simpa only [mul_div_assoc] using! hh
 
 theorem genRank_le_log_local_log :
     (MarkedC4.genRank S.A : ℝ) ≤
@@ -67,7 +72,7 @@ theorem genRank_le_log_local_log :
   have hsle : Real.sqrt (Real.logb 2 t) ≤ t :=
     (Real.sqrt_le_iff).mpr ⟨by linarith only [ht],LargeOrbitGeneratorNumerics.logb_le_square ht⟩
   have hunit : (1 : ℝ) ≤ t/Real.sqrt (Real.logb 2 t) :=
-    (le_div_iff₀ hs).mpr (by simpa only [one_mul] using hsle)
+    (le_div_iff₀ hs).mpr (by simpa only [one_mul] using! hsle)
   have hrate : (1 : ℝ) ≤ 2*t/Real.sqrt (Real.logb 2 t) := by
     have hh : 1 ≤ 2*(t/Real.sqrt (Real.logb 2 t)) := by linarith only [hunit]
     convert hh using 1 <;> ring

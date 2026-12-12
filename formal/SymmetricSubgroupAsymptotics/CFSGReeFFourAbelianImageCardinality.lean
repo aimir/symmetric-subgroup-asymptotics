@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourSignedBlockGeneration
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeRootIntersections
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.Data.Finite.Prod
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourSignedBlockGeneration
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeRootIntersections
+public import Mathlib.GroupTheory.Abelianization.Defs
+public import Mathlib.Data.Finite.Prod
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Every abelian image of the actual fixed group is covered by the images
 of its two positive simple inversion blocks. Their proved cardinalities are
 q and q². This yields an all-parameter abelianization bound without asserting
 perfectness or the exceptional parameter's customary derived index. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourAbelianImageCardinality

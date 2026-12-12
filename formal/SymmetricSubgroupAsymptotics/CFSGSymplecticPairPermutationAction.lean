@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticPairPermutations
-import SymmetricSubgroupAsymptotics.CFSGMonomialUnitCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticPairPermutations
+public import SymmetricSubgroupAsymptotics.CFSGMonomialUnitCoordinates
+
+@[expose] public section
 
 /-! Exact natural matrix-coordinate transport by the actual pair
 permutation words inside the elementary C model. -/

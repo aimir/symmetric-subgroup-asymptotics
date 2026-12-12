@@ -1,7 +1,11 @@
-import Mathlib.RepresentationTheory.Invariants
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Isomorphisms
-import Mathlib.Tactic.Abel
+module
+
+public import Mathlib.RepresentationTheory.Invariants
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Isomorphisms
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! The displacement of the original representation gives the exact
 fixed-quotient dimension formula without a cohomology long exact sequence.

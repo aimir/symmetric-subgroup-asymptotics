@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticOddPointAutomorphisms
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCollineationCardinality
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCenterCardinality
-import SymmetricSubgroupAsymptotics.CFSGOuterCardinalityCancellation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticOddPointAutomorphisms
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCollineationCardinality
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCenterCardinality
+public import SymmetricSubgroupAsymptotics.CFSGOuterCardinalityCancellation
+
+@[expose] public section
 
 /-! The actual odd-characteristic projective symplectic outer group
 has order at most twice the field-automorphism count. Both recognition
 and the projective similitude count are proved on the original quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticPointRootLabels
 open CFSGSymplecticSerreMatrices CFSGSymplecticTransvectionGeometry
@@ -34,7 +39,7 @@ theorem projective_noncommutative (r : ℕ) (hr : 0 < r) :
   let w : Index (r + 1) → K := Pi.single (Sum.inr 0) 1
   have h := (projectiveNaturalRootElement_commute_iff r hr v w (1 : K) 1
     one_ne_zero one_ne_zero).mp (show Commute _ _ from hc.is_comm.comm _ _)
-  have hh : (1 : K) = 0 := by simpa only [v, w, pairing_neg_basis, Pi.single_eq_same] using h
+  have hh : (1 : K) = 0 := by simpa only [v, w, pairing_neg_basis, Pi.single_eq_same] using! h
   exact one_ne_zero hh
 
 theorem odd_automorphism_card_le (p r : ℕ) [Fact p.Prime] [CharP K p]

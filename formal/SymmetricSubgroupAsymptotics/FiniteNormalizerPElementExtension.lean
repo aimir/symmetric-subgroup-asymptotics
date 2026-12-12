@@ -6,6 +6,7 @@ produces a strictly larger prime-power subgroup. Its actual inclusion is
 retained, so an existing action registry can classify the extension without
 a second search for point conjugators. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteNormalizerPElementExtension
 

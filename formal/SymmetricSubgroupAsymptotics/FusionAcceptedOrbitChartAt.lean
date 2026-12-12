@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.FusionOrbitProfileChart
+module
+
+public import SymmetricSubgroupAsymptotics.FusionOrbitProfileChart
+
+@[expose] public section
 
 /-!
 # Exact chart at a specified full fusion orbit
@@ -10,6 +14,7 @@ orbit is disjoint from a selected complement orbit.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -77,7 +82,7 @@ theorem fusionAcceptedOrbit_physical_orbit_chart_at
     exact Sum.inl_injective (q.injective h)
   let e : Ω ≃ o.orbit :=
     (Equiv.ofInjective (fun y : Ω => q (Sum.inl y)) hinj).trans
-      (Equiv.setCongr hb)
+      (Set.equivOfEq hb)
   have he (y : Ω) : (e y : X) = q (Sum.inl y) := rfl
   have htransport (g : G) (u : U)
       (hu : ∀ y : Ω,

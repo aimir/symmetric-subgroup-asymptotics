@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CentralIndexFourDerivedBound
 has centre order at most4 unless it is abelian. This uses actual orders
 and the central-index-four commutator theorem, not a group catalogue. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinarySmallTopCenterBounds
 

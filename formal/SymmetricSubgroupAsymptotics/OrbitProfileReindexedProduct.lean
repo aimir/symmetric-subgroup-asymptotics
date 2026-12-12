@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.OrbitProfileProduct
+module
+
+public import SymmetricSubgroupAsymptotics.OrbitProfileProduct
+
+@[expose] public section
 
 /-!
 # Exact physical assembly after reindexing the original product group
@@ -12,6 +16,7 @@ estimate or independent-coordinate premise is assumed.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

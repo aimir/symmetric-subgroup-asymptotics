@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7NoPairNoC3EarlierComparators
-import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailPhysical
-import SymmetricSubgroupAsymptotics.GrowingQuotientAdditiveExceptional
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7NoPairNoC3EarlierComparators
+public import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailPhysical
+public import SymmetricSubgroupAsymptotics.GrowingQuotientAdditiveExceptional
+
+@[expose] public section
 
 /-!
 # Unified ordinary and source-summed pre-E7 owner certificates
@@ -19,6 +23,7 @@ cover without asserting a false pointwise envelope.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -121,7 +126,8 @@ noncomputable def ofComparator
       D T C.eta C.theta C.delta C.cutoff
       (fusionAxisEnvelopeTotal_nonneg _ _ (C.coefficient_nonneg b))
       (fusionAxisEnvelopeTotal_nonneg _ _ (C.tail_nonneg b)) hsource
-    simpa only [D, T, C.alpha_eq, add_zero] using h
+    simp only [D, T, C.alpha_eq, add_zero] at h ⊢
+    exact h
 
 end PreE7EarlierLocalCertificate
 

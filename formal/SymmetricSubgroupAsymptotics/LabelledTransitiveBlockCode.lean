@@ -7,6 +7,9 @@ Each imprimitive code retains exactly one top subgroup, one primitive
 local subgroup, one whole full-component wreath subgroup and a point
 bijection. The kernel/wreath cardinality will be bounded separately. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.LabelledTransitiveBlockCode
@@ -68,6 +71,6 @@ theorem encode_injective {n : ℕ} (hn : 2 ≤ n) : Function.Injective (encode h
 theorem card_transitive_le {n : ℕ} (hn : 2 ≤ n) :
     Nat.card (Transitive n) ≤ Nat.card (Primitive n)+Nat.card (BlockCode n) := by
   have hi := Nat.card_le_card_of_injective (encode hn) (encode_injective hn)
-  simpa only [Nat.card_sum] using hi
+  simpa only [Nat.card_sum] using! hi
 
 end SymmetricSubgroupAsymptotics.LabelledTransitiveBlockCode

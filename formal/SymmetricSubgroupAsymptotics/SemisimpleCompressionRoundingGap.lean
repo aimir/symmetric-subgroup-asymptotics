@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.Non2PreE7ExactBlockCompression
 actual blocks. For local degree at most1024 it pays precisely the existing
 rho=1/8192 padding margin, without requiring a two-thirds ratio. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -53,7 +54,7 @@ the gap itself already controls the `max 2` seed. -/
 theorem margin_of_rounding_gap {r q : ℕ} (hr : r ≤ 1024)
     (hgap : max 2 q+1 ≤ evenWidth r) :
     preE7CharacterRho*r ≤ ((evenWidth r : ℝ)-(max 2 q : ℕ))/8 := by
-  simpa only [Nat.mul_one,Nat.cast_one,mul_one] using
+  simpa only [Nat.mul_one,Nat.cast_one,mul_one] using!
     margin_of_local_rounding_gap hr (by decide : 0 < 1) hgap
 
 end Non2UnipotentPrefixFiniteMenu.PreE7SemisimpleMarginData

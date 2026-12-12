@@ -6,6 +6,7 @@ rank-three radical normalizer. Binary singular vectors use all three
 scalar components; ternary vectors use two singular components or the
 actual nonsingular free-action chart. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -114,7 +115,7 @@ theorem rankThree_ternary_nonzero_orbit_card (q : CFSG.PrimePower) (hq : q.order
   by_cases hiso : unitaryNaturalPair q 1 v v = 0
   · obtain ⟨a, ha, hcard⟩ := singular_axis_orbit_le q v hv hiso
     have h := (rankThree_two_component_axis_orbit_card q a ha).trans hcard
-    simpa only [hq] using h
+    simpa only [hq] using! h
   · have h := rankOne_nonisotropic_normalizer_orbit_card q v hiso
     rw [hq] at h
     exact (by decide : 16 ≤ 3 ^ 2 * (3 - 1)).trans h

@@ -7,6 +7,7 @@ quadratic-isometry subgroup. Its contragredient orbit therefore inherits
 the exact two-frame index lower bound, with no K-linearity premise
 on the original F-linear functional. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -93,9 +94,9 @@ theorem two_frame_le_twice_dual_orbit [Finite K] [CharP K 2] [Module.Finite F K]
   have hQ : (Nat.card K - 1) * Nat.card K ^ (n - 2) *
       (Nat.card K ^ n - Nat.card K) ≤ 2 * (isometries Q).index := by
     have he := CharacteristicTwoQuadraticIsometryIndex.two_frame_le_twice_index_of_polar_one
-      Q (by simpa only [Module.finrank_fintype_fun_eq_card, Fintype.card_fin] using hn)
+      Q (by simpa only [Module.finrank_fintype_fun_eq_card, Fintype.card_fin] using! hn)
       x y hpolar
-    simpa only [Module.finrank_fintype_fun_eq_card, Fintype.card_fin] using he
+    simpa only [Module.finrank_fintype_fun_eq_card, Fintype.card_fin] using! he
   have hOrbit : S.index = Nat.card (InvariantAnnihilatorOrbitIndex.dualOrbit
       (restrictedCongruence (F := F) n) ℓ) := by
     change (stabilizer n ℓ).index = _

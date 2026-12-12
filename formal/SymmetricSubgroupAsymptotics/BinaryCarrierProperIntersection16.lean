@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierExactOrders16
-import SymmetricSubgroupAsymptotics.PrimeDerivedProperIntersection
-import SymmetricSubgroupAsymptotics.PrimeDerivedIntersectionImage
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierExactOrders16
+public import SymmetricSubgroupAsymptotics.PrimeDerivedProperIntersection
+public import SymmetricSubgroupAsymptotics.PrimeDerivedIntersectionImage
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Uniform bounds on every original normal not containing G′ in the five
 literal masters. Actual invariant derived characters supply the constraints;
@@ -9,6 +13,7 @@ no individual normal enumeration or profile assumption is required. Small
 intersections inside the actual relative radical force the whole normal
 into that radical. The remaining B-character power tests are still needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -220,7 +225,10 @@ theorem normal_le_derived_of_intersection_le_radical (N : Subgroup Original) [N.
       BinaryCarrierDerivedRadical16T1332.relative_character_rank]
   have hp : derivedCharactersVanishingOn 2
       (primeRelativeRadical 2 (commutator Original)) ≠ ⊥ :=
-    Submodule.one_le_finrank_iff.mp (by rw [hr]; decide)
+    (Submodule.one_le_finrank_iff (R := ZMod 2)
+      (M := primeRelativeCharacters 2 (commutator Original))
+      (S := derivedCharactersVanishingOn 2 (primeRelativeRadical 2 (commutator Original)))).mp
+      (by rw [hr]; decide)
   have h := primeDerivedImage_finrank_add_vanishing_le_of_star 2 kernelIdentity
     BinaryCarrierStarTransport16T1332.characterEquiv
     BinaryCarrierStarTransport16T1332.evaluationEquiv

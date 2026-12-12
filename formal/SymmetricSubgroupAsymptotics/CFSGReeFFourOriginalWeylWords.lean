@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalGeneratedEquivalence
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleRootCovariance
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalGeneratedEquivalence
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleRootCovariance
+
+@[expose] public section
 
 /-! Literal original F4 Weyl words, their exact folded E6 values, and
 the actual exceptional automorphism's letter reversal. No exceptional
 root-duality identification or ordinary simplicity is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -35,7 +40,7 @@ theorem rawHom_modelWeylWord_relative (K : Type) [Field K] [Finite K] [CharP K 2
       wordUnit CartanMatrix.E₆ CartanMatrix.E₆_transpose E6_positive_definite
         E6Base E6Index K (expandRelative w) := by
   have h := (rawHom_modelWeylWord K w).trans (foldedWord_eq_relativeWord K w)
-  simpa only [word_eq_canonicalWord] using h
+  simpa only [word_eq_canonicalWord] using! h
 
 theorem ree_modelWeylWord (m : ℕ) (w : List (Fin 4)) :
     reeAutomorphism m (modelWeylWord (Field m) w)=

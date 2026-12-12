@@ -7,6 +7,7 @@ the two Klein block generators pure block permutations. All identities
 below concern displayed binary linear formulas and the original points. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -64,7 +65,7 @@ theorem translation_injective : Function.Injective translation := by
   funext b
   have hh := congrArg (fun p : Equiv.Perm (Fin 4 × Local) => (p (b, 0)).2) he
   change w.toAdd b + 0 = z.toAdd b + 0 at hh
-  simpa only [add_zero] using hh
+  simpa only [add_zero] using! hh
 
 /-- Two diagonal coordinates followed by three cyclic translates of t
 and the extra row11 vector. -/

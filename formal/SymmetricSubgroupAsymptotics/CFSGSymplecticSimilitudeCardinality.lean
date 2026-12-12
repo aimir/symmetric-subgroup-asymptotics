@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSimilitudeGroup
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSimilitudeGroup
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCardinality
+
+@[expose] public section
 
 /-! The similitude multiplier splitting is counted on the actual
 linear group. Its unit-multiplier fibre is the same elementary symplectic
 group already identified by stabilizer induction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticSimilitudeGroup
 open CFSGSymplecticSerreMatrices CFSGSymplecticTransvectionGeometry

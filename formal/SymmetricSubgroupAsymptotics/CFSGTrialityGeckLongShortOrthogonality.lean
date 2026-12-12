@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionRootLabels
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4InvariantRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionRootLabels
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4InvariantRoots
+
+@[expose] public section
 
 /-! A positive short orbit orthogonal to each signed long relative root.
 The nine literal D4 pairings are the selected centralizer-count pilot;
 there is no exceptional group census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckLongShortOrthogonality
@@ -34,7 +39,7 @@ theorem short_signed_long_pairing (neg : Bool) (s k : Fin 3) :
     have hz : integerPairing (CartanMatrix.D 4)
         (shortLabel (centralizerShort s) k).val (-(longRoot s).val) = 0 := by
       rw [map_neg,short_long_pairing,neg_zero]
-    simpa only [signedLongRoot,if_true,negativeRoot] using hp.trans hz
+    simpa only [signedLongRoot,if_true,negativeRoot] using! hp.trans hz
 
 
 end SymmetricSubgroupAsymptotics.CFSGTrialityGeckLongShortOrthogonality

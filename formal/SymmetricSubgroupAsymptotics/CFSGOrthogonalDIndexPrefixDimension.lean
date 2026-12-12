@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGMatrixFlagNormalizer
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMatrixFlagNormalizer
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+@[expose] public section
 
 /-! The actual flag-prefix submodule has its exact coordinate dimension.
 This will measure the remaining final-pair swap without a census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPrefixDimension
@@ -55,6 +60,6 @@ def prefixParameters (k : ℕ) (hk : k ≤ m) :
 
 theorem flagPrefix_finrank (k : ℕ) (hk : k ≤ m) :
     Module.finrank K (flagPrefix (K := K) e k) = k := by
-  simpa using (prefixParameters K e k hk).finrank_eq.symm
+  simpa using! (prefixParameters K e k hk).finrank_eq.symm
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPrefixDimension

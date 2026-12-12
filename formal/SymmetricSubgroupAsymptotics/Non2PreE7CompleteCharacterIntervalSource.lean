@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7CompleteSourceRankTailBridge
-import SymmetricSubgroupAsymptotics.Non2PreE7PaddedCertificateNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7CompleteSourceRankTailBridge
+public import SymmetricSubgroupAsymptotics.Non2PreE7PaddedCertificateNumerics
+
+@[expose] public section
 
 /-!
 # Correlated complete-source character intervals
@@ -24,6 +28,7 @@ used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -35,22 +40,22 @@ namespace SymmetricSubgroupAsymptotics
 -- obscures the definitional equality needed below.
 attribute [-instance] originalNormalFintype
 
-private abbrev NormalAxis (G : Type*) [Group G] :=
+abbrev CompleteCharacterNormalAxis (G : Type*) [Group G] :=
   {N : Subgroup G // N.Normal}
 
-private abbrev NormalAxisAbove {G : Type*} [Group G]
+abbrev CompleteCharacterNormalAxisAbove {G : Type*} [Group G]
     (E : Subgroup G) :=
-  {N : NormalAxis G // E <= N.1}
+  {N : CompleteCharacterNormalAxis G // E <= N.1}
 
-private abbrev NormalAxisBelow {G : Type*} [Group G]
+abbrev CompleteCharacterNormalAxisBelow {G : Type*} [Group G]
     (E : Subgroup G) :=
-  {N : NormalAxis G // ¬ E <= N.1}
+  {N : CompleteCharacterNormalAxis G // ¬ E <= N.1}
 
 /-- The literal normal axis of `G / E` attached to a normal axis containing
 `E`. -/
 private def normalAxisAboveMap {G : Type*} [Group G]
     (E : Subgroup G) [E.Normal] :
-    NormalAxisAbove E → NormalAxis (G ⧸ E) :=
+    CompleteCharacterNormalAxisAbove E → CompleteCharacterNormalAxis (G ⧸ E) :=
   fun N =>
     ⟨N.1.1.map (QuotientGroup.mk' E),
       Subgroup.Normal.map N.1.2 (QuotientGroup.mk' E)
@@ -66,11 +71,14 @@ private theorem normalAxisAboveMap_injective {G : Type*} [Group G]
   apply Subtype.ext
   have hmap : N.1.1.map (QuotientGroup.mk' E) =
       N'.1.1.map (QuotientGroup.mk' E) :=
-    congrArg (fun M : NormalAxis (G ⧸ E) => M.1) h
+    congrArg (fun M : CompleteCharacterNormalAxis (G ⧸ E) => M.1) h
   have hcomap := congrArg (Subgroup.comap (QuotientGroup.mk' E)) hmap
   rw [QuotientGroup.comap_map_mk', QuotientGroup.comap_map_mk',
     sup_eq_right.mpr N.2, sup_eq_right.mpr N'.2] at hcomap
   exact hcomap
+
+local instance intervalSubgroupFintype (X : Type*) [Group X] [Finite X] :
+    Fintype (Subgroup X) := Fintype.ofFinite _
 
 /-- The whole literal interval above `E` is one complete quotient weight of
 `G / E`.  Distinct original axes stay distinct by normal correspondence. -/
@@ -78,15 +86,15 @@ theorem normalAxisAbove_epimorphism_sum_le_completeQuotientWeight
     {G : Type*} [Group G] [Finite G]
     (E : Subgroup G) [E.Normal] {b : ℕ}
     (J : Subgroup (Equiv.Perm (Fin b))) :
-    (∑ N : NormalAxisAbove E,
+    (∑ N : CompleteCharacterNormalAxisAbove E,
         (Nat.card (GroupEpimorphism J (G ⧸ N.1.1)) : ℝ)) ≤
       completeQuotientWeight (R := G ⧸ E) J := by
-  let κ : NormalAxisAbove E → NormalAxis (G ⧸ E) :=
+  let κ : CompleteCharacterNormalAxisAbove E → CompleteCharacterNormalAxis (G ⧸ E) :=
     normalAxisAboveMap E
-  let g : NormalAxis (G ⧸ E) → ℝ := fun M =>
+  let g : CompleteCharacterNormalAxis (G ⧸ E) → ℝ := fun M =>
     Nat.card (GroupEpimorphism J ((G ⧸ E) ⧸ M.1))
   have hκ : Function.Injective κ := normalAxisAboveMap_injective E
-  have htransport : ∀ N : NormalAxisAbove E,
+  have htransport : ∀ N : CompleteCharacterNormalAxisAbove E,
       (Nat.card (GroupEpimorphism J (G ⧸ N.1.1)) : ℝ) = g (κ N) := by
     intro N
     change (Nat.card (GroupEpimorphism J (G ⧸ N.1.1)) : ℝ) =
@@ -95,13 +103,13 @@ theorem normalAxisAbove_epimorphism_sum_le_completeQuotientWeight
     exact_mod_cast fusionGroupEpimorphism_card_congr (MulEquiv.refl J)
       (QuotientGroup.quotientQuotientEquivQuotient E N.1.1 N.2).symm
   calc
-    (∑ N : NormalAxisAbove E,
+    (∑ N : CompleteCharacterNormalAxisAbove E,
         (Nat.card (GroupEpimorphism J (G ⧸ N.1.1)) : ℝ)) =
-        ∑ N : NormalAxisAbove E, g (κ N) :=
+        ∑ N : CompleteCharacterNormalAxisAbove E, g (κ N) :=
       Finset.sum_congr rfl (fun N _ => htransport N)
     _ = ∑ M ∈ Finset.univ.image κ, g M := by
       rw [Finset.sum_image (fun N _ N' _ h => hκ h)]
-    _ ≤ ∑ M : NormalAxis (G ⧸ E), g M :=
+    _ ≤ ∑ M : CompleteCharacterNormalAxis (G ⧸ E), g M :=
       Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
         (fun M _ _ => Nat.cast_nonneg _)
     _ = completeQuotientWeight (R := G ⧸ E) J := by
@@ -120,7 +128,7 @@ structure CompleteCharacterIntervalData {w : ℕ}
   quotientAction : (U ⧸ E) →* Equiv.Perm (Fin quotientDegree)
   quotientAction_injective : Function.Injective quotientAction
   theta : ℝ
-  quotientCertificate : ∀ N : NormalAxis U, ¬ E ≤ N.1 →
+  quotientCertificate : ∀ N : CompleteCharacterNormalAxis U, ¬ E ≤ N.1 →
     CharacterQuotientCertificate (U ⧸ N.1)
   quotientCertificate_mixed : ∀ N h,
     (quotientCertificate N h).mode = .mixed
@@ -137,7 +145,7 @@ variable {w : ℕ} {U : Subgroup (Equiv.Perm (Fin w))}
 /-- The finite coefficient of the character tail, with one automorphism
 count for every literal axis below `E`. -/
 def tailConstant : ℝ :=
-  ∑ N : NormalAxisBelow D.E,
+  ∑ N : CompleteCharacterNormalAxisBelow D.E,
     (Nat.card ((U ⧸ N.1.1) ≃* (U ⧸ N.1.1)) : ℝ)
 
 theorem tailConstant_nonneg : 0 ≤ D.tailConstant := by
@@ -149,13 +157,13 @@ quotient weight of `U / E`. -/
 theorem above_source_envelope {b : ℕ}
     (P : Subgroup (U × Equiv.Perm (Fin b)) → Prop)
     (J : Subgroup (Equiv.Perm (Fin b))) :
-    (∑ N : NormalAxisAbove D.E,
+    (∑ N : CompleteCharacterNormalAxisAbove D.E,
         fusionSurvivingEpiCount U P N.1 J) ≤
       completeQuotientWeight (R := U ⧸ D.E) J := by
   calc
-    (∑ N : NormalAxisAbove D.E,
+    (∑ N : CompleteCharacterNormalAxisAbove D.E,
         fusionSurvivingEpiCount U P N.1 J) ≤
-        ∑ N : NormalAxisAbove D.E,
+        ∑ N : CompleteCharacterNormalAxisAbove D.E,
           (Nat.card (GroupEpimorphism J (U ⧸ N.1.1)) : ℝ) := by
       exact Finset.sum_le_sum (fun N _ =>
         fusionSurvivingEpiCount_le_groupEpimorphism_card U P N.1 J)
@@ -167,10 +175,10 @@ times the common character slope. -/
 theorem below_source_envelope (lit : PreE7CharacterLiterature) {b : ℕ}
     (P : Subgroup (U × Equiv.Perm (Fin b)) → Prop)
     (J : Subgroup (Equiv.Perm (Fin b))) :
-    (∑ N : NormalAxisBelow D.E,
+    (∑ N : CompleteCharacterNormalAxisBelow D.E,
         fusionSurvivingEpiCount U P N.1 J) ≤
       D.tailConstant * (2 : ℝ) ^ (D.theta * b) := by
-  have haxis : ∀ N : NormalAxisBelow D.E,
+  have haxis : ∀ N : CompleteCharacterNormalAxisBelow D.E,
       fusionSurvivingEpiCount U P N.1 J ≤
         (Nat.card ((U ⧸ N.1.1) ≃* (U ⧸ N.1.1)) : ℝ) *
           (2 : ℝ) ^ (D.theta * b) := by
@@ -190,9 +198,9 @@ theorem below_source_envelope (lit : PreE7CharacterLiterature) {b : ℕ}
           (mul_le_mul_of_nonneg_right
             (D.quotientCertificate_slope N.1 N.2) hb)
   calc
-    (∑ N : NormalAxisBelow D.E,
+    (∑ N : CompleteCharacterNormalAxisBelow D.E,
         fusionSurvivingEpiCount U P N.1 J) ≤
-        ∑ N : NormalAxisBelow D.E,
+        ∑ N : CompleteCharacterNormalAxisBelow D.E,
           (Nat.card ((U ⧸ N.1.1) ≃* (U ⧸ N.1.1)) : ℝ) *
             (2 : ℝ) ^ (D.theta * b) :=
       Finset.sum_le_sum (fun N _ => haxis N)
@@ -208,24 +216,21 @@ theorem completeSource_envelope (lit : PreE7CharacterLiterature) {b : ℕ}
     fusionCompleteSourceSum U P J ≤
       completeQuotientWeight (R := U ⧸ D.E) J +
         D.tailConstant * (2 : ℝ) ^ (D.theta * b) := by
-  let Q : NormalAxis U → Prop := fun N => D.E ≤ N.1
-  let f : NormalAxis U → ℝ := fun N =>
+  let Q : CompleteCharacterNormalAxis U → Prop := fun N => D.E ≤ N.1
+  let f : CompleteCharacterNormalAxis U → ℝ := fun N =>
     fusionSurvivingEpiCount U P N J
   have hsplit := Fintype.sum_subtype_add_sum_subtype Q f
   calc
-    fusionCompleteSourceSum U P J = ∑ N : NormalAxis U, f N := by
+    fusionCompleteSourceSum U P J = ∑ N : CompleteCharacterNormalAxis U, f N := by
       dsimp [f]
       unfold fusionCompleteSourceSum
-      change
-        Finset.sum (@Finset.univ (NormalAxis U)
-            (Subtype.fintype Subgroup.Normal))
-            (fun N => fusionSurvivingEpiCount U P N J) =
-        Finset.sum (@Finset.univ (NormalAxis U)
-            (Subtype.fintype Subgroup.Normal))
-            (fun N => fusionSurvivingEpiCount U P N J)
-      rfl
-    _ = (∑ N : {N : NormalAxis U // Q N}, f N.1) +
-        ∑ N : {N : NormalAxis U // ¬ Q N}, f N.1 := hsplit.symm
+      apply Finset.sum_congr
+      · ext N
+        simp only [Finset.mem_univ]
+      · intro N _
+        rfl
+    _ = (∑ N : {N : CompleteCharacterNormalAxis U // Q N}, f N.1) +
+        ∑ N : {N : CompleteCharacterNormalAxis U // ¬ Q N}, f N.1 := hsplit.symm
     _ ≤ completeQuotientWeight (R := U ⧸ D.E) J +
         D.tailConstant * (2 : ℝ) ^ (D.theta * b) :=
       add_le_add (D.above_source_envelope P J)
@@ -294,7 +299,7 @@ noncomputable def certificate (lit : PreE7CharacterLiterature)
   T_nonneg := fun _ => D.tailConstant_nonneg
   broad_source_envelope := by
     intro b J
-    simpa using D.completeSource_envelope lit
+    simpa using! D.completeSource_envelope lit
       (preE7NoPairNoC3BroadActionPredicate w i b) J
 
 /-- The standard padding numerics, with the supplied character window as the
@@ -305,11 +310,11 @@ theorem parameters (lit : PreE7CharacterLiterature)
       (N.certificate lit family).v (N.certificate lit family).eta
       (N.certificate lit family).delta (N.certificate lit family).cutoff
       (N.certificate lit family).alpha (N.certificate lit family).theta := by
-  simpa [certificate, sourceDegree, degree, delta, cutoff] using
+  simpa [certificate, sourceDegree, degree, delta, cutoff] using!
     (preE7Padded_entryParameters_withTail
       (w := w) (v0 := N.sourceDegree) (eta := (0 : ℝ)) (theta := D.theta)
       (by norm_num) (le_max_left 2 D.quotientDegree)
-      (by simpa [sourceDegree] using N.comparator_margin)
+      (by simpa [sourceDegree] using! N.comparator_margin)
       N.theta_window)
 
 /-- Numerical package for the correlated interval theorem. -/

@@ -6,6 +6,7 @@ The two coordinate identities are actual intertwining identities, not
 assumptions about normal-subgroup bounds. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -35,11 +36,11 @@ theorem fixed_isAtom
     have hxu : rho (u : B) x = x := hx u
     have hxv : rho (v : B) x = x := hx v
     have h01 : j x 0 = j x 1 := by
-      simpa only [hxu, Matrix.cons_val_zero] using hu x 0
+      simpa only [hxu, Matrix.cons_val_zero] using! hu x 0
     have h02 : j x 0 = j x 2 := by
-      simpa only [hxv, Matrix.cons_val_zero] using hv x 0
+      simpa only [hxv, Matrix.cons_val_zero] using! hv x 0
     have h23 : j x 2 = j x 3 := by
-      simpa only [hxu, Matrix.cons_val_succ, Matrix.cons_val_zero] using hu x 2
+      simpa only [hxu, Matrix.cons_val_succ, Matrix.cons_val_zero] using! hu x 2
     have hconstant : ∀ i, j x i = j x 0 := by
       intro i
       fin_cases i
@@ -54,7 +55,7 @@ theorem fixed_isAtom
     · left
       apply hj
       ext i
-      simpa only [map_zero, Pi.zero_apply, hz] using hconstant i
+      simpa only [map_zero, Pi.zero_apply, hz] using! hconstant i
     · right
       apply hj
       ext i

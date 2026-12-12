@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootStarInjection
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePairCommute
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightQuotient
-import Mathlib.GroupTheory.NoncommPiCoprod
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootStarInjection
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePairCommute
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightQuotient
+public import Mathlib.GroupTheory.NoncommPiCoprod
+
+@[expose] public section
 
 /-! The actual positive root-star is an additive parameter subgroup.
 Commutation is proved from the integral pairings, and injectivity is
 proved from the genuine first-layer coefficients. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootStarHom
@@ -21,17 +26,17 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
     [Fintype (Roots A)] [DecidableEq (Roots A)]
     [(rootPairing A hs hp).IsReduced] [(rootPairing A hs hp).IsIrreducible]
 local notation "b₀" => coordinateBase A hd hs hp ho
-private abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
+abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
 variable (K : Type) [Field K] {n : ℕ} (f : Fin n→PositiveRoot A)
     (hpair : ∀i j,i≠j→integerPairing A (f i).val.val (f j).val.val=1)
 
-private def tagPi : Multiplicative (Fin n→K)→*(Fin n→Multiplicative K) where
+def tagPi : Multiplicative (Fin n→K)→*(Fin n→Multiplicative K) where
   toFun v j := Multiplicative.ofAdd (v.toAdd j)
   map_one' := rfl
   map_mul' _ _ := rfl
 
 include hpair in
-private theorem roots_commute : Pairwise (fun i j=>∀a b:Multiplicative K,
+theorem roots_commute : Pairwise (fun i j=>∀a b:Multiplicative K,
     Commute (selectedRootHom A hd hs hp ho K (f i).val a)
       (selectedRootHom A hd hs hp ho K (f j).val b)) := by
   intro i j hij a b

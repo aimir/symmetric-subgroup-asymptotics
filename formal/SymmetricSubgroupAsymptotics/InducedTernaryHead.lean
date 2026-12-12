@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.InducedMackeyDecomposition
-import SymmetricSubgroupAsymptotics.InducedDoubleCosetIndices
-import SymmetricSubgroupAsymptotics.RepresentationCoordinateHeads
-import SymmetricSubgroupAsymptotics.TraceyTernaryPrimePower
+module
+
+public import SymmetricSubgroupAsymptotics.InducedMackeyDecomposition
+public import SymmetricSubgroupAsymptotics.InducedDoubleCosetIndices
+public import SymmetricSubgroupAsymptotics.RepresentationCoordinateHeads
+public import SymmetricSubgroupAsymptotics.TraceyTernaryPrimePower
+
+@[expose] public section
 
 /-! The actual Sylow/Mackey filtration gives the general ternary Gaussian
 bound from the explicit published prime-power input. All coordinate

@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierCrossing16
-import SymmetricSubgroupAsymptotics.NormalSubgroupSaturationHeadBounds
-import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalHead16T1547
-import Mathlib.Data.Nat.Log
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierCrossing16
+public import SymmetricSubgroupAsymptotics.NormalSubgroupSaturationHeadBounds
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalHead16T1547
+public import Mathlib.Data.Nat.Log
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Exact capacities of the original derived intersection in every crossing
 normal of the four pair-family masters. The maximum includes every original
 ambient-normal subgroup of the intersection. It is not a maximum over a
 stored profile list. The second radical belongs to the same original N. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

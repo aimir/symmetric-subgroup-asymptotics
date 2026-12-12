@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDRootBasisAction
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSimpleWeyl
-import SymmetricSubgroupAsymptotics.CFSGMatrixDisjointPairRotations
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDRootBasisAction
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSimpleWeyl
+public import SymmetricSubgroupAsymptotics.CFSGMatrixDisjointPairRotations
+
+@[expose] public section
 
 /-! A chain Weyl word in the original type-D root matrices is a pair
 of disjoint quarter-turns. It has fourth power one and is not scalar,
@@ -51,7 +55,6 @@ theorem chainWeylMatrix_nonscalar (r : ℕ) (i : Fin r) (c : K) :
     omega
   intro h
   have hv := congrArg (fun M : Mat K (r + 1) => M *ᵥ Pi.single (Sum.inl i.castSucc) 1) h
-  dsimp only at hv
   rw [chainWeylMatrix_rotation, ← Matrix.mulVec_mulVec,
     CFSGMatrixPairRotation.rotation_basis_other K _ _ _
       (by intro h; cases h) (by intro h; cases h),

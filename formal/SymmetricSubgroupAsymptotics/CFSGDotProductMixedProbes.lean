@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHyperbolicNonzeroLevelConnected
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHyperbolicNonzeroLevelConnected
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+@[expose] public section
 
 /-! At a nonzero dot-product level one can choose an actual mixed
 orthogonal probe pair, each pairing nontrivially with the source. The
 construction works over the binary field and uses only a nonzero kernel
 vector plus the proved two-functional prescription. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGDotProductMixedProbes
@@ -15,7 +20,7 @@ variable {K I : Type} [Field K] [Fintype I] [DecidableEq I]
 theorem exists_nonzero_kernel (hI : 2 ≤ Fintype.card I) (f : (I → K) →ₗ[K] K) :
     ∃ z : I → K, z ≠ 0 ∧ f z = 0 := by
   have hr : Module.finrank K f.range ≤ 1 := by
-    simpa only [Module.finrank_self] using (Submodule.finrank_le (R := K) f.range)
+    simpa only [Module.finrank_self] using! (Submodule.finrank_le (R := K) f.range)
   have hd := f.finrank_range_add_finrank_ker
   rw [Module.finrank_fintype_fun_eq_card] at hd
   have hk : 1 ≤ Module.finrank K f.ker := by omega
@@ -27,7 +32,7 @@ theorem exists_mixed_probes (hI : 2 ≤ Fintype.card I) (x y : I → K)
     (hxy : dotProduct x y ≠ 0) :
     ∃ p q : I → K, dotProduct p q = 0 ∧ dotProduct y p ≠ 0 ∧ dotProduct x q ≠ 0 := by
   classical
-  have hyx : dotProduct y x ≠ 0 := by simpa only [dotProduct_comm] using hxy
+  have hyx : dotProduct y x ≠ 0 := by simpa only [dotProduct_comm] using! hxy
   have hx : x ≠ 0 := by
     intro he
     exact hxy (by rw [he, zero_dotProduct])
@@ -44,7 +49,7 @@ theorem exists_mixed_probes (hI : 2 ≤ Fintype.card I) (x y : I → K)
     rw [map_smul, map_add, hz, add_zero] at he
     change a * dotProduct y x = dotProduct y x at he
     have ha1 : a = 1 := mul_right_cancel₀ hyx (he.trans (one_mul _).symm)
-    have hp : x = x + z := by simpa only [ha1, one_smul] using ha
+    have hp : x = x + z := by simpa only [ha1, one_smul] using! ha
     exact hz0 ((add_left_cancel ((add_zero x).trans hp)).symm)
   have hp0 : p ≠ 0 := fun he => hpn (he ▸ (Submodule.span K {x}).zero_mem)
   have hxn : x ∉ Submodule.span K {p} := not_mem_span_reverse hx hpn

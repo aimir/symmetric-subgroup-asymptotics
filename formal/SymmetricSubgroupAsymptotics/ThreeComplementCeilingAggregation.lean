@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.BinaryAffineThreeComplementOneEnvelope
-import SymmetricSubgroupAsymptotics.CentralBinomialNormalizedAntitone
-import SymmetricSubgroupAsymptotics.OddSmallComplementCeilingAggregation
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryAffineThreeComplementOneEnvelope
+public import SymmetricSubgroupAsymptotics.CentralBinomialNormalizedAntitone
+public import SymmetricSubgroupAsymptotics.OddSmallComplementCeilingAggregation
+
+@[expose] public section
 
 /-! The natural top ceiling for three times a binary primary degree.
 All dimensions and exponents are covered except the two dimension-two
 starting exponents, whose actual shared-head proof is separate. The
 scope guard is purely arithmetic; no fitting inequality is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ThreeComplementCeilingAggregation
 open ActualWreathChooseDivisorCapacity
@@ -27,7 +32,7 @@ private theorem rate_le_six (a : ℕ) (ha : 6 ≤ a) : primaryRate 2 a ≤ 5/16 
   have h6 : primaryRate 2 6 = 5/16 := by
     norm_num [primaryRate,show Nat.choose 6 3 = 20 by decide]
   have hle : primaryRate 2 a ≤ primaryRate 2 6 := by
-    simpa only [primaryRate,show (2 : ℕ)-1 = 1 by decide,Nat.mul_one] using hh
+    simpa only [primaryRate,show (2 : ℕ)-1 = 1 by decide,Nat.mul_one] using! hh
   exact hle.trans_eq h6
 
 private theorem rate_le_seven (a : ℕ) (ha : 7 ≤ a) : primaryRate 2 a ≤ 35/128 := by
@@ -35,7 +40,7 @@ private theorem rate_le_seven (a : ℕ) (ha : 7 ≤ a) : primaryRate 2 a ≤ 35/
   have h7 : primaryRate 2 7 = 35/128 := by
     norm_num [primaryRate,show Nat.choose 7 3 = 35 by decide]
   have hle : primaryRate 2 a ≤ primaryRate 2 7 := by
-    simpa only [primaryRate,show (2 : ℕ)-1 = 1 by decide,Nat.mul_one] using hh
+    simpa only [primaryRate,show (2 : ℕ)-1 = 1 by decide,Nat.mul_one] using! hh
   exact hle.trans_eq h7
 
 theorem aggregate_le (a d t : ℕ) (ha : 6 ≤ a) (hd : 1 ≤ d)

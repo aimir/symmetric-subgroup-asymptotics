@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.SemisimpleNormalChart
-import Mathlib.Tactic
+module
+
+public import SymmetricSubgroupAsymptotics.SemisimpleNormalChart
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-! # Structural data for primitive semisimple compression -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -26,9 +31,9 @@ theorem primitiveSocle_degree_le_power
         have hsmall : k + 3 ≤ 2 * (k + 2) := by omega
         have hmul : 2 * (k + 2) ≤ ell * (k + 2) :=
           Nat.mul_le_mul_right (k + 2) hell
-        simpa only [Nat.mul_comm] using hsmall.trans hmul
+        simpa only [Nat.mul_comm] using! hsmall.trans hmul
       have ih' : 2 * ((k + 2) * q) ≤ ell ^ (k + 2) := by
-        simpa only [Nat.add_comm] using ih
+        simpa only [Nat.add_comm] using! ih
       calc
         2 * ((2 + Nat.succ k) * q) = 2 * ((k + 3) * q) := by
           rw [show 2 + Nat.succ k = k + 3 by omega]

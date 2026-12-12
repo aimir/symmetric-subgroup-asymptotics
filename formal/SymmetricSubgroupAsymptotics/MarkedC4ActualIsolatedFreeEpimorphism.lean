@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualIsolatedFreeFibre
 This is the exact Goursat input for arbitrary-normal-F RDT Theorem 4.6,
 retaining the actual residual group (including its one global mark). -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualIsolatedFreeEpimorphism

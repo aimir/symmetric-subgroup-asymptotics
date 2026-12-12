@@ -7,6 +7,8 @@ normal-rank and order premises of the numerical incidence bound are proved
 internally from their original actions. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -24,7 +26,7 @@ theorem prime_coefficient_le {p : ℕ} (hp : 5 ≤ p) :
     have hn : p ≤ 2^p := (Nat.lt_two_pow_self (n := p)).le
     have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2) hpR
       (show (p : ℝ) ≤ (2 : ℝ)^p by exact_mod_cast hn)
-    simpa only [Real.logb_pow,Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),mul_one] using hh
+    simpa only [Real.logb_pow,Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),mul_one] using! hh
   have hfirst : (Real.logb 2 p/(p-1))*(1/(p : ℝ)) ≤ 1/(p-1) := by
     apply (mul_le_mul_of_nonneg_right
       (div_le_div_of_nonneg_right hlog hpred.le) (one_div_nonneg.mpr hpR.le)).trans_eq
@@ -62,7 +64,7 @@ theorem subdirect_card_le (p : ℕ) [Fact p.Prime] (hp : 5 ≤ p)
     (by
       intro i N _
       have h := CFSGPrimeOrdinaryActualDegreeProfile.normalGen_real_le_div p (U i) (hU i) N
-      simpa only [one_div_mul_eq_div] using h)
+      simpa only [one_div_mul_eq_div] using! h)
   apply hc.trans
   apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
   apply Real.rpow_le_rpow_of_exponent_le (by norm_num : (1 : ℝ) ≤ 2)

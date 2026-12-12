@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryS16JointAxisRouting
-import SymmetricSubgroupAsymptotics.BinaryCarrierCertifiedPositivity
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16JointAxisRouting
+public import SymmetricSubgroupAsymptotics.BinaryCarrierCertifiedPositivity
+
+@[expose] public section
 
 /-!
 # The complete certified canonical word for the S16 residual sector
@@ -10,6 +14,7 @@ then supplies the producer's required noncritical cell without extra marking.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 

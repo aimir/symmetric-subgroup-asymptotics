@@ -13,6 +13,7 @@ correlated normal subgroups; only their proved abelianity permits use of
 ambient normal generators. The smaller quotient uses inverse pairs and
 retains its rounded S3 exception. No same-degree callback occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.OddPrimePowerAffineBlockOrdinaryGeneratorInduction
@@ -35,7 +36,7 @@ theorem normalGen_translationKernel_le_half [Nontrivial X] :
   letI : Fintype X := Fintype.ofFinite X
   have huniform : UniformSubrepresentationGeneratorBound
       (blockRepresentation b hb x₀ P hprimitive C) (C.d*(Nat.card X/2)) := by
-    simpa only [PrimitiveAffineProfile.ElementaryChart.d] using
+    simpa only [PrimitiveAffineProfile.ElementaryChart.d] using!
       BlockMonomialPolynomialOrbitGenerators.uniform_of_transitive
         (blockRepresentation b hb x₀ P hprimitive C)
         (blockRepresentation_single b hb x₀ P hprimitive C)
@@ -73,7 +74,7 @@ theorem half_degree_of_odd_affine_fibres [Nontrivial X]
     rw [Nat.card_prod] at hh
     exact hh.symm
   have hq : q = P.p^C.d := by
-    simpa only [PrimitiveAffineProfile.ElementaryChart.d] using
+    simpa only [PrimitiveAffineProfile.ElementaryChart.d] using!
       P.degree_eq_prime_pow_finrank C.equiv origin
   have hd : 1 ≤ C.d := C.d_pos
   have hp3 : 3 ≤ P.p := P.p_prime.odd_iff.mp (P.p_prime.odd_of_ne_two hp)
@@ -86,7 +87,7 @@ theorem half_degree_of_odd_affine_fibres [Nontrivial X]
     have hnv : C.equiv.symm v ≠ 1 := by
       intro h
       apply hv
-      simpa only [C.equiv.apply_symm_apply,map_one] using congrArg C.equiv h
+      simpa only [C.equiv.apply_symm_apply,map_one] using! congrArg C.equiv h
     have he' : (C.equiv.symm v)⁻¹ = C.equiv.symm v :=
       (map_inv C.equiv.symm v).symm.trans (congrArg C.equiv.symm he)
     exact PrimitiveAffineOddOrdinaryInduction.translation_inverse_ne_self P hp _ hnv he'
@@ -94,7 +95,7 @@ theorem half_degree_of_odd_affine_fibres [Nontrivial X]
     (Nat.card_congr C.equiv).symm.trans (P.card_eq origin)
   have hpairs : 2*Nat.card (Pairs b hb x₀ P hprimitive C) ≤ q-1 := by
     have hh := AbelianAutomorphismInversionPairs.two_mul_pairCard_le (V:=Multiplicative C.V) hfree
-    simpa only [hcard] using hh
+    simpa only [hcard] using! hh
   obtain ⟨v,hv⟩ := exists_ne (1 : Multiplicative C.V)
   letI : Nonempty (Pairs b hb x₀ P hprimitive C) :=
     ⟨FreeInvolutionPairQuotient.mk
@@ -105,7 +106,7 @@ theorem half_degree_of_odd_affine_fibres [Nontrivial X]
   have hpoints : 2*Nat.card Y ≤ (q-1)*t := by
     change 2*Nat.card (Pairs b hb x₀ P hprimitive C × X) ≤ (q-1)*t
     rw [Nat.card_prod]
-    simpa only [Nat.mul_assoc] using Nat.mul_le_mul_right t hpairs
+    simpa only [Nat.mul_assoc] using! Nat.mul_le_mul_right t hpairs
   have hsum : (q-1)*t+t = q*t := by
     calc
       (q-1)*t+t = ((q-1)+1)*t := by ring
@@ -176,11 +177,11 @@ theorem subgroup_half_degree_generators (n : ℕ) (J : Subgroup (Equiv.Perm (Fin
   let C := P.elementaryChart D.component_preprimitive
   let origin : D.Fibre := ⟨ω₀,D.map_base⟩
   have hbase : PermutationOrdinarySmallerActions.SmallerActionBound (Nat.card (Fin n)) := by
-    simpa only [Nat.card_fin] using
+    simpa only [Nat.card_fin] using!
       PermutationOrdinarySmallerActions.smallerActionBound_of_subgroup_generators n hbelow
   have hh := OddPrimePowerAffineBlockOrdinaryGeneratorInduction.exists_half_degree_generators
     D.map D.map_equivariant D.base P D.component_preprimitive C origin hp hfive hbase
-  simpa only [Nat.card_fin] using hh
+  simpa only [Nat.card_fin] using! hh
 
 
 end SymmetricSubgroupAsymptotics.OddPrimePowerAffineBlockOrdinaryGeneratorInduction

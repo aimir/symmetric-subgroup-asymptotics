@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryCoverage
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCoverage
+
+@[expose] public section
 
 /-! Normal-registry edges can be checked by generator membership and exact
 orders, without storing every element of every enlarged normal subgroup. -/

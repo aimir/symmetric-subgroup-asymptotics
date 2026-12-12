@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGPSLTwoSimpleIndexReduction
-import SymmetricSubgroupAsymptotics.CFSGTypeAOuterCardinality
-import SymmetricSubgroupAsymptotics.CFSGTypeAOuterIndexNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPSLTwoSimpleIndexReduction
+public import SymmetricSubgroupAsymptotics.CFSGTypeAOuterCardinality
+public import SymmetricSubgroupAsymptotics.CFSGTypeAOuterIndexNumerics
+
+@[expose] public section
 
 /-! The entire original type-A family is discharged from the concrete
 simple-index residual. Higher rank uses the actual root geometry and
 coordinate reconstruction; rank one keeps the separately proved
 square-scalar bound, including its original small-field guard. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

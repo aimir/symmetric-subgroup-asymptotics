@@ -8,6 +8,7 @@ import Mathlib.Tactic.FinCases
 family. A binary seed row is excluded only by the stated nonbinary source
 hypothesis; the other selected H128 targets have literal canonical indices. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 

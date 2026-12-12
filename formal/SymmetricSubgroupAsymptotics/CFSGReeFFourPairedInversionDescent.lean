@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGNonpositiveCoordinateCone
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordDescent
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPairedDescentPrefixes
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedWordClassification
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLatticeWord
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNonpositiveCoordinateCone
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordDescent
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPairedDescentPrefixes
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedWordClassification
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLatticeWord
+
+@[expose] public section
 
 /-! Negativity on the three indicated simple roots gives an actual
 three- or six-step inversion drop. Each intermediate root is handled
 by its certified nonnegative integer coordinates, before field reduction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix

@@ -15,6 +15,7 @@ certificates built from two five-cycles. All conclusions retain the
 original literal groups, coordinates, and stored capacity two. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

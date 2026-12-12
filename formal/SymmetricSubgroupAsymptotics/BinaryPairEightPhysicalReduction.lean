@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryPairRankTwoTwistCharacter
-import SymmetricSubgroupAsymptotics.BinaryPairRankTwoZeroParity
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairRankTwoTwistCharacter
+public import SymmetricSubgroupAsymptotics.BinaryPairRankTwoZeroParity
+
+@[expose] public section
 
 /-!
 # The complete eight-pair reduction with actual parity resolved
@@ -12,6 +16,7 @@ existing carrier owners remains a separate obligation.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame

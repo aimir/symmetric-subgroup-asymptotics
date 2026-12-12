@@ -11,6 +11,7 @@ columns `x, cycle x`; only scalar identities over `ZMod 4` are decided.
 In particular this is not an elementary-abelian or semisimplicity argument. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace SymmetricSubgroupAsymptotics
 namespace QuaternaryTernaryInvariantPlane

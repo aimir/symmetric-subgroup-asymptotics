@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourAllRootImageConstraint
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourAllRootImageConstraint
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRoots
+
+@[expose] public section
 
 /-! Every original F4 root operator intertwines with its literal folded
 matrix root unit on the SAME base-changed integral image. All simple

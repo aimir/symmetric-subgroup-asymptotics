@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.AdditiveNonzeroOrbitIndex
-import SymmetricSubgroupAsymptotics.CFSGHeisenbergFiniteFieldIndex
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergIndex
-import Mathlib.Algebra.Group.Subgroup.Finite
-import Mathlib.GroupTheory.SemidirectProduct
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.AdditiveNonzeroOrbitIndex
+public import SymmetricSubgroupAsymptotics.CFSGHeisenbergFiniteFieldIndex
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergIndex
+public import Mathlib.Algebra.Group.Subgroup.Finite
+public import Mathlib.GroupTheory.SemidirectProduct
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! A dimension-uniform SAME-subgroup Heisenberg index bound. The
 actual Heisenberg kernel preimage and the actual Levi projection come

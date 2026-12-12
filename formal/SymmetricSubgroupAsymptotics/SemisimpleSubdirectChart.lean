@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.SemisimpleOuterFibre
-import SymmetricSubgroupAsymptotics.PerfectSubdirect
+module
+
+public import SymmetricSubgroupAsymptotics.SemisimpleOuterFibre
+public import SymmetricSubgroupAsymptotics.PerfectSubdirect
+
+@[expose] public section
 
 /-!
 # Semisimple charts for full subdirect products
@@ -17,6 +21,7 @@ required.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedVariables false
 noncomputable section
 open scoped Classical
@@ -160,7 +165,7 @@ theorem semisimpleGroupChartOrigins_of_subdirect_fin :
         (fun i ↦ hcenterless i.succ) A af haf ha_inj
       let K : Subgroup (S 0) := p.ker.map g
       letI : K.Normal := Subgroup.Normal.map inferInstance g (hs 0)
-      rcases Subgroup.Normal.eq_bot_or_eq_top (H := K) inferInstance with hK | hK
+      rcases Subgroup.Normal.eq_bot_or_eq_top (H := K) with hK | hK
       · have hker : p.ker = ⊥ := by
           apply le_antisymm
           · intro x hx
@@ -174,7 +179,8 @@ theorem semisimpleGroupChartOrigins_of_subdirect_fin :
             refine Fin.cases ?_ (fun j ↦ ?_) i
             · simpa only [map_one] using hg
             · have hd : d x = 1 := congrArg Subtype.val hx
-              simpa only [map_one] using congrFun hd j
+              simp only [map_one]
+              exact congrFun hd j
           · exact bot_le
         have hp : Function.Bijective p :=
           ⟨(MonoidHom.ker_eq_bot_iff p).mp hker, d.rangeRestrict_surjective⟩
@@ -386,8 +392,9 @@ def chartOfNormalCoordinateMapsOrigins
       (C.coordinate f i j).range = ⊥ ∨
         Function.Surjective (C.coordinate f i j) := by
     letI : IsSimpleGroup (C.factor j) := C.simple j
+    letI : (C.coordinate f i j).range.Normal := hn i j
     rcases Subgroup.Normal.eq_bot_or_eq_top
-      (H := (C.coordinate f i j).range) (hn i j) with h | h
+      (H := (C.coordinate f i j).range) with h | h
     · exact Or.inl h
     · exact Or.inr (MonoidHom.range_eq_top.mp h)
   have hcoord_injective : Function.Injective (fun x p ↦ coord p x) := by

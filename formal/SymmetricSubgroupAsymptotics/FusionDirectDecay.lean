@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.FusionDirectKernelAssembly
+module
+
+public import SymmetricSubgroupAsymptotics.FusionDirectKernelAssembly
+
+@[expose] public section
 
 /-! Fixed even-prefix first moments give exponentially small forward
 coefficients without a coarse estimate for the total subgroup count.
@@ -6,6 +10,7 @@ The original factorials, normalizer divisor and guarded benchmark remain
 literal. Only a fixed polynomial is added when the graph prefix is kept
 in the smaller continuation degree. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical

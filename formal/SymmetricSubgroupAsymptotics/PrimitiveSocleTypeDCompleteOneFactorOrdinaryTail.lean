@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleModelPairOrdinaryTail
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationModels
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDProperIndexOrderBudget
-import SymmetricSubgroupAsymptotics.CFSGClassicalSufficientSimpleIndexReduction
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleModelPairOrdinaryTail
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationModels
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDProperIndexOrderBudget
+public import SymmetricSubgroupAsymptotics.CFSGClassicalSufficientSimpleIndexReduction
+
+@[expose] public section
 
 /-! All original type-D ranks in the one-factor ordinary tail. The same
 actual model supplies its proved generating pair and local outer budget.
@@ -9,6 +13,7 @@ Rank four consumes the already proved sufficient triality outer budget;
 higher ranks consume the proved sharp outer bound. No group-classification
 catalogue, global generation input, or scalar-fitting hypothesis is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleTypeDCompleteOneFactorOrdinaryTail
 open PrimitiveSocleRawStructure

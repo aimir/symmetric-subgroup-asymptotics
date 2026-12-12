@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticFirstLowerLongRoot
-import SymmetricSubgroupAsymptotics.CFSGSymplecticLongRootCommutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticFirstLowerLongRoot
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticLongRootCommutation
+
+@[expose] public section
 
 /-! Exact propagation by the cleaned mixed word, before the pure Weyl
 word has been recovered. Every membership remains in the original
 subgroup or its injective inclusion in the same matrix-unit group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
 open CFSGMonomialUnitRootAction
@@ -33,9 +38,9 @@ theorem cleanMixed_upper_step (K : Type) [Field K] (r : ℕ) (hr : 0 < r)
     (fun i => coxeterSign_ne_zero K r ((coxeterCycle r).symm i))
     (show (Sum.inl j : Index (r + 1)) ≠ Sum.inr j by intro h; cases h) hRoot (by
       intro b
-      simpa only [Equiv.symm_symm, hp, hn] using
+      simpa only [Equiv.symm_symm, hp, hn] using!
         initialShort_commutes_upper_long K r hr k hk 1 b)
-  simpa only [Equiv.symm_symm, hp, hn] using hh
+  simpa only [Equiv.symm_symm, hp, hn] using! hh
 
 theorem cleanMixed_upper_last_to_lower_zero (K : Type) [Field K] (r : ℕ) (hr : 0 < r)
     (H : Subgroup ((Mat K (r + 1))ˣ)) (hY : (cleanMixedWeyl K r).val ∈ H)
@@ -52,9 +57,9 @@ theorem cleanMixed_upper_last_to_lower_zero (K : Type) [Field K] (r : ℕ) (hr :
     (show (Sum.inl (Fin.last r) : Index (r + 1)) ≠ Sum.inr (Fin.last r) by intro h; cases h)
     hRoot (by
       intro b
-      simpa only [Equiv.symm_symm, coxeterCycle_inl_last, coxeterCycle_inr_last] using
+      simpa only [Equiv.symm_symm, coxeterCycle_inl_last, coxeterCycle_inr_last] using!
         initialShort_commutes_lower_zero K r hr 1 b)
-  simpa only [Equiv.symm_symm, coxeterCycle_inl_last, coxeterCycle_inr_last] using hh
+  simpa only [Equiv.symm_symm, coxeterCycle_inl_last, coxeterCycle_inr_last] using! hh
 
 theorem firstLowerLongRoot_mem_of_cleanMixed (K : Type) [Field K] (r : ℕ) (hr : 0 < r)
     (H : Subgroup (elementaryRootGroup K (r + 1)))

@@ -1,11 +1,16 @@
-import Mathlib.Algebra.Group.Conj
-import Mathlib.Algebra.Group.Subgroup.Ker
-import Mathlib.GroupTheory.Subgroup.Simple
+module
+
+public import Mathlib.Algebra.Group.Conj
+public import Mathlib.Algebra.Group.Subgroup.Ker
+public import Mathlib.GroupTheory.Subgroup.Simple
+
+@[expose] public section
 
 /-! A representation of the automorphism group is faithful as soon as its
 restriction to inner automorphisms is faithful. For a simple source group,
 one moved object is enough to verify this restriction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGInnerActionFaithfulness
 variable {G P : Type*} [Group G] [Group P]
 

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBFixedMiddleBlock
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGeneralLinearForm
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBArbitraryShearMembership
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBFixedMiddleBlock
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGeneralLinearForm
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBArbitraryShearMembership
+
+@[expose] public section
 
 /-! A literal special B isometry fixing the middle vector and preserving
 the positive block factors as its actual GL paired lift followed by an
 actual original elementary alternating shear. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -44,7 +49,7 @@ theorem fixed_middle_factor (h2 : (2 : K) ≠ 0) (s : ℕ)
       Matrix.fromBlocks M.toBlocks₁₁ M.toBlocks₁₂ 0 M.toBlocks₂₂ =
         CFSGHyperbolicTriangularDeterminant.hyperbolicGram := by
     simpa only [← hM, CFSGHyperbolicTriangularDeterminant.hyperbolicGram,
-      Matrix.zero_mul, Matrix.mul_zero, add_zero, zero_add, one_mul, mul_one] using he
+      Matrix.zero_mul, Matrix.mul_zero, add_zero, zero_add, one_mul, mul_one] using! he
   have hAD := CFSGHyperbolicTriangularDeterminant.diagonal_pairing h2
     M.toBlocks₁₁ M.toBlocks₁₂ M.toBlocks₂₂ hp
   have hdet : M.toBlocks₁₁.det ≠ 0 := by

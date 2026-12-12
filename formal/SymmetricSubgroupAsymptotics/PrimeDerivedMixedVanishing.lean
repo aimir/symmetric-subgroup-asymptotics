@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimeDerivedCrossingCommutator
-import SymmetricSubgroupAsymptotics.PrimeRelativeCharacterKernel
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeDerivedCrossingCommutator
+public import SymmetricSubgroupAsymptotics.PrimeRelativeCharacterKernel
+
+@[expose] public section
 
 /-! The complete original derived characters vanishing on [N,G] are
 exactly the parameters annihilating the actual evaluation image of N.
 The reverse implication checks literal mixed commutator generators in
 the same original character kernel. No pair-radical hypothesis is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 
@@ -17,7 +22,8 @@ variable (p : ℕ) [Fact p.Prime] {G : Type*} [Group G] [Finite G]
 theorem derivedCharactersVanishingOn_mixedCommutator_eq_joint
     (N : Subgroup G) :
     derivedCharactersVanishingOn p ⁅N, (⊤ : Subgroup G)⁆ =
-      linearJointAnnihilator (derivedEvaluationBilinearMap p hker)
+      linearJointAnnihilator (k := ZMod p) (L := primeRelativeCharacters p (commutator G))
+        (V := PrimeAbelianization p G) (U := Module.Dual (ZMod p) (PrimeAbelianization p G)) (derivedEvaluationBilinearMap p hker)
         (primeDerivedImage p N) := by
   apply le_antisymm (derivedCharactersVanishingOn_mixedCommutator_le_joint p hker N)
   intro χ hχ

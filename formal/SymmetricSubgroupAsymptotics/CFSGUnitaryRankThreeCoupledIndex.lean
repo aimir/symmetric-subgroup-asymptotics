@@ -6,6 +6,7 @@ rank-three unitary group. A genuine surviving central root moves a coset
 of each proper subgroup; its pulled-back stabilizer supplies the coupled
 binary24 or ternary48 bound. No faithful extension embedding is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -58,7 +59,7 @@ private theorem normalizer_index_of_central_survival
   obtain ⟨x, hx⟩ := CFSGConjugateSubgroupDegree.exists_moved_coset_of_ne_one H hH _ ha
   letI : MulAction (rankThreeNormalizerExtension q) (G ⧸ H) := MulAction.compHom _ F
   have hb := normalizer_degree_of_central_motion q b hindex x a hx
-  simpa only [Subgroup.index_eq_card] using hb
+  simpa only [Subgroup.index_eq_card] using! hb
 
 private theorem rankThree_original_coupled_index
     (q : CFSG.PrimePower) (b : ℕ)

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSLRootParameterAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationAdjacentSL
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSLRootParameterAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationAdjacentSL
+
+@[expose] public section
 
 /-! Adjacent row conjugators suffice for the actual SL parameter action.
 All other rows are obtained from proved adjacent generation inside the
 intertwining-pair group, so ambient central discrepancies do not require
 an SL embedding or a presentation hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSLAdjacentRootParameterAction
 open CFSGTypeAElementaryMatrices CFSGSLRootParameterAction
@@ -43,7 +48,7 @@ theorem field_power_le_proper_index [Finite F] [Finite G] [IsSimpleGroup G]
       ∃g:G,∀v:Fin n→F,g*psi (Multiplicative.ofAdd v)=
         psi (Multiplicative.ofAdd ((elementary hij a).toLin' v))*g)
     (H:Subgroup G)(hH:H≠⊤) : Nat.card F^n≤H.index := by
-  simpa only [Fintype.card_fin] using CFSGSLRootParameterAction.field_power_le_proper_index
+  simpa only [Fintype.card_fin] using! CFSGSLRootParameterAction.field_power_le_proper_index
     psi b c hbc hpsi (rows_of_adjacent psi hadj) H hH
 
 end SymmetricSubgroupAsymptotics.CFSGSLAdjacentRootParameterAction

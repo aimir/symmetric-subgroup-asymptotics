@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientOuterCoefficientPilot
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientOuterCoefficientPilot
+
+@[expose] public section
 
 /-! Each positive folded simple root has a coefficient-one linear entry
 and a zero quadratic entry on the actual norm-pair labels. This selected

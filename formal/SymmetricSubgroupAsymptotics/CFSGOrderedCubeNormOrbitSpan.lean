@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrderedCubeOperatorExpansion
-import SymmetricSubgroupAsymptotics.CFSGCubicNormCurveSpan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrderedCubeOperatorExpansion
+public import SymmetricSubgroupAsymptotics.CFSGCubicNormCurveSpan
+
+@[expose] public section
 
 /-! A cubic Frobenius-parameter orbit spans all eight ordered tensor
 words over the extension field; its differences span the seven raised
 words. The passage to a particular fixed group and its base field is
 deliberately separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrderedCubeNormOrbitSpan

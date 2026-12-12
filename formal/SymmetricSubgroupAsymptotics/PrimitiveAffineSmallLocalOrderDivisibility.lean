@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineComplementGLDivisibility
-import SymmetricSubgroupAsymptotics.PrimitiveAffinePrimeLineCoordinates
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDimensionOrder
-import Mathlib.Data.Nat.Prime.Int
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineComplementGLDivisibility
+public import SymmetricSubgroupAsymptotics.PrimitiveAffinePrimeLineCoordinates
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineDimensionOrder
+public import Mathlib.Data.Nat.Prime.Int
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 /-! Literal small affine orders, through the original translation subgroup
 and its faithful complement representation. The prime-degree statement
 uses the actual prime-line embedding; degree nine uses the actual
 positive translation dimension. No finite group catalogue is invoked. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineSmallLocalOrderDivisibility
@@ -43,12 +48,12 @@ theorem card_dvd_prime_mul_pred (p : ℕ) [Fact p.Prime] (x : X)
 include P in
 theorem card_dvd_twenty (x : X) (hdegree : Nat.card X = 5) : Nat.card G ∣ 20 := by
   letI : Fact (Nat.Prime 5) := ⟨by decide⟩
-  simpa using card_dvd_prime_mul_pred P 5 x hdegree
+  simpa using! card_dvd_prime_mul_pred P 5 x hdegree
 
 include P in
 theorem card_dvd_forty_two (x : X) (hdegree : Nat.card X = 7) : Nat.card G ∣ 42 := by
   letI : Fact (Nat.Prime 7) := ⟨by decide⟩
-  simpa using card_dvd_prime_mul_pred P 7 x hdegree
+  simpa using! card_dvd_prime_mul_pred P 7 x hdegree
 
 include P in
 theorem card_dvd_four_hundred_thirty_two
@@ -59,7 +64,7 @@ theorem card_dvd_four_hundred_thirty_two
   letI : Finite C.V := Finite.of_injective
     (fun v : C.V => C.equiv.symm (Multiplicative.ofAdd v)) C.equiv.symm.injective
   have hpower : P.p^C.d = 3^2 := by
-    simpa only [PrimitiveAffineProfile.ElementaryChart.d,hdegree] using
+    simpa only [PrimitiveAffineProfile.ElementaryChart.d,hdegree] using!
       (P.degree_eq_prime_pow_finrank C.equiv x).symm
   obtain ⟨hp,hd⟩ := Nat.Prime.pow_inj' P.p_prime (by decide : Nat.Prime 3)
     (by have hh := C.d_pos; omega) (by decide : (2 : ℕ) ≠ 0) hpower
@@ -67,7 +72,7 @@ theorem card_dvd_four_hundred_thirty_two
   have hGL : Nat.card (Matrix.GeneralLinearGroup (Fin 2) (ZMod 3)) = 48 := by
     have he : Nat.card (Matrix.GeneralLinearGroup (Fin 2) (ZMod 3)) =
         ∏ i : Fin 2, (3^2-3^(i : ℕ)) := by
-      simpa only [Fintype.card_eq_nat_card,Nat.card_zmod] using
+      simpa only [Fintype.card_eq_nat_card,Nat.card_zmod] using!
         (Matrix.card_GL_field (𝔽 := ZMod 3) 2)
     rw [he]
     decide +kernel

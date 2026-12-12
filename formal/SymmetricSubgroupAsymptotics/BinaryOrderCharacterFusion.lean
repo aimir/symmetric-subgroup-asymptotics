@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryTargetOrderFusion
-import SymmetricSubgroupAsymptotics.BinaryCharacterFusion
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryTargetOrderFusion
+public import SymmetricSubgroupAsymptotics.BinaryCharacterFusion
+
+@[expose] public section
 
 /-!
 # Complete original-axis order or character fusion
@@ -12,6 +16,7 @@ retained. Both branches use the same original-normalizer physical sum.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 open Filter
@@ -85,7 +90,6 @@ theorem prefixDegree_moment_le (b q : ℕ) :
   | inl B => exact B.prefixDegree_moment_le b q
   | inr B =>
       simp [momentWeight, prefixDegree, subgroupCount, Nat.card_eq_fintype_card]
-      exact le_rfl
 
 end BinaryOrderCharacterCertificate
 
@@ -194,12 +198,20 @@ theorem physical_kernel_bound (hMaroti : NilpotentConjugacyClassInput)
           (C.gapParameter N) +
         fusionColdKernel b h (C.liftConstant N)
           (Nat.card (Subgroup.normalizer (U : Set (Equiv.Perm (Fin (2*h))))) : ℝ)
-          (16*C.gapParameter N) * ((subgroupCount b : ℝ)/exactBenchmark b)) :=
-  fusionPhysical_kernel_bound U b P hP C.prefixDegree C.liftConstant C.gapParameter
+          (16*C.gapParameter N) * ((subgroupCount b : ℝ)/exactBenchmark b)) := by
+  have hfin : Fintype.ofFinite (Subgroup (Equiv.Perm (Fin b))) =
+      (inferInstance : Fintype (Subgroup (Equiv.Perm (Fin b)))) := Subsingleton.elim _ _
+  have haxes : Fintype.ofFinite (Subgroup U) =
+      (inferInstance : Fintype (Subgroup U)) := Subsingleton.elim _ _
+  have hbound := fusionPhysical_kernel_bound U b P hP C.prefixDegree C.liftConstant C.gapParameter
     (fun N J => C.momentWeight N J) C.liftConstant_nonneg
     (fun N => (C.gapParameter_pos N).le) (fun N J => C.momentWeight_nonneg N J)
     (C.original_envelope hMaroti hU b P)
-    (fun N q _hq => C.momentWeight_moment_le N b q)
+    (fun N q _hq => by
+      rw [hfin]
+      exact C.momentWeight_moment_le N b q)
+  rw [haxes] at hbound
+  exact hbound
 
 end BinaryOrderCharacterSelection
 

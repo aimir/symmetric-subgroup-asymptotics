@@ -10,6 +10,7 @@ Flattening marks heads by Sum.inl and interiors by Sum.inr; decoding
 recovers the entire ordered list and hence the original multiset.
 No matrices or group actions are enumerated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteCoefficientMultisetCardinality
@@ -44,7 +45,7 @@ private theorem decode_flatten (L : List (A × List B)) :
 private theorem flatten_injective : Function.Injective (flatten (A := A) (B := B)) := by
   intro L M h
   have hh := congrArg (fun w => (decode w).2) h
-  simpa only [decode_flatten] using hh
+  simpa only [decode_flatten] using! hh
 
 private theorem length_flatten (L : List (A × List B)) :
     (flatten L).length=weight (L : Multiset (A × List B)) := by
@@ -92,7 +93,7 @@ private theorem code_injective (N : ℕ) (hN : 0 < N) :
     rw [code_spec N hN m,code_spec N hN n,he]
   have hh := congrArg (fun L : List (A × List B) => (L : Multiset (A × List B)))
     (flatten_injective hf)
-  simpa only [Multiset.coe_toList] using hh
+  simpa only [Multiset.coe_toList] using! hh
 
 theorem finite_weight [Finite A] [Finite B] (N : ℕ) (hN : 0 < N) :
     Finite {m : Multiset (A × List B) // weight m=N} := by

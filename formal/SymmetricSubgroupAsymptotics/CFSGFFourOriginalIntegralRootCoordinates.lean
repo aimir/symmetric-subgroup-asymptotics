@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalIntegralSimpleCoordinates
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalRootCoordinateOrthogonality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalIntegralSimpleCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalRootCoordinateOrthogonality
+
+@[expose] public section
 
 /-! Integral root-coordinate maps on actual E6 integer matrices. Their
 unit and crosszero values are cast from the checked rational weight proof,
@@ -7,6 +11,7 @@ yielding exact integer Kronecker coordinates BEFORE field reduction. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGFFourOriginalIntegralRootCoordinates
 open CFSG.Models.Chevalley CFSGSerreQuadraticMatrix CFSGFFourSerreMatrices
 open CFSGFFourOriginalFiftyTwoFamily CFSGFFourOriginalUnitLoweringPaths

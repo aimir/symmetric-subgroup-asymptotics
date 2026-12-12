@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierTerminalFamily
-import SymmetricSubgroupAsymptotics.TerminalAttachmentBound
-import SymmetricSubgroupAsymptotics.BinaryTerminalHallEstimate
-import SymmetricSubgroupAsymptotics.TerminalGaussianComparison
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierTerminalFamily
+public import SymmetricSubgroupAsymptotics.TerminalAttachmentBound
+public import SymmetricSubgroupAsymptotics.BinaryTerminalHallEstimate
+public import SymmetricSubgroupAsymptotics.TerminalGaussianComparison
+
+@[expose] public section
 
 /-! Exact attachment over a specified family of original tails. Each tail
 is included once, and every additional condition is tested after literal
 reconstruction. The two marks in the numerical estimate belong to that
 same tail; no preimage under a carrier epimorphism occurs here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

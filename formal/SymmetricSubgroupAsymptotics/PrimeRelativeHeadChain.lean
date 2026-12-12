@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PrimeEquivariantCharacters
-import Mathlib.GroupTheory.GroupAction.ConjAct
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeEquivariantCharacters
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+
+@[expose] public section
 
 /-! Relative heads along actual normal chains B≤C in A. The quotient is
 the literal image of C in A/B and retains the conjugation action of A/B.
@@ -117,7 +121,9 @@ theorem primeRelativeHead_chain_eq [Finite A] (hBC : B≤C) :
     ext χ
     simp only [LinearMap.mem_ker,normalChainRestriction,LinearMap.comp_apply]
     exact (normalChainKernelCharactersEquiv B C p hBC).injective.eq_iff' (map_zero _)
-  have h := (normalChainRestriction B C p hBC).finrank_range_add_finrank_ker
+  have h := LinearMap.finrank_range_add_finrank_ker (K := ZMod p)
+    (V := primeActionCharacters p (normalChainSourceAction C))
+    (V₂ := primeRelativeCharacters p B) (normalChainRestriction B C p hBC)
   rw [hk,primeActionRestriction_ker p _ _ _ _ (normalChainMap_surjective B C),
     LinearMap.finrank_range_of_inj (primeActionInflation_injective p _ _ _ _
       (normalChainMap_surjective B C))] at h

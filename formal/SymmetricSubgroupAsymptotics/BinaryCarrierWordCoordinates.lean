@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierWord
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWord
+
+@[expose] public section
 
 /-! The ordered carrier product is the dependent product of its literal
 occurrences. Each coordinate is the original factor at that list position.
@@ -6,6 +10,7 @@ Map/comap preserves whole subgroups and arbitrary original predicates; no
 permutation of occurrences or quotient by repeated types is introduced.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierWord

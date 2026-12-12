@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateQuarticSecond
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateQuarticSecond
+
+@[expose] public section
 
 /-! The negative quartic identity follows from the ACTUAL Geck opposition,
 not from assuming a kernel element commutes with opposition. Both integral

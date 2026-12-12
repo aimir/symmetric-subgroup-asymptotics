@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootAction
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalWeyl
-import Mathlib.Algebra.Group.Units.Equiv
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootAction
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalWeyl
+public import Mathlib.Algebra.Group.Units.Equiv
+
+@[expose] public section
 
 /-! A literal diagram--field automorphism of the natural Geck matrices.
 Its simple-root formula is derived from the checked ORIGINAL D4 integral
 coefficient covariance. Positive-root closure is preserved, with no
 triality-invariant total ordering of the roots. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckMatrixTwist

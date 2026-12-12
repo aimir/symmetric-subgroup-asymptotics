@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoSerreMatrices
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoSerreMatrices
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! Selected sparse-coordinate pilots for the actual natural G2 Lie
 commutant. Certificates use only integral linear combinations of the

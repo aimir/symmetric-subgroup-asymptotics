@@ -6,6 +6,9 @@ head-two correlated kernel internally; the caller supplies no coordinate
 state or finite normal list. Algebraic denominator facts remain those of
 the SAME original rank-preserving excess-one quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 variable {X : Type} [Finite X] {U : Subgroup (Equiv.Perm X)}
@@ -54,7 +57,7 @@ theorem top_twenty_nine_all_normal_unit
     exact (F.bits_mem_ambientAxis F.top.ker a.toMul).mpr a.toMul.property
   have hK : F.kernelSpace = BinaryRegularEightNaturalRegistry.chart30.space := by
     rw [← haxis]
-    simpa only [K, F.literalTopAxis_space] using hspace
+    simpa only [K, F.literalTopAxis_space] using! hspace
   exact F.top29_kernel30_all_normal_unit hU hrank hH hK N hNderived hAbQ hnonab
 
 end SymmetricSubgroupAsymptotics.BinaryPairFrame

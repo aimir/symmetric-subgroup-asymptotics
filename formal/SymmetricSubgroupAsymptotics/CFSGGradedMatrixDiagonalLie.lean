@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSupport
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSupport
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Actual diagonal adjoint action on a literal homogeneous lattice
 degree. The character is additive into the coefficient ring; no

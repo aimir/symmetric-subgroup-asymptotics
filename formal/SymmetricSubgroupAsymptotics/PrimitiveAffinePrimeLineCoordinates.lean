@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.ScalarAffineLineGroup
-import SymmetricSubgroupAsymptotics.PrimitiveAffineProfileStructure
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.Data.ZMod.Aut
+module
+
+public import SymmetricSubgroupAsymptotics.ScalarAffineLineGroup
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineProfileStructure
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.Data.ZMod.Aut
+
+@[expose] public section
 
 /-! Prime-degree affine profiles embed in the literal scalar affine line.
 The regular subgroup is identified with the additive prime field by its
 actual prime cardinality. Conjugation is transported through that same
 identification; no abstract affine-component recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffinePrimeLineCoordinates
@@ -17,12 +22,12 @@ variable (p : ℕ) [Fact p.Prime]
 
 /-- Every automorphism of the additive prime field is scalar multiplication. -/
 def primeAutScalar : MulAut (Multiplicative (ZMod p)) ≃* (ZMod p)ˣ :=
-  (MulAutMultiplicative (ZMod p)).trans (ZMod.AddAutEquivUnits p)
+  (MulAutMultiplicative (ZMod p)).trans (ZMod.AddAutEquivUnits p).toMultiplicative
 
 theorem primeAutScalar_action (f : MulAut (Multiplicative (ZMod p))) :
     scalarAction (ZMod p) (primeAutScalar p f) = f := by
   apply (MulAutMultiplicative (ZMod p)).injective
-  exact (ZMod.AddAutEquivUnits p).symm_apply_apply
+  exact (ZMod.AddAutEquivUnits p).toMultiplicative.symm_apply_apply
     (MulAutMultiplicative (ZMod p) f)
 
 section Semidirect

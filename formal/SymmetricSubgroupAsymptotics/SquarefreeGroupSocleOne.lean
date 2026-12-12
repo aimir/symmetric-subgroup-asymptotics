@@ -7,6 +7,7 @@ its socle is abelian, and an abelian Z-group is cyclic. In particular every
 group of squarefree order, including6 and10, has one socle normal generator.
 No dihedral or cyclic model classification is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics

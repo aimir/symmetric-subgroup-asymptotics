@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSquareZeroDividedPowers
-import Mathlib.Algebra.Module.LinearMap.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSquareZeroDividedPowers
+public import Mathlib.Algebra.Module.LinearMap.Basic
+
+@[expose] public section
 
 /-! The divided adjoint powers of a square-zero root have integral
 polynomial formulas. These formulas make sense in every characteristic. -/

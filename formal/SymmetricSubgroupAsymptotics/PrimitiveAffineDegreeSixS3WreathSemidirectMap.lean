@@ -11,6 +11,7 @@ are kept in the small downstream module
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -151,11 +152,11 @@ theorem semidirectMap_injective : Function.Injective semidirectMap := by
   have hcoordinate0 :
       s3TranslationCoordinate g.left.1 =
         s3TranslationCoordinate h.left.1 := by
-    simpa only [ternaryCoordinates] using congrFun hternary (0 : Fin 2)
+    simpa only [ternaryCoordinates] using! congrFun hternary (0 : Fin 2)
   have hcoordinate1 :
       s3TranslationCoordinate g.left.2 =
         s3TranslationCoordinate h.left.2 := by
-    simpa only [ternaryCoordinates] using congrFun hternary (1 : Fin 2)
+    simpa only [ternaryCoordinates] using! congrFun hternary (1 : Fin 2)
   have hsign0 : oddMarkerSign g.left.1 = oddMarkerSign h.left.1 := by
     have hs := congrArg (fun d : D8 => d.left.1) hprojection
     change oddMarkerSign g.left.1 = oddMarkerSign h.left.1 at hs

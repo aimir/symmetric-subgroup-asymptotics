@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGOpposedSubgroupKernel
-import SymmetricSubgroupAsymptotics.CFSGE6GeckGeneratedParabolics
-import SymmetricSubgroupAsymptotics.CFSGE6GeckRelativeSimpleHom
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeOpposition
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOpposedSubgroupKernel
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckGeneratedParabolics
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckRelativeSimpleHom
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeOpposition
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+
+@[expose] public section
 
 /-! On the actual fixed-root-generated E6 group, injectivity on U and
 disjoint images of U and V imply a central kernel. Strict upper
@@ -79,7 +83,7 @@ theorem upper_overgroup_opposed_witness (L : Subgroup J)
       orbitParameter_fixed K sigma true a (-1) (by simp)⟩
   · intro he
     have hconj : (MulAut.conj n) (simpleOne K sigma false a) = (MulAut.conj n) 1 := by
-      simpa only [map_one] using he
+      simpa only [map_one] using! he
     have hraw := congrArg Subtype.val ((MulAut.conj n).injective hconj)
     exact orbitParameter_one_ne_one K sigma false a hraw
 

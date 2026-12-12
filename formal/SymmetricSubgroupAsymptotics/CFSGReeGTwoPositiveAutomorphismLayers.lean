@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCharacteristicLayers
-import SymmetricSubgroupAsymptotics.CFSGInvariantQuotientAutomorphism
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCharacteristicLayers
+public import SymmetricSubgroupAsymptotics.CFSGInvariantQuotientAutomorphism
+
+@[expose] public section
 
 /-! Intrinsic U3 automorphisms act on its three actual additive field
 layers. The middle layer uses only the restricted ambient U3 action:
 the original centre is not claimed characteristic in the abstract
 abelian firstKernel. No ambient group automorphism is lifted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveAutomorphismLayers
@@ -13,7 +18,7 @@ open CFSGReeGTwoFieldParameters CFSGReeGTwoOriginalPositiveSubgroup
 open CFSGReeGTwoPositiveCentre CFSGReeGTwoPositiveFirstQuotient
 open CFSGReeGTwoPositiveDerivedKernel CFSGReeGTwoPositiveCharacteristicLayers
 
-private def restrictAut {L : Type*} [Group L] (S : Subgroup L) (hs : S.Characteristic)
+def restrictAut {L : Type*} [Group L] (S : Subgroup L) (hs : S.Characteristic)
     (f : MulAut L) : MulAut S where
   toFun u := ⟨f u.val,Subgroup.characteristic_iff_le_comap.mp hs f u.property⟩
   invFun u := ⟨f.symm u.val,Subgroup.characteristic_iff_le_comap.mp hs f.symm u.property⟩
@@ -21,7 +26,7 @@ private def restrictAut {L : Type*} [Group L] (S : Subgroup L) (hs : S.Character
   right_inv u := Subtype.ext (f.apply_symm_apply u.val)
   map_mul' u v := Subtype.ext (map_mul f u.val v.val)
 
-private def restrictAutHom {L : Type*} [Group L] (S : Subgroup L) (hs : S.Characteristic) :
+def restrictAutHom {L : Type*} [Group L] (S : Subgroup L) (hs : S.Characteristic) :
     MulAut L →* MulAut S where
   toFun := restrictAut S hs
   map_one' := by apply MulEquiv.ext; intro u; apply Subtype.ext; rfl
@@ -34,11 +39,11 @@ def firstKernelAction (m : ℕ) (hm : 1≤m) :
 theorem firstKernelAction_val (m : ℕ) (hm : 1≤m) (f : MulAut (fixedPositiveGroup m))
     (u : firstKernel m) : (firstKernelAction m hm f u).val=f u.val := rfl
 
-private theorem firstKernel_invariant (m : ℕ) (hm : 1≤m) (f : MulAut (fixedPositiveGroup m)) :
+theorem firstKernel_invariant (m : ℕ) (hm : 1≤m) (f : MulAut (fixedPositiveGroup m)) :
     (firstHom m).ker.map f.toMonoidHom=(firstHom m).ker :=
   Subgroup.characteristic_iff_map_eq.mp (firstKernel_characteristic m hm) f
 
-def firstAction (m : ℕ) (hm : 1≤m) : MulAut (fixedPositiveGroup m) →* AddAut (Field m) :=
+def firstAction (m : ℕ) (hm : 1≤m) : MulAut (fixedPositiveGroup m) →* Multiplicative (AddAut (Field m)) :=
   CFSGInvariantQuotientAutomorphism.quotientAddAutHom (firstHom m) (firstHom_surjective m)
     (MonoidHom.id _) (firstKernel_invariant m hm)
 
@@ -58,7 +63,7 @@ theorem middleKernel_invariant (m : ℕ) (hm : 1≤m) (f : MulAut (fixedPositive
   change f.symm u.val∈Subgroup.center (fixedPositiveGroup m) ↔ u.val∈Subgroup.center (fixedPositiveGroup m)
   rw [←Subgroup.mem_map_equiv (f := f),hc]
 
-def middleAction (m : ℕ) (hm : 1≤m) : MulAut (fixedPositiveGroup m) →* AddAut (Field m) :=
+def middleAction (m : ℕ) (hm : 1≤m) : MulAut (fixedPositiveGroup m) →* Multiplicative (AddAut (Field m)) :=
   CFSGInvariantQuotientAutomorphism.quotientAddAutHom (middleHom m) (middleHom_surjective m)
     (firstKernelAction m hm) (middleKernel_invariant m hm)
 
@@ -74,7 +79,7 @@ def centralEquiv (m : ℕ) : Multiplicative (Field m) ≃* Subgroup.center (fixe
 theorem centralEquiv_val (m : ℕ) (d : Multiplicative (Field m)) :
     (centralEquiv m d).val=centralHom m d := rfl
 
-private def multiplicativeAutToAdd {K : Type*} [AddCommGroup K]
+def multiplicativeAutToAdd {K : Type*} [AddCommGroup K]
     (f : MulAut (Multiplicative K)) : AddAut K where
   toFun x := (f (Multiplicative.ofAdd x)).toAdd
   invFun x := (f.symm (Multiplicative.ofAdd x)).toAdd
@@ -82,18 +87,18 @@ private def multiplicativeAutToAdd {K : Type*} [AddCommGroup K]
   right_inv x := f.apply_symm_apply (Multiplicative.ofAdd x)
   map_add' x y := map_mul f (Multiplicative.ofAdd x) (Multiplicative.ofAdd y)
 
-private def multiplicativeAutToAddHom {K : Type*} [AddCommGroup K] :
-    MulAut (Multiplicative K) →* AddAut K where
-  toFun := multiplicativeAutToAdd
+def multiplicativeAutToAddHom {K : Type*} [AddCommGroup K] :
+    MulAut (Multiplicative K) →* Multiplicative (AddAut K) where
+  toFun f := Multiplicative.ofAdd (multiplicativeAutToAdd f)
   map_one' := by apply AddEquiv.ext; intro x; rfl
   map_mul' a b := by apply AddEquiv.ext; intro x; rfl
 
-private def centralMulAction (m : ℕ) :
+def centralMulAction (m : ℕ) :
     MulAut (fixedPositiveGroup m) →* MulAut (Multiplicative (Field m)) :=
   (MulAut.congr (centralEquiv m).symm).toMonoidHom.comp
     (restrictAutHom (Subgroup.center (fixedPositiveGroup m)) inferInstance)
 
-def centralAction (m : ℕ) : MulAut (fixedPositiveGroup m) →* AddAut (Field m) :=
+def centralAction (m : ℕ) : MulAut (fixedPositiveGroup m) →* Multiplicative (AddAut (Field m)) :=
   multiplicativeAutToAddHom.comp (centralMulAction m)
 
 theorem centralAction_intertwine (m : ℕ) (f : MulAut (fixedPositiveGroup m)) (d : Field m) :

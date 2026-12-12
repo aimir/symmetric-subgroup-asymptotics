@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4GeneratorSteps
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NeighborAutomorphism
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexIsometryNeighborCount
-import Mathlib.Logic.Relation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4GeneratorSteps
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NeighborAutomorphism
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexIsometryNeighborCount
+public import Mathlib.Logic.Relation
+
+@[expose] public section
 
 /-! Actual natural elementary-D4 elements act on the SAME original
 singular two-planes and transport genuine adjacency paths. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace
@@ -23,7 +28,7 @@ theorem originalPlaneAdjacent_symm {P Q : SingularPlanes K 0}
     rw [inf_comm]
     exact h.2.1
   · intro x hx
-    exact h.2.2 x (by simpa only [sup_comm] using hx)
+    exact h.2.2 x (by simpa only [sup_comm] using! hx)
 
 def naturalPlaneImage (g : elementaryRootGroup K 4) (P : SingularPlanes K 0) : SingularPlanes K 0 :=
   ⟨P.val.map (naturalLinearHom K 4 g).toLinearMap,
@@ -58,6 +63,6 @@ theorem naturalPlaneImage_adjacent (g : elementaryRootGroup K 4) {P Q : Singular
 theorem naturalPlaneImage_reachable (g : elementaryRootGroup K 4) {P Q : SingularPlanes K 0}
     (h : Relation.ReflTransGen (originalPlaneAdjacent K) P Q) :
     Relation.ReflTransGen (originalPlaneAdjacent K) (naturalPlaneImage K g P) (naturalPlaneImage K g Q) :=
-  Relation.ReflTransGen.lift (naturalPlaneImage K g) (fun _ _ => naturalPlaneImage_adjacent K g) h
+  Relation.ReflTransGen.lift (naturalPlaneImage K g) (fun _ _ => naturalPlaneImage_adjacent K g) P Q h
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

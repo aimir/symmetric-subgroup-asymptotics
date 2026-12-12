@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryProjectiveCenter
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryProjectiveCenter
+
+@[expose] public section
 
 /-! The actual elementary symplectic central quotient is nontrivial:
 a literal terminal root transvection is nonscalar by its unit

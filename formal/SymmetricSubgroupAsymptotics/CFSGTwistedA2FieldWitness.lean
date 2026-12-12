@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAPairedFixedRoots
-import SymmetricSubgroupAsymptotics.CFSGTypeAPrimitiveUnitSquare
-import Mathlib.Tactic.Linarith
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAPairedFixedRoots
+public import SymmetricSubgroupAsymptotics.CFSGTypeAPrimitiveUnitSquare
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! Literal quadratic-extension parameters for the adjacent A2 case.
 They provide a nonzero trace-skew parameter and a fixed scalar outside

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckOrbitOneSignDetection
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPositiveTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckOrbitOneSignDetection
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPositiveTwist
+
+@[expose] public section
 
 /-! Folded orbit parameters are literal ordered products of their root
 factors. Negative word images are therefore certified factor by factor,
 with no matrix expansion or parameter-faithfulness assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

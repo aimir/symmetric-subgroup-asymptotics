@@ -7,6 +7,9 @@ dihedral product exponent four with the two crossing transpositions.
 All identities are proved by the five possible point locations, without
 enumerating the ambient symmetric group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -72,7 +75,7 @@ theorem involution_cross_rotation_pow_four (p : Equiv.Perm X) (u v a b : X)
     (huv : u ≠ v) (hua : u ≠ a) (hub : u ≠ b)
     (hva : v ≠ a) (hvb : v ≠ b) (hab : a ≠ b) :
     (p * doubleSwap u a v b) ^ 4 = 1 := by
-  have hpi : p⁻¹ = p := inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using hp)
+  have hpi : p⁻¹ = p := inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using! hp)
   have hc : p * doubleSwap u a v b * p⁻¹ = doubleSwap v a u b := by
     change (MulAut.conj p) (Equiv.swap u a * Equiv.swap v b) = _
     rw [map_mul]

@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourNormCertificateSparseWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourNormCertificateSparseWords
+
+@[expose] public section
 
 /-! The SAME selected sparse word and all its powers commute with the
 actual coefficient-field homomorphism. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourNormCertificateSparsePowers

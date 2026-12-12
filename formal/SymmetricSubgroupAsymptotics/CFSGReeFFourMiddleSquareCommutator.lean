@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareOriginalWords
-import SymmetricSubgroupAsymptotics.ThreeCentralBracketProduct
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareOriginalWords
+public import SymmetricSubgroupAsymptotics.ThreeCentralBracketProduct
+
+@[expose] public section
 
 /-! A literal all-parameter original fixed-group commutator expressing
 a conjugate of the middle square. The proof collects selected Chevalley
 parameters and returns through the faithful original map. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -31,7 +36,7 @@ theorem canonical_commutator (K : Type) [CommRing K] [CharP K 2] :
     by_cases hij : i = j.castSucc
     · subst i
       rw [if_pos rfl]
-      simpa only [one_mul] using paired_commutator K j 1 1
+      simpa only [one_mul] using! paired_commutator K j 1 1
     · rw [if_neg hij]
       exact (cross_commute K i j hij 1 1).commutator_eq
   · exact fun i j => y_bracket_commute K i j 1 1

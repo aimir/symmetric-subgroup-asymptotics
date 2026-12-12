@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalFiftyTwoFamily
-import SymmetricSubgroupAsymptotics.CFSGSerreDividedPowerPathComposition
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalFiftyTwoFamily
+public import SymmetricSubgroupAsymptotics.CFSGSerreDividedPowerPathComposition
+
+@[expose] public section
 
 /-! Actual source slots and weights for the whole-family F4 certificate:
 24 positive divided-power paths plus four signed Cartan slots. All source

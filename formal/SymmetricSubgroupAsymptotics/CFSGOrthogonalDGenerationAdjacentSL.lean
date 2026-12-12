@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryGeneration
+
+@[expose] public section
 
 /-! The literal adjacent A-chain roots generate SL in every dimension.
 This supplies the natural D chain embedding without assuming membership

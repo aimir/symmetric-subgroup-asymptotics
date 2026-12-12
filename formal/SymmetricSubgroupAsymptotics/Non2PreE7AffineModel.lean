@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelRelabel
-import SymmetricSubgroupAsymptotics.PermutationPrimeGroupRank
-import SymmetricSubgroupAsymptotics.Non2PreE7DerivedHeadBounds
-import Mathlib.GroupTheory.SemidirectProduct
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelRelabel
+public import SymmetricSubgroupAsymptotics.PermutationPrimeGroupRank
+public import SymmetricSubgroupAsymptotics.Non2PreE7DerivedHeadBounds
+public import Mathlib.GroupTheory.SemidirectProduct
+
+@[expose] public section
 
 /-!
 # Primitive affine groups `V ⋊ R`
@@ -17,6 +21,7 @@ cyclic-dual target over `F_p` on the common source `J^(t+1)`:
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 
@@ -265,7 +270,7 @@ structure DerivedLength where
   prev_ne : derivedSeries R t ≠ ⊥
 
 omit hp in
-theorem derivedLength_nonempty [hsol : IsSolvable R] (hR : R ≠ ⊥) :
+theorem derivedLength_nonempty [hsol : Group.IsSolvable R] (hR : R ≠ ⊥) :
     Nonempty (DerivedLength R) := by
   classical
   have hex : ∃ n, derivedSeries R n = ⊥ := (isSolvable_def R).mp hsol

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.TernaryFullWeightReindex
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryFullWeightReindex
+
+@[expose] public section
 
 /-! The two smallest full-coordinate ternary factors. On an empty or
 one-point coordinate set, every full-coordinate subspace is the whole
@@ -6,6 +10,7 @@ space, so its exact weighted factor is one. No finite subgroup enumeration
 or supplied numerical witness is used. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

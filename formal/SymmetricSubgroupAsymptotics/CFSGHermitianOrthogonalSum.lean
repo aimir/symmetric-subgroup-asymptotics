@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
+
+@[expose] public section
 
 /-! Exact norm decomposition on an orthogonal Hermitian sum, with its
 genuine sigma coefficient retained in every characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan

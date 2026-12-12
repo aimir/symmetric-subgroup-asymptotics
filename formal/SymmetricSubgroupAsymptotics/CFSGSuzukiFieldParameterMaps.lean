@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiFieldParameters
-import Mathlib.Algebra.CharP.Two
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiFieldParameters
+public import Mathlib.Algebra.CharP.Two
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Explicit inverse scalar maps and the twist-minus-identity obstruction
 used in the actual Suzuki torus and anisotropic norm computations. -/

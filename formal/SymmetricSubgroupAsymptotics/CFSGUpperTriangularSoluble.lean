@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGUpperUnitriangular
-import Mathlib.GroupTheory.Solvable
-import Mathlib.Algebra.Group.Units.Hom
-import Mathlib.Tactic.Abel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUpperUnitriangular
+public import Mathlib.GroupTheory.Solvable
+public import Mathlib.Algebra.Group.Units.Hom
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! A faithful upper-triangular matrix action is soluble. The proof is
 uniform in the dimension: deleting the first row and column gives the
@@ -92,7 +96,7 @@ def upperFirstDiagonalHom {F : Type u} [Field F] {n : ℕ} {G : Type u} [Group G
 
 theorem soluble_of_faithful_upper_matrix (F : Type u) [Field F] :
     ∀ (n : ℕ) (G : Type u) [Group G] (rho : G →* Matrix (Fin n) (Fin n) F),
-      Function.Injective rho → (∀ g, (rho g).BlockTriangular id) → IsSolvable G := by
+      Function.Injective rho → (∀ g, (rho g).BlockTriangular id) → Group.IsSolvable G := by
   intro n
   induction n with
   | zero =>
@@ -117,10 +121,10 @@ theorem soluble_of_faithful_upper_matrix (F : Type u) [Field F] :
       rw [hm]
       intro i j hij
       exact hupper g (by change j.val + 1 < i.val + 1; change j.val < i.val at hij; omega)
-    letI upperSoluble_tail : IsSolvable Q := ih Q rhoQ hQinj hQupper
+    letI upperSoluble_tail : Group.IsSolvable Q := ih Q rhoQ hQinj hQupper
     let f : G →* Fˣ × Q := (upperFirstDiagonalHom rho hupper).toHomUnits.prod t.rangeRestrict
-    have hker : IsSolvable f.ker := by
-      apply isSolvable_of_comm
+    have hker : Group.IsSolvable f.ker := by
+      apply Group.isSolvable_of_comm
       intro x y
       have hdiag (z : f.ker) : rho z.val 0 0 = 1 := by
         have h := congrArg (fun w : Fˣ × Q => (w.1 : F)) (MonoidHom.mem_ker.mp z.property)
@@ -135,11 +139,11 @@ theorem soluble_of_faithful_upper_matrix (F : Type u) [Field F] :
       rw [rho.map_mul, rho.map_mul]
       exact first_row_shears_commute (hupper x.val) (hdiag x) (htail x)
         (hupper y.val) (hdiag y) (htail y)
-    letI upperSoluble_kernel : IsSolvable f.ker := hker
-    apply solvable_of_ker_le_range f.ker.subtype f
+    letI upperSoluble_kernel : Group.IsSolvable f.ker := hker
+    apply Group.isSolvable_of_ker_le_range f.ker.subtype f
     rw [Subgroup.range_subtype]
 
-theorem borel_soluble (F : Type u) [Field F] (n : ℕ) : IsSolvable (borel F n) := by
+theorem borel_soluble (F : Type u) [Field F] (n : ℕ) : Group.IsSolvable (borel F n) := by
   let rho : borel F n →* Matrix (Fin n) (Fin n) F :=
     { toFun := fun g => g.val.val
       map_one' := rfl

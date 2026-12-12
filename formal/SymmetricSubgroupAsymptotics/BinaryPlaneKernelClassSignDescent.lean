@@ -6,6 +6,7 @@ class. In the one-class case the entire actual top kernel embeds in one
 native GL2(F2) coordinate. No A4/S4 top assumption, independent coordinate
 choice, or external cubic action is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneKernelClassSignDescent

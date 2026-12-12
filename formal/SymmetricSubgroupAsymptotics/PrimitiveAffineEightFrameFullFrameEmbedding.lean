@@ -12,6 +12,7 @@ the literal equivariant injection used by the finite importer.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -64,7 +65,7 @@ def translationSubmoduleFullFrameEmbedding :
         (binaryAffineLocalLinearRepresentation block P).ρ
           (localMap block P ((ambientEmbedding block a).left j))
           (v.1 ((ambientEmbedding block a).right⁻¹ • j))
-    simpa only [i, hij] using h
+    simpa only [i, hij] using! h
 
 theorem translationSubmoduleFullFrameEmbedding_injective :
     Function.Injective (translationSubmoduleFullFrameEmbedding block P) :=

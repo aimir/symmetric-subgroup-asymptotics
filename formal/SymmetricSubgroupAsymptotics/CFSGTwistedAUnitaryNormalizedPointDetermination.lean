@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMixedNormalization
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRankFourMiddleDetermination
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRankThreeFixation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMixedNormalization
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRankFourMiddleDetermination
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRankThreeFixation
+
+@[expose] public section
 
 /-! The checked original even/odd determination arguments apply to the
 literal normalized point permutation, without asserting that it comes
 from a normalized original-group automorphism. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

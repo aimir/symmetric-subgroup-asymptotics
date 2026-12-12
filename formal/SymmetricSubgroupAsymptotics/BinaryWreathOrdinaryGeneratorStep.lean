@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CentralBinaryCompressedKernelGenerators
-import SymmetricSubgroupAsymptotics.AbelianKernelOrdinaryGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CentralBinaryCompressedKernelGenerators
+public import SymmetricSubgroupAsymptotics.AbelianKernelOrdinaryGeneration
+
+@[expose] public section
 
 /-! An actual correlated binary wreath subgroup costs at most one
 half-block module charge above its actual block-top image. Only the
@@ -7,6 +11,7 @@ block labels are required to be transitive. The associated two-point
 fibres may form an intransitive action; no split subgroup or whole base
 is substituted for the original kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryWreathOrdinaryGeneratorStep

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalIndexSquare
-import SymmetricSubgroupAsymptotics.CFSGUnitaryCompleteSufficientSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalIndexSquare
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryCompleteSufficientSimpleIndex
+
+@[expose] public section
 
 /-! The original triality index square is proved. Its remaining model
 data ask only for the outer budget; all other surviving obligations and
 the discharged unitary/nonsplit-D cases are preserved. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

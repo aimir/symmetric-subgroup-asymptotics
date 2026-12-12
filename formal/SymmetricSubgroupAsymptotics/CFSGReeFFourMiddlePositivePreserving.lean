@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddlePositiveSubgroup
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveMatrixWordValues
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleRootSupport
-import SymmetricSubgroupAsymptotics.CFSGGradedQuadraticUnit
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddlePositiveSubgroup
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveMatrixWordValues
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleRootSupport
+public import SymmetricSubgroupAsymptotics.CFSGGradedQuadraticUnit
+
+@[expose] public section
 
 /-! The literal four-coordinate middle subgroup preserves the blocks
 of the outside-coordinate functional. This follows from integer root
 degrees of its six actual factors, before any field reduction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

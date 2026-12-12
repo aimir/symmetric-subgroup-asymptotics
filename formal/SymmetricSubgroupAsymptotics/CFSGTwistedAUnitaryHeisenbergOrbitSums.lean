@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergOrbits
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergOrbits
+
+@[expose] public section
 
 /-! Sum the exact Heisenberg divisibility over the ACTUAL radical
 orbits. The carrier here has no centre-fixed points; it will be the
 invariant nonfixed part of the original permutation action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators

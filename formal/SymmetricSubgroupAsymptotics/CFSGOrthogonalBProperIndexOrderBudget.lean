@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBOriginalMatrixBounds
-import Mathlib.Data.Nat.Log
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBOriginalMatrixBounds
+public import Mathlib.Data.Nat.Log
+
+@[expose] public section
 
 /-! The actual ORIGINAL B bounds pay one uniform proper-index order
 budget in both characteristics. The literal root-star lower bound
 controls the odd-dimensional matrix size for every classifier rank. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBProperIndexOrderBudget

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimeCycleSylowNormalizerSolvable
-import SymmetricSubgroupAsymptotics.SimpleTwoGeneratorConjugateNormalClosure
-import SymmetricSubgroupAsymptotics.CFSGGoodSylowOfTwoPSubgroups
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeCycleSylowNormalizerSolvable
+public import SymmetricSubgroupAsymptotics.SimpleTwoGeneratorConjugateNormalClosure
+public import SymmetricSubgroupAsymptotics.CFSGGoodSylowOfTwoPSubgroups
+
+@[expose] public section
 
 /-! An involutory generating pair whose product acts as one prime cycle
 gives a good Sylow prime when that prime occurs only once in the group
 order. All conjugators and subgroups remain in the actual source group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -25,7 +30,7 @@ theorem sylow_card_of_member_order (P : Sylow p G) (z : G) (hz : z ∈ P)
   have hpP : p ∣ Nat.card P := by
     let w : P := ⟨z,hz⟩
     have ho : orderOf w = p := (Subgroup.orderOf_coe w).symm.trans horder
-    simpa only [ho] using orderOf_dvd_natCard w
+    simpa only [ho] using! orderOf_dvd_natCard w
   have ha0 : a ≠ 0 := by
     intro he
     rw [ha,he,pow_zero] at hpP
@@ -33,7 +38,7 @@ theorem sylow_card_of_member_order (P : Sylow p G) (z : G) (hz : z ∈ P)
     have := (Fact.out : Nat.Prime p).two_le
     omega
   have he : a = 1 := by omega
-  simpa only [he,pow_one] using ha
+  simpa only [he,pow_one] using! ha
 
 omit [Finite G] in
 theorem closure_involution_product (x y : G)
@@ -43,7 +48,7 @@ theorem closure_involution_product (x y : G)
   have hx : x ∈ R := Subgroup.subset_closure (Or.inl rfl)
   have hxy : x*y ∈ R := Subgroup.subset_closure (Or.inr rfl)
   have hy : y ∈ R := by
-    simpa only [inv_mul_cancel_left] using R.mul_mem (R.inv_mem hx) hxy
+    simpa only [inv_mul_cancel_left] using! R.mul_mem (R.inv_mem hx) hxy
   apply top_unique
   rw [←hgen]
   apply (Subgroup.closure_le R).mpr
@@ -83,7 +88,7 @@ theorem goodSylowPrime [IsSimpleGroup G] {n : ℕ}
       (closure_involution_product x y hgen)
   obtain ⟨P,hP⟩ := hU.exists_le_sylow
   have haP : a ∈ P := hP (Subgroup.mem_zpowers a)
-  have hsol : IsSolvable (Subgroup.normalizer (P : Set G)) :=
+  have hsol : Group.IsSolvable (Subgroup.normalizer (P : Set G)) :=
     PrimeCycleSylowNormalizerSolvable.sylow_normalizer_isSolvable P
       (sylow_card_of_member_order P a haP horder hnot) a haP hn htype
   exact CFSGReduction.goodSylowPrime_of_two_p_subgroups_and_exists_soluble_normalizer

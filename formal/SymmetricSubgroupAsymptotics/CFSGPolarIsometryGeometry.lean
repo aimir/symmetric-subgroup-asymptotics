@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSingularSubspaceIsometry
-import SymmetricSubgroupAsymptotics.CFSGPolarLocalFieldCoherence
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSingularSubspaceIsometry
+public import SymmetricSubgroupAsymptotics.CFSGPolarLocalFieldCoherence
+
+@[expose] public section
 
 /-! Literal linear isometries act reversibly on polar points and
 planes. Postcomposition preserves actual semilinear representatives,
 so geometric normalizations retain the already-proved local linearity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPolarIsometryGeometry
 open CFSGPolarSubspacePoints CFSGSingularPlaneTriangle

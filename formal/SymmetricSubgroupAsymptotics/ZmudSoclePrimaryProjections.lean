@@ -7,6 +7,8 @@ primary projections. Every minimal normal factor of a different prime
 (or nonabelian type) is killed by the primary projection. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

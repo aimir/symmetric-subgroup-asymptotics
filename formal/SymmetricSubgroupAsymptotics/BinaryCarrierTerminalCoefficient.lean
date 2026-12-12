@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryMarkedTerminalAttachment
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryMarkedTerminalAttachment
+
+@[expose] public section
 
 /-! Place the original terminal coefficient in the same quadratic energy
 as the carrier history. The exact Euler and 72^ell factors remain outside
 that energy; no restriction comparing j and ell is introduced.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryMarkedTerminalAttachment

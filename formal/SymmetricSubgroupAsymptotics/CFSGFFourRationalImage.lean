@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourSerreRepresentation
-import SymmetricSubgroupAsymptotics.CFSGSerreLocalNilpotence
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFourthCoefficient
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourSerreRepresentation
+public import SymmetricSubgroupAsymptotics.CFSGSerreLocalNilpotence
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFourthCoefficient
+
+@[expose] public section
 
 /-! The SAME original F4 rational image lies in the actual E6 Geck Lie
 algebra. This proves the needed fourth coefficient only for singleton
@@ -8,6 +12,7 @@ long root 2, without imposing a short-root image constraint. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGFFourSerreMatrices
 open CFSG.Models.Chevalley CFSGExceptionalNormTwoBases
 local instance fFourRationalImageDecEq : DecidableEq
@@ -44,7 +49,7 @@ theorem rational_image_mem_geck (x : RationalLie CartanMatrix.F₄) :
     cases g with
     | H i=>
       rw [rationalRepresentation_H]
-      have he : ⁅positive i,negative i⁆=cartan i := by simpa only [if_pos rfl] using EF i i
+      have he : ⁅positive i,negative i⁆=cartan i := by simpa using! EF i i
       rw [←he]
       exact T.lie_mem (positive_mem_geck i) (negative_mem_geck i)
     | E i=>rw [rationalRepresentation_E];exact positive_mem_geck i

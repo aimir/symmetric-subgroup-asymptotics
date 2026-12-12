@@ -5,6 +5,7 @@ import Lean.Elab.Tactic.Omega
 quantity. This arithmetic comparison retains the supplied SAME index;
 it neither enlarges a group nor changes an additive kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.SiegelPointIndexComparison
 

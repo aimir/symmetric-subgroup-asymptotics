@@ -4,6 +4,9 @@ import Mathlib.Data.Nat.Choose.Sum
 /-! Numerical deductions from the literal binomial orbit multiplicities in
 Tracey, Corollary 3.12. No module estimate is a hypothesis here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics
 

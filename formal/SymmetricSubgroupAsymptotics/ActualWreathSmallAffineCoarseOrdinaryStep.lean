@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.ActualWreathBoundedMultiplicityJointCost
-import SymmetricSubgroupAsymptotics.SmallAffineJointLargePrimaryNumerics
-import SymmetricSubgroupAsymptotics.SmallAffineJointTinyMoreCertificates
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathBoundedMultiplicityJointCost
+public import SymmetricSubgroupAsymptotics.SmallAffineJointLargePrimaryNumerics
+public import SymmetricSubgroupAsymptotics.SmallAffineJointTinyMoreCertificates
+
+@[expose] public section
 
 /-! Independent coarse ordinary generation for correlated states whose
 literal local orders divide20,42,432, at local point degrees5,7,9.
@@ -8,6 +12,7 @@ The same chief cost is used in every characteristic and prime regime.
 Only the actual top ceiling is assumed; no global permutation theorem,
 affine recognition, or fitted scalar inequality is a hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ActualWreathSmallAffineCoarseOrdinaryStep
 open ActualWreathOrdinaryChiefRecurrence SmallAffineJointTinyCertificates
@@ -41,13 +46,13 @@ private theorem log_shift (r : ℕ) (hr : r = 5 ∨ r = 7 ∨ r = 9) :
   rcases hr with rfl | rfl | rfl
   · have hh := IntegerLogSquareRootCeilingCertificate.log_upper 5 3 7
       (by decide) (by decide) (by decide)
-    simpa [shiftBound] using hh
+    simpa [shiftBound] using! hh
   · have hh := IntegerLogSquareRootCeilingCertificate.log_upper 7 1 3
       (by decide) (by decide) (by decide)
-    simpa [shiftBound] using hh
+    simpa [shiftBound] using! hh
   · have hh := IntegerLogSquareRootCeilingCertificate.log_upper 9 3 10
       (by decide) (by decide) (by decide)
-    simpa [shiftBound] using hh
+    simpa [shiftBound] using! hh
 
 private theorem large_aggregate (r : ℕ) (hr : r = 5 ∨ r = 7 ∨ r = 9)
     (t : ℕ) (ht : 8 ≤ t) (g : ℝ)
@@ -132,7 +137,7 @@ theorem genRank_le_ceiling (S : ActualWreathCompressionState Q I) (i : I)
       (hgenR.trans (add_le_add hcostLog htopR))
   · have hd := LargestPrimePowerQuadraticEntropy.degree_dvd_lcmUpto t 7 (by omega)
       (by decide) (fun p hp => (hmax p hp).trans (show M ≤ 7 by omega))
-    have hd420 : t ∣ 420 := by simpa only [show Nat.lcmUpto 7 = 420 by decide] using hd
+    have hd420 : t ∣ 420 := by simpa only [show Nat.lcmUpto 7 = 420 by decide] using! hd
     have hmem := mem_topDegrees t hI hd420
     obtain ⟨q',hcert⟩ := tiny_certificate r hr t hmem
     have hcut := ActualWreathBoundedOrderDivisorCost.cost_le_integerCut hc hI

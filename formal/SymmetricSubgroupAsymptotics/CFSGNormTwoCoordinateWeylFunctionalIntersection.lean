@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylIntersectionCardinality
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateZeroFunctionalSupport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylIntersectionCardinality
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateZeroFunctionalSupport
+
+@[expose] public section
 
 /-! A genuine Weyl inversion intersection is supported on the zero
 roots of a functional whenever each of its inversion roots is zero.
 The conclusion uses actual sign-part generation, not an assumed chart. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -42,7 +47,7 @@ theorem inversion_le_zeroFunctionalGroup (K : Type) [Field K] [Finite K]
     apply (Subgroup.closure_le _).mpr
     rintro _ ⟨k,a,rfl⟩
     have hk : ¬∀ j,0≤(wordRoot A hs hp b₀ s₀ w k.val.val).val j := by
-      simpa only [signRoots,if_true,Finset.mem_filter,Finset.mem_univ,true_and] using k.property
+      simpa only [signRoots,if_true,Finset.mem_filter,Finset.mem_univ,true_and] using! k.property
     exact root_mem_zeroFunctionalGroup A hd hs hp ho K f k.val (hf k.val hk) a.toAdd
   exact hle hu
 

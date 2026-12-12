@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBOpposedGraphShear
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBMaximalSubspaceOrbit
-import SymmetricSubgroupAsymptotics.CFSGMatrixSubspaceUnitAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBOpposedGraphShear
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBMaximalSubspaceOrbit
+public import SymmetricSubgroupAsymptotics.CFSGMatrixSubspaceUnitAction
+
+@[expose] public section
 
 /-! Actual original elementary words fixing V⁺ pointwise carry every
 opposed full-rank singular space to V⁻. All intermediate graph vectors
 remain in the SAME original carrier. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

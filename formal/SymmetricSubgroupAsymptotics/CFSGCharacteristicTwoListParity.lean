@@ -1,10 +1,15 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.CharP.Basic
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.CharP.Basic
+
+@[expose] public section
 
 /-! Computable finite parity certificates determine characteristic-two
 list sums. The finite data involve only list counts, never a classical
 polynomial-ring multiplication implementation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGCharacteristicTwoListParity

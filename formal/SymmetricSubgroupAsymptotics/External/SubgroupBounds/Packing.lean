@@ -14,6 +14,8 @@ import Mathlib.Tactic.Ring
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 
 /-!
 # Packing relative generating tuples
@@ -97,7 +99,7 @@ theorem packed_raw_card_bound (H : Subgroup G) (q r : ℕ) :
     (packedRawMap_injective H q r)
   rw [Fintype.card_sigma, Fintype.card_congr (Equiv.refl (Fin r → G))] at hcard
   simpa only [Nat.card_eq_fintype_card, Fintype.card_fun,
-    Fintype.card_fin] using hcard
+    Fintype.card_fin] using! hcard
 
 /-- Relative escape for one member of a `q`-band, allowing any
 `2 ≤ q ≤ minFac [G:H]`. -/
@@ -251,7 +253,7 @@ theorem band_zero_eq_bottom {H : Subgroup G} {q : ℕ}
   have hmin : H.index.minFac ≤ H.relIndex K.1 :=
     minFac_le_relIndex_of_lt (le_refl H) hlt
   have hupper : H.relIndex K.1 < q := by
-    simpa using K.2.2.2
+    simpa using! K.2.2.2
   omega
 
 /-- Any two members of the zeroth band coincide. -/
@@ -265,7 +267,7 @@ theorem band_zero_subsingleton {H : Subgroup G} {q : ℕ}
 theorem band_zero_card_eq_one {H : Subgroup G} {q : ℕ}
     (hq : 1 < q) (hqp : q ≤ H.index.minFac) :
     Nat.card (band H q 0) = 1 := by
-  let b : band H q 0 := ⟨H, le_rfl, by simp, by simpa using hq⟩
+  let b : band H q 0 := ⟨H, le_rfl, by simp, by simpa using! hq⟩
   let e : band H q 0 ≃ PUnit.{u + 1} :=
     { toFun := fun _ => PUnit.unit
       invFun := fun _ => b
@@ -308,7 +310,7 @@ theorem intervalToBandSigma_injective (H : Subgroup G) (q : ℕ)
     Function.Injective (intervalToBandSigma H q hn hq) := by
   intro K L h
   have := congrArg (bandSigmaToInterval H q) h
-  simpa using this
+  simpa using! this
 
 /-- Every intermediate subgroup lies in a unique band through
 `floor(log_q [G:H])`. -/
@@ -385,7 +387,7 @@ theorem packed_layer_raw_card_bound (H : Subgroup G) (m r : ℕ) :
     (packedLayerRawMap_injective H m r)
   rw [Fintype.card_sigma, Fintype.card_congr (Equiv.refl (Fin r → G))] at hcard
   simpa only [Nat.card_eq_fintype_card, Fintype.card_fun,
-    Fintype.card_fin] using hcard
+    Fintype.card_fin] using! hcard
 
 theorem layer_relative_escape_raw {H : Subgroup G} (hn : 1 < H.index)
     {q r m : ℕ} (hq : 1 < q) (hqp : q ≤ H.index.minFac)
@@ -529,7 +531,7 @@ theorem cardH_pow_le_rawRelGen {H K : Subgroup G} {r : ℕ}
   have hcard := Fintype.card_le_of_injective (rawHTranslate hHK x)
     (rawHTranslate_injective hHK x)
   rw [Nat.card_eq_fintype_card, Nat.card_eq_fintype_card]
-  simpa only [Fintype.card_fun, Fintype.card_fin] using hcard
+  simpa only [Fintype.card_fun, Fintype.card_fin] using! hcard
 
 theorem escapePath_nonempty (K : Subgroup G) (r : ℕ) (s : EscapeState K) :
     Nonempty (EscapePath K r s) := by
@@ -584,7 +586,7 @@ theorem packed_interval_raw_card_bound (H : Subgroup G) (r : ℕ) :
     (packedIntervalRawMap_injective H r)
   rw [Fintype.card_sigma, Fintype.card_congr (Equiv.refl (Fin r → G))] at hcard
   simpa only [Nat.card_eq_fintype_card, Fintype.card_fun,
-    Fintype.card_fin] using hcard
+    Fintype.card_fin] using! hcard
 
 /-- The elementary generating-set estimate from the introduction. -/
 theorem elementary_interval_bound {H : Subgroup G} (hn : 1 < H.index) :
@@ -610,7 +612,7 @@ theorem elementary_interval_bound {H : Subgroup G} (hn : 1 < H.index) :
   rw [hGpow] at htotal
   change Nat.card (interval H) ≤ H.index ^ r
   exact Nat.le_of_mul_le_mul_left (c := Nat.card H ^ r)
-    (by simpa [Nat.mul_comm] using htotal)
+    (by simpa [Nat.mul_comm] using! htotal)
     (pow_pos Nat.card_pos _)
 
 /-- The interval above the top subgroup is a singleton. -/
@@ -711,7 +713,7 @@ theorem strictIntermediate_card_add_two (H : Subgroup G) (hHt : H < ⊤) :
   letI : Fintype (strictIntermediate H ⊕ Bool) := inferInstance
   have hcard := Fintype.card_congr (intervalStrictEquiv H hHt)
   rw [Nat.card_eq_fintype_card, Nat.card_eq_fintype_card]
-  simpa using hcard.symm
+  simpa using! hcard.symm
 
 theorem strictIntermediate_card_eq_sub_two (H : Subgroup G) (hHt : H < ⊤) :
     Nat.card (strictIntermediate H) = Nat.card (interval H) - 2 := by

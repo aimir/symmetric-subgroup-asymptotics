@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.ActualFullWreathFamilyFibreSum
 The multiplier is computed from the closed induced capacity and the
 CFSG-only weak transitive rank bound; no finite-image census is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ActualFullWreathElementaryRecurrence
 open ActualFullWreathFamily ActualFullWreathPreimage ActualFullWreathElementaryFibreCount
@@ -33,7 +34,7 @@ theorem card_le_quotient_mul
   intro H
   let i : I := Classical.choice inferInstance
   have hcap := capacity_le_root_log phi hphi H C i
-    (by simpa only [Fintype.card_eq_nat_card] using hI)
+    (by simpa only [Fintype.card_eq_nat_card] using! hI)
   simp only [Fintype.card_eq_nat_card] at hcap
   have hd := quotient_rank_le_of_uniform phi hphi H c hbudget hI
   have hs : ((capacity phi hphi H C i+
@@ -41,7 +42,7 @@ theorem card_le_quotient_mul
       (Module.finrank (ZMod C.p) C.V : ℝ)*Nat.card I /
         Real.sqrt (Real.logb 2 (Nat.card I : ℝ))+
           c*WeakTransitiveDegreeInduction.rate (Nat.card R'*Nat.card I) := by
-    simpa only [Nat.cast_add] using add_le_add hcap hd
+    simpa only [Nat.cast_add] using! add_le_add hcap hd
   have hnat : capacity phi hphi H C i+
       MarkedC4.genRank ((preimageState phi hphi H).A ⧸ layerKernel phi hphi H)≤
       exponentCeiling (Module.finrank (ZMod C.p) C.V) (Nat.card R') (Nat.card I) c := by

@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.FusionHot
 /-! The asymptotic coarse input follows from the quantitative published
 Roney-Dougal--Tracey Theorem 1 already used by the marked convolution. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open Filter
 namespace SymmetricSubgroupAsymptotics
@@ -24,7 +27,7 @@ theorem fusionCoarseEstimate_of_published_theorem_one
   have hβε : β ≤ ε * Real.sqrt (n : ℝ) :=
     (le_max_left β 0).trans (by
       have hh := (div_le_iff₀ hε).mp hs
-      simpa only [mul_comm] using hh)
+      simpa only [mul_comm] using! hh)
   have herr := mul_le_mul_of_nonneg_right hβε
     (mul_nonneg hn0 (Real.sqrt_nonneg (n : ℝ)))
   have hsq := Real.sq_sqrt hn0

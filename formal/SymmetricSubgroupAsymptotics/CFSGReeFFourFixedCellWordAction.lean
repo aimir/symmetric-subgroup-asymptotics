@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPositiveNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPositiveNormalizer
+
+@[expose] public section
 
 /-! A genuinely exceptional-fixed original cell has the same Weyl
 action as its letter-reversed cell. This follows from actual T-stability
 of the enlarged envelope and proved original cell uniqueness, without
 assuming a root-duality map or any fixed-Weyl classification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -23,7 +28,7 @@ local notation "ho" => CartanMatrix.E₆_off_diag_nonpos
 private theorem fixed_cell_comparison {G : Type*} [Group G] (f : G→*G)
     (b c w wt : G) (hw : f w=wt) (hfix : f (b*w*c)=b*w*c) :
     (b⁻¹*f b)*wt*(f c*c⁻¹)=w := by
-  have he : f b*wt*f c=b*w*c := by simpa only [map_mul,hw] using hfix
+  have he : f b*wt*f c=b*w*c := by simpa only [map_mul,hw] using! hfix
   calc
     _=b⁻¹*(f b*wt*f c)*c⁻¹ := by group
     _=b⁻¹*(b*w*c)*c⁻¹ := by rw [he]
@@ -63,6 +68,6 @@ theorem fixed_cell_root_action (m : ℕ) (r : List (Fin 4))
     (fixed_cell_word_blocks m r b c hb hc hfix)
   change some (rootWordPermutation A hd hs hp ho (expandRelative (r.map CFSG.Models.reverseNode)) k)=
     some (rootWordPermutation A hd hs hp ho (expandRelative r) k) at hk
-  simpa only [rootWordPermutation_apply] using Option.some.inj hk
+  simpa only [rootWordPermutation_apply] using! Option.some.inj hk
 
 end SymmetricSubgroupAsymptotics.CFSGReeFFourFixedCellWordAction

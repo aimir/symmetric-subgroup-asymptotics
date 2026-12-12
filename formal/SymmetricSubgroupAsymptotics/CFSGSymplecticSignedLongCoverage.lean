@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSignedShortCoverage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSignedShortCoverage
+
+@[expose] public section
 
 /-! Full long-root parameter coverage through the actual signed
 Coxeter cycle, in every characteristic. The terminal crossing has

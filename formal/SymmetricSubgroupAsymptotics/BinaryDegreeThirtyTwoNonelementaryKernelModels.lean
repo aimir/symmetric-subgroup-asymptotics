@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairFullConstantOriginalState
 three original kernel states used by the sharp excess proof. No normal
 denominator, outer splitting, or finite group catalogue is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame

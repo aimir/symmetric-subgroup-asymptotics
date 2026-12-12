@@ -10,6 +10,8 @@ hyperplane every proper invariant denominator has an actual fixed lift.
 These statements require no registry of invariant subspaces. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -34,11 +36,11 @@ theorem pGroup_permutation_proper_subrepresentation_le_augmentation
       intro ell hell
       have hv : e.symm ell ∈ O.toSubmodule := by
         change e (e.symm ell) ∈ A.toSubmodule.dualAnnihilator
-        simpa only [e.apply_symm_apply] using hell
+        simpa only [e.apply_symm_apply] using! hell
       rw [he] at hv
       have hz : e.symm ell=0 := hv
       have hz' := congrArg e hz
-      exact (Submodule.mem_bot (R := ZMod p)).mpr (by simpa using hz')
+      exact (Submodule.mem_bot (R := ZMod p)).mpr (by simpa using! hz')
     have hd := Subspace.dualAnnihilator_dualCoannihilator_eq (W := A.toSubmodule)
     rw [ha,Submodule.dualCoannihilator_bot] at hd
     exact hproper hd.symm
@@ -48,7 +50,7 @@ theorem pGroup_permutation_proper_subrepresentation_le_augmentation
   change e (fun _ : X => (1 : ZMod p)) ∈ A.toSubmodule.dualAnnihilator at hone
   have hz := (Submodule.mem_dualAnnihilator _).mp hone v hv
   rw [permutationFunctionRepresentationSelfDual_apply] at hz
-  simpa only [one_mul,PermutationAugmentation.coordinateSum] using hz
+  simpa only [one_mul,PermutationAugmentation.coordinateSum] using! hz
 
 def permutationAugmentationSubrepresentation :
     Subrepresentation (permutationFunctionRepresentation (ZMod p) G X) where

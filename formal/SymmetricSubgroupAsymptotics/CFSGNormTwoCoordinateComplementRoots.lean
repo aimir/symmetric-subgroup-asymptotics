@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateComplementKernel
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootPositiveContainment
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootLeadingAxes
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateComplementKernel
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootPositiveContainment
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootLeadingAxes
+
+@[expose] public section
 
 /-! Exactly the positive lattice root groups other than the excluded
 simple root lie in the literal positive complement. This is proved from

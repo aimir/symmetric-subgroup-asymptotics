@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedField
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedField
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-! A literal defining-fixed vector is determined by its two untouched
 fixed-field coordinate strings and one extension-field coordinate.
 This counts the actual carrier, without a nonsplit-group identification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorCardinality

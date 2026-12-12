@@ -8,6 +8,7 @@ at most one, without the336-row correspondence. The actual faithful
 linear image, Sylow13 argument and determinant-kernel recognition produce
 the two linear-group isomorphisms used by the existing chief certificates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
@@ -20,7 +21,7 @@ theorem primitiveAffineTwentySeven_nonsoluble_abelianLength_le_one_without_catal
     (P : PrimitiveAffineProfile G (Fin 27))
     (hprimitive : MulAction.IsPreprimitive G (Fin 27)) (x : Fin 27)
     (T : FixedTargetCompositionTrace (P.complement x))
-    (hnonsoluble : ¬IsSolvable (P.complement x)) : T.envelope.abelianLength≤1 := by
+    (hnonsoluble : ¬Group.IsSolvable (P.complement x)) : T.envelope.abelianLength≤1 := by
   let f := P.complementLinearMap_degreeTwentySeven hprimitive x
   have hf := P.complementLinearMap_degreeTwentySeven_injective hprimitive x
   rcases GLThreeThreeNonsolubleOrders.nonsoluble_order f hf hnonsoluble with hS|hG

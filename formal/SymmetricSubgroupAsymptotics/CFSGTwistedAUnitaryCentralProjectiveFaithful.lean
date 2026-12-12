@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralNormOrbit
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOppositeDisjoint
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralNormOrbit
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOppositeDisjoint
+
+@[expose] public section
 
 /-! The actual central parameter line survives the ACTUAL original
 derived-centre quotient. A derived-central element in original U lies
 also in its literal opposite, whose intersection has already been proved
 trivial. No scalar commutant or centre-order hypothesis is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -66,7 +71,7 @@ theorem projectiveCentralParameterHom_injective (q : CFSG.PrimePower) (s : ℕ) 
     omega
   have hzero : c.toAdd.val = 0 := by
     simpa only [Matrix.add_apply, Matrix.one_apply, if_neg hn, Matrix.single_apply_same,
-      zero_add] using hm
+      zero_add] using! hm
   apply Multiplicative.toAdd.injective
   exact Subtype.ext hzero
 

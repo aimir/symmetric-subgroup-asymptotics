@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.CanonicalLifts
-import SymmetricSubgroupAsymptotics.ComplementCount
-import Mathlib.LinearAlgebra.Isomorphisms
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.Order.LatticeIntervals
-import Mathlib.GroupTheory.Frattini
+module
+
+public import SymmetricSubgroupAsymptotics.CanonicalLifts
+public import SymmetricSubgroupAsymptotics.ComplementCount
+public import Mathlib.LinearAlgebra.Isomorphisms
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.Order.LatticeIntervals
+public import Mathlib.GroupTheory.Frattini
+
+@[expose] public section
 
 /-!
 # The square condition and actual lift fibres
@@ -61,21 +65,25 @@ theorem squares_mem_of_lift (π : G →* Q)
   rw [hgk, hc.mul_pow, hkernel k hk, mul_one]
   exact hh2
 
-private def liftIntervalEquiv (π : G →* Q) (hπ : Function.Surjective π)
+namespace SquareLiftFibres
+
+def liftIntervalEquiv (π : G →* Q) (hπ : Function.Surjective π)
     (W : Subgroup G) (hW : W ≤ π.ker) :
     SquareLiftFibre π W ≃
       {H : Set.Ici W // IsCompl (⟨π.ker, hW⟩ : Set.Ici W) H} where
   toFun H := ⟨⟨H.1, by exact H.2.2.ge.trans inf_le_left⟩, by
     rw [Set.Ici.isCompl_iff, codisjoint_iff]
-    exact ⟨by simpa [inf_comm] using H.2.2,
-      by simpa [sup_comm] using (map_eq_top_iff_sup_kernel π hπ H.1).mp H.2.1⟩⟩
+    exact ⟨by simpa [sup_comm] using (map_eq_top_iff_sup_kernel π hπ H.1).mp H.2.1,
+      by simpa [inf_comm] using H.2.2⟩⟩
   invFun H := ⟨H.1.1, by
     have h := Set.Ici.isCompl_iff.mp H.2
     exact ⟨(map_eq_top_iff_sup_kernel π hπ H.1.1).mpr
-      (by simpa [codisjoint_iff, sup_comm] using h.2),
-      by simpa [inf_comm] using h.1⟩⟩
+      (by simpa [codisjoint_iff, sup_comm] using h.1),
+      by simpa [inf_comm] using h.2⟩⟩
   left_inv H := rfl
   right_inv H := rfl
+
+end SquareLiftFibres
 
 /-- The correspondence between actual lifts and quotient subgroup
 complements is valid before any square or commutativity assumption. -/
@@ -83,9 +91,9 @@ def quotientLiftComplementEquiv (π : G →* Q) (hπ : Function.Surjective π)
     (W : Subgroup G) [W.Normal] (hW : W ≤ π.ker) :
     SquareLiftFibre π W ≃
       {L : Subgroup (G ⧸ W) // IsCompl (π.ker.map (QuotientGroup.mk' W)) L} :=
-  (liftIntervalEquiv π hπ W hW).trans
+  (SquareLiftFibres.liftIntervalEquiv π hπ W hW).trans
     ((QuotientGroup.comapMk'OrderIso W).symm.toEquiv.subtypeEquiv (fun H => by
-      simpa using (QuotientGroup.comapMk'OrderIso W).symm.isCompl_iff
+      exact (QuotientGroup.comapMk'OrderIso W).symm.isCompl_iff
         (x := (⟨π.ker, hW⟩ : Set.Ici W)) (y := H)))
 
 /-- In any group, the identity of all squares forces commutativity. This is
@@ -211,7 +219,7 @@ theorem squareQuotientLinearMap_surjective (π : G →* Multiplicative V)
   intro v
   obtain ⟨g, hg⟩ := hπ (Multiplicative.ofAdd v)
   refine ⟨Additive.ofMul (QuotientGroup.mk' W g), ?_⟩
-  simpa only [squareQuotientLinearMap_mk] using congrArg Multiplicative.toAdd hg
+  exact congrArg Multiplicative.toAdd hg
 
 /-- Its kernel is exactly the image of the original group kernel. -/
 theorem squareQuotientLinearMap_ker (π : G →* Multiplicative V)

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticWeylWord
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticOrthogonalCollecting
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticWeylWord
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticOrthogonalCollecting
+
+@[expose] public section
 
 /-! Root-line conjugation by an actual integral Weyl word. Rational
 coefficient recognition is transported as a parameter-polynomial

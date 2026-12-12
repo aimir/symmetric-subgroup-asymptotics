@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGMatrixFlagNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMatrixFlagNormalizer
+
+@[expose] public section
 
 /-! Intrinsic complete-flag recovery only needs actual displacement
 separation, not a single sparse group element for every upper entry.
 This allows genuine quadratic root actions to be tested at two parameters. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGMatrixFlagNormalizer
@@ -71,7 +76,7 @@ theorem normalizer_preserves_flagPrefix_of_separation
     have he : A * (A⁻¹ * u * A) = u * A := by simp only [← mul_assoc, mul_inv_cancel, one_mul]
     have hact : rho A *ᵥ (rho (A⁻¹ * u * A) *ᵥ v) = rho u *ᵥ (rho A *ᵥ v) := by
       rw [Matrix.mulVec_mulVec, ← map_mul, he, map_mul, ← Matrix.mulVec_mulVec]
-    simpa only [Matrix.mulVec_sub, hact] using h
+    simpa only [Matrix.mulVec_sub, hact] using! h
 
 theorem normalizer_upper_of_separation (A : G) (hA : A ∈ Subgroup.normalizer (U : Set G)) :
     (rho A).BlockTriangular e := by

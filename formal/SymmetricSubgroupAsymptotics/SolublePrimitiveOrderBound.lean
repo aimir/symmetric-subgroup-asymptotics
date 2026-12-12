@@ -10,6 +10,9 @@ cube bound on the actual affine complement. No order bound on an arbitrary
 soluble permutation group is assumed here. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -34,7 +37,7 @@ theorem polynomial_le_exponential (n : ℕ) (hn : 10 ≤ n) :
       refine Nat.le_of_mul_le_mul_left (c := 10 ^ 12) ?_ (by decide)
       calc
         10 ^ 12 * (n + 1) ^ 12 ≤ 11 ^ 12 * n ^ 12 := by
-          simpa only [mul_pow] using hp
+          simpa only [mul_pow] using! hp
         _ ≤ (24 * 10 ^ 12) * n ^ 12 := Nat.mul_le_mul_right _ hnum
         _ = 10 ^ 12 * (24 * n ^ 12) := by ring
     calc
@@ -45,8 +48,8 @@ theorem polynomial_le_exponential (n : ℕ) (hn : 10 ≤ n) :
         omega
 
 private theorem alternating_not_solvable (n : ℕ) (hn : 5 ≤ n) :
-    ¬ IsSolvable (alternatingGroup (Fin n)) := by
-  letI := alternatingGroup.isSimpleGroup (α := Fin n) (by simpa using hn)
+    ¬ Group.IsSolvable (alternatingGroup (Fin n)) := by
+  letI := alternatingGroup.isSimpleGroup (α := Fin n) (by simpa using! hn)
   intro h
   have hc : IsMulCommutative (alternatingGroup (Fin n)) :=
     ⟨⟨IsSimpleGroup.comm_iff_isSolvable.mpr h⟩⟩
@@ -58,32 +61,32 @@ theorem bounded_primitive_order
     (catalogue : PublishedPrimitiveCompositionCatalogueCorrespondence)
     (G X : Type) [Group G] [Finite G] [Finite X] [MulAction G X]
     [FaithfulSMul G X] [MulAction.IsPreprimitive G X] [Nontrivial X]
-    [IsSolvable G] (hn : Nat.card X < 45) :
+    [Group.IsSolvable G] (hn : Nat.card X < 45) :
     Nat.card G ^ 3 ≤ 24 ^ (Nat.card X - 1) := by
   obtain ⟨M⟩ := catalogue G X hn
   cases hk : (primitiveCompositionBoundRow M.row).kind with
   | orderBound =>
-    simpa only [M.order_eq hk, M.degree_eq] using row_order_bound M.row hk
+    simpa only [M.order_eq hk, M.degree_eq] using! row_order_bound M.row hk
   | naturalAlternating =>
     let e := Classical.choice (M.alternating_equiv hk)
-    haveI : IsSolvable (alternatingGroup (Fin (Nat.card X))) :=
+    haveI : Group.IsSolvable (alternatingGroup (Fin (Nat.card X))) :=
       solvable_of_surjective (f := e.toMonoidHom) e.surjective
     exact (alternating_not_solvable _ (by
-      simpa only [M.degree_eq] using
+      simpa only [M.degree_eq] using!
         (primitiveCompositionBoundRow M.row).natural_degree (by rw [hk]; decide)) inferInstance).elim
   | naturalSymmetric =>
     let e := Classical.choice (M.symmetric_equiv hk)
-    haveI : IsSolvable (Equiv.Perm (Fin (Nat.card X))) :=
+    haveI : Group.IsSolvable (Equiv.Perm (Fin (Nat.card X))) :=
       solvable_of_surjective (f := e.toMonoidHom) e.surjective
     exact (alternating_not_solvable _ (by
-      simpa only [M.degree_eq] using
+      simpa only [M.degree_eq] using!
         (primitiveCompositionBoundRow M.row).natural_degree (by rw [hk]; decide)) inferInstance).elim
 
 theorem affine_order_le_fourth
     (hbase : HalasiMarotiSolubleIrreducibleCubeBound)
     (G X : Type) [Group G] [Finite G] [Finite X] [MulAction G X]
     [FaithfulSMul G X] [MulAction.IsPreprimitive G X] [Nontrivial X]
-    [IsSolvable G] (P : PrimitiveAffineProfile G X) :
+    [Group.IsSolvable G] (P : PrimitiveAffineProfile G X) :
     Nat.card G ≤ Nat.card X ^ 4 := by
   let C := P.elementaryChart (inferInstance : MulAction.IsPreprimitive G X)
   letI : Fact P.p.Prime := C.primeFact
@@ -103,7 +106,7 @@ theorem affine_order_le_fourth
     Nat.card G = Nat.card P.V * Nat.card (P.complement x) := hcard.symm
     _ ≤ Nat.card X * Nat.card X ^ 3 := by
       rw [P.card_eq x]
-      exact Nat.mul_le_mul_left _ (by simpa only [hV] using hR)
+      exact Nat.mul_le_mul_left _ (by simpa only [hV] using! hR)
     _ = Nat.card X ^ 4 := by ring
 
 theorem primitive_order
@@ -112,7 +115,7 @@ theorem primitive_order
     (hbase : HalasiMarotiSolubleIrreducibleCubeBound)
     (G X : Type) [Group G] [Finite G] [Finite X] [MulAction G X]
     [FaithfulSMul G X] [MulAction.IsPreprimitive G X] [Nontrivial X]
-    [IsSolvable G] : Nat.card G ^ 3 ≤ 24 ^ (Nat.card X - 1) := by
+    [Group.IsSolvable G] : Nat.card G ^ 3 ≤ 24 ^ (Nat.card X - 1) := by
   by_cases hn : Nat.card X < 45
   · exact bounded_primitive_order catalogue G X hn
   obtain ⟨D⟩ := hstructure G X
@@ -125,7 +128,7 @@ theorem primitive_order
     have hf : Function.Surjective f := by
       intro s
       exact ⟨D.socleEquiv.symm (fun _ => s), by simp [f]⟩
-    have hs : IsSolvable D.Simple := solvable_of_surjective hf
+    have hs : Group.IsSolvable D.Simple := solvable_of_surjective hf
     exact (D.noncommutative ⟨⟨IsSimpleGroup.comm_iff_isSolvable.mpr hs⟩⟩).elim
   | inr P =>
     calc

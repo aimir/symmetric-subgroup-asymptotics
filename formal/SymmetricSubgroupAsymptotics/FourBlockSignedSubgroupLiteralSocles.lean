@@ -78,7 +78,7 @@ theorem dihedral_coprime : Nat.Coprime 3 (Nat.card Dihedral) := by
     rw [Nat.card_eq_fintype_card]
     decide +kernel
   exact hsource.of_dvd_right
-    (Subgroup.card_dvd_of_surjective dihedralMap.rangeRestrict dihedralMap.rangeRestrict_surjective)
+    (Subgroup.card_dvd_of_surjective (f := dihedralMap.rangeRestrict) dihedralMap.rangeRestrict_surjective)
 
 theorem cyclic_uniform : UniformSubrepresentationGeneratorBound
     (CyclicOrbitBinarySignNormalGenerators.permutationRepresentation (R := Cyclic) (X := Fin 4)) 1 := by

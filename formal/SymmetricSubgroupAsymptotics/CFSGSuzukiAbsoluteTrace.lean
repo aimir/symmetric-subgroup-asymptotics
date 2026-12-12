@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiFieldParameters
-import SymmetricSubgroupAsymptotics.FieldFunctionalMultiplicationDuality
-import Mathlib.FieldTheory.Finite.Trace
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiFieldParameters
+public import SymmetricSubgroupAsymptotics.FieldFunctionalMultiplicationDuality
+public import Mathlib.FieldTheory.Finite.Trace
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! Absolute trace on the actual odd-degree Suzuki coefficient field.
 The trace of one is one, so division gives surjectivity of every nonzero
 multiplication pairing.  The defining twist and its inverse preserve
 this same prime-field trace. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -27,7 +32,7 @@ theorem trace_algebraMap (m : ℕ) (c : ZMod 2) :
   rw [show (2 : ZMod 2) = 0 by decide, zero_mul, zero_add, one_mul]
 
 @[simp] theorem trace_one (m : ℕ) : traceLinear m 1 = 1 := by
-  simpa only [map_one] using trace_algebraMap m 1
+  simpa only [map_one] using! trace_algebraMap m 1
 
 theorem traceLinear_surjective (m : ℕ) : Function.Surjective (traceLinear m) :=
   fun c => ⟨algebraMap (ZMod 2) (Field m) c, trace_algebraMap m c⟩
@@ -86,10 +91,10 @@ theorem inverseTheta_add_theta_eq_zero_iff (m : ℕ) (a : Field m) :
   · intro h
     have he : a + a^2 = 0 := by
       have hh := congrArg (theta m) h
-      simpa only [map_add, map_zero, theta_inverseTheta, theta_twice] using hh
+      simpa only [map_add, map_zero, theta_inverseTheta, theta_twice] using! hh
     have hs : a^2 = a := by
       have hh := eq_neg_of_add_eq_zero_left he
-      simpa only [CharTwo.neg_eq] using hh.symm
+      simpa only [CharTwo.neg_eq] using! hh.symm
     have hz : a * (a - 1) = 0 := by rw [mul_sub, mul_one, ← pow_two, hs, sub_self]
     exact (mul_eq_zero.mp hz).imp_right sub_eq_zero.mp
   · rintro (rfl | rfl) <;> simp only [map_zero, map_one, CharTwo.add_self_eq_zero]

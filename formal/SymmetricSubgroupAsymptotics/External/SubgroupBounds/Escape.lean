@@ -17,6 +17,8 @@ import Mathlib.Tactic.Ring
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 
 /-!
 # Relative generation by escaping cosets
@@ -72,7 +74,7 @@ theorem generatedFrom_mul_right (H : Subgroup G) {r : ℕ}
             generatedFrom H (fun j => x j * (h j : G)) from le_sup_right) hxmul)
         ((show H ≤ generatedFrom H (fun j => x j * (h j : G)) from
             le_sup_left) hh)
-    simpa [generatedFrom] using hprod
+    simpa [generatedFrom] using! hprod
 
 /-- Raw element tuples in `K` which generate `K` relative to `H`. -/
 def RawRelGen (H K : Subgroup G) (r : ℕ) :=
@@ -159,7 +161,7 @@ theorem rawCosetTuple_cosetRelGenProdToRaw {H K : Subgroup G}
       apply QuotientGroup.leftRel_apply.mpr
       apply Subgroup.mem_subgroupOf.mpr
       change ((a : G) * (z.2 i : G))⁻¹ * (a : G) ∈ H
-      simpa using H.inv_mem (z.2 i).2
+      simpa using! H.inv_mem (z.2 i).2
     _ = z.1.1 i := Quotient.out_eq' _
 
 /-- The adjustment recovered from a reconstructed entry is the prescribed
@@ -179,7 +181,7 @@ theorem cosetAdjustment_reconstructed {H K : Subgroup G}
         apply QuotientGroup.leftRel_apply.mpr
         apply Subgroup.mem_subgroupOf.mpr
         change ((a : G) * (h : G))⁻¹ * (a : G) ∈ H
-        simpa using H.inv_mem h.2
+        simpa using! H.inv_mem h.2
       _ = q := Quotient.out_eq' _
   have hout :
       Quotient.out (QuotientGroup.mk b : K ⧸ H.subgroupOf K) = a := by
@@ -335,8 +337,8 @@ theorem escapeChoice_card_add (K : Subgroup G) (s : EscapeState K)
   have hle : Fintype.card {x : K // (x.1 : G) ∈ s.1} ≤ Fintype.card K :=
     Fintype.card_subtype_le _
   rw [Fintype.card_congr ecompl, Fintype.card_subtype_compl, hmem]
-  have hcancel := Nat.sub_add_cancel (by simpa [hmem] using hle)
-  simpa only [Nat.card_eq_fintype_card] using hcancel
+  have hcancel := Nat.sub_add_cancel (by simpa [hmem] using! hle)
+  simpa only [Nat.card_eq_fintype_card] using! hcancel
 
 /-- Exact normalized branching degree at a proper state. -/
 theorem escapeChoice_ratio_of_ne (K : Subgroup G) (s : EscapeState K)
@@ -443,7 +445,7 @@ theorem gammaQ_mono_base {q p r : ℕ} (hq : 1 < q) (hqp : q ≤ p) :
     gammaQ q r ≤ gammaQ p r := by
   rw [gammaQ_eq_gammaProdQ q r (by omega),
     gammaQ_eq_gammaProdQ p r (lt_of_lt_of_le (by omega) hqp)]
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · intro j hj
     apply sub_nonneg.mpr
     apply (div_le_one₀ (by positivity :
@@ -597,7 +599,7 @@ theorem escapeTuple_mem (K : Subgroup G) {r : ℕ} {s : EscapeState K}
   | succ r ih =>
       obtain ⟨x, z⟩ := z
       refine Fin.cases x.1.2 (fun j => ?_) i
-      simpa [escapeTuple] using ih z j
+      simpa [escapeTuple] using! ih z j
 
 theorem escapeTuple_injective (K : Subgroup G) {r : ℕ} {s : EscapeState K} :
     Function.Injective (escapeTuple K : EscapePath K r s → Fin r → G) := by
@@ -612,11 +614,11 @@ theorem escapeTuple_injective (K : Subgroup G) {r : ℕ} {s : EscapeState K} :
       have hxy : x = y := by
         apply Subtype.ext
         apply Subtype.ext
-        simpa [escapeTuple] using congrFun h 0
+        simpa [escapeTuple] using! congrFun h 0
       subst y
       have hzw : escapeTuple K z = escapeTuple K w := by
         funext i
-        simpa [escapeTuple] using congrFun h i.succ
+        simpa [escapeTuple] using! congrFun h i.succ
       have := ih (s := escapeNext K s x) hzw
       subst w
       rfl
@@ -672,7 +674,7 @@ theorem escape_chain_bound {H K : Subgroup G} (hHK : H ≤ K)
         have hcount : escapeStrictCount K (escapeCons K x z) = 0 :=
           escapeStrictCount_of_top K s hs (escapeCons K x z)
         have hendz : (escapeEnd K z).1 = K := by
-          simpa only [escapeEnd_cons] using hend
+          simpa only [escapeEnd_cons] using! hend
         simp [hcount, hendz, hs]
       · have hstrict : s.1 < (escapeNext K s x).1 :=
           lt_escapeNext_of_ne K s hs x
@@ -777,7 +779,7 @@ theorem escape_path_branchProduct_bound {H K : Subgroup G}
         have hpowLe : H.index.minFac ^ (escapeStrictCount K z + 1) ≤
             s.1.relIndex K := by
           apply le_trans (Nat.le_mul_of_pos_right _ hendPos)
-          simpa only [escapeEnd_cons] using hchain
+          simpa only [escapeEnd_cons] using! hchain
         have hpowPos : 0 < H.index.minFac ^ (escapeStrictCount K z + 1) :=
           pow_pos (by omega) _
         have hpowPosQ : (0 : ℚ) <

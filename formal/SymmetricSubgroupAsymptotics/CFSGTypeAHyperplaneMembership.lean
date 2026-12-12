@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAHyperplaneRoots
-import SymmetricSubgroupAsymptotics.CFSGTypeARootMembership
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAHyperplaneRoots
+public import SymmetricSubgroupAsymptotics.CFSGTypeARootMembership
+
+@[expose] public section
 
 /-! Exact membership in original projective hyperplane-root groups.
 Equal kernels of nonzero original forms give a proved nonzero scalar
 relation, and the root vector is rescaled by that same scalar. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeARootMembership
@@ -24,17 +29,17 @@ theorem exists_unit_smul_of_ker_eq {f g : Dual F V} (hf : f≠0) (hg : g≠0)
     have hfy : y-g y • x∈LinearMap.ker f := he.ge hgy
     change f (y-g y • x)=0 at hfy
     apply sub_eq_zero.mp
-    simpa only [map_sub,map_smul,smul_eq_mul] using hfy
+    simpa only [map_sub,map_smul,smul_eq_mul] using! hfy
   have ha : f x≠0 := by
     intro hz
     apply hf
     apply LinearMap.ext
     intro y
-    simpa only [hz,mul_zero] using hval y
+    simpa only [hz,mul_zero] using! hval y
   refine ⟨Units.mk0 (f x) ha,?_⟩
   apply LinearMap.ext
   intro y
-  simpa only [LinearMap.smul_apply,Units.val_mk0,smul_eq_mul,mul_comm] using hval y
+  simpa only [LinearMap.smul_apply,Units.val_mk0,smul_eq_mul,mul_comm] using! hval y
 end Forms
 
 variable {F n : Type*} [Field F] [Fintype n] [DecidableEq n]

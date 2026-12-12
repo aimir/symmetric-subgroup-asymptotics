@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryCoordinateSpaces
 constraints inside a reversible coordinate chart. Checked basis identities
 then factor the solution through literal gauge vectors. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics

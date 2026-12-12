@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.ActualWreathCharacteristicChiefProfile
-import SymmetricSubgroupAsymptotics.InducedMinimumUnitLogarithmic
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathCharacteristicChiefProfile
+public import SymmetricSubgroupAsymptotics.InducedMinimumUnitLogarithmic
+
+@[expose] public section
 
 /-! The unit real logarithmic coefficient follows from the simultaneous
 primary and coprime fields of EVERY existing elementary charge. In
 particular, it applies to the SAME charges already extracted from the
 actual chief trace; neither the structure nor its extraction is changed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ElementaryChargeUnitLogarithmic
 open ActualWreathCharacteristicChiefProfile
@@ -56,7 +61,7 @@ theorem logarithmic_real {t : ℕ} (c : ElementaryCharge t) (ht : 2 ≤ t) :
         have hc := c.half
         change (c.capacity : ℝ) ≤ A/2 at hc
         linarith only [hc,ha]
-      simpa only [hv1,Nat.cast_one,mul_one] using hh
+      simpa only [hv1,Nat.cast_one,mul_one] using! hh
     · have hqprime := Nat.prime_of_mem_primeFactors hq
       have hdiv : q^t.factorization q ∣ t :=
         (hqprime.pow_dvd_iff_le_factorization ht0).mpr le_rfl
@@ -64,11 +69,11 @@ theorem logarithmic_real {t : ℕ} (c : ElementaryCharge t) (ht : 2 ≤ t) :
       have hqR : (0 : ℝ) < q := by exact_mod_cast hqprime.pos
       have hqpR : (0 : ℝ) < (q : ℝ)^t.factorization q := pow_pos hqR _
       have hmul := (le_div_iff₀ hqpR).mp h
-      simpa only [hvq,Nat.cast_pow] using hmul
+      simpa only [hvq,Nat.cast_pow] using! hmul
   have hLp : 0 < L := Real.logb_pos (by norm_num) (by exact_mod_cast (by omega : 1 < t))
   have h := InducedMinimumUnitLogarithmic.sqrt_budget c.capacity A u v L
     (by positivity) (by dsimp only [A]; positivity) (by positivity) hLp
     hbudget hprimary hother
-  simpa only [A,L,mul_assoc] using h
+  simpa only [A,L,mul_assoc] using! h
 
 end SymmetricSubgroupAsymptotics.ElementaryChargeUnitLogarithmic

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4StarNaturalAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspacePoints
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularVectorOrbit
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4StarNaturalAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspacePoints
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularVectorOrbit
+
+@[expose] public section
 
 /-! Literal Q-singular points are exactly the point labels of actual
 stars. Every incident original point/plane pair is contained in such
 a star, using actual elementary vector/plane orbit theorems. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace
@@ -23,7 +28,7 @@ theorem pointOfStar_surjective : Function.Surjective (pointOfStar K) := by
   obtain ⟨u, huU, hu0⟩ := CFSGOrthogonalDIndexQuadraticSubspacePoints.point_nonzero
     (splitQuadraticForm K 4) U
   have hQu : CFSGOrthogonalDIndexQuadraticForm.splitQ K u = 0 := by
-    simpa only [splitQuadraticForm_apply] using U.property.2 u huU
+    simpa only [splitQuadraticForm_apply] using! U.property.2 u huU
   obtain ⟨g, hg⟩ := CFSGOrthogonalDIndexVectorCoordinates.exists_normalize_singular K 2 u hu0 hQu
   have hgu : naturalLinearHom K 4 g u = Pi.single (Sum.inl 0) 1 := hg
   let M := (positiveSpace K 4).map (naturalLinearHom K 4 g⁻¹).toLinearMap

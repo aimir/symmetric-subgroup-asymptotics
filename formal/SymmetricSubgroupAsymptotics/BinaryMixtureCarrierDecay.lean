@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryMixtureSmallSupportDecay
-import SymmetricSubgroupAsymptotics.BinaryCarrierReserveEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryMixtureSmallSupportDecay
+public import SymmetricSubgroupAsymptotics.BinaryCarrierReserveEnvelope
+
+@[expose] public section
 
 /-! Normalized decay in the large-carrier regime. The exact coefficient
 shift and the Gaussian parity loss remain in the displayed expressions.
@@ -8,6 +12,7 @@ theorem uses the proved actual terminal reserve, uniformly over all finite
 critical index types; it assumes no model count or final numerical bound.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 open Filter
 
 namespace SymmetricSubgroupAsymptotics.BinaryMixtureNumerics

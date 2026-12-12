@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckNegativeDerivedSeeds
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRootSections
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckNegativeDerivedSeeds
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRootSections
+
+@[expose] public section
 
 /-! Every displayed original fixed singleton or paired root section has
 its action in the literal original DERIVED fixed-subgroup image. Partner
 seed charts are identified using original quadratic Frobenius and actual
 orthogonal root commutation; fixed conjugators preserve the derived image. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -64,7 +69,7 @@ theorem singletonSection_action_mem_derived (q : CFSG.PrimePower) (k : PositiveR
   have hm := singletonAt_action_mem_derived q (sectionNode k) hj t ht
   rw [derivedImageAction_eq] at hm ⊢
   have hc := CFSGHomDerivedRange.conjugate_mem (imageAction q) (sourceTransport q k) _ hm
-  simpa only [singletonSection,map_mul,map_inv] using hc
+  simpa only [singletonSection,map_mul,map_inv] using! hc
 
 theorem pairedSection_action_mem_derived (q : CFSG.PrimePower) (k : PositiveRoot)
     (hj : CFSG.Models.e6Twist (sectionNode k)≠sectionNode k) (t : q.Extension 2) :
@@ -72,6 +77,6 @@ theorem pairedSection_action_mem_derived (q : CFSG.PrimePower) (k : PositiveRoot
   have hm := pairAt_action_mem_derived q (sectionNode k) hj t
   rw [derivedImageAction_eq] at hm ⊢
   have hc := CFSGHomDerivedRange.conjugate_mem (imageAction q) (sourceTransport q k) _ hm
-  simpa only [pairedSection,map_mul,map_inv] using hc
+  simpa only [pairedSection,map_mul,map_inv] using! hc
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckDerivedRootSections

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoShortRootVectorActions
-import SymmetricSubgroupAsymptotics.CFSGGTwoImageRealization
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoShortRootVectorActions
+public import SymmetricSubgroupAsymptotics.CFSGGTwoImageRealization
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
+
+@[expose] public section
 
 /-! The literal natural G2 matrices fix the SAME nonsingular axis in
 their split eight-dimensional quadratic space. This statement includes
@@ -60,7 +64,7 @@ private def axisStabilizer (K : Type) [Field K] : Subgroup ((Mat K)ˣ) where
   inv_mem' := by
     intro a ha
     have hh := congrArg (fun v=>(↑(a⁻¹):Mat K)*ᵥv) ha
-    dsimp only at hh
+    try dsimp only at hh
     have hia : (↑(a⁻¹):Mat K)*(a:Mat K)=1 :=
       congrArg (fun u : (Mat K)ˣ=>(u:Mat K)) (inv_mul_cancel a)
     rw [Matrix.mulVec_mulVec,hia,Matrix.one_mulVec] at hh

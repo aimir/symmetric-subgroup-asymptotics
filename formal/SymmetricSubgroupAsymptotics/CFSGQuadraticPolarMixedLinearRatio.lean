@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarMixedSpace
-import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarFixedLinearRestriction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarMixedSpace
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarFixedLinearRestriction
+
+@[expose] public section
 
 /-! A linear representative on the actual mixed singular space gives
 ONE nonzero ratio for all its mixed rays. The ratio is independent of
 the vector in the perpendicular hyperplane; neither a coordinatewise
 choice nor a ray-incidence hypothesis substitutes for this conclusion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspacePoints
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]

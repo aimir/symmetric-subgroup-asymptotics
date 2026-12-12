@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourNormCertificateSparseAction
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightKrylovData
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourNormCertificateSparseAction
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightKrylovData
+
+@[expose] public section
 
 /-! One selected Krylov transition, checked through70 sparse signed roots.
 This pilot contains no whole word matrix and no period assertion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightKrylovFirstStep
 open CFSGFFourNormCertificateSparseAction CFSGReeFFourFieldEightKrylovData

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticRootFamilyOuterBound
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryFamilyStabilizer
-import SymmetricSubgroupAsymptotics.CFSGSymplecticMinimumIndexLower
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticRootFamilyOuterBound
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryFamilyStabilizer
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticMinimumIndexLower
+
+@[expose] public section
 
 /-! Both characteristic branches bound the outer group of the SAME
 original projective symplectic model: 2 field automorphisms in odd
 characteristic, and 3 in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticPointRootLabels
 open CFSGSymplecticSerreMatrices CFSGSymplecticTransvectionGeometry CFSGSymplecticUnipotent
@@ -25,7 +30,7 @@ theorem binary_outer_card_le [CharP K 2] (r : ℕ) (hr : 0 < r)
   have hc : Nat.card (Subgroup.center (elementaryRootGroup K (r + 1))) = 1 := by
     rw [center_eq_bot_of_char_two K r]
     simp
-  simpa only [hc, mul_one] using h
+  simpa only [hc, mul_one] using! h
 
 theorem outer_card_le_three_ringAut (p r : ℕ) [Fact p.Prime] [CharP K p]
     (hr : 0 < r) [IsSimpleGroup (elementaryProjective K (r + 1))] :

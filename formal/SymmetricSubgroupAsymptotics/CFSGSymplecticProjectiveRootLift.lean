@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticActualRootStabilizers
-import SymmetricSubgroupAsymptotics.CFSGTypeAProjectiveTransvectionGeometry
-import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryProjectiveCenter
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticActualRootStabilizers
+public import SymmetricSubgroupAsymptotics.CFSGTypeAProjectiveTransvectionGeometry
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryProjectiveCenter
+
+@[expose] public section
 
 /-! Equality of two actual natural transvections in the original
 central quotient lifts to equality of the SAME elementary elements.
 Their common nonzero fixed vector rules out a nontrivial scalar. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticTransvectionGeometry
@@ -15,7 +20,7 @@ variable {K : Type} [Field K]
 def pairingDual (r : ℕ) (v : Index r → K) : Module.Dual K (Index r → K) where
   toFun x := pairing r v x
   map_add' x y := pairing_add_right r v x y
-  map_smul' a x := by simpa only [smul_eq_mul, RingHom.id_apply] using pairing_smul_right r a v x
+  map_smul' a x := by simpa only [smul_eq_mul, RingHom.id_apply] using! pairing_smul_right r a v x
 
 theorem actualNaturalRootElement_eq_of_projective_eq (r : ℕ) (hr : 0 < r)
     (v w : Index (r + 1) → K) (a b : K)
@@ -52,9 +57,9 @@ theorem actualNaturalRootElement_eq_of_projective_eq (r : ℕ) (hr : 0 < r)
   have hs := congrArg (fun M : Mat K (r + 1) => M *ᵥ x) hm
   change (V.val : Mat K (r + 1)) *ᵥ x = (c • (W.val : Mat K (r + 1))) *ᵥ x at hs
   rw [Matrix.smul_mulVec, hV, hW] at hs
-  have hc1 : c = 1 := smul_left_injective K hx (by simpa only [one_smul] using hs.symm)
+  have hc1 : c = 1 := smul_left_injective K hx (by simpa only [one_smul] using! hs.symm)
   apply Subtype.ext
   apply Units.ext
-  simpa only [hc1, one_smul] using hm
+  simpa only [hc1, one_smul] using! hm
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticTransvectionGeometry

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.RepeatedCharacterPresentations
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedCharacterPresentations
+public import Mathlib.Logic.Equiv.Fin.Basic
+
+@[expose] public section
 
 /-!
 # Merge retained and preexisting pair coordinates
@@ -12,6 +16,7 @@ coordinate characters and makes no separated-color assumption.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.RepeatedMarkerPairMerge

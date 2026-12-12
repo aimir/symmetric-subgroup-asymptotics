@@ -5,6 +5,9 @@ import Mathlib.GroupTheory.PGroup
 /-! A four-fibre action with matching labels carried faithfully by its
 actual top has binary original block kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace ProductFourPointMatchingKernel
@@ -37,7 +40,7 @@ theorem kernel_square (u : C.top.ker) : u ^ 2 = 1 := by
   have ht : C.top (u : U) = 1 := u.2
   have htop (i x : Fin 4) :
       (C.frame.symm (((u : U) : Equiv.Perm X) (C.frame (i,x)))).1 = i := by
-    simpa only [ht,Equiv.Perm.one_apply] using C.intertwine (u : U) (i,x)
+    simpa only [ht,Equiv.Perm.one_apply] using! C.intertwine (u : U) (i,x)
   let f (i x : Fin 4) := (C.frame.symm (((u : U) : Equiv.Perm X) (C.frame (i,x)))).2
   have hact (i x : Fin 4) :
       ((u : U) : Equiv.Perm X) (C.frame (i,x)) = C.frame (i,f i x) := by
@@ -59,7 +62,7 @@ theorem kernel_square (u : C.top.ker) : u ^ 2 = 1 := by
     have hm := hmatch (u : U) (C.frame (i,x)) (C.frame (i,y))
       (by simp) hd
     rw [hact,hact] at hm
-    simpa only [colour,C.frame.symm_apply_apply,ht,Equiv.Perm.one_apply] using hm
+    simpa only [colour,C.frame.symm_apply_apply,ht,Equiv.Perm.one_apply] using! hm
   have hinvol (i x : Fin 4) : f i (f i x) = x :=
     matching_fixed_involution (f i) (hinj i) (hfixed i) x
   apply Subtype.ext
@@ -73,7 +76,7 @@ theorem kernel_square (u : C.top.ker) : u ^ 2 = 1 := by
 include hlabel hmatch in
 theorem kernel_binary : IsPGroup 2 C.top.ker := by
   intro u
-  exact ⟨1,by simpa only [pow_one] using kernel_square C label hlabel hmatch u⟩
+  exact ⟨1,by simpa only [pow_one] using! kernel_square C label hlabel hmatch u⟩
 
 end ProductFourPointMatchingKernel
 end SymmetricSubgroupAsymptotics

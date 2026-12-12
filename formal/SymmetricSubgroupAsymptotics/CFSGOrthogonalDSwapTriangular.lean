@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDAllPairSwap
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexUnipotent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDAllPairSwap
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexUnipotent
+
+@[expose] public section
 
 /-! All-pairs exchange converts transpose-upper matrices into upper
 matrices for the SAME positive/reverse-negative coordinate order. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDSwapTriangular

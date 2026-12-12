@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSplitQuadraticPoleCoordinates
-import SymmetricSubgroupAsymptotics.CFSGSplitQuadraticBasisParameters
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationRootArrays
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSplitQuadraticPoleCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGSplitQuadraticBasisParameters
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationRootArrays
+
+@[expose] public section
 
 /-! Coordinate-root matching for the actual all-characteristic pole
 shear. A positive tail-coordinate parameter gives the original upper
 skew root with its exact minus parameter. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

@@ -65,7 +65,7 @@ theorem uniformSubrepresentationGeneratorBound_of_coprime_cyclic_restriction
     representationGeneratedBy_of_surjective rhoP MP.toRepresentation
       projection hprojection_surjective hcyclic
   apply representationGeneratedBy_of_subgroup_restriction P M.toRepresentation
-  simpa only [MP, Subrepresentation.toRepresentation] using hrestricted
+  simpa only [MP, Subrepresentation.toRepresentation] using! hrestricted
 
 end SymmetricSubgroupAsymptotics
 

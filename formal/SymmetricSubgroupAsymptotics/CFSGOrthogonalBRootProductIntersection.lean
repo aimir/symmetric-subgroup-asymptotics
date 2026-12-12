@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGramNondegenerate
-import SymmetricSubgroupAsymptotics.CFSGSkewDisjointRangeRank
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularPlaneLabels
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGramNondegenerate
+public import SymmetricSubgroupAsymptotics.CFSGSkewDisjointRangeRank
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularPlaneLabels
+
+@[expose] public section
 
 /-! The intrinsic commuting/long-root-product test forces a nonzero
 intersection of the SAME original root planes. The proof uses actual
 displacement ranks and nondegeneracy, not a polar adjacency assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBIntrinsicLongRoots

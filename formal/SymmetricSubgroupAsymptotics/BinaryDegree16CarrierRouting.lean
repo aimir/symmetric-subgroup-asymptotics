@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryDegree16SplitAnalyticClosure
-import SymmetricSubgroupAsymptotics.BinaryDegreeEightPhysicalAnalyticClosure
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryDegree16SplitAnalyticClosure
+public import SymmetricSubgroupAsymptotics.BinaryDegreeEightPhysicalAnalyticClosure
+
+@[expose] public section
 
 /-!
 # Exact carrier routing for degree sixteen
@@ -16,6 +20,7 @@ unchanged original action.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

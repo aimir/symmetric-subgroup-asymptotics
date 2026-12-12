@@ -7,6 +7,7 @@ kernel coordinates control both invariant and scalar components at once.
 Normal subgroups inside the kernel use the canonical original module
 quotient. Those meeting the top use the small actual binary image. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics

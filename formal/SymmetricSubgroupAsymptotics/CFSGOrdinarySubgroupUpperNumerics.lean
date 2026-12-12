@@ -8,6 +8,9 @@ alphabet. Consequently the bounded-orbit nilpotent-core step has O_C(n√n)
 cost, without an extra logarithm. No nilpotent counting estimate is assumed
 proved by this numerical calculation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -54,7 +57,7 @@ Its only multiplicity is the actual symmetric-group order n!. -/
 theorem ordinary_upper_at_degree_of_soluble_estimate
     (hAG : PublishedAschbacherGuralnickSolubleGeneration)
     (n : ℕ) (B E : ℝ)
-    (hsol : (Nat.card {J : Subgroup (PermutationGroup n) // IsSolvable J} : ℝ) ≤
+    (hsol : (Nat.card {J : Subgroup (PermutationGroup n) // Group.IsSolvable J} : ℝ) ≤
       (2 : ℝ)^((n : ℝ)^2/16+B*n*Real.sqrt n))
     (hfac : (n.factorial : ℝ)≤(2 : ℝ)^(E*n*Real.sqrt n)) :
     (Nat.card (Subgroup (PermutationGroup n)) : ℝ) ≤
@@ -64,7 +67,7 @@ theorem ordinary_upper_at_degree_of_soluble_estimate
     simp only [PermutationGroup,Nat.card_eq_fintype_card,Fintype.card_perm,Fintype.card_fin]
   rw [horder] at hc
   calc
-    _ ≤ (n.factorial : ℝ)*(Nat.card {J : Subgroup (PermutationGroup n) // IsSolvable J} : ℝ) := by
+    _ ≤ (n.factorial : ℝ)*(Nat.card {J : Subgroup (PermutationGroup n) // Group.IsSolvable J} : ℝ) := by
       exact_mod_cast hc
     _ ≤ (2 : ℝ)^(E*n*Real.sqrt n) *
         (2 : ℝ)^((n : ℝ)^2/16+B*n*Real.sqrt n) :=

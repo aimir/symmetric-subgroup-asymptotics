@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergCommutator
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergCommutator
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! Exact index factorization through the actual vector quotient, and
 the prime-power divisibility forced by a proper central intersection.

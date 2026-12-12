@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSignedSimpleParameters
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalNegativeRootCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSignedSimpleParameters
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalNegativeRootCardinality
+
+@[expose] public section
 
 /-! The four signed parameter homomorphisms inject into the SAME
 original triality model. Separation uses its actual central quotient

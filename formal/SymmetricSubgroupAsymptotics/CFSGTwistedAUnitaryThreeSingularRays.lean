@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarPoints
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralParameters
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarPoints
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralParameters
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! Three distinct literal singular rays in every unitary space of
 dimension at least two, including q=2. A nonzero central parameter
 supplies the third ray; no residue cardinality or group recognition
 is assumed. These are the thickness witnesses for rank-two residues. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -95,27 +100,27 @@ theorem exists_three_unitary_singular_rays (q : CFSG.PrimePower) (r : ℕ) (hr :
   have hu : u ≠ 0 := by
     intro h
     have hh := congrFun h 0
-    simpa only [u, unitaryEndpointVector_first q r hr, Matrix.cons_val_zero, Pi.zero_apply, one_ne_zero] using hh
+    simpa only [u, unitaryEndpointVector_first q r hr, Matrix.cons_val_zero, Pi.zero_apply, one_ne_zero] using! hh
   have hv : v ≠ 0 := by
     intro h
     have hh := congrFun h (Fin.last r)
     simpa only [v, unitaryEndpointVector_last q r hr, Matrix.cons_val_one, Matrix.cons_val_zero,
-      Pi.zero_apply, one_ne_zero] using hh
+      Pi.zero_apply, one_ne_zero] using! hh
   have hw : w ≠ 0 := by
     intro h
     have hh := congrFun h 0
-    simpa only [w, unitaryEndpointVector_first q r hr, Matrix.cons_val_zero, Pi.zero_apply, one_ne_zero] using hh
+    simpa only [w, unitaryEndpointVector_first q r hr, Matrix.cons_val_zero, Pi.zero_apply, one_ne_zero] using! hh
   refine ⟨u, v, w, hu, hv, hw, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rw [unitaryEndpointVector_pair q r hr]
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one, map_one, map_zero, mul_zero, zero_mul, add_zero]
   · rw [unitaryEndpointVector_pair q r hr]
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one, map_one, map_zero, mul_zero, zero_mul, zero_add]
   · rw [unitaryEndpointVector_pair q r hr]
-    simpa only [Matrix.cons_val_zero, Matrix.cons_val_one, map_one, one_mul, mul_one] using hnorm
+    simpa only [Matrix.cons_val_zero, Matrix.cons_val_one, map_one, one_mul, mul_one] using! hnorm
   · apply unitaryEndpointVector_span_ne q r hr
     norm_num
   · apply unitaryEndpointVector_span_ne q r hr
-    simpa only [Matrix.cons_val_zero, Matrix.cons_val_one, one_mul, zero_mul, sub_zero] using ht
+    simpa only [Matrix.cons_val_zero, Matrix.cons_val_one, one_mul, zero_mul, sub_zero] using! ht
   · apply unitaryEndpointVector_span_ne q r hr
     norm_num
 

@@ -5,6 +5,9 @@ import Mathlib.GroupTheory.GroupAction.ConjAct
 subgroup. The proof uses the literal derived series of that subgroup and
 its actual characteristic images in the original ambient group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.CFSGNoAbelianNormalRadical
@@ -13,7 +16,7 @@ variable {G : Type} [Group G]
 
 theorem soluble_normal_eq_bot
     (hNo : ∀ N : Subgroup G, N.Normal → IsMulCommutative N → N=⊥)
-    (C : Subgroup G) [C.Normal] [IsSolvable C] : C=⊥ := by
+    (C : Subgroup G) [C.Normal] [Group.IsSolvable C] : C=⊥ := by
   have hstep : ∀ n : ℕ, derivedSeries C n=⊥ → C=⊥ := by
     intro n
     induction n with
@@ -21,7 +24,7 @@ theorem soluble_normal_eq_bot
         intro hz
         by_contra hc
         letI : Nontrivial C := C.nontrivial_iff_ne_bot.mpr hc
-        exact top_ne_bot (by simpa only [derivedSeries_zero] using hz)
+        exact top_ne_bot (by simpa only [derivedSeries_zero] using! hz)
     | succ n ih =>
         intro hz
         let D := derivedSeries C n

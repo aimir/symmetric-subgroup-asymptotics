@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.BilinearContragredientDuality
 action of a linear representation. Stabilizers remain the same original
 subgroups as in the natural action on the full vector space. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

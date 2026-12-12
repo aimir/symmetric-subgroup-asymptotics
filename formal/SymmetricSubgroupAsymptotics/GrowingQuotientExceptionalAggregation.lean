@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.GrowingQuotientAdditiveExceptional
-import SymmetricSubgroupAsymptotics.FusionShiftedMenu
+module
+
+public import SymmetricSubgroupAsymptotics.GrowingQuotientAdditiveExceptional
+public import SymmetricSubgroupAsymptotics.FusionShiftedMenu
+
+@[expose] public section
 
 /-!
 # Bounded-width aggregation of exceptional physical rows
@@ -12,6 +16,7 @@ gives one exponential bound for the complete exceptional scalar.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -44,7 +49,7 @@ noncomputable def exponentialScalarBound_growingQuotientExceptionalTotal
     let E := hcell x.1.1 x.2
     refine ⟨E.constant, E.rate, E.constant_pos, E.rate_pos, ?_⟩
     filter_upwards [eventually_ge_atTop E.threshold] with b hb
-    simpa only [f, pow_one] using E.bound b hb
+    simpa only [f, pow_one] using! E.bound b hb
   let hshifted := fusion_finite_shifted_decay f shift 1 hfinite
   let C : ℝ := Classical.choose hshifted
   have hCrest := Classical.choose_spec hshifted
@@ -97,7 +102,7 @@ noncomputable def exponentialScalarBound_growingQuotientExceptionalTotal
       _ = ∑ x : κ, f x (n - shift x) := by
         rw [Fintype.sum_sigma]
   rw [hmenu]
-  simpa only [pow_one] using hN n hnN
+  simpa only [pow_one] using! hN n hnN
 
 end SymmetricSubgroupAsymptotics
 

@@ -8,6 +8,7 @@ functional kernel retains its scalar quotient of order at most two.
 The actual scalar kernel fixes the functional and has the affine-nine
 bound39, hence the SAME group has at most78 conjugacy classes. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

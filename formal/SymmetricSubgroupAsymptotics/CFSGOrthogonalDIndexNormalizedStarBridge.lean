@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualQuadraticCoordinates
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticShell
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualQuadraticCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticShell
+
+@[expose] public section
 
 /-! The actual quadratic bridge in a normalized D star. The hypothesis
 on the third companion is precisely the extra not-both-R11 condition.
@@ -7,6 +11,7 @@ It forces the residual vector to be singular; a quadratic shell then
 provides a bridge over EVERY field, including F2. No hyperplane-avoidance
 or odd-characteristic inference is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexNormalizedStarBridge
@@ -75,11 +80,11 @@ theorem exists_bridge_vector (s : ℕ) (w t : Index (s + 4) → K)
           have hsum0 : b + e = 0 := (mul_eq_zero.mp hh).resolve_right hc'
           have hboth : b = 0 ∧ e = 0 := by
             rcases mul_eq_zero.mp hbe with hb | he0
-            · exact ⟨hb, by simpa only [hb, zero_add] using hsum0⟩
-            · exact ⟨by simpa only [he0, add_zero] using hsum0, he0⟩
+            · exact ⟨hb, by simpa only [hb, zero_add] using! hsum0⟩
+            · exact ⟨by simpa only [he0, add_zero] using! hsum0, he0⟩
           apply htnot a
-          simpa only [hboth.1, hboth.2, hz, zero_smul, map_zero, add_zero] using he
-        simpa only [hz, map_zero, LinearMap.zero_apply, add_zero] using hsum
+          simpa only [hboth.1, hboth.2, hz, zero_smul, map_zero, add_zero] using! he
+        simpa only [hz, map_zero, LinearMap.zero_apply, add_zero] using! hsum
     · obtain ⟨z', hQ, hB⟩ := exists_quadratic_polar_values K s z hz hzQ
         (-c) (1 - (b + e) * c)
       refine ⟨z', hQ, ?_⟩
@@ -92,7 +97,7 @@ theorem exists_bridge_vector (s : ℕ) (w t : Index (s + 4) → K)
   have hdQ : Q d = 0 := by
     have hh := quadratic_decomposition K (s + 2) w hwQ hw0 hc 0 1 1 z'
     change Q (0 • u + 1 • v + 1 • w + j z') = 1 * 1 * c + R z' at hh
-    simpa only [zero_smul, zero_add, one_smul, one_mul, hz'Q, add_neg_cancel] using hh
+    simpa only [zero_smul, zero_add, one_smul, one_mul, hz'Q, add_neg_cancel] using! hh
   have hud : Q.polarBilin u d = 0 := by
     have huv : Q.polarBilin u v = 0 := axes_polar_zero K (s + 2)
     have huw : Q.polarBilin u w = 0 := (positive_polar K (s + 4) 0 w).trans hw0
@@ -101,7 +106,7 @@ theorem exists_bridge_vector (s : ℕ) (w t : Index (s + 4) → K)
     simp only [d, map_add, huv, huw, huj, zero_add]
   have hvd : Q.polarBilin v d = c := by
     have hh := axis_pairing_decomposition K (s + 2) w 0 1 1 z'
-    simpa only [zero_smul, zero_add, one_smul, one_mul] using hh
+    simpa only [zero_smul, zero_add, one_smul, one_mul] using! hh
   have hwd : Q.polarBilin w d = c := by
     have hh := companion_pairing_decomposition K (s + 2) w hwQ hw0 hc 0 1 1 z'
     simp only [zero_smul, zero_add, one_smul, one_mul] at hh

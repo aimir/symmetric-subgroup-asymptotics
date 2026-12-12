@@ -4,6 +4,7 @@ import Mathlib.GroupTheory.GroupAction.ConjAct
 /-! Sylow subgroups of an actual normal nilpotent subgroup give normal
 subgroups of the original ambient group, with their actual orders. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.NormalNilpotentSylowImages

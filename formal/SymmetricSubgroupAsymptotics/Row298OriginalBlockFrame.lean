@@ -2,6 +2,7 @@ import SymmetricSubgroupAsymptotics.ProductBlockFrameKernelCoordinates
 import SymmetricSubgroupAsymptotics.IndexTwoSchreier
 import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows251To301
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.Row298OriginalBlockFrame

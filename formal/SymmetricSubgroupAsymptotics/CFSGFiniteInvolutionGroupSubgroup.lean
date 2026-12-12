@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGFiniteInvolutionOrbitProduct
-import Mathlib.Algebra.Group.Subgroup.Finite
-import Mathlib.Algebra.BigOperators.Group.List.Basic
-import Mathlib.Data.List.Nodup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFiniteInvolutionOrbitProduct
+public import Mathlib.Algebra.Group.Subgroup.Finite
+public import Mathlib.Algebra.BigOperators.Group.List.Basic
+public import Mathlib.Data.List.Nodup
+
+@[expose] public section
 
 /-! Involution-orbit subgroup assembly for arbitrary dependent GROUPS.
 An ordered list product suffices: at each coordinate only its own orbit
@@ -57,7 +61,7 @@ theorem mem_of_singleton_pair_mem (hp : Function.Involutive p)
     change min j (p j)∈Finset.univ.filter (fun i=>i≤p i)
     simp only [Finset.mem_filter,Finset.mem_univ,true_and]
     by_cases h : j≤p j
-    · simpa only [min_eq_left h] using h
+    · simpa only [min_eq_left h] using! h
     · rw [min_eq_right (le_of_not_ge h),hp]
       exact le_of_not_ge h
   have he : (reps.toList.map (factor G p c)).prod=c := by

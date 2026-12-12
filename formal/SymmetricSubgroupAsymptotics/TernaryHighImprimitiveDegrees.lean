@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.C1ImprimitiveNumerics
-import SymmetricSubgroupAsymptotics.OriginalMinimalBlock
-import SymmetricSubgroupAsymptotics.PermutationChiefWeight
-import SymmetricSubgroupAsymptotics.PrimitiveTernaryThreeTenthsWeight
-import SymmetricSubgroupAsymptotics.TransitiveTernaryStability
+module
+
+public import SymmetricSubgroupAsymptotics.C1ImprimitiveNumerics
+public import SymmetricSubgroupAsymptotics.OriginalMinimalBlock
+public import SymmetricSubgroupAsymptotics.PermutationChiefWeight
+public import SymmetricSubgroupAsymptotics.PrimitiveTernaryThreeTenthsWeight
+public import SymmetricSubgroupAsymptotics.TransitiveTernaryStability
+
+@[expose] public section
 
 /-!
 # High imprimitive ternary pairs have one of five bounded degrees
@@ -20,6 +24,7 @@ published-tail verification remains a separate named obligation.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -57,7 +62,7 @@ theorem ternaryHigh_imprimitive_degree_menu
   have hs : 2 ≤ s := by simpa only [s] using D.degrees_ge_two.2
   have hrs : r * s = Nat.card Ω := by simpa only [r, s] using D.degree_product
   letI : Nontrivial D.Fibre :=
-    Finite.one_lt_card_iff_nontrivial.mp (by simpa only [r] using hr)
+    Finite.one_lt_card_iff_nontrivial.mp (by change 1 < r; omega)
   letI : Finite D.Component :=
     Finite.of_surjective
       (originalBlockFibreAction D.map D.map_equivariant D.base).rangeRestrict

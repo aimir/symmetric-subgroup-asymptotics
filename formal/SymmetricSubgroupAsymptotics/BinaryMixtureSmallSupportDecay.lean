@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryMixtureAbsorption
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryMixtureAbsorption
+
+@[expose] public section
 
 /-! Multiplicative normalization of the finite-alphabet small-support
 estimate. The coefficient shift is the literal power (2N)^C. Any fixed
@@ -7,6 +11,7 @@ in the original support C, so an extra support-size sum can use degree
 k+1. No profile count, action divisor, or group-theoretic input occurs here.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 open Filter
 
 namespace SymmetricSubgroupAsymptotics.BinaryMixtureNumerics

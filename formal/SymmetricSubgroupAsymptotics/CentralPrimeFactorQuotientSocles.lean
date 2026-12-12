@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CentralFactorNormalAxes
-import SymmetricSubgroupAsymptotics.NormalGeneratorTypeSharing
-import SymmetricSubgroupAsymptotics.CyclicSocleQuotientTools
+module
+
+public import SymmetricSubgroupAsymptotics.CentralFactorNormalAxes
+public import SymmetricSubgroupAsymptotics.NormalGeneratorTypeSharing
+public import SymmetricSubgroupAsymptotics.CyclicSocleQuotientTools
+
+@[expose] public section
 
 /-! A central prime factor shares a socle generator with a nontrivial
 minimal self-centralizing core. Every original quotient either kills the
@@ -8,6 +12,7 @@ core, kills exactly the central factor, or has trivial kernel. The two
 actual projections retain the respective quotient maps. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical commutatorElement
 

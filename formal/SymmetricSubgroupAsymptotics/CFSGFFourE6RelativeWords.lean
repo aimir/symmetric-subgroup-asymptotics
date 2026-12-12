@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6DiagramFixed
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeWordTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6DiagramFixed
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeWordTwist
+
+@[expose] public section
 
 /-! Actual relative E6 Weyl words belong to the folded F4 matrix group.
 The two paired orbit reflections are the literal canonical F4 Weyl words,
 proved by collecting only commuting orthogonal signed root factors. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -46,13 +51,13 @@ theorem foldedWeyl_eq_orbitWord (K : Type) [Field K] (a : Fin 4) :
       (canonicalRoot e6Data K true 0 (-1) * canonicalRoot e6Data K true 5 (-1)) *
       (canonicalRoot e6Data K false 0 1 * canonicalRoot e6Data K false 5 1) =
       canonicalWeyl e6Data K 0 * (canonicalWeyl e6Data K 5 * 1)
-    simpa only [mul_one] using
+    simpa only [mul_one] using!
       orthogonal_weyl_pair K 0 5 (by rw [E6_cartan]; decide)
   · change (canonicalRoot e6Data K false 2 1 * canonicalRoot e6Data K false 4 1) *
       (canonicalRoot e6Data K true 2 (-1) * canonicalRoot e6Data K true 4 (-1)) *
       (canonicalRoot e6Data K false 2 1 * canonicalRoot e6Data K false 4 1) =
       canonicalWeyl e6Data K 2 * (canonicalWeyl e6Data K 4 * 1)
-    simpa only [mul_one] using
+    simpa only [mul_one] using!
       orthogonal_weyl_pair K 2 4 (by rw [E6_cartan]; decide)
   · change canonicalWeyl e6Data K 3 = canonicalWeyl e6Data K 3 * 1
     exact (mul_one _).symm

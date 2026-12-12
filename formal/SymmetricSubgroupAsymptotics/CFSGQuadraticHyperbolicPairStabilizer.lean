@@ -1,12 +1,17 @@
-import Mathlib.LinearAlgebra.QuadraticForm.Basic
-import Mathlib.Algebra.Module.Prod
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.LinearAlgebra.QuadraticForm.Basic
+public import Mathlib.Algebra.Module.Prod
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! A quadratic isometry fixing a literal hyperbolic pair acts by an
 actual isometry on the SAME orthogonal tail. This is a coordinate
 restriction lemma, valid in every characteristic and without a named
 orthogonal-group identification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGQuadraticHyperbolicPairStabilizer
@@ -47,10 +52,10 @@ theorem heads (Q : QuadraticForm K (K × (W × K))) (Q0 : QuadraticForm K W)
 def tailMap (L : (K × (W × K)) ≃ₗ[K] (K × (W × K))) : W →ₗ[K] W where
   toFun z := (L (0, (z, 0))).2.1
   map_add' z w := by
-    simpa only [Prod.mk_add_mk, zero_add] using
+    simpa only [Prod.mk_add_mk, zero_add] using!
       congrArg (fun x : K × (W × K) => x.2.1) (L.map_add (0, (z, 0)) (0, (w, 0)))
   map_smul' a z := by
-    simpa only [Prod.smul_mk, smul_zero, RingHom.id_apply] using
+    simpa only [Prod.smul_mk, smul_zero, RingHom.id_apply] using!
       congrArg (fun x : K × (W × K) => x.2.1) (L.map_smul a (0, (z, 0)))
 
 theorem tail_image (Q : QuadraticForm K (K × (W × K))) (Q0 : QuadraticForm K W)
@@ -93,7 +98,7 @@ theorem exists_tail (Q : QuadraticForm K (K × (W × K))) (Q0 : QuadraticForm K 
     have h := hQ (0, (z, 0))
     rw [tail_image Q Q0 hform L hQ he hf z, hform, hform,
       zero_mul, zero_add] at h
-    simpa only [zero_add] using h
+    simpa only [zero_add] using! h
   · intro a z b
     have hx : (a, (z, b)) = a • (1, (0, 0)) + (0, (z, 0)) + b • (0, (0, 1)) := by
       simp only [Prod.smul_mk, smul_eq_mul, mul_one, smul_zero, mul_zero,

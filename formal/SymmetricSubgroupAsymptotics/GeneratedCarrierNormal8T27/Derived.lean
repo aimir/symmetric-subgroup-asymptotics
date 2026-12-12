@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.GeneratedCarrierNormal8T27.States
-import SymmetricSubgroupAsymptotics.DerivedGeneratorWords
-import SymmetricSubgroupAsymptotics.FiniteQuotientInvariantCertificates
+module
+
+public import SymmetricSubgroupAsymptotics.GeneratedCarrierNormal8T27.States
+public import SymmetricSubgroupAsymptotics.DerivedGeneratorWords
+public import SymmetricSubgroupAsymptotics.FiniteQuotientInvariantCertificates
+
+@[expose] public section
 
 /-! Literal membership masks and the actual derived subgroup of J.
 Selected by export_lean_carrier_j_quotients.py. Stored carrier profiles
 are not proof inputs; every mask is bound to the same original elements. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement

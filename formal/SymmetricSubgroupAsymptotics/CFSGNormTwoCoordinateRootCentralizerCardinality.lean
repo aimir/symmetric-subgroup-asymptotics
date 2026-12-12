@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootSupportCardinality
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootPairCommute
-import Mathlib.GroupTheory.Subgroup.Centralizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootSupportCardinality
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootPairCommute
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+
+@[expose] public section
 
 /-! A genuine centralizer-cardinality lower bound for every original
 lattice-labelled root subgroup, including negative roots. Independent

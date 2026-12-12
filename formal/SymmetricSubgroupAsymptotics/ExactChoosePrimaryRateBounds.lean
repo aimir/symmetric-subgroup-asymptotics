@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.ActualWreathChooseDivisorCapacity
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathChooseDivisorCapacity
+
+@[expose] public section
 
 /-! Numerical comparisons for the genuine arbitrary-divisor choose
 rate. The retained plus-two Wallis denominator is useful in short
 primary ranges; the square-root comparison preserves older consumers. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ExactChoosePrimaryRateBounds
 
@@ -23,6 +28,6 @@ theorem primaryRate_le_sqrt (q e : ℕ) (hq : 2 ≤ q) (he : 1 ≤ e) :
   have heq : (3 : ℝ)*((e*(q-1) : ℕ) : ℝ) = 3*((q : ℝ)-1)*e := by
     rw [Nat.cast_mul,Nat.cast_sub (by omega : 1 ≤ q),Nat.cast_one]
     ring
-  simpa only [ActualWreathChooseDivisorCapacity.primaryRate,heq] using hh
+  simpa only [ActualWreathChooseDivisorCapacity.primaryRate,heq] using! hh
 
 end SymmetricSubgroupAsymptotics.ExactChoosePrimaryRateBounds

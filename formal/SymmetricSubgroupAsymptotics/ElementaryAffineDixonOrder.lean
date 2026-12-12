@@ -5,6 +5,9 @@ import Mathlib.Data.Nat.Log
 /-! The large affine step in Dixon's order bound only needs elementary
 linear-map counting. No soluble linear base theorem is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.ElementaryDixonOrderProof
@@ -61,7 +64,7 @@ theorem primitive_order
     (hstructure : PrimitiveSocleRawStructure.PublishedONanScottStructure)
     (G X : Type) [Group G] [Finite G] [Finite X] [MulAction G X]
     [FaithfulSMul G X] [MulAction.IsPreprimitive G X] [Nontrivial X]
-    [IsSolvable G] : Nat.card G ^ 3 ≤ 24^(Nat.card X-1) := by
+    [Group.IsSolvable G] : Nat.card G ^ 3 ≤ 24^(Nat.card X-1) := by
   by_cases hn : Nat.card X < 45
   · exact SolublePermutationOrderProof.bounded_primitive_order catalogue G X hn
   obtain ⟨D⟩ := hstructure G X
@@ -74,7 +77,7 @@ theorem primitive_order
     have hf : Function.Surjective f := by
       intro s
       exact ⟨D.socleEquiv.symm (fun _ => s),by simp [f]⟩
-    have hs : IsSolvable D.Simple := solvable_of_surjective hf
+    have hs : Group.IsSolvable D.Simple := solvable_of_surjective hf
     exact (D.noncommutative ⟨⟨IsSimpleGroup.comm_iff_isSolvable.mpr hs⟩⟩).elim
   | inr P => exact affine_cubic_order G X P (by omega)
 

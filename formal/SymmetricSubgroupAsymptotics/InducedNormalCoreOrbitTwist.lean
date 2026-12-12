@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.FiniteRepresentationOrbitDuality
 /-! Twisting a local fibre across a Mackey representative preserves its
 coefficient orbit count under an actual globally normal core subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -46,7 +47,7 @@ theorem inducedNormalCoreTwist_surjective :
   intro b
   let a : G := x⁻¹*(b.val : G)*x
   have haB : a∈B := by
-    simpa only [inv_inv] using (inferInstance : B.Normal).conj_mem _ b.property x⁻¹
+    simpa only [inv_inv] using! (inferInstance : B.Normal).conj_mem _ b.property x⁻¹
   have haN : a∈N := hBN haB
   have haH : x*a*x⁻¹∈H := by
     have he : x*a*x⁻¹=(b.val : G) := by dsimp [a]; group

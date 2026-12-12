@@ -45,7 +45,7 @@ def binarySectionCoordinates
 theorem binarySectionCoordinates_injective
     (hr : Nat.card block.Fibre = 4) (hD : degreeFourTernaryCore block P = ⊥)
     (N : DegreeFourLiteralNormalAxis (w := w) (U := U)) :
-    Function.Injective ((binarySectionCoordinates (block := block) (P := P) (C := C) hr hD) N) :=
+    Function.Injective ((binarySectionCoordinates (block := block) (P := P) (C := C) hr hD) N).toFun :=
   ((translationCoordinates_injective (block := block) (P := P) (C := C) hr hD)).comp Subtype.val_injective
 
 end DegreeFourA4OriginalPointChart
@@ -71,7 +71,7 @@ def binarySectionCoordinates
 theorem binarySectionCoordinates_injective
     (hr : Nat.card block.Fibre = 4) (hD : degreeFourTernaryCore block P = ⊥)
     (N : DegreeFourLiteralNormalAxis (w := w) (U := U)) :
-    Function.Injective ((binarySectionCoordinates (block := block) (P := P) (C := C) hr hD) N) :=
+    Function.Injective ((binarySectionCoordinates (block := block) (P := P) (C := C) hr hD) N).toFun :=
   ((translationCoordinates_injective (block := block) (P := P) (C := C) hr hD)).comp Subtype.val_injective
 
 end DegreeFourS4OriginalPointChart

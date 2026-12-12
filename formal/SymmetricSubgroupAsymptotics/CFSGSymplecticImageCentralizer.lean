@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBaseChange
-import SymmetricSubgroupAsymptotics.CFSGSymplecticRootCentralizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBaseChange
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticRootCentralizer
+
+@[expose] public section
 
 /-! The actual integral symplectic representation image has scalar
 commutant. It suffices that the image contains the genuine simple E/F

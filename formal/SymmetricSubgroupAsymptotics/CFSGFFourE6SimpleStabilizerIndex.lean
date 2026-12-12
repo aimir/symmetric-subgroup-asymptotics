@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalSignedPathAction
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalSimpleStabilizer
-import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalSignedPathAction
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalSimpleStabilizer
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyIndex
+
+@[expose] public section
 
 /-! The literal original signed-chart stabilizer has index at most two
 in the opposed-Sylow stabilizer. The label can be identity or path
 reversal; no preservation of root length is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourE6SimpleStabilizerIndex

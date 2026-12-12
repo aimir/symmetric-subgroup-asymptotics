@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimeRelativeHeadChain
-import Mathlib.GroupTheory.IsPerfect
-import Mathlib.GroupTheory.PGroup
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeRelativeHeadChain
+public import Mathlib.GroupTheory.IsPerfect
+public import Mathlib.GroupTheory.PGroup
+
+@[expose] public section
 
 /-! Perfect layers and layers of coprime prime-power exponent have zero
 relative prime head. These are exact vanishing statements for characters,
 not capacity-loss statements for arbitrary modules with odd-order action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 variable (p : ℕ) [Fact p.Prime]

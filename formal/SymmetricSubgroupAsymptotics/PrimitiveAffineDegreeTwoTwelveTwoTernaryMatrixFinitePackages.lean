@@ -9,6 +9,7 @@ bound and the actual local wreath pair-image socle bound. The proved
 alternate profile is (3,1); the historical (2,1) records are unchanged. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

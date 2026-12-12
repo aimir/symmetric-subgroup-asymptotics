@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierProfileTransport
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierProfileTransport
+
+@[expose] public section
 
 /-!
 # Canonical parameter profiles from finite carrier cells
@@ -11,6 +15,7 @@ removes all hand-selected multiplicity bookkeeping from the global transport.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 open scoped Classical

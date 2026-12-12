@@ -13,6 +13,7 @@ the original degree-twelve action into a ternary derived cyclic target.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -64,7 +65,7 @@ theorem degreeThreeFourBlock_signedQuotient_isSolvable
     (hcomponent : Nat.card block.Component = 6)
     (hbinary : IsPGroup 2
       (degreeThreeFourBlockPairChart block P hr hs hcomponent).action) :
-    IsSolvable (preE7NonPairAction w U ⧸ E block P) := by
+    Group.IsSolvable (preE7NonPairAction w U ⧸ E block P) := by
   letI : Group.IsNilpotent (preE7NonPairAction w U ⧸ E block P) :=
     IsPGroup.isNilpotent (p := 2)
       (degreeThreeFourBlock_signedQuotient_isPGroup
@@ -79,7 +80,7 @@ noncomputable def degreeThreeFourBlock_signedQuotientDerivedLength
     (hbinary : IsPGroup 2
       (degreeThreeFourBlockPairChart block P hr hs hcomponent).action) :
     SolubleDerivedLength (preE7NonPairAction w U ⧸ E block P) := by
-  letI : IsSolvable (preE7NonPairAction w U ⧸ E block P) :=
+  letI : Group.IsSolvable (preE7NonPairAction w U ⧸ E block P) :=
     degreeThreeFourBlock_signedQuotient_isSolvable
       block P hr hs hcomponent hbinary
   exact Classical.choice (SolubleDerivedLength.nonempty

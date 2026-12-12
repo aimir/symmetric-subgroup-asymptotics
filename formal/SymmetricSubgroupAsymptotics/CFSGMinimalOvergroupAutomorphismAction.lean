@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSurjectiveMinimalOvergroups
-import Mathlib.Data.Finite.Card
-import Mathlib.GroupTheory.Perm.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSurjectiveMinimalOvergroups
+public import Mathlib.SetTheory.Cardinal.NatCard
+public import Mathlib.GroupTheory.Perm.Basic
+
+@[expose] public section
 
 /-! An automorphism preserving a subgroup permutes every finite,
 distinct, exhaustive labelled family of its minimal strict overgroups.
 The permutation is constructed from actual subgroup images. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMinimalOvergroupAutomorphismAction

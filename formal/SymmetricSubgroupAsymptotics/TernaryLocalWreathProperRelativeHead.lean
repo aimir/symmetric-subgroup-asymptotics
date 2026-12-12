@@ -2,6 +2,7 @@ import SymmetricSubgroupAsymptotics.SixPairLocalWreathSocles
 import SymmetricSubgroupAsymptotics.SmallBinaryTopProperRelativeHead
 import SymmetricSubgroupAsymptotics.OddDerivedKernelProperRelativeHead
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 namespace SymmetricSubgroupAsymptotics.TernaryLocalWreathProperRelativeHead
@@ -83,8 +84,8 @@ theorem proper_head (M : Subgroup Model) [M.Normal] (hne : M≠⊤) :
   intro L _ hL
   exact SmallBinaryTopProperRelativeHead.order_eight upper_card.le upper_center_card L hL
 
-theorem isSolvable : IsSolvable Model := by
-  have hU : IsPGroup 2 Upper := IsPGroup.of_card (n := 3) (by simpa using upper_card)
+theorem isSolvable : Group.IsSolvable Model := by
+  have hU : IsPGroup 2 Upper := IsPGroup.of_card (n := 3) (by simpa using! upper_card)
   letI : Group.IsNilpotent Upper := hU.isNilpotent
   letI : Group.IsNilpotent projection.ker := kernel_isPGroup.isNilpotent
   exact solvable_of_ker_le_range projection.ker.subtype projection (by rw [Subgroup.range_subtype])

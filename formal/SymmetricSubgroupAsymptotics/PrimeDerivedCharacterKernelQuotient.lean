@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.PrimeDerivedCharacterKernelCenter
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeDerivedCharacterKernelCenter
+
+@[expose] public section
 
 /-! Exact quotient invariants when an original normal subgroup meets the
 original derived subgroup in the literal kernel of a nonzero invariant
@@ -7,6 +11,7 @@ The center exponent uses the actual image dimension of N and the actual
 radical of this character's commutator form; their dimension comparison
 is proved from original centrality, rather than supplied numerically. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

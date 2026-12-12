@@ -1,8 +1,13 @@
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+@[expose] public section
 
 /-! Concrete descent of a group homomorphism through a surjective
 coordinate homomorphism whose kernel it kills, with exact intertwining. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSurjectiveGroupHomFactor
 variable {G Q R : Type*} [Group G] [Group Q] [Group R]

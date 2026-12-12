@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentPSubgroups
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentDerived
-import SymmetricSubgroupAsymptotics.CFSGSylowNormalizerMaximality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentPSubgroups
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentDerived
+public import SymmetricSubgroupAsymptotics.CFSGSylowNormalizerMaximality
+
+@[expose] public section
 
 /-! The literal rank-two original unipotent subgroup is Sylow in the
 WHOLE original fixed source. The criterion uses the p-group normalizer

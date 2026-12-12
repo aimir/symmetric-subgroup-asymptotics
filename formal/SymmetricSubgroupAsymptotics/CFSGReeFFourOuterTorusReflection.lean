@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckOuterTorusExponentCertificate
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylRawWords
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorusScalarCompatibility
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckOuterTorusExponentCertificate
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylRawWords
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorusScalarCompatibility
+
+@[expose] public section
 
 /-! The literal outer relative Weyl element reflects the actual fixed
 torus by (a,b) to (b/a,b). This is an original source-word identity from
 the proved raw torus conjugation, not Weyl-word recognition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix Classical

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGCentralKernelPSubgroups
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCentralKernelPSubgroups
+
+@[expose] public section
 
 /-! Disjoint actual Sylow subgroups survive the central quotient.
 A central p-element belongs to both Sylows, hence is trivial. This
@@ -26,7 +30,7 @@ theorem quotient_center_sylow_injective (P Q : Sylow p G)
   have hxQ : x.val ∈ Q := central_p_element_mem Q x.val hz
     ⟨k, congrArg Subtype.val hk⟩
   have hh : x.val ∈ (P : Subgroup G) ⊓ (Q : Subgroup G) := ⟨x.property, hxQ⟩
-  simpa only [hPQ, Subgroup.mem_bot] using hh
+  simpa only [hPQ, Subgroup.mem_bot] using! hh
 
 theorem quotient_center_card_lower (P Q : Sylow p G)
     (hPQ : (P : Subgroup G) ⊓ (Q : Subgroup G) = ⊥) :
@@ -39,6 +43,6 @@ theorem quotient_center_card_lower (P Q : Sylow p G)
     (quotient_center_sylow_injective P Q hPQ) hker
     (P : Subgroup G) (Q : Subgroup G) P.isPGroup' Q.isPGroup' hPQ
   have hc : Nat.card Q = Nat.card P := Nat.card_congr (Q.equiv P).toEquiv
-  simpa only [hc, pow_two] using hh
+  simpa only [hc, pow_two] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGDisjointSylowProjectiveOrder

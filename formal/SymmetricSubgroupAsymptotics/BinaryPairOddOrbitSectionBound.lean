@@ -7,6 +7,8 @@ surviving pair kernel in every binary original quotient by its point-orbit
 count. The exact original correlated module and normal axis are retained. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 open OriginalKernelModuleChart
@@ -72,7 +74,7 @@ omit [Finite X] in
     (E.sectionProjectionOnBase_surjective pi A N F.top.rangeRestrict_surjective)
   letI : FiniteDimensional (ZMod 2) V := Module.Finite.of_finite
   have hc : Nat.card V=2^Module.finrank (ZMod 2) V := by
-    simpa only [Nat.card_zmod] using
+    simpa only [Nat.card_zmod] using!
       (Module.natCard_eq_pow_finrank (K := ZMod 2) (V := V))
   have he : Nat.card (base pi N).ker=Nat.card V :=
     (Nat.card_congr (E.kernelEquiv pi A N).symm.toEquiv).trans

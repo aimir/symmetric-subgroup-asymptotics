@@ -94,7 +94,7 @@ theorem ternarySignedTopC3_uniformSubrepresentationGeneratorBound_one :
     apply congrArg ternarySignedWreathThreeRepresentation
     change ternaryTopC3Hom (e.symm t) = t.1
     have ht := congrArg Subtype.val (e.apply_symm_apply t)
-    simpa only [e, ternaryTopC3Equiv] using ht
+    simpa only [e, ternaryTopC3Equiv] using! ht
   rwa [hrepresentation] at hback
 
 /-- The signed three-coordinate wreath product has order `48`. -/
@@ -133,7 +133,7 @@ theorem ternarySignedWreathThree_orderThree_uniformSubrepresentationGeneratorBou
   obtain ⟨g, hg⟩ := MulAction.exists_smul_eq
     TernarySignedWreathThree HSylow TSylow
   have hgsub : MulAut.conj g • H = TernarySignedTopC3 := by
-    simpa only [Sylow.smul_def, Sylow.pointwise_smul_def] using
+    simpa only [Sylow.smul_def, Sylow.pointwise_smul_def] using!
       congrArg Sylow.toSubgroup hg
   have hconj : UniformSubrepresentationGeneratorBound
       (ternarySignedWreathThreeRepresentation.comp
@@ -196,7 +196,7 @@ def ternarySignedWreathCongr (e : J ≃ K) :
           (Multiplicative (ZMod 2)) (Equiv.Perm K) K ↦
             w.left (e j)) hab
       change a.left (e.symm (e j)) = b.left (e.symm (e j)) at hleft
-      simpa only [e.symm_apply_apply] using hleft
+      simpa only [e.symm_apply_apply] using! hleft
     · have hright := congrArg
         (fun w : PermutationalWreathProduct
           (Multiplicative (ZMod 2)) (Equiv.Perm K) K ↦ w.right) hab
@@ -273,7 +273,7 @@ theorem ternarySignedWreath_orderThree_uniformSubrepresentationGeneratorBound_on
   letI : Fintype J := Fintype.ofFinite J
   let e : J ≃ Fin 3 :=
     (Fintype.equivFin J).trans (finCongr (by
-      simpa only [Fintype.card_eq_nat_card] using hJ))
+      simpa only [Fintype.card_eq_nat_card] using! hJ))
   let WJ : Representation (ZMod 3)
       (PermutationalWreathProduct (Multiplicative (ZMod 2))
         (Equiv.Perm J) J) (J → ZMod 3) :=

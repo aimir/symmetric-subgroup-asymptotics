@@ -17,6 +17,7 @@ same cyclic natural-module bound applies to their exact tops.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

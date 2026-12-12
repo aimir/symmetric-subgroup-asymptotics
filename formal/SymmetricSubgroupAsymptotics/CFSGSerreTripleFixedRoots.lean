@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreCrossNodeCommutation
-import SymmetricSubgroupAsymptotics.CFSGSerreFixedRootElements
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreCrossNodeCommutation
+public import SymmetricSubgroupAsymptotics.CFSGSerreFixedRootElements
+
+@[expose] public section
 
 /-! A three-node orthogonal orbit gives a literal fixed root word in
 the ORIGINAL twist graph. The cyclic rearrangement uses original
 integral-lattice root commutation. Neither derived membership nor
 generation of the fixed subgroup is inferred. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSerreTripleFixedRoots

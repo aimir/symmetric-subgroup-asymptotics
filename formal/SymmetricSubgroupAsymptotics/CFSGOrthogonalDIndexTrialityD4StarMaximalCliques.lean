@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4StarNaturalAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4RootedGeometricCliques
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4StarNaturalAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4RootedGeometricCliques
+
+@[expose] public section
 
 /-! EVERY actual point/maximal-space star set is a genuine non-top
 global maximal clique. This is proved by an actual elementary plane
 transporter and the established root-extension exhaustion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace
@@ -52,7 +57,7 @@ theorem pointStar_maximal_non_top [Finite K] (S : PointStarLabels K) :
     exact ⟨P, hP, by rw [← hg, naturalPlaneImage_inv_cancel]⟩
   have hs0 := pointStar_root_maximal_non_top K S0 hr
   have hinv : naturalPointStarImage K g S0 = S := by
-    simpa only [inv_inv] using naturalPointStarImage_inv_cancel K g⁻¹ S
+    simpa only [inv_inv] using! naturalPointStarImage_inv_cancel K g⁻¹ S
   have he : naturalCliqueImage K g (pointStarPlanes K S0) = pointStarPlanes K S :=
     (naturalPointStarImage_sets K g S0).trans (congrArg (pointStarPlanes K) hinv)
   have hmc := naturalCliqueImage_maximal K g (pointStarPlanes K S0) hs0.1

@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.LinearSemidirectActualImageKernelChart
 /-! The actual nested two-triple wreath is the signed affine ternary plane.
 This is an explicit group-coordinate equivalence, including offset lifts. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TwoTripleSignedAffineCoordinates
 open SemidirectProduct TwoTripleSignedUpperLinearAction

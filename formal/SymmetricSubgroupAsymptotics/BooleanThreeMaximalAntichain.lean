@@ -5,6 +5,9 @@ import Mathlib.Data.Finset.Image
 middle layer. The proof uses cardinalities and incomparability, without
 enumerating families of subsets. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

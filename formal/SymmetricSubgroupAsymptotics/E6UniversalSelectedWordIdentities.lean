@@ -14,6 +14,7 @@ Boolean braid certificates in the universal source, then transported to
 ANY actual matching system. No Y spider relation or root-image identity
 is used. Existing large trace lists are imported, never recopied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.E6UniversalSelectedWordIdentities
 open InvolutionBraidTrace InvolutionBraidPresentation

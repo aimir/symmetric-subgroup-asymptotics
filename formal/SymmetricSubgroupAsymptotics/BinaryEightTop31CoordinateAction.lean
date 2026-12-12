@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryRegularEightNaturalRegistryData
 /-! The same literal8T31 action, retaining its certified64 permutation
 rows and original generators. No action or module classification is added. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryEightTop31CoordinateAction
 

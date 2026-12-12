@@ -21,6 +21,7 @@ bound. This is a conditional assembler, not a proof of its remaining fields.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

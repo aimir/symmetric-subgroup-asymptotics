@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.ProductBlockFrameTransitiveTop
 /-! The cubic used in the physical two-head coordinates is an element
 of the actual transitive three-point top, not an extra structural input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ThreePointTransitiveCubicMembership
 

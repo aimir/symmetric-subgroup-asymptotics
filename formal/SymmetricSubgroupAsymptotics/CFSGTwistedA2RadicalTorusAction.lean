@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2RadicalFirstLayer
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2HeisenbergCentralAction
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalUpperEmbedding
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoWeightField
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2RadicalFirstLayer
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2HeisenbergCentralAction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalUpperEmbedding
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoWeightField
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Literal rank-two torus action on the SAME radical and its intrinsic
 quotient. The vector parameter is entry(1,2), hence its multiplier is
 sigma(firstWeight z); the older first array parameter is entry(0,1).
 No sign or parameter identification is silently substituted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -169,7 +174,7 @@ theorem rankTwoRadicalTorusAut_centre_of_norm_one (q : CFSG.PrimePower)
   change rankTwoNaturalTorus q z * centralFixed q 0 c.toAdd.val
     (centralParameters_condition q 0 c.toAdd.val c.toAdd.property) * (rankTwoNaturalTorus q z)⁻¹ =
     centralFixed q 0 c.toAdd.val (centralParameters_condition q 0 c.toAdd.val c.toAdd.property)
-  simpa only [hz, one_mul] using rankTwoNaturalTorus_centralFixed_conjugation q z c.toAdd.val
+  simpa only [hz, one_mul] using! rankTwoNaturalTorus_centralFixed_conjugation q z c.toAdd.val
     (centralParameters_condition q 0 c.toAdd.val c.toAdd.property)
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

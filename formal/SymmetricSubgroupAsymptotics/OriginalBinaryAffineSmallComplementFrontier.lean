@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineLargeComplementaryTail
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineReducedFiniteDominantFrontier
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineLargeComplementaryTail
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineReducedFiniteDominantFrontier
+
+@[expose] public section
 
 /-! A literal small-complement frontier for the original affine block
 action. Every large dominant/large complementary pair is discharged by
 proved actual ordinary costs and the actual top ceiling. The remaining
 prime/exponent witnesses are conclusions, never assumed fit certificates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineSmallComplementFrontier
 open OriginalAffineBlockCharacteristicHead
@@ -37,7 +42,7 @@ theorem genRank_le_ceiling_or_small_complement (hp : P.p = 2)
               r^(Fintype.card block.Points).factorization r < 16)) := by
   let t := Fintype.card block.Points
   have ht : 2 ≤ t := by
-    simpa only [t,Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [t,Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   obtain ⟨q,hq,hmax⟩ := LargestPrimePowerEntropy.exists_largest_prime_power t ht
   by_cases ha : 128 ≤ t.factorization q
   · exact Or.inl

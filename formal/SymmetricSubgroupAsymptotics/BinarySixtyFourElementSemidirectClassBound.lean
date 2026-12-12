@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.BinarySmallElementSemidirectClassBound
 Fixed and proper kernel spaces have at most32 elements; all bounds are
 pulled through the same actual faithful complement and original subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -23,7 +24,7 @@ theorem subgroup_class_card_le (hp : p=2) (hN : Nat.card N=64)
   have hA : Nat.card (Additive N)=64 := hN
   letI : Nontrivial (Additive N) := Finite.one_lt_card_iff_nontrivial.mp (by omega)
   have hd : Module.finrank (ZMod p) (Additive N)=6 :=
-    FiniteBinarySmallCentralizerBounds.finrank_eq_of_card_pow hK 6 (by simpa using hA)
+    FiniteBinarySmallCentralizerBounds.finrank_eq_of_card_pow hK 6 (by simpa using! hA)
   let ρ : G →* (Additive N ≃ₗ[ZMod p] Additive N) :=
     (automorphismLinear (N := N) (p := p)).comp φ
   have hρ : Function.Injective ρ :=
@@ -39,7 +40,7 @@ theorem subgroup_class_card_le (hp : p=2) (hN : Nat.card N=64)
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
     exact (Nat.card_congr e).trans_le (by
-      simpa only [hd] using FiniteBinarySmallCentralizerBounds.fixed_card_le hK (ρ g) he)
+      simpa only [hd] using! FiniteBinarySmallCentralizerBounds.fixed_card_le hK (ρ g) he)
   have hc (e : Additive N ≃ₗ[ZMod p] Additive N) (he : e≠1) :
       Nat.card {a : Additive N ≃ₗ[ZMod p] Additive N // Commute e a} ≤ 2^30 := by
     have hh := FiniteBinarySparseCentralizerBound.centralizer_card_le hK e he
@@ -49,7 +50,7 @@ theorem subgroup_class_card_le (hp : p=2) (hN : Nat.card N=64)
     AbelianActionCentralizerClassBound.centralizer_card_le_of_injective ρ hρ (2^30) hc g hg
   have hproper (K : Subgroup N) (hK : K≠⊤) : Nat.card K ≤ 32 :=
     BinarySmallElementSemidirectClassBound.proper_subgroup_card_le
-      6 (by simpa using hN) K hK
+      6 (by simpa using! hN) K hK
   have hcapacity : Nat.card N ≤ 32*2^30 := by rw [hN]; decide
   exact AbelianSemidirectSubgroupCentralizerBound.subgroup_class_card_le
     φ 32 (2^30) hfixed hcent hproper hcapacity L

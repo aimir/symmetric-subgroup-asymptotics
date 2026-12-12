@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.PermutationalWreathElementaryCompression
-import SymmetricSubgroupAsymptotics.TransitivePermutationModuleGenerators
-import SymmetricSubgroupAsymptotics.ElementaryNormalModuleGenerators
-import SymmetricSubgroupAsymptotics.LinearSemidirectUniformNormalGenerators
-import SymmetricSubgroupAsymptotics.RepresentationDualSubquotientGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationalWreathElementaryCompression
+public import SymmetricSubgroupAsymptotics.TransitivePermutationModuleGenerators
+public import SymmetricSubgroupAsymptotics.ElementaryNormalModuleGenerators
+public import SymmetricSubgroupAsymptotics.LinearSemidirectUniformNormalGenerators
+public import SymmetricSubgroupAsymptotics.RepresentationDualSubquotientGenerators
+
+@[expose] public section
 
 /-! A central binary local kernel costs at most half the number of
 transitively permuted blocks. The wreath compression and all correlations
 are literal; its elementary chart is the existing actual image chart. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CentralBinaryCompressedKernelGenerators
@@ -35,7 +40,7 @@ theorem coordinate_conjugation (g : A) (u : Compression.kernel rho phi) (i : I) 
   have hu : (rho u.val).right = 1 :=
     ((mem_mapBase_ker_iff phi (rho u.val)).mp u.property).1
   have hr : (rho g).right⁻¹ • i = g⁻¹ • i := by
-    simpa only [map_inv,inv_right] using hact g⁻¹ i
+    simpa only [map_inv,inv_right] using! hact g⁻¹ i
   have hc : Compression.kernelCoordinate rho phi i (MulAut.conjNormal g u) =
       MulAut.conjNormal ((rho g).left i)
         (Compression.kernelCoordinate rho phi (g⁻¹ • i) u) := by

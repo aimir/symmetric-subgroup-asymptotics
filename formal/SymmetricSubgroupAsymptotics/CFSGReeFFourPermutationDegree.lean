@@ -1,16 +1,24 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterTorusAction
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedAmbientHom
-import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedAmbientHom
+public import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+
+@[expose] public section
 
 /-! Every proper subgroup of the same pinned simple original ReeF4
 model has index at least q. The actual fixed outer root group has order
 q, and its nonidentity parameters are conjugate under the actual square
 scalar action. The Tits parameter remains excluded by m>0. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourPermutationDegree
+local instance originalOne (m : ℕ) : One (CFSG.Models.ReeF4 m) :=
+  (inferInstance : Group (CFSG.Models.ReeF4 m)).toDivInvMonoid.toMonoid.toMulOneClass.toOne
+
 open CFSGReeFFourFieldParameters CFSGReeFFourFixedModelEquivalence
 open CFSGReeFFourOuterTorusAction CFSGReeFFourFixedTorusGroup
 open CFSGReeFFourPerfectProjection CFSGReeFFourFixedAmbientHom
@@ -41,9 +49,9 @@ theorem field_card_le_of_root_movement (m : ℕ) (hm : 0<m)
     rw [original_torus_outer_action] at he
     have htval : (1 : Field m)*(t : Field m)^2=a.toAdd := by
       have hv := congrArg (fun u : (Field m)ˣ=>(u : Field m)) ht
-      simpa only [Units.val_pow_eq_pow_val,Units.val_mk0,one_mul] using hv
+      simpa only [Units.val_pow_eq_pow_val,Units.val_mk0,one_mul] using! hv
     rw [htval] at he
-    simpa only [MulAction.fixedBy,MulAction.compHom_smul_def] using he.symm
+    simpa only [MulAction.fixedBy,MulAction.compHom_smul_def] using! he.symm
   · obtain ⟨x,hx⟩ := hmove
     exact ⟨Multiplicative.ofAdd 1,x,hx⟩
 
@@ -65,7 +73,7 @@ theorem order_le_proper_index (m : ℕ) (hm : 0<m)
     [IsSimpleGroup (CFSG.Models.ReeF4 m)]
     (H : Subgroup (CFSG.Models.ReeF4 m)) (hH : H≠⊤) :
     2^(2*m+1)≤H.index := by
-  simpa only [field_card] using field_card_le_proper_index m hm H hH
+  simpa only [field_card] using! field_card_le_proper_index m hm H hH
 
 theorem order_le_leastProperIndex (m : ℕ) (hm : 0<m)
     [IsSimpleGroup (CFSG.Models.ReeF4 m)] (ell : ℕ)

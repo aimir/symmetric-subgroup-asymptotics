@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryTwistedQuartetLoewyAugmentations
 single nonzero augmentation therefore generates the entire layer under
 the actual top-three action, without extra scalar-stability premises. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 namespace SymmetricSubgroupAsymptotics.BinaryTwistedQuartetConstantSocle
 open BinaryTwistedQuartetPolynomial (Bit Plane cubic)
 open BinaryTwistedQuartetLoewyCoordinates

@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.J2
 the genuine Heisenberg/Singer frame constructed from its literal matrix
 representation. No ambient order, outer group or named-model assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleJankoTwoHeisenbergSingerExclusion

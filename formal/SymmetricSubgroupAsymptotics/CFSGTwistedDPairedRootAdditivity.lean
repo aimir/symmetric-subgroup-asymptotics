@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPairedRootImages
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDOrthogonalRootCommutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPairedRootImages
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDOrthogonalRootCommutation
+
+@[expose] public section
 
 /-! The natural paired root line is additive. This theorem is only about
 literal natural matrix units; original-source additivity is not assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDPairedRootAdditivity
@@ -26,7 +31,7 @@ theorem pairedNaturalRoot_add (s : ℕ) (q : CFSG.PrimePower) (neg : Bool)
     pairedNaturalRoot s q neg (a + b) =
       pairedNaturalRoot s q neg a * pairedNaturalRoot s q neg b := by
   have hpow : (a + b) ^ q.order = a ^ q.order + b ^ q.order := by
-    simpa only [definingFieldAutomorphism_apply] using (definingFieldAutomorphism q 2).map_add a b
+    simpa only [definingFieldAutomorphism_apply] using! (definingFieldAutomorphism q 2).map_add a b
   have hc := rootElement_commute (q.Extension 2) (s + 4) (by omega)
     (pen (s + 2)) (last (s + 2)) (pen_ne_last (s + 2)) (fork_cartan_zero s)
     neg neg b (a ^ q.order)

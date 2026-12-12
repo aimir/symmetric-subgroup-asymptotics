@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CyclicSocleQuotientTools
-import SymmetricSubgroupAsymptotics.SocleNormalGeneratorNumber
+module
+
+public import SymmetricSubgroupAsymptotics.CyclicSocleQuotientTools
+public import SymmetricSubgroupAsymptotics.SocleNormalGeneratorNumber
+
+@[expose] public section
 
 /-! Quotient-socle bounds lift across a literal nontrivial kernel which
 lies in every nontrivial normal subgroup. The trivial denominator retains
@@ -8,6 +12,7 @@ the displayed kernel and factors through the original epimorphism.
 No splitting, normal census, or all-normal-generator bound is required. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -58,8 +63,8 @@ theorem quotientSocle_of_normal_cover
     (N : Subgroup G) [N.Normal] : SocleNormalGeneratorBound (G ⧸ N) t := by
   apply quotientSocle_of_surjective_normal_cover_quotient
     (QuotientGroup.mk' D) (QuotientGroup.mk'_surjective D) _ _ ht hQ N
-  · simpa only [QuotientGroup.ker_mk'] using hD
-  · simpa only [QuotientGroup.ker_mk'] using hcover
+  · simpa only [QuotientGroup.ker_mk'] using! hD
+  · simpa only [QuotientGroup.ker_mk'] using! hcover
 
 end SymmetricSubgroupAsymptotics
 

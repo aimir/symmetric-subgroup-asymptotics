@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPairNormalizer
-import SymmetricSubgroupAsymptotics.CFSGDiagonalParameterizedRootScalar
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootNormalizerEnvelope
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingHom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPairNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGDiagonalParameterizedRootScalar
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootNormalizerEnvelope
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingHom
+
+@[expose] public section
 
 /-! The actual opposed fixed-pair normalizer acts by nonzero scalars
 on each literal ambient simple parameter. Both root-line preservation
@@ -49,7 +53,7 @@ theorem simple_parameter_entry (K : Type) [Field K] (i : Fin 4) (t : K) :
   change (canonicalRoot rawData K false i t : Matrix GeckIndex GeckIndex K)
     (Sum.inl (Index i)) (Sum.inr (negativeIndex A hs hp (Index i)))=
       (Pi.single i t : Fin 4→K) i at hh
-  simpa only [Pi.single_eq_same] using hh
+  simpa only [Pi.single_eq_same] using! hh
 
 theorem exists_simple_scalar (K : Type) [Field K]
     (d : (Matrix GeckIndex GeckIndex K)ˣ) (hD : d∈diagonalNormalizer K)

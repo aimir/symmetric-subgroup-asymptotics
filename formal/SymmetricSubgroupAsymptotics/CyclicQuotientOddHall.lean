@@ -18,6 +18,7 @@ order.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -49,7 +50,7 @@ theorem exists_isTwoComplement_containing_of_cyclic_quotient
   have hdvd : d ∣ Nat.card Q := Nat.ordCompl_dvd (Nat.card Q) 2
   letI : Fintype Q := Fintype.ofFinite Q
   have hdvd' : d ∣ Fintype.card Q := by
-    simpa only [Nat.card_eq_fintype_card] using hdvd
+    simpa only [Nat.card_eq_fintype_card] using! hdvd
   have hcount :
       Finset.card (Finset.filter (fun q : Q ↦ orderOf q = d) Finset.univ) =
         Nat.totient d :=
@@ -61,7 +62,7 @@ theorem exists_isTwoComplement_containing_of_cyclic_quotient
     exact Nat.totient_pos.mpr hdpos
   obtain ⟨q, hq⟩ := Finset.card_pos.mp hsetpos
   have hqorder : orderOf q = d := by
-    simpa only [Finset.mem_filter, Finset.mem_univ, true_and] using hq
+    simpa only [Finset.mem_filter, Finset.mem_univ, true_and] using! hq
   let Pq : Subgroup Q := Subgroup.zpowers q
   let P : Subgroup G := Pq.comap (QuotientGroup.mk' D)
   refine ⟨P, ?_, ?_⟩
@@ -79,9 +80,9 @@ theorem exists_isTwoComplement_containing_of_cyclic_quotient
     have hPqcard' : Fintype.card (Subgroup.zpowers q) = d := by
       rw [Fintype.card_zpowers, hqorder]
     have hPqcard : Nat.card Pq = d := by
-      simpa only [Pq, Nat.card_eq_fintype_card] using hPqcard'
+      simpa only [Pq, Nat.card_eq_fintype_card] using! hPqcard'
     have hPqSetCard : Nat.card (Pq : Set Q) = d := by
-      simpa only using hPqcard
+      simpa only using! hPqcard
     change Nat.card
         ((QuotientGroup.mk : G → Q) ⁻¹' (Pq : Set Q)) =
       ordCompl[2] (Nat.card G)

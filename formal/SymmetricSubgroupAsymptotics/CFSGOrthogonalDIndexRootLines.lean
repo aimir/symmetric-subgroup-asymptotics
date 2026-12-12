@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationPureRootCoverage
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTranspose
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationPureRootCoverage
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTranspose
+
+@[expose] public section
 
 /-! Full paired-coordinate D root lines inside the literal elementary
 subgroup. The checked signed-star transport provides last-coordinate
 lines; chain commutators and transpose then supply every alternating
 upper and lower block direction in all characteristics. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootLines

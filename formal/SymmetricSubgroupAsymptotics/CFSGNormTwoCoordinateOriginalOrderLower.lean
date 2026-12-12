@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalCentralKernel
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalRootFamily
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveSylow
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveCardinality
-import SymmetricSubgroupAsymptotics.CFSGCentralKernelPSubgroups
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalCentralKernel
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalRootFamily
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveSylow
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveCardinality
+public import SymmetricSubgroupAsymptotics.CFSGCentralKernelPSubgroups
+
+@[expose] public section
 
 /-! A genuine order lower bound in the ORIGINAL simple projective model.
 Central-kernel p-element separation retains the trivial intersection of

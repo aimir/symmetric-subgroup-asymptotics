@@ -8,6 +8,7 @@ profile subgroup need not be identified by a finite locator: unique-minimal
 containment puts the actual full socle inside it, which suffices for its
 quotient-order and normal-lattice bounds. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -60,7 +61,7 @@ theorem socle_quotient_card_le_two
     cases Classical.choice (publishedONanScottStructure G (Fin r)) with
     | inl S =>
         exact S.sixTwelve_socle_quotient_card_le_two catalogue hindex
-          (by simpa only [Nat.card_fin] using hr)
+          (by simpa only [Nat.card_fin] using! hr)
     | inr P =>
         let x : Fin r := ⟨0,by omega⟩
         have hp2 := P.prime_eq_two_of_even_degree x (by rcases hr with h|h <;> rw [h] <;> decide)

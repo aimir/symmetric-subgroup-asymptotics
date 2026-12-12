@@ -6,6 +6,7 @@ SAME original elementary symplectic group. The code is defined only on
 fixed-free elements, so no fallback or nonemptiness premise is needed.
 The actual polynomial range, exponent mass and fusion are all proved. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix Classical

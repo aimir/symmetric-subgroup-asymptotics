@@ -6,6 +6,7 @@ simple C2 model in characteristic two. It proves q(q-1)^2<=2[ G:H ]
 without a field threshold, and q²<=[ G:H ] for q>=4. The q=4 class-count
 capacity is not asserted or assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -35,7 +36,7 @@ theorem projective_field_mul_square_sub_one_le_twice_proper_index
   letI : MulAction (Siegel K) (elementaryProjective K 2 ⧸ H) :=
     MulAction.compHom _ (projectiveExtensionHom K)
   have hb := CFSGSymplecticBinarySiegelSharpIndex.degree_bound_of_offDiagonal_motion K x 1 hx
-  simpa only [Subgroup.index_eq_card] using hb
+  simpa only [Subgroup.index_eq_card] using! hb
 
 private theorem square_le_of_scaled_bound (q n : ℕ) (hq : 4 ≤ q)
     (h : q * (q - 1) ^ 2 ≤ 2 * n) : q ^ 2 ≤ n := by
@@ -83,7 +84,7 @@ theorem typeC_rankTwo_binary_field_mul_square_sub_one_le_twice_proper_index
   have hb := CFSGSymplecticBinaryRankTwoSharpIndex.projective_field_mul_square_sub_one_le_twice_proper_index
     q.Field (H.map e.toMonoidHom) hmap
   have hi : (H.map e.toMonoidHom).index = H.index := H.index_map_equiv e
-  simpa only [q.card_field, hi] using hb
+  simpa only [q.card_field, hi] using! hb
 
 theorem typeC_rankTwo_binary_field_square_le_proper_index_of_four_le
     (q : CFSG.PrimePower) (hchar : q.prime = 2) (hq : 4 ≤ q.order)
@@ -102,9 +103,9 @@ theorem typeC_rankTwo_binary_field_square_le_proper_index_of_four_le
     obtain ⟨y, hy, he⟩ := hx
     exact (e.injective he) ▸ hy
   have hb := CFSGSymplecticBinaryRankTwoSharpIndex.projective_field_square_le_proper_index
-    q.Field (by simpa only [q.card_field] using hq) (H.map e.toMonoidHom) hmap
+    q.Field (by simpa only [q.card_field] using! hq) (H.map e.toMonoidHom) hmap
   have hi : (H.map e.toMonoidHom).index = H.index := H.index_map_equiv e
-  simpa only [q.card_field, hi] using hb
+  simpa only [q.card_field, hi] using! hb
 
 theorem typeC_rankTwo_binary_order_square_le_leastProperIndex_of_four_le
     (q : CFSG.PrimePower) (hchar : q.prime = 2) (hq : 4 ≤ q.order)

@@ -7,6 +7,7 @@ Only the displayed four-bit actions and their five-label images are checked.
 The first generator in each row cycles all fifteen nonzero vectors. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -128,7 +129,7 @@ theorem irreducible_of_nonzero_orbit (R : Subgroup LinearGroup)
 
 theorem symmetric_generators :
     Subgroup.closure ({alpha, beta12} : Set (Equiv.Perm (Fin 5))) = ⊤ := by
-  simpa only [show finRotate 5 (3 : Fin 5) = 4 from rfl] using
+  simpa only [show finRotate 5 (3 : Fin 5) = 4 from rfl] using!
     Equiv.Perm.closure_cycle_adjacent_swap
       (isCycle_finRotate_of_le (by decide : 2 ≤ 5))
       (support_finRotate_of_le (by decide : 2 ≤ 5)) (3 : Fin 5)
@@ -141,7 +142,7 @@ theorem alternating_generators :
     Subgroup.closure ({alpha, beta14} : Set (Equiv.Perm (Fin 5))) = alternatingGroup (Fin 5) := by
   apply involutionCommutatorClosure_eq_alternating (by norm_num)
     alpha BinaryFiveFrameRepresentation.transposition (Equiv.swap_inv _ _)
-  · simpa only [show finRotate 5 (0 : Fin 5) = 1 from rfl] using
+  · simpa only [show finRotate 5 (0 : Fin 5) = 1 from rfl] using!
       Equiv.Perm.closure_cycle_adjacent_swap
         (isCycle_finRotate_of_le (by decide : 2 ≤ 5))
         (support_finRotate_of_le (by decide : 2 ≤ 5)) (0 : Fin 5)

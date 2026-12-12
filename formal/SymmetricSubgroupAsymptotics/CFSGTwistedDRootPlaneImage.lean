@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPlaneRootLine
-import SymmetricSubgroupAsymptotics.CFSGLinearConjugateDisplacement
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPlaneRootLine
+public import SymmetricSubgroupAsymptotics.CFSGLinearConjugateDisplacement
+
+@[expose] public section
 
 /-! The displacement range of each nontrivial actual relative root is
 its SAME fixed-field two-plane. This proves the converse to natural
 plane determination, without extending scalars or losing Q at p=2. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDRootPlaneImage

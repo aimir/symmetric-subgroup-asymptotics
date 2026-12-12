@@ -9,6 +9,7 @@ import SymmetricSubgroupAsymptotics.ProjectiveThreeSimplicity
 coverage. This factors the existing checked representative proof away
 from its old dependent full-locator packaging. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
 namespace SmallAffineCanonicalFixedFacts
@@ -16,13 +17,13 @@ open SmallAffineCanonicalRepresentatives
 
 structure Certificate (r : SmallAffineCatalogueRow) where
   card_eq : Nat.card (representative r).Carrier=r.complementOrder
-  solvable_iff : IsSolvable (representative r).Carrier ↔ r.nonsoluble=false
+  solvable_iff : Group.IsSolvable (representative r).Carrier ↔ r.nonsoluble=false
   nonsolubleCore : r.nonsoluble=true → SmallAffineChiefOrderSavingCertificate
     (representative r).Carrier r.nonsolubleAbelianCap
 
 private def solubleRow (r : SmallAffineCatalogueRow)
     (hc : Nat.card (representative r).Carrier = r.complementOrder)
-    (hs : IsSolvable (representative r).Carrier) (hr : r.nonsoluble = false) :
+    (hs : Group.IsSolvable (representative r).Carrier) (hr : r.nonsoluble = false) :
     Certificate r where
   card_eq := hc
   solvable_iff := ⟨fun _ => hr, fun _ => hs⟩

@@ -10,6 +10,9 @@ import SymmetricSubgroupAsymptotics.BinaryRegularFullConstantPlaneCode7
 joint capacity at most128. Six new sparse scalar certificates supplement
 the original PASS plane-one pilot; actions/candidates reuse its constants. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryRegularFullConstantPlaneFamilyCapacity
@@ -50,30 +53,30 @@ theorem selected_joint_capacity_le (i : Fin 7) :
       BinaryRegularFullConstantPlaneCode2.allowed_card_le
     have hb := hh.trans (by decide : _≤128)
     simpa only [BinaryRegularFullConstantPlaneCode2.plane,
-      BinaryRegularFullConstantPlaneCode2.action,BinaryRegularFullConstantPlaneCode2.candidateAction] using hb
+      BinaryRegularFullConstantPlaneCode2.action,BinaryRegularFullConstantPlaneCode2.candidateAction] using! hb
   · have hh := Nat.mul_le_mul BinaryRegularFullConstantPlaneCode3.fixed_card_le
       BinaryRegularFullConstantPlaneCode3.allowed_card_le
     have hb := hh.trans (by decide : _≤128)
     simpa only [BinaryRegularFullConstantPlaneCode3.plane,
-      BinaryRegularFullConstantPlaneCode3.action,BinaryRegularFullConstantPlaneCode3.candidateAction] using hb
+      BinaryRegularFullConstantPlaneCode3.action,BinaryRegularFullConstantPlaneCode3.candidateAction] using! hb
   · have hh := Nat.mul_le_mul BinaryRegularFullConstantPlaneCode4.fixed_card_le
       BinaryRegularFullConstantPlaneCode4.allowed_card_le
     have hb := hh.trans (by decide : _≤128)
     simpa only [BinaryRegularFullConstantPlaneCode4.plane,
-      BinaryRegularFullConstantPlaneCode4.action,BinaryRegularFullConstantPlaneCode4.candidateAction] using hb
+      BinaryRegularFullConstantPlaneCode4.action,BinaryRegularFullConstantPlaneCode4.candidateAction] using! hb
   · have hh := Nat.mul_le_mul BinaryRegularFullConstantPlaneCode5.fixed_card_le
       BinaryRegularFullConstantPlaneCode5.allowed_card_le
     have hb := hh.trans (by decide : _≤128)
     simpa only [BinaryRegularFullConstantPlaneCode5.plane,
-      BinaryRegularFullConstantPlaneCode5.action,BinaryRegularFullConstantPlaneCode5.candidateAction] using hb
+      BinaryRegularFullConstantPlaneCode5.action,BinaryRegularFullConstantPlaneCode5.candidateAction] using! hb
   · have hh := Nat.mul_le_mul BinaryRegularFullConstantPlaneCode6.fixed_card_le
       BinaryRegularFullConstantPlaneCode6.allowed_card_le
     have hb := hh.trans (by decide : _≤128)
     simpa only [BinaryRegularFullConstantPlaneCode6.plane,
-      BinaryRegularFullConstantPlaneCode6.action,BinaryRegularFullConstantPlaneCode6.candidateAction] using hb
+      BinaryRegularFullConstantPlaneCode6.action,BinaryRegularFullConstantPlaneCode6.candidateAction] using! hb
   · have hh := Nat.mul_le_mul BinaryRegularFullConstantPlaneCode7.fixed_card_le
       BinaryRegularFullConstantPlaneCode7.allowed_card_le
     have hb := hh.trans (by decide : _≤128)
     simpa only [BinaryRegularFullConstantPlaneCode7.plane,
-      BinaryRegularFullConstantPlaneCode7.action,BinaryRegularFullConstantPlaneCode7.candidateAction] using hb
+      BinaryRegularFullConstantPlaneCode7.action,BinaryRegularFullConstantPlaneCode7.candidateAction] using! hb
 end SymmetricSubgroupAsymptotics.BinaryRegularFullConstantPlaneFamilyCapacity

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreRepresentationDescent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreRepresentationDescent
+
+@[expose] public section
 
 /-! Any genuine divided-power intertwiner gives an action on its actual
 image, without assuming the map onto an independently specified target.

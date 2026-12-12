@@ -6,6 +6,7 @@ import Lean.Elab.Tactic.Omega
 /-! One uniform order-cube tail for the actual Ree F4 field powers.
 The seed is q=512 and the parameter step multiplies q by four. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.ReeFFourOrderCubeTailNumerics
 

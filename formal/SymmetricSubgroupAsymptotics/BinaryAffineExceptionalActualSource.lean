@@ -6,6 +6,7 @@ sources. Degree8 uses the proved degree8 facts and the original same-type
 socle sharing. Degree16 uses the actual elementary-kernel cold moment.
 No bundled8/16 catalogue data or published16 locator is a parameter. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer
 
@@ -19,7 +20,7 @@ def binaryAffineExceptionalActualSource
     (hClifford : CliffordHomogeneousRestriction.Input)
     (hTraceyPerm : TraceyPermutationGeneratorInput)
     (shape : BinaryAffineExceptionalShape (Nat.card block.Fibre) (Nat.card block.Points))
-    (hsoluble : IsSolvable (P.complement (origin block))) :
+    (hsoluble : Group.IsSolvable (P.complement (origin block))) :
     PreE7RankTailSourceOrYonedaTopData w U := by
   apply Classical.choice
   cases shape with
@@ -36,7 +37,7 @@ def binaryAffineExceptionalActualSource_of_capacityException
     (hTraceyPerm : TraceyPermutationGeneratorInput)
     (hexception : ImprimitiveAffineCapacityException (Nat.card block.Fibre) (Nat.card block.Points))
     (hbinary : Nat.card block.Fibre=8 ∨ Nat.card block.Fibre=16)
-    (hsoluble : IsSolvable (P.complement (origin block))) :
+    (hsoluble : Group.IsSolvable (P.complement (origin block))) :
     PreE7RankTailSourceOrYonedaTopData w U :=
   binaryAffineExceptionalActualSource block P hZmud lit hgen hClifford hTraceyPerm
     (BinaryAffineExceptionalShape.ofCapacityException_of_binaryDegree hexception hbinary) hsoluble

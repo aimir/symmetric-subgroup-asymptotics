@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMinimalParabolics
-import SymmetricSubgroupAsymptotics.CFSGKernelControlledIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMinimalParabolics
+public import SymmetricSubgroupAsymptotics.CFSGKernelControlledIntersection
+
+@[expose] public section
 
 /-! Intrinsic intersections in the SAME original Ree quotient recover
 the actual q and q² positive inversion blocks. Kernel containment controls
 the intersection image; injectivity is used only on the proved positive
 subgroup to retain the block cardinalities. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalRootIntersections
@@ -29,7 +34,6 @@ theorem original_positive_inf_negativeSimpleParabolic (m : ℕ) (hm : 0<m) (b : 
       originalNegativeSimpleParabolic m hm b=originalRootBlock m hm b := by
   have h := congrArg (fun P : Subgroup (originalModelFixed m)=>P.map (fixedToOriginal m hm))
     (positive_inf_negativeSimpleParabolic_eq_inversion m b)
-  dsimp only at h
   rw [map_inf_eq_of_kernel_le_right (fixedToOriginal m hm) _ _
     (original_kernel_le_negativeSimpleParabolic m hm b),positive_original_image] at h
   exact h

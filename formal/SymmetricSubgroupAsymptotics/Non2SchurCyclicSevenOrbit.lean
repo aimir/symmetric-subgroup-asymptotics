@@ -68,13 +68,13 @@ theorem schurSimpleActionEndRepresentation_generic_ker
   · intro hg x
     have hx := LinearMap.congr_fun (MonoidHom.mem_ker.mp hg) x
     simpa [schurSimpleActionEndRepresentation_generic,
-      schurSimpleActionEndLinearMap_generic] using hx
+      schurSimpleActionEndLinearMap_generic] using! hx
   · intro hg
     apply MonoidHom.mem_ker.mpr
     apply LinearMap.ext
     intro x
     simpa [schurSimpleActionEndRepresentation_generic,
-      schurSimpleActionEndLinearMap_generic] using hg x
+      schurSimpleActionEndLinearMap_generic] using! hg x
 
 /-- A nonfixed `(h,e)=(3,1)` row acts through the complete seven-element
 unit group of its Schur field. -/
@@ -165,7 +165,7 @@ theorem schurSimpleActionKernel_orbit_classes_eq_one_or_seven
       hcardk sigma S hnonfixed hS hSE
   have hclasses := kernel_orbit_classes_card_eq_image_index
     (G := B) (X := X) x f (by
-      simpa [f] using rhoE.rangeRestrict_surjective)
+      simpa [f] using! rhoE.rangeRestrict_surjective)
   have hdvd : ((MulAction.stabilizer B x).map f).index ∣ 7 := by
     rw [← hcard]
     exact ((MulAction.stabilizer B x).map f).index_dvd_card
@@ -251,7 +251,7 @@ theorem schurSimpleActionKernel_comap_orbit_classes_eq_one_or_seven
     rfl
   have hclasses := kernel_orbit_classes_card_eq_image_index
     (G := G) (X := X) x fr (by
-      simpa only [fr] using f.rangeRestrict_surjective)
+      simpa only [fr] using! f.rangeRestrict_surjective)
   have hdvd : ((MulAction.stabilizer G x).map fr).index ∣ 7 := by
     rw [← hcard]
     exact ((MulAction.stabilizer G x).map fr).index_dvd_card

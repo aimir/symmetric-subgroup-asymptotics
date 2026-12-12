@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianOpposedPieceFields
-import SymmetricSubgroupAsymptotics.CFSGHermitianIsotropicExtension
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianOpposedPieceFields
+public import SymmetricSubgroupAsymptotics.CFSGHermitianIsotropicExtension
+
+@[expose] public section
 
 /-! Disjoint maximal singular spaces have nondegenerate cross-pairing:
 a singular vector orthogonal to a maximal space must already belong
 to it. This uses literal maximality, including characteristic two,
 without a Witt-index or ambient isometry-group recognition premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

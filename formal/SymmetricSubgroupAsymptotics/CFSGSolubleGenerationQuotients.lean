@@ -9,13 +9,16 @@ element is any actual lift of the displayed quotient element. These elementary
 lemmas supply the quotient step in soluble-generation induction.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
 
 theorem soluble_comap_of_soluble_ker {G Q : Type*} [Group G] [Group Q]
-    (f : G →* Q) (H : Subgroup Q) [IsSolvable f.ker] [IsSolvable H] :
-    IsSolvable (H.comap f) := by
+    (f : G →* Q) (H : Subgroup Q) [Group.IsSolvable f.ker] [Group.IsSolvable H] :
+    Group.IsSolvable (H.comap f) := by
   let j : f.ker →* H.comap f :=
     { toFun := fun x => ⟨x, by
         change f x ∈ H
@@ -72,11 +75,11 @@ theorem preimage_two_conjugates_generate {G Q : Type*} [Group G] [Group Q]
 
 theorem soluble_two_conjugate_generation_lift
     {G Q : Type*} [Group G] [Group Q] (f : G →* Q)
-    (hf : Function.Surjective f) [IsSolvable f.ker]
-    (H : Subgroup Q) [IsSolvable H] (g : G)
+    (hf : Function.Surjective f) [Group.IsSolvable f.ker]
+    (H : Subgroup Q) [Group.IsSolvable H] (g : G)
     (hgen : Subgroup.closure ((H : Set Q) ∪
       H.map (MulAut.conj (f g)).toMonoidHom) = ⊤) :
-    IsSolvable (H.comap f) ∧ f.ker ≤ H.comap f ∧
+    Group.IsSolvable (H.comap f) ∧ f.ker ≤ H.comap f ∧
       Subgroup.closure (((H.comap f) : Set G) ∪
         (H.comap f).map (MulAut.conj g).toMonoidHom) = ⊤ := by
   refine ⟨soluble_comap_of_soluble_ker f H, ?_,

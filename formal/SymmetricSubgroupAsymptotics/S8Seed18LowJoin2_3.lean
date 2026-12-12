@@ -2,6 +2,7 @@ import SymmetricSubgroupAsymptotics.S8Seed18LowModels
 
 /-! One ordinary-word join certificate for the actual low-row diamond. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.S8Seed18LowJoin2_3
 open S8Seed18LeftCosets

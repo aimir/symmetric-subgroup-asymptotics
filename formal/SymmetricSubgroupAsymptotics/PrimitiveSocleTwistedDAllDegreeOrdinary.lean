@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleTwistedDOneFactorOrdinaryTail
-import SymmetricSubgroupAsymptotics.OriginalNonaffineTwistedDBlockOrdinaryStep
-import SymmetricSubgroupAsymptotics.TraceyCoarseCeilingMonotonicity
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleTwistedDOneFactorOrdinaryTail
+public import SymmetricSubgroupAsymptotics.OriginalNonaffineTwistedDBlockOrdinaryStep
+public import SymmetricSubgroupAsymptotics.TraceyCoarseCeilingMonotonicity
+
+@[expose] public section
 
 /-! The whole nonsplit-D one-factor primitive ordinary branch.
 Below128 the literal point-radical index leaves binary ranks four/five;
 actual root generators and the original outer bound pay both at once. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleTwistedDAllDegreeOrdinary
 open PrimitiveSocleRawStructure
@@ -58,7 +63,7 @@ theorem genRank_le_ceiling (hk : D.factorCount=1)
   have hi := CFSGReduction.typeTwistedD_point_radical_le_leastProperIndex (s+4) (by omega) q ell hm
   have hd := PrimitiveSocleLeastIndexDegreeComparison.least_index_le_degree D ell hell
   have hslice : (q.order^(s+2)-1)*q.order^(s+3)≤Nat.card X := by
-    simpa only [show s+4-2=s+2 by omega,show s+4-1=s+3 by omega] using hi.trans hd
+    simpa only [show s+4-2=s+2 by omega,show s+4-1=s+3 by omega] using! hi.trans hd
   obtain ⟨hq,hs,hn24⟩ := bounded_parameters s q.order (Nat.card X)
     (CFSGTwistedAQuadraticTrace.order_two_le q) hslice (by omega)
   have he : q.exponent=1 := ClassicalClassEquationCapacity.exponent_eq_one_of_prime_order
@@ -73,7 +78,7 @@ theorem genRank_le_ceiling (hk : D.factorCount=1)
   have hout := CFSGTwistedDOuterCardinality.original_outer_card_le_eight_exponent s q hnoncomm
   have hout8 : Nat.card (Outer D.Simple)≤8 := by
     rw [CFSGReduction.outer_card_congr e]
-    simpa only [he,Nat.mul_one] using hout
+    simpa only [he,Nat.mul_one] using! hout
   have hmu : ArithmeticFunction.cardFactors (Nat.card (Outer D.Simple))≤3 :=
     SmallSharpOuterPairNumerics.cardFactors_le_of_lt_pow _ 3 Nat.card_pos (by omega)
   have hrec := PrimitiveSocleOneFactorOrdinaryRecurrence.genRank_le_simple_add_outer_multiplicity D hk
@@ -89,7 +94,7 @@ theorem genRank_le_ceiling (hk : D.factorCount=1)
     exact h13.trans (hb.trans (TraceyCoarseCeilingMonotonicity.ceiling_mono (by decide) h32))
   · have hs0 : s=0 := (TwistedDPointRadicalSmallDegreeParameters.parameters s q.order
         (Nat.card X) (CFSGTwistedAQuadraticTrace.order_two_le q) hslice (by omega)).1
-    have hcard8 : S.card≤8 := by simpa only [hs0,he,Nat.mul_one] using hcard
+    have hcard8 : S.card≤8 := by simpa only [hs0,he,Nat.mul_one] using! hcard
     have hhead : MarkedC4.genRank D.Simple≤8 :=
       (MarkedC4.genRank_le hU).trans (Finset.card_image_le.trans hcard8)
     have h11 : MarkedC4.genRank G≤11 := by omega

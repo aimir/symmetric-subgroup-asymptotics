@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBase
-import Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Basis
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBase
+public import Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Basis
+
+@[expose] public section
 
 /-! A genuine LieAlgebra.Basis for the SAME generated rational Geck
 matrix Lie algebra. Coordinate norm-two roots span both original spaces;
@@ -8,6 +12,7 @@ set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoGeckGeneratedBasis
+attribute [local instance 100] LieRing.ofAssociativeRing
 open CFSGIntegerMatrixPairing CFSGNormTwoRootPairing
 variable {n : Type} [Fintype n] [DecidableEq n]
     (A : Matrix n n ℤ) (hd : ∀i,A i i=2)
@@ -28,8 +33,8 @@ variable [Fintype (Roots A)] [DecidableEq (Roots A)]
     [(rootPairing A hs hp).IsReduced] [(rootPairing A hs hp).IsIrreducible]
     (b : (rootPairing A hs hp).Base)
 
-def generatedLieBasis : LieAlgebra.Basis b.support ℚ
-    (RootPairing.GeckConstruction.lieAlgebra b) := by
+def generatedLieBasis : LieAlgebra.Basis b.support
+    (RootPairing.GeckConstruction.cartanSubalgebra' b) := by
   letI : (rootPairing A hs hp).IsRootSystem := coordinate_isRootSystem A hd hs hp
   exact RootPairing.GeckConstruction.basis b
 

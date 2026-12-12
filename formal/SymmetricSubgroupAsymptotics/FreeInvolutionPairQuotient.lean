@@ -1,11 +1,12 @@
 import Mathlib.Data.Quot
-import Mathlib.Data.Finite.Card
+import Mathlib.SetTheory.Cardinal.NatCard
 import Mathlib.Algebra.Group.End
 
 /-! The actual unordered-pair quotient of a fixed-point-free involution.
 A chosen representative supplies an injection of quotient×Bool into the
 original carrier. Permutations commuting with the involution descend. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.FreeInvolutionPairQuotient
@@ -60,7 +61,7 @@ theorem two_mul_card_le [Finite X] (hfree : ∀x,ι x≠x) :
     exact congrArg (fun b:Bool=>(q,b)) hbc
   have hh := Nat.card_le_card_of_injective _ hinj
   have hb : Nat.card Bool=2 := by simp
-  simpa only [Nat.card_prod,hb,Nat.mul_comm] using hh
+  simpa only [Nat.card_prod,hb,Nat.mul_comm] using! hh
 
 def pairPermutation (e : Equiv.Perm X) (he : ∀x,e (ι x)=ι (e x)) :
     Equiv.Perm (Pairs ι hι) :=

@@ -10,6 +10,9 @@ already gives the required joint capacity512, so only three scalar
 constraints on the actual11 kernel coordinates are needed. No2048-vector
 assignment table, source group, or normal subgroup census is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxHeartbeats 2000000
 noncomputable section
@@ -116,7 +119,7 @@ private theorem freeCoordinates_injective : Function.Injective freeCoordinates :
 
 theorem fixed_card_le : Nat.card FixedVectors≤256 := by
   have hc := Nat.card_le_card_of_injective freeCoordinates freeCoordinates_injective
-  simpa only [Nat.card_fun,Nat.card_fin,Nat.card_zmod] using hc
+  simpa only [Nat.card_fun,Nat.card_fin,Nat.card_zmod] using! hc
 
 /-- Literal products of the four original generator operators; the
 actual-source bridge will retain these SAME word masks. -/

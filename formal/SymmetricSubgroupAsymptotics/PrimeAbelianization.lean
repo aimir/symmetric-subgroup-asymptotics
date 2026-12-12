@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CharacterDualityImports
+module
+
+public import SymmetricSubgroupAsymptotics.CharacterDualityImports
+
+@[expose] public section
 
 /-!
 # The actual maximal elementary prime quotient

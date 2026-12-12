@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourNegativeMiddleSeedTransport
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleWeylUnipotentGeneration
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedBruhatCover
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNegativeRootWordMembership
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourNegativeMiddleSeedTransport
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleWeylUnipotentGeneration
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedBruhatCover
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNegativeRootWordMembership
+
+@[expose] public section
 
 /-! A subgroup containing the actual positive fixed group and a paired
 word with nonidentity lattice action contains an actual simple relative
 Weyl word. The middle extraction uses only its proved constant three-
 factor identity, not an arbitrary-parameter rank-one decomposition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -123,7 +128,7 @@ theorem exists_simple_relative_weyl_mem (m : ℕ)
   let r := expandPaired s
   have hfix : reeAutomorphism m (1*modelWeylWord (Field m) r*1)=
       1*modelWeylWord (Field m) r*1 := by
-    simpa only [one_mul,mul_one] using paired_model_word_fixed m s
+    simpa only [one_mul,mul_one] using! paired_model_word_fixed m s
   have hr := fixed_cell_root_action m r 1 1
     (modelEnvelope (Field m)).one_mem (modelEnvelope (Field m)).one_mem hfix
   obtain ⟨middle,hall⟩ := exists_paired_negative_support m r hr hne

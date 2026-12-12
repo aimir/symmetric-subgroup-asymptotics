@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRationalDiagramIntertwining
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIntegralRealization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRationalDiagramIntertwining
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIntegralRealization
+
+@[expose] public section
 
 /-! Equivariance on the ORIGINAL integral Serre lattice and its tensor
 base change. Integral equality follows from rational casts, not from
 faithfulness of the natural representation or division in finite fields. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped TensorProduct

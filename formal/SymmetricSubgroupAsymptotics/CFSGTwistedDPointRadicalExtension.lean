@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPointRadicalHom
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPoleTailAction
-import Mathlib.GroupTheory.SemidirectProduct
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPointRadicalHom
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPoleTailAction
+public import Mathlib.GroupTheory.SemidirectProduct
+
+@[expose] public section
 
 /-! The actual all-rank relative tail acts on the full point radical
 through its same fixed-field natural action. Literal conjugation gives
 an actual semidirect hom and its actual central-quotient projection. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -68,7 +73,7 @@ theorem radicalHom_tailAction (n : ℕ) (q : CFSG.PrimePower)
     exact tail_poleShear_intertwine n q g z.toAdd v
   have hh := congrArg (fun x : relativeRootGroup (n + 1) q =>
     x * (tailRelativeHom n q g)⁻¹) he
-  simpa only [mul_assoc, mul_inv_cancel, mul_one] using hh.symm
+  simpa only [mul_assoc, mul_inv_cancel, mul_one] using! hh.symm
 
 def extensionHom (n : ℕ) (q : CFSG.PrimePower) :
     Multiplicative (fixedSpace n q) ⋊[tailAction n q] relativeRootGroup n q →*

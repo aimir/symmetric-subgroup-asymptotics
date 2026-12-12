@@ -6,6 +6,7 @@ has a faithful affine chart on that functional's literal kernel.
 Unlike an index-two shortcut, the trivial quotient action is proved
 from the SAME fixed functional. The chart works over every field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FunctionalKernelAffineAutomorphismChart
@@ -83,7 +84,7 @@ theorem affineHom_injective (hφ : Function.Injective φ)
     rw [map_sub,map_smul,ha,smul_eq_mul,mul_one,sub_self]
   have hlin_v : ρ g v=ρ h v := by
     have hh := congrArg Additive.ofMul (hres ⟨v.toMul,hv⟩)
-    simpa only [←hcompat] using hh
+    simpa only [←hcompat] using! hh
   have hn : v+ℓ (Additive.ofMul n) • Additive.ofMul a=Additive.ofMul n :=
     sub_add_cancel _ _
   calc

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierIdentitySlotNaturality
-import SymmetricSubgroupAsymptotics.BinaryCarrierKernelNaturalizedReflection
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierIdentitySlotNaturality
+public import SymmetricSubgroupAsymptotics.BinaryCarrierKernelNaturalizedReflection
+
+@[expose] public section
 
 /-!
 # Kernel-first naturalizer for quotient-identity cells
@@ -12,6 +16,7 @@ the simultaneous reflection theorem.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

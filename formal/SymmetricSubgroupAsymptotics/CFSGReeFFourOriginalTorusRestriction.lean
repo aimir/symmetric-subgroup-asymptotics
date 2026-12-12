@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalOuterSemilinear
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMiddleSemilinear
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalOuterSemilinear
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMiddleSemilinear
+
+@[expose] public section
 
 /-! Actual inner automorphisms from the original fixed torus belong to
 its opposed-pair stabilizer, and their two positive restrictions are the
 literal scalar and Suzuki-torus maps. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalTorusRestriction

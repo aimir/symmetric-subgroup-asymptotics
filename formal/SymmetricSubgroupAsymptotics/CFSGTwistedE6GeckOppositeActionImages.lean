@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6OriginalGoodSylow
-import SymmetricSubgroupAsymptotics.CFSGCentralKernelPElements
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOppositeIntersection
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeight
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6OriginalGoodSylow
+public import SymmetricSubgroupAsymptotics.CFSGCentralKernelPElements
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOppositeIntersection
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeight
+
+@[expose] public section
 
 /-! Opposite E6 action images are disjoint. This uses the proved central
 kernel and injectivity on one actual ambient Sylow to separate ALL
 p-elements; separate injectivity of U and V alone is not used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

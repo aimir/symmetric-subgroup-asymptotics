@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexParameters
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootLines
-import SymmetricSubgroupAsymptotics.CFSGMatrixShearUnits
-import Mathlib.Data.Matrix.Basis
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexParameters
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootLines
+public import SymmetricSubgroupAsymptotics.CFSGMatrixShearUnits
+public import Mathlib.Data.Matrix.Basis
+
+@[expose] public section
 
 /-! Every parameterized alternating upper/lower block shear belongs to
 the original elementary D group. Membership is proved additively from
 actual root lines, without dividing by two or assuming full orthogonal
 recognition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators Matrix
@@ -36,7 +41,7 @@ theorem alternating_sum {r : ℕ} (p : Parameters K r) :
   unfold alternating
   congr 1
   have ht := congrArg Matrix.transpose (Matrix.sum_sum_single (strictUpper p))
-  simpa only [Matrix.transpose_sum, Matrix.transpose_single] using ht.symm
+  simpa only [Matrix.transpose_sum, Matrix.transpose_single] using! ht.symm
 
 theorem upper_alternating_mem (s : ℕ) (p : Parameters K (s + 4)) :
     upper (alternating p) ∈ elementaryRootGroup K (s + 4) := by

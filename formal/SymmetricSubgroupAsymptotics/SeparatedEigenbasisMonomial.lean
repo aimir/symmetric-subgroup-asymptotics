@@ -40,7 +40,7 @@ theorem eigenvector_is_basis_line
     apply b.repr.injective
     apply Finsupp.ext
     intro j
-    simpa using not_not.mp (not_exists.mp h j)
+    simpa using! not_not.mp (not_exists.mp h j)
   obtain ⟨j,hj⟩ := hex
   refine ⟨j,b.repr v j,hj,?_⟩
   apply b.ext_elem_iff.mpr
@@ -76,7 +76,7 @@ theorem normal_action_is_monomial
   apply eigenvector_is_basis_line rho b N a heigen hsep _ hv
   intro n
   let m : N := ⟨g⁻¹*n.val*g,by
-    simpa only [inv_inv] using Subgroup.Normal.conj_mem (inferInstance : N.Normal)
+    simpa only [inv_inv] using! Subgroup.Normal.conj_mem (inferInstance : N.Normal)
       n.val n.property g⁻¹⟩
   refine ⟨a m i,?_⟩
   have he : n.val*g=g*m.val := by

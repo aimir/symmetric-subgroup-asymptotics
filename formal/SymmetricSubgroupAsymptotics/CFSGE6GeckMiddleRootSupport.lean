@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleRootDegrees
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootGenerators
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Linarith
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleRootDegrees
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootGenerators
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! The zero-functional positive E6 roots for the middle A3 support
 are exactly six explicit integer vectors. The proof uses the norm-two
 equation on three coordinates, without enumerating the E6 root type. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix
@@ -20,7 +25,7 @@ def middleVector : Fin 6 → (Fin 6 → ℤ) :=
   ![![0,0,1,0,0,0], ![0,0,0,1,0,0], ![0,0,0,0,1,0],
     ![0,0,1,1,0,0], ![0,0,0,1,1,0], ![0,0,1,1,1,0]]
 
-private abbrev coordinate (i : Fin 6) : (Fin 6 → ℤ) →ₗ[ℤ] ℤ := LinearMap.proj i
+abbrev coordinate (i : Fin 6) : (Fin 6 → ℤ) →ₗ[ℤ] ℤ := LinearMap.proj i
 
 def outsideHeight : (Fin 6 → ℤ) →ₗ[ℤ] ℤ :=
   (coordinate 0 + coordinate 1) + coordinate 5
@@ -71,7 +76,7 @@ theorem positive_root_zero_outside_iff (k : PositiveRoot A) :
     have hp : k.val.val 2 ^ 2 + (k.val.val 2-k.val.val 3)^2 +
         (k.val.val 3-k.val.val 4)^2 + k.val.val 4 ^ 2 = 2 := by
       norm_num [integerPairing, Matrix.toBilin'_apply', dotProduct,
-        Matrix.mulVec, Fin.sum_univ_succ, CartanMatrix.E₆] at hn
+        Matrix.mulVec, Fin.sum_univ_succ, CartanMatrix.E₆, CartanMatrix.E] at hn
       nlinarith [hn]
     obtain ⟨i,hi⟩ := three_norm_two (k.val.val 2) (k.val.val 3) (k.val.val 4)
       (k.property 2) (k.property 3) (k.property 4) hp

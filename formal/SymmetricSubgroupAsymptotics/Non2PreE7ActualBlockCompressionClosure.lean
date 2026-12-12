@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7ActualBlockCompression
-import SymmetricSubgroupAsymptotics.Non2PreE7LocalSemisimpleCompression
-import SymmetricSubgroupAsymptotics.Non2PreE7SemisimpleCompressionClosure
-import SymmetricSubgroupAsymptotics.PrimitiveSemisimpleCompressionProfile
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7ActualBlockCompression
+public import SymmetricSubgroupAsymptotics.Non2PreE7LocalSemisimpleCompression
+public import SymmetricSubgroupAsymptotics.Non2PreE7SemisimpleCompressionClosure
+public import SymmetricSubgroupAsymptotics.PrimitiveSemisimpleCompressionProfile
+
+@[expose] public section
 
 /-!
 # T1 from local exact-block compression
@@ -13,6 +17,7 @@ Only the local primitive component quotient remains in the certificate.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.C1PhysicalWeight
-import SymmetricSubgroupAsymptotics.FusionCold
+module
+
+public import SymmetricSubgroupAsymptotics.C1PhysicalWeight
+public import SymmetricSubgroupAsymptotics.FusionCold
+
+@[expose] public section
 
 /-! The actual surviving low one-triple cone has a strict numerical margin.
 The rational envelope 3^(3m/20) ≤ 2^(6m/25) follows from 3^5 ≤ 2^8.
 It leaves a uniform 1/100 margin against the weaker triple-pointing loss
 m/4, and does not use any estimate for the unknown total subgroup count. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 namespace SymmetricSubgroupAsymptotics
@@ -105,8 +110,14 @@ theorem c1Low_physical_card_le (m : ℕ)
         (subgroupCount m:ℝ) * (2:ℝ)^((6:ℝ)/25*m) := by
   have h := ternaryPhysical_original_weight (C1LowGraphPredicate m P) hP
   simp only [Fintype.card_fin,Nat.add_comm 3 m] at h
-  exact h.trans (by
-    simpa only [mul_assoc] using mul_le_mul_of_nonneg_left (c1Low_surviving_sum_le m P)
-      (show (0:ℝ)≤((m+3).factorial:ℝ)/(6*m.factorial) by positivity))
+  have hf : @Equiv.instFintype (Fin m) (Fin m)
+      (fun a b => Classical.propDecidable (a = b))
+      (fun a b => Classical.propDecidable (a = b)) (Fin.fintype m) (Fin.fintype m) =
+      (inferInstance : Fintype (Equiv.Perm (Fin m))) := Subsingleton.elim _ _
+  rw [hf] at h
+  have hscale := mul_le_mul_of_nonneg_left (c1Low_surviving_sum_le m P)
+    (show (0:ℝ)≤((m+3).factorial:ℝ)/(6*m.factorial) by positivity)
+  rw [← mul_assoc] at hscale
+  exact h.trans hscale
 
 end SymmetricSubgroupAsymptotics

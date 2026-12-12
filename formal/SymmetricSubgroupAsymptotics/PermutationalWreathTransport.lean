@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.PermutationalWreathProduct
 /-! Transport actual wreath coordinates along an equivariant block chart.
 No independence of the base coordinates or splitting of a subgroup is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PermutationalWreathProduct
 
@@ -46,7 +47,7 @@ theorem transportHom_bijective : Function.Bijective (transportHom (D := D) e c h
     apply PermutationalWreathProduct.ext
     · funext i
       have hh := congrArg (fun w : PermutationalWreathProduct D R J => w.left (c i)) h
-      simpa only [transportHom_left, Equiv.symm_apply_apply] using hh
+      simpa only [transportHom_left, Equiv.symm_apply_apply] using! hh
     · exact e.injective (congrArg PermutationalWreathProduct.right h)
   · intro w
     refine ⟨⟨fun i => w.left (c i), e.symm w.right⟩, ?_⟩

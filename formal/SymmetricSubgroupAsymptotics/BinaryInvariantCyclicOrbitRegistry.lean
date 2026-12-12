@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryInvariantOrbitRegistry
-import SymmetricSubgroupAsymptotics.FiniteLinearOrbitCardinalCover
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryInvariantOrbitRegistry
+public import SymmetricSubgroupAsymptotics.FiniteLinearOrbitCardinalCover
+
+@[expose] public section
 
 /-!
 # Vector-orbit covers with deduplicated cyclic joins
@@ -17,6 +21,7 @@ column per distinct cyclic submodule.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -121,10 +126,10 @@ def orbitSubrepresentation (rho : Representation k G V) (v : V) :
         exact Submodule.subset_span ⟨g * h, rfl⟩
     | zero => simp
     | add x y _ _ hx hy =>
-        simpa only [map_add] using
+        simpa only [map_add] using!
           (binaryOrbitSpan rho v).add_mem hx hy
     | smul a x _ hx =>
-        simpa only [map_smul] using
+        simpa only [map_smul] using!
           (binaryOrbitSpan rho v).smul_mem a hx
 
 /-- For a finite module, the type of invariant subrepresentations is

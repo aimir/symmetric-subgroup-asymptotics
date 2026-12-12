@@ -2,6 +2,7 @@ import SymmetricSubgroupAsymptotics.CFSGSerreModelLieAutomorphisms
 import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixActions
 import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticLieRealization
 import SymmetricSubgroupAsymptotics.PerfectLieCentralDeviation
+import Mathlib.Algebra.Lie.OfAssociative
 
 /-! A central Lie-realization kernel is enough to make the actual
 ORIGINAL group action on its image faithful, provided the genuine source
@@ -9,6 +10,7 @@ Lie algebra is perfect. All hypotheses here are internal algebraic data;
 the concrete E6 consumer constructs them without a final callback. -/
 set_option autoImplicit false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 namespace SymmetricSubgroupAsymptotics.CFSGSerreQuadraticImageFaithfulness
 open CFSG.Models.Chevalley CFSGSerreQuadraticMatrix
 

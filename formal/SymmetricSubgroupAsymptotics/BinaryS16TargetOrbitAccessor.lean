@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierOriginalLabelTargetAccessors
-import SymmetricSubgroupAsymptotics.BinaryS16TargetCastAccessor
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierOriginalLabelTargetAccessors
+public import SymmetricSubgroupAsymptotics.BinaryS16TargetCastAccessor
+
+@[expose] public section
 
 /-!
 # Exact target orbits for the direct S16 word
@@ -11,6 +15,7 @@ The chart itself remains uncounted.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 open scoped Classical
@@ -34,7 +39,7 @@ theorem rawTarget_full (H : Actual C) :
       (rawTarget C H).2.1 := by
   have hfull := wordPhysicalTargetOn_full
     (slot C H) (wordPointChart C H) (wordSource C H)
-  simpa [rawTarget,wordTargetOn] using hfull
+  simpa [rawTarget,wordTargetOn] using! hfull
 
 /-- The public target subgroup is full on the exact fusion-natural point
 chart on the original `Fin (2*N)` labels. -/

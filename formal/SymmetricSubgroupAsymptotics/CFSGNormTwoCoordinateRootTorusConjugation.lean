@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckDiagonalTorus
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightLeading
-import SymmetricSubgroupAsymptotics.CFSGWeightedDiagonalConjugation
-import SymmetricSubgroupAsymptotics.CFSGGradedQuadraticUnit
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckDiagonalTorus
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightLeading
+public import SymmetricSubgroupAsymptotics.CFSGWeightedDiagonalConjugation
+public import SymmetricSubgroupAsymptotics.CFSGGradedQuadraticUnit
+
+@[expose] public section
 
 /-! Actual simple torus conjugation on EVERY original selected root
 element. Original integer lattice support supplies the character before
@@ -23,7 +27,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
 local notation "ell" => latticeWeight A hs hp b₀
-private abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
+abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
 
 theorem torus_mul_selected_root (K : Type) [Field K] (i : Fin r) (t : Kˣ)
     (k : Roots A) (a : K) :
@@ -52,7 +56,10 @@ theorem torus_mul_selected_root (K : Type) [Field K] (i : Fin r) (t : Kˣ)
       (fun w=>w+2*integerPairing A (s₀ i : Roots A).val k.val)
       (selectedSecondCoefficient A hd hs hp ho K k) := by
     rw [hw]
-    simpa only [map_add,two_mul] using hY
+    simp only [map_add] at hY
+    change Supported (fun j => f (ell j)) (fun w => w + (f k.val + f k.val))
+      (selectedSecondCoefficient A hd hs hp ho K k) at hY
+    simpa only [two_mul,f] using hY
   apply Units.ext
   change (parameterTorus A hs hp b₀ s₀ K i t : CoordMat A hd hs hp ho K)*
       (selectedRootElement A hd hs hp ho K k a : CoordMat A hd hs hp ho K)=

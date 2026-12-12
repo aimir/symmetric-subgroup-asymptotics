@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.GeneralThreeTwoMatrixEncoding
-import Mathlib.Data.Fin.VecNotation
+module
+
+public import SymmetricSubgroupAsymptotics.GeneralThreeTwoMatrixEncoding
+public import Mathlib.Data.Fin.VecNotation
+
+@[expose] public section
 
 /-! Faithful action of the actual GL3(2) on the eight binary vectors, with
 an explicit binary point chart. This will bind selected matrix subgroups
 to the already fixed literal small-affine complement representatives. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 
@@ -18,9 +23,11 @@ def points : Vector ≃ Fin 8 where
   toFun v := finFunctionFinEquiv (fun i => (ZMod.finEquiv 2).symm (v i))
   invFun x := fun i => ZMod.finEquiv 2 (finFunctionFinEquiv.symm x i)
   left_inv v := by ext i; simp
-  right_inv x := by simp
+  right_inv x := by
+    simp only [Equiv.symm_apply_apply]
+    exact (finFunctionFinEquiv (m := 2) (n := 3)).apply_symm_apply x
 
-private def vectorPerm : Ambient →* Equiv.Perm Vector where
+def vectorPerm : Ambient →* Equiv.Perm Vector where
   toFun g := (Matrix.GeneralLinearGroup.toLin g).toLinearEquiv.toEquiv
   map_one' := by
     rw [map_one]

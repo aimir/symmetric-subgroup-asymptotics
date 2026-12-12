@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.ActualWreathChiefHalfOrderBudget
-import SymmetricSubgroupAsymptotics.InducedMinimumRealLogarithmic
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathChiefHalfOrderBudget
+public import SymmetricSubgroupAsymptotics.InducedMinimumRealLogarithmic
+
+@[expose] public section
 
 /-! Characteristic-aware costs of an ACTUAL finite chief compression.
 Each output charge retains its original prime, dimension, and least
@@ -7,6 +11,7 @@ induced capacity, with all five simultaneous proved estimates. The sum
 of genuine simple-factor ranks is kept separately. Profiles are produced
 from the actual ChiefCost proof, never assumed as numerical certificates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ActualWreathCharacteristicChiefProfile
 open PermutationalWreathProduct
@@ -43,30 +48,30 @@ def actualCharge (S : ActualWreathCompressionState Q I)
   half := ActualWreathElementaryOrdinaryStep.layerCapacity_le_half S phi C i hI
   logarithmic := by
     have hi : 2 ≤ (S.topPointStabilizer i).index := by
-      simpa only [S.topPointStabilizer_index i] using hI
+      simpa only [S.topPointStabilizer_index i] using! hI
     simpa only [ActualWreathElementaryOrdinaryStep.layerCapacity,
-      S.topPointStabilizer_index i] using
+      S.topPointStabilizer_index i] using!
       InducedMinimumUniformCapacity.logarithmic_real (S.topPointStabilizer i)
         (ActualWreathAffineCapacity.localRepresentation S phi C i) hi
   primeTo q e hq hqp hd := by
     have hd' : q ^ e ∣ (S.topPointStabilizer i).index := by
-      simpa only [S.topPointStabilizer_index i] using hd
+      simpa only [S.topPointStabilizer_index i] using! hd
     simpa only [ActualWreathElementaryOrdinaryStep.layerCapacity,
-      S.topPointStabilizer_index i] using
+      S.topPointStabilizer_index i] using!
       InducedMinimumUniformCapacity.primeTo (S.topPointStabilizer i)
         (ActualWreathAffineCapacity.localRepresentation S phi C i) q e hq hqp hd'
   primary e he hd := by
     have hd' : C.p ^ e ∣ (S.topPointStabilizer i).index := by
-      simpa only [S.topPointStabilizer_index i] using hd
+      simpa only [S.topPointStabilizer_index i] using! hd
     simpa only [ActualWreathElementaryOrdinaryStep.layerCapacity,
-      S.topPointStabilizer_index i] using
+      S.topPointStabilizer_index i] using!
       InducedMinimumUniformCapacity.primary (S.topPointStabilizer i)
         (ActualWreathAffineCapacity.localRepresentation S phi C i) e he hd'
   primePower q e hq ht := by
     have ht' : (S.topPointStabilizer i).index = q ^ e := by
-      simpa only [S.topPointStabilizer_index i] using ht
+      simpa only [S.topPointStabilizer_index i] using! ht
     simpa only [ActualWreathElementaryOrdinaryStep.layerCapacity,
-      S.topPointStabilizer_index i] using
+      S.topPointStabilizer_index i] using!
       InducedMinimumUniformCapacity.primePower (S.topPointStabilizer i)
         (ActualWreathAffineCapacity.localRepresentation S phi C i) q e hq ht'
 
@@ -87,7 +92,7 @@ theorem profile_of_chiefCost
   induction h with
   | terminal S hD =>
       refine ⟨{ charges := [], simpleRank := 0, total := by simp, order_bound := ?_ }⟩
-      simpa only [List.map_nil, List.prod_nil, pow_zero, one_mul] using
+      simpa only [List.map_nil, List.prod_nil, pow_zero, one_mul] using!
         (Nat.card_pos (α := S.D))
   | vanishing S D' phi hphi hmin hz n next ih =>
       obtain ⟨P⟩ := ih

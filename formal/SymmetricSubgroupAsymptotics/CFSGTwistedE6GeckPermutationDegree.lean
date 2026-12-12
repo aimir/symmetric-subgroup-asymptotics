@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckPairedTorusEdge
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeTorus
-import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckPairedTorusEdge
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeTorus
+public import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+
+@[expose] public section
 
 /-! The actual paired torus makes all nonzero parameters of one
 q^2-element simple root group conjugate in ORIGINAL twisted E6. Burnside
 therefore gives q^2 <= [G:H] for every proper subgroup H. No published
 minimum-degree estimate or original automorphism lift is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -17,6 +22,19 @@ open CFSGTwistedE6GeckRelativeTorus CFSGTwistedE6GeckOriginalPairedA2
 open CFSGTwistedE6GeckOriginalSimpleParameters CFSGTwistedE6GeckOriginalProjection
 open CFSGTwistedE6GeckDiagramCovariance CFSGSerreOrdinaryTwists
 open CFSGConjugateSubgroupDegree MulAction PrimitiveSocleRawStructure
+
+local instance originalGroup (q : CFSG.PrimePower) :
+    Group (CFSG.Models.TwistedE6 q) := inferInstance
+
+local instance originalInv (q : CFSG.PrimePower) :
+    Inv (CFSG.Models.TwistedE6 q) := (originalGroup q).toDivInvMonoid.toInv
+
+local instance originalOne (q : CFSG.PrimePower) :
+    One (CFSG.Models.TwistedE6 q) := (originalGroup q).toDivInvMonoid.toMonoid.toMulOneClass.toOne
+
+local instance originalDivisionMonoid (q : CFSG.PrimePower) :
+    DivisionMonoid (CFSG.Models.TwistedE6 q) :=
+  @Group.toDivisionMonoid _ (originalGroup q)
 
 local instance (q : CFSG.PrimePower) [IsSimpleGroup (CFSG.Models.TwistedE6 q)] :
     Finite (CFSG.Models.TwistedE6 q) := original_finite q
@@ -38,7 +56,7 @@ theorem original_paired_torus_edge (q : CFSG.PrimePower)
           (Multiplicative.ofAdd (a * (t : q.Extension 2)⁻¹))
     rw [pairedTorusGenerated_val]
     exact pairedTorus_second_on_first _ _ t a
-  simpa only [map_mul, map_inv] using congrArg (generatedToOriginal q) hh
+  simpa only [map_mul, map_inv] using! congrArg (generatedToOriginal q) hh
 
 theorem extension_card_le_of_root_movement (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.TwistedE6 q)] {X : Type*} [Finite X]
@@ -63,7 +81,7 @@ theorem extension_card_le_of_root_movement (q : CFSG.PrimePower)
     have ht : (1 : q.Extension 2) * (t : q.Extension 2)⁻¹ = a.toAdd := by
       simp only [t, Units.val_inv_eq_inv_val, Units.val_mk0, inv_inv, one_mul]
     rw [ht] at he
-    simpa only [MulAction.fixedBy, MulAction.compHom_smul_def] using he.symm
+    simpa only [MulAction.fixedBy, MulAction.compHom_smul_def] using! he.symm
   · obtain ⟨x, hx⟩ := hmove
     exact ⟨Multiplicative.ofAdd 1, x, hx⟩
 

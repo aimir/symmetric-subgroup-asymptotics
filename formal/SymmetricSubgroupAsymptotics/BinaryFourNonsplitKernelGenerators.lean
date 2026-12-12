@@ -6,6 +6,7 @@ kernel. An actual order-three lift supplies the previously checked C3
 module; Maschke then gives the bound for every invariant subspace. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -187,7 +188,7 @@ theorem sourceKernel_restrictedRepresentation (full : Bool) :
   rw [sourceElementaryChart_conjugate] at h
   have hp : (sourceTernary full z).val.right = inr z := sourceTernary_projection full z
   rw [hp, augmentationQuotientChart_ternary] at h
-  simpa only [x, (augmentationQuotientChart full).apply_symm_apply] using h
+  simpa only [x, (augmentationQuotientChart full).apply_symm_apply] using! h
 
 theorem sourceKernel_uniform (full : Bool) :
     UniformSubrepresentationGeneratorBound

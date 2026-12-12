@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.PrimeDerivedIntersectionForms
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeDerivedIntersectionForms
+
+@[expose] public section
 
 /-! Full original form separation excludes quotient-center directions
 outside the derived group for every normal inside its relative radical.
 The separating hypothesis quantifies over every actual invariant character. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

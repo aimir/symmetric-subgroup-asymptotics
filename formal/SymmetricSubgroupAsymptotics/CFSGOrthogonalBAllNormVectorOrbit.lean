@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGOrthogonalBAllNormCleanup
 uniformly from rank two. This retains the genuine low-tail case without
 requiring a new maximal singular-pair frame. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveDerived
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoOppositionTorus
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoRegularTorusSquare
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveDerived
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoOppositionTorus
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoRegularTorusSquare
+
+@[expose] public section
 
 /-! The actual positive group survives faithfully in the original Ree
 central quotient. A regular torus SQUARE belongs to the derived group,
 so a central derived element in the positive subgroup is the identity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCentralQuotient

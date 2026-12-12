@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixBaseChange
-import Mathlib.LinearAlgebra.TensorProduct.Pi
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixBaseChange
+public import Mathlib.LinearAlgebra.TensorProduct.Pi
+
+@[expose] public section
 
 /-! The existing literal integer-matrix tensor map is a linear
 equivalence over every commutative ring. This identifies actual matrix
@@ -18,7 +22,8 @@ theorem equiv_tmul (a:K) (M:Matrix I I ℤ) :
     equiv K I (a⊗ₜ[ℤ]M)=CFSGIntegerMatrixBaseChange.tensorMap K I (a⊗ₜ[ℤ]M) := by
   ext i j
   change TensorProduct.piScalarRight ℤ K K I
-    ((TensorProduct.piRight ℤ K K (fun _:I=>I→ℤ)) (a⊗ₜ[ℤ]M) i) j=a*(M i j:K)
+    ((TensorProduct.piRight ℤ K K (fun _:I=>I→ℤ))
+      (a⊗ₜ[ℤ](fun i j=>M i j)) i) j=a*(M i j:K)
   rw [TensorProduct.piRight_apply,TensorProduct.piRightHom_tmul,
     TensorProduct.piScalarRight_apply,TensorProduct.piScalarRightHom_tmul]
   change (M i j) • a=a*(M i j:K)

@@ -11,6 +11,7 @@ intransitive branch is assembled by the proved smaller-action step.
 The bounded input below is explicitly unresolved, not a published theorem
 or a newly discharged parameter of T1. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.McIverNeumannFromTraceyBounded
 

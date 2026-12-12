@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspaceProjectiveRestriction
-import SymmetricSubgroupAsymptotics.CFSGPolarSubspaceSemilinearRestriction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspaceProjectiveRestriction
+public import SymmetricSubgroupAsymptotics.CFSGPolarSubspaceSemilinearRestriction
+
+@[expose] public section
 
 /-! Semilinearity on each original Q-singular subspace of dimension
 at least three. Only the general linear-projective transport is reused
@@ -7,6 +11,7 @@ from the bilinear packet; the point/plane/subspace carriers here remain
 Q-zero, in particular in characteristic two. No extension to the whole
 quadratic space or whole-group Out bound is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped LinearAlgebra.Projectivization
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspacePoints

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGPolarSubspaceTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPolarSubspaceTransport
+
+@[expose] public section
 
 /-! The constructed singular-subspace transport is reversible and an
 order isomorphism. In particular maximal singular subspaces are genuine
 images, rather than additional geometric data supplied to the proof. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPolarSubspacePoints
 open CFSGSingularPlaneTriangle
@@ -15,14 +20,14 @@ variable (B : LinearMap.BilinForm K V) (f : Points B≃Points B) (l : Planes B�
 include hinc in
 theorem inverse_incidence : ∀P L,(f.symm P).val ≤ (l.symm L).val ↔ P.val ≤ L.val := by
   intro P L
-  simpa only [f.apply_symm_apply,l.apply_symm_apply] using
+  simpa only [f.apply_symm_apply,l.apply_symm_apply] using!
     (hinc (f.symm P) (l.symm L)).symm
 
 include horth in
 theorem inverse_orthogonality :
     ∀P Q,ZeroOn B (f.symm P).val (f.symm Q).val ↔ ZeroOn B P.val Q.val := by
   intro P Q
-  simpa only [f.apply_symm_apply] using (horth (f.symm P) (f.symm Q)).symm
+  simpa only [f.apply_symm_apply] using! (horth (f.symm P) (f.symm Q)).symm
 
 theorem imageSubspace_left_inverse : Function.LeftInverse
     (imageSubspace B f.symm l.symm (inverse_incidence B f l hinc)

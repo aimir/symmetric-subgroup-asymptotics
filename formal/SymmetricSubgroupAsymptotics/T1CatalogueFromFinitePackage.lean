@@ -23,6 +23,9 @@ to prove the global marked moment. This isolates the reusable mathematical
 endpoint from stronger historical inputs to that moment. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu

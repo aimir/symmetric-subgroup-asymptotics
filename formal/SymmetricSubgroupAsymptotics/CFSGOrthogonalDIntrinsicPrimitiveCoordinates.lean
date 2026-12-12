@@ -7,6 +7,7 @@ faithfulness is used only to prove that these literal coordinates separate
 integer matrices. No source realization is assumed injective. -/
 set_option autoImplicit false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIntrinsicPrimitiveCoordinates
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDOriginalRootCandidates
 open CFSGOrthogonalDIntrinsicIntegralLattice
@@ -64,6 +65,8 @@ theorem cast_mem_orthogonal (M : lattice r) :
       simp [gram,RingHom.mapMatrix,Matrix.map_apply]
   rw [CFSGOrthogonalDUniformGramCoordinates.Orthogonal,
     mem_skewAdjointMatricesLieSubalgebra,mem_skewAdjointMatricesSubmodule]
+  change ((Int.castRingHom ℚ).mapMatrix M.val).transpose * gram ℚ r =
+    gram ℚ r * (-((Int.castRingHom ℚ).mapMatrix M.val))
   simpa only [map_mul,map_neg,ht,hg] using h
 
 theorem coordinates_injective : Function.Injective (coordinates r hr) := by

@@ -6,6 +6,7 @@ seed when the literal odd-coordinate kernels have two classes. Both sign
 coordinates are inherited from the same original wreath subgroup. They
 need not be surjective or have distinct kernels. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneTwoClassSignNormalGenerators
@@ -58,7 +59,7 @@ private theorem coordinate_kernel_map (h : C) (i : I) :
     change coordinate C ((h : W (R := R) (I := I)).right • i) (a u) =
       coordinate C ((h : W (R := R) (I := I)).right⁻¹ •
         ((h : W (R := R) (I := I)).right • i)) u at hh
-    simpa only [inv_smul_smul] using hh
+    simpa only [inv_smul_smul] using! hh
   change (coordinate C i).ker.map a.toMonoidHom = _
   apply le_antisymm
   · intro u hu
@@ -94,7 +95,7 @@ theorem normalGen_le_one_of_two_classes
   apply PrimeCoordinateNormalGeneration.normalGen_le_one_of_two_coordinate_kernel_orbit
     (Kernel C) 2 (coordinate C i) (coordinate C j)
     (two_coordinates_injective C htrans hO i j hcover) q
-  · simpa only [hh] using coordinate_kernel_map C h i
+  · simpa only [hh] using! coordinate_kernel_map C h i
   · exact (coordinate_kernel_map C h j).trans hmapswap
 
 end SymmetricSubgroupAsymptotics.BinaryPlaneTwoClassSignNormalGenerators

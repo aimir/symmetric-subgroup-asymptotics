@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGInvolutionFixedNormQuotientCoordinates
-import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedIndexRepresentatives
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGInvolutionFixedNormQuotientCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedIndexRepresentatives
+
+@[expose] public section
 
 /-! The genuine fixed-space quotient by the norm image in the original
 78-coordinate E6 module has dimension 26 in characteristic two. The
 quotient coordinates are its two fixed Cartan and 24 fixed root indices.
 No exceptional covariance, faithfulness, or original F4 correspondence
 is asserted by this module. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
@@ -18,7 +23,7 @@ open CFSGTwistedE6GeckDiagramCovariance
 open CFSGNormTwoRootPairing
 local instance : DecidableEq (Roots CartanMatrix.E₆) := Classical.decEq _
 private instance : Fintype PairIndex := by unfold PairIndex;infer_instance
-private instance : Fintype FixedLabel := by unfold FixedLabel;infer_instance
+instance : Fintype FixedLabel := by unfold FixedLabel;infer_instance
 
 def characteristicFixedSpace (K:Type) [Field K] : Submodule K (Ambient K) :=
   fixedSpace (R:=K) diagramIndex

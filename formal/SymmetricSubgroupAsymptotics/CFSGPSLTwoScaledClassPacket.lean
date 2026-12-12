@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGPSLTwoLeastIndexOrder
 field order 51. The original half-field proper-index bound is retained;
 no assertion about the smaller fields or their actions is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPSLTwoScaledClassPacket
@@ -24,7 +25,7 @@ theorem scaled_class_cube_le_proper_index (q : CFSG.PrimePower) (hq : 51 ≤ q.o
     25*(Nat.card (ConjClasses (CFSG.Models.A 1 q))*
       Nat.card (Outer (CFSG.Models.A 1 q)))^3 ≤ 3^K.index := by
   have hi : q.order ≤ 2*K.index := by
-    simpa only [q.card_field] using
+    simpa only [q.card_field] using!
       CFSGPSLTwoGeometry.field_card_le_twice_proper_index (F := q.Field) K hK
   have hn : 26 ≤ K.index := by omega
   have ho : Nat.card (Outer (CFSG.Models.A 1 q)) ≤ K.index := by

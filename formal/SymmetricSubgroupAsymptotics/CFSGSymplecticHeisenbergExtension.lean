@@ -8,6 +8,7 @@ the original elementary C2 group and its actual central quotient.
 The action is transported through an injective actual matrix range;
 no abstract parabolic or extension recognition is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticHeisenbergExtension

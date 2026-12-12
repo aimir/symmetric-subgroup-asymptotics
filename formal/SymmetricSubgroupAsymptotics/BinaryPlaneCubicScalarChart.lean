@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryPlanePermutationAffineEquiv
-import SymmetricSubgroupAsymptotics.BinaryQuadraticField
-import Mathlib.Data.Fintype.Perm
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPlanePermutationAffineEquiv
+public import SymmetricSubgroupAsymptotics.BinaryQuadraticField
+public import Mathlib.Data.Fintype.Perm
+
+@[expose] public section
 
 /-! An exact scalar chart for an actual fixed-point-free cubic operator
 on the binary plane. The finite calculation ranges over permutations of
 four points, not over subgroups or a catalogue of quartet extensions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneCubicScalarChart
 open BinaryPlanePermutationAffineEquiv

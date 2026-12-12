@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianMatrixPullback
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianMatrixPullback
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+
+@[expose] public section
 
 /-! Determinants of the literal Hermitian isometries have norm one.
 This is extracted from the actual matrix equation, with no published
 unitary order or determinant-image formula. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -18,7 +23,7 @@ theorem determinant_norm_one (sigma : K ≃+* K) (H A : (Matrix I I K)ˣ)
     sigma (Matrix.det (A : Matrix I I K)) * Matrix.det (A : Matrix I I K) = 1 := by
   have hm := (CFSGHermitianMatrixPullback.similitude_matrix_iff (I := I) sigma
     (H : Matrix I I K) (A : Matrix I I K) (1 : K)).mp
-    (by simpa only [one_mul] using hA)
+    (by simpa only [one_mul] using! hA)
   rw [one_smul] at hm
   have hd := congrArg Matrix.det hm
   have hmap : Matrix.det ((A : Matrix I I K).map sigma) = sigma (Matrix.det (A : Matrix I I K)) :=

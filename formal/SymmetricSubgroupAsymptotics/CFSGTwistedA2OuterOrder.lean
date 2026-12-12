@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2InnerTorus
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoTorusKernel
-import SymmetricSubgroupAsymptotics.CFSGOuterCardinalityAlignment
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2InnerTorus
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoTorusKernel
+public import SymmetricSubgroupAsymptotics.CFSGOuterCardinalityAlignment
+
+@[expose] public section
 
 /-! Outer cardinality for the literal admissible rank-two twisted-A
 model. The faithful pair restriction retains the actual inner torus;
 only its proved cube-root projective kernel contributes a factor three.
 The original group's simplicity is the sole simplicity assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

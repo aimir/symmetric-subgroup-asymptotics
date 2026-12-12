@@ -1,4 +1,9 @@
-import SymmetricSubgroupAsymptotics.GaussianCount
+module
+
+public import SymmetricSubgroupAsymptotics.GaussianCount
+public import Mathlib.Algebra.Module.ZMod
+
+@[expose] public section
 
 /-!
 # Exact counting of canonical lifts through a binary quotient

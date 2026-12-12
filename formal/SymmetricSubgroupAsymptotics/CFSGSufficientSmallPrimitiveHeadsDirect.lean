@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CFSGPrimitiveRelativeThreeHeadTail
 /-! The unchanged primitive relative-three-head frontier, now using the
 proved actual tail instead of an ordinary normal-generator premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 open PrimitiveSocleRawStructure

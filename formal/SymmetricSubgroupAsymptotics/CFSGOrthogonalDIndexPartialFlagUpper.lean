@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexMiddleAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexMiddleAction
+
+@[expose] public section
 
 /-! The partial flag plus the actual lower entry of the final plane
 recover full triangularity. The entry hypothesis is retained explicitly;
 the odd-prime power theorem supplies it in its genuine application. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

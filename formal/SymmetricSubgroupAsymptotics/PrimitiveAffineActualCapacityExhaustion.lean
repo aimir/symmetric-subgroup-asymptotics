@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeEightActualExhaustion
 its proved actual facts; degree16 is intercepted before this constructor.
 All other component towers and numerical certificates are unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 
@@ -53,7 +54,7 @@ noncomputable def capacityExhaustionAwaySixteen
     (fun v : C.V => C.equiv.symm (Multiplicative.ofAdd v))
     C.equiv.symm.injective
   have hdegree : Nat.card block.Fibre = P.p ^ C.d := by
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
       P.degree_eq_prime_pow_finrank C.equiv (origin block)
   by_cases h2 : Nat.card block.Fibre = 2
   · exact match degreeTwoExhaustion hTraceyHalf hTraceyLog hTraceyRefined

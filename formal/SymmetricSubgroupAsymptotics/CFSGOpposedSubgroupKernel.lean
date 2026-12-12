@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.Algebra.Group.Subgroup.Ker
+module
+
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+public import Mathlib.Algebra.Group.Subgroup.Ker
+
+@[expose] public section
 
 /-! Kernel recognition using actual opposed subgroup images.
 If every strict upper overgroup supplies a nontrivial element moved from
@@ -44,7 +48,7 @@ theorem normalizerPullback_le_upper (f : G →* Q) (U V B : Subgroup G)
   have huimage : f u = 1 := by
     have h := congrArg (fun z : Q => (f n)⁻¹ * z * f n) hzero
     simpa only [map_mul, map_inv, mul_assoc, inv_mul_cancel, mul_inv_cancel,
-      inv_mul_cancel_left, mul_inv_cancel_left, one_mul, mul_one] using h
+      inv_mul_cancel_left, mul_inv_cancel_left, one_mul, mul_one] using! h
   have huone := hinjU hu U.one_mem (huimage.trans (map_one f).symm)
   apply False.elim
   apply hne
@@ -79,7 +83,7 @@ theorem kernel_le_center_of_normalizing_injective_generators
     have he : f (k * t * k⁻¹) = f t := by
       rw [map_mul, map_mul, map_inv, show f k = 1 from hk, one_mul, inv_one, mul_one]
     have hraw := congrArg (fun z : G => z * k) (hinj hc ht he)
-    simpa only [mul_assoc, inv_mul_cancel, mul_one] using hraw
+    simpa only [mul_assoc, inv_mul_cancel, mul_one] using! hraw
   have hall : (⊤ : Subgroup G) ≤ Subgroup.centralizer ({k} : Set G) := by
     rw [← hgen]
     exact sup_le (hcentralizes U hDU hinjU) (hcentralizes V hDV hinjV)
@@ -103,7 +107,7 @@ theorem kernel_le_center_of_injective_conjugate_generators
     have he : f (k * u * k⁻¹) = f u := by
       rw [map_mul, map_mul, map_inv, show f k = 1 from hk, one_mul, inv_one, mul_one]
     have hh := congrArg (fun z : G => z * k) (hinjU hc hu he)
-    simpa only [mul_assoc, inv_mul_cancel, mul_one] using hh
+    simpa only [mul_assoc, inv_mul_cancel, mul_one] using! hh
   have hV : U.map (MulAut.conj w).toMonoidHom ≤
       Subgroup.centralizer (f.ker : Set G) := by
     rintro _ ⟨u, hu, rfl⟩

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAIntervalRationalBasis
-import Mathlib.Algebra.Module.NatInt
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAIntervalRationalBasis
+public import Mathlib.Algebra.Module.NatInt
+
+@[expose] public section
 
 /-! An actual integral basis for the ORIGINAL type-A divided-power-stable
 lattice, every rank. Degree-one divided powers put interval vectors in

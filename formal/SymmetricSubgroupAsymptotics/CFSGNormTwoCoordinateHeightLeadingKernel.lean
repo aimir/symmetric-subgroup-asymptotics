@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateExactHeightWordLeading
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightSupport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateExactHeightWordLeading
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightSupport
+
+@[expose] public section
 
 /-! Exact associated-height detection in the actual Geck matrix image-U:
 inside the h-tail, vanishing of the height-h coefficient is equivalent
@@ -20,7 +24,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
     [Fintype (Roots A)] [DecidableEq (Roots A)]
     [(rootPairing A hs hp).IsReduced] [(rootPairing A hs hp).IsIrreducible]
 local notation "b₀" => coordinateBase A hd hs hp ho
-private abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
+abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
 
 theorem factored_height_leading (K : Type) [Field K] (h : ℤ) (hh : 0<h)
     (c : ExactHeightRoot A h→K) (y : PositiveGroup A hd hs hp ho K)

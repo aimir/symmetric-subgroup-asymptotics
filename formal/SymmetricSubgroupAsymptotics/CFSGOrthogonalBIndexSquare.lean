@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexNaturalPoints
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexCenter
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexCell
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexNumerics
-import Mathlib.Algebra.CharP.CharAndCard
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexNaturalPoints
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexCenter
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexCell
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexNumerics
+public import Mathlib.Algebra.CharP.CharAndCard
+
+@[expose] public section
 
 /-! The squared least-index bound for the SAME original odd B model.
 The actual centre-one theorem is used before the cell bound, including
 the rank-three field-three boundary. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexSquare
@@ -27,7 +32,7 @@ theorem elementary_leastProperIndex_square_lt_card (h2 : (2 : K) ≠ 0) (s ell :
     letI := Fintype.ofFinite K
     letI oddBIndex_factTwo : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
     letI oddBIndex_cardTwoChar : CharP K 2 := charP_of_card_eq_prime
-      (by simpa only [Nat.card_eq_fintype_card] using hc)
+      (by simpa only [Nat.card_eq_fintype_card] using! hc)
     exact h2 (CharP.cast_eq_zero K 2)
   have hc := (Subgroup.center (elementaryRootGroup K (s + 3))).card_mul_index
   change Nat.card (Subgroup.center (elementaryRootGroup K (s + 3))) *
@@ -41,7 +46,7 @@ theorem elementary_leastProperIndex_square_lt_card (h2 : (2 : K) ≠ 0) (s ell :
     (elementary_leastProperIndex_mul_field_sub_one K h2 s ell hell)
   have h := elementary_card_lower K h2 (s + 2)
   rw [← hc] at h
-  simpa only [Nat.add_assoc, Nat.add_sub_cancel] using h
+  simpa only [Nat.add_assoc, Nat.add_sub_cancel] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexSquare
 
@@ -56,6 +61,6 @@ theorem typeB_odd_leastProperIndex_square_lt_card (r : ℕ) (hr : 3 ≤ r) (q : 
   let e := serreProjectiveEquivElementaryProjective q.Field (s + 2) h2
   have h := CFSGOrthogonalBIndexSquare.elementary_leastProperIndex_square_lt_card
     q.Field q.prime h2 s ell (leastProperIndex_of_mulEquiv e ell hell)
-  simpa only [Nat.card_congr e.toEquiv] using h
+  simpa only [Nat.card_congr e.toEquiv] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGReduction

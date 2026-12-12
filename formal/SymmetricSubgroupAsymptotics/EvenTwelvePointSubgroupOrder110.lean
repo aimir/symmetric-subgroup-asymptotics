@@ -5,6 +5,7 @@ import Mathlib.GroupTheory.Sylow
 is an eleven-cycle in the actual twelve-point action, whose normalizer
 cannot consist entirely of even permutations. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Equiv
 open scoped Classical
@@ -24,7 +25,7 @@ theorem no_even_twelvePoint_subgroup_order110
     rw [hP,hcard] at hm
     omega
   have hd : Nat.card (Sylow 11 H)∣10 := by
-    simpa only [hi] using P.card_dvd_index
+    simpa only [hi] using! P.card_dvd_index
   have hl : Nat.card (Sylow 11 H)≤10 := Nat.le_of_dvd (by decide) hd
   have hm := card_sylow_modEq_one 11 H
   change Nat.card (Sylow 11 H)%11=1%11 at hm

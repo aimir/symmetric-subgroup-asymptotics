@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoRootPairingReduced
-import SymmetricSubgroupAsymptotics.CFSGIntegralNormTwoSigns
-import SymmetricSubgroupAsymptotics.CFSGNonnegativeIntegerCone
-import Mathlib.LinearAlgebra.RootSystem.Base
-import Mathlib.LinearAlgebra.StdBasis
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoRootPairingReduced
+public import SymmetricSubgroupAsymptotics.CFSGIntegralNormTwoSigns
+public import SymmetricSubgroupAsymptotics.CFSGNonnegativeIntegerCone
+public import Mathlib.LinearAlgebra.RootSystem.Base
+public import Mathlib.LinearAlgebra.StdBasis
+
+@[expose] public section
 
 /-! A genuine base for the actual norm-two integer lattice. The only matrix
 conditions are symmetry, positive definiteness, diagonal two, and nonpositive
@@ -28,8 +32,11 @@ variable (hs : A.transpose=A) (hp : (rationalMatrix A).PosDef)
 
 @[simp] theorem coordinateRoot_root (i : n) :
     (rootPairing A hs hp).root (coordinateRoot A hd i)=(Pi.single i 1:n→ℚ) := by
-  ext j
-  simp [rootPairing,rootEmbedding,coordinateRoot,castVector,Pi.single_apply]
+  change castVector (Pi.single i (1:ℤ) : n→ℤ)=(Pi.single i (1:ℚ) : n→ℚ)
+  funext j
+  change (((Pi.single i (1:ℤ) : n→ℤ) j):ℚ)=(Pi.single i (1:ℚ) : n→ℚ) j
+  simp only [Pi.single_apply]
+  split_ifs <;> norm_num
 
 def coordinateSupport : Finset (Roots A) := by
   classical
@@ -78,7 +85,14 @@ theorem coordinate_root_mem_or_neg_mem (x : Roots A) :
   · right
     have hm := CFSGNonnegativeIntegerCone.cast_mem_closure (-x.val)
       (fun i=>neg_nonneg.mpr (hx i))
-    simpa only [rootPairing,rootEmbedding,castVector,Pi.neg_apply,Int.cast_neg] using hm
+    change -(castVector x.val)∈AddSubmonoid.closure
+      (Set.range (fun i:n=>(Pi.single i 1:n→ℚ)))
+    have he : castVector (-x.val)= -castVector x.val := by
+      funext i
+      change (((-x.val) i):ℚ)= -(x.val i:ℚ)
+      simp only [Pi.neg_apply,Int.cast_neg]
+    rw [←he]
+    exact hm
 
 def coordinateBase : (rootPairing A hs hp).Base where
   support := coordinateSupport A hd

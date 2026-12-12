@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryHeisenberg
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryHeisenberg
+
+@[expose] public section
 
 /-! The literal centralizer of a simultaneous flip on paired points. -/
 

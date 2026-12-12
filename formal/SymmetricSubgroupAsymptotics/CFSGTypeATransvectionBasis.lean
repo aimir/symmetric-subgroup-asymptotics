@@ -1,12 +1,17 @@
-import Mathlib.LinearAlgebra.Transvection.Basic
-import Mathlib.GroupTheory.GroupAction.MultipleTransitivity
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.LinearAlgebra.Transvection.Basic
+public import Mathlib.GroupTheory.GroupAction.MultipleTransitivity
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! An actual nonidentity transvection admits original linear coordinates
 in which its vector is the first standard basis vector and its form is
 the last coordinate. Only an unrestricted linear change of basis is
 needed, since it induces an automorphism of SL and its centre quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

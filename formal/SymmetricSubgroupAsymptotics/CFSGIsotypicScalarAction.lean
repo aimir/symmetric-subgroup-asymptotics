@@ -10,6 +10,8 @@ This is the actual quotient of the acting group algebra, rather than an
 unrelated finite field supplied with a semilinear representation. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra
 

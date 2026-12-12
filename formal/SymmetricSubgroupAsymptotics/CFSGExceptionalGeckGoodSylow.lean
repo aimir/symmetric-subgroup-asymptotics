@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
 Serre models. Every normalizer and generator is transported through the
 actual source/image quotient; no named-group recognition input is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGExceptionalGeckGoodSylow

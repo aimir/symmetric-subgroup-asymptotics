@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.PGroup
-import Mathlib.GroupTheory.GroupAction.Quotient
+module
+
+public import Mathlib.GroupTheory.PGroup
+public import Mathlib.GroupTheory.GroupAction.Quotient
+
+@[expose] public section
 
 /-!
 # A semiregular element in the original transitive p-group action
@@ -52,6 +56,7 @@ theorem cyclicOrbit_eq_permutationImageOrbit {G X : Type*} [Group G]
     change ((MulAction.toPermHom G X g) ^ n) x = y
     rw [← map_zpow]
     change g ^ n • x = y
+    change (u : G) • x = y at hu
     simpa only [hn] using hu
   · rintro ⟨u, hu⟩
     obtain ⟨n, hn⟩ := Subgroup.mem_zpowers_iff.mp u.property

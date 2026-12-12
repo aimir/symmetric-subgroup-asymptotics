@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.ScalarFourHeadDefinitions
-import SymmetricSubgroupAsymptotics.BinaryRankHotDefinition
+module
+
+public import SymmetricSubgroupAsymptotics.ScalarFourHeadDefinitions
+public import SymmetricSubgroupAsymptotics.BinaryRankHotDefinition
+
+@[expose] public section
 
 /-! # Index-three binary-rank hot sources -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

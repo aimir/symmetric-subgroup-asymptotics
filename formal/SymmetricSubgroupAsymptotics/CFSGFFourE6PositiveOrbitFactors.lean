@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveSections
-import SymmetricSubgroupAsymptotics.CFSGFFourE6DiagramFixed
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateIntrinsicHeightLayer
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootCentralizerCardinality
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckHeightRootPermutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveSections
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6DiagramFixed
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateIntrinsicHeightLayer
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootCentralizerCardinality
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckHeightRootPermutation
+
+@[expose] public section
 
 /-! Actual folded-positive factors at ARBITRARY positive E6 roots.
 This is the transported version of the selected interval pilot: a fixed
@@ -10,6 +14,7 @@ root contributes one root-line factor and a nonfixed root contributes
 the literal product with its diagram partner. Orthogonality to a target
 root is checked on BOTH orbit members before centralization is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

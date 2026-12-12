@@ -1,9 +1,13 @@
-import Mathlib.Algebra.Module.ZMod
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Dimension.Finite
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Abel
+module
+
+public import Mathlib.Algebra.Module.ZMod
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.Dimension.Finite
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! Literal moments on binary translation coordinates.
 
@@ -14,6 +18,7 @@ These are linear-algebra statements only; an application must still
 provide the actual reversible point chart and original quotient.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -41,7 +46,7 @@ theorem parity_translate (u : V) (f : V → k) :
   change (∑ v,f (v-u))=∑ v,f v
   have h := Equiv.sum_comp (Equiv.addRight u) (fun v => f (v-u))
   change (∑ v,f ((v+u)-u))=∑ v,f (v-u) at h
-  simpa only [add_sub_cancel_right] using h.symm
+  simpa only [add_sub_cancel_right] using! h.symm
 
 theorem moment_translate (u : V) (f : V → k) :
     moment (translate u f)=moment f+parity f • u := by
@@ -50,7 +55,7 @@ theorem moment_translate (u : V) (f : V → k) :
       change (∑ v,f (v-u) • v)=∑ v,f v • (v+u)
       have h := Equiv.sum_comp (Equiv.addRight u) (fun v => f (v-u) • v)
       change (∑ v,f ((v+u)-u) • (v+u))=∑ v,f (v-u) • v at h
-      simpa only [add_sub_cancel_right] using h.symm
+      simpa only [add_sub_cancel_right] using! h.symm
     _ = moment f+parity f • u := by
       change (∑ v,f v • (v+u))=(∑ v,f v • v)+(∑ v,f v) • u
       simp only [smul_add,Finset.sum_add_distrib,Finset.sum_smul]
@@ -102,7 +107,7 @@ theorem translation_eq_zero_of_nonzero_parity
     have hc : χ h=1 := by
       have hc : χ h=0 ∨ χ h=1 := scalar_zero_or_one (χ h)
       exact hc.resolve_left hh
-    simpa only [hp,hc,zero_smul,one_smul,add_zero] using hcomm h
+    simpa only [hp,hc,zero_smul,one_smul,add_zero] using! hcomm h
   · have hs : Function.Surjective (fun c : ZMod 2 => c • δ) := by
       intro v
       obtain ⟨h,rfl⟩ := hu v

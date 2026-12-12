@@ -5,6 +5,9 @@ import Mathlib.GroupTheory.QuotientGroup.Basic
 the subgroup killed by squaring. This is proved through the actual induced
 map modulo squares, rather than by choosing invariant factors. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteAbelianSquareKernelQuotient
 variable {Z A : Type} [CommGroup Z] [CommGroup A] [Finite Z] [Finite A]
@@ -28,6 +31,6 @@ variable {Z A : Type} [CommGroup Z] [CommGroup A] [Finite Z] [Finite A]
     apply QuotientGroup.map_surjective_of_surjective S R q _ hSR
     exact (QuotientGroup.mk'_surjective R).comp hq
   have hc := Nat.card_le_card_of_surjective induced hi
-  simpa only [S,R,card_quotient_squares] using hc
+  simpa only [S,R,card_quotient_squares] using! hc
 
 end SymmetricSubgroupAsymptotics.FiniteAbelianSquareKernelQuotient

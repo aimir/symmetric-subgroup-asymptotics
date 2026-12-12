@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBLastDiagonal
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIsometryIndexRankOneDiagonal
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBLastDiagonal
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIsometryIndexRankOneDiagonal
+
+@[expose] public section
 
 /-! Squares of the actual last-pair diagonal are original elementary B
 words in every positive rank. This is the checked rank-one six-root
 word transported through the literal elementary tail embeddings. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBLastDiagonalSquares
 open CFSGOrthogonalBSerreMatrices CFSGOrthogonalBLastDiagonal

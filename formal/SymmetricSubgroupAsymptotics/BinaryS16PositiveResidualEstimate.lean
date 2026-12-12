@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryS16DecorationNumerics
-import SymmetricSubgroupAsymptotics.BinaryS16FinalFibreClosure
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16DecorationNumerics
+public import SymmetricSubgroupAsymptotics.BinaryS16FinalFibreClosure
+
+@[expose] public section
 
 /-!
 # Unconditional scalar bound for the positive S16 residual
@@ -11,6 +15,7 @@ their cubic index count.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -94,7 +99,7 @@ theorem eventually_decoratedTerm_le :
     have hp' :
         (Nat.card (PhysicalFamily R a T (Fin (2*N))) : ℝ) /
             exactBenchmark (2*N) ≤ (2 : ℝ)^(-(N : ℝ)/4) := by
-      simpa only [hdegree] using hp
+      simpa only [hdegree] using! hp
     have hmul := mul_le_mul_of_nonneg_left hp'
       (show (0 : ℝ) ≤ (((2*N+2)^(20*C.1.1) : ℕ) : ℝ) by positivity)
     exact (hmul.trans (hsmallDecoration C.1.1 S hret hcut)).trans
@@ -102,10 +107,10 @@ theorem eventually_decoratedTerm_le :
   · by_cases hHall : 140*T≤a
     · have ha : 1≤a := by omega
       have h := hhall R a T C.1.1 hdegree.symm ha hHall hret
-      simpa only [hdegree] using h.trans (weak_hall_rate N)
+      simpa only [hdegree] using! h.trans (weak_hall_rate N)
     · have h := hreserve R a T C.1.1 hdegree (Nat.lt_of_not_ge hHall)
           (lt_of_not_ge hcut) hret
-      simpa only [hdegree] using h
+      simpa only [hdegree] using! h
 
 theorem packedRatio_le_polynomial (N : ℕ)
     (hterm : ∀ C : SupportIndex N, ∀ b : RetainedBin N C.1.1,

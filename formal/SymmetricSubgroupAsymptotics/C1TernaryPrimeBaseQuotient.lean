@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.C1TernaryPrimeBaseOwner
-import SymmetricSubgroupAsymptotics.OriginalKernelArbitraryNormalQuotient
-import SymmetricSubgroupAsymptotics.PermutationSubrepresentationHead
+module
+
+public import SymmetricSubgroupAsymptotics.C1TernaryPrimeBaseOwner
+public import SymmetricSubgroupAsymptotics.OriginalKernelArbitraryNormalQuotient
+public import SymmetricSubgroupAsymptotics.PermutationSubrepresentationHead
+
+@[expose] public section
 
 /-!
 # Every original normal quotient of the intrinsic ternary prime-base owner
@@ -16,6 +20,7 @@ factorization, splitting, diagonal/full, or normal-kernel containment premise.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

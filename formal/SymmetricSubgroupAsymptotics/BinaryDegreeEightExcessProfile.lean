@@ -8,6 +8,8 @@ coverage and sharp proper-normal bounds exclude excessive proper normals
 in excess-one sources. No published excess input is assumed. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -34,7 +36,7 @@ theorem heisenberg_four_le_normalGen_top :
     obtain ⟨g, rfl⟩ := hf v
     exact congrArg (fun χ : PrimeCharacters 2 (BinaryHeisenberg 2) => χ g) hab
   have hdim : Module.finrank (ZMod 2) V = 4 := by
-    simpa only [V] using BinaryHeisenberg.quotient_finrank 2
+    simpa only [V] using! BinaryHeisenberg.quotient_finrank 2
   have hfour := L.finrank_le_finrank_of_injective hL
   rw [Subspace.dual_finrank_eq, hdim] at hfour
   obtain ⟨S, hS, hgen⟩ := MarkedC4.genRank_spec (G := BinaryHeisenberg 2)
@@ -83,7 +85,7 @@ theorem proposition53_degree_eight
       (i = 2 → 8 = 8 ∨ 8 = 16 ∨ 8 = 32) := by
   letI : MulAction.IsPretransitive G (Fin 8) := ⟨htrans⟩
   have hall (N : Subgroup G) [N.Normal] : normalGen N ≤ 4 := by
-    simpa only [Nat.card_fin] using twoGroup_transitive_normalGen_le_quarter_add_two G hG N
+    simpa only [Nat.card_fin] using! twoGroup_transitive_normalGen_le_quarter_add_two G hG N
   by_cases hfour : ∃ N : Subgroup G, N.Normal ∧ normalGen N = 4
   · have hexcess : HasExcess G 8 2 := by
       constructor

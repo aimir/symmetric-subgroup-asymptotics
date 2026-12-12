@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
+module
+
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! A characteristic-independent even-order witness in actual PSL.
 The block rotation has determinant one, fourth power one, and a nonzero

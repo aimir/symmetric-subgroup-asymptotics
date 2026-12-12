@@ -8,6 +8,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveSocleRawChart
 order formula, actual outer reconstruction and the unchanged q^(r-1)
 proper-index star. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticSharpComponentOrderCube
@@ -24,7 +25,7 @@ theorem component_le_field_power (r : ℕ) (hr : 2≤r) (q : CFSG.PrimePower)
     (Nat.pow_le_pow_left q.prime_isPrime.two_le q.exponent)
   have hc : 3≤q.order^2 := (by decide : 3≤2^2).trans (Nat.pow_le_pow_left (field_two_le q) 2)
   have ho : Nat.card (Outer (CFSG.Models.C r q))≤3*q.exponent := by
-    simpa only [CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q] using
+    simpa only [CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q] using!
       typeC_outer_card_le r hr q
   have houter : Nat.card (Outer (CFSG.Models.C r q))≤q.order^3 :=
     (ho.trans (Nat.mul_le_mul hc hf)).trans_eq (pow_succ q.order 2).symm
@@ -51,7 +52,7 @@ theorem order_ge_1024_of_star (r : ℕ) (hr : 2≤r) (q : CFSG.PrimePower)
     1024≤Nat.card (CFSG.Models.C r q) := by
   have hsmall : r=2 → q.order≠2 := by
     intro hh he
-    have hb : 32≤2 := by simpa only [hh,he,Nat.reduceSub,pow_one] using hstar
+    have hb : 32≤2 := by simpa only [hh,he,Nat.reduceSub,pow_one] using! hstar
     omega
   obtain ⟨ell,hell⟩ := exists_leastProperIndex (CFSG.Models.C r q)
   have hlo := hstar.trans (typeC_order_power_le_leastProperIndex r hr q ell hell)

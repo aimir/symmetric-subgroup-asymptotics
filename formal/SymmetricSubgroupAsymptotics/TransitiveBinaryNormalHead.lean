@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.BinaryPairNormalHead
-import SymmetricSubgroupAsymptotics.TransitiveBinaryPairFrame
-import SymmetricSubgroupAsymptotics.RelativeAmbientTransport
-import SymmetricSubgroupAsymptotics.BinaryWidthAsymptotics
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairNormalHead
+public import SymmetricSubgroupAsymptotics.TransitiveBinaryPairFrame
+public import SymmetricSubgroupAsymptotics.RelativeAmbientTransport
+public import SymmetricSubgroupAsymptotics.BinaryWidthAsymptotics
+
+@[expose] public section
 
 /-! An unconditional cumulative Boolean-width bound for the relative
 character head of every original normal subgroup of a faithful transitive

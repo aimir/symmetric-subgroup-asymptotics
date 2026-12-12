@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7RankTailSourceDichotomyClosure
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveNumerics
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelNumerics
-import SymmetricSubgroupAsymptotics.FiniteGroupPaddedGenerators
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeSixTailSource
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7RankTailSourceDichotomyClosure
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveNumerics
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelNumerics
+public import SymmetricSubgroupAsymptotics.FiniteGroupPaddedGenerators
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeSixTailSource
+
+@[expose] public section
 
 /-!
 # A retained action as its own small comparator
@@ -16,14 +20,12 @@ action of the same group and never changes the retained physical weight.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
 namespace SymmetricSubgroupAsymptotics
 namespace Non2UnipotentPrefixFiniteMenu
-
-private abbrev NormalAxis {w : ℕ} (U : PreE7NonPairActionClass w) :=
-  {N : Subgroup (preE7NonPairAction w U) // N.Normal}
 
 /-- Data showing that the retained ambient group itself is an admissible
 small comparator in another faithful permutation representation. -/
@@ -62,7 +64,7 @@ def data : PreE7SmallAdditiveData w U where
   action_injective := S.action_injective
   tailSlope := 0
   comparator_window := by
-    simpa [max_eq_right S.degree_two] using S.exponent_margin
+    simpa [max_eq_right S.degree_two] using! S.exponent_margin
   tail_window := S.tail_window
   axis := S.axis
 
@@ -81,7 +83,7 @@ noncomputable def numericalData :
     unfold fusionAxisEnvelopeTotal
     simp_rw [S.mainCoefficient_eq_one b]
     simpa only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one,
-      Fintype.card_eq_nat_card] using S.normal_menu b
+      Fintype.card_eq_nat_card] using! S.normal_menu b
   tail_total_bound := by
     intro b
     unfold fusionAxisEnvelopeTotal
@@ -110,7 +112,7 @@ theorem normal_menu (b : ℕ) :
     (degreeSix_subgroup_and_quotient_order_le
       (preE7NonPairAction 6 U) ⊥).1
   have hnormal : Nat.card (NormalAxis U) ≤ 2 ^ 100 := by
-    simpa using normalSubgroup_card_le_two_pow_sq 10 horder
+    simpa using! normalSubgroup_card_le_two_pow_sq 10 horder
   calc
     (Nat.card (NormalAxis U) : ℝ) ≤ ((2 ^ 100 : ℕ) : ℝ) := by
       exact_mod_cast hnormal

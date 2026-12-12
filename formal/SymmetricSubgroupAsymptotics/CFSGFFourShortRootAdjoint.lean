@@ -1,12 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOrthogonalAdjoint
-import SymmetricSubgroupAsymptotics.CFSGFFourRationalImage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOrthogonalAdjoint
+public import SymmetricSubgroupAsymptotics.CFSGFFourRationalImage
+
+@[expose] public section
 
 /-! Both literal short F4 generators are sums on orthogonal E6 node
 orbits. Their adjoint cubes vanish on the actual E6 generated Lie algebra,
 for both signs; the original folded rational image lies in that algebra. -/
 set_option autoImplicit false
 set_option Elab.async false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 namespace SymmetricSubgroupAsymptotics.CFSGFFourSerreMatrices
 open CFSGIntegerMatrixPairing CFSGNormTwoRootPairing CFSGExceptionalNormTwoBases
 open CFSGExceptionalCartanPositiveDefinite CFSGNormTwoGeckColumns
@@ -50,10 +57,10 @@ theorem e6_orthogonal_negative_ad_cube (i j : Fin 6) (hij : CartanMatrix.E₆ i 
     CartanMatrix.E₆_off_diag_nonpos a b hab (e6F i) (e6F j)
     (RootPairing.GeckConstruction.f_mem_lieAlgebra (E6Index i))
     (RootPairing.GeckConstruction.f_mem_lieAlgebra (E6Index j)) _ _ X hX
-  · simpa only [a,negative_val] using
+  · simpa only [a,negative_val] using!
       rational_F_homogeneous CartanMatrix.E₆ CartanMatrix.E₆_transpose E6_positive_definite
         E6Base (E6Index i)
-  · simpa only [b,negative_val] using
+  · simpa only [b,negative_val] using!
       rational_F_homogeneous CartanMatrix.E₆ CartanMatrix.E₆_transpose E6_positive_definite
         E6Base (E6Index j)
 

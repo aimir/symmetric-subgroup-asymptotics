@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryMarkedGoursatPeel
-import Mathlib.Algebra.Group.PUnit
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryMarkedGoursatPeel
+public import Mathlib.Algebra.Group.PUnit
+
+@[expose] public section
 
 /-! The exact base mark for a trivial original group. All three invariants
 vanish on the same group, including the actual terminal inflation kernel.
 No word-product definition or finite-group recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.InducedTernaryWidthEnvelope
-import SymmetricSubgroupAsymptotics.TernaryIndexWidthValues
-import Mathlib.RepresentationTheory.Invariants
+module
+
+public import SymmetricSubgroupAsymptotics.InducedTernaryWidthEnvelope
+public import SymmetricSubgroupAsymptotics.TernaryIndexWidthValues
+public import Mathlib.RepresentationTheory.Invariants
+
+@[expose] public section
 
 /-!
 # Quotient sections of a Sylow-restricted induced module

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.Th
-import SymmetricSubgroupAsymptotics.MatrixModelSelectedRowPeriodTwo
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.Th
+public import SymmetricSubgroupAsymptotics.MatrixModelSelectedRowPeriodTwo
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! ONE selected negative eigenROW14 in the first pinned Th matrix.
 Thirty-one fixed blocks of eight coefficients certify exactly248 entries.
@@ -10,6 +14,7 @@ Abstract row linearity gives period2; the checked contragredient bridge
 then gives even order under inherited noncommutativity only.
 No resource option is raised. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -31,126 +36,157 @@ def rowEntryAt (j : Fin 248) : Prop :=
 
 theorem block00 : ∀ j : Fin 8, rowEntryAt (positionAt 0 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block01 : ∀ j : Fin 8, rowEntryAt (positionAt 1 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block02 : ∀ j : Fin 8, rowEntryAt (positionAt 2 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block03 : ∀ j : Fin 8, rowEntryAt (positionAt 3 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block04 : ∀ j : Fin 8, rowEntryAt (positionAt 4 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block05 : ∀ j : Fin 8, rowEntryAt (positionAt 5 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block06 : ∀ j : Fin 8, rowEntryAt (positionAt 6 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block07 : ∀ j : Fin 8, rowEntryAt (positionAt 7 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block08 : ∀ j : Fin 8, rowEntryAt (positionAt 8 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block09 : ∀ j : Fin 8, rowEntryAt (positionAt 9 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block10 : ∀ j : Fin 8, rowEntryAt (positionAt 10 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block11 : ∀ j : Fin 8, rowEntryAt (positionAt 11 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block12 : ∀ j : Fin 8, rowEntryAt (positionAt 12 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block13 : ∀ j : Fin 8, rowEntryAt (positionAt 13 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block14 : ∀ j : Fin 8, rowEntryAt (positionAt 14 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block15 : ∀ j : Fin 8, rowEntryAt (positionAt 15 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block16 : ∀ j : Fin 8, rowEntryAt (positionAt 16 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block17 : ∀ j : Fin 8, rowEntryAt (positionAt 17 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block18 : ∀ j : Fin 8, rowEntryAt (positionAt 18 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block19 : ∀ j : Fin 8, rowEntryAt (positionAt 19 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block20 : ∀ j : Fin 8, rowEntryAt (positionAt 20 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block21 : ∀ j : Fin 8, rowEntryAt (positionAt 21 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block22 : ∀ j : Fin 8, rowEntryAt (positionAt 22 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block23 : ∀ j : Fin 8, rowEntryAt (positionAt 23 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block24 : ∀ j : Fin 8, rowEntryAt (positionAt 24 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block25 : ∀ j : Fin 8, rowEntryAt (positionAt 25 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block26 : ∀ j : Fin 8, rowEntryAt (positionAt 26 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block27 : ∀ j : Fin 8, rowEntryAt (positionAt 27 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block28 : ∀ j : Fin 8, rowEntryAt (positionAt 28 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block29 : ∀ j : Fin 8, rowEntryAt (positionAt 29 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block30 : ∀ j : Fin 8, rowEntryAt (positionAt 30 j) := by
   unfold rowEntryAt
+  simp only [a, CFSG.Models.MatrixData.matrix, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem block_entries (b : Fin 31) (j : Fin 8) : rowEntryAt (positionAt b j) := by

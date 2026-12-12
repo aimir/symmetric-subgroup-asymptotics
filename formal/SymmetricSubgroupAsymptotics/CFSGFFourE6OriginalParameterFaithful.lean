@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalFieldAgreement
-import SymmetricSubgroupAsymptotics.CFSGE6GeckSimpleGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalFieldAgreement
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckSimpleGeneration
+
+@[expose] public section
 
 /-! Native signed F4 simple parameters generate the SAME actual J
 source, so their original images determine every original automorphism.
 Inside the signed label kernel, positive parameters alone are faithful. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -63,10 +68,10 @@ theorem eq_one_of_positive_parameters_fixed (K : Type) [Field K] [Finite K]
   have hc (i : Fin 4) (a : K) : (c i : K)*tau a=a := by
     have he := (hsem false i a).symm.trans (hpos i a)
     exact Multiplicative.ofAdd.injective (originalSimpleHom_injective K p false i he)
-  have hcone (i : Fin 4) : (c i : K)=1 := by simpa only [map_one,mul_one] using hc i 1
-  have htau (a : K) : tau a=a := by simpa only [hcone 0,one_mul] using hc 0 a
+  have hcone (i : Fin 4) : (c i : K)=1 := by simpa only [map_one,mul_one] using! hc i 1
+  have htau (a : K) : tau a=a := by simpa only [hcone 0,one_mul] using! hc 0 a
   apply eq_one_of_signed_parameters_fixed K f
   intro neg i a
-  simpa only [hcone,htau,inv_one,ite_self,one_mul] using hsem neg i a
+  simpa only [hcone,htau,inv_one,ite_self,one_mul] using! hsem neg i a
 
 end SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalParameterFaithful

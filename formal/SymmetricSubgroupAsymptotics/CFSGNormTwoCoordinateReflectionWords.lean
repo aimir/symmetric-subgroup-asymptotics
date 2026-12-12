@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegerPairingMixedWord
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylLatticeLinear
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegerPairingMixedWord
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylLatticeLinear
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartan
+
+@[expose] public section
 
 /-! The elementary integer descent words are exactly actual coordinate
 Weyl words, with the order reversal made explicit. -/

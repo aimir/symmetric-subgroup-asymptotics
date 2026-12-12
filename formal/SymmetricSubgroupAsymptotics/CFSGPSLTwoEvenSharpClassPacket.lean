@@ -7,6 +7,7 @@ import Mathlib.Data.Nat.Prime.Int
 packet. The SAME full-centre PSL2 quotient is used. No minimum-index9
 claim is made: the existing characteristic bound gives8, and8 divides504. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPSLTwoEvenSharpClassPacket
@@ -23,7 +24,7 @@ theorem typeA_rank_one_class_card_le (q : CFSG.PrimePower) (hp : q.prime=2) :
   have hchar : ringChar q.Field=2 := (ringChar.eq q.Field q.prime).trans hp
   have hh := Nat.card_le_card_of_surjective (ConjClasses.map (projection (F:=q.Field)))
     (ConjClasses.map_surjective (projection_surjective (F:=q.Field)))
-  exact hh.trans (by simpa only [q.card_field] using
+  exact hh.trans (by simpa only [q.card_field] using!
     SLTwoCharacteristicTwoClassBound.class_card_le_field_add_one q.Field hchar)
 
 theorem eight_parameters (q : CFSG.PrimePower) (hq : q.order=8) :

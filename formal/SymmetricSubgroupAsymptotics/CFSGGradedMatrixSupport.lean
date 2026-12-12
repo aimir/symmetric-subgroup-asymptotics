@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+@[expose] public section
 
 /-! Matrix support relative to a literal grading. The multiplication lemma
 tracks arbitrary maps of degrees, so it also applies to root reflections.

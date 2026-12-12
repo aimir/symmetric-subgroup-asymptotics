@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveSocleElevenPointTitsExclusion
 Ly factor in every faithful action of degree at most21. No full order,
 model identification, pair-rank or outer budget is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleLyPrimeSixtySevenExclusion

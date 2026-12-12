@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailLinearExtension
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularRootPlanes
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailLinearExtension
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularRootPlanes
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+@[expose] public section
 
 /-! The literal all-positive B subspace, its dimension, and the exact
 first-axis/tail criterion. No maximal-isotropic orbit is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBPositiveSubspace
 open CFSGOrthogonalBSerreMatrices CFSGOrthogonalBTailCoordinates
@@ -29,7 +34,7 @@ def positiveSubspace (n : ℕ) : Submodule K (Index n → K) := (positiveEmbeddi
 theorem positiveSubspace_finrank (n : ℕ) : Module.finrank K (positiveSubspace K n)=n := by
   let e := LinearEquiv.ofInjective (positiveEmbedding K n) (positiveEmbedding_injective K n)
   simpa only [Module.finrank_pi,Module.finrank_self,Fintype.card_fin,Finset.sum_const,
-    Finset.card_univ,smul_eq_mul,mul_one] using e.finrank_eq.symm
+    Finset.card_univ,smul_eq_mul,mul_one] using! e.finrank_eq.symm
 
 theorem mem_positiveSubspace (n : ℕ) (v : Index n → K) :
     v∈positiveSubspace K n ↔ (∀i,v (neg n i)=0) ∧ v (middle n)=0 := by
@@ -62,7 +67,7 @@ theorem mem_positiveSubspace_of_tail (n : ℕ) (v : Index (n+1) → K)
   refine ⟨?_,?_⟩
   · intro i
     refine Fin.cases hn (fun j=>?_) i
-    simpa only [tailRestriction,tailIndex] using ht.1 j
-  · simpa only [tailRestriction,tailIndex] using ht.2
+    simpa only [tailRestriction,tailIndex] using! ht.1 j
+  · simpa only [tailRestriction,tailIndex] using! ht.2
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBPositiveSubspace

@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2RulingExhaustion
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2RulingIntersection
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2RulingParameters
-import Mathlib.LinearAlgebra.Projectivization.Cardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2RulingExhaustion
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2RulingIntersection
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2RulingParameters
+public import Mathlib.LinearAlgebra.Projectivization.Cardinality
+
+@[expose] public section
 
 /-! Complete original residual D2 ruling coordinates: the ACTUAL
 quadratic singular planes are exactly two disjoint copies of PG(1,K),
 each with q+1 members over a finite field. This is the explicit local
 quadratic input needed for D4 triality, not an assumed building. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization

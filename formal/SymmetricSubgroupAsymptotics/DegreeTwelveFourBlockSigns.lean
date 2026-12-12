@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.DegreeTwelveFourBlockCore
-import SymmetricSubgroupAsymptotics.PrimeSubdirectNormalHead
-import SymmetricSubgroupAsymptotics.RelativeAmbientSubgroup
+module
+
+public import SymmetricSubgroupAsymptotics.DegreeTwelveFourBlockCore
+public import SymmetricSubgroupAsymptotics.PrimeSubdirectNormalHead
+public import SymmetricSubgroupAsymptotics.RelativeAmbientSubgroup
+
+@[expose] public section
 
 /-!
 # Sign elimination in the original four-by-three block kernel
@@ -16,6 +20,7 @@ endpoint applies to every literal choice of four-point fibre charts.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 
@@ -143,9 +148,9 @@ theorem degreeFour_positive_relativeHead_eq_alternating
     apply hθ
     exact Subtype.ext hz
   have h3M : 3 ∣ Nat.card M := by
-    have hd := Subgroup.card_dvd_of_surjective (ternaryCharacterHom θ.1)
+    have hd := Subgroup.card_dvd_of_surjective (f := (ternaryCharacterHom θ.1))
       ((ternaryCharacter_surjective_iff_ne_zero θ.1).mpr hθ0)
-    simpa only [TernaryCyclic, Nat.card_eq_fintype_card, ZMod.card] using hd
+    simpa only [TernaryCyclic, Nat.card_eq_fintype_card, Fintype.card_multiplicative, ZMod.card] using hd
   have h3U := h3M.trans M.card_subgroup_dvd_card
   have hIndex : (MulAction.stabilizer U (0 : Fin 4)).index = 4 := by
     simpa only [Nat.card_fin] using MulAction.index_stabilizer_of_transitive U (0 : Fin 4)

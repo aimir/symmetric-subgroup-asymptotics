@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGCentralCocyclePGroup
-import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCentralCocyclePGroup
+public import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+
+@[expose] public section
 
 /-! An actual p-generated central extension with p-prime centre has
 no new central lifts. The central difference is a homomorphism on the
 whole source and vanishes on its literal p-torsion generators. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPGeneratedCentralLift
 variable {G H : Type*} [Group G] [Group H]
@@ -25,7 +30,7 @@ theorem central_lift (f : G →* H) (hker : f.ker ≤ Subgroup.center G)
   have hkill (x : G) (hx : x ∈ X) : d x = 1 := by
     have he : (d x) ^ p = 1 := by rw [← map_pow, hp x hx, map_one]
     exact CFSGCentralCocyclePGroup.central_p_element_eq_one_of_coprime hcop (d x)
-      ⟨1, by simpa only [pow_one] using he⟩
+      ⟨1, by simpa only [pow_one] using! he⟩
   have htop : d.ker = ⊤ := by
     apply top_unique
     rw [← hX]
@@ -38,7 +43,7 @@ theorem central_lift (f : G →* H) (hker : f.ker ≤ Subgroup.center G)
   change x⁻¹ * (z * x * z⁻¹) = 1 at hh
   have heq : z * x * z⁻¹ = x := (inv_mul_eq_one.mp hh).symm
   have h := congrArg (fun a : G => a * z) heq
-  simpa only [mul_assoc, inv_mul_cancel, mul_one] using h.symm
+  simpa only [mul_assoc, inv_mul_cancel, mul_one] using! h.symm
 
 theorem center_comap_eq (f : G →* H) (hf : Function.Surjective f)
     (hker : f.ker ≤ Subgroup.center G)

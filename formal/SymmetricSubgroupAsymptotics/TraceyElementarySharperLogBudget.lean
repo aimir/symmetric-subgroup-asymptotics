@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.TraceyElementaryLogBudget
-import Mathlib.NumberTheory.Chebyshev
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import SymmetricSubgroupAsymptotics.TraceyElementaryLogBudget
+public import Mathlib.NumberTheory.Chebyshev
+public import Mathlib.Analysis.Complex.ExponentialBounds
+
+@[expose] public section
 
 /-! Linear entropy from the ACTUAL largest prime-to-characteristic
 prime power. The original complementary part divides lcm(1,...,v),
@@ -8,6 +12,7 @@ proved by prime valuations. Existing proved Chebyshev bounds then give
 log2(other part)<=8v; no eventual-degree or finite-frontier assumption
 is introduced. This strengthens the old discarded quadratic entropy. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.TraceyElementarySharperLogBudget

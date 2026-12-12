@@ -2,6 +2,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeThreeFourBlockTwoSignSo
 import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeSixS3WreathGroup
 import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoQuotientEnvelopeTransport
 import SymmetricSubgroupAsymptotics.FiniteGroupPaddedGenerators
+import SymmetricSubgroupAsymptotics.FiniteSubgroupFintype435
 
 /-!
 # Structural ingredients for the two-sign four-block source
@@ -21,6 +22,9 @@ literal and uses no normal-subgroup census.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option maxHeartbeats 800000
 noncomputable section
 open scoped BigOperators Classical
@@ -114,7 +118,7 @@ theorem completeQuotientWeight_le_twoSign_strata
       (QuotientGroup.quotientBot (G := G ⧸ N.1.1.1)).symm
     simpa only [fB, f, twoSignProperAxis,
       Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.bundledNormalQuotientWeight]
-      using haxis
+      using! haxis
   have hproper :
       (∑ N : {N : B // ¬ P N}, fB N.1) ≤
         ∑ N : TwoSignProperAxis E,
@@ -355,11 +359,11 @@ abbrev QStarGroup := (DegreeSixS3Wreath.G × C2) × C2
 
 /-- Faithful action of (S₃ ≀ C₂) × C₂² on ten points. -/
 def qStarAction : QStarGroup →* Equiv.Perm (Fin 10) := by
-  simpa only [show 6 + 2 = 8 by omega, show 8 + 2 = 10 by omega] using
+  simpa only [show 6 + 2 = 8 by omega, show 8 + 2 = 10 by omega] using!
     appendC2Action (appendC2Action wreathAction)
 
 theorem qStarAction_injective : Function.Injective qStarAction := by
-  simpa only [qStarAction] using
+  simpa only [qStarAction] using!
     appendC2Action_injective (appendC2Action wreathAction)
       (appendC2Action_injective wreathAction wreathAction_injective)
 
@@ -484,7 +488,7 @@ noncomputable def degreeThreeFourBlockTwoSignComparison_of_literalBounds
   tailCoefficient_nonneg := tailCoefficient_nonneg
   stratified_bound := by
     intro b J
-    exact completeQuotientWeight_le_twoSign_strata (E block P) J
+    convert completeQuotientWeight_le_twoSign_strata (E block P) J
   top_bound := top_bound
   section_bound := section_bound
   bottom_bound := bottom_bound

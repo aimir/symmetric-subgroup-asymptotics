@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareBracketRootData
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareBracketRootData
+
+@[expose] public section
 
 /-! Selected integral root arrows inside the actual outer strict radical.
 The first arrows come from y against its outer-Weyl conjugate; further
@@ -6,6 +10,7 @@ arrows reach all three roots of the middle-Weyl outer parameter. These
 are root-pair certificates only: product coverage, exceptional fixedness
 and cancellation in an entire double commutator are NOT assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

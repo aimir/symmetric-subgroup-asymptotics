@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.QuadraticExponentialPolynomialTail
 /-! Exponential rectangles and a rank-two polynomial envelope. These
 integer lemmas assert no group recognition or action classification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.TypeAScaledOrderEnvelope
 
@@ -76,7 +77,7 @@ theorem higher_scaled_order_cube_le (q r : ℕ) (hq : 2 ≤ q)
   · have hquad5 : 5*(q-1) ≤ q^2 := by
       by_cases hq5 : 5 ≤ q
       · exact (Nat.mul_le_mul_left 5 (Nat.sub_le q 1)).trans
-          (by simpa only [pow_two] using Nat.mul_le_mul_right q hq5)
+          (by simpa only [pow_two] using! Nat.mul_le_mul_right q hq5)
       · have he : q=4 := by omega
         subst q
         decide

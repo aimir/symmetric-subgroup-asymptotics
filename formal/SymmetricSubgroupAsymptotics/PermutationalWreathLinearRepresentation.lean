@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PermutationalWreathProduct
-import Mathlib.RepresentationTheory.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationalWreathProduct
+public import Mathlib.RepresentationTheory.Basic
+
+@[expose] public section
 
 /-!
 # The linear function representation of a permutational wreath product
@@ -10,6 +14,7 @@ of an imprimitive affine action embeds.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

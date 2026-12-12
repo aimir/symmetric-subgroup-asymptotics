@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormActionFaithful
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormSimpleParameters
-import Mathlib.LinearAlgebra.Matrix.ToLin
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormActionFaithful
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormSimpleParameters
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+@[expose] public section
 
 /-! Matrix coordinates of the actual faithful norm26 action. This is
 an exact action homomorphism, so finite coordinate-word certificates can
 return to the same folded group rather than a separate natural model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix
@@ -17,7 +22,7 @@ open CFSGFFourE6NormQuotientCoordinateRootActions CFSGFFourE6NormQuotientSelecte
 private instance : Fintype PairIndex := by unfold PairIndex;infer_instance
 variable (K : Type) [Field K] [CharP K 2]
 
-private def coordinateAction : canonicalElementaryGroup realizationData K→*
+def coordinateAction : canonicalElementaryGroup realizationData K→*
     Module.End K (PairIndex→K) where
   toFun g := (normCoordinateEquiv K).toLinearMap.comp
     ((normAction K g).toLinearMap.comp (normCoordinateEquiv K).symm.toLinearMap)

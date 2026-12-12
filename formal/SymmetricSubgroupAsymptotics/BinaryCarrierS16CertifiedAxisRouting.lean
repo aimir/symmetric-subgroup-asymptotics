@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierCertifiedRetention
-import SymmetricSubgroupAsymptotics.BinaryDegreeEightCarrierSourceBridge
-import SymmetricSubgroupAsymptotics.BinaryDegree16PhysicalAnalyticClosure
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierCertifiedRetention
+public import SymmetricSubgroupAsymptotics.BinaryDegreeEightCarrierSourceBridge
+public import SymmetricSubgroupAsymptotics.BinaryDegree16PhysicalAnalyticClosure
+
+@[expose] public section
 
 /-!
 # Numerically certified positive axis routing below width sixteen
@@ -18,6 +22,7 @@ the literal original action.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Pointwise
 

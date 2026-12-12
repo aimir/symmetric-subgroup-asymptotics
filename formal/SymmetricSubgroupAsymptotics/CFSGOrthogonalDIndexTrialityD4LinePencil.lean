@@ -1,14 +1,19 @@
-import Mathlib.LinearAlgebra.Projectivization.Cardinality
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.LinearAlgebra.Dimension.RankNullity
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Data.Fintype.Card
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.LinearAlgebra.Projectivization.Cardinality
+public import Mathlib.LinearAlgebra.Quotient.Basic
+public import Mathlib.LinearAlgebra.Dimension.RankNullity
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Data.Fintype.Card
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! The literal pencil of two-planes through a fixed line is the
 projective space of the original quotient. In dimension three it has
 q+1 members; deleting one specified plane leaves exactly q. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.FiniteGeneratorWord
-import SymmetricSubgroupAsymptotics.BinaryNormalGeneratorChecks
-import Mathlib.Algebra.Group.Subgroup.Pointwise
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteGeneratorWord
+public import SymmetricSubgroupAsymptotics.BinaryNormalGeneratorChecks
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+
+@[expose] public section
 
 /-!
 # Word certificates for sparse normal-join registries
@@ -13,6 +17,7 @@ required by `FiniteNormalJoinRegistry`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

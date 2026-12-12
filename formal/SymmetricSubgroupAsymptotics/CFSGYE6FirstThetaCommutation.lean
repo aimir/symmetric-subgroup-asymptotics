@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGYE6FirstConjugationBraidPilot
-import SymmetricSubgroupAsymptotics.CFSGYE6BraidCertificateConsumers
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGYE6FirstConjugationBraidPilot
+public import SymmetricSubgroupAsymptotics.CFSGYE6BraidCertificateConsumers
+
+@[expose] public section
 
 /-! The first already checked literal trace gives an actual theta
 commutation, independently of how many proof chunks the producer used.
 No additional model premise or finite certificate is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGYE6FirstThetaCommutation

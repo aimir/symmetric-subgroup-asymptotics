@@ -5,6 +5,7 @@ import Mathlib.Data.List.NodupEquivFin
 selection has no repeated or missing physical labels. Ordered prefix kernels
 are identified with actual zero-outside subgroups in the original product. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualSelectedOrderPrefix
@@ -36,12 +37,12 @@ theorem Plan.tail_maximum {ρ : I → Finset I → ℝ} {S : Finset I} {l : List
     cases k with
     | zero =>
       have hs : (i::l).toFinset=S := (Plan.cons hi hmax htail).labels
-      simpa only [List.drop_zero,List.getElem_cons_zero,hs] using hmax
+      simpa only [List.drop_zero,List.getElem_cons_zero,hs] using! hmax
     | succ k =>
       have hkt : k<l.length := by
         simp only [List.length_cons] at hk
         omega
-      simpa only [List.drop_succ_cons,List.getElem_cons_succ] using ih k hkt
+      simpa only [List.drop_succ_cons,List.getElem_cons_succ] using! ih k hkt
 
 section Complete
 variable [Fintype I]

@@ -6,6 +6,9 @@ import Mathlib.RingTheory.Finiteness.Basic
 rows are submodules of the original module and are pairwise nonisomorphic.
 This is algebraic preparation for bounded nilpotent-core generation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics

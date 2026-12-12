@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedCellWordAction
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeStability
-import SymmetricSubgroupAsymptotics.CFSGE6GeckOrbitParameterWordMembership
-import SymmetricSubgroupAsymptotics.CFSGSerreModelRootGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedCellWordAction
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeStability
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckOrbitParameterWordMembership
+public import SymmetricSubgroupAsymptotics.CFSGSerreModelRootGeneration
+
+@[expose] public section
 
 /-! Negative descents of a genuinely exceptional-fixed original cell
 occur in reversed relative-node pairs. The proof transports an actual
 root parameter at one through T and the whole negative preimage. It
 does not posit an exceptional automorphism on the E6 root lattice. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

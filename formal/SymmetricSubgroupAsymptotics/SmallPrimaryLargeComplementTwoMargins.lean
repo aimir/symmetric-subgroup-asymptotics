@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.MixedInverseSqrtEndpointBound
-import SymmetricSubgroupAsymptotics.SmallPrimaryLargeComplementThreeMargin
+module
+
+public import SymmetricSubgroupAsymptotics.MixedInverseSqrtEndpointBound
+public import SymmetricSubgroupAsymptotics.SmallPrimaryLargeComplementThreeMargin
+
+@[expose] public section
 
 /-! Three coefficient intervals for the dimension-two SAME chief order.
 The actual total is four; the matching coefficient is at most three,
@@ -7,6 +11,7 @@ or at most one on the short odd interval. A convex-square endpoint
 argument retains the common complementary variable, including the
 natural-ceiling error. No top-degree census or fitting premise occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SmallPrimaryLargeComplementTwoMargins
 open MixedInverseSqrtEndpointBound
@@ -32,7 +37,7 @@ private theorem mixed_le_of_square (a b c k x R : ℝ)
     (hcoef : 0 ≤ a/x+b) (hrad : 0 ≤ c+k*x) (hR : 0 ≤ R)
     (hsq : (a/x+b)^2*(c+k*x) ≤ R^2) : mixed a b c k x ≤ R := by
   apply (sq_le_sq₀ (mul_nonneg hcoef (Real.sqrt_nonneg _)) hR).mp
-  simpa only [mixed,mul_pow,Real.sq_sqrt hrad] using hsq
+  simpa only [mixed,mul_pow,Real.sq_sqrt hrad] using! hsq
 
 private theorem top_le (L : ℝ) (hL : 9/2 ≤ L) : Real.sqrt (1+2/L) ≤ (11/9 : ℝ) := by
   have hh := div_le_div_of_nonneg_left (by norm_num : (0 : ℝ) ≤ 2)

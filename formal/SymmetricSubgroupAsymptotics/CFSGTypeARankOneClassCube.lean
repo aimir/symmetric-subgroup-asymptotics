@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.RankOneClassCubeNumerics
 PSL2 quotient. Its class-plus-outer cube is paid at the actual half-field
 proper index for every field of size at least27. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeARankOneClassCube
@@ -16,7 +17,7 @@ theorem typeA_rank_one_class_card_le (q : CFSG.PrimePower) :
     Nat.card (ConjClasses (CFSG.Models.A 1 q)) ≤ 2*q.order+4 := by
   have h := Nat.card_le_card_of_surjective (ConjClasses.map (projection (F:=q.Field)))
     (ConjClasses.map_surjective (projection_surjective (F:=q.Field)))
-  exact h.trans (by simpa only [q.card_field] using SLTwoConjugacyClassBound.class_card_le q.Field)
+  exact h.trans (by simpa only [q.card_field] using! SLTwoConjugacyClassBound.class_card_le q.Field)
 
 theorem component_class_cube (q : CFSG.PrimePower) (hq : 27 ≤ q.order) :
     (Nat.card (ConjClasses (CFSG.Models.A 1 q))*Nat.card (Outer (CFSG.Models.A 1 q)))^3 ≤

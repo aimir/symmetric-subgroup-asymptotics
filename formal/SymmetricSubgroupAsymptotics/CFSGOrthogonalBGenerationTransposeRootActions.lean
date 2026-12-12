@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationElements
-import Mathlib.Algebra.CharP.Two
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationElements
+public import Mathlib.Algebra.CharP.Two
+
+@[expose] public section
 
 /-! Sparse transpose actions of the literal B root matrices. In
 characteristic two the terminal short roots still retain their quadratic
 coefficient; the middle-coordinate shear cancels it in the quadratic form. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

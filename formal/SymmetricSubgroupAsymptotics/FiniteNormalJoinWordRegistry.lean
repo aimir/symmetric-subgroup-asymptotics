@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FiniteNormalJoinRegistry
-import SymmetricSubgroupAsymptotics.FiniteNormalJoinWordCertificate
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteNormalJoinRegistry
+public import SymmetricSubgroupAsymptotics.FiniteNormalJoinWordCertificate
+
+@[expose] public section
 
 /-!
 # Assemble a sparse normal registry from word chunks
@@ -12,6 +16,7 @@ recovers every literal normal subgroup.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

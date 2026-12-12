@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationShortMembership
 The actual negative-block normalization and terminal Weyl word work at
 every norm; a literal short root also handles a pure middle vector. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -44,7 +45,7 @@ theorem exists_positive_pivot_of_negative (s : ℕ) (v : Index (s + 2) → K)
       (d.val : Mat K (s + 2))) *ᵥ v) (pos (s + 2) (Fin.last (s + 1))) = -1
     rw [← Matrix.mulVec_mulVec, terminalWeyl_positive_last]
     have hh : ((d.val : Mat K (s + 2)) *ᵥ v) (neg (s + 2) (Fin.last (s + 1))) = 1 := by
-      simpa only [negativePart, Pi.single_eq_same] using congrFun hd (Fin.last (s + 1))
+      simpa only [negativePart, Pi.single_eq_same] using! congrFun hd (Fin.last (s + 1))
     rw [hh]
   refine ⟨g, ?_⟩
   intro hz
@@ -84,6 +85,6 @@ theorem exists_positive_pivot (s : ℕ) (v : Index (s + 2) → K) (hv : v ≠ 0)
       exact hm (hg.symm.trans h)
     · exact exists_positive_pivot_of_negative K s v hy
   · refine ⟨1, ?_⟩
-    simpa only [Subgroup.coe_one, Units.val_one, Matrix.one_mulVec] using hx
+    simpa only [Subgroup.coe_one, Units.val_one, Matrix.one_mulVec] using! hx
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBAllNormPositivePivot

@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.NaturalA4ScalarFourHead
-import SymmetricSubgroupAsymptotics.Non2PreE7NaturalS4Group
-import SymmetricSubgroupAsymptotics.OddPrimeDihedralNormalChain
-import SymmetricSubgroupAsymptotics.NormalChainSocleGenerators
-import Mathlib.GroupTheory.Perm.Cycle.Concrete
-import Mathlib.GroupTheory.Perm.Closure
+module
+
+public import SymmetricSubgroupAsymptotics.NaturalA4ScalarFourHead
+public import SymmetricSubgroupAsymptotics.Non2PreE7NaturalS4Group
+public import SymmetricSubgroupAsymptotics.OddPrimeDihedralNormalChain
+public import SymmetricSubgroupAsymptotics.NormalChainSocleGenerators
+public import Mathlib.GroupTheory.Perm.Cycle.Concrete
+public import Mathlib.GroupTheory.Perm.Closure
+
+@[expose] public section
 
 /-! Normal chains for the literal natural A4 and S4. The S4 argument uses
 its actual pairing map to S3 and the previously proved minimal,
@@ -12,6 +16,7 @@ only the multiplication identity of a displayed map; no normal-subgroup
 or generated-group enumeration is used. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.NaturalFourNormalChains
@@ -42,7 +47,7 @@ theorem dihedralThree_surjective : Function.Surjective dihedralThree := by
   apply top_unique
   have hgen : Subgroup.closure
       ({finRotate 3, Equiv.swap (0 : Fin 3) 1} : Set (Equiv.Perm (Fin 3))) = ⊤ := by
-    simpa only [show finRotate 3 (0 : Fin 3) = 1 from rfl] using
+    simpa only [show finRotate 3 (0 : Fin 3) = 1 from rfl] using!
       Equiv.Perm.closure_cycle_adjacent_swap
         (isCycle_finRotate_of_le (by decide : 2 ≤ 3))
         (support_finRotate_of_le (by decide : 2 ≤ 3)) (0 : Fin 3)

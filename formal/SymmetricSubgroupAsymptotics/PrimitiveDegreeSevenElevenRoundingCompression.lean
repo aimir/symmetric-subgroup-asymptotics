@@ -9,6 +9,7 @@ strict rounding compression. The boundary orders6 and10 use disjoint
 coprime coset actions of degrees5 and7, respectively. No small abstract
 group model or primitive correspondence is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure
@@ -52,7 +53,7 @@ theorem NonaffineData.degreeEleven_quotient_card_le_ten [MulAction G (Fin 11)]
   have hk := D.factorCount_one_of_degree_lt_twentyFive hindex (by simp)
   obtain ⟨ell,_,hf,he,hlog⟩ := D.oneFactor_quotient_log_bound hk hindex
   have hpow := quotientOrder_twoPow_le_cube_of_log (by omega) hlog
-  have he' : ell ≤ 11 := by simpa only [Nat.card_fin] using he
+  have he' : ell ≤ 11 := by simpa only [Nat.card_fin] using! he
   have hcube : 2 ^ Nat.card (G ⧸ finiteGroupSocle G) ≤ 1331 :=
     hpow.trans (Nat.pow_le_pow_left he' 3)
   by_contra h

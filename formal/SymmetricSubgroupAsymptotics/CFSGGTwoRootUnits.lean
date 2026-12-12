@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoIntegralRealization
-import SymmetricSubgroupAsymptotics.CFSGQuadraticRootExponential
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDMatrixWeylParity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoIntegralRealization
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticRootExponential
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDMatrixWeylParity
+
+@[expose] public section
 
 /-! Genuine integral quadratic root units in the folded D4 representation.
 The central D4 node gives a literal fourth-root Weyl word. -/

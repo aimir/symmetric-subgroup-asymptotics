@@ -1,12 +1,17 @@
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! A concrete three-parameter alternating block cell pays the squared
 natural-point index in every D rank at least four, including q=2,r=4.
 The statement is purely arithmetic; actual parameter membership and
 projective-point actions are supplied by separate matrix theorems. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexNumerics
 
 theorem three_triangle_ge_four_rank_add_two (r t : ℕ) (hr : 4 ≤ r)

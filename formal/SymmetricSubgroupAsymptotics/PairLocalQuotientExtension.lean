@@ -15,6 +15,7 @@ it does not assume an extension, splitting, or desired module bound.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.PairLocalQuotientExtension

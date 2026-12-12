@@ -6,6 +6,9 @@ The reflection interchanges cycle points `4` and `−1`; the crossing double
 swap has dihedral product exponent four with it and commutes with (01)(23).
 All three generators are actual even permutations of the original sum. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -50,20 +53,20 @@ theorem four_ne_neg_one (k : ℕ) (hk : 2 ≤ k) : (4 : Cycle k) ≠ -1 := by
 theorem a_fix_four (k r : ℕ) (hk : 2 ≤ k) : a k r (Sum.inl 4) = Sum.inl 4 := by
   have hn : ∀ i : Fin 4, (4 : Cycle k) ≠ i.val :=
     fun i => Ne.symm (first_ne_four k hk i)
-  have h40 : (4 : Cycle k) ≠ 0 := by simpa using hn 0
-  have h41 : (4 : Cycle k) ≠ 1 := by simpa using hn 1
-  have h42 : (4 : Cycle k) ≠ 2 := by simpa using hn 2
-  have h43 : (4 : Cycle k) ≠ 3 := by simpa using hn 3
+  have h40 : (4 : Cycle k) ≠ 0 := by simpa using! hn 0
+  have h41 : (4 : Cycle k) ≠ 1 := by simpa using! hn 1
+  have h42 : (4 : Cycle k) ≠ 2 := by simpa using! hn 2
+  have h43 : (4 : Cycle k) ≠ 3 := by simpa using! hn 3
   simp [a, adjacentDoubleSwap, doubleSwap, Equiv.Perm.mul_apply, Equiv.swap_apply_def,
     h40, h41, h42, h43]
 
 theorem a_fix_neg_one (k r : ℕ) (hk : 2 ≤ k) : a k r (Sum.inl (-1)) = Sum.inl (-1) := by
   have hn : ∀ i : Fin 4, (-1 : Cycle k) ≠ i.val :=
     fun i => Ne.symm (first_ne_neg_one k hk i)
-  have hm0 : (-1 : Cycle k) ≠ 0 := by simpa using hn 0
-  have hm1 : (-1 : Cycle k) ≠ 1 := by simpa using hn 1
-  have hm2 : (-1 : Cycle k) ≠ 2 := by simpa using hn 2
-  have hm3 : (-1 : Cycle k) ≠ 3 := by simpa using hn 3
+  have hm0 : (-1 : Cycle k) ≠ 0 := by simpa using! hn 0
+  have hm1 : (-1 : Cycle k) ≠ 1 := by simpa using! hn 1
+  have hm2 : (-1 : Cycle k) ≠ 2 := by simpa using! hn 2
+  have hm3 : (-1 : Cycle k) ≠ 3 := by simpa using! hn 3
   simp [a, adjacentDoubleSwap, doubleSwap, Equiv.Perm.mul_apply, Equiv.swap_apply_def,
     hm0, hm1, hm2, hm3]
 

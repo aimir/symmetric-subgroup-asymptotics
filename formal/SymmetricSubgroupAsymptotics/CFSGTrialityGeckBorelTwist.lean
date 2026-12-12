@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootSubgroupTwist
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootSubgroupTwist
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelEnvelope
+
+@[expose] public section
 
 /-! The literal diagram--field twist preserves the actual Geck Borel.
 The torus assertion follows from its displayed rank-one words. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

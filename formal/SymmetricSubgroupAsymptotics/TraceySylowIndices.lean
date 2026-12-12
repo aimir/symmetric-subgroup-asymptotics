@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.Sylow
-import Mathlib.GroupTheory.GroupAction.Quotient
+module
+
+public import Mathlib.GroupTheory.Sylow
+public import Mathlib.GroupTheory.GroupAction.Quotient
+
+@[expose] public section
 
 /-! Actual Sylow-stabilizer indices for the induced-module envelope.
 Every subgroup is allowed, in particular each original conjugate point

@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.FixedProductAutomorphismIncidence
 No abstract automorphism acts on the point set: only its actual image
 of the source generator is evaluated by the original representation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

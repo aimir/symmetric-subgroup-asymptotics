@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwoGenerationBasic
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.Sporadic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwoGenerationBasic
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.Sporadic
+
+@[expose] public section
 
 /-! Two-generation of the twenty sporadic models which are explicitly
 built from two generators. This uses only their concrete definitions,

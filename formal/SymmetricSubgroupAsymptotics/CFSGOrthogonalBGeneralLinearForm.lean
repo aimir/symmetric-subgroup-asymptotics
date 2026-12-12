@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGeneralLinearLift
-import SymmetricSubgroupAsymptotics.CFSGHyperbolicTriangularDeterminant
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUpperShearForm
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSpecialFormGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGeneralLinearLift
+public import SymmetricSubgroupAsymptotics.CFSGHyperbolicTriangularDeterminant
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUpperShearForm
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSpecialFormGroup
+
+@[expose] public section
 
 /-! Every actual GL paired-block lift is a determinant-one isometry of
 the original B Gram matrix. No elementary membership is claimed for a
 general GL parameter. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBGeneralLinearForm

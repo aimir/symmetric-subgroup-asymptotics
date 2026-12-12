@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.EquivariantPairingBinaryFrame
 sixteen points. An explicit geometric no-pair hypothesis therefore forces
 faithfulness of the quartet top in the zero-odd branch. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneZeroOddOriginalGeometry
 open BinaryPlanePermutationAffineEquiv

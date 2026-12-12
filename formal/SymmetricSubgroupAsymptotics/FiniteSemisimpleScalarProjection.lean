@@ -6,6 +6,9 @@ import Mathlib.RingTheory.Finiteness.Basic
 onto a fully invariant summand an actual scalar action. This supplies
 simultaneous generator-slot sharing across distinct socle isotypic types. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics

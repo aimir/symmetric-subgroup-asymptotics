@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.LMMPolylogRectangularLiftCost
 The actual affine order gives a quadratic-logarithmic binary order
 exponent; no bounded-degree table or generation callback is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open Filter
@@ -20,7 +23,7 @@ theorem affineCount_large_local (A C : ℝ) (hA : 0 ≤ A) (hC : 0 ≤ C)
       (affineCount t a q s : ℝ) ≤ (2 : ℝ)^(ε*((r*t : ℕ) : ℝ)^2) := by
   have hlim : Tendsto (fun r : ℕ => A^2*(Real.logb 2 (r : ℝ))^4/(r : ℝ))
       atTop (𝓝 0) := by
-    simpa only [one_mul,add_zero,mul_zero,mul_div_assoc] using
+    simpa only [one_mul,add_zero,mul_zero,mul_div_assoc] using!
       ((Real.tendsto_pow_logb_div_mul_add_atTop (b := 2) 1 0 4 one_ne_zero).comp
         tendsto_natCast_atTop_atTop).const_mul (A^2)
   obtain ⟨R₀,hR⟩ := eventually_atTop.mp (hlim.eventually (eventually_lt_nhds (by positivity : (0 : ℝ)<ε/2)))
@@ -42,7 +45,7 @@ theorem affineCount_large_local (A C : ℝ) (hA : 0 ≤ A) (hC : 0 ≤ C)
     convert pow_le_pow_left₀ (Nat.cast_nonneg a) ha 2 using 1 <;> ring
   have hrr : (r : ℝ) ≤ (r : ℝ)^2 := by
     have hh := le_mul_of_one_le_right hrp.le (by linarith only [hrR] : (1 : ℝ) ≤ r)
-    simpa only [pow_two] using hh
+    simpa only [pow_two] using! hh
   have himage : ((t*a : ℕ) : ℝ)^2 ≤ (ε/2)*((r*t : ℕ) : ℝ)^2 := by
     have hh := mul_le_mul_of_nonneg_left
       (hasq.trans (hsmall.trans (mul_le_mul_of_nonneg_left hrr (by positivity))))

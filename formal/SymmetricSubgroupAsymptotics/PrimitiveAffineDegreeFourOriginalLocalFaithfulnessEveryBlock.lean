@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeFourOriginalLocalFaithf
 fixed and moving fibres of a Sylow normalizer use the same literal local
 quotient. Only stabilizers are conjugated; the original local maps remain. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

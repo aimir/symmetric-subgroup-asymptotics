@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoIndexSquare
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankThreeIndexSquare
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHigherIndexSquare
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoIndexSquare
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankThreeIndexSquare
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHigherIndexSquare
+
+@[expose] public section
 
 /-! The original unitary index-square inequality in every rank and
 field allowed by the pinned classifier. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

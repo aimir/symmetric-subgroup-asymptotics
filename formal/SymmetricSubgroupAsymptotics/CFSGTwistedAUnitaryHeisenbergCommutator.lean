@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergPrime
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergPrime
+
+@[expose] public section
 
 /-! The centre-valued pairing is the commutator in the SAME literal
 fixed radical. An arbitrary subgroup missing the whole centre therefore

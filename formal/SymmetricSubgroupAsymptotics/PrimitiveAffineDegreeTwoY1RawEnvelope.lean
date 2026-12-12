@@ -13,6 +13,7 @@ width-eight physical pointing, so a later affine layer may be prepended.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -53,7 +54,7 @@ theorem completeSource_true_eq_completeQuotientWeight (b : ℕ)
   unfold fusionCompleteSourceSum fusionSurvivingEpiCount
     completeQuotientWeight completeQuotientCount
   rw [Nat.cast_sum]
-  apply Finset.sum_congr rfl
+  apply Finset.sum_congr (by ext N; simp)
   intro N _
   congr 1
   exact Nat.card_congr

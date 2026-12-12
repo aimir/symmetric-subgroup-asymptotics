@@ -8,6 +8,7 @@ import SymmetricSubgroupAsymptotics.OriginalNonaffineYAndTitsSmallBlockOrdinaryS
 The selected component, simple factor, map, fibre and actual top are unchanged.
 Only the already retained simple-index callback is consumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OldNonMonsterOriginalOrdinaryStep
 open PrimitiveSocleRawStructure CFSGReduction TraceyStrictlySmallerTransitiveActions

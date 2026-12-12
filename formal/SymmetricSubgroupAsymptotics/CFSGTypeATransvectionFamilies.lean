@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeATransvectionProductGeometry
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeATransvectionProductGeometry
+
+@[expose] public section
 
 /-! Pairwise rank-one products force a whole transvection family to
 have one common centre or one common fixed hyperplane. This includes
 empty families without choosing a nonexistent point or hyperplane. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeATransvectionFamilies

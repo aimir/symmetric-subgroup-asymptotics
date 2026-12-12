@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticLieInvariance
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalWeylCollecting
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordAlgebra
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticLieInvariance
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalWeylCollecting
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordAlgebra
+
+@[expose] public section
 
 /-! Every original rational Geck Weyl word preserves the SAME generated
 matrix Lie algebra. This makes later homogeneous-line arguments apply

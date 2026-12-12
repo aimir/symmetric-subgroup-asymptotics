@@ -7,6 +7,7 @@ finite point set. The maps extend permutations of the successor points and
 fix zero; their signs and inverse restrictions are proved symbolically. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.FinZeroPermutationStabilizer
@@ -29,7 +30,7 @@ def lift : Perm (Fin n) →* Perm (Fin (n + 1)) where
 
 @[simp] theorem lift_succ (g : Perm (Fin n)) (i : Fin n) :
     lift n g i.succ = (g i).succ := by
-  simpa only [Equiv.swap_self, Equiv.refl_apply] using
+  simpa only [Equiv.swap_self, Equiv.refl_apply] using!
     Perm.decomposeFin_symm_apply_succ g 0 i
 
 theorem lift_injective : Function.Injective (lift n) := by
@@ -37,10 +38,10 @@ theorem lift_injective : Function.Injective (lift n) := by
   apply Equiv.ext
   intro i
   apply Fin.succ_injective
-  simpa only [lift_succ] using DFunLike.congr_fun he i.succ
+  simpa only [lift_succ] using! DFunLike.congr_fun he i.succ
 
 @[simp] theorem sign_lift (g : Perm (Fin n)) : Perm.sign (lift n g) = Perm.sign g := by
-  simpa only [ite_true, one_mul] using Perm.decomposeFin.symm_sign (0 : Fin (n + 1)) g
+  simpa only [ite_true, one_mul] using! Perm.decomposeFin.symm_sign (0 : Fin (n + 1)) g
 
 theorem lift_decompose_of_fixes {g : Perm (Fin (n + 1))} (hg : g 0 = 0) :
     lift n (Perm.decomposeFin g).2 = g := by

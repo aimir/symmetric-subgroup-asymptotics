@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierActualDecoratedProducer
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierActualDecoratedProducer
+
+@[expose] public section
 
 /-!
 # Fusion-natural point charts for heterogeneous carrier words
@@ -12,6 +16,7 @@ for the completed mixture profile selected by the word.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

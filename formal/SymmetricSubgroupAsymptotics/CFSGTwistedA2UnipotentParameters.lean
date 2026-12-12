@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2TraceFibers
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentArrays
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2TraceFibers
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentArrays
+
+@[expose] public section
 
 /-! Exact q^3 parameter chart of the literal upper-unipotent arrays.
 The second parameter lies in a genuine trace fibre; a kernel translate,

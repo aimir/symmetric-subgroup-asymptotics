@@ -9,6 +9,7 @@ odd-cycle polynomial operator. Row218 contains their exact original tuple.
 Both natural fields retain their stored capacity one. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveElevenCycleNaturalFamily

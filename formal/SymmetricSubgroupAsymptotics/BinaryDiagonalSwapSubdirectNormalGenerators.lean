@@ -8,6 +8,7 @@ one binary quotient position is added to the local affine bound; in the
 full-fiber branch the supplied bound belongs to the entire model. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

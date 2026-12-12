@@ -1,15 +1,20 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPairedA2Commutator
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckMatrixTwist
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPositiveTwist
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6PairedFixedRoots
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingHom
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldOpposition
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPairedA2Commutator
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckMatrixTwist
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPositiveTwist
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6PairedFixedRoots
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingHom
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldOpposition
+
+@[expose] public section
 
 /-! Shared literal signed singleton/paired E6 simple-root parameters.
 The paired parameter is injective by an ACTUAL ambient leading coordinate,
 not by a four-dimensional abelianization assertion for the folded group.
 Opposition proves the negative-sign assertions in every characteristic.
 Twist-fixed membership is proved from its displayed parameter condition. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
@@ -74,7 +79,7 @@ theorem rawSimple_positive_injective (K : Type) [Field K] (j : Fin 6) :
   rw [ambientLeading_root,ambientLeading_root] at hh
   have hv := congrArg (fun z : Multiplicative (Fin 6→K)=>z.toAdd j) hh
   change a.toAdd=b.toAdd
-  simpa [Pi.single_apply] using hv
+  simpa [Pi.single_apply] using! hv
 
 theorem rawPaired_positive_injective (K : Type) [Field K] (sigma : K≃+*K) (j : Fin 2) :
     Function.Injective (rawPairedHom K sigma false j) := by
@@ -88,7 +93,7 @@ theorem rawPaired_positive_injective (K : Type) [Field K] (sigma : K≃+*K) (j :
     ambientLeading_root,ambientLeading_root] at hh
   have hv := congrArg (fun z : Multiplicative (Fin 6→K)=>z.toAdd (pairedNode j)) hh
   change a.toAdd=b.toAdd
-  simpa [Pi.single_apply,paired_nodes_distinct j,Ne.symm (paired_nodes_distinct j)] using hv
+  simpa [Pi.single_apply,paired_nodes_distinct j,Ne.symm (paired_nodes_distinct j)] using! hv
 
 def rawOpposition (K : Type) [Field K] : MulAut ((Matrix GeckIndex GeckIndex K)ˣ) :=
   MulAut.conj (oppositionUnit A hs hp E6Base K)

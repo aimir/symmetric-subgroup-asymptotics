@@ -5,6 +5,9 @@ import Mathlib.Data.Fintype.Perm
 binary. A cubic local block stabilizer forces its local projection zero;
 this records the genuine obstruction before choosing a V4 section. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneZeroOddTopKernel
 open BinaryPlanePermutationAffineEquiv BinaryPlaneWreathIrreducible
@@ -29,7 +32,7 @@ private theorem sign_square (g : Sign (R := Equiv.Perm (Fin 4)) (I := Fin 4))
       apply Subtype.ext
       funext i
       exact binary_add_self _
-    simpa [pow_two,SemidirectProduct.mul_left,ht] using hs
+    simpa [pow_two,SemidirectProduct.mul_left,ht] using! hs
   · change g.right*g.right=1
     rw [ht,one_mul]
 
@@ -49,7 +52,7 @@ include hzero in
 have odd order. -/
 theorem commute (x y : (top C).ker) : Commute x y := by
   have hi (z : (top C).ker) : z⁻¹=z :=
-    inv_eq_of_mul_eq_one_left (by simpa only [pow_two] using square C hzero z)
+    inv_eq_of_mul_eq_one_left (by simpa only [pow_two] using! square C hzero z)
   change x*y=y*x
   calc
     x*y=(x*y)⁻¹ := (hi (x*y)).symm
@@ -77,7 +80,7 @@ theorem local_trivial (i : Fin 4) (q : C)
   have ht : ((x : C) : Frame).right=1 := x.property
   have hqi : (q : Frame).right⁻¹ i=i := by
     have he := congrArg (q : Frame).right.symm hq
-    simpa only [Equiv.symm_apply_apply] using he.symm
+    simpa only [Equiv.symm_apply_apply] using! he.symm
   have hy : localProjection C i y=(q : Frame).left i*localProjection C i x*((q : Frame).left i)⁻¹ := by
     change (((q : Frame)*((x : C) : Frame)*(q : Frame)⁻¹).left i)=_
     simp only [PermutationalWreathProduct.mul_left,PermutationalWreathProduct.mul_right,
@@ -95,8 +98,8 @@ theorem local_trivial (i : Fin 4) (q : C)
     (by rw [← map_pow,hx2,map_one])
     (by rw [← map_pow,hqc,map_one])
     (fun h => hqn (toThree_injective (h.trans (map_one _).symm)))
-    (by simpa only [map_mul,map_inv] using congrArg toThree hc)
-  simpa only [map_one] using hh
+    (by simpa only [map_mul,map_inv] using! congrArg toThree hc)
+  simpa only [map_one] using! hh
 
 include hzero in
 /-- If every local stabilizer has a cubic, the ACTUAL top map is

@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.FiniteThreeCyclicCompanion
 actual bases come from complementary eigenspaces or a square-zero chain;
 no matrix classification theorem is imported. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteThreeNoncyclicConjugacy
@@ -44,7 +45,7 @@ theorem exists_conjugator (A : Matrix (Fin 3) (Fin 3) K)
       (↑(P⁻¹) : Matrix (Fin 3) (Fin 3) K) * A *
         (P : Matrix (Fin 3) (Fin 3) K) = jordan a) := by
   have hm : (minpoly K (Matrix.toLin' A)).natDegree ≤ 2 := by
-    simpa only [Matrix.minpoly_toLin'] using hmin
+    simpa only [Matrix.minpoly_toLin'] using! hmin
   rcases FiniteThreeNoncyclicNormalBasis.exists_basis (Matrix.toLin' A)
     (by simp only [Module.finrank_fintype_fun_eq_card, Fintype.card_fin]) hm with
     ⟨c, a, b, h0, h1, h2⟩ | ⟨c, a, h0, h1, h2⟩

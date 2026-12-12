@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGSimpleCoordinateAxes
-import Mathlib.GroupTheory.GroupAction.ConjAct
-import Mathlib.Data.Finite.Card
-import Mathlib.GroupTheory.Perm.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSimpleCoordinateAxes
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+public import Mathlib.Data.Finite.Card
+public import Mathlib.GroupTheory.Perm.Basic
+
+@[expose] public section
 
 /-! A coordinate automorphism sending each literal axis onto an axis
 induces a genuine permutation of the finite coordinate labels. -/

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.IntegerSquareRootQuotientCeiling
-import Mathlib.Data.Nat.Sqrt
+module
+
+public import SymmetricSubgroupAsymptotics.IntegerSquareRootQuotientCeiling
+public import Mathlib.Data.Nat.Sqrt
+
+@[expose] public section
 
 /-! A computable exact natural ceiling for n/sqrt(k). Its correctness
 is proved from integer square intervals, so selected finite scalar
 certificates need no floating-point approximation or real evaluation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.NaturalSquareRootQuotientCeiling
 
@@ -25,7 +30,7 @@ theorem quotientCeiling_eq (n k : ℕ) (hk : 0 < k) :
       exact hh.trans_lt (Nat.sub_lt hn2 (by decide : 0 < (1 : ℕ)))
     have hi : n^2 ≤ (Nat.sqrt z+1)^2*k := by
       have hh : (n^2-1)/k < (Nat.sqrt z+1)^2 := by
-        simpa only [Nat.succ_eq_add_one] using Nat.lt_succ_sqrt' z
+        simpa only [Nat.succ_eq_add_one] using! Nat.lt_succ_sqrt' z
       have hm := (Nat.div_lt_iff_lt_mul hk).mp hh
       omega
     rw [quotientCeiling, if_neg hn]

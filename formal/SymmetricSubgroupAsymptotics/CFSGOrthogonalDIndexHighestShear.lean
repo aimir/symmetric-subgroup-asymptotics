@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationRootArrays
-import SymmetricSubgroupAsymptotics.CFSGMatrixShearUnits
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationRootArrays
+public import SymmetricSubgroupAsymptotics.CFSGMatrixShearUnits
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! Actual positive-chain commutators reduce an alternating central
 upper block to the highest D root, e0 wedge e1. The argument uses only
 its original matrix entries and works unchanged in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexHighestShear
@@ -29,11 +34,11 @@ theorem highest_shape_of_chain_commutation (s : ℕ) (S : Matrix (Fin (s + 4)) (
     omega
   have aux (i j k : Fin (s + 4)) (hij : i.val < j.val) (hki : k ≠ i) : S k j = 0 := by
     have he := congrArg (fun A : Mat K (s + 4) => A (Sum.inl k) (Sum.inr i)) (hcomm i j hij)
-    dsimp only at he
+    dsimp -failIfUnchanged only at he
     have hs : S k i - S k j = S k i := by
       simpa [upper, chainArray, Matrix.mul_apply, Matrix.single_apply, Matrix.fromBlocks,
         Matrix.one_apply, Fintype.sum_sum_type, mul_sub, Finset.sum_sub_distrib,
-        hki, Ne.symm hki, eq_comm] using he
+        hki, Ne.symm hki, eq_comm] using! he
     linear_combination -hs
   have hcol (j : Fin (s + 4)) (hj : 2 ≤ j.val) (k : Fin (s + 4)) : S k j = 0 := by
     by_cases hk : k = 0

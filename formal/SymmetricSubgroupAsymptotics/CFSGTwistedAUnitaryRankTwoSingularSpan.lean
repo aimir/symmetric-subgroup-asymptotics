@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarPoints
-import SymmetricSubgroupAsymptotics.CFSGTwistedAQuadraticTrace
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarPoints
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAQuadraticTrace
+public import Mathlib.Tactic.Module
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! Literal singular vectors span the entire three-dimensional natural
 unitary residue, even at q=2. Two endpoint axes and a vector with middle
 coordinate one suffice; its endpoint coefficient solves the actual trace
 equation. No unital point census or group recognition is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

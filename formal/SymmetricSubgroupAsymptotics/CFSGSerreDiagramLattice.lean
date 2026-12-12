@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreDiagramQuotient
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreDiagramQuotient
+
+@[expose] public section
 
 /-! The existing integral Serre lattice is preserved by an actual diagram
 permutation. The proof uses its original least-stable-submodule definition,
@@ -56,10 +60,14 @@ def integralEquiv : integralLattice A ≃ₗ[ℤ] integralLattice A where
   left_inv := by
     intro x
     apply Subtype.ext
+    change rationalMap A p.symm (preserves_symm A p hA)
+      (rationalMap A p hA x.val) = x.val
     exact rationalMap_inverse_apply A p hA x.val
   right_inv := by
     intro x
     apply Subtype.ext
+    change rationalMap A p hA
+      (rationalMap A p.symm (preserves_symm A p hA) x.val) = x.val
     simpa only [Equiv.symm_symm] using
       rationalMap_inverse_apply A p.symm (preserves_symm A p hA) x.val
 

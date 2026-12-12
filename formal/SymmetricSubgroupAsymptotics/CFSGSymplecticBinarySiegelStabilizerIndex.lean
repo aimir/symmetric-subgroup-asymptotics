@@ -9,6 +9,7 @@ index at least q² if it misses an off-diagonal parameter, in characteristic
 two with q at least eight. Its additive kernel is used only as a genuine
 prime-field subspace, and its projected stabilizer is derived from M. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

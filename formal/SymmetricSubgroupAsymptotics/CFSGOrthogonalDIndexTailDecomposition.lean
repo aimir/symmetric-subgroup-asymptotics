@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailLinearExtension
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailLinearExtension
+
+@[expose] public section
 
 /-! Literal head/tail decompositions in the original split coordinates.
 These identities do not use an orthogonal-group or Witt decomposition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailCoordinates
@@ -75,6 +80,6 @@ theorem twice_head_tail_decomposition (n : ℕ) (v : Index (n + 2) → K)
   rw [ht0, zero_smul, add_zero, ht1] at ht
   rw [h0, zero_smul, add_zero, ht, map_add, map_smul, tailExtension_single] at he
   simpa only [twiceTailExtension, twiceTailRestriction, LinearMap.comp_apply,
-    tailIndex, tailSecondIndex, add_assoc] using he
+    tailIndex, tailSecondIndex, add_assoc] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailCoordinates

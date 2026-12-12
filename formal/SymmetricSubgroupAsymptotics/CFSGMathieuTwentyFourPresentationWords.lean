@@ -10,6 +10,9 @@ supplied data only. Whole24-point kernel bindings and relation certificates
 carry the obligation. No heavy order certificate or resource-cap change
 is used. The sixth relation is the identity of a product of two cubes. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyFourPresentationWords
@@ -132,18 +135,18 @@ theorem all_relators : ∀ r ∈ CFSG.Models.Presentations.M24.relators,
   simp only [CFSG.Models.Presentations.M24.relators, List.mem_cons, List.not_mem_nil,
     or_false] at hr
   rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · simpa only [map_pow, FreeGroup.lift_apply_of, generators_zero] using relator_zero
-  · simpa only [map_pow, FreeGroup.lift_apply_of, generators_one] using relator_one
+  · simpa only [map_pow, FreeGroup.lift_apply_of, generators_zero] using! relator_zero
+  · simpa only [map_pow, FreeGroup.lift_apply_of, generators_one] using! relator_one
   · simpa only [map_pow, map_mul, FreeGroup.lift_apply_of, generators_zero, generators_one]
-      using relator_two
+      using! relator_two
   · simpa only [CFSG.Models.commWord, map_pow, map_mul, map_inv, FreeGroup.lift_apply_of,
-      generators_zero, generators_one] using relator_three
+      generators_zero, generators_one] using! relator_three
   · simpa only [CFSG.Models.commWord, map_pow, map_mul, map_inv, FreeGroup.lift_apply_of,
-      generators_zero, generators_one] using relator_four
+      generators_zero, generators_one] using! relator_four
   · simpa only [sixthWord, map_pow, map_mul, map_inv, pow_one, FreeGroup.lift_apply_of,
-      generators_zero, generators_one] using relator_five
+      generators_zero, generators_one] using! relator_five
   · simpa only [seventhWord, map_pow, map_mul, map_inv, pow_one, FreeGroup.lift_apply_of,
-      generators_zero, generators_one] using relator_six
+      generators_zero, generators_one] using! relator_six
 
 theorem y_ne_one : y ≠ 1 := by
   have hmove : y.val (0 : Fin 24) ≠ 0 := by

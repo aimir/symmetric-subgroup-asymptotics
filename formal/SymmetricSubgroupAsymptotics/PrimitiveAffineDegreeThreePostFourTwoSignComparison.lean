@@ -15,6 +15,7 @@ orbits to the actual top realizes this comparator faithfully in degree
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -52,7 +53,7 @@ def degreeThreePostFourTwoSignProjectiveKernelEquiv
     apply Subtype.ext
     simpa only [degreeThreePostFourOneSignProjectiveMap,
       MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
-      MulEquiv.apply_symm_apply] using k.2⟩
+      MulEquiv.apply_symm_apply] using! k.2⟩
   left_inv z := by
     apply Subtype.ext
     exact (degreeThreeSignedQuotientRangeEquiv block P).symm_apply_apply z.1
@@ -102,10 +103,10 @@ noncomputable def degreeThreePostFourTwoSignProjectiveCentralAxis
   apply MonoidHom.ext
   intro x
   apply Subtype.ext
-  simp only [degreeThreePostFourOneSignProjectiveMap,
-    MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
-    MulEquiv.apply_symm_apply]
-  rfl
+  show ((degreeThreeSignedQuotientPairFrame block P hr).top.rangeRestrict
+      ((degreeThreeSignedQuotientRangeEquiv block P)
+        ((degreeThreeSignedQuotientRangeEquiv block P).symm x))).val = _
+  rw [MulEquiv.apply_symm_apply]
 
 /-- Two central binary factors for the literal two-sign projective kernel. -/
 noncomputable def degreeThreePostFourTwoSignProjectiveCentralSeries

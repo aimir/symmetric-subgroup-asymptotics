@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBResidualCorrection
-import SymmetricSubgroupAsymptotics.CFSGPolarCommonPointPlanes
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBNonzeroSingularCount
-import SymmetricSubgroupAsymptotics.CFSGProjectiveFibreCardBound
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBDisjointCommonNeighbours
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBResidualCorrection
+public import SymmetricSubgroupAsymptotics.CFSGPolarCommonPointPlanes
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBNonzeroSingularCount
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveFibreCardBound
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBDisjointCommonNeighbours
+
+@[expose] public section
 
 /-! Actual common neighbours in the normalized original natural space.
 The residual cone maps to planes through e0, with proportional fibres;
 no residual classical-model recognition or cone quotient formula occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBNormalizedCommonNeighbours
@@ -20,13 +25,13 @@ def firstVector (s : ℕ) : Index (s + 3) → K := positiveVector s 0
 def secondVector (s : ℕ) : Index (s + 3) → K := positiveVector s (secondIndex s)
 
 omit [Finite K] in
-private theorem first_ne_zero (s : ℕ) : firstVector (K := K) s ≠ 0 := by
+theorem first_ne_zero (s : ℕ) : firstVector (K := K) s ≠ 0 := by
   intro he
   have h := congrFun he (pos (s + 3) 0)
   simp [firstVector, positiveVector] at h
 
 omit [Finite K] in
-private theorem positive_pairing_zero (s : ℕ) (i j : Fin (s + 3)) :
+theorem positive_pairing_zero (s : ℕ) (i j : Fin (s + 3)) :
     (gram K (s + 3)).toBilin' (positiveVector (K := K) s i) (positiveVector s j) = 0 := by
   rw [positiveVector_pairing]
   simp [positiveVector, pos, neg]

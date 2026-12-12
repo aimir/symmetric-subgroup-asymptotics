@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalImageFaithful
-import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalCenter
-import SymmetricSubgroupAsymptotics.CFSGGTwoModelEvenOrder
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalImageFaithful
+public import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalCenter
+public import SymmetricSubgroupAsymptotics.CFSGGTwoModelEvenOrder
+
+@[expose] public section
 
 /-! The original simple projective G2 model is equivalent to its
 literal natural root group for fields of cardinality at least three.
 Both the image-action kernel and actual natural centre are discharged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoNaturalProjectiveModel
@@ -13,7 +18,7 @@ open CFSGGTwoSerreMatrices CFSGGTwoNaturalImageFaithful CFSGGTwoNaturalCenter
 open CFSG.Models.Chevalley
 variable (K : Type) [Field K]
 
-private def originalImageProjectiveEquiv [IsSimpleGroup (Projective CartanMatrix.G₂ K)] :
+def originalImageProjectiveEquiv [IsSimpleGroup (Projective CartanMatrix.G₂ K)] :
     Projective CartanMatrix.G₂ K ≃*
       naturalActionImage K ⧸ Subgroup.center (naturalActionImage K) := by
   let q := QuotientGroup.mk' (Subgroup.center (naturalActionImage K))
@@ -55,7 +60,7 @@ theorem naturalToOriginal_injective [Finite K] (hcard : 3 ≤ Nat.card K)
       apply naturalImageAction_injective K
       have he := congrArg Subtype.val
         ((Subgroup.mem_center_iff.mp hc) ((naturalImageAction K).rangeRestrict h))
-      simpa only [map_mul] using he
+      simpa only [map_mul] using! he
     rw [center_eq_bot K hcard] at hgc
     exact Subgroup.mem_bot.mp hgc
   intro g h he

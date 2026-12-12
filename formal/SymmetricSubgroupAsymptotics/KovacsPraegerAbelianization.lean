@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.EpimorphismKernelLabels
-import SymmetricSubgroupAsymptotics.PrimeAbelianization
-import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
-import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
-import Mathlib.GroupTheory.Abelianization.Defs
+module
+
+public import Mathlib.GroupTheory.Abelianization.Finite
+public import SymmetricSubgroupAsymptotics.EpimorphismKernelLabels
+public import SymmetricSubgroupAsymptotics.PrimeAbelianization
+public import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
+public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
+public import Mathlib.GroupTheory.Abelianization.Defs
+
+@[expose] public section
 
 /-!
 # The Kovács--Praeger abelianization bound as an explicit input
@@ -15,6 +20,7 @@ inject into the complex characters of its abelianization.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

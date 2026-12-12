@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationEndpointRecovery
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationPureShortOrbit
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationRootCoverage
-import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationEndpointRecovery
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationPureShortOrbit
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationRootCoverage
+public import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
+
+@[expose] public section
 
 /-! A literal generating pair for the natural elementary type-B group
 in every odd finite field and every rank at least three. The torus and
 mixed Weyl word are retained through short-root extraction and coverage. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -48,7 +53,7 @@ theorem elementary_genRank_le_two (h2 : (2 : K) ≠ 0) (s : ℕ)
   obtain ⟨x, y, hxy⟩ := elementary_exists_generating_pair K h2 s hcard
   have hc : Subgroup.closure (({x, y} : Finset (elementaryRootGroup K (s + 3))) :
       Set (elementaryRootGroup K (s + 3))) = ⊤ := by
-    simpa only [Finset.coe_insert, Finset.coe_singleton] using hxy
+    simpa only [Finset.coe_insert, Finset.coe_singleton] using! hxy
   exact (MarkedC4.genRank_le hc).trans Finset.card_le_two
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationFiniteFields

@@ -9,6 +9,8 @@ the full original rank-nine abelianization and quotient centre bound are
 supplied by their proved theorems. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 open MarkedC4.ActualNormalFMarkedPeel
@@ -37,18 +39,18 @@ theorem rank_nine_rank_additive_joint_normalF_packet
   have hpowers : ∀ k : beta.ker,(k : U)^2=1 := by
     intro k
     exact F.physical_kernel_pow_two
-      ⟨k.val,by simpa only [beta,MonoidHom.ker_rangeRestrict] using k.property⟩
-  have hdegree : Nat.card X=32 := by simpa only [Nat.card_fin] using F.card_points
+      ⟨k.val,by simpa only [beta,MonoidHom.ker_rangeRestrict] using! k.property⟩
+  have hdegree : Nat.card X=32 := by simpa only [Nat.card_fin] using! F.card_points
   have hexp := binary_degree_thirty_two_rank_nine_abelianization_exponent U hU hdegree hrank
   have hrankadd : MarkedC4.genRank U=
       MarkedC4.normalGen beta.ker+MarkedC4.genRank F.top.range := by
-    simpa only [beta,MonoidHom.ker_rangeRestrict] using hadd
+    simpa only [beta,MonoidHom.ker_rangeRestrict] using! hadd
   have hbound' (A : Subgroup U) [A.Normal] (hA : A≤beta.ker) :
       MarkedC4.normalGen A≤d :=
-    hbound A (by simpa only [beta,MonoidHom.ker_rangeRestrict] using hA)
+    hbound A (by simpa only [beta,MonoidHom.ker_rangeRestrict] using! hA)
   have hker := F.zeroCutBase_kernel_eq_actual_kernel_image N
   have hker' : (F.zeroCutBase N).ker=beta.ker.map (QuotientGroup.mk' N) := by
-    simpa only [beta,MonoidHom.ker_rangeRestrict] using hker
+    simpa only [beta,MonoidHom.ker_rangeRestrict] using! hker
   let e : F.top.range ⧸ (F.sectionTopQuotient N).ker ≃*
       U ⧸ (F.top.ker⊔N) := QuotientGroup.quotientKerEquivOfSurjective
         (F.sectionTopQuotient N) (F.sectionTopQuotient_surjective N)
@@ -62,11 +64,11 @@ theorem rank_nine_rank_additive_joint_normalF_packet
   apply binary_rank_additive_normalF_top_unit_criterion_of_quotient_center
     hU beta hbeta hpowers hexp hrankadd (QuotientGroup.mk' N)
     (QuotientGroup.mk'_surjective N)
-    (by simpa only [QuotientGroup.ker_mk'] using hN)
+    (by simpa only [QuotientGroup.ker_mk'] using! hN)
     d a t 16 8 hbound' (F.zeroCutBase N) (F.zeroCutBase_surjective N) hker'
-  · simpa only [beta,MonoidHom.ker_rangeRestrict] using himage
+  · simpa only [beta,MonoidHom.ker_rangeRestrict] using! himage
   · exact hjoint'
-  · simpa only [beta,MonoidHom.ker_rangeRestrict] using hcost
+  · simpa only [beta,MonoidHom.ker_rangeRestrict] using! hcost
   · exact hcenter
 
 end SymmetricSubgroupAsymptotics.BinaryPairFrame

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBaseChangeOperators
-import SymmetricSubgroupAsymptotics.CFSGSquareZeroConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBaseChangeOperators
+public import SymmetricSubgroupAsymptotics.CFSGSquareZeroConjugation
+
+@[expose] public section
 
 /-! The literal source type-C root operators act on the actual matrix
 image by conjugation with the standard square-zero root transvections. -/

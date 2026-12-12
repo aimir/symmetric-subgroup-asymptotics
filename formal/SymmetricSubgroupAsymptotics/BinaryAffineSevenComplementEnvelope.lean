@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryAffineSevenComplementMargins
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryAffineSevenComplementMargins
+
+@[expose] public section
 
 /-! A shared envelope for the entire complementary interval [7,15].
 The exact Wallis square and the actual reciprocal complementary power
@@ -6,6 +10,7 @@ are retained together. The negative matching coefficient belongs to the
 same total multiplicity, so replacing it by a dimension bound preserves
 the joint chief-order charge. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryAffineSevenComplementEnvelope
 open BinaryAffineSevenComplementMargins
@@ -18,7 +23,7 @@ theorem matching_scaled_le (a d : ℕ) (hd : 1 ≤ d) (B v r : ℝ)
   have hv0 : 0 ≤ v := by linarith
   have hcap2 : r^2*v^2 ≤ 1 := by
     have hh := (sq_le_sq₀ (mul_nonneg hr hv0) (by norm_num : (0 : ℝ) ≤ 1)).mpr hcap
-    simpa only [mul_pow,one_pow] using hh
+    simpa only [mul_pow,one_pow] using! hh
   have hr7 : r ≤ 1/7 := by
     have hh := mul_le_mul_of_nonneg_left hv hr
     nlinarith only [hh,hcap]
@@ -38,7 +43,7 @@ theorem matching_scaled_le (a d : ℕ) (hd : 1 ≤ d) (B v r : ℝ)
     apply (sq_le_sq₀ (mul_nonneg hr (Real.sqrt_nonneg _)) (by positivity)).mp
     rw [mul_pow,Real.sq_sqrt hN,div_pow,
       Real.sq_sqrt (by positivity : (0 : ℝ) ≤ (d : ℝ)+39)]
-    simpa only [show (7 : ℝ)^2 = 49 by norm_num] using hrad
+    simpa only [show (7 : ℝ)^2 = 49 by norm_num] using! hrad
   exact hfirst.trans (sqrt_ratio_le d hd)
 
 theorem envelope_le (a d : ℕ) (ha : 6 ≤ a) (hd1 : 1 ≤ d) (hd6 : d ≤ 6)
@@ -81,7 +86,7 @@ theorem envelope_le (a d : ℕ) (ha : 6 ≤ a) (hd1 : 1 ≤ d) (hd6 : d ≤ 6)
       (m*r+(C-m+1/v)/(2 : ℝ)^a)*Real.sqrt ((d : ℝ)+L) =
           m*(r*Real.sqrt ((d : ℝ)+L))+
             (C-m+1/v)*(Real.sqrt ((d : ℝ)+L)/(2 : ℝ)^a) := by ring
-      _ ≤ m*k+(C-m+1/v)/12 := by simpa only [div_eq_mul_inv,one_mul] using hprod
+      _ ≤ m*k+(C-m+1/v)/12 := by simpa only [div_eq_mul_inv,one_mul] using! hprod
       _ ≤ A*k+((d : ℝ)^2-A+1/7)/12 := by
         change m*(k-1/12) ≤ A*(k-1/12) at hslope
         linarith only [hslope,hC,hi]

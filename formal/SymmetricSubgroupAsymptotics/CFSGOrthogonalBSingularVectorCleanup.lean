@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBNegativeShortAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBClearNegativeShear
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularCoordinates
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularRootPlanes
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBNegativeShortAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBClearNegativeShear
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularRootPlanes
+
+@[expose] public section
 
 /-! Once the original positive vector is e0, actual negative short and
 alternating shear words normalize the whole singular B-vector. The
 original Gram equation supplies the paired negative coordinate zero. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -28,7 +33,7 @@ theorem exists_normalize_positive (h2 : (2 : K) ≠ 0) (s : ℕ)
     (CFSGOrthogonalBUnipotent.natural_pairing_invariant h2 (s + 1) d v v).trans hs
   have hn := gram_norm_positive_basis K s w hwp
   have hny : (4 : K) * w (neg (s + 1) 0) = 0 := by
-    simpa only [hwm, zero_pow (by decide : 2 ≠ 0), add_zero] using hn.symm.trans hws
+    simpa only [hwm, zero_pow (by decide : 2 ≠ 0), add_zero] using! hn.symm.trans hws
   have h4 : (4 : K) ≠ 0 := by
     have hh : (4 : K) = 2 * 2 := by ring
     rw [hh]

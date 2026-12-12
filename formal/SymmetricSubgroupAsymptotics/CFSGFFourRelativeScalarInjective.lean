@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourRelativeScalarIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourRelativeScalarIndex
+
+@[expose] public section
 
 /-! The same explicit integral inverse also gives injectivity of the F4
 relative scalar map over every commutative group. This retains actual
 torus coordinates when imposing the exceptional fixed-point equations. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourRelativeScalarInjective

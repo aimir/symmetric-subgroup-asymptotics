@@ -13,6 +13,7 @@ conjugate to the standard monomial `D8` action.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 4096
 set_option maxHeartbeats 800000
 noncomputable section
@@ -210,11 +211,11 @@ theorem degreeThreeFourBlockTwoSignBottomLinearMap_reflects
     apply e.injective
     have hij := congrArg (fun g : LinearThree.GL3 => g i j) hxy
     simpa only [degreeThreeFourBlockTwoSignBottomLinearMap, phi0, e,
-      MonoidHom.comp_apply] using hij
+      MonoidHom.comp_apply] using! hij
   have hrho : Representation.asGroupHom rho x =
       Representation.asGroupHom rho y := by
     apply (Matrix.GeneralLinearGroup.toLin' basis).symm.injective
-    simpa only [phi0, MonoidHom.comp_apply] using hphi0
+    simpa only [phi0, MonoidHom.comp_apply] using! hphi0
   exact congrArg Units.val hrho
 
 /-- Restriction of the bottom matrix action to the literal pair kernel. -/
@@ -503,7 +504,7 @@ theorem degreeThreeFourBlockTwoSignBottom_exists_linear_outside_pairRange
       (k : C.action) * (k₀ : C.action) =
         (k₀ : C.action) * (k : C.action) := by
     have := congrArg (fun z : F.top.ker => (z : C.action)) hcomm
-    simpa using this
+    simpa using! this
   have hconjMap : psi (MulAut.conjNormal u k₀) = psi k₀ := by
     change phi (f (u * (k₀ : C.action) * u⁻¹)) =
       phi (f (k₀ : C.action))
@@ -764,7 +765,7 @@ theorem degreeThreeFourBlockTwoSignBottomTernaryEquiv_action
     map_mul, map_inv,
     LinearMap.GeneralLinearGroup.toLinearEquiv_mul,
     LinearMap.GeneralLinearGroup.toLinearEquiv_inv,
-    LinearEquiv.mul_apply, hc] using hm.symm
+    LinearEquiv.mul_apply, hc] using! hm.symm
 
 /-- The residual kernel above the bottom `D8` matrix image has order at
 most four. -/

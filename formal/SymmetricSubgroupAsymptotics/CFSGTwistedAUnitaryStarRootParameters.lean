@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveStarParameters
-import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoRootLines
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveStarParameters
+public import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoRootLines
+
+@[expose] public section
 
 /-! Exact original root-line membership in the intrinsic Hermitian star
 coordinates. Membership is EQUIVALENT to lying on the literal fixed-
 scalar rank-one coefficient line, not merely implied by a determinant
 or counted by its cardinality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalComplementNormalizer
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalNormalizerIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalComplementNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalNormalizerIntersection
+
+@[expose] public section
 
 /-! Literal signed simple-root subgroups generate the corresponding
 original U or V. All restriction and quotient images are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSignedGeneration

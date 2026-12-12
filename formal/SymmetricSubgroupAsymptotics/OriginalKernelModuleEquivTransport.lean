@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.Non2LiftBound
 kernel. Source, quotient map, and every original normal subgroup remain
 literal; the change is an actual intertwining equivalence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalKernelModuleChart
 variable {G Q : Type} [Group G] [Group Q]

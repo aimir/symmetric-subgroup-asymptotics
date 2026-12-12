@@ -11,7 +11,7 @@ noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryKernelSingleEvenTopOriginalQuotientSocles
 open OriginalKernelModuleChart
 
-theorem quotientSocle {G B : Type} [Group G] [Finite G] [IsSolvable G]
+theorem quotientSocle {G B : Type} [Group G] [Finite G] [Group.IsSolvable G]
     [Group B] [Finite B] (pi : G →* B) (hpi : Function.Surjective pi)
     (A : Rep.{0} (ZMod 2) B) [FiniteDimensional (ZMod 2) A]
     (E : OriginalKernelModuleChart pi A)
@@ -20,7 +20,7 @@ theorem quotientSocle {G B : Type} [Group G] [Finite G] [IsSolvable G]
     (hB : ∀ M : Subgroup B, M.Normal →
       ∃ x : Fin 2 → B, Subgroup.normalClosure (Set.range x)=M)
     (N : Subgroup G) [N.Normal] : SocleNormalGeneratorBound (G ⧸ N) 2 := by
-  letI : IsSolvable (G ⧸ N) := solvable_of_surjective (QuotientGroup.mk'_surjective N)
+  letI : Group.IsSolvable (G ⧸ N) := solvable_of_surjective (QuotientGroup.mk'_surjective N)
   let K := E.sectionRepresentation pi A N
   letI : FiniteDimensional (ZMod 2) K := by
     change FiniteDimensional (ZMod 2) (E.sectionModule pi A N)
@@ -31,7 +31,7 @@ theorem quotientSocle {G B : Type} [Group G] [Finite G] [IsSolvable G]
     obtain ⟨g,rfl⟩ := QuotientGroup.mk'_surjective (pi.ker ⊔ N) x
     exact ⟨pi g,sectionTop_apply pi N hpi g⟩
   have hDcard : Nat.card (G ⧸ (pi.ker ⊔ N))∣3^k*2 :=
-    (Subgroup.card_dvd_of_surjective s hs).trans hcard
+    (Subgroup.card_dvd_of_surjective (f := s) hs).trans hcard
   have hD : SocleNormalGeneratorBound (G ⧸ (pi.ker ⊔ N)) 2 :=
     normal_generating_tuples_of_surjective s hs hB (finiteGroupSocle _) inferInstance
   exact BinaryKernelSingleEvenTopSocleTwo.socle_two (base pi N) (base_surjective pi N)

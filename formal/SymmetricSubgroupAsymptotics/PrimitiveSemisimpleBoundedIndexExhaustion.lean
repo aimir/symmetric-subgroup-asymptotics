@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSemisimpleOuterLogExhaustion
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSemisimpleOuterLogExhaustion
+
+@[expose] public section
 
 /-!
 # Bounded primitive compression from the quotient-index inequality
@@ -12,6 +16,7 @@ second quotient map or reprove its kernel.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -39,7 +44,7 @@ noncomputable def toLocalCompressionOfBoundedIndex
   quotientDegree_small := by
     apply even_le_evenWidth
     · exact ⟨C.factorCount * C.outerOrder, by omega⟩
-    · simpa only [hone, one_mul] using hindex
+    · simpa only [hone, one_mul] using! hindex
 
 end PrimitiveSemisimpleOuterLogProfile
 

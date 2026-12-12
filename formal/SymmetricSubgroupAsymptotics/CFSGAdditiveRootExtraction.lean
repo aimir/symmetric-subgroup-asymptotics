@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGRootSubgroupExtraction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGRootSubgroupExtraction
+
+@[expose] public section
 
 /-! The double-commutator root extraction identity for a genuine
 additive parameter group. Distinct commuting root coordinates may scale

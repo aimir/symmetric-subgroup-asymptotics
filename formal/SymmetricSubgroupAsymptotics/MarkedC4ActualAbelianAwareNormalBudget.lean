@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4RDTDerivedNormalQuarter
 original degrees belong to the abelian block, not to dN. Nonabelian actual
 quotients use the ordinary derived-normal quarter bound on originals. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualAbelianAwareNormalBudget

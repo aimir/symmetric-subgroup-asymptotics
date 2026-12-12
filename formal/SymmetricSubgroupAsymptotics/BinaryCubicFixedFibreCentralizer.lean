@@ -35,7 +35,7 @@ theorem pointwise (t : Local → Local)
   intro v
   have h := congrArg p (finite u hu huc (p.symm v))
   change p (p.symm (t (p (p.symm v))))=p (p.symm v) at h
-  simpa only [p.apply_symm_apply] using h
+  simpa only [p.apply_symm_apply] using! h
 
 theorem actual_fibre_fixed {G X : Type} [Group G] [MulAction G X]
     (F : X → Prop) (a : Local ≃ {x : X // F x}) (s e : G)
@@ -50,7 +50,7 @@ theorem actual_fibre_fixed {G X : Type} [Group G] [MulAction G X]
     apply a.injective
     apply Subtype.ext
     rw [hraw,hraw]
-    simpa only [pow_two,mul_smul,one_smul] using
+    simpa only [pow_two,mul_smul,one_smul] using!
       congrArg (fun g : G => g • (a v).1) he2
   have hc (v : Local) : t (localCycle v) = localCycle (t v) := by
     apply a.injective

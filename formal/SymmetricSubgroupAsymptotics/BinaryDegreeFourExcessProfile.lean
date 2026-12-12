@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualCaseIITargetStructure
 /-! The exact first excess packet is intrinsic to the original four
 points. It uses only the proved half-degree and proper-normal bounds. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryDegreeFourExcessProfile
 open MarkedC4 MarkedC4.RDTExcessStructure
@@ -20,7 +23,7 @@ theorem proposition53_degree_four
     have hN := hG.to_subgroup N
     have hb := (normalGen_normalSubgroup_le_primeCharacterRank 2 N hN).trans
       (permutationTwoGroup_primeCharacterRank_le N (Fin 4) hN)
-    simpa only [Nat.card_fin] using hb
+    simpa only [Nat.card_fin] using! hb
   have hexcess : HasExcess G 4 1 := by
     constructor
     · obtain ⟨N,hN,hbig⟩ := hhigh

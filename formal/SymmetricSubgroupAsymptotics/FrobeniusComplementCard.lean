@@ -6,6 +6,7 @@ import Mathlib.Data.Fintype.Card
 complement by the number of nonidentity kernel elements. No cyclicity,
 field structure, or transitivity of the complement is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.FrobeniusComplementCard
@@ -34,7 +35,7 @@ theorem complement_card_le_pred [Finite N] [Finite H] [Nontrivial N] :
     intro he
     apply hn
     apply (φ h).injective
-    simpa only [map_one] using he⟩
+    simpa only [map_one] using! he⟩
   have hf : Function.Injective f := by
     intro h k he
     exact orbitParameter_injective φ hfree n hn (congrArg Subtype.val he)

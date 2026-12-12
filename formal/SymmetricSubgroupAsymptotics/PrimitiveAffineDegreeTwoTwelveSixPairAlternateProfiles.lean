@@ -7,6 +7,7 @@ finite bound is on the original top and every endpoint uses its actual
 proved comparator source, without identifying different profile sets. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

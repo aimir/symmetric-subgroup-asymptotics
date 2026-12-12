@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.FullProjection
+module
+
+public import SymmetricSubgroupAsymptotics.FullProjection
+
+@[expose] public section
 
 /-!
 # Canonical lifts in a finite product of binary quotients

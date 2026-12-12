@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PGroupInducedHead
-import SymmetricSubgroupAsymptotics.InducedTernaryEnvelope
-import SymmetricSubgroupAsymptotics.TernaryWidthEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.PGroupInducedHead
+public import SymmetricSubgroupAsymptotics.InducedTernaryEnvelope
+public import SymmetricSubgroupAsymptotics.TernaryWidthEnvelope
+
+@[expose] public section
 
 /-! The ternary grid-width bound on the actual Sylow/Mackey pieces of an
 original induced subrepresentation. The fibre in each piece is the original

@@ -1,4 +1,9 @@
-import SymmetricSubgroupAsymptotics.SaddleEstimates
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import SymmetricSubgroupAsymptotics.SaddleEstimates
+
+@[expose] public section
 
 /-!
 # The real saddle kernel

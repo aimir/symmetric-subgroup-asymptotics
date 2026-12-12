@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.TerminalIncidenceCritical
-import SymmetricSubgroupAsymptotics.TerminalFibreCount
-import SymmetricSubgroupAsymptotics.BinaryRankSums
+module
+
+public import SymmetricSubgroupAsymptotics.TerminalIncidenceCritical
+public import SymmetricSubgroupAsymptotics.TerminalFibreCount
+public import SymmetricSubgroupAsymptotics.BinaryRankSums
+
+@[expose] public section
 
 /-! Exact central weights and their complete ordered-incidence sum. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 namespace SymmetricSubgroupAsymptotics

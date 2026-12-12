@@ -1,6 +1,7 @@
 import SymmetricSubgroupAsymptotics.SixPointTernaryQuarterTurnNormalGenerators
 import SymmetricSubgroupAsymptotics.OddKernelCyclicUpperRelativeHead
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.QuarterTurnSixActualUpper
 open SemidirectProduct
@@ -33,7 +34,7 @@ theorem toModel_action (p : P) : literalAction (toModel P hle p)=(p : Equiv.Perm
 theorem toModel_injective : Function.Injective (toModel P hle) := by
   intro p q h
   apply Subtype.ext
-  simpa only [toModel_action] using congrArg literalAction h
+  simpa only [toModel_action] using! congrArg literalAction h
 
 def projection : P →* Upper := (rightHom : Model →* Upper).comp (toModel P hle)
 theorem projection_code (p : P) (g : Model) (he : literalAction g=(p : Equiv.Perm (Fin 6))) :
@@ -74,7 +75,7 @@ theorem kernel_isPGroup : IsPGroup 3 (projection P hle).ker := by
 
 include hle in
 theorem isSolvable (p : P) (g : Model)
-    (he : literalAction g=(p : Equiv.Perm (Fin 6))) (hg : g.right=gen) : IsSolvable P := by
+    (he : literalAction g=(p : Equiv.Perm (Fin 6))) (hg : g.right=gen) : Group.IsSolvable P := by
   let beta := projection P hle
   letI : Group.IsNilpotent beta.ker := (kernel_isPGroup P hle).isNilpotent
   exact solvable_of_ker_le_range beta.ker.subtype beta (by rw [Subgroup.range_subtype])

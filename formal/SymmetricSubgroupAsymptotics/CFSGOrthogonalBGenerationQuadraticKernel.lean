@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationBlockRestriction
-import Mathlib.Data.Matrix.Basis
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationBlockRestriction
+public import Mathlib.Data.Matrix.Basis
+
+@[expose] public section
 
 /-! The transpose quadratic form detects the kernel of hyperplane
 restriction. In characteristic two the bilinear form alone would not
 detect the last column, so this argument keeps its quadratic refinement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -44,19 +49,19 @@ theorem eq_one_of_upperBlock_eq_one (A : QMatrix K n)
     have hh := hQ (Pi.single (Sum.inl (Sum.inl i)) 1)
     have hs : A (Sum.inl (Sum.inl i)) (Sum.inr ()) ^ 2 = 0 := by
       simpa [quadratic, Matrix.mulVec_single_one, Matrix.col_apply,
-        Matrix.transpose_apply, hb, Matrix.one_apply, Pi.single_apply] using hh
+        Matrix.transpose_apply, hb, Matrix.one_apply, Pi.single_apply] using! hh
     exact eq_zero_of_pow_eq_zero hs
   have hn (i : n) : A (Sum.inl (Sum.inr i)) (Sum.inr ()) = 0 := by
     have hh := hQ (Pi.single (Sum.inl (Sum.inr i)) 1)
     have hs : A (Sum.inl (Sum.inr i)) (Sum.inr ()) ^ 2 = 0 := by
       simpa [quadratic, Matrix.mulVec_single_one, Matrix.col_apply,
-        Matrix.transpose_apply, hb, Matrix.one_apply, Pi.single_apply] using hh
+        Matrix.transpose_apply, hb, Matrix.one_apply, Pi.single_apply] using! hh
     exact eq_zero_of_pow_eq_zero hs
   ext x y
   rcases x with (x | ⟨⟩)
   · rcases y with (y | ⟨⟩)
-    · simpa only [Matrix.one_apply, Sum.inl.injEq] using hb x y
+    · simpa only [Matrix.one_apply, Sum.inl.injEq] using! hb x y
     · rcases x with (i | i) <;> simp [hp, hn, Matrix.one_apply]
-  · simpa [Matrix.one_apply, eq_comm] using hrow y
+  · simpa [Matrix.one_apply, eq_comm] using! hrow y
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationQuadraticKernel

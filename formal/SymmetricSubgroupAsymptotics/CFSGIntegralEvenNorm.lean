@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixPairing
-import Mathlib.Algebra.Ring.Parity
-import Mathlib.Algebra.BigOperators.Pi
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixPairing
+public import Mathlib.Algebra.Ring.Parity
+public import Mathlib.Algebra.BigOperators.Pi
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! Even integral norms for an actual symmetric matrix with even diagonal.
 This is a lattice calculation, independent of a root-system recognition theorem. -/
@@ -54,8 +58,11 @@ theorem positive_even_norm_ge_two (A : Matrix n n ℤ) (hs : A.transpose=A)
   have hcx : castVector x≠0 := by
     intro h
     apply hx
-    apply castVector_injective
-    simpa [castVector] using h
+    funext i
+    change x i=0
+    have hi:=congrFun h i
+    change (x i:ℚ)=0 at hi
+    exact_mod_cast hi
   have hpos : (0:ℚ)<(integerPairing A x x:ℚ) := by
     rw [←cast_pairing]
     simpa only [rationalPairing,Matrix.toBilin'_apply',star_trivial] using

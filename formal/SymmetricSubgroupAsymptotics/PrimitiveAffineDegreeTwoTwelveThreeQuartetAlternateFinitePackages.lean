@@ -6,6 +6,7 @@ rows. Row292 remains in the checked pilot module. All packages preserve
 the original actions and use the committed natural-module bounds. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

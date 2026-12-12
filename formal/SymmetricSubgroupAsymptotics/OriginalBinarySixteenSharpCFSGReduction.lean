@@ -12,6 +12,7 @@ TOP of rank greater than three. A separate global failed-half action is
 retained only when the proved eight-point half-degree reduction returns
 one. No transitive-eight rank-three assertion is assumed universally. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.OriginalBinarySixteenSharpCFSGReduction
@@ -28,7 +29,7 @@ theorem genRank_le_six_or_actual_top_sporadic_or_global_counterexample
         (G := block.Top) (X := block.Points)) ∨
       Nonempty (PrimitiveSporadicCounterexample 8) := by
   have hprod : 2*Nat.card block.Points = 16 := by
-    simpa only [hr,Nat.card_fin] using block.degree_product
+    simpa only [hr,Nat.card_fin] using! block.degree_product
   have ht : Nat.card block.Points = 8 := by omega
   letI : Nonempty block.Points := ⟨block.base⟩
   letI : MulAction.IsPretransitive block.Top block.Points := block.top_pretransitive
@@ -69,7 +70,7 @@ theorem genRank_le_six_or_actual_top_sporadic_or_global_counterexample
   rw [he] at hu
   have hu' : UniformSubrepresentationGeneratorBound
       (permutationFunctionRepresentation (ZMod 2) J block.Points) 2 := by
-    simpa only [ht] using hu
+    simpa only [ht] using! hu
   have hk := F.normalGen_le_of_uniform_pair_module hact 2 hu' F.top.ker le_rfl
   let pi : J →* F.top.range := F.top.rangeRestrict
   letI : IsMulCommutative pi.ker := by

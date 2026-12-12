@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneIntersectionPartition
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBDisjointCommonNeighbours
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRankThreeCommonNeighbours
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBAdjacencyActions
-import SymmetricSubgroupAsymptotics.CFSGCommonNeighbourRecognition
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneIntersectionPartition
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBDisjointCommonNeighbours
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRankThreeCommonNeighbours
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBAdjacencyActions
+public import SymmetricSubgroupAsymptotics.CFSGCommonNeighbourRecognition
+
+@[expose] public section
 
 /-! A thin actual-carrier recognition step. The disjoint alternatives
 have already proved small bounds. The only input here is the explicit
@@ -10,6 +14,7 @@ remaining lower count on intersecting nonadjacent planes; this module
 does not assert that lower count, polar point reconstruction, or an Out
 bound. Rank three uses bound 1, all higher ranks use (q+1)^2. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneFamilyAction
@@ -24,9 +29,9 @@ theorem disjoint_common_neighbours_card_le_recognitionBound (h2 : (2 : K) ≠ 0)
     Nat.card (CommonNeighbours s P Q) ≤ intersectionRecognitionBound (K := K) s := by
   by_cases hs : s = 0
   · subst s
-    simpa only [intersectionRecognitionBound, if_pos rfl] using
+    simpa only [intersectionRecognitionBound, if_pos rfl] using!
       rank_three_disjoint_common_neighbours_card_le_one h2 P Q hd
-  · simpa only [intersectionRecognitionBound, if_neg hs] using
+  · simpa only [intersectionRecognitionBound, if_neg hs] using!
       disjoint_common_neighbours_card_le s P Q hd
 
 theorem intersectingNonadjacent_iff_large_commonNeighbours (h2 : (2 : K) ≠ 0)

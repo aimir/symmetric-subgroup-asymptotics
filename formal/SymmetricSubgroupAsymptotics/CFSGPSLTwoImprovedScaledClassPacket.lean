@@ -10,6 +10,7 @@ powers from16 and the two odd powers27/49. Exact original trace-class,
 outer and proper-index bounds are used; the six tiny parameters are not
 asserted to satisfy this stronger scaled packet. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPSLTwoImprovedScaledClassPacket
@@ -30,7 +31,7 @@ theorem scaled_class_cube_le_proper_index (q : CFSG.PrimePower) (hprofile : Fiel
     have hp : q.prime≠2 := by omega
     have hc := CFSGTypeARankOneOddClassCube.twice_class_card_le q hp
     have ho : Nat.card (Outer (CFSG.Models.A 1 q))≤2 := by
-      simpa only [he,Nat.mul_one] using CFSGPSLTwoOuterBound.typeA_rank_one_outer_card q
+      simpa only [he,Nat.mul_one] using! CFSGPSLTwoOuterBound.typeA_rank_one_outer_card q
     have hB : Nat.card (ConjClasses (CFSG.Models.A 1 q))*
         Nat.card (Outer (CFSG.Models.A 1 q))≤q.order+5 := by
       calc
@@ -54,7 +55,7 @@ theorem scaled_class_cube_le_proper_index (q : CFSG.PrimePower) (hprofile : Fiel
     have hs := PSLTwoImprovedScaledClassNumerics.binary_power_tail q.exponent hf
     rw [←horder] at hs
     have hindex : q.order≤K.index := by
-      simpa only [q.card_field] using
+      simpa only [q.card_field] using!
         CFSGPSLTwoEvenPermutationDegree.field_card_le_proper_index (F:=q.Field)
           ((ringChar.eq q.Field q.prime).trans hp) K hK
     exact ((Nat.mul_le_mul_left 25 (Nat.pow_le_pow_left hB 3)).trans hs).trans
@@ -67,11 +68,11 @@ theorem scaled_class_cube_le_proper_index (q : CFSG.PrimePower) (hprofile : Fiel
       have hh := CFSGTypeARankOneOddClassCube.twice_class_card_le q (by omega)
       omega
     have ho : Nat.card (Outer (CFSG.Models.A 1 q))≤6 := by
-      simpa only [hparams.2,Nat.reduceMul] using CFSGPSLTwoOuterBound.typeA_rank_one_outer_card q
+      simpa only [hparams.2,Nat.reduceMul] using! CFSGPSLTwoOuterBound.typeA_rank_one_outer_card q
     have hindex : 27≤K.index := by
       have hh := CFSGPSLTwoThreeModFourPermutationDegree.field_card_le_proper_index
         (F:=q.Field) (by rw [q.card_field,hq]) K hK
-      simpa only [q.card_field,hq] using hh
+      simpa only [q.card_field,hq] using! hh
     exact ((Nat.mul_le_mul_left 25 (Nat.pow_le_pow_left (Nat.mul_le_mul hc ho) 3)).trans
       PSLTwoImprovedScaledClassNumerics.twentySeven).trans
       (Nat.pow_le_pow_right (by decide) hindex)
@@ -83,10 +84,10 @@ theorem scaled_class_cube_le_proper_index (q : CFSG.PrimePower) (hprofile : Fiel
       have hh := CFSGTypeARankOneOddClassCube.twice_class_card_le q (by omega)
       omega
     have ho : Nat.card (Outer (CFSG.Models.A 1 q))≤4 := by
-      simpa only [hparams.2,Nat.reduceMul] using CFSGPSLTwoOuterBound.typeA_rank_one_outer_card q
+      simpa only [hparams.2,Nat.reduceMul] using! CFSGPSLTwoOuterBound.typeA_rank_one_outer_card q
     have hindex : 25≤K.index := by
       have hh : q.order≤2*K.index := by
-        simpa only [q.card_field] using
+        simpa only [q.card_field] using!
           CFSGPSLTwoGeometry.field_card_le_twice_proper_index (F:=q.Field) K hK
       omega
     exact ((Nat.mul_le_mul_left 25 (Nat.pow_le_pow_left (Nat.mul_le_mul hc ho) 3)).trans

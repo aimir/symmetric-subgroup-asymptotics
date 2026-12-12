@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalDeterminant
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationAdjacentSL
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalDeterminant
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationAdjacentSL
+
+@[expose] public section
 
 /-! The literal natural adjacent-root group is the actual special linear
 matrix group, over every field. This is proved by elementary generation,

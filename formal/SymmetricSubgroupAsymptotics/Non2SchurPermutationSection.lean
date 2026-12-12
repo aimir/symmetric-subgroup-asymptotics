@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2SchurMixedSocleDimension
-import SymmetricSubgroupAsymptotics.PermutationOrbitHeadSection
+module
+
+public import SymmetricSubgroupAsymptotics.Non2SchurMixedSocleDimension
+public import SymmetricSubgroupAsymptotics.PermutationOrbitHeadSection
+
+@[expose] public section
 
 /-!
 # Pulling the mixed Schur carrier through a permutation section
@@ -63,7 +67,8 @@ theorem permutationSection_schurMixedSocle_finrank_weighted_le
       have hfix := schurSimpleActionKernel_fixes_mixedSocle
         sigma S g ⟨q v, hv⟩
       have hfix' : sigma (g : B) (q v) = q v := by
-        simpa only [Representation.single_smul, one_smul] using hfix
+        simp only [Representation.single_smul, one_smul] at hfix
+        exact hfix
       rw [hfix']
       exact hv }
   let e : P ≃ₗ[ZMod 2] M'.toSubmodule :=
@@ -97,7 +102,8 @@ theorem permutationSection_schurMixedSocle_finrank_weighted_le
     rw [he, Representation.IntertwiningMap.isIntertwining]
     have hfix := schurSimpleActionKernel_fixes_mixedSocle sigma S g
       ⟨q (e.symm m : M.toSubmodule), (e.symm m).property⟩
-    simpa only [Representation.single_smul, one_smul] using hfix
+    simp only [Representation.single_smul, one_smul] at hfix
+    exact hfix
   exact permutation_trivial_quotient_weighted_finrank_le
     a b cap hcap hweight M' qM hqM htrivial
 

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualCorrespondence
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2Rulings
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualCorrespondence
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2Rulings
+
+@[expose] public section
 
 /-! Actual original maximal Q-singular D4 extensions of the fixed
 root plane are EXACTLY the two residual PG1 families. The displayed
@@ -7,6 +11,7 @@ equivalence retains original coordinates, inclusion and quadratic zero.
 Matching these families with the genuine global parity components and
 recognizing the intrinsic local graph are subsequent obligations. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

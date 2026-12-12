@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryNormalRegistry
-import SymmetricSubgroupAsymptotics.BinaryGeneratorWords
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryNormalRegistry
+public import SymmetricSubgroupAsymptotics.BinaryGeneratorWords
+
+@[expose] public section
 
 /-! Generator checks for literal normal-state certificates. -/
 
@@ -40,7 +44,7 @@ theorem binaryNormal_of_generator_conjugates
   intro x
   constructor
   · intro hx
-    simpa only [Subgroup.mem_comap, MulEquiv.toMonoidHom_eq_coe, MulAut.conj_apply] using hconj i hx
+    exact hconj i hx
   · intro hx
     have hh := hinv i hx
     simpa [Subgroup.mem_comap, MulAut.conj_apply, mul_assoc] using hh

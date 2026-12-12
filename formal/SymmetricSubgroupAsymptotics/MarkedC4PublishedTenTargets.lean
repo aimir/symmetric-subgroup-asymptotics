@@ -6,6 +6,9 @@ ordinary subgroup count is supplied internally from the retained soluble
 generation input, using unconditional soluble primitive and large-orbit bounds.
 No CFSG family hypothesis is hidden in this reduction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
 open MarkedC4

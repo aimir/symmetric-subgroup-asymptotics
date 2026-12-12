@@ -1,11 +1,16 @@
-import Mathlib.GroupTheory.GroupAction.ConjAct
-import Mathlib.Algebra.Group.Subgroup.Map
-import Mathlib.Algebra.Group.Commute.Hom
+module
+
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+public import Mathlib.Algebra.Group.Subgroup.Map
+public import Mathlib.Algebra.Group.Commute.Hom
+
+@[expose] public section
 
 /-! Cross-sign commutation matches the two permutations of intrinsic
 subgroup families. The parameter groups may vary with the label, as in
 folded singleton and paired root groups over different fields. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGSignedSubgroupPermutationAgreement
 variable {G I : Type*} [Group G]
@@ -31,6 +36,6 @@ theorem permutations_agree (R S : I→Subgroup G)
   obtain ⟨y,hy,hfy⟩ := hb'
   apply hab
   have h := (hcross i j hij x hx y hy).map f.toMonoidHom
-  simpa only [hfx,hfy] using h
+  simpa only [hfx,hfy] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGSignedSubgroupPermutationAgreement

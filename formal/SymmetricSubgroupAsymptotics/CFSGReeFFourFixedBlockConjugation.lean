@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveBlockConjugation
-import SymmetricSubgroupAsymptotics.CFSGReeFFourSimpleInversionBlocks
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveBlockConjugation
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourSimpleInversionBlocks
+
+@[expose] public section
 
 /-! Finite integral signs imply conjugate positivity of the whole actual
 fixed inversion block. Actual ordinary-source parameter coverage is
 used on each block before applying the faithful ambient homomorphism. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalClosure
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalClosure
+
+@[expose] public section
 
 /-! The point action extends to the full isotropic-subspace order once
 maximal isotropic spaces separate its literal vectors. This construction
 retains exact point incidence and is reversible. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
@@ -50,7 +55,7 @@ def isotropicSpaceEquiv (f : Equiv.Perm (SingularPoint sigma H))
   left_inv := isotropicSpaceImage_symm sigma H hsep f hf
   right_inv := by
     intro S
-    simpa only [Equiv.symm_symm] using isotropicSpaceImage_symm sigma H hsep f.symm
+    simpa only [Equiv.symm_symm] using! isotropicSpaceImage_symm sigma H hsep f.symm
       (preservesOrthogonality_symm sigma H f hf) S
 
 theorem isotropicSpaceEquiv_incidence (f : Equiv.Perm (SingularPoint sigma H))

@@ -1,9 +1,13 @@
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.Algebra.Field.Defs
-import Mathlib.Algebra.BigOperators.Fin
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Algebra.Group.Subgroup.Basic
+public import Mathlib.Algebra.Field.Defs
+public import Mathlib.Algebra.BigOperators.Fin
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! A literal first-two-row restriction hom, retaining actual matrix
 units and their inverses. No determinant or classical-group recognition

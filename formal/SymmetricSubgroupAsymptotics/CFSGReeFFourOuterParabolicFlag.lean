@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleParabolicFlag
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLatticeWord
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleParabolicFlag
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLatticeWord
+
+@[expose] public section
 
 /-! The second proper relative parabolic candidate in the SAME original
 fixed group. Its integer flag counts the three middle E6 coordinates;
 the outer word preserves that flag and the middle word violates it. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix
@@ -29,7 +34,7 @@ local notation "hp" => E6_positive_definite
 local notation "ho" => CartanMatrix.E₆_off_diag_nonpos
 local instance : DecidableEq (Roots A) := Classical.decEq _
 
-private abbrev coordinate (i : Fin 6) : (Fin 6→ℤ)→ₗ[ℤ]ℤ := LinearMap.proj i
+abbrev coordinate (i : Fin 6) : (Fin 6→ℤ)→ₗ[ℤ]ℤ := LinearMap.proj i
 
 def insideHeight : (Fin 6→ℤ)→ₗ[ℤ]ℤ :=
   (coordinate 2+coordinate 3)+coordinate 4
@@ -62,7 +67,7 @@ theorem outer_word_mem_flag (K : Type) [_root_.Field K] :
   have hpres := zero_degree_word_preserving A hs hp E6Base E6Index insideHeight K [0,5,1] hz
   have ht := ((triangular_inf_reverse_eq_preserving
     (weight A hs hp E6Base insideHeight)).ge hpres).2
-  simpa only [word_eq_canonicalWord] using ht
+  simpa only [word_eq_canonicalWord] using! ht
 
 private theorem middle_action_test :
     linearAction [2,4,3,2,4,3] (E6Index 3 : Roots A).val=

@@ -1,11 +1,16 @@
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
-import Mathlib.LinearAlgebra.Dimension.RankNullity
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.LinearAlgebra.Dimension.RankNullity
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Disjoint singular two-planes in a nondegenerate space of dimension
 at most seven cannot be mutually orthogonal. Their cross-orthogonal
 axes therefore have dimension at most one. No polar census is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPolarRankThreeAxisBound
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]

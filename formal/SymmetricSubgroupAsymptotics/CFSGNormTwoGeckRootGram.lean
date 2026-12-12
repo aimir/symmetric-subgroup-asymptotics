@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckHeightData
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckStepMatrices
-import SymmetricSubgroupAsymptotics.CFSGWeightedPermutationGram
-import Mathlib.Tactic.Abel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckHeightData
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckStepMatrices
+public import SymmetricSubgroupAsymptotics.CFSGWeightedPermutationGram
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! The opposite-root block of the actual Geck Gram form. Its skew
 identity is proved from the literal root-step and height signs. -/
@@ -52,7 +56,7 @@ theorem root_step_skew (a : Roots A)
       (rootPairing A hs hp).root a+(rootPairing A hs hp).root k := by
     rw [root_negativeIndex,root_negativeIndex]
     exact ⟨flip_sum _ _ _,flip_sum _ _ _⟩
-  unfold rootBlock
+  simp only [rootBlock,Matrix.of_apply]
   by_cases h : (rootPairing A hs hp).root (negativeIndex A hs hp k)=
       (rootPairing A hs hp).root a+(rootPairing A hs hp).root j
   · rw [if_pos h,if_pos (he.mp h),one_mul,mul_one]

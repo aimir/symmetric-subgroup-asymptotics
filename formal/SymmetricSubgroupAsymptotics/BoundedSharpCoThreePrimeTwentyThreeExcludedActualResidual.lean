@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.BoundedSharpSuzPrimeThirteenExcludedActualRe
 /-! Refine the SAME original primitive/block witnesses after Suz, retaining
 every prior guard and removing actual Co3 using its selected prime23 period. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BoundedSharpCoThreePrimeTwentyThreeExcludedActualResidual
@@ -40,7 +41,7 @@ theorem refine_primitive (hhi : n ≤ 21)
   intro hs
   subst s
   exact PrimitiveSocleCoThreePrimeTwentyThreeExclusion.not_co_three_of_degree_le_twentyOne
-    D (by simpa only [Nat.card_fin] using hhi) e
+    D (by simpa only [Nat.card_fin] using! hhi) e
 
 theorem refine_original_nonaffine
     (h : BoundedSharpSuzPrimeThirteenExcludedActualResidual.OriginalNonaffineSporadicResidual J) :

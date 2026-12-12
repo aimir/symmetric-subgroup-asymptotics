@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalRootFamily
-import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveSections
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalRootFamily
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveSections
+
+@[expose] public section
 
 /-! Parameter one in a positive diagram-fixed E6 root line is a genuine
 nonidentity folded F4 matrix. Its positive projective injectivity proves
 nontriviality of the corresponding ORIGINAL F4 root-line image. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

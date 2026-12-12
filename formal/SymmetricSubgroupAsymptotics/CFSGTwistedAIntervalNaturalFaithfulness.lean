@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAIntervalFieldBasis
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalImageKernel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAIntervalFieldBasis
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalImageKernel
+
+@[expose] public section
 
 /-! The ORIGINAL adjoint A group and its natural elementary projective
 image coincide in every characteristic. This correspondence is proved

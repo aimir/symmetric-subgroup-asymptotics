@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalProjection
-import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedPositive
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeRootGenerated
-import Mathlib.Tactic.Linarith
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalProjection
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedPositive
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeRootGenerated
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! The literal identity-field diagram-fixed E6 upper subgroup is in
 bijection with the named folded F4 positive Sylow. Its projection to the

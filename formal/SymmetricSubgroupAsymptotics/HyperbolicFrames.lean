@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.QuadraticRealization
+module
+
+public import SymmetricSubgroupAsymptotics.QuadraticRealization
+
+@[expose] public section
 
 /-!
 # Exact binary hyperbolic orthogonal orders
@@ -60,7 +64,7 @@ private theorem isometry_preserves_polar {V : Type*} [AddCommGroup V] [Module (Z
   simp only [QuadraticMap.polarBilin_apply_apply, QuadraticMap.polar,
     ← map_add, e.map_app]
 
-private def selfIsometryOfPreserves {V : Type*} [AddCommGroup V] [Module (ZMod 2) V]
+def HyperbolicFrames.selfIsometryOfPreserves {V : Type*} [AddCommGroup V] [Module (ZMod 2) V]
     [Finite V] (q : QuadraticForm (ZMod 2) V) (hq : q.polarBilin.SeparatingLeft)
     (f : V →ₗ[ZMod 2] V) (hpres : q.comp f = q) : q.IsometryEquiv q := by
   have hp : q.polarBilin = LinearMap.compl₁₂ q.polarBilin f f :=
@@ -109,12 +113,14 @@ def hyperbolicFrameFourSet : Finset ((BinaryFourSpace × BinaryFourSpace) ×
     hyperbolicPolarFour t.1.1 t.2.1 = 0 ∧ hyperbolicPolarFour t.1.1 t.2.2 = 0 ∧
     hyperbolicPolarFour t.1.2 t.2.1 = 0 ∧ hyperbolicPolarFour t.1.2 t.2.2 = 0)
 
+set_option backward.isDefEq.respectTransparency false in
 private theorem mem_hyperbolicFrameTwoSet (a b : BinaryPlane) :
     (a,b) ∈ hyperbolicFrameTwoSet ↔
       hyperbolicQuadraticTwo a = 0 ∧ hyperbolicQuadraticTwo b = 0 ∧
         hyperbolicPolarTwo a b = 1 := by
   simp [hyperbolicFrameTwoSet, and_assoc]
 
+set_option backward.isDefEq.respectTransparency false in
 private theorem mem_hyperbolicPairFourSet (a b : BinaryFourSpace) :
     (a,b) ∈ hyperbolicPairFourSet ↔
       hyperbolicQuadraticFour a = 0 ∧ hyperbolicQuadraticFour b = 0 ∧
@@ -130,25 +136,25 @@ private theorem mem_hyperbolicFrameFourSet (a b c d : BinaryFourSpace) :
       hyperbolicPolarFour b c = 0 ∧ hyperbolicPolarFour b d = 0 := by
   simp [hyperbolicFrameFourSet, mem_hyperbolicPairFourSet, and_assoc]
 
-private def frameTwoLinearMap (a b : BinaryPlane) : BinaryPlane →ₗ[ZMod 2] BinaryPlane :=
+def HyperbolicFrames.frameTwoLinearMap (a b : BinaryPlane) : BinaryPlane →ₗ[ZMod 2] BinaryPlane :=
   (LinearMap.proj 0).smulRight a + (LinearMap.proj 1).smulRight b
 
-private def frameFourLinearMap (a b c d : BinaryFourSpace) :
+def HyperbolicFrames.frameFourLinearMap (a b c d : BinaryFourSpace) :
     BinaryFourSpace →ₗ[ZMod 2] BinaryFourSpace :=
   ((LinearMap.proj 0).smulRight a + (LinearMap.proj 1).smulRight b) +
     ((LinearMap.proj 2).smulRight c + (LinearMap.proj 3).smulRight d)
 
-private theorem frameTwo_preserves (a b : BinaryPlane) (h : (a,b) ∈ hyperbolicFrameTwoSet) :
-    hyperbolicQuadraticTwo.comp (frameTwoLinearMap a b) = hyperbolicQuadraticTwo := by
+theorem HyperbolicFrames.frameTwo_preserves (a b : BinaryPlane) (h : (a,b) ∈ hyperbolicFrameTwoSet) :
+    hyperbolicQuadraticTwo.comp (HyperbolicFrames.frameTwoLinearMap a b) = hyperbolicQuadraticTwo := by
   rcases (mem_hyperbolicFrameTwoSet a b).mp h with ⟨ha,hb,hab⟩
   ext x
   change hyperbolicQuadraticTwo (x 0 • a + x 1 • b) = hyperbolicQuadraticTwo x
   rw [quadratic_pair_expansion, hyperbolicQuadraticTwo_polar, ha, hb, hab]
   simp
 
-private theorem frameFour_preserves (a b c d : BinaryFourSpace)
+theorem HyperbolicFrames.frameFour_preserves (a b c d : BinaryFourSpace)
     (h : ((a,b),(c,d)) ∈ hyperbolicFrameFourSet) :
-    hyperbolicQuadraticFour.comp (frameFourLinearMap a b c d) = hyperbolicQuadraticFour := by
+    hyperbolicQuadraticFour.comp (HyperbolicFrames.frameFourLinearMap a b c d) = hyperbolicQuadraticFour := by
   rcases (mem_hyperbolicFrameFourSet a b c d).mp h with
     ⟨ha,hb,hab,hc,hd,hcd,hac,had,hbc,hbd⟩
   ext x
@@ -174,7 +180,7 @@ private theorem binaryFour_expand (x : BinaryFourSpace) :
   ext i
   fin_cases i <;> simp
 
-private theorem isometry_frameTwo_mem
+theorem HyperbolicFrames.isometry_frameTwo_mem
     (e : hyperbolicQuadraticTwo.IsometryEquiv hyperbolicQuadraticTwo) :
     (e (Pi.single 0 1), e (Pi.single 1 1)) ∈ hyperbolicFrameTwoSet := by
   rw [mem_hyperbolicFrameTwoSet]
@@ -182,7 +188,7 @@ private theorem isometry_frameTwo_mem
     isometry_preserves_polar]
   decide
 
-private theorem isometry_frameFour_mem
+theorem HyperbolicFrames.isometry_frameFour_mem
     (e : hyperbolicQuadraticFour.IsometryEquiv hyperbolicQuadraticFour) :
     ((e (Pi.single 0 1), e (Pi.single 1 1)),
       (e (Pi.single 2 1), e (Pi.single 3 1))) ∈ hyperbolicFrameFourSet := by
@@ -195,9 +201,9 @@ private theorem isometry_frameFour_mem
 def orthogonalTwoFrameEquiv :
     hyperbolicQuadraticTwo.IsometryEquiv hyperbolicQuadraticTwo ≃
       {p // p ∈ hyperbolicFrameTwoSet} where
-  toFun e := ⟨(e (Pi.single 0 1), e (Pi.single 1 1)), isometry_frameTwo_mem e⟩
-  invFun p := selfIsometryOfPreserves hyperbolicQuadraticTwo hyperbolicQuadraticTwo_nonsingular
-    (frameTwoLinearMap p.1.1 p.1.2) (frameTwo_preserves _ _ p.2)
+  toFun e := ⟨(e (Pi.single 0 1), e (Pi.single 1 1)), HyperbolicFrames.isometry_frameTwo_mem e⟩
+  invFun p := HyperbolicFrames.selfIsometryOfPreserves hyperbolicQuadraticTwo hyperbolicQuadraticTwo_nonsingular
+    (HyperbolicFrames.frameTwoLinearMap p.1.1 p.1.2) (HyperbolicFrames.frameTwo_preserves _ _ p.2)
   left_inv e := by
     apply DFunLike.ext
     intro x
@@ -206,8 +212,8 @@ def orthogonalTwoFrameEquiv :
   right_inv p := by
     rcases p with ⟨⟨a,b⟩,h⟩
     apply Subtype.ext
-    change (frameTwoLinearMap a b (Pi.single 0 1), frameTwoLinearMap a b (Pi.single 1 1)) = (a,b)
-    simp [frameTwoLinearMap, LinearMap.smulRight_apply]
+    change (HyperbolicFrames.frameTwoLinearMap a b (Pi.single 0 1), HyperbolicFrames.frameTwoLinearMap a b (Pi.single 1 1)) = (a,b)
+    simp [HyperbolicFrames.frameTwoLinearMap, LinearMap.smulRight_apply]
 
 /-- Orthogonal maps of the four-space are exactly two orthogonal hyperbolic
 pairs. Nonsingularity proves that the resulting linear map is invertible. -/
@@ -215,10 +221,10 @@ def orthogonalFourFrameEquiv :
     hyperbolicQuadraticFour.IsometryEquiv hyperbolicQuadraticFour ≃
       {p // p ∈ hyperbolicFrameFourSet} where
   toFun e := ⟨((e (Pi.single 0 1), e (Pi.single 1 1)),
-    (e (Pi.single 2 1), e (Pi.single 3 1))), isometry_frameFour_mem e⟩
-  invFun p := selfIsometryOfPreserves hyperbolicQuadraticFour hyperbolicQuadraticFour_nonsingular
-    (frameFourLinearMap p.1.1.1 p.1.1.2 p.1.2.1 p.1.2.2)
-      (frameFour_preserves _ _ _ _ p.2)
+    (e (Pi.single 2 1), e (Pi.single 3 1))), HyperbolicFrames.isometry_frameFour_mem e⟩
+  invFun p := HyperbolicFrames.selfIsometryOfPreserves hyperbolicQuadraticFour hyperbolicQuadraticFour_nonsingular
+    (HyperbolicFrames.frameFourLinearMap p.1.1.1 p.1.1.2 p.1.2.1 p.1.2.2)
+      (HyperbolicFrames.frameFour_preserves _ _ _ _ p.2)
   left_inv e := by
     apply DFunLike.ext
     intro x
@@ -228,10 +234,10 @@ def orthogonalFourFrameEquiv :
   right_inv p := by
     rcases p with ⟨⟨⟨a,b⟩,⟨c,d⟩⟩,h⟩
     apply Subtype.ext
-    change ((frameFourLinearMap a b c d (Pi.single 0 1), frameFourLinearMap a b c d (Pi.single 1 1)),
-      (frameFourLinearMap a b c d (Pi.single 2 1), frameFourLinearMap a b c d (Pi.single 3 1))) =
+    change ((HyperbolicFrames.frameFourLinearMap a b c d (Pi.single 0 1), HyperbolicFrames.frameFourLinearMap a b c d (Pi.single 1 1)),
+      (HyperbolicFrames.frameFourLinearMap a b c d (Pi.single 2 1), HyperbolicFrames.frameFourLinearMap a b c d (Pi.single 3 1))) =
         ((a,b),(c,d))
-    simp [frameFourLinearMap, LinearMap.smulRight_apply]
+    simp [HyperbolicFrames.frameFourLinearMap, LinearMap.smulRight_apply]
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 0 in

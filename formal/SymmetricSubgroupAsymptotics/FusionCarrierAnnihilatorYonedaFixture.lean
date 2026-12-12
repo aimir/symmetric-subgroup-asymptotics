@@ -17,6 +17,7 @@ incidence applies to this carrier with the tower capacity.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

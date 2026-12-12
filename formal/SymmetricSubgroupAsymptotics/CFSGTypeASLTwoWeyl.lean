@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeARootTorus
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeARootTorus
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! The actual two-coordinate Weyl word and its symbolic actions. No
 finite group is enumerated, and the scalar field stays arbitrary. -/
@@ -22,6 +26,10 @@ theorem weyl_upper (a : F) :
     weyl*upper a*weyl⁻¹=lower (-a) := by
   have hm : weyl*upper a=lower (-a)*weyl := by
     apply Subtype.ext
+    change (Matrix.transvection (0 : Fin 2) 1 (1 : F) *
+        Matrix.transvection (1 : Fin 2) 0 (-1) * Matrix.transvection (0 : Fin 2) 1 1) * Matrix.transvection (0 : Fin 2) 1 a =
+      Matrix.transvection (1 : Fin 2) 0 (-a) * (Matrix.transvection (0 : Fin 2) 1 (1 : F) *
+        Matrix.transvection (1 : Fin 2) 0 (-1) * Matrix.transvection (0 : Fin 2) 1 1)
     ext r s
     fin_cases r <;> fin_cases s <;>
       simp [weyl,upper,lower,elementary,Matrix.mul_apply,Fin.sum_univ_two,
@@ -38,6 +46,12 @@ theorem weyl_torus (g : Fˣ) :
     change weyl.val*(torus (by decide : (0 : Fin 2)≠1) g).val=
       (torus (by decide : (0 : Fin 2)≠1) g⁻¹).val*weyl.val
     rw [torus_coe,torus_coe]
+    change (Matrix.transvection (0 : Fin 2) 1 (1 : F) *
+        Matrix.transvection (1 : Fin 2) 0 (-1) * Matrix.transvection (0 : Fin 2) 1 1) *
+      Matrix.diagonal (fun k : Fin 2 => if k=0 then (g:F) else if k=1 then (g:F)⁻¹ else 1) =
+      Matrix.diagonal (fun k : Fin 2 => if k=0 then ((g⁻¹ : Fˣ):F)
+        else if k=1 then ((g⁻¹ : Fˣ):F)⁻¹ else 1) * (Matrix.transvection (0 : Fin 2) 1 (1 : F) *
+        Matrix.transvection (1 : Fin 2) 0 (-1) * Matrix.transvection (0 : Fin 2) 1 1)
     ext r s
     fin_cases r <;> fin_cases s <;>
       simp [weyl,upper,lower,elementary,Matrix.diagonal_mul,Matrix.mul_diagonal,

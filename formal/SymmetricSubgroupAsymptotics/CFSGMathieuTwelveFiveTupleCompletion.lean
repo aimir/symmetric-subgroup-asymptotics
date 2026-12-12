@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGMathieuTwelveSharpFiveRigidity
 the SAME original M12 transversal words. No finite group search, abstract
 model recognition, or Witt-preservation converse is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwelveFiveTupleCompletion
 open CFSG.Certificates.Mathieu12 CFSGMathieuTwelveFiveTransversalCover

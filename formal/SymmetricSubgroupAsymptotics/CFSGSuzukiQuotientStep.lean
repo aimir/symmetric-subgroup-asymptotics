@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGSemisimpleSolubleGeneration
 witness: solubility, intravariance, self-normalization and generation by
 the same two lifted conjugates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
@@ -55,18 +58,18 @@ theorem self_normalizing_quotient_preimage {G : Type*} [Group G]
   rw [← Subgroup.comap_normalizer_eq_of_surjective H (QuotientGroup.mk'_surjective N), hH]
 
 theorem suzuki_quotient_step {G : Type*} [Group G]
-    (N : Subgroup G) [N.Normal] [N.Characteristic] [IsSolvable N]
-    (H : Subgroup (G ⧸ N)) (z : G ⧸ N) (hsol : IsSolvable H)
+    (N : Subgroup G) [N.Normal] [N.Characteristic] [Group.IsSolvable N]
+    (H : Subgroup (G ⧸ N)) (z : G ⧸ N) (hsol : Group.IsSolvable H)
     (hinv : Intravariant H) (hself : Subgroup.normalizer (H : Set (G ⧸ N)) = H)
     (hgen : Subgroup.closure ((H : Set (G ⧸ N)) ∪
       H.map (MulAut.conj z).toMonoidHom) = ⊤) :
-    ∃ (S : Subgroup G) (g : G), IsSolvable S ∧ Intravariant S ∧
+    ∃ (S : Subgroup G) (g : G), Group.IsSolvable S ∧ Intravariant S ∧
       Subgroup.normalizer (S : Set G) = S ∧ N ≤ S ∧
         Subgroup.closure ((S : Set G) ∪ S.map (MulAut.conj g).toMonoidHom) = ⊤ := by
   let q := QuotientGroup.mk' N
-  letI suzukiQuotient_subgroup : IsSolvable H := hsol
-  letI suzukiQuotient_kernel : IsSolvable q.ker := by
-    change IsSolvable (QuotientGroup.mk' N).ker
+  letI suzukiQuotient_subgroup : Group.IsSolvable H := hsol
+  letI suzukiQuotient_kernel : Group.IsSolvable q.ker := by
+    change Group.IsSolvable (QuotientGroup.mk' N).ker
     rw [QuotientGroup.ker_mk']
     infer_instance
   obtain ⟨g, hg⟩ := QuotientGroup.mk'_surjective N z

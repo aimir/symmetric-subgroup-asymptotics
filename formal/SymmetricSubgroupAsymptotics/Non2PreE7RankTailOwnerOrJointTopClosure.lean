@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7RankTailNumericalClosure
-import SymmetricSubgroupAsymptotics.Non2PreE7Sns2OwnerOrJointTopClosure
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7RankTailNumericalClosure
+public import SymmetricSubgroupAsymptotics.Non2PreE7Sns2OwnerOrJointTopClosure
+
+@[expose] public section
 
 /-!
 # T1 from the rank-tail owner or joint-capacity dichotomy
@@ -10,6 +14,7 @@ annihilator-aware joint top/Yoneda incidence row.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -70,7 +75,7 @@ theorem preE7NumericalRankTail_terminal_implies_sns2_terminal
         preE7NoPairNoC3EarlierNumericalSns2FamilyAction) K).mpr
       hunownedSns2
   refine ⟨⟨⟨hordinary, ?_⟩, hnoC3⟩, ?_⟩
-  · simpa only [K] using hfirstSns2
+  · simpa only [K] using! hfirstSns2
   · exact (preE7NoPairNoC3SelectedActionEligible_last _ U).2
       ((preE7NoPairNoC3SelectedActionEligible_last _ U).1 hselected)
 
@@ -114,7 +119,7 @@ theorem preE7NumericalRankTail_terminalAccepted_isEmpty_of_actionOwner
       preE7NoPairNoC3EarlierNumericalRankTailFamilyAction (w + b) k G := by
     have h := preE7EarlierFamilyPredicate_of_fullDisplayedAction
       preE7NoPairNoC3EarlierNumericalRankTailFamilyAction U hk H hfull
-    simpa only [Equiv.symm_apply_apply, G] using h
+    simpa only [Equiv.symm_apply_apply, G] using! h
   have hfirst : FirstOwned
       (ownerOrResidualEligible
         (preE7NoPairNoC3EarlierFamilyPredicate
@@ -246,7 +251,7 @@ noncomputable def
                         w b U H
                         (preE7NumericalRankTail_terminal_implies_sns2_terminal
                           w b U H hH)) N J).trans (by
-                        simpa only [mul_assoc] using D.axis_envelope b N J)) J
+                        simpa only [mul_assoc] using! D.axis_envelope b N J)) J
             _ = _ := by unfold Dmain; ring
         have h := fusionPhysical_growingQuotient_additiveTail_kernel_bound
           (preE7NonPairAction w U) P
@@ -257,7 +262,7 @@ noncomputable def
           (fusionAxisEnvelopeTotal_nonneg _ _ (D.coefficient_nonneg b))
           le_rfl hsource
         simpa [P, Dmain, D.alpha_eq, fusionWidthColdKernel,
-          ordinarySubgroupRatio] using h }
+          ordinarySubgroupRatio] using! h }
 
 /-- Select the zero row for an owner and the joint-incidence row otherwise. -/
 noncomputable def PreE7NumericalRankTailOwnerOrJointTopData.residualChoice

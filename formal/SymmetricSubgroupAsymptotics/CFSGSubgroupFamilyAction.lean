@@ -1,11 +1,16 @@
-import Mathlib.Algebra.Group.Subgroup.Map
-import Mathlib.GroupTheory.Perm.Basic
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Map
+public import Mathlib.GroupTheory.Perm.Basic
+
+@[expose] public section
 
 /-! An injectively labelled subgroup family stable under a specified
 actual automorphism action carries its permutation representation. The
 acting group may be a subgroup of the full automorphism group; no full
 family-invariance premise is built into the group definition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyAction
 variable {G A X : Type*} [Group G] [Group A]

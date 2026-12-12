@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.IrreducibleCharacterLabels
 /-! Exact transport of a Y1 certificate through an actual quotient-group
 equivalence. Counts, slots, scalar layers and central weight are unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace ScalarFourHeadedQuotient
@@ -119,9 +120,9 @@ def comapEquiv (C : PreE7Y1QuotientCertificate H) (e : G ≃* H) :
     PreE7Y1QuotientCertificate G :=
   match C with
   | .character c hc => .character (c.comapEquiv e)
-      (by simpa only [CharacterQuotientCertificate.comapEquiv_slope] using hc)
+      (by simpa only [CharacterQuotientCertificate.comapEquiv_slope] using! hc)
   | .headed h hh => .headed (h.comapEquiv e)
-      (by simpa only [ScalarFourHeadedQuotient.comapEquiv_weight] using hh)
+      (by simpa only [ScalarFourHeadedQuotient.comapEquiv_weight] using! hh)
 end Non2UnipotentPrefixFiniteMenu.PreE7Y1QuotientCertificate
 end SymmetricSubgroupAsymptotics
 end

@@ -9,6 +9,7 @@ unchanged. Only the three original generators on twelve points are
 checked here. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

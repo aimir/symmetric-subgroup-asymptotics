@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualUniformEpiReserve
 peel polynomials have a single O_C(b log(b+r+2)) exponent. The global Hall
 polynomial is deliberately absent and is paid once by SingleMarkError. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.MarkedC4.HistoryMenuError
 open RDTNormalFInterface ActualNormalFMarkedPeel

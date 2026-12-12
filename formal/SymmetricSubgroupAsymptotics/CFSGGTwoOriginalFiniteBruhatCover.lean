@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalWordBruhatCover
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalOpposition
-import SymmetricSubgroupAsymptotics.CFSGRankTwoSixBraidWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalWordBruhatCover
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalOpposition
+public import SymmetricSubgroupAsymptotics.CFSGRankTwoSixBraidWords
+
+@[expose] public section
 
 /-! Actual twelve-cell coverage of the whole original G2 Model. The
 six-letter braid is proved from the faithful natural signed-monomial
 longest word, then the explicit finite word table is installed. There is
 no ordinary G2 simplicity, supplied group order, or BN-pair premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoOriginalFiniteBruhatCover

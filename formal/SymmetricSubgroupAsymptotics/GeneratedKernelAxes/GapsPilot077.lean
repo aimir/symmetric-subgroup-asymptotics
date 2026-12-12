@@ -1,6 +1,11 @@
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.CutsPilot077
+module
+
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.CutsPilot077
+
+@[expose] public section
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 noncomputable section
@@ -54,5 +59,5 @@ theorem complete_joint_states (W : Subrepresentation action)
         exceptionalAxis i ∧ N=⊥) := by
   obtain ⟨i,hi⟩ := BinaryKernelAxes077.complete W hW
   obtain ⟨j,hj⟩ := BinaryTopRegistry046.complete N
-  exact ⟨i,j,hi,hj,by simpa only [hj] using gap_or_trivial_top i j⟩
+  exact ⟨i,j,hi,hj,by simpa only [hj] using! gap_or_trivial_top i j⟩
 end SymmetricSubgroupAsymptotics.BinaryKernelGaps077

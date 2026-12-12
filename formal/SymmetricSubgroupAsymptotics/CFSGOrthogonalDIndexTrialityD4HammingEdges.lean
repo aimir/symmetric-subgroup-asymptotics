@@ -1,10 +1,15 @@
-import Mathlib.Logic.Function.Basic
+module
+
+public import Mathlib.Logic.Function.Basic
+
+@[expose] public section
 
 /-! Coordinate edges and genuine rectangular coherence in a product
 Hamming graph. Opposite edges of a nondegenerate rectangle have the
 same coordinate direction; no building or automorphism theorem is an
 input. The statements allow different types at different coordinates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingEdges
 variable {I : Type*} {D : I → Type*}
 
@@ -85,7 +90,7 @@ theorem rectangle_opposite_directions {i j k l : I} {a b c d : ∀ j, D j}
     apply hbc
     apply closedAdjacent_of_axis i
     intro t ht
-    exact (hab.2 t ht).symm.trans (hac.2 t (by simpa only [← he] using ht))
+    exact (hab.2 t ht).symm.trans (hac.2 t (by simpa only [← he] using! ht))
   have hbic : b i ≠ c i := by
     rw [← hac.2 i hij]
     exact Ne.symm hab.1
@@ -99,7 +104,7 @@ theorem rectangle_opposite_directions {i j k l : I} {a b c d : ∀ j, D j}
       rw [← hbdj]
       exact Ne.symm hbjc
     have hjl : j = l := directionEdge_index_eq hcd hcdj
-    have hcdi : c i = d i := hcd.2 i (by simpa only [← hjl] using hij)
+    have hcdi : c i = d i := hcd.2 i (by simpa only [← hjl] using! hij)
     have hbdi : b i ≠ d i := by
       rw [← hcdi]
       exact hbic
@@ -109,8 +114,8 @@ theorem rectangle_opposite_directions {i j k l : I} {a b c d : ∀ j, D j}
     by_cases hti : t = i
     · subst t
       exact hcdi.symm.trans (hac.2 i hij).symm
-    · exact (hbd.2 t (by simpa only [← hik] using hti)).symm.trans (hab.2 t hti).symm
-  have hbdi : b i = d i := hbd.2 i (by simpa only [hkj] using hij)
+    · exact (hbd.2 t (by simpa only [← hik] using! hti)).symm.trans (hab.2 t hti).symm
+  have hbdi : b i = d i := hbd.2 i (by simpa only [hkj] using! hij)
   have hcdi : c i ≠ d i := by
     rw [← hbdi]
     exact Ne.symm hbic

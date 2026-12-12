@@ -5,6 +5,7 @@ import Mathlib.Tactic.FinCases
 /-! The seed and two literal low candidates above original8T6. This module
 defines actual root adjunctions and proves inclusions; it assumes no coverage. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.S8Seed6LowModels
 open S8Seed6LeftCosets

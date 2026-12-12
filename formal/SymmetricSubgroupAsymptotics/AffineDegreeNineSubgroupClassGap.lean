@@ -8,6 +8,7 @@ group is abelian by the prime-square theorem; its actual faithful
 complement action and actual semidirect equivalence discharge all inputs.
 No primitivity, elementary-abelian chart or catalogue is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.AffineDegreeNineSubgroupClassGap
@@ -25,7 +26,7 @@ theorem subgroup_class_card_le_thirtyNine (x : X) (hdegree : Nat.card X=9)
   have hV : Nat.card P.V=9 := (P.card_eq x).trans hdegree
   have hcomm : ∀ a b : P.V, a*b=b*a :=
     IsPGroup.commutative_of_card_eq_prime_sq (p := 3)
-      (by simpa only [show (3 : ℕ)^2=9 by decide] using hV)
+      (by simpa only [show (3 : ℕ)^2=9 by decide] using! hV)
   letI : CommGroup P.V := { (inferInstance : Group P.V) with mul_comm := hcomm }
   let e := P.semidirectEquiv x
   let L := H.map e.symm.toMonoidHom

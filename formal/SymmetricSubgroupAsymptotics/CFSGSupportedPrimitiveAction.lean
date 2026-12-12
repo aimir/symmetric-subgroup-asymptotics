@@ -5,6 +5,9 @@ than half the points is primitive. The supported subgroup fixes every
 point outside its actual invariant subset. The proof is an explicit block
 argument, independent of any simple-group classification or Jordan claim. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical Pointwise
 

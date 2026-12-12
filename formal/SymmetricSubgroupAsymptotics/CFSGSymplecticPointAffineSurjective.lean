@@ -7,6 +7,7 @@ actual first-pair tail supplies the linear factor. Thus the literal
 point-to-affine homomorphism is onto. No split structure for the point
 stabilizer, and no characteristic assumption, is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -55,7 +56,7 @@ theorem translationElement_tail (r : ℕ) (hr : 0 < r) (v : Index r → K) :
   ext i j
   have he := congrFun (hm (Pi.single j 1)) i
   simpa only [Matrix.mulVec_single_one, Matrix.col_apply, Matrix.one_apply,
-    Pi.single_apply] using he
+    Pi.single_apply] using! he
 
 theorem translationElement_partner (r : ℕ) (hr : 0 < r) (v : Index r → K) :
     partnerColumn K r ((translationElement K r hr v).val.val : Mat K (r+1)) = v := by
@@ -65,7 +66,7 @@ theorem translationElement_partner (r : ℕ) (hr : 0 < r) (v : Index r → K) :
   funext i
   have hi := congrFun he (tailIndex r i)
   cases i <;> simpa [partnerColumn, Matrix.mulVec_single_one, Matrix.col_apply,
-    tailIndex, Pi.single_apply] using hi
+    tailIndex, Pi.single_apply] using! hi
 
 theorem pointAffine_translation (r : ℕ) (hr : 0 < r) (v : Index r → K) :
     pointAffineHom K r (translationElement K r hr v) =
@@ -86,7 +87,7 @@ theorem pointAffine_tail (r : ℕ) (A : elementaryRootGroup K r) :
     have he := fixed_basis_column (r+1)
       ((tailHom K r A).val : Mat K (r+1)) (Sum.inr 0)
       (tailHom_fixes_firstPair K r A).2 (tailIndex r i)
-    cases i <;> simpa [partnerColumn, tailElement, tailIndex, Pi.single_apply] using he
+    cases i <;> simpa [partnerColumn, tailElement, tailIndex, Pi.single_apply] using! he
   · apply Subtype.ext
     apply Units.ext
     exact tailHom_tailMatrix K r A

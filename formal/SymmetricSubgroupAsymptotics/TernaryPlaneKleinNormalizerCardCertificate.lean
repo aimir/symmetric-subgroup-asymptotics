@@ -9,6 +9,7 @@ normalizer of a displayed independent commuting involution pair in
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -107,9 +108,9 @@ theorem kleinNormalizerFinset_card_eq_eight_certificate :
   have haM : (a : M2) ≠ 1 := fun h => ha (Units.ext h)
   have hbM : (b : M2) ≠ 1 := fun h => hb (Units.ext h)
   have ha2M : (a : M2) * (a : M2) = 1 := by
-    simpa only [pow_two, Units.val_mul, Units.val_one] using congrArg Units.val ha2
+    simpa only [pow_two, Units.val_mul, Units.val_one] using! congrArg Units.val ha2
   have hb2M : (b : M2) * (b : M2) = 1 := by
-    simpa only [pow_two, Units.val_mul, Units.val_one] using congrArg Units.val hb2
+    simpa only [pow_two, Units.val_mul, Units.val_one] using! congrArg Units.val hb2
   obtain ⟨i, hi⟩ := matrix_involution_mem_kleinInvFamily
     (a : M2) (coe_mem_glSet a) haM ha2M
   obtain ⟨j, hj⟩ := matrix_involution_mem_kleinInvFamily
@@ -121,17 +122,17 @@ theorem kleinNormalizerFinset_card_eq_eight_certificate :
   have hclass := kleinInvFamily_representative i j
   rcases hclass with hbad | h | h | h | h | h | h
   · exact (hbad ⟨ha, hb, hab, ha2, hb2, hcomm⟩).elim
-  · simpa only [kleinNormalizerFinset, conjugatedKleinFourElements, h] using
+  · simpa only [kleinNormalizerFinset, conjugatedKleinFourElements, h] using!
       kleinPairRepresentative0_certificate
-  · simpa only [kleinNormalizerFinset, conjugatedKleinFourElements, h] using
+  · simpa only [kleinNormalizerFinset, conjugatedKleinFourElements, h] using!
       kleinPairRepresentative1_certificate
-  · simpa only [kleinNormalizerFinset, conjugatedKleinFourElements, h] using
+  · simpa only [kleinNormalizerFinset, conjugatedKleinFourElements, h] using!
       kleinPairRepresentative2_certificate
-  · simpa only [kleinNormalizerFinset, conjugatedKleinFourElements, h] using
+  · simpa only [kleinNormalizerFinset, conjugatedKleinFourElements, h] using!
       kleinPairRepresentative3_certificate
-  · simpa only [kleinNormalizerFinset, conjugatedKleinFourElements, h] using
+  · simpa only [kleinNormalizerFinset, conjugatedKleinFourElements, h] using!
       kleinPairRepresentative4_certificate
-  · simpa only [kleinNormalizerFinset, conjugatedKleinFourElements, h] using
+  · simpa only [kleinNormalizerFinset, conjugatedKleinFourElements, h] using!
       kleinPairRepresentative5_certificate
 
 /-- Bridge the computable filter cardinal to the actual subgroup

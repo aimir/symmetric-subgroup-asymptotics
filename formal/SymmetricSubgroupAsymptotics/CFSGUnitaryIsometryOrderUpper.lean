@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianIsometryOrderBound
-import SymmetricSubgroupAsymptotics.CFSGUnitaryOriginalOrderUpper
-import Mathlib.Algebra.Ring.Parity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianIsometryOrderBound
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryOriginalOrderUpper
+public import Mathlib.Algebra.Ring.Parity
+
+@[expose] public section
 
 /-! Basis-prefix isometry counting sharpens the matrix-space upper
 bound on the same original unitary model. The actual natural covers
 and literal defining-fixed equation are retained in every characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
@@ -25,7 +30,7 @@ theorem naturalFixed_card_le_isometry_power (q : CFSG.PrimePower) (r : ℕ) :
         (CFSGSerreOrdinaryTwists.definingFieldAutomorphism q 2).toRingHom g.val.val g.property)
   rw [extension_two_card, ← pow_mul] at h
   have he : 2*((r+1)*((r+1)+1)/2) = (r+1)*(r+2) := by
-    simpa only [Nat.add_assoc, Nat.reduceAdd] using
+    simpa only [Nat.add_assoc, Nat.reduceAdd] using!
       Nat.mul_div_cancel' (Nat.two_dvd_mul_add_one (r+1))
   rwa [he] at h
 

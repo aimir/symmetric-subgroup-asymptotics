@@ -1,13 +1,18 @@
-import Mathlib.Algebra.Group.TypeTags.Hom
-import Mathlib.Algebra.Ring.Defs
-import Mathlib.Algebra.Group.Pi.Basic
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.Fintype.Fin
-import Mathlib.Tactic.FinCases
+module
+
+public import Mathlib.Algebra.Group.TypeTags.Hom
+public import Mathlib.Algebra.Ring.Defs
+public import Mathlib.Algebra.Group.Pi.Basic
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Data.Fintype.Fin
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! Additivity determines a plane homomorphism from its two actual axis
 sections. The coefficients need not be assumed scalar-linear elsewhere. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.ScalarPlaneAxisHom
 

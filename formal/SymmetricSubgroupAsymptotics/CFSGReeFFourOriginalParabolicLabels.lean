@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalSignedRootAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalSignedRootAction
+
+@[expose] public section
 
 /-! The positive minimal parabolics are fixed label by label under an
 original pair-preserving automorphism. The label test uses the actual
 opposite root intersections of distinct orders q and q squared. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalParabolicLabels
@@ -37,7 +42,7 @@ theorem original_simple_parabolic_map_eq (m : ℕ) (hm : 0<m)
         rw [←original_negative_inf_simpleParabolic,Subgroup.map_inf _ _ _ f.injective,
           hV,hsigma b,original_negative_inf_simpleParabolic]
   have hc := congrArg (fun P : Subgroup (CFSG.Models.ReeF4 m)=>Nat.card P) hroots
-  dsimp only at hc
+  dsimp -failIfUnchanged only at hc
   rw [originalNegativeRootBlock_card,originalNegativeRootBlock_card] at hc
   have hp : Nat.card (originalRootBlock m hm b)=Nat.card (originalRootBlock m hm (sigma b)) := by
     rw [originalRootBlock_card,originalRootBlock_card]

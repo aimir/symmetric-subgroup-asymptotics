@@ -1,16 +1,21 @@
-import SymmetricSubgroupAsymptotics.BinarySmallThreeComplementDegree
+module
+
+public import SymmetricSubgroupAsymptotics.BinarySmallThreeComplementDegree
+
+@[expose] public section
 
 /-! Generic primary-power arithmetic for the actual tiny-complement
 exhaustion. Oddness eliminates the false even endpoints; the binary
 exponent bound uses power monotonicity. No top actions are enumerated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.TinyComplementPrimaryExhaustion
 
 theorem odd_primary_cases (q a : ℕ) (hq : q.Prime) (hq2 : q ≠ 2) (ha : 1 ≤ a) :
     q^a = 3 ∨ q^a = 5 ∨ 7 ≤ q^a := by
   have hq3 : 3 ≤ q := by have hh := hq.two_le; omega
   have hqM : q ≤ q^a := by
-    simpa only [pow_one] using Nat.pow_le_pow_right hq.pos ha
+    simpa only [pow_one] using! Nat.pow_le_pow_right hq.pos ha
   have hodd : Odd (q^a) := (hq.odd_of_ne_two hq2).pow
   rcases hodd with ⟨k,hk⟩
   omega

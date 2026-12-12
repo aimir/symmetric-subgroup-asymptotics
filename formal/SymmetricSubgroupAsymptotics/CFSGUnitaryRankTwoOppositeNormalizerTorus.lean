@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoProjectiveNormalizer
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoDiagonalTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoProjectiveNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoDiagonalTorus
+
+@[expose] public section
 
 /-! The full opposite-upper normalizer intersection in the original
 rank-two quotient lies in its literal torus. This keeps the actual
 normalizers, rather than replacing them by chosen flag subgroups. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.InducedDualEquivalence
-import SymmetricSubgroupAsymptotics.RepresentationDualSubquotientGenerators
-import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
+module
+
+public import SymmetricSubgroupAsymptotics.InducedDualEquivalence
+public import SymmetricSubgroupAsymptotics.RepresentationDualSubquotientGenerators
+public import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
+
+@[expose] public section
 
 /-!
 # Refined published induced-module capacities
@@ -19,6 +23,7 @@ project.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical MonoidAlgebra
 
@@ -118,8 +123,8 @@ theorem dual
   have htransport := UniformSubrepresentationGeneratorBound.of_injective
     hlocal e.symm.toIntertwiningMap e.symm.injective
   refine ⟨H, ?_, ?_⟩
-  · simpa only [Subspace.dual_finrank_eq] using hbounds
-  · simpa only [Subspace.dual_finrank_eq] using htransport
+  · simpa only [Subspace.dual_finrank_eq] using! hbounds
+  · simpa only [Subspace.dual_finrank_eq] using! htransport
 
 end TraceyRefinedInducedModuleInput
 end SymmetricSubgroupAsymptotics

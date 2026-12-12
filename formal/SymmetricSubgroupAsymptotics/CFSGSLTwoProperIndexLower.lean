@@ -7,6 +7,7 @@ parameter normally generates: normality gives all square multiples,
 their additive span is the whole field, and the opposite roots generate.
 The actual torus then supplies the square-fixed-count degree bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -21,7 +22,7 @@ theorem normal_eq_top_of_upper_mem (N : Subgroup (SL2 (F := K))) [N.Normal]
   have hB : ∀ t : K, a * t ^ 2 ∈ B := by
     intro t
     by_cases ht : t = 0
-    · simpa only [ht, zero_pow (by decide : 2 ≠ 0), mul_zero] using B.zero_mem
+    · simpa only [ht, zero_pow (by decide : 2 ≠ 0), mul_zero] using! B.zero_mem
     · let u := Units.mk0 t ht
       have hn := (inferInstance : N.Normal).conj_mem (upper a) hNa
         (torus (by decide : (0 : Fin 2) ≠ 1) u)
@@ -30,7 +31,7 @@ theorem normal_eq_top_of_upper_mem (N : Subgroup (SL2 (F := K))) [N.Normal]
         torus_conjugation (by decide : (0 : Fin 2) ≠ 1) u a
       rw [he] at hn
       change upper (a * t ^ 2) ∈ N
-      simpa only [mul_comm] using hn
+      simpa only [mul_comm] using! hn
   have hBt : B = ⊤ := CFSGFiniteFieldSquareSpan.eq_top_of_scaled_squares B a ha hB
   have hu : upperRoot (F := K) ≤ N := by
     rintro g ⟨b, rfl⟩
@@ -76,7 +77,7 @@ theorem field_card_le_twice_proper_index (H : Subgroup (SL2 (F := K))) (hH : H �
         (torus (by decide : (0 : Fin 2) ≠ 1) c)⁻¹ = upper ((c : K) ^ 2 * (a : K)) :=
       torus_conjugation (by decide : (0 : Fin 2) ≠ 1) c (a : K)
     rw [hact] at he
-    simpa only [MulAction.fixedBy, MulAction.compHom_smul_def, upperHom, mul_comm] using he.symm
+    simpa only [MulAction.fixedBy, MulAction.compHom_smul_def, upperHom, mul_comm] using! he.symm
   · intro a
     exact exists_moved_coset H hH a a.ne_zero
 

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PGroupOrderedTransversal
-import SymmetricSubgroupAsymptotics.CoinducedLeadingCoordinates
-import Mathlib.Data.Fin.Tuple.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.PGroupOrderedTransversal
+public import SymmetricSubgroupAsymptotics.CoinducedLeadingCoordinates
+public import Mathlib.Data.Fin.Tuple.Basic
+
+@[expose] public section
 
 /-!
 # Ordered coordinates for the actual recursive coset grid

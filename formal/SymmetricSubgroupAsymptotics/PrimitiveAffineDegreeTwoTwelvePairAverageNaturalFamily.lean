@@ -7,6 +7,7 @@ ternary-average algebra formula. The basis checks use the retained
 generator tuples and physical twelve-point coordinates directly. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

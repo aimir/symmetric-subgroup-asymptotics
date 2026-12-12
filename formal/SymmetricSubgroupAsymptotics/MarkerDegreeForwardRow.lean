@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.MarkerForwardRow
+module
+
+public import SymmetricSubgroupAsymptotics.MarkerForwardRow
+
+@[expose] public section
 
 /-! The complete numerical marker kernel as a single forward row indexed
 by the original degree. This is the row estimate used by the ordinary
 recurrence interface; the physical comparison is a separate theorem. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators

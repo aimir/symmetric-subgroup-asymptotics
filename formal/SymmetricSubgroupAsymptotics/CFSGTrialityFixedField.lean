@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityTripleFixedRoots
-import Mathlib.FieldTheory.Finite.GaloisField
-import Mathlib.Algebra.Field.Subfield.Basic
-import Mathlib.Data.Set.Card
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityTripleFixedRoots
+public import Mathlib.FieldTheory.Finite.GaloisField
+public import Mathlib.Algebra.Field.Subfield.Basic
+public import Mathlib.Data.Set.Card
+
+@[expose] public section
 
 /-! The actual Frobenius-fixed subfield in the literal cubic
 extension has q elements. An existing finite-field embedding and the
 root bound for X^q-X prove this without a named group identification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Polynomial
@@ -35,7 +40,7 @@ theorem baseEmbedding_fixed (q : CFSG.PrimePower) (x : q.Field) :
     baseEmbedding q x ∈ fixedField q := by
   letI : Fintype q.Field := Fintype.ofFinite _
   have hx : x ^ q.order = x := by
-    simpa only [← Nat.card_eq_fintype_card, q.card_field] using FiniteField.pow_card x
+    simpa only [← Nat.card_eq_fintype_card, q.card_field] using! FiniteField.pow_card x
   change (baseEmbedding q x) ^ q.order = baseEmbedding q x
   rw [← map_pow, hx]
 

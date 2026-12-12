@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAFixedSimilitudeLift
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAFixedSimilitudeLift
+
+@[expose] public section
 
 /-! The literal pullback of the original fixed action and the natural
 elementary action. Its source projection is surjective by the proved

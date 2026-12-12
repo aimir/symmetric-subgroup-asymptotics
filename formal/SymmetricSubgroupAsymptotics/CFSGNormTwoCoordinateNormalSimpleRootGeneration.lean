@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateElementaryRootParameters
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDominantSupport
-import SymmetricSubgroupAsymptotics.CFSGNormTwoPairingBounds
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckAdjacentPair
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSelfRootConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateElementaryRootParameters
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDominantSupport
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoPairingBounds
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckAdjacentPair
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSelfRootConjugation
+
+@[expose] public section
 
 /-! A normal subgroup containing ONE full positive simple root line is
 the whole actual canonical matrix group. Actual Cartan connectivity and

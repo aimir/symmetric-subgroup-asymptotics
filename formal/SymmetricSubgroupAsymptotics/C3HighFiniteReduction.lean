@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.C3HighPrimitiveReduction
-import SymmetricSubgroupAsymptotics.TernaryHighImprimitiveDegrees
+module
+
+public import SymmetricSubgroupAsymptotics.C3HighPrimitiveReduction
+public import SymmetricSubgroupAsymptotics.TernaryHighImprimitiveDegrees
+
+@[expose] public section
 
 /-!
 # The high C3 branch reduces to bounded actual transitive actions
@@ -12,6 +16,7 @@ witness are retained throughout.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

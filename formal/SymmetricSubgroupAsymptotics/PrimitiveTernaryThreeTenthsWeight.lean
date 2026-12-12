@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.ChiefTernaryWeights
-import Mathlib.GroupTheory.GroupAction.Primitive
+module
+
+public import SymmetricSubgroupAsymptotics.ChiefTernaryWeights
+public import Mathlib.GroupTheory.GroupAction.Primitive
+
+@[expose] public section
 
 /-! The reusable statement of the primitive ternary three-tenths bound. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

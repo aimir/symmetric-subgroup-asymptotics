@@ -6,6 +6,9 @@ The large-local and finite-local estimates are produced from CFSG.
 The literal local/top menus are MAXIMIZED, never summed; the count of
 transitive tops is reserved for the single recursive global factor. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -63,11 +66,11 @@ theorem uniform_family_count (hCFSG : CFSG.CFSGClassification) (ε : ℝ) (hε :
   by_cases hlocal : Rbound ≤ r
   · letI : MulAction.IsPreprimitive R (Fin r) := hR
     letI : Nontrivial (Fin r) := Finite.one_lt_card_iff_nontrivial.mp
-      (by simpa only [Nat.card_fin] using (show 1 < r by omega))
+      (by simpa only [Nat.card_fin] using! (show 1 < r by omega))
     have hrlarge : R₀ ≤ Nat.card (Fin r) := by
-      simpa only [Nat.card_fin] using (le_max_right 2 R₀).trans hlocal
-    have hrlarge2 : 2 ≤ Nat.card (Fin r) := by simpa only [Nat.card_fin] using hr
-    simpa only [Nat.card_fin] using
+      simpa only [Nat.card_fin] using! (le_max_right 2 R₀).trans hlocal
+    have hrlarge2 : 2 ≤ Nat.card (Fin r) := by simpa only [Nat.card_fin] using! hr
+    simpa only [Nat.card_fin] using!
       hR₀ (R := R) (X := Fin r) hrlarge hrlarge2 t ht Q hQ
   · have hsmall : r < Rbound := Nat.lt_of_not_ge hlocal
     have htop : Tbound ≤ t := by
@@ -79,10 +82,10 @@ theorem uniform_family_count (hCFSG : CFSG.CFSGClassification) (ε : ℝ) (hε :
       omega
     letI : MulAction.IsPretransitive Q (Fin t) := hQ
     have htlarge : T₀ ≤ Nat.card (Fin t) := by
-      simpa only [Nat.card_fin] using (le_max_right 2 T₀).trans htop
+      simpa only [Nat.card_fin] using! (le_max_right 2 T₀).trans htop
     have hh := hT₀ r hsmall.le R Q (Fin t) htlarge
     have hh' : (Nat.card (Family R Q (Fin t)) : ℝ) ≤ (2 : ℝ)^(ε*(t : ℝ)^2) := by
-      simpa only [Nat.card_fin] using hh
+      simpa only [Nat.card_fin] using! hh
     have hexp : (t : ℝ)^2 ≤ ((r*t : ℕ) : ℝ)^2 := by
       exact_mod_cast Nat.pow_le_pow_left (Nat.le_mul_of_pos_left t (by omega : 0 < r)) 2
     exact hh'.trans (Real.rpow_le_rpow_of_exponent_le (by norm_num)
@@ -94,7 +97,7 @@ private theorem cast_sup_le {J : Type} [DecidableEq J] (s : Finset J) (f : J →
   induction s using Finset.induction_on with
   | empty =>
       intro _
-      simpa only [Finset.sup_empty,Nat.bot_eq_zero,Nat.cast_zero] using hM
+      simpa only [Finset.sup_empty,Nat.bot_eq_zero,Nat.cast_zero] using! hM
   | @insert j s hj ih =>
       intro h
       rw [Finset.sup_insert]

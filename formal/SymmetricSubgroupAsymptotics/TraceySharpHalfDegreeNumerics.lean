@@ -11,6 +11,7 @@ Theorem 1.1(2). This file assumes no permutation-group generator theorem.
 The natural floor is retained; replacing it by a ceiling would invalidate
 the small-degree argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TraceySharpHalfDegreeNumerics
 
@@ -24,7 +25,7 @@ private theorem log_lower_of_power (n a b : ℕ)
     (by positivity : (0 : ℝ) < 2^a) hpow
   rw [Real.logb_pow, Real.logb_pow,
     Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] at hl
-  simpa only [mul_one] using hl
+  simpa only [mul_one] using! hl
 
 private theorem small_floor_bound (n k : ℕ) (s : ℝ) (hs : 0 < s)
     (hlog : s^2 ≤ Real.logb 2 n)

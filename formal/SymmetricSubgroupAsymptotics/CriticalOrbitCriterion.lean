@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.OrbitProfileOrbitCriterion
-import SymmetricSubgroupAsymptotics.BinaryFamilies
+module
+
+public import SymmetricSubgroupAsymptotics.OrbitProfileOrbitCriterion
+public import SymmetricSubgroupAsymptotics.BinaryFamilies
+
+@[expose] public section
 
 /-!
 # Intrinsic criticality of the original even permutation subgroup
@@ -13,6 +17,7 @@ or one full-S3 marker, are deliberately not identified with this condition.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -90,7 +95,8 @@ theorem isEvenCritical_iff (N : ℕ) (H : Subgroup (Equiv.Perm (Fin (2*N)))) :
       e,relabelSubgroup e.symm H,?_,relabelSubgroup_symm e.symm H⟩
     apply (orbitProfileFullOn_iff criticalActionSubgroup 1 _).mp
     have ht := he.relabel e.symm
-    simpa only [Equiv.self_trans_symm] using ht
+    simp only [Equiv.self_trans_symm] at ht
+    exact ht
 
 /-- Failure of complete criticality is witnessed by an actual original
 orbit whose full action is not any of the four critical actions. -/

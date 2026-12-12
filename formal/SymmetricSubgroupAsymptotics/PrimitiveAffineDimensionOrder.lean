@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineProfileStructure
-import Mathlib.Algebra.Module.ZMod
-import Mathlib.FieldTheory.Finiteness
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineProfileStructure
+public import Mathlib.Algebra.Module.ZMod
+public import Mathlib.FieldTheory.Finiteness
+
+@[expose] public section
 
 /-!
 # Dimension-sensitive order bounds for primitive affine profiles
@@ -17,6 +21,7 @@ Consequently a profile of degree `p^d` has point stabilizer of order at most
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -57,7 +62,7 @@ theorem linearizedAut_injective (e : P.V ≃* Multiplicative V) :
   intro x
   apply Subtype.ext
   have hv : e (f x) = e (g x) := by
-    simpa using DFunLike.congr_fun hconj (e x)
+    simpa using! DFunLike.congr_fun hconj (e x)
   exact congrArg Subtype.val (e.injective hv)
 
 /-- Linear maps on a finite-dimensional space are determined freely by

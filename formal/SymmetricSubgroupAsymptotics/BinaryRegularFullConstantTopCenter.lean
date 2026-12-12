@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.BinaryRegularSixCanonicalGenerators
 candidates. The certificate uses sixteen literal point-orbit words; no
 128-element top multiplication table or outer source enumeration occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxHeartbeats 2000000
 noncomputable section
@@ -67,6 +70,6 @@ theorem canonical_regular_center_cases
   have hc := congrArg c he
   change c t.val*generators i=generators i*c t.val
   rw [←hui]
-  simpa only [map_mul] using hc
+  simpa only [map_mul] using! hc
 
 end SymmetricSubgroupAsymptotics.BinaryRegularFullConstantTopCenter

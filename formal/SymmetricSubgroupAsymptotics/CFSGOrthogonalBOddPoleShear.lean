@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.QuadraticHyperbolicRadicalHom
 space. This file constructs its additive parameter hom and proves its
 faithfulness; actual elementary-root membership is kept separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -64,7 +65,7 @@ theorem parameterHom_injective (h2 : (2 : K) ≠ 0) (n : ℕ) :
   intro x
   have he := congrArg (fun A : (Index (n + 1) → K) ≃ₗ[K] (Index (n + 1) → K) =>
     coordinateEquiv K h2 n (A ((coordinateEquiv K h2 n).symm x))) h
-  dsimp only at he
+  dsimp -failIfUnchanged only at he
   change coordinates K n (poleShear K h2 n z.toAdd ((coordinateEquiv K h2 n).symm x)) =
     coordinates K n (poleShear K h2 n t.toAdd ((coordinateEquiv K h2 n).symm x)) at he
   rw [coordinates_poleShear, coordinates_poleShear] at he

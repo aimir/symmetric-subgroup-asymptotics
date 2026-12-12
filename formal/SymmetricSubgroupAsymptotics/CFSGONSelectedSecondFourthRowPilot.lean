@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.ON
 All raw digits are bound to the original decimal strings. No full-matrix
 order, group order, standard-generator or model-recognition claim. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 open scoped Matrix BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGONSelectedSecondFourthRowPilot

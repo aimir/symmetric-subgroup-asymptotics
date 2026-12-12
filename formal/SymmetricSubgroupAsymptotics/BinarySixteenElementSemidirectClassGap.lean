@@ -7,6 +7,7 @@ translations. This is an original subgroup bound: fixed spaces and
 centralizers are pulled back through its actual faithful complement,
 with no class monotonicity or splitting assumption on the subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinarySixteenElementSemidirectClassGap
@@ -23,7 +24,7 @@ theorem subgroup_class_card_le_fifteenFortyFour
   have hA : Nat.card (Additive N)=16 := hN
   have hd : Module.finrank (ZMod p) (Additive N)=4 :=
     FiniteBinarySmallCentralizerBounds.finrank_eq_of_card_pow
-      (K := ZMod p) (V := Additive N) hK 4 (by simpa using hA)
+      (K := ZMod p) (V := Additive N) hK 4 (by simpa using! hA)
   let ρ : G →* (Additive N ≃ₗ[ZMod p] Additive N) :=
     (automorphismLinear (N := N) (p := p)).comp φ
   have hρ : Function.Injective ρ :=
@@ -39,15 +40,15 @@ theorem subgroup_class_card_le_fifteenFortyFour
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
     exact (Nat.card_congr e).trans_le (by
-      simpa only [hd] using FiniteBinarySmallCentralizerBounds.fixed_card_le hK (ρ g) he)
+      simpa only [hd] using! FiniteBinarySmallCentralizerBounds.fixed_card_le hK (ρ g) he)
   have hcent (g : G) (hg : g ≠ 1) : Nat.card {a : G // Commute g a} ≤ 192 :=
     AbelianActionCentralizerClassBound.centralizer_card_le_of_injective ρ hρ 192
       (FiniteBinaryFourCentralizerSharpBound.centralizer_card_le_oneNinetyTwo hK hA) g hg
   have hproper (K : Subgroup N) (hK : K ≠ ⊤) : Nat.card K ≤ 8 :=
     BinarySmallElementSemidirectClassBound.proper_subgroup_card_le
-      4 (by simpa using hN) K hK
+      4 (by simpa using! hN) K hK
   have hcapacity : Nat.card N ≤ 8*192 := by rw [hN]; decide
-  simpa only [show 8*(192+1)=1544 by decide] using
+  simpa only [show 8*(192+1)=1544 by decide] using!
     AbelianSemidirectSubgroupCentralizerBound.subgroup_class_card_le
       φ 8 192 hfixed hcent hproper hcapacity L
 

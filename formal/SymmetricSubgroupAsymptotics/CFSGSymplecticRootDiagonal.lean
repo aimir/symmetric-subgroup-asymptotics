@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticIntegralOperators
-import SymmetricSubgroupAsymptotics.CFSGSymplecticPositiveSupport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticIntegralOperators
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticPositiveSupport
+
+@[expose] public section
 
 /-! The actual standard symplectic simple-root matrices have zero
 diagonal in every characteristic. -/

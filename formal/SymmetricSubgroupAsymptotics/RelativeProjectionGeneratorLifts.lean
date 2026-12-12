@@ -3,6 +3,7 @@ import Mathlib.Algebra.Group.Subgroup.Ker
 /-! Lifts of generators of a literal homomorphism image generate the
 original group together with that homomorphism's own kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.RelativeProjectionGeneratorLifts

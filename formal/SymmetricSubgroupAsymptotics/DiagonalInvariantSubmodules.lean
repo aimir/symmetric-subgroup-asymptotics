@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.DiagonalIsotypeProjection
+module
+
+public import SymmetricSubgroupAsymptotics.DiagonalIsotypeProjection
+
+@[expose] public section
 
 /-!
 # Exact invariant-submodule classification by distinct coordinate isotypes
@@ -11,6 +15,7 @@ independent one-dimensional factors.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

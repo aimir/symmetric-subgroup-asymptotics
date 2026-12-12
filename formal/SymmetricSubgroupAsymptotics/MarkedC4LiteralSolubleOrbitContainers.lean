@@ -13,6 +13,7 @@ is separate from its construction here. Empty fibres cause no exception:
 their unique permutation group is a maximal soluble group and transitivity
 is vacuous. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.LiteralSolubleOrbitContainers
@@ -21,13 +22,13 @@ variable (X : Type) [Fintype X]
 
 /-- Maximality is among actual soluble subgroups on these same points. -/
 abbrev LocalContainer :=
-  {H : Subgroup (Equiv.Perm X) // Maximal (fun K : Subgroup (Equiv.Perm X) => IsSolvable K) H ∧
+  {H : Subgroup (Equiv.Perm X) // Maximal (fun K : Subgroup (Equiv.Perm X) => Group.IsSolvable K) H ∧
     ∀ x y : X, ∃ g : H, g.val x = y}
 
-theorem exists_local (H : Subgroup (Equiv.Perm X)) (hH : IsSolvable H)
+theorem exists_local (H : Subgroup (Equiv.Perm X)) (hH : Group.IsSolvable H)
     (htrans : ∀ x y : X, ∃ g : H, g.val x = y) :
     ∃ D : LocalContainer X, H ≤ D.val := by
-  obtain ⟨M,hHM,hmax⟩ := Finite.exists_le_maximal (p := fun K : Subgroup (Equiv.Perm X) => IsSolvable K) hH
+  obtain ⟨M,hHM,hmax⟩ := Finite.exists_le_maximal (p := fun K : Subgroup (Equiv.Perm X) => Group.IsSolvable K) hH
   refine ⟨⟨M,hmax,?_⟩,hHM⟩
   intro x y
   obtain ⟨g,hg⟩ := htrans x y
@@ -108,13 +109,13 @@ theorem orbitLabel_transitive (i : X)
 
 /-- The actual soluble source lies in one of the constructed physical
 containers. Every component comes from one literal orbit fibre. -/
-theorem exists_container [IsSolvable H] :
+theorem exists_container [Group.IsSolvable H] :
     ∃ D : ∀ i, LocalContainer (Fiber (orbitLabel H) i),
       H ≤ container (orbitLabel H) D := by
   let f := fiberAction H (orbitLabel_invariant H)
   have hlocal (i : X) : ∃ D : LocalContainer (Fiber (orbitLabel H) i),
       (f i).range ≤ D.val := by
-    letI : IsSolvable (f i).range :=
+    letI : Group.IsSolvable (f i).range :=
       solvable_of_surjective (f := (f i).rangeRestrict) (f i).rangeRestrict_surjective
     apply exists_local _ (f i).range inferInstance
     intro x y

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryOrderPrunedNontrivialAxes
-import SymmetricSubgroupAsymptotics.BinaryTransitivePowerCharacterCriterion
-import SymmetricSubgroupAsymptotics.BinaryOrderCharacterFusion
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryOrderPrunedNontrivialAxes
+public import SymmetricSubgroupAsymptotics.BinaryTransitivePowerCharacterCriterion
+public import SymmetricSubgroupAsymptotics.BinaryOrderCharacterFusion
+
+@[expose] public section
 
 /-!
 # Complete boundary selections at power-of-two degrees
@@ -17,6 +21,7 @@ The menu is fixed and finite; no bound over all varying degrees is asserted.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 open Filter
@@ -65,12 +70,12 @@ def botCharacterCriterionOfDegree (hlarge : 2^k < Nat.card U) :
   have hw : 0 < w := by rw [hdegree]; exact pow_pos (by decide : 0 < 2) k
   letI : Nonempty (Fin w) := ⟨⟨0, hw⟩⟩
   let C := (binaryTransitivePower_characterCriterion (G := U) (X := Fin w)
-    k hk (by simpa only [Nat.card_fin] using hdegree) hlarge).transport
+    k hk (by simpa only [Nat.card_fin] using! hdegree) hlarge).transport
       (QuotientGroup.quotientBot (G := U)).symm
   exact {
     dimension := C.dimension
     cardinal := C.cardinal
-    gap := by simpa only [hdegree] using C.gap }
+    gap := by simpa only [hdegree] using! C.gap }
 
 /-- A complete choice on all literal original normals. The actual binary
 hypothesis is needed by the counting consumer, not by this order selection. -/
@@ -90,7 +95,7 @@ def selectionOfDegree (hcard : Nat.card U ≤ 2^(2^(k-1))) :
       exact .inr (botCharacterCriterionOfDegree k hk U hdegree hlarge)
     · have hhalf : 1 ≤ 2^(k-1) := Nat.one_le_pow _ _ (by decide)
       have hcard' : Nat.card U ≤ 2^((2^(k-1)-1)+1) := by
-        simpa only [Nat.sub_add_cancel hhalf] using hcard
+        simpa only [Nat.sub_add_cancel hhalf] using! hcard
       exact .inl (BinaryOrderPrunedNontrivialAxes.certificateOfNontrivial
         U N hcard' hN hgap)
 

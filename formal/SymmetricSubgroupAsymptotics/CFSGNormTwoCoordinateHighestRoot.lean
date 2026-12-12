@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDominantRootUnique
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootGenerators
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRaisedRoot
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeight
-import Mathlib.Data.Finset.Max
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDominantRootUnique
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootGenerators
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRaisedRoot
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeight
+public import Mathlib.Data.Finset.Max
+
+@[expose] public section
 
 /-! Actual existence and uniqueness of the positive unraisable root.
 Existence is finite height maximization; the comparison is proved from

@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.LinearMapPositivePrimaryDecomposition
 polynomial and every retained primary factor. The argument evaluates a
 literal quotient relation at `c`; no eigenvector normal form is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open Polynomial
@@ -48,7 +49,7 @@ theorem eval_ne_zero {A : Module.End K V}
     rw [Module.AEval.of_symm_smul]
     simpa only [map_sub,aeval_X,aeval_C,Module.End.smul_def,
       LinearEquiv.symm_apply_apply,LinearMap.sub_apply,
-      Algebra.algebraMap_eq_smul_one,Module.End.one_apply,LinearMap.smul_apply] using hw
+      Algebra.algebraMap_eq_smul_one,Module.End.one_apply,LinearMap.smul_apply] using! hw
   have hq : Function.Surjective
       (fun v : K[X] ⧸ Submodule.span K[X] ({C.polynomial i} : Set K[X]) =>
         (X-Polynomial.C c) • v) := by
@@ -58,7 +59,7 @@ theorem eval_ne_zero {A : Module.End K V}
     obtain ⟨w,hw⟩ := hs (C.equiv.symm z)
     refine ⟨C.equiv w i, ?_⟩
     have h := congrFun (congrArg C.equiv hw) i
-    simpa only [map_smul,LinearEquiv.apply_symm_apply,z,Pi.single_eq_same] using h
+    simpa only [map_smul,LinearEquiv.apply_symm_apply,z,Pi.single_eq_same] using! h
   exact eval_ne_zero_of_linear_smul_surjective (C.polynomial i) c hq
 
 omit [Module.Finite K V] in

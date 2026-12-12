@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.PrimeFrattiniGenerators
 rank and Frattini order share the SAME original p-power order; no
 commutativity or primitive action of the source group is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimeFrattiniCardinality
@@ -13,7 +14,7 @@ variable (p : ℕ) [Fact p.Prime] (N : Type*) [Group N] [Finite N]
 theorem quotient_card (hN : IsPGroup p N) :
     Nat.card (N ⧸ frattini N)=
       p^Module.finrank (ZMod p) (PrimeCharacters p N) := by
-  simpa only [Subspace.dual_finrank_eq] using primeFrattini_quotient_card p N hN
+  simpa only [Subspace.dual_finrank_eq] using! primeFrattini_quotient_card p N hN
 
 theorem rank_le_exponent (d : ℕ) (hcard : Nat.card N=p^d) :
     Module.finrank (ZMod p) (PrimeCharacters p N)≤d := by

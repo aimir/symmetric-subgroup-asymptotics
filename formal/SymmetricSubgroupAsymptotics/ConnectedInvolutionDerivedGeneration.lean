@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGFiniteFamilyGeneration
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
-import Mathlib.Logic.Relation
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFamilyGeneration
+public import Mathlib.GroupTheory.Abelianization.Defs
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+public import Mathlib.Logic.Relation
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Ordinary generation of the actual derived subgroup of a group generated
 by involutions. The connected order-three relations make all generators
@@ -134,9 +138,10 @@ theorem commutator_eq_involution_even_products {G : Type u} [Group G] {ι : Type
       (show H ≤ H ⊔ Subgroup.zpowers (g base) from le_sup_left)
         (involution_even_product_mem g base (hsq base) i)
     have hi := (H ⊔ Subgroup.zpowers (g base)).mul_mem hrmem hprod
+    change g i ∈ H ⊔ Subgroup.zpowers (g base)
     simpa only [← mul_assoc, hsq, one_mul] using hi
   exact le_antisymm
-    (Subgroup.Normal.commutator_le_of_self_sup_commutative_eq_top hsup inferInstance) hH
+    (Subgroup.Normal.commutator_le_of_self_sup_commutative_eq_top hsup) hH
 
 theorem involution_derived_generators {G : Type u} [Group G]
     {ι : Type v} [Finite ι] (g : ι → G) (base : ι)

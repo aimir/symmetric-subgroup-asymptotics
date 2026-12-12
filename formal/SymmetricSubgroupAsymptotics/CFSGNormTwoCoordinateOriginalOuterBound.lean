@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalTorusStabilizer
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalPairAlignment
-import SymmetricSubgroupAsymptotics.CFSGOuterAlignedIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalTorusStabilizer
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalPairAlignment
+public import SymmetricSubgroupAsymptotics.CFSGOuterAlignedIndex
+
+@[expose] public section
 
 /-! Actual original outer automorphisms are bounded by the literal
 Cartan monomial-image index, the actual field-automorphism cardinal, and
 the actual diagram-group cardinal. Pair alignment, root recognition,
 faithfulness and inner torus realization are proved original-model inputs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOuterBound

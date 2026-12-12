@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreSignedRootWeights
-import SymmetricSubgroupAsymptotics.CFSGSerreDiagramLattice
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreSignedRootWeights
+public import SymmetricSubgroupAsymptotics.CFSGSerreDiagramLattice
+
+@[expose] public section
 
 /-! Genuine original integral vectors obtained by specified finite
 simple divided-power paths. Their rational Cartan weights are tracked

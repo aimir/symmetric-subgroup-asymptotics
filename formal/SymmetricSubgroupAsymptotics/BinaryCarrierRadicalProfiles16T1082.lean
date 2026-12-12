@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.PrimeDerivedOrderTwoProfiles
-import SymmetricSubgroupAsymptotics.BinaryCarrierFormTransport16T1082
-import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalSaturation16T1082
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeDerivedOrderTwoProfiles
+public import SymmetricSubgroupAsymptotics.BinaryCarrierFormTransport16T1082
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalSaturation16T1082
+
+@[expose] public section
 
 /-! Every original normal inside the actual order-two relative radical
 of 16T1082 has one of two exact profiles. The whole original group,
 its conjugation action and its quotient groups are retained. No new
 finite table or normal-subgroup enumeration is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierRadicalProfiles16T1082

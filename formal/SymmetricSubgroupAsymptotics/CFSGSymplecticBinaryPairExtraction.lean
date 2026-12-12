@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryArrayMembership
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryArrayMembership
+
+@[expose] public section
 
 /-! The actual rotation/Coxeter pair recovers a pure short and a pure
 long root in the same matrix-unit subgroup, uniformly from rank three. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryPairExtraction
@@ -32,10 +37,10 @@ theorem short_zero_one_mem (s : ℕ) (H : Subgroup ((Mat K (s+3))ˣ))
     (hX : (binaryFirst K s).val∈H) (hW : (binarySecond K s).val∈H) :
     HasArray H (shortArray (coord0 (s+3) (by omega)) (coord1 (s+3) (by omega))) := by
   have h01 : cyclePerm (s+2) (coord0 (s+3) (by omega))=coord1 (s+3) (by omega) := by
-    simpa only [coord0,coord1,Bool.false_eq_true,if_false] using
+    simpa only [coord0,coord1,Bool.false_eq_true,if_false] using!
       cyclePerm_shift (s+2) false 0 (by omega)
   have h12 : cyclePerm (s+2) (coord1 (s+3) (by omega))=coord2 (s+3) (by omega) := by
-    simpa only [coord1,coord2,Bool.false_eq_true,if_false] using
+    simpa only [coord1,coord2,Bool.false_eq_true,if_false] using!
       cyclePerm_shift (s+2) false 1 (by omega)
   have h0 : (cyclePerm (s+2)).symm (coord1 (s+3) (by omega))=coord0 (s+3) (by omega) := by
     rw [←h01,Equiv.symm_apply_apply]

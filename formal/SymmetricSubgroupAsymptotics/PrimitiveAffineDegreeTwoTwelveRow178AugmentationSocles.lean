@@ -71,9 +71,9 @@ theorem complement_mem (g : Equiv.Perm (Fin 4)) : blockPerm g ∈ Top := by
     rcases hx with rfl | rfl
     · exact hc
     · exact hs
-  | one => simpa only [map_one] using Top.one_mem
-  | mul x y _ _ hx hy => simpa only [map_mul] using Top.mul_mem hx hy
-  | inv x _ hx => simpa only [map_inv] using Top.inv_mem hx
+  | one => simpa only [map_one] using! Top.one_mem
+  | mul x y _ _ hx hy => simpa only [map_mul] using! Top.mul_mem hx hy
+  | inv x _ hx => simpa only [map_inv] using! Top.inv_mem hx
 
 theorem translation_mem (v : Multiplicative Vector) :
     TernaryFourAugmentationAffineImage.translationPerm v ∈ Top :=

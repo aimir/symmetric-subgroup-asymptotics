@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryRegularEightSixKernelHead
 restricting to an actual regular-eight subgroup of a larger top. The
 original source module and inner kernel are unchanged by restriction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 variable {X : Type} [Finite X] {U : Subgroup (Equiv.Perm X)}

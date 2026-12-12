@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.AffineIrreducibleNormalGenerators
-import SymmetricSubgroupAsymptotics.NormalCoverQuotientSocles
+module
+
+public import SymmetricSubgroupAsymptotics.AffineIrreducibleNormalGenerators
+public import SymmetricSubgroupAsymptotics.NormalCoverQuotientSocles
+
+@[expose] public section
 
 /-! A faithful irreducible affine group inherits the all-quotient socle
 bound of its complement. Unlike an all-normal-generator theorem, this
@@ -7,6 +11,7 @@ requires no normal-chain property or bound on arbitrary complement normals.
 The actual right projection and every original quotient map are retained. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.AffineModel

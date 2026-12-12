@@ -1,10 +1,15 @@
-import Mathlib.LinearAlgebra.Projectivization.Subspace
-import Mathlib.LinearAlgebra.Projectivization.Cardinality
-import Mathlib.GroupTheory.GroupAction.FixingSubgroup
+module
+
+public import Mathlib.LinearAlgebra.Projectivization.Subspace
+public import Mathlib.LinearAlgebra.Projectivization.Cardinality
+public import Mathlib.GroupTheory.GroupAction.FixingSubgroup
+
+@[expose] public section
 
 /-! Canonical projective collineations and the actual coordinate-frame
 stabilizer. No semilinear classification is built into these definitions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical LinearAlgebra.Projectivization
@@ -25,7 +30,7 @@ def collineationGroup : Subgroup (Equiv.Perm (Points (F:=F) (n:=n))) where
   inv_mem' := by
     intro f hf p q r
     have hh := (hf (f.symm p) (f.symm q) (f.symm r)).symm
-    simpa only [Equiv.apply_symm_apply] using hh
+    simpa only [Equiv.apply_symm_apply] using! hh
 
 omit [Fintype n] [DecidableEq n] in
 @[simp] theorem mem_collineationGroup_iff (f : Equiv.Perm (Points (F:=F) (n:=n))) :

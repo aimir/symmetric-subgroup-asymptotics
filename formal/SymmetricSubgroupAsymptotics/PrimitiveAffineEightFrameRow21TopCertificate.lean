@@ -15,6 +15,7 @@ class-size exhaustion are all rechecked by Lean.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 noncomputable section
 open scoped BigOperators Classical

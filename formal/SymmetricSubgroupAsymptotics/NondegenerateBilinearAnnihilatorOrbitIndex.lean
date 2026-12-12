@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.BilinearNaturalDualOrbitTransfer
+module
+
+public import SymmetricSubgroupAsymptotics.BilinearNaturalDualOrbitTransfer
+
+@[expose] public section
 
 /-! A genuine base-field annihilator inherits the natural orbit lower
 bound via the actual preserved nondegenerate form. Both the subspace and
 the subgroup in the resulting index bound are the supplied actual J,L. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -47,14 +52,14 @@ theorem natural_orbit_lower_le_quotient_card_mul_index
   have hA0 : A ≠ 0 := by
     intro he
     have hAz : φ.val z = 0 := by
-      simpa only [he, LinearMap.zero_apply, map_zero] using hA z
+      simpa only [he, LinearMap.zero_apply, map_zero] using! hA z
     exact hφ hAz
   let v := (B.toDual hB).symm A
   have hvA : B v = A := (B.toDual hB).apply_symm_apply A
   have hv : v ≠ 0 := by
     intro he
     apply hA0
-    simpa only [he, map_zero] using hvA.symm
+    simpa only [he, map_zero] using! hvA.symm
   have horbit := BilinearNaturalDualOrbitTransfer.restricted_dualOrbit_card_eq
     B hB ρ hρ f hf v
   rw [hvA, hmap] at horbit

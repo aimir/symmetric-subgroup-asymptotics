@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourDerivedRegularPositive
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedAmbientHom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourDerivedRegularPositive
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedAmbientHom
+
+@[expose] public section
 
 /-! Literal ambient inclusion of the original fixed group's derived
 subgroup. The regular witness is chosen inside that derived subgroup,
 only for m>0. No equality with the full fixed group is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

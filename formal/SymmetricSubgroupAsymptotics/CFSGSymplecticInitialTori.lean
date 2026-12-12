@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCoxeterMonomial
-import SymmetricSubgroupAsymptotics.CFSGMonomialUnitRootAction
-import SymmetricSubgroupAsymptotics.CFSGSymplecticTerminalTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCoxeterMonomial
+public import SymmetricSubgroupAsymptotics.CFSGMonomialUnitRootAction
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticTerminalTorus
+
+@[expose] public section
 
 /-! Two actual coordinate tori in the original elementary C group.
 Both are conjugates of the already constructed terminal root word.

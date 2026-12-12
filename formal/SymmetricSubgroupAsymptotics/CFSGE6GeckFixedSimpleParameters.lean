@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckSignedSimpleParameters
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeRootGenerated
-import Mathlib.Algebra.Field.Subfield.Basic
-import Mathlib.Algebra.Group.TypeTags.Hom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckSignedSimpleParameters
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeRootGenerated
+public import Mathlib.Algebra.Field.Subfield.Basic
+public import Mathlib.Algebra.Group.TypeTags.Hom
+
+@[expose] public section
 
 /-! Literal parameter charts INSIDE both signs of the fixed E6 upper
 groups. Singleton coefficients lie in the actual sigma-fixed subfield;

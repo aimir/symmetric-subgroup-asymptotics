@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularSubspaceTail
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPositiveSubspace
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIsometryIndexRankOneOrbit
-import SymmetricSubgroupAsymptotics.CFSGSingularSubspaceIsometry
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularSubspaceTail
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPositiveSubspace
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIsometryIndexRankOneOrbit
+public import SymmetricSubgroupAsymptotics.CFSGSingularSubspaceIsometry
+
+@[expose] public section
 
 /-! Actual root words carry every full-rank original singular B
 subspace to the literal positive subspace. Rank one uses genuine scaled
 normalization, and the induction retains the SAME tail and its kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBMaximalSubspaceOrbit
@@ -24,7 +29,7 @@ theorem exists_scaled_normalize (h2 : (2 : K) ≠ 0) (n : ℕ)
   | zero => exact CFSGOrthogonalBIsometryIndexRankOneOrbit.exists_scalar_normalize K h2 v hv hz
   | succ n =>
     obtain ⟨g,hg⟩ := exists_normalize_singular K h2 n v hv hz
-    exact ⟨g,1,one_ne_zero,by simpa only [one_smul] using hg⟩
+    exact ⟨g,1,one_ne_zero,by simpa only [one_smul] using! hg⟩
 
 def naturalSubspace (h2 : (2 : K) ≠ 0) (n : ℕ) (g : elementaryRootGroup K n)
     (P : Subspaces (gram K n).toBilin') : Subspaces (gram K n).toBilin' :=

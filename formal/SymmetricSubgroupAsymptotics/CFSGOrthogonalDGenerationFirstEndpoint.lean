@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationCleanedOrbit
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationRootLineCommutators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationCleanedOrbit
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationRootLineCommutators
+
+@[expose] public section
 
 /-! In the first actual endpoint geometry the plus/minus root
 commutator recovers the entire original short-root line. Cancellation
 then recovers the pure original Weyl word inside the same subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationFirstEndpoint
@@ -46,6 +51,6 @@ theorem first_endpoint_recovery (s : ℕ) (H : Subgroup (Mat K (s + 4))ˣ)
     exact hm ▸ hg
   refine ⟨hA, ?_⟩
   have hw := H.mul_mem (H.inv_mem (hA 1)) hY
-  simpa only [inv_mul_cancel_left] using hw
+  simpa only [inv_mul_cancel_left] using! hw
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationFirstEndpoint

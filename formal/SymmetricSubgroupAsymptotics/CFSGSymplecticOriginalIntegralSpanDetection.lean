@@ -7,6 +7,7 @@ this does not assume the family spans the original source. -/
 set_option autoImplicit false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticOriginalIntegralSpanDetection
+attribute [local instance 100] LieRing.ofAssociativeRing
 open CFSG.Models.Chevalley CFSGSerreDiagram CFSGSymplecticSerreMatrices
 open CFSGSymplecticOriginalRootCandidates CFSGSymplecticOriginalPrimitiveFamily
 open CFSGSymplecticUniformRootCoordinates

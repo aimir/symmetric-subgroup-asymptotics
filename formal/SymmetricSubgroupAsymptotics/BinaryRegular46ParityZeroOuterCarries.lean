@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryRegular46ParityZeroOuterCarriesSquare3
 import SymmetricSubgroupAsymptotics.BinaryRegular46ParityZeroOuterCarriesSquare4
 import SymmetricSubgroupAsymptotics.BinaryRegular46ParityZeroOuterCarriesSquare5
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryRegular46ParityZeroOuterCarries
@@ -43,5 +46,5 @@ theorem square_carry (x : Offsets)
   rw [binaryLinearFunctional_ext_basis (target_basis _)] at hz
   have hdiv : (12 * i.val + j.val) / 12 = i.val := by omega
   have hmod : (12 * i.val + j.val) % 12 = j.val := by omega
-  simpa only [targetActual, hdiv, hmod] using hz
+  simpa only [targetActual, hdiv, hmod] using! hz
 end SymmetricSubgroupAsymptotics.BinaryRegular46ParityZeroOuterCarries

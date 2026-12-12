@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalizerEnvelope
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBorelRootNormalization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalizerEnvelope
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBorelRootNormalization
+
+@[expose] public section
 
 /-! Every element in the actual simultaneous positive/opposite normalizer
 normalizes EVERY literal root line. The proof retains torus/identity-word
@@ -64,7 +68,7 @@ theorem diagonalNormalizer_le_normalizer_root (K : Type) [Field K]
     rw [heq,mul_inv_cancel_right] at hh
     exact hh
   have hup1 := positive_mem_negative_normalizer_eq_one A hd hs hp ho K ε hε hA hidentity hr up hup hupV
-  have hgdp : g=dp := by simpa only [hup1,one_mul] using heq
+  have hgdp : g=dp := by simpa only [hup1,one_mul] using! heq
   have hnR : n∈NR := by
     apply Subgroup.mem_normalizer_iff_conj_image_eq.mpr
     have hh := identity_word_root_line A hd hs hp ho K w hw k

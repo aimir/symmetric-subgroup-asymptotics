@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.S8Seed29LowModels
 /-! One exact repeated-low-root binding above original8T29. Ordinary
 words prove both generator inclusions in the actual permutation groups. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.S8Seed29LowRoot11
 open S8Seed29LeftCosets S8Seed29LowModels

@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticMixedRootWord
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticMixedRootWord
+
+@[expose] public section
 
 /-! Actual mixed-root weights under the first two flag coordinates.
 The doubled shear term is retained until its parameter is proved zero. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticTransvectionGeometry

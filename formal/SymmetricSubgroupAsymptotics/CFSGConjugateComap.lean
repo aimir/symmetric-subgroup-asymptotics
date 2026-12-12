@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+
+@[expose] public section
 
 /-! Conjugation commutes with the literal preimage of any group map.
 No injectivity, quotient recognition, or fixed-lift hypothesis is needed. -/
@@ -24,6 +28,6 @@ theorem conjugate_comap_eq_of_conjugate_eq (f : G →* H) (R : Subgroup H)
     (R.comap f).map (MulAut.conj g).toMonoidHom =
       (R.comap f).map (MulAut.conj h).toMonoidHom := by
   have hh := congrArg (fun S : Subgroup H => S.comap f) he
-  simpa only [comap_conjugate] using hh
+  simpa only [comap_conjugate] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGConjugateComap

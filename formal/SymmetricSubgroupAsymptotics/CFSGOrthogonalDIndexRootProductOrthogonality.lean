@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootProductIntersection
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootProductSingularity
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootPairCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTwoDimensionalCompanion
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootProductIntersection
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootProductSingularity
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootPairCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTwoDimensionalCompanion
+
+@[expose] public section
 
 /-! The intrinsic commuting/root-product condition forces the sum of
 the SAME original D root planes to be Q-singular in every characteristic.
 The shared-axis quadratic obstruction, rather than division by two,
 supplies the characteristic-two necessity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootDisplacements
@@ -63,6 +68,6 @@ theorem root_product_planes_singular_sum (s : ℕ)
       splitQuadraticForm K (s + 4) p + splitQuadraticForm K (s + 4) q + B p q :=
     QuadraticMap.map_add (splitQuadraticForm K (s + 4)) p q
   simpa only [conjugateRootPlane_singular K s g p hp,
-    conjugateRootPlane_singular K s h q hq, hcross p hp q hq, zero_add] using hsum
+    conjugateRootPlane_singular K s h q hq, hcross p hp q hq, zero_add] using! hsum
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootDisplacements

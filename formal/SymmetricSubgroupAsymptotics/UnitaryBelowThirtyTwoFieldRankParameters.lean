@@ -1,9 +1,14 @@
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! Literal q^rank<32 with the classifier's rank-two guard leaves six
 unitary field/rank parameter pairs. This is elementary parameter
 arithmetic, not a completeness claim about finite actions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.UnitaryBelowThirtyTwoFieldRankParameters
 
 theorem parameters (r q : ℕ) (hr : 2 ≤ r) (hq : 2 ≤ q)

@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6CentralizerRootTransport
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightBound
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Logic.Equiv.Sum
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6CentralizerRootTransport
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightBound
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Logic.Equiv.Sum
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+@[expose] public section
 
 /-! The NINE orbit parameters are partitioned by their actual heights
 after arbitrary relative-Weyl transport and positive orientation. Their
 heights may change; their total parameter count remains exactly nine.
 The cutoff is the already proved finite lattice-root height bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -42,7 +47,7 @@ def allHeightRepEquiv (r : List (Fin 4)) :
 theorem sum_height_rep_card (r : List (Fin 4)) :
     (∑h : Fin (rootHeightBound CartanMatrix.E₆),Nat.card (HeightRep r h))=9 := by
   have hc := Nat.card_congr (allHeightRepEquiv r)
-  simpa only [Nat.card_sigma,Nat.card_fin] using hc
+  simpa only [Nat.card_sigma,Nat.card_fin] using! hc
 
 theorem product_height_parameter_card (r : List (Fin 4)) (q : ℕ) :
     (∏h : Fin (rootHeightBound CartanMatrix.E₆),q^Nat.card (HeightRep r h))=q^9 := by

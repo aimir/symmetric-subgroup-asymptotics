@@ -1,9 +1,12 @@
 import SymmetricSubgroupAsymptotics.BinaryRegularFullConstantPlaneOneActual
-import Mathlib.Data.Finite.Card
+import Mathlib.SetTheory.Cardinal.NatCard
 
 /-! The selected top test kills the actual central top component, rather
 than merely bounding its number of possible values. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -60,5 +63,5 @@ theorem actual_central_top_eq_one
   change E.canonicalPointLabels.permCongrHom t.val=
     E.canonicalPointLabels.permCongrHom (1 : Equiv.Perm (Fin 16))
   rw [map_one]
-  simpa only [hz,candidate_zero] using hi
+  simpa only [hz,candidate_zero] using! hi
 end SymmetricSubgroupAsymptotics.BinaryRegularFullConstantCentralTopTrivial

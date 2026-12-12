@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4MiddleCube
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4MiddleCube
+
+@[expose] public section
 
 /-! The degree-one middle roots form an actual three-direction cube.
 The two small closed checks concern only eight integral root vectors and
 three outer directions; they are not finite-field action tables. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityD4MiddleCubeStrings

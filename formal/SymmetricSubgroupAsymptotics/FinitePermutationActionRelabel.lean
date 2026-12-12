@@ -5,6 +5,9 @@ import Mathlib.Algebra.Group.Subgroup.Map
 The original subgroup, action and primitive/transitive predicates are
 transported together; no group-isomorphism-only substitute is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FinitePermutationActionRelabel
 

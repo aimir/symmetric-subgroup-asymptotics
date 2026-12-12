@@ -8,6 +8,7 @@ splits over the original field. Its linear characteristic-polynomial
 cofactor supplies an eigenvalue, hence a root of the minimal polynomial.
 No algebraic closure or finite-field counting is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteThreeQuadraticMinpoly
@@ -51,7 +52,7 @@ theorem exists_factorization (A : Module.End K V) (hd : Module.finrank K V = 3)
     omega
   refine ⟨a, -q.coeff 0, ?_⟩
   have heq : q = X - C (-q.coeff 0) := by
-    simpa only [C_neg, sub_neg_eq_add] using hqm.eq_X_add_C hqd
+    simpa only [C_neg, sub_neg_eq_add] using! hqm.eq_X_add_C hqd
   exact hq.trans (congrArg (fun r : K[X] => (X - C a) * r) heq)
 
 theorem exists_annihilating_pair (A : Module.End K V) (hd : Module.finrank K V = 3)
@@ -62,7 +63,7 @@ theorem exists_annihilating_pair (A : Module.End K V) (hd : Module.finrank K V =
   have hz := minpoly.aeval K A
   rw [hab] at hz
   simpa only [map_mul, aeval_sub, aeval_X, aeval_C,
-    Algebra.algebraMap_eq_smul_one] using hz
+    Algebra.algebraMap_eq_smul_one] using! hz
 
 theorem scalar_or_annihilating_pair (A : Module.End K V)
     (hd : Module.finrank K V = 3) (hmin : (minpoly K A).natDegree ≤ 2) :
@@ -73,7 +74,7 @@ theorem scalar_or_annihilating_pair (A : Module.End K V)
   rcases he with he | he
   · left
     obtain ⟨a, ha⟩ := minpoly.natDegree_eq_one_iff.mp he
-    exact ⟨a, by simpa only [Algebra.algebraMap_eq_smul_one] using ha.symm⟩
+    exact ⟨a, by simpa only [Algebra.algebraMap_eq_smul_one] using! ha.symm⟩
   · exact Or.inr (exists_annihilating_pair A hd he)
 
 end SymmetricSubgroupAsymptotics.FiniteThreeQuadraticMinpoly

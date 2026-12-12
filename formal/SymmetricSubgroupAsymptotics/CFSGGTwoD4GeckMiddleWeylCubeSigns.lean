@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortComplement
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4CubeComplement
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeEdges
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortComplement
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4CubeComplement
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeEdges
+
+@[expose] public section
 
 /-! The actual short Weyl word exchanges complementary middle cube roots.
 The corresponding original root words have primitive integral parameter
 signs. These are root-word identities, not an identification of an
 abstract rank-one group or its quotient action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

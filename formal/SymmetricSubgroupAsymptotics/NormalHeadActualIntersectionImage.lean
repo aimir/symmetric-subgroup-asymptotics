@@ -6,6 +6,9 @@ exactly the relative head of the same actual image. Saturating separate
 intersection and image bounds therefore retains the exact restriction
 surjectivity condition needed by the mixed-radical argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

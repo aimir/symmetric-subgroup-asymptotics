@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.OrbitProfileSingletonExtraction
-import SymmetricSubgroupAsymptotics.RepeatedMarkerFixedProfileBound
+module
+
+public import SymmetricSubgroupAsymptotics.OrbitProfileSingletonExtraction
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerFixedProfileBound
+
+@[expose] public section
 
 /-!
 # Original marker profiles including all fixed points
@@ -11,6 +15,7 @@ The original f! divisor and every exterior action are retained.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

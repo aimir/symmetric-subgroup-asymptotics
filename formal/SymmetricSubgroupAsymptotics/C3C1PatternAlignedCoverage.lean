@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.C1DegreeNinePatternDeletion
-import SymmetricSubgroupAsymptotics.C3PhysicalOwnerFirstFusion
-import SymmetricSubgroupAsymptotics.FusionSourceRestriction
-import SymmetricSubgroupAsymptotics.FusionAcceptedOrbitChartAt
+module
+
+public import SymmetricSubgroupAsymptotics.C1DegreeNinePatternDeletion
+public import SymmetricSubgroupAsymptotics.C3PhysicalOwnerFirstFusion
+public import SymmetricSubgroupAsymptotics.FusionSourceRestriction
+public import SymmetricSubgroupAsymptotics.FusionAcceptedOrbitChartAt
+
+@[expose] public section
 
 /-!
 # The exact c=1 pattern enters the aligned degree-nine cell
@@ -13,6 +17,7 @@ the complete first-owner predicate hold on the same physical model.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

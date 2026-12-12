@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.FiniteLinearActionOrderBound
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedQuadraticAction
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeProjectiveModel
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteLinearActionOrderBound
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedQuadraticAction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeProjectiveModel
+
+@[expose] public section
 
 /-! The ORIGINAL twisted-D model has the honest q^(4r²) matrix-space
 upper bound over the ACTUAL fixed field. The relative group already
 acts faithfully on its defining-fixed vector space of dimension2r. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDOriginalOrderUpper
@@ -43,6 +48,6 @@ theorem typeTwistedD_order_le_fixed_matrix_power (r : ℕ) (hr : 4≤r) (q : CFS
       Nat.card_le_card_of_surjective (QuotientGroup.mk' (Subgroup.center (relativeRootGroup (s+2) q)))
         (QuotientGroup.mk'_surjective _)
     _ ≤q.order^(4*(s+4)^2) := by
-      simpa only [Nat.add_assoc,Nat.reduceAdd] using relative_card_le_fixed_matrix_power (s+2) q
+      simpa only [Nat.add_assoc,Nat.reduceAdd] using! relative_card_le_fixed_matrix_power (s+2) q
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedDOriginalOrderUpper

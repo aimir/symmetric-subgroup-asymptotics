@@ -8,6 +8,7 @@ component costs three generators when its actual Sylow two-subgroup is
 elementary. Odd original stabilizers kill the true two-coordinate axis;
 all component, block, and physical-point charts are inherited unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ElementarySylowEightTwoBlockOrdinary
 
@@ -22,7 +23,7 @@ theorem genRank_le_three (P : Sylow 2 J) (hel : ∀ g : P, g^2 = 1)
   let S := OriginalBlockOrdinaryCompressionState.initialState J block
   let rho : J →* PermutationalWreathProduct block.Component block.Top block.Points := S.rho
   have hproduct : 4*Nat.card block.Points = 8 := by
-    simpa only [hr,Nat.card_fin] using block.degree_product
+    simpa only [hr,Nat.card_fin] using! block.degree_product
   have ht : Nat.card block.Points = 2 := by omega
   let e : block.Fibre × block.Points ≃ Fin 8 :=
     ActualBlockWreathEmbedding.productEquiv block.map block.map_equivariant block.base
@@ -41,10 +42,10 @@ theorem genRank_le_three (P : Sylow 2 J) (hel : ∀ g : P, g^2 = 1)
   have htopcard : Nat.card block.Top ≤ 2 := by
     have h := Nat.card_le_card_of_injective
       (MulAction.toPermHom block.Top block.Points) MulAction.toPerm_injective
-    simpa only [Nat.card_perm,ht,show Nat.factorial 2 = 2 by decide] using h
+    simpa only [Nat.card_perm,ht,show Nat.factorial 2 = 2 by decide] using! h
   have htop : MarkedC4.genRank block.Top ≤ 1 :=
     FiniteGroupBinaryOrderGenerators.genRank_le_of_card_le_two_pow block.Top 1
-      (by simpa only [pow_one] using htopcard)
+      (by simpa only [pow_one] using! htopcard)
   change MarkedC4.genRank J ≤ MarkedC4.genRank block.Component + MarkedC4.genRank block.Top at hh
   omega
 

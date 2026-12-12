@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.CFSGAlternatingSylowEvenIntersection
 /-! Every symmetric Sylow containing an alternating Sylow normalizes
 its literal ambient image, because that image is exactly the even part. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGAlternatingSylowAmbientNormalizer
@@ -22,7 +25,7 @@ theorem sylow_le_normalizer {X : Type*} [Fintype X] [DecidableEq X]
     constructor
     · intro h
       have hh := Q.mul_mem (Q.mul_mem (Q.inv_mem hg) h) hg
-      simpa only [inv_mul_cancel_left, mul_assoc, inv_mul_cancel_right, inv_mul_cancel, mul_one] using hh
+      simpa only [inv_mul_cancel_left, mul_assoc, inv_mul_cancel_right, inv_mul_cancel, mul_one] using! hh
     · intro h
       exact Q.mul_mem (Q.mul_mem hg h) (Q.inv_mem hg)
   have he : g * a * g⁻¹ ∈ alternatingGroup X ↔ a ∈ alternatingGroup X := by
@@ -30,7 +33,7 @@ theorem sylow_le_normalizer {X : Type*} [Fintype X] [DecidableEq X]
     constructor <;> intro h
     · have hh := congrArg (fun z : ℤˣ => (Perm.sign g)⁻¹ * z * Perm.sign g) h
       simpa only [inv_mul_cancel_left, mul_assoc, inv_mul_cancel_right, inv_mul_cancel,
-        one_mul, mul_one] using hh
+        one_mul, mul_one] using! hh
     · rw [h, mul_one, mul_inv_cancel]
   exact (and_congr hq he).symm
 

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAProjectivePointRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAProjectivePointRoots
+
+@[expose] public section
 
 /-! Exact conjugacy of the original PSL point-root groups by original
 SL matrices. The form changes contragrediently on the same vector space;
 no abstract automorphism recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeAProjectivePointRoots
@@ -37,7 +42,7 @@ theorem transvectionSL_conjugate (A : SL (F:=F) (n:=n))
     A*transvectionSL hf*A⁻¹=
       transvectionSL (show (f.comp A.toLin'.symm.toLinearMap) (A.toLin' v)=0 by
         simpa only [LinearMap.comp_apply,LinearEquiv.coe_coe,LinearEquiv.symm_apply_apply]
-          using hf) := by
+          using! hf) := by
   apply Matrix.SpecialLinearGroup.toLin'_injective
   rw [map_mul,map_mul,map_inv]
   apply LinearEquiv.ext
@@ -45,7 +50,7 @@ theorem transvectionSL_conjugate (A : SL (F:=F) (n:=n))
   change A.toLin' ((transvectionSL hf).toLin' (A.toLin'.symm x))=
     (transvectionSL (show (f.comp A.toLin'.symm.toLinearMap) (A.toLin' v)=0 by
       simpa only [LinearMap.comp_apply,LinearEquiv.coe_coe,LinearEquiv.symm_apply_apply]
-        using hf)).toLin' x
+        using! hf)).toLin' x
   simp only [transvectionSL_apply,map_add,map_smul,LinearEquiv.apply_symm_apply,
     LinearMap.comp_apply,LinearEquiv.coe_coe]
 

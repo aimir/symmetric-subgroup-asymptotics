@@ -1,27 +1,31 @@
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.Monster
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.YGroups
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.Mathieu22
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.M11
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.M12
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.M23
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.M24
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.HS
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.McL
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.Co2
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.J2
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.He
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.J1
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.J3
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.J4
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.Co3
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.Co1
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.Suz
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.HN
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.Th
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.ON
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.Ly
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.Ru
-import Mathlib.Tactic.DeriveFintype
+module
+
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.Monster
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.YGroups
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.Mathieu22
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.M11
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.M12
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.M23
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.M24
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.HS
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.McL
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.Co2
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.J2
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.He
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.J1
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.J3
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.J4
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.Co3
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.Co1
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.Suz
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.HN
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.Th
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.ON
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.Ly
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.Ru
+public import Mathlib.Tactic.DeriveFintype
+
+@[expose] public section
 
 namespace CFSG
 
@@ -31,7 +35,15 @@ inductive Sporadic
   | j1 | j2 | j3 | j4
   | co1 | co2 | co3 | fi22 | fi23 | fi24Prime
   | hs | mcl | he | ru | suz | onan | hn | ly | th | babyMonster | monster
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+instance : Fintype Sporadic where
+  elems := {.m11, .m12, .m22, .m23, .m24, .j1, .j2, .j3, .j4,
+    .co1, .co2, .co3, .fi22, .fi23, .fi24Prime, .hs, .mcl, .he,
+    .ru, .suz, .onan, .hn, .ly, .th, .babyMonster, .monster}
+  complete := by
+    intro s
+    cases s <;> simp
 
 namespace Sporadic
 

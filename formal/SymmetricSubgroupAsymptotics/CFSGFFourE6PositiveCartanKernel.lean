@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6CartanDiagonals
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeightLeadingKernel
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedPositiveSourceImage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6CartanDiagonals
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeightLeadingKernel
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedPositiveSourceImage
+
+@[expose] public section
 
 /-! The four actual folded Cartans have trivial centralizer in the ENTIRE
 positive E6 matrix group. Integral root degrees are separated before
 reduction and the primitive folded weights detect each height parameter.
 This proves positive injectivity for the SAME original F4 action image;
 full natural-group faithfulness is not asserted. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
@@ -85,8 +90,7 @@ theorem commuting_cartans_next_tail (K : Type) [Field K] (u : Positive K)
   apply (height_leading_zero_iff_next_tail CartanMatrix.E₆ CartanMatrix.E₆_diag
     CartanMatrix.E₆_transpose E6_positive_definite CartanMatrix.E₆_off_diag_nonpos K h hh u hu).mp
   exact hlead.trans (by
-    simp only [hz,zero_smul,Finset.sum_const_zero]
-    rfl)
+    simp only [hz,zero_smul,Finset.sum_const_zero])
 
 theorem positive_cartan_centralizer_trivial (K : Type) [Field K] (u : Positive K)
     (hc : ∀i : Fin 4,Commute (u.val : Matrix Index Index K) (fieldCartan K i)) : u=1 := by
@@ -99,7 +103,7 @@ theorem positive_cartan_centralizer_trivial (K : Type) [Field K] (u : Positive K
       exact Subgroup.mem_top u
     | succ n ih =>
       have he := commuting_cartans_next_tail K u hc ((n : ℤ)+1) (by omega) ih
-      simpa only [Nat.cast_add,Nat.cast_one,add_assoc] using he
+      simpa only [Nat.cast_add,Nat.cast_one,add_assoc] using! he
   have hu := ht (rootHeightBound CartanMatrix.E₆)
   rw [terminal_tail_eq_bot] at hu
   exact Subgroup.mem_bot.mp hu

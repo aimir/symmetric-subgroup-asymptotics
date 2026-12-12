@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordDiagramAction
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLatticeWord
-import SymmetricSubgroupAsymptotics.CFSGE6WeylDiscriminant
-import SymmetricSubgroupAsymptotics.CFSGExceptionalNormTwoBases
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordDiagramAction
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLatticeWord
+public import SymmetricSubgroupAsymptotics.CFSGE6WeylDiscriminant
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalNormTwoBases
+
+@[expose] public section
 
 /-! Original E6/E7/E8 positive-normalizing Weyl words have trivial lattice
 action. E6 uses the integral mod-three discriminant obstruction, so no

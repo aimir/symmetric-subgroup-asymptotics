@@ -15,6 +15,7 @@ The older finite sixteen-point locator is not assumed: its alternatives do
 not establish coverage of the nonzero-odd imprimitive quartet family. This
 adapter does not assert unconditional degree-two or T1 closure. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
 namespace PrimitiveAffineImprimitiveBlockTransfer.DegreeTwoClosedSourceAssembly

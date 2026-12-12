@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.ImprimitiveTopLogarithmicScaling
-import SymmetricSubgroupAsymptotics.ActualWreathChiefUnitMinimumRate
+module
+
+public import SymmetricSubgroupAsymptotics.ImprimitiveTopLogarithmicScaling
+public import SymmetricSubgroupAsymptotics.ActualWreathChiefUnitMinimumRate
+
+@[expose] public section
 
 /-! Sharper uniform scaling retains BOTH actual induced rates. The switch
 is at log_2(t)=4, not at a chosen group or grid row. This is a scalar pilot;
 no claim that an original source budget fits its final degree is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ImprimitiveMinimumRateScaling
 open ImprimitiveTopLogarithmicScaling ActualWreathChiefUnitMinimumRate
@@ -57,11 +62,11 @@ theorem ceiling_le_twice_rate (t : ℕ) (ht : 2 ≤ t) :
   have he : 1 ≤ e := by
     have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
       (by norm_num : (0 : ℝ) < 2) htR
-    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using hh
+    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using! hh
   have hv : 0 < v := Real.sqrt_pos.mpr (by linarith only [he])
   have hv1 : 1 ≤ v := by
     have hh := Real.sqrt_le_sqrt he
-    simpa only [Real.sqrt_one] using hh
+    simpa only [Real.sqrt_one] using! hh
   by_cases hh : (t : ℝ)/2 ≤ (t : ℝ)/v
   · have hnat : traceyPermutationGeneratorCeiling t ≤ t := by
       apply Nat.ceil_le.mpr

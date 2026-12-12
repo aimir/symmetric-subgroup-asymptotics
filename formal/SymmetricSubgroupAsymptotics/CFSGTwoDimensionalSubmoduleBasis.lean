@@ -1,10 +1,15 @@
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.Data.Fin.VecNotation
+module
+
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.Data.Fin.VecNotation
+
+@[expose] public section
 
 /-! A literal two-dimensional submodule has an actual independent pair
 of original ambient vectors spanning that SAME submodule. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwoDimensionalSubmoduleBasis
 variable {K I : Type*} [Field K] [Fintype I]
@@ -19,7 +24,7 @@ theorem span_pair_shear (v w : I → K) (c : K) :
   have hback : w ∈ Submodule.span K {v, c • v + w} := by
     have h := (Submodule.span K {v, c • v + w}).sub_mem hw'
       ((Submodule.span K {v, c • v + w}).smul_mem c hv')
-    simpa only [add_sub_cancel_left] using h
+    simpa only [add_sub_cancel_left] using! h
   apply le_antisymm
   · apply Submodule.span_le.mpr
     rintro x (hx | hx)
@@ -56,7 +61,7 @@ theorem exists_pair (P : Submodule K (I → K)) (hdim : Module.finrank K P = 2) 
     let x0 : P := ⟨x, hx⟩
     have he : x = b.repr x0 0 • v + b.repr x0 1 • w := by
       have hh := congrArg Subtype.val (b.sum_repr x0).symm
-      simpa only [Fin.sum_univ_two, Submodule.coe_add, Submodule.coe_smul] using hh
+      simpa only [Fin.sum_univ_two, Submodule.coe_add, Submodule.coe_smul] using! hh
     rw [he]
     exact (Submodule.span K {v, w}).add_mem
       ((Submodule.span K {v, w}).smul_mem _ hvs)

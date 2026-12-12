@@ -1,13 +1,18 @@
-import Mathlib.GroupTheory.Perm.Option
-import Mathlib.Algebra.Group.Subgroup.Ker
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import Mathlib.GroupTheory.Perm.Option
+public import Mathlib.Algebra.Group.Subgroup.Ker
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-! Actual singleton extensions along explicit point charts. The family
 is an image of point/source pairs, so overlaps are forgotten. No invariance
 of the source family and no fullness or counting premise are assumed.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.SingletonExtension

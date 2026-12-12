@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryCoordinateDisplacementCertificate
 /-! ONE actual8T30 point-orbit and head pilot. Each displayed basis
 relation is checked on eight original coordinates by Lean's kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1000000
@@ -54,7 +57,7 @@ theorem head_le_one (W : Subrepresentation rho) (hW : W.toSubmodule = chart1.spa
     termVector := term
     basis_eq j := by
       apply Subtype.ext
-      simpa only [Submodule.coe_sum] using radical_eq j }
+      simpa only [Submodule.coe_sum] using! radical_eq j }
   apply representationCoinvariants_finrank_le_of_displacementSubspace
     rho generators W D.submodule 1 D.le_generatorDisplacementSpan
   rw [D.finrank,hW,chart1.finrank]

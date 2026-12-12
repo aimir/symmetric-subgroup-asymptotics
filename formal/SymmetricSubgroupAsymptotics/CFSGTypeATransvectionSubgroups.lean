@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAProjectiveRootFamilies
-import SymmetricSubgroupAsymptotics.CFSGTypeAHyperplaneMembership
-import Mathlib.Tactic.Choose
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAProjectiveRootFamilies
+public import SymmetricSubgroupAsymptotics.CFSGTypeAHyperplaneMembership
+public import Mathlib.Tactic.Choose
+
+@[expose] public section
 
 /-! A nontrivial subgroup consisting entirely of original projective
 transvections is contained in one original point-root or hyperplane-root
 group. Nonidentity elements keep explicit original representative forms
 and vectors; closure gives the actual rank-one product condition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeATransvectionSubgroups
@@ -57,7 +62,7 @@ theorem subgroup_le_point_or_hyperplane (hn : 3≤n)
       (projection (transvectionSL (hfv i))*projection (transvectionSL (hfv j))) := by
     intro i j
     have hh := hAll _ (H.mul_mem i.val.property j.val.property)
-    simpa only [he i,he j] using hh
+    simpa only [he i,he j] using! hh
   rcases common_centre_or_axis_of_projective_products hn f v hfv hf hv hprod with hc|ha
   · left
     refine ⟨v i0,hv i0,?_⟩
@@ -67,7 +72,7 @@ theorem subgroup_le_point_or_hyperplane (hn : 3≤n)
       exact (pointRoot (v i0)).one_mem
     · let i : I := ⟨⟨x,hx⟩,by intro h;exact hx1 (congrArg Subtype.val h)⟩
       have hm := (pointRoot_mem_iff_centre
-        (by simpa only [Fintype.card_fin] using hn) (hfv i) (hf i) (hv i)).mpr (hc i i0)
+        (by simpa only [Fintype.card_fin] using! hn) (hfv i) (hf i) (hv i)).mpr (hc i i0)
       rw [←he i] at hm
       exact hm
   · right
@@ -78,7 +83,7 @@ theorem subgroup_le_point_or_hyperplane (hn : 3≤n)
       exact (hyperplaneRoot (f i0)).one_mem
     · let i : I := ⟨⟨x,hx⟩,by intro h;exact hx1 (congrArg Subtype.val h)⟩
       have hm := (hyperplaneRoot_mem_iff_axis
-        (by simpa only [Fintype.card_fin] using hn) (hfv i) (hf i) (hf i0) (hv i)).mpr (ha i i0)
+        (by simpa only [Fintype.card_fin] using! hn) (hfv i) (hf i) (hf i0) (hv i)).mpr (ha i i0)
       rw [←he i] at hm
       exact hm
 

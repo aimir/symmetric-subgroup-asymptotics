@@ -6,6 +6,7 @@ import Mathlib.GroupTheory.IndexNormal
 The proof restricts the actual quotient map to the simple determinant
 kernel. It does not identify a subgroup from its order in isolation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite
@@ -60,7 +61,7 @@ def equivGeneralThree_of_card11232
   let e := MonoidHom.ofInjective hf
   have he : Nat.card f.range=11232 := (Nat.card_congr e.toEquiv).symm.trans hL
   have ht : f.range=⊤ := Subgroup.eq_of_le_of_card_ge le_top (by
-    simpa only [Subgroup.card_top,card_GL_three] using he.ge)
+    simpa only [Subgroup.card_top,card_GL_three] using! he.ge)
   exact e.trans ((MulEquiv.subgroupCongr ht).trans Subgroup.topEquiv)
 
 end SymmetricSubgroupAsymptotics.StandardThreeDimensionalLinearGroups

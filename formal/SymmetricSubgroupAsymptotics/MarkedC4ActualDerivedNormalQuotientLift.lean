@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualNormalSubdirectFiltration
 of the original physical factor. Thus an ordinary original-action normal
 budget descends without inventing an action for the quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualDerivedNormalQuotientLift

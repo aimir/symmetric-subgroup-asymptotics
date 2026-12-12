@@ -12,6 +12,7 @@ degree.  No maximum and no deduplication of isomorphic list entries occurs.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -64,7 +65,7 @@ theorem finiteComparatorListStatistic_moment_le
       hweight hweight_sum
       (fun k _ => completeQuotientWeight_nonneg (R := Q k) J) q
     simpa [finiteComparatorListStatistic, div_eq_inv_mul,
-      Finset.mul_sum] using h
+      Finset.mul_sum] using! h
   calc
     (∑ J : Subgroup (Equiv.Perm (Fin b)),
         finiteComparatorListStatistic Q J ^ q) ≤

@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.ElementaryTransfer
-import SymmetricSubgroupAsymptotics.ElementaryParity
-import SymmetricSubgroupAsymptotics.ElementarySaddle
-import SymmetricSubgroupAsymptotics.SaddleBenchmarkEstimates
-import SymmetricSubgroupAsymptotics.DefinitionsVerified
+module
+
+public import SymmetricSubgroupAsymptotics.ElementaryTransfer
+public import SymmetricSubgroupAsymptotics.ElementaryParity
+public import SymmetricSubgroupAsymptotics.ElementarySaddle
+public import SymmetricSubgroupAsymptotics.SaddleBenchmarkEstimates
+public import SymmetricSubgroupAsymptotics.DefinitionsVerified
+
+@[expose] public section
 
 /-!
 # The elementary benchmark estimate and the implication T1 → T3
@@ -14,6 +18,7 @@ proved saddle estimate then give the approved first correction.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

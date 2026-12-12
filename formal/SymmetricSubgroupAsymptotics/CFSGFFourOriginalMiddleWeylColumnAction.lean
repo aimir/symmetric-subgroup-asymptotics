@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleWeylColumnAction
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalFoldedEquivalence
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleWeylColumnAction
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalFoldedEquivalence
+
+@[expose] public section
 
 /-! The selected column certificate concerns literal words in the SAME
 original F4 Model. The unconditional parameter-preserving equivalence
 transports these words to the proved norm26 action. A single-column
 equality is not a whole-word identity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix

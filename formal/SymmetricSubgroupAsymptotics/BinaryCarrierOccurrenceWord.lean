@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierWordCoordinates
-import Mathlib.Data.List.OfFn
-import Mathlib.Algebra.Group.Equiv.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWordCoordinates
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Algebra.Group.Equiv.Basic
+
+@[expose] public section
 
 /-! An explicitly enumerated original occurrence product is an ordered
 word in exactly those factors. The enumeration changes only positions;
 it neither identifies repeated factors nor changes their group structures.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierOccurrenceWord

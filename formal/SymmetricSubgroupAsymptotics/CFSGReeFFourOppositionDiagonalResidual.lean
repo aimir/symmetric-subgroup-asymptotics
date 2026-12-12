@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOppositionWordAction
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMinimalParabolics
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBorelIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOppositionWordAction
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMinimalParabolics
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBorelIntersection
+
+@[expose] public section
 
 /-! Equal lattice actions leave a genuine diagonal residual in the SAME
 original fixed Model. In particular opposition need only commute with
 each relative reflection modulo that actual diagonal subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -34,7 +39,7 @@ theorem opposition_square_mem_diagonal (m : ℕ) :
     (oppositionRelativeWord++oppositionRelativeWord) [] he
   rw [modelWeylWord_append,modelWeylWord_oppositionRelativeWord] at hr
   change relativeOpposition m*relativeOpposition m∈CFSGFFourOriginalBruhatCells.modelDiagonalPart (Field m)
-  simpa only [modelWeylWord,inv_one,mul_one] using hr
+  simpa only [modelWeylWord,inv_one,mul_one] using! hr
 
 theorem opposition_simple_residual_mem_diagonal (m : ℕ) (b : Bool) :
     oppositionFixed m*simpleWeyl m b*(oppositionFixed m)⁻¹*(simpleWeyl m b)⁻¹∈fixedDiagonal m := by
@@ -50,6 +55,6 @@ theorem opposition_simple_residual_mem_diagonal (m : ℕ) (b : Bool) :
     modelWeylWord_oppositionRelativeWord,←simpleWeyl_val_modelWord] at hr
   change relativeOpposition m*(simpleWeyl m b).val*(relativeOpposition m)⁻¹*
     ((simpleWeyl m b).val)⁻¹∈CFSGFFourOriginalBruhatCells.modelDiagonalPart (Field m)
-  simpa only [mul_inv_rev,mul_assoc] using hr
+  simpa only [mul_inv_rev,mul_assoc] using! hr
 
 end SymmetricSubgroupAsymptotics.CFSGReeFFourOppositionDiagonalResidual

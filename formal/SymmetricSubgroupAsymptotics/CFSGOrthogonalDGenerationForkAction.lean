@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationForkTorus
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryCyclePermutation
-import SymmetricSubgroupAsymptotics.CFSGMatrixPairRotationAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationForkTorus
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryCyclePermutation
+public import SymmetricSubgroupAsymptotics.CFSGMatrixPairRotationAction
+
+@[expose] public section
 
 /-! The original D fork Weyl word over an arbitrary field. The second
 crossed coordinate rotation has the reverse orientation; keeping it is

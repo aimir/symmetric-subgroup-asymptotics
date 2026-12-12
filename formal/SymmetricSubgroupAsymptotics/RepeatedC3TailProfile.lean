@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.OrbitProfileProductConjugation
-import SymmetricSubgroupAsymptotics.OrbitProfileUpperWeights
-import SymmetricSubgroupAsymptotics.OrbitProfileProductSum
-import SymmetricSubgroupAsymptotics.TernaryProductGraphBound
-import SymmetricSubgroupAsymptotics.C1LowNaturality
-import SymmetricSubgroupAsymptotics.C1PhysicalWeight
+module
+
+public import SymmetricSubgroupAsymptotics.OrbitProfileProductConjugation
+public import SymmetricSubgroupAsymptotics.OrbitProfileUpperWeights
+public import SymmetricSubgroupAsymptotics.OrbitProfileProductSum
+public import SymmetricSubgroupAsymptotics.TernaryProductGraphBound
+public import SymmetricSubgroupAsymptotics.C1LowNaturality
+public import SymmetricSubgroupAsymptotics.C1PhysicalWeight
+
+@[expose] public section
 
 /-!
 # Original-weight profiles with every regular C3 orbit extracted
@@ -16,6 +20,7 @@ is neither asserted nor needed by the upper-assembly theorem.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -63,7 +68,7 @@ abbrev Product (c m : ℕ) := OrbitProfileProductGroup (multiplicity c) (action 
 
 def tailPermAt (c m : ℕ) (f : Product c m)
     (j : Fin (multiplicity c (.inr PUnit.unit))) : Equiv.Perm (Fin m) := by
-  simpa only [action, points] using (f (.inr PUnit.unit) j).1
+  simpa only [action, points] using! (f (.inr PUnit.unit) j).1
 
 def tailPerm (c m : ℕ) (f : Product c m) : Equiv.Perm (Fin m) := by
   exact tailPermAt c m f (tailIndex c)
@@ -71,7 +76,7 @@ def tailPerm (c m : ℕ) (f : Product c m) : Equiv.Perm (Fin m) := by
 def tailNormalizerPermAt (c m : ℕ)
     (a : OrbitProfileCoordinates (points m) (multiplicity c) (action m)) :
     Fin (multiplicity c (.inr PUnit.unit)) → Equiv.Perm (Fin m) := fun j => by
-  simpa only [action, points] using (a.2 (.inr PUnit.unit) j).1
+  simpa only [action, points] using! (a.2 (.inr PUnit.unit) j).1
 
 def tailNormalizerPerm (c m : ℕ)
     (a : OrbitProfileCoordinates (points m) (multiplicity c) (action m)) :
@@ -261,12 +266,12 @@ theorem assembled_card_le (c d m : ℕ) (hm : 0 < m) {X : Type}
     omega
   have hternaryF : Fintype.card (Subgroup.normalizer
       (ternaryRegularAction : Set (Equiv.Perm TernaryCyclic))) = 6 := by
-    simpa only [Nat.card_eq_fintype_card] using
+    simpa only [Nat.card_eq_fintype_card] using!
       ternaryRegularAction_normalizer_card
   have htailF : Fintype.card (Subgroup.normalizer
       ((⊤ : Subgroup (Equiv.Perm (Fin m))) : Set (Equiv.Perm (Fin m)))) =
         m.factorial := by
-    simpa only [Nat.card_eq_fintype_card] using htail
+    simpa only [Nat.card_eq_fintype_card] using! htail
   have hden :
       (∏ i, (Nat.card (Subgroup.normalizer
           (action m i : Set (Equiv.Perm (points m i)))) : ℝ) ^
@@ -283,7 +288,7 @@ theorem assembled_card_le (c d m : ℕ) (hm : 0 < m) {X : Type}
     rw [hternaryF, htailF]
     norm_num
   rw [hdegree, hden] at h
-  simpa only [Nat.cast_mul, Nat.cast_add, Nat.cast_one, Nat.cast_pow] using h
+  simpa only [Nat.cast_mul, Nat.cast_add, Nat.cast_one, Nat.cast_pow] using! h
 
 end RepeatedC3TailProfile
 end SymmetricSubgroupAsymptotics

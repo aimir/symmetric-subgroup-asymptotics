@@ -6,6 +6,9 @@ remaining numerical payload asks only for the sufficient outer budget.
 All other numerical callback scopes, the23-sporadic good-Sylow guard, and
 the four published bundles remain explicit. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

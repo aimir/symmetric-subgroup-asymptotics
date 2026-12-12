@@ -8,6 +8,7 @@ transitive action. A fixed-point count is both a divisor of the actual
 normalizer/Sylow relative index and congruent to the action degree.
 The final small arithmetic obstruction uses only divisors of 7 squared. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SylowIntersectionDegreeObstruction
@@ -26,7 +27,7 @@ theorem exists_fixed_card_dvd_and_modEq (p : ℕ) [Fact p.Prime]
     ∃ d : ℕ, 0<d ∧
       d ∣ (P : Subgroup G).relIndex (Subgroup.normalizer (P : Set G)) ∧
       Nat.ModEq q (Nat.card X) d := by
-  obtain ⟨x,hx⟩ := P.2.nonempty_fixed_point_of_prime_not_dvd_card X hdegree
+  obtain ⟨x,hx⟩ := P.isPGroup.nonempty_fixed_point_of_prime_not_dvd_card X hdegree
   letI : Nonempty (fixedPoints P X) := ⟨⟨x,hx⟩⟩
   refine ⟨Nat.card (fixedPoints P X),Nat.card_pos,?_,?_⟩
   · exact SylowFixedPointNormalizerOrbit.fixed_card_dvd_normalizer_relIndex p P x hx

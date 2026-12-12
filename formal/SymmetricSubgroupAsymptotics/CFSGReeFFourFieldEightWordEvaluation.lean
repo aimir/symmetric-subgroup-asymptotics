@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightWordTemplates
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightFixedSelectedWord
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylInvolutions
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightWordTemplates
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightFixedSelectedWord
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylInvolutions
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! The selected70 signed simple roots evaluate to the same actual
 original fixed-group element. Zero parameters and reversed Weyl shells
 are justified in the actual original Model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightWordEvaluation

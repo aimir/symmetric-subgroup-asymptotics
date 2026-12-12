@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.BinaryGenericPairLeadingGeneratorBound
 most seven. Only the two abstract orbits of a missing quadratic pair are
 used; no invariant-module family or point action is enumerated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryFourQuadraticPairWidth
 open BinaryElementaryPairMonomialWidth BinaryBooleanFourPolynomialCoordinates

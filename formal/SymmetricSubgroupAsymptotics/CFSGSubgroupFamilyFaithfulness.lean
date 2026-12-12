@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyPermutation
-import SymmetricSubgroupAsymptotics.CFSGInnerActionFaithfulness
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyPermutation
+public import SymmetricSubgroupAsymptotics.CFSGInnerActionFaithfulness
+
+@[expose] public section
 
 /-! A nontrivial proper subgroup of a simple group makes every stable,
 injectively labelled subgroup family a faithful automorphism geometry.
 The original labels and their literal subgroup maps are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyFaithfulness
 open CFSGSubgroupFamilyPermutation
@@ -17,7 +22,7 @@ theorem permutationHom_injective (L : X → Subgroup G) (hinj : Function.Injecti
   apply CFSGInnerActionFaithfulness.injective_of_inner_nontrivial
   by_contra h
   have hall : ∀ g : G, permutationHom L hinj hstable (MulAut.conj g) = 1 := by
-    simpa only [not_exists, not_not] using h
+    simpa only [not_exists, not_not] using! h
   have hmap (g : G) : (L x₀).map (MulAut.conj g).toMonoidHom = L x₀ := by
     have he := label_permutation L hinj hstable (MulAut.conj g) x₀
     rw [hall] at he

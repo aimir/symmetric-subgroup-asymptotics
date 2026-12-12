@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleParameterMatrixEntries
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleParameterMatrixEntries
+
+@[expose] public section
 
 /-! A computable sparse exponent-list language for one selected middle
 Weyl residual column. Equality is certified by finite parity counts,
 without invoking noncomputable polynomial-ring arithmetic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleScalarPolynomialData
 open CFSGFFourE6MiddleWeylColumnPilot CFSGFFourE6NormQuotientCoefficientPilot

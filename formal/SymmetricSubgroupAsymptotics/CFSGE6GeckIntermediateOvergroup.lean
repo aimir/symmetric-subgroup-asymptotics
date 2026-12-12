@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedUpperNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedUpperNormalizer
+
+@[expose] public section
 
 /-! The intrinsic upper-normalizer and Weyl-extraction statements restrict
 to every actual intermediate group between the fixed-root-generated
 subgroup and the fixed-action preimage. In particular they apply to J
 itself, without adjoining the whole diagonal preimage. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

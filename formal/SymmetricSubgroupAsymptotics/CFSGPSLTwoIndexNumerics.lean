@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGPSLTwoPermutationDegree
-import SymmetricSubgroupAsymptotics.CFSGPSLTwoLeastIndexOrder
-import SymmetricSubgroupAsymptotics.CFSGPSLTwoOuterBound
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsBounds
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPSLTwoPermutationDegree
+public import SymmetricSubgroupAsymptotics.CFSGPSLTwoLeastIndexOrder
+public import SymmetricSubgroupAsymptotics.CFSGPSLTwoOuterBound
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsBounds
+
+@[expose] public section
 
 /-! The two literal simple-index assertions for PSL2 over every finite
 field of cardinality at least four. The small fields four and five use
 the same faithful coset/order argument, without an A5 identification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPSLTwoGeometry
@@ -16,7 +21,7 @@ variable {F : Type} [Field F] [Finite F] [IsSimpleGroup (PSL (F:=F))]
 theorem proper_index_ge_four (hq : 4≤Nat.card F)
     (H : Subgroup (PSL (F:=F))) (hH : H≠⊤) : 4≤H.index := by
   have hcore : H.normalCore=⊥ := by
-    rcases IsSimpleGroup.eq_bot_or_eq_top_of_normal H.normalCore H.normalCore_normal with h|h
+    rcases IsSimpleGroup.eq_bot_or_eq_top_of_normal H.normalCore with h|h
     · exact h
     · exact (hH (top_le_iff.mp (h ▸ H.normalCore_le))).elim
   let f : PSL (F:=F)→*Equiv.Perm (PSL (F:=F) ⧸ H) :=
@@ -25,7 +30,7 @@ theorem proper_index_ge_four (hq : 4≤Nat.card F)
     apply f.ker_eq_bot_iff.mp
     exact (Subgroup.normalCore_eq_ker H).symm.trans hcore
   have hc : Nat.card (PSL (F:=F))≤H.index.factorial := by
-    simpa only [Nat.card_perm,←H.index_eq_card] using Nat.card_le_card_of_injective f hf
+    simpa only [Nat.card_perm,←H.index_eq_card] using! Nat.card_le_card_of_injective f hf
   by_contra hs
   have hsmall : H.index.factorial≤6 := by
     have hh := Nat.factorial_le (by omega : H.index≤3)

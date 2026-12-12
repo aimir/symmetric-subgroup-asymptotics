@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMiddleTorusAction
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleNegativeFamily
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeRootIntersections
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMiddleTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleNegativeFamily
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeRootIntersections
+
+@[expose] public section
 
 /-! Actual negative middle coordinates in the original Ree quotient.
 Conjugation of the genuine positive block is identified with the intrinsic
 negative q-squared block by membership and exact cardinality. This is only
 the unipotent block, with no whole rank-one Suzuki identification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeMiddleCoordinates
@@ -63,7 +68,7 @@ theorem original_middle_conjugate_block (m : ℕ) (hm : 0<m) :
       (originalRootBlock m hm true)).toEquiv
     change Nat.card (originalRootBlock m hm true)=
       Nat.card ((originalRootBlock m hm true).map (MulAut.conj (originalMiddleWeyl m hm)).toMonoidHom) at hc
-    simpa only [←hc,originalRootBlock_card,originalNegativeRootBlock_card,ite_true] using
+    simpa only [←hc,originalRootBlock_card,originalNegativeRootBlock_card,ite_true] using!
       (le_rfl : ((2 : ℕ)^(2*m+1))^2≤((2 : ℕ)^(2*m+1))^2)
 
 def originalNegativeMiddleEquiv (m : ℕ) (hm : 0<m) :

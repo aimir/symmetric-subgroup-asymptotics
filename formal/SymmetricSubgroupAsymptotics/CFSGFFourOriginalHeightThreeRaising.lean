@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightThreeImages
-import SymmetricSubgroupAsymptotics.CFSGSerreCrossNodeCommutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightThreeImages
+public import SymmetricSubgroupAsymptotics.CFSGSerreCrossNodeCommutation
+
+@[expose] public section
 
 /-! The twelve simple raising operations on the three original
 height-two vectors. Their images are integral combinations of the

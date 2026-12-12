@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoSimpleWeylNegative
-import SymmetricSubgroupAsymptotics.CFSGGTwoOrthogonalWeylAxes
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalWeylSquares
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveTorusAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoSimpleWeylNegative
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOrthogonalWeylAxes
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalWeylSquares
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveTorusAction
+
+@[expose] public section
 
 /-! All twelve actual simple-Weyl actions on the six ORIGINAL positive
 root words, with signs and the two negative simple roots retained. The
 proof uses definitions, two orthogonal pairs, and literal Weyl-square torus
 weights; no Bruhat or root-recognition hypothesis is imposed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoOriginalSimpleWeylTransport
@@ -41,13 +46,13 @@ private theorem short_square_root (j : Fin 6) (t : K) :
     (shortWord K*shortWord K)*positiveModel K j t*(shortWord K*shortWord K)⁻¹=
       positiveModel K j (t*(rootScale K (-1,1) j:K)) := by
   rw [shortWord_square]
-  simpa only [torusPair,torusNode_one,mul_one] using torusPair_positiveModel K (-1,1) j t
+  simpa only [torusPair,torusNode_one,mul_one] using! torusPair_positiveModel K (-1,1) j t
 
 private theorem long_square_root (j : Fin 6) (t : K) :
     (longWord K*longWord K)*positiveModel K j t*(longWord K*longWord K)⁻¹=
       positiveModel K j (t*(rootScale K (1,-1) j:K)) := by
   rw [longWord_square]
-  simpa only [torusPair,torusNode_one,one_mul] using torusPair_positiveModel K (1,-1) j t
+  simpa only [torusPair,torusNode_one,one_mul] using! torusPair_positiveModel K (1,-1) j t
 
 theorem short_one (t : K) :
     shortWord K*positiveModel K 1 t*(shortWord K)⁻¹=positiveModel K 4 t := by
@@ -70,29 +75,29 @@ theorem long_four (t : K) :
 theorem short_three (t : K) :
     shortWord K*positiveModel K 3 t*(shortWord K)⁻¹=positiveModel K 2 (-t) := by
   apply conjugate_image (shortWord K) (positiveModel K 2 t) _ _ (short_two K t)
-  simpa [rootScale] using short_square_root K 2 t
+  simpa [rootScale] using! short_square_root K 2 t
 
 theorem short_four (t : K) :
     shortWord K*positiveModel K 4 t*(shortWord K)⁻¹=positiveModel K 1 (-t) := by
   apply conjugate_image (shortWord K) (positiveModel K 1 t) _ _ (short_one K t)
-  simpa [rootScale,show (-1:K)^3=(-1:K) by ring] using short_square_root K 1 t
+  simpa [rootScale,show (-1:K)^3=(-1:K) by ring] using! short_square_root K 1 t
 
 theorem long_two (t : K) :
     longWord K*positiveModel K 2 t*(longWord K)⁻¹=positiveModel K 0 (-t) := by
   apply conjugate_image (longWord K) (positiveModel K 0 t) _ _ (long_zero K t)
-  simpa [rootScale] using long_square_root K 0 t
+  simpa [rootScale] using! long_square_root K 0 t
 
 theorem long_five (t : K) :
     longWord K*positiveModel K 5 t*(longWord K)⁻¹=positiveModel K 4 (-t) := by
   apply conjugate_image (longWord K) (positiveModel K 4 t) _ _ (long_four K t)
-  simpa [rootScale] using long_square_root K 4 t
+  simpa [rootScale] using! long_square_root K 4 t
 
 theorem short_five (t : K) :
     shortWord K*positiveModel K 5 t*(shortWord K)⁻¹=positiveModel K 5 t := by
   apply mul_inv_eq_iff_eq_mul.mpr
   apply (modelEquivNatural K).injective
   apply Subtype.ext
-  simpa only [map_mul,shortWord_native,positiveModel_native,Subgroup.coe_mul] using
+  simpa only [map_mul,shortWord_native,positiveModel_native,Subgroup.coe_mul] using!
     (short_highest_commute K t).eq
 
 theorem long_three (t : K) :
@@ -100,7 +105,7 @@ theorem long_three (t : K) :
   apply mul_inv_eq_iff_eq_mul.mpr
   apply (modelEquivNatural K).injective
   apply Subtype.ext
-  simpa only [map_mul,longWord_native,positiveModel_native,Subgroup.coe_mul] using
+  simpa only [map_mul,longWord_native,positiveModel_native,Subgroup.coe_mul] using!
     (long_middle_commute K t).eq
 
 /-- Exact signed image; only the omitted simple root is negative. -/

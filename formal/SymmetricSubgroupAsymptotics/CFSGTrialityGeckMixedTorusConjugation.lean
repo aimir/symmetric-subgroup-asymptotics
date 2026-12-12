@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortTorusConjugation
-import SymmetricSubgroupAsymptotics.CFSGTrialityNormTorusScalars
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortTorusConjugation
+public import SymmetricSubgroupAsymptotics.CFSGTrialityNormTorusScalars
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Literal cross-actions of the two relative simple torus words.
 The short word contributes the actual cubic Frobenius norm on the
@@ -42,7 +46,7 @@ private theorem middle_outer_root (K : Type) [Field K] (a : Kˣ) (i : Fin 3) (t 
   have he := torus_conjugate_positive (CartanMatrix.D 4) (CartanMatrix.D_transpose 4)
     D4_positive_definite Base Index K 1 (outerNode i) a t
   rw [middle_outer_pairing] at he
-  simpa only [zpow_neg_one] using he
+  simpa only [zpow_neg_one] using! he
 
 private theorem outer_middle_root (K : Type) [Field K] (a : Kˣ) (i : Fin 3) (t : K) :
     parameterTorus (CartanMatrix.D 4) (CartanMatrix.D_transpose 4)
@@ -54,7 +58,7 @@ private theorem outer_middle_root (K : Type) [Field K] (a : Kˣ) (i : Fin 3) (t 
   have he := torus_conjugate_positive (CartanMatrix.D 4) (CartanMatrix.D_transpose 4)
     D4_positive_definite Base Index K (outerNode i) 1 a t
   rw [outer_middle_pairing] at he
-  simpa only [zpow_neg_one] using he
+  simpa only [zpow_neg_one] using! he
 
 theorem middleTorus_middle (K : Type) [Field K] (a : Kˣ) (t : K) :
     middleTorus K a*canonicalRoot rawData K false 1 t*(middleTorus K a)⁻¹ =
@@ -66,7 +70,7 @@ theorem middleTorus_middle (K : Type) [Field K] (a : Kˣ) (t : K) :
       (Pi.single 1 (1:ℤ) : Fin 4→ℤ) (Pi.single 1 (1:ℤ) : Fin 4→ℤ) = 2
     decide
   rw [hpair] at he
-  simpa only [zpow_ofNat] using he
+  simpa only [zpow_ofNat] using! he
 
 theorem middleTorus_short (K : Type) [Field K] (sigma : K≃+*K)
     (a : Kˣ) (ha : sigma (a:K)=(a:K)) (t : K) :

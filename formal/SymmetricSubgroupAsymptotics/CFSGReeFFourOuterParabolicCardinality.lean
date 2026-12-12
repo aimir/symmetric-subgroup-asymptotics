@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleParabolicCardinality
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOuterAssociatedImage
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleParabolicCardinality
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOuterAssociatedImage
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! Two actual disjoint Bruhat cells give the outer parabolic lower
 bound, including the binary parameter. Its already constructed associated
@@ -8,6 +12,7 @@ image has at most six elements at zero, so the literal normal graded
 two-kernel has at least2048 elements. No containment of this kernel in the
 derived group or in the positive subgroup is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOuterParabolicCardinality
@@ -64,7 +69,7 @@ theorem outerParabolic_card_lower (m : ℕ) :
 
 theorem outerParabolic_zero_card_lower : 12288 ≤ Nat.card (outerParabolic 0) := by
   have h := outerParabolic_card_lower 0
-  norm_num at h
+  change 12288 ≤ Nat.card (outerParabolic 0) at h
   exact h
 
 theorem gradedKernel_zero_card_lower : 2048 ≤ Nat.card (gradedKernel 0) := by

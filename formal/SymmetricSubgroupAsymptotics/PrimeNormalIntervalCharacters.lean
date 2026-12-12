@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.PGroupNormalIndexP
+module
+
+public import SymmetricSubgroupAsymptotics.PGroupNormalIndexP
+
+@[expose] public section
 
 /-! Nonzero invariant characters on strict original normal intervals in
 finite p-groups. A whole-ambient normal index-p top step provides the
@@ -6,6 +10,7 @@ actual character. Its mapped kernel contains the given lower subgroup.
 In particular every proper original normal subgroup of G' is annihilated
 by a nonzero whole-G invariant character of the actual G'. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

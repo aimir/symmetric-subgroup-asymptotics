@@ -1,14 +1,19 @@
-import Mathlib.Algebra.BigOperators.Group.List.Basic
-import Mathlib.Data.List.Count
-import Mathlib.Data.Fintype.Fin
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.Abel
+module
+
+public import Mathlib.Algebra.BigOperators.Group.List.Basic
+public import Mathlib.Data.List.Count
+public import Mathlib.Data.Fintype.Fin
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Module
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! Counts and the literal additive degree of a three-letter operator
 word. These finite identities keep later root-string proofs uniform
 instead of enumerating all eighty-one length-four words. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGThreeLetterWordDegree
 

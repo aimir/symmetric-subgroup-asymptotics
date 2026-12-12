@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.C1DegreeNineRankBudgetWithoutCatalogue
 /-! Deleting the same actual nonmarker orbit preserves the same full source
 pattern; install its newly proved rank budget without a strict-head premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics

@@ -7,6 +7,9 @@ generator projects into one literal product coordinate, or into the
 identity. The finite p-group Frattini selection is made only after the
 whole such family is shown to generate the original source. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -24,9 +27,9 @@ theorem primeRank_le_genRank :
   have hspan : Submodule.span (ZMod p) (Set.range v) = ⊤ := by
     apply primeEvaluation_span_eq_top_of_generates p
       (fun s : S => (s : G))
-    simpa only [Subtype.range_coe_subtype, Finset.setOf_mem] using hgen
+    simpa only [Subtype.range_coe_subtype, Finset.setOf_mem] using! hgen
   have h := finrank_le_of_span_eq_top hspan
-  simpa only [Subspace.dual_finrank_eq, Fintype.card_coe, hS] using h
+  simpa only [Subspace.dual_finrank_eq, Fintype.card_coe, hS] using! h
 
 variable {I : Type*} [Fintype I]
     (P : I → Type*) [∀ i, Group (P i)]
@@ -64,7 +67,7 @@ theorem exists_adapted_generators (hG : IsPGroup p G)
     (MonoidHom.id G) Function.surjective_id
   let S : Finset G := T.image z
   refine ⟨S, Finset.card_image_le.trans (hT.trans (primeRank_le_genRank p)), ?_, ?_⟩
-  · simpa only [S, Finset.coe_image, MonoidHom.coe_id, Set.image_id] using hTgen
+  · simpa only [S, Finset.coe_image, MonoidHom.coe_id, Set.image_id] using! hTgen
   · intro g hg
     obtain ⟨a, _, rfl⟩ := Finset.mem_image.mp hg
     exact a.property

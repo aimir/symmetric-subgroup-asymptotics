@@ -26,7 +26,8 @@ theorem augmentation_uniform (W : Submodule ActingRing augmentation.asSubmodule)
     ModuleGeneratedBy ActingRing W 1 := by
   let e : augmentation.asSubmodule ≃ₗ[ZMod 2] Rect :=
     augmentationChart.equiv.symm.trans rectangularCoordinates
-  apply ModuleGeneratedBy.one_of_matrixUnits (by decide : 2 ≤ 4) e unitScalar
+  apply ModuleGeneratedBy.one_of_matrixUnits (R := ActingRing) (M := augmentation.asSubmodule)
+    (by decide : 2 ≤ 4) e unitScalar
   intro i j x
   have hx : augmentationChart.inclusion (augmentationChart.coordinates x.1) = x.1 :=
     (augmentationChart.mem_iff _).mp x.property
@@ -82,11 +83,11 @@ private theorem constants_polynomial_span :
     have hm : (∑ i : Fin 4, v i • e (b i)) ∈ P :=
       P.sum_mem (fun i _ ↦ P.smul_of_tower_mem (v i) (hb i))
     have heq : (∑ i : Fin 4, v i • e (b i)) = e x := by
-      simpa only [map_sum, map_smul] using congrArg e hx
+      simpa only [map_sum, map_smul] using! congrArg e hx
     exact heq ▸ hm
   apply top_unique
   intro x _
-  simpa only [LinearEquiv.apply_symm_apply] using hall (e.symm x)
+  simpa only [LinearEquiv.apply_symm_apply] using! hall (e.symm x)
 
 theorem constants_uniform (W : Submodule ActingRing constants.asSubmodule) :
     ModuleGeneratedBy ActingRing W 1 := by
@@ -95,7 +96,8 @@ theorem constants_uniform (W : Submodule ActingRing constants.asSubmodule) :
       constants_polynomial_span
   have hmodule := (uniformSubrepresentationGeneratorBound_iff_submodule
     constants.toRepresentation 1).mp hrep
-  exact ModuleGeneratedBy.uniform_congr (subrepresentationModuleEquiv constants) hmodule W
+  exact ModuleGeneratedBy.uniform_congr (R := ActingRing) (N := constants.asSubmodule)
+    (subrepresentationModuleEquiv constants) hmodule W
 
 private theorem projection_constants (x : constants.asSubmodule) :
     projectionScalar • (x : representation.asModule) = x := by

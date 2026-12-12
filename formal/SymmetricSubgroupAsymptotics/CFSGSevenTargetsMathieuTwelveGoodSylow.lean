@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGMathieuTwelveGoodSylowEleven
 The numerical M12 payload and the four published bundles remain explicit.
 This endpoint retains the checked complete M11 reduction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

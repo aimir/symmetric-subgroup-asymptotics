@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBNonzeroMiddleCommonNeighbour
-import SymmetricSubgroupAsymptotics.CFSGTwoFunctionalKernelVector
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBNonzeroMiddleCommonNeighbour
+public import SymmetricSubgroupAsymptotics.CFSGTwoFunctionalKernelVector
+
+@[expose] public section
 
 /-! The original singular vectors with middle coordinate one form an
 orthogonality graph of diameter at most three in rank at least three.
 Antipodes are handled by a three-edge path, not a false common-neighbour
 assertion. The proof is uniform over all odd finite fields, including F3. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBMiddleSliceConnected

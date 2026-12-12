@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalRootCoordinateOrthogonality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalRootCoordinateOrthogonality
+
+@[expose] public section
 
 /-! Weight-zero Cartan coefficient functionals. Composing a positive
 simple unit coordinate with ad(E_i) gives -A[j,i] on H_j and vanishes on
@@ -7,6 +11,7 @@ new matrix diagonal-entry certificate. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGFFourOriginalCartanCoordinateOrthogonality
 open CFSG.Models.Chevalley CFSGFFourSerreMatrices
 open CFSGFFourOriginalFiftyTwoFamily CFSGFFourOriginalRootFamilyProfile
@@ -27,7 +32,8 @@ theorem cartan_coordinate_H (i b:Fin 4) :
   have he:⁅cartan b,positive i⁆=(A b i:ℚ) • positive i := by
     simpa only [Int.cast_smul_eq_zsmul] using HE b i
   have hu:simpleCoordinate i (positive i)=1:=by
-    simpa only [if_pos rfl] using positive_coordinate i i
+    change positive i (row i) (col i)=1
+    simpa using positive_coordinate i i
   rw [←lie_skew (positive i) (cartan b),he,map_neg,map_smul,hu]
   simp only [smul_eq_mul,mul_one,Int.cast_neg]
 

@@ -7,6 +7,7 @@ import Mathlib.Tactic.FinCases
 /-! Eight short orbit words in the original four-generator alphabet certify
 transitivity of literal8T19 on its actual points. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryEightSeed19Transitivity
 private def g : FiniteGeneratorWord (Fin 4) := .generator 0

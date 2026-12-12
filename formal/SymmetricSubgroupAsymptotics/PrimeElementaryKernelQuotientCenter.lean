@@ -6,6 +6,9 @@ is paid by one original normal preimage inside that kernel. A uniform
 original normal-generator bound therefore bounds this central image's
 ORDER, since this image really has exponent p. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement

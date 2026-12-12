@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimePrimarySocleTypeSharing
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.PrimePrimarySocleTypeSharing
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! Normal factors of coprime order share generator slots. Their
 common normal quotient is trivial by its actual order; the checked
 paired-normal-generator construction therefore costs a maximum. In a
 nilpotent group normal generation is ordinary generation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CoprimeNormalGeneratorSharing
 
@@ -29,10 +34,10 @@ theorem noCommonNormalQuotient_of_coprime {G : Type} [Group G] [Finite G]
       _=(A⊔B).map q := congrArg (fun K:Subgroup G=>K.map q) hHB
   have hAB : A.map q=B.map q := hA.trans hB.symm
   have hdA : Nat.card (A.map q)∣Nat.card A :=
-    Subgroup.card_dvd_of_surjective (q.subgroupMap A) (q.subgroupMap_surjective A)
+    Subgroup.card_dvd_of_surjective (f := (q.subgroupMap A)) (q.subgroupMap_surjective A)
   have hdB : Nat.card (A.map q)∣Nat.card B := by
     rw [hAB]
-    exact Subgroup.card_dvd_of_surjective (q.subgroupMap B) (q.subgroupMap_surjective B)
+    exact Subgroup.card_dvd_of_surjective (f := (q.subgroupMap B)) (q.subgroupMap_surjective B)
   have hbotA : A.map q=⊥ :=
     (A.map q).eq_bot_of_card_eq (Nat.eq_one_of_dvd_coprimes hcop hdA hdB)
   have hbotB : B.map q=⊥ := hAB.symm.trans hbotA

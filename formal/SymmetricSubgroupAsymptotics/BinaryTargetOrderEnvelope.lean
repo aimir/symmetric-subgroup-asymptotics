@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.BinaryAbelianization
-import Mathlib.GroupTheory.PGroup
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.Data.Nat.Log
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryAbelianization
+public import Mathlib.GroupTheory.PGroup
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+@[expose] public section
 
 /-!
 # Homomorphisms to an actual binary target, bounded by its order
@@ -15,6 +19,7 @@ is used. The eventual marker cost is twice the base-two logarithm of the
 actual target order; it need not satisfy every character-entry criterion.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics

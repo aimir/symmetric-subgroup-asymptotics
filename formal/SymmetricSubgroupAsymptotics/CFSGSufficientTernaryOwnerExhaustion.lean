@@ -12,6 +12,7 @@ all physical family definitions are shared, not replaced by new records. -/
 high degree10 is nonaffine primitive and hence cannot be an old soluble owner.
 The four old branch labels and all their literal action types stay unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -21,9 +22,9 @@ open Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer
 private theorem nonaffine_small_not_soluble
     {A X : Type} [Group A] [Finite A] [Finite X] [MulAction A X]
     (D : NonaffineData A X) (hindex : SufficientSimpleIndexBounds)
-    (hsmall : Nat.card X<25) : ¬IsSolvable A := by
+    (hsmall : Nat.card X<25) : ¬Group.IsSolvable A := by
   intro hsol
-  letI : IsSolvable A := hsol
+  letI : Group.IsSolvable A := hsol
   have hk := D.factorCount_one_of_sufficient_degree_lt_twentyFive hindex hsmall
   letI : IsSimpleGroup (finiteGroupSocle A) := (D.oneFactorEquiv hk).isSimpleGroup
   letI : Group.IsPerfect (finiteGroupSocle A) :=
@@ -119,7 +120,7 @@ theorem TernaryHighEarlierOwner.degreeTwelve_imprimitive_of_sufficient
   intro hp
   letI : MulAction.IsPreprimitive A X := hp
   letI : Nontrivial X := Finite.one_lt_card_iff_nontrivial.mp (by omega)
-  letI : IsSolvable A := h.isSolvable
+  letI : Group.IsSolvable A := h.isSolvable
   cases Classical.choice (PrimitiveSocleRawStructure.publishedONanScottStructure A X) with
   | inr P =>
       have hh := P.degree_isPrimePow hp

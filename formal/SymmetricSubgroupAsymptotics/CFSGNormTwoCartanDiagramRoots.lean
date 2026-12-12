@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGCartanDiagramLinearAction
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBase
-import Mathlib.LinearAlgebra.BilinearForm.Hom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCartanDiagramLinearAction
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBase
+public import Mathlib.LinearAlgebra.BilinearForm.Hom
+
+@[expose] public section
 
 /-! A literal Cartan-preserving coordinate permutation acts on the
 actual norm-two integral root type. Pairing preservation is proved on

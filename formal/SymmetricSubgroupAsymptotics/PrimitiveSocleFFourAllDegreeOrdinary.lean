@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleFFourOneFactorOrdinaryTail
-import SymmetricSubgroupAsymptotics.PrimePowerProperIndexExponentBound
-import SymmetricSubgroupAsymptotics.SmallSharpOuterPairNumerics
-import SymmetricSubgroupAsymptotics.TraceyCoarseCeilingMonotonicity
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryQuadraticLeviIndex
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleFFourOneFactorOrdinaryTail
+public import SymmetricSubgroupAsymptotics.PrimePowerProperIndexExponentBound
+public import SymmetricSubgroupAsymptotics.SmallSharpOuterPairNumerics
+public import SymmetricSubgroupAsymptotics.TraceyCoarseCeilingMonotonicity
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryQuadraticLeviIndex
+
+@[expose] public section
 /-! The whole F4 one-factor primitive ordinary branch. Actual
 root-Sylow order, outer order and proper index bounds pay every field
 through two exponent bands. No action census or pair premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleFFourAllDegreeOrdinary
 open PrimitiveSocleRawStructure CFSGFFourE6OriginalProjection
@@ -46,7 +51,7 @@ theorem genRank_le_ceiling (hk : D.factorCount = 1) (q : CFSG.PrimePower)
     have hc := CFSGFFourE6OriginalFiniteBruhatCover.originalPositiveSylow_card_le q.Field q.prime
     rw [q.card_field] at hc
     change Nat.card P ≤ (q.prime^q.exponent)^24 at hc
-    simpa only [pow_mul] using hc
+    simpa only [pow_mul] using! hc
   have hhead : MarkedC4.genRank D.Simple ≤ q.exponent*24+1 :=
     GoodSylowPrimeOrderOrdinaryGenerators.genRank_le_of_surjective_prime_power
       q.prime (q.exponent*24) (CFSGFFourOriginalGoodSylow.typeFFour_goodSylowPrime q)

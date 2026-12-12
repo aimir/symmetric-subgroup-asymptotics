@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimeRelativeCharacterDetection
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeRelativeCharacterDetection
+
+@[expose] public section
 
 /-! The complete original invariant characters vanishing on B give an
 exact order factorization through the actual join B∨R_D. Surjectivity is
 proved for evaluation on this character subspace, not assumed for a chosen
 coordinate map or obtained by extending arbitrary characters of B. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -12,11 +17,17 @@ namespace SymmetricSubgroupAsymptotics
 variable (p : ℕ) [Fact p.Prime] {G : Type*} [Group G]
     (D : Subgroup G) [D.Normal]
 
+local instance vanishingRelativeCharacterAddCommGroup :
+    AddCommGroup (primeRelativeCharacters p D) := Submodule.addCommGroup _
+
+local instance vanishingCharacterAddCommGroup (B : Subgroup G) :
+    AddCommGroup (primeRelativeCharactersVanishingOn p D B) := Submodule.addCommGroup _
+
 /-- Evaluate the same original D on every actual invariant character
 vanishing on B. The codomain is precisely the dual of that subspace. -/
 def primeVanishingEvaluation (B : Subgroup G) : D →*
     Multiplicative (Module.Dual (ZMod p) (primeRelativeCharactersVanishingOn p D B)) :=
-  retainedCharacterEvaluation p
+  retainedCharacterEvaluation p (G := D) (V := primeRelativeCharactersVanishingOn p D B)
     ((primeRelativeCharacters p D).subtype.comp
       (primeRelativeCharactersVanishingOn p D B).subtype)
 
@@ -26,7 +37,8 @@ def primeVanishingEvaluation (B : Subgroup G) : D →*
 
 theorem primeVanishingEvaluation_surjective [Finite G] (B : Subgroup G) :
     Function.Surjective (primeVanishingEvaluation p D B) := by
-  apply retainedCharacterEvaluation_surjective
+  apply retainedCharacterEvaluation_surjective p (G := D)
+    (V := primeRelativeCharactersVanishingOn p D B)
   exact Subtype.val_injective.comp Subtype.val_injective
 
 variable [Finite G]
@@ -69,7 +81,7 @@ theorem primeRelativeVanishing_card_factorization_join
     rw [Nat.card_congr (QuotientGroup.quotientKerEquivOfSurjective
       f (primeVanishingEvaluation_surjective p D B)).toEquiv]
     change Nat.card (Module.Dual (ZMod p) (primeRelativeCharactersVanishingOn p D B)) = _
-    rw [Module.natCard_eq_pow_finrank (K := ZMod p), Subspace.dual_finrank_eq,
+    rw [Module.natCard_eq_pow_finrank (K := ZMod p), Subspace.dual_finrank_eq (K := ZMod p) (V := primeRelativeCharactersVanishingOn p D B),
       Nat.card_zmod]
   have h := Subgroup.card_eq_card_quotient_mul_card_subgroup f.ker
   rwa [hq, hk] at h

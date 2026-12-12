@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSelectedRootElement
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWordIdentity
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSelfRootConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSelectedRootElement
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWordIdentity
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSelfRootConjugation
+
+@[expose] public section
 
 /-! The selected element of an original positive SIMPLE root is the
 actual canonical positive root element, up to an integer unit parameter.

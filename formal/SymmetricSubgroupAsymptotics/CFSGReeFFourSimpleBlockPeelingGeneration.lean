@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOpposedSubgroupReversePeeling
-import SymmetricSubgroupAsymptotics.CFSGReeFFourInversionPeeling
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedSubgroupPeeling
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMinimalParabolics
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOpposedSubgroupReversePeeling
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourInversionPeeling
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedSubgroupPeeling
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMinimalParabolics
+
+@[expose] public section
 
 /-! The actual eight-peel geometry gives positive generation from its
 two literal inversion blocks and their two actual relative Weyl words.
 This is a proved factorization implication in the original fixed Model,
 not a bad-character ambient simple-root generation assertion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourSimpleBlockPeelingGeneration

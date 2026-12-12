@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimitiveOrdinaryUnitaryCFSGReduction
-import SymmetricSubgroupAsymptotics.PrimitiveSocleUnitaryCompleteOrdinary
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveOrdinaryUnitaryCFSGReduction
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleUnitaryCompleteOrdinary
+
+@[expose] public section
 
 /-! Every original primitive alternating/Lie ordinary branch is filled
 from actual models and actions. Only literal Tits/sporadic tags remain.
 Strictly smaller TRANSITIVE induction is retained for the genuine
 multifactor reductions; no global coarse permutation input is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveOrdinaryLieCFSGReduction
 open PrimitiveSocleRawStructure TraceyStrictlySmallerTransitiveActions
@@ -26,7 +31,7 @@ theorem genRank_le_ceiling_or_actual_remaining_model
   · exact Or.inr ⟨D,j,hremaining,⟨e⟩⟩
   cases j <;> try { exact False.elim hmodel }
   case twistedA rank q hr hs =>
-    exact Or.inl (by simpa only [Nat.card_fin] using
+    exact Or.inl (by simpa only [Nat.card_fin] using!
       PrimitiveSocleUnitaryCompleteOrdinary.genRank_le_ceiling D hk rank q hr hs e)
 
 theorem exists_generating_finset_or_actual_remaining_model

@@ -7,6 +7,9 @@ for the elementary-top integral consumer. The kernel dimension is kept
 as an explicit checked geometric input, separate from its full integral
 conclusion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 

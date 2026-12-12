@@ -1,9 +1,14 @@
-import Mathlib.Algebra.Group.Subgroup.Map
-import Mathlib.Algebra.Group.Commute.Hom
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Map
+public import Mathlib.Algebra.Group.Commute.Hom
+
+@[expose] public section
 
 /-! Elementwise commutation of two literal subgroups is preserved and
 reflected by injective group maps. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGSubgroupPairCommutation
 
 def AllCommute {G : Type*} [Group G] (P Q : Subgroup G) : Prop :=
@@ -15,7 +20,7 @@ theorem allCommute_map_iff {G H : Type*} [Group G] [Group H]
   constructor
   · intro h x hx y hy
     apply hf
-    simpa only [map_mul] using (h (f x) ⟨x, hx, rfl⟩ (f y) ⟨y, hy, rfl⟩).eq
+    simpa only [map_mul] using! (h (f x) ⟨x, hx, rfl⟩ (f y) ⟨y, hy, rfl⟩).eq
   · intro h
     rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
     change f x * f y = f y * f x

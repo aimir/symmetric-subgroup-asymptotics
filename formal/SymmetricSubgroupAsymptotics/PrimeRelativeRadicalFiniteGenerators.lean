@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalGenerators
-import SymmetricSubgroupAsymptotics.FiniteQuotientInvariantCertificates
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalGenerators
+public import SymmetricSubgroupAsymptotics.FiniteQuotientInvariantCertificates
+
+@[expose] public section
 
 /-! Finite original-generator tests identify the whole-ambient relative
 radical. The normal closure is essential in general: ordinary closure is
 valid only when its normality in the original ambient group is proved.
 No finite group, quotient order, or numerical rank hypothesis is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryFourUnitriangularSquares
-import SymmetricSubgroupAsymptotics.BinaryFourLinearGroups
-import SymmetricSubgroupAsymptotics.CFSGTypeAGoodSylow
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryFourUnitriangularSquares
+public import SymmetricSubgroupAsymptotics.BinaryFourLinearGroups
+public import SymmetricSubgroupAsymptotics.CFSGTypeAGoodSylow
+
+@[expose] public section
 
 /-! The actual unitriangular square-one bound forces order four in any
 binary GL4 subgroup whose order is divisible by 32. The map into the fixed
 unitriangular Sylow is constructed using genuine Sylow conjugacy. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -30,7 +35,7 @@ theorem exists_order_four_of_embedding {P : Type} [Group P] [Finite P]
     rw [map_pow,map_one]
     exact pow_four (f g)
   refine ⟨g,?_⟩
-  exact orderOf_eq_prime_pow (p := 2) (n := 1) (by simpa using hg) (by simpa using hfour)
+  exact orderOf_eq_prime_pow (p := 2) (n := 1) (by simpa using! hg) (by simpa using! hfour)
 
 /-- The original subgroup, with its original elements, contains order four. -/
 theorem exists_order_four (H : Subgroup BinaryFourLinearGroups.General)

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.C3HighAlignedRemainingConsumers
-import SymmetricSubgroupAsymptotics.C3TernaryPGroupAlignedLocal
+module
+
+public import SymmetricSubgroupAsymptotics.C3HighAlignedRemainingConsumers
+public import SymmetricSubgroupAsymptotics.C3TernaryPGroupAlignedLocal
+
+@[expose] public section
 
 /-!
 # Positive-width ternary p-group rows on aligned high-C3 cells
@@ -13,6 +17,7 @@ endpoint.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

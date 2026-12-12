@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PrimeDerivedCrossingCharacters
-import SymmetricSubgroupAsymptotics.PrimeRelativeCharacterDetection
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeDerivedCrossingCharacters
+public import SymmetricSubgroupAsymptotics.PrimeRelativeCharacterDetection
+
+@[expose] public section
 
 /-! A crossing original normal subgroup determines an actual derived
 character kernel after adjoining the relative radical. The radical join
@@ -7,6 +11,7 @@ is removed only under a separately supplied containment. The character,
 its kernel, the original derived subgroup and original ambient inclusion
 are retained throughout. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

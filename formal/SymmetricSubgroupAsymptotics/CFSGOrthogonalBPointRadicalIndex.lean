@@ -8,6 +8,7 @@ import Mathlib.Algebra.CharP.Lemmas
 coset by simplicity. Pulling back THAT point stabilizer to the actual
 semidirect product gives the whole natural-tail orbit index bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -30,7 +31,7 @@ theorem projective_natural_slice_le_proper_index (h2 : (2 : K) ≠ 0) (s : ℕ)
   have hz : z ≠ 0 := by
     intro he
     have hh := congrFun he (pos (s + 2) 0)
-    exact one_ne_zero (by simpa only [z, Pi.single_eq_same, Pi.zero_apply] using hh)
+    exact one_ne_zero (by simpa only [z, Pi.single_eq_same, Pi.zero_apply] using! hh)
   let u : Multiplicative (Index (s + 2) → K) := Multiplicative.ofAdd z
   have hu : u ≠ 1 := fun he => hz (congrArg Multiplicative.toAdd he)
   have hn : projectiveExtensionHom K s h2 (SemidirectProduct.inl u) ≠ 1 := by
@@ -43,7 +44,7 @@ theorem projective_natural_slice_le_proper_index (h2 : (2 : K) ≠ 0) (s : ℕ)
   letI : MulAction (PointParabolic K s) (elementaryProjective K (s + 3) ⧸ H) :=
     MulAction.compHom _ (projectiveExtensionHom K s h2)
   have hb := degree_bound_of_radical_motion K h2 p s x z hx
-  simpa only [Subgroup.index_eq_card] using hb
+  simpa only [Subgroup.index_eq_card] using! hb
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBPointRadicalIndex
 
@@ -75,7 +76,7 @@ theorem typeB_point_radical_le_proper_index (r : ℕ) (hr : 3 ≤ r) (q : CFSG.P
     q.Field h2 s (H.map e.toMonoidHom) hmap
   have hi : (H.map e.toMonoidHom).index = H.index := H.index_map_equiv e
   have he : s + 3 - 1 = s + 2 := by omega
-  simpa only [q.card_field, he, hi] using hb
+  simpa only [q.card_field, he, hi] using! hb
 
 theorem typeB_point_radical_le_leastProperIndex (r : ℕ) (hr : 3 ≤ r) (q : CFSG.PrimePower)
     (hodd : q.prime ≠ 2) [IsSimpleGroup (CFSG.Models.B r q)] (ell : ℕ)

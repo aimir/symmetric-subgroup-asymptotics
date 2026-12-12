@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.TernaryThreeGroupQuotientEpi
-import SymmetricSubgroupAsymptotics.FusionEpimorphismTransport
-import SymmetricSubgroupAsymptotics.PrimeElementaryEpimorphismBound
-import SymmetricSubgroupAsymptotics.DegreeTwelveTopGeometry
-import SymmetricSubgroupAsymptotics.C1NumericalRows
-import SymmetricSubgroupAsymptotics.C1DegreeNineSourceRank
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryThreeGroupQuotientEpi
+public import SymmetricSubgroupAsymptotics.FusionEpimorphismTransport
+public import SymmetricSubgroupAsymptotics.PrimeElementaryEpimorphismBound
+public import SymmetricSubgroupAsymptotics.DegreeTwelveTopGeometry
+public import SymmetricSubgroupAsymptotics.C1NumericalRows
+public import SymmetricSubgroupAsymptotics.C1DegreeNineSourceRank
+
+@[expose] public section
 
 /-!
 # Character-sensitive quotient epimorphism recursion for ternary groups
@@ -15,6 +19,7 @@ rows and prevents the marked improvement from being used inside degree 27.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -40,6 +45,9 @@ def ternaryBlockSectionConstant {X : Type} [Finite X]
     (N : {N : Subgroup U // N.Normal}) : ℝ :=
   Nat.card (D.sectionModule hU N.1) *
     Nat.card (groupCohomology.H1 (D.sectionRepresentation hU N.1))
+
+section
+attribute [local instance] Fintype.ofFinite
 
 /-- The finite original-normal menu absorbs the target-local module and
 cohomology factors only after they have been retained axis by axis. -/
@@ -74,6 +82,8 @@ theorem ternaryBlockAggregateConstant_nonneg {X : Type} [Finite X]
     0 ≤ ternaryBlockAggregateConstant D hU := by
   unfold ternaryBlockAggregateConstant
   exact Finset.sum_nonneg fun N _ => ternaryBlockSectionConstant_nonneg D hU N
+
+end
 
 /-- A quotient of a faithful transitive three-point 3-group costs exactly
 one copy of the complete ternary character space of the source. -/

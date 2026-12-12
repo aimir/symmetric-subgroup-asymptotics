@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckGeneratedActionImage
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRootGeneratedPGroup
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckDerivedProjectiveImage
-import SymmetricSubgroupAsymptotics.CFSGGoodSylowOfTwoPSubgroups
-import SymmetricSubgroupAsymptotics.CFSGGoodSylowPrimeSurjective
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckGeneratedActionImage
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRootGeneratedPGroup
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckDerivedProjectiveImage
+public import SymmetricSubgroupAsymptotics.CFSGGoodSylowOfTwoPSubgroups
+public import SymmetricSubgroupAsymptotics.CFSGGoodSylowPrimeSurjective
+
+@[expose] public section
 
 /-! Actual defining-prime good-Sylow witnesses for the ORIGINAL simple
 pinned twisted E6 model. Genuine fixed root groups generate its derived action
 image, while the same image already has a soluble Sylow normalizer.
 The final passage is through the proved original projective equivalence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

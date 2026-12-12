@@ -6,6 +6,7 @@ import Mathlib.Data.Fintype.EquivFin
 intersection with the derived subgroup. Higher cyclic factors in the top
 are retained; only the literal kernel is assumed to have exponent p. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite
@@ -81,7 +82,7 @@ theorem primeRelativeRadical_eq_inf_commutator_of_abelianization_saturation
     nlinarith
   have hui : Function.Injective u :=
     (Fintype.bijective_iff_surjective_and_card u).mpr
-      ⟨hu, by simpa only [← Nat.card_eq_fintype_card] using hc⟩ |>.1
+      ⟨hu, by simpa only [← Nat.card_eq_fintype_card] using! hc⟩ |>.1
   apply le_antisymm (le_inf (primeRelativeRadical_le p K) hR)
   intro x hx
   let k : K := ⟨x, hx.1⟩
@@ -102,6 +103,6 @@ theorem pGroup_relativeRadical_eq_inf_commutator_of_abelianization_saturation
       p ^ MarkedC4.normalGen f.ker * Nat.card (Abelianization Q)) :
     primeRelativeRadical p f.ker = f.ker ⊓ commutator G := by
   apply primeRelativeRadical_eq_inf_commutator_of_abelianization_saturation p f hf hpow
-  simpa only [pGroup_normalGen_eq_primeRelativeHead p hG f.ker] using hsat
+  simpa only [pGroup_normalGen_eq_primeRelativeHead p hG f.ker] using! hsat
 
 end SymmetricSubgroupAsymptotics

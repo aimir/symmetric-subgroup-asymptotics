@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineEightTop3CatalogueBinding
 The displayed point permutation and both ordinary-word inclusions are
 checked; no order recognition or abstract-isomorphism transport is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed18LowCanonical3

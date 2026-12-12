@@ -16,6 +16,7 @@ stored stabilizer kernel is not selected from its order alone.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 noncomputable section
 open scoped Classical

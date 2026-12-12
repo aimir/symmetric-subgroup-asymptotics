@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryS16CanonicalCarrierProfile
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16CanonicalCarrierProfile
+
+@[expose] public section
 
 /-!
 # The unmarked S16 residual partition
@@ -11,6 +15,7 @@ No orbit, chart, route, or owner witness is added to the counted object.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

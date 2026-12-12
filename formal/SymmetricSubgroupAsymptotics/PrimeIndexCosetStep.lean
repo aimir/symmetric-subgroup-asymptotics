@@ -1,6 +1,12 @@
-import SymmetricSubgroupAsymptotics.OrderedCosetTransversal
-import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.OrderedCosetTransversal
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+public import Mathlib.GroupTheory.Index
+
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
+@[expose] public section
 
 /-! Actual cyclic coset data from a normal prime-index inclusion.
 The generator is lifted from the actual quotient. Its order in the
@@ -42,8 +48,8 @@ theorem normal_primeIndex_power_transversal [Finite G]
     change QuotientGroup.mk' H (x ^ i.val * (x ^ j.val)⁻¹) = 1 at hq
     rw [map_mul, map_inv, map_pow, map_pow, hx, mul_inv_eq_one] at hq
     apply Fin.ext
-    exact pow_injOn_Iio_orderOf (by simpa only [horder] using i.isLt)
-      (by simpa only [horder] using j.isLt) hq
+    exact pow_injOn_Iio_orderOf (by simpa only [Set.mem_Iio, horder] using i.isLt)
+      (by simpa only [Set.mem_Iio, horder] using j.isLt) hq
 
 /-- Concrete data for one original subgroup inclusion. These fields
 contain actual representatives and coset equations, not a head bound. -/

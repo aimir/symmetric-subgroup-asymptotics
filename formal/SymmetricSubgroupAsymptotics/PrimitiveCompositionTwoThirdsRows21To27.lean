@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveCompositionTwoThirdsPredicate
 /-! One bounded-degree chunk of the two-action compression receipt. Only
 the literal numerical row fields are reduced by the kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option synthInstance.maxSize 1024
 set_option maxSynthPendingDepth 16
 noncomputable section

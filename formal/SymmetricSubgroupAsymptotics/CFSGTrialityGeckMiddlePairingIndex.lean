@@ -1,16 +1,24 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCentralExtensionData
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedOriginalProjection
-import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCentralExtensionData
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedOriginalProjection
+public import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+
+@[expose] public section
 
 /-! The actual fixed middle radical injects into the SAME original
 triality central quotient. Motion of one nontrivial highest-root element
 therefore forces the sharp prime-times-q^4 proper-index bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddlePairingIndex
+local instance originalOne (q : CFSG.PrimePower) : One (CFSG.Models.TrialityD4 q) :=
+  (inferInstance : Group (CFSG.Models.TrialityD4 q)).toDivInvMonoid.toMonoid.toMulOneClass.toOne
+
 
 open CFSGTrialityMiddleFixedTensorSpan CFSGTrialityMiddleFixedTensorCardinality
 open CFSGTrialityGeckMiddleFixedCommutators CFSGTrialityGeckMiddleFixedCentralParameters
@@ -27,7 +35,7 @@ local instance (q : CFSG.PrimePower) [IsSimpleGroup (CFSG.Models.TrialityD4 q)] 
     Finite (CFSG.Models.TrialityD4 q) :=
   Finite.of_surjective (generatedToOriginal q) (generatedToOriginal_surjective q)
 
-private def middleToPositive (q : CFSG.PrimePower) : fixedMiddle q →*
+def middleToPositive (q : CFSG.PrimePower) : fixedMiddle q →*
     fixedPositive (K q) (definingFieldAutomorphism q 3) where
   toFun u := by
     let h := (mem_fixedPositiveRaw_iff q u.val).mp u.property.2

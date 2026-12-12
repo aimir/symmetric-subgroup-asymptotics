@@ -1,5 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
-import Mathlib.Data.Matrix.Cartan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+@[expose] public section
 
 /-! The actual symplectic simple positive/negative matrices satisfy the
 mixed EF relations. The Cartan convention agrees with the pinned C model. -/

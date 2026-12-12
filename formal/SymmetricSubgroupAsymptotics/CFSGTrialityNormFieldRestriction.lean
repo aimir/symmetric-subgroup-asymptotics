@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityCubicNormSurjectivity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityCubicNormSurjectivity
+
+@[expose] public section
 
 /-! A literal cubic norm intertwining relation forces the fixed-field
 map to be the restriction of the cubic-field automorphism. The actual
 norm is onto; preserving the fixed field is a conclusion, not an extra
 hypothesis on the cubic-field automorphism. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityNormFieldRestriction
@@ -26,7 +31,7 @@ theorem restriction_eq_of_norm_inverse_relation (q : CFSG.PrimePower)
       tau (normUnits q c : fixedField q)=
         (normUnits q (Units.map sigma.toMonoidHom c) : fixedField q) := by
     have hh := congrArg Inv.inv (hnorm c)
-    simpa only [map_inv₀,inv_inv] using hh
+    simpa only [map_inv₀,inv_inv] using! hh
   intro t
   by_cases ht:t=0
   · simp only [ht,map_zero,Subfield.coe_zero]

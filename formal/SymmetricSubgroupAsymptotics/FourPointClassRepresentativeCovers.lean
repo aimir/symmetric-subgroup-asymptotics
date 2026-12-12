@@ -7,6 +7,7 @@ representatives AND all conjugators belong to the same original group.
 The two bounded kernel-checked statements range over twelve and twenty
 four original elements, not over a subgroup powerset or a catalogue. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.FourPointClassRepresentativeCovers
 
 theorem class_card_le_of_representatives {G : Type*} [Group G] (c : ℕ)
@@ -20,7 +21,7 @@ theorem class_card_le_of_representatives {G : Type*} [Group G] (c : ℕ)
     refine ⟨i, ?_⟩
     exact (ConjClasses.mk_eq_mk_iff_isConj.mpr
       (isConj_iff.mpr ⟨a, mul_inv_eq_iff_eq_mul.mpr ha⟩)).symm
-  simpa only [Nat.card_fin] using Nat.card_le_card_of_surjective _ hsurj
+  simpa only [Nat.card_fin] using! Nat.card_le_card_of_surjective _ hsurj
 
 private def symmetricRepresentatives : Fin 5 → Equiv.Perm (Fin 4) :=
   ![1, Equiv.swap 0 1, Equiv.swap 0 1 * Equiv.swap 2 3,

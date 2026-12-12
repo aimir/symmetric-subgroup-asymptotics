@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalExchange
-import Mathlib.LinearAlgebra.Dual.Basis
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalExchange
+public import Mathlib.LinearAlgebra.Dual.Basis
+
+@[expose] public section
 
 /-! A nondegenerate subspace of a finite Hermitian space has its actual
 orthogonal complement. The restricted duality is constructed from the
 pairing and proved surjective using a basis and finiteness; no Witt
 decomposition or extension theorem is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -89,7 +94,7 @@ theorem finrank_add_rightPerp [Finite K] (W : Submodule K (I → K))
     (hND : ∀ x ∈ W, (∀ y ∈ W, hermitianPair sigma H x y = 0) → x = 0)
     (hswap : ∀ x y, hermitianPair sigma H x y = 0 ↔ hermitianPair sigma H y x = 0) :
     Module.finrank K W + Module.finrank K (rightPerp sigma H W) = Fintype.card I := by
-  simpa only [Module.finrank_pi] using
+  simpa only [Module.finrank_pi] using!
     (Submodule.finrank_add_eq_of_isCompl (isCompl_rightPerp sigma H W hND hswap))
 
 end SymmetricSubgroupAsymptotics.CFSGFiniteHermitianNondegenerateComplement

@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalSingletonSignedField
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalPairedSignedField
-import SymmetricSubgroupAsymptotics.CFSGE6GeckPairedParameterizedWeyl
-import SymmetricSubgroupAsymptotics.CFSGSemilinearRankOneWord
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalSingletonSignedField
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalPairedSignedField
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckPairedParameterizedWeyl
+public import SymmetricSubgroupAsymptotics.CFSGSemilinearRankOneWord
+
+@[expose] public section
 
 /-! Actual relative rank-one tori in J and their projected Weyl images.
 They are built from the displayed signed simple charts; no arbitrary
 original automorphism is lifted. Signed field data controls the image of
 each original simple Weyl word by the SAME literal torus factor. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

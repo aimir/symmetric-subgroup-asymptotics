@@ -11,6 +11,7 @@ unchanged; no chosen isomorphism to a replacement C3 or S3 is needed.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -36,8 +37,8 @@ theorem binary_normal_eq_bot_of_ternary_local
     omega
   have hacases : a = 0 ∨ a = 1 ∨ a = 2 := by omega
   rcases hacases with rfl | rfl | rfl
-  · exact Subgroup.card_eq_one.mp (by simpa using ha)
-  · have hcardN : Nat.card N = 2 := by simpa using ha
+  · exact Subgroup.card_eq_one.mp (by simpa using! ha)
+  · have hcardN : Nat.card N = 2 := by simpa using! ha
     rcases hC with hC | ⟨hC, hnoncomm⟩
     · norm_num [hC] at hdvd
     · have hquot : Nat.card (C ⧸ N) = 3 := by

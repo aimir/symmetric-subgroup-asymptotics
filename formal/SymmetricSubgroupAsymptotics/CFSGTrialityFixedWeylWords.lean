@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityTripleFixedRoots
-import SymmetricSubgroupAsymptotics.CFSGSerreOrthogonalNodeCommutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityTripleFixedRoots
+public import SymmetricSubgroupAsymptotics.CFSGSerreOrthogonalNodeCommutation
+
+@[expose] public section
 
 /-! Two literal Weyl words in the ORIGINAL triality fixed subgroup.
 The short word maps to the product at nodes 0,2,3 by original mixed-sign
 root commutation. No matrix faithfulness or derived membership is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityFixedWeylWords

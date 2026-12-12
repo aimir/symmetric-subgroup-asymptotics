@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreRootLoweringComparison
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreRootLoweringComparison
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+
+@[expose] public section
 
 /-! Finite coefficient tables for a sparse original-source height
 induction. Only raises on the support of an already known lowering

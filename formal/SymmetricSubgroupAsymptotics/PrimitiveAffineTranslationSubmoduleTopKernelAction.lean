@@ -10,6 +10,7 @@ correlated translation submodule, with its `i`-th scalar supplied by the
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -37,7 +38,7 @@ theorem translationSubmodule_quotientRepresentation_coordinate_of_top_eq_one
   have ha : (ambientEmbedding block a).right = 1 := by
     change (ambientEmbedding block a).right = 1 at hq
     exact hq
-  simpa only [quotientEmbedding] using
+  simpa only [quotientEmbedding] using!
     translationSubmodule_quotientRepresentation_coordinate
       block P a ha v i
 

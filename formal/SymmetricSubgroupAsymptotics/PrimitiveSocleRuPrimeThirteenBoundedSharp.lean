@@ -6,6 +6,7 @@ the SAME original matrix model. Its checked actual two-generator theorem
 then feeds the generic normalizer consumer; no whole matrix/group order
 or outer budget is assumed. This extends the large-prime tag internally. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRuPrimeThirteenBoundedSharp

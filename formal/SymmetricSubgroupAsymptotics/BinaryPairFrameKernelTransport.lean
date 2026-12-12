@@ -11,6 +11,7 @@ rather than an abstractly isomorphic binary module.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -50,11 +51,11 @@ def relabelKernel (e : X ≃ Y) (k : F.top.ker) :
       _ = (((F.relabelKernel e k : (F.relabelPoints e).top.ker) :
             relabelSubgroup e U) : Equiv.Perm Y)
           ((F.relabelPoints e).frame (i, 0)) := by
-            simpa only [zero_add] using hnew.symm
+            simpa only [zero_add] using! hnew.symm
       _ = _ := by
         rw [hperm, Equiv.permCongr_apply, F.relabelPoints_frame,
           Equiv.symm_apply_apply, F.relabelPoints_frame]
-        simpa only [zero_add] using hold
+        simpa only [zero_add] using! hold
   have hpairs :
       (i, (F.relabelPoints e).bits (F.relabelKernel e k) i) =
         (i, F.bits k i) :=
@@ -85,9 +86,9 @@ pair coordinate. -/
         (F.reindex e).frame (j, F.bits k (e.symm j)) := by
     calc
       _ = ((k.1 : U) : Equiv.Perm X) ((F.reindex e).frame (j, 0)) := by
-        simpa only [zero_add, reindexKernel] using hnew.symm
+        simpa only [zero_add, reindexKernel] using! hnew.symm
       _ = _ := by
-        simpa only [F.reindex_frame, zero_add] using hold
+        simpa only [F.reindex_frame, zero_add] using! hold
   have hpairs :
       (j, (F.reindex e).bits (F.reindexKernel e k) j) =
         (j, F.bits k (e.symm j)) :=

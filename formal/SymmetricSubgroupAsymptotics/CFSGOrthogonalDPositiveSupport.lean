@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreMatrices
-import Mathlib.Tactic.NoncommRing
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreMatrices
+public import Mathlib.Tactic.NoncommRing
+
+@[expose] public section
 
 /-! The original natural D-root supports force every positive simple-root
 sandwich to vanish. No source Serre-quotient injectivity is used. -/

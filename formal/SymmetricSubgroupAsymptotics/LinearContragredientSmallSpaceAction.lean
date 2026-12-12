@@ -7,6 +7,7 @@ genuine action of the same group. Its fixed functionals are exactly the
 functionals invariant under the original operator. Dual coannihilation
 transfers irreducibility, without identifying the module with its dual. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.LinearContragredientSmallSpaceAction
@@ -61,7 +62,7 @@ theorem contragredient_injective (ρ : G →* (V ≃ₗ[K] V))
     intro ℓ
     exact congrArg
       (fun e : Module.Dual K V ≃ₗ[K] Module.Dual K V => e ℓ v) he
-  simpa only [LinearEquiv.symm_symm] using congrArg LinearEquiv.symm hs
+  simpa only [LinearEquiv.symm_symm] using! congrArg LinearEquiv.symm hs
 
 theorem irreducible_dual [FiniteDimensional K V]
     (ρ : G →* (V ≃ₗ[K] V))

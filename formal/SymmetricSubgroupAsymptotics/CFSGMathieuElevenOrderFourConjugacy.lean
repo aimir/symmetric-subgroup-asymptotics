@@ -7,6 +7,7 @@ inside that subgroup to its original generator b. The certified FourA
 centralizer cardinal transfers along actual conjugacy, without simplicity
 or an automorphism-order assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuElevenOrderFourConjugacy

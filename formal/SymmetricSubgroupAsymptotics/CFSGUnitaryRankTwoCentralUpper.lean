@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoTorus
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryActionTransport
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRankTwoGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoTorus
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryActionTransport
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRankTwoGeneration
+
+@[expose] public section
 
 /-! A central original derived image commutes with literal natural
 upper elements, without scalar ambiguity.  The ambiguity is removed by

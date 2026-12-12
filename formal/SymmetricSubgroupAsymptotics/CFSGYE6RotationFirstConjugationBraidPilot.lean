@@ -1,7 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGYE6SelectedWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGYE6SelectedWords
+
+@[expose] public section
 
 /-! ONE actual rotation conjugation from literal braid moves only. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGYE6RotationFirstConjugationBraidPilot
@@ -106,7 +111,7 @@ theorem actual_conjugation (arms : Arms) :
     value_reverse (generator arms) (generator_square arms) wordB] at h
   have hh : (eval arms rotationWord * eval arms wordA *
       (eval arms rotationWord)⁻¹) * (eval arms wordB)⁻¹ = 1 := by
-    simpa only [eval,mul_assoc] using h
+    simpa only [eval,mul_assoc] using! h
   exact mul_inv_eq_one.mp hh
 
 end SymmetricSubgroupAsymptotics.CFSGYE6RotationFirstConjugationBraidPilot

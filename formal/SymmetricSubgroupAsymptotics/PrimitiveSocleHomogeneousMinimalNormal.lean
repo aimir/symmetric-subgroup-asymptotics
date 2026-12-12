@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.MinimalNormalCompositionCharts
-import SymmetricSubgroupAsymptotics.ZmudFaithfulCharacterInput
+module
+
+public import SymmetricSubgroupAsymptotics.MinimalNormalCompositionCharts
+public import SymmetricSubgroupAsymptotics.ZmudFaithfulCharacterInput
+
+@[expose] public section
 
 /-! The homogeneous simple-power chart of one actual nonabelian minimal
 normal subgroup. Scott's already proved coordinate chart retains the common
 simple quotient as the origin of every factor. No primitive classification
 or O'Nan--Scott input is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleONanScottHelpers

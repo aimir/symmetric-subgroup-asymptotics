@@ -9,6 +9,7 @@ its proved elementary or homogeneous simple coordinates. No constructor
 accepts a subgroup-count inequality. The numerical cost is independent
 of the permutation top and is interpreted by the proved layer counts. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.ActualFullWreathFiniteChiefCount
@@ -102,18 +103,18 @@ theorem card_le_trace_product
   induction h with
   | terminal R hR =>
       letI : Subsingleton R.Carrier := hR
-      simpa only [List.map_nil,List.prod_nil] using
+      simpa only [List.map_nil,List.prod_nil] using!
         (ActualFullWreathFamilyTerminal.card_eq_one (R := R.Carrier) (Q := Q) (I := I)).le
   | elementary R S phi hphi C charges next ih =>
       have hs := ActualFullWreathElementaryRecurrence.card_le_quotient_mul
         (Q := Q) (I := I) phi hphi C c hbudget hI
       have hh := hs.trans (Nat.mul_le_mul_right _ ih)
-      simpa only [List.map_cons,List.prod_cons,Charge.multiplier,Nat.mul_comm] using hh
+      simpa only [List.map_cons,List.prod_cons,Charge.multiplier,Nat.mul_comm] using! hh
   | simple R S T k phi hphi e hZ charges next ih =>
       have hs := ActualFullWreathSimpleKernelRecurrence.card_le_quotient_mul
         (Q := Q) (I := I) phi hphi e hZ c hbudget hI
       have hh := hs.trans (Nat.mul_le_mul_right _ ih)
-      simpa only [List.map_cons,List.prod_cons,Charge.multiplier,Nat.card_fin,Nat.mul_comm] using hh
+      simpa only [List.map_cons,List.prod_cons,Charge.multiplier,Nat.card_fin,Nat.mul_comm] using! hh
 
 /-- The same finite list of local costs works for EVERY faithful
 transitive top. The uniform constant is obtained from CFSG internally. -/

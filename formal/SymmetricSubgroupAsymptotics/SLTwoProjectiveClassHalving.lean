@@ -9,6 +9,7 @@ at most one fixed class. The generic central-involution formula uses
 the literal generated subgroup and then a surjection onto the full
 central quotient; no description of the full SL2 centre is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -51,11 +52,11 @@ theorem trace_zero_nonscalar (h2 : (2 : K)≠0) (A : SL K) (ht : A.val.trace=0) 
     A.val ∉ Set.range (Matrix.scalar (Fin 2)) := by
   rintro ⟨a,ha⟩
   have hs : a+a=0 := by simpa only
-    [← ha,Matrix.trace_fin_two,Matrix.scalar_apply,Matrix.diagonal_apply_eq] using ht
-  have hm : (2 : K)*a=0 := by simpa only [two_mul] using hs
+    [← ha,Matrix.trace_fin_two,Matrix.scalar_apply,Matrix.diagonal_apply_eq] using! ht
+  have hm : (2 : K)*a=0 := by simpa only [two_mul] using! hs
   have ha0 : a=0 := (mul_eq_zero.mp hm).resolve_left h2
   have hd : a^2=1 := by
-    simpa [← ha,Matrix.det_fin_two,Matrix.scalar_apply,pow_two] using A.property
+    simpa [← ha,Matrix.det_fin_two,Matrix.scalar_apply,pow_two] using! A.property
   rw [ha0,zero_pow (by decide : (2 : ℕ)≠0)] at hd
   exact zero_ne_one hd
 
@@ -98,10 +99,10 @@ theorem fixed_class_card_le_one [Finite K] (h2 : (2 : K)≠0) :
     apply Subtype.ext
     exact congrArg (fun u : {c : NonscalarClasses K // classTrace K c.val=0} => u.val.val) he
   have h4 : (4 : K)≠0 := by
-    simpa only [show (4 : K)=2*2 by ring] using mul_ne_zero h2 h2
+    simpa only [show (4 : K)=2*2 by ring] using! mul_ne_zero h2 h2
   exact (Nat.card_le_card_of_injective code hinj).trans
     (SLTwoSharpConjugacyClassBound.regular_trace_fibre_card_le_one K 0
-      (by simpa only [zero_pow (by decide : (2 : ℕ)≠0)] using h4.symm))
+      (by simpa only [zero_pow (by decide : (2 : ℕ)≠0)] using! h4.symm))
 
 theorem twice_projective_class_card_le [Finite K] (hchar : ringChar K≠2) :
     2*Nat.card (ConjClasses (Matrix.ProjectiveSpecialLinearGroup (Fin 2) K))≤Nat.card K+5 := by

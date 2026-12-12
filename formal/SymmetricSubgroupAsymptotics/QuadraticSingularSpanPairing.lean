@@ -1,11 +1,16 @@
-import Mathlib.LinearAlgebra.QuadraticForm.Basic
-import Mathlib.LinearAlgebra.BilinearForm.Properties
-import Mathlib.LinearAlgebra.Span.Basic
+module
+
+public import Mathlib.LinearAlgebra.QuadraticForm.Basic
+public import Mathlib.LinearAlgebra.BilinearForm.Properties
+public import Mathlib.LinearAlgebra.Span.Basic
+
+@[expose] public section
 
 /-! Singular spanning and nondegeneracy supply a singular vector with
 polar pairing exactly one against any given nonzero vector. Scaling
 occurs before any group action, so no torus or square-root premise is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -46,7 +51,7 @@ theorem exists_singular_pairing_one (Q : QuadraticForm K V)
     rw [map_smul, LinearMap.smul_apply, smul_eq_mul, inv_mul_cancel₀ hne]
   refine ⟨u, ?_, huQ, hu⟩
   intro hz
-  have hh : (0 : K) = 1 := by simpa only [hz, map_zero, LinearMap.zero_apply] using hu
+  have hh : (0 : K) = 1 := by simpa only [hz, map_zero, LinearMap.zero_apply] using! hu
   exact zero_ne_one hh
 
 end SymmetricSubgroupAsymptotics.QuadraticSingularSpanPairing

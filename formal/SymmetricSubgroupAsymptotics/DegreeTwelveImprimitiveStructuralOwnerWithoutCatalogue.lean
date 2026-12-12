@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.DegreeTwelveImprimitiveTopGeometryWithoutCat
 /-! The two original degree12 imprimitive geometries install the same owners;
 primitive degree12 is kept for the new semisimple sector. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.OriginalMinimalBlock

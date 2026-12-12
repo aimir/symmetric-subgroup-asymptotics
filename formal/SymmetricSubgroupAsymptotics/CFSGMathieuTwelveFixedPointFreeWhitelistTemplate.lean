@@ -7,6 +7,7 @@ Only proved finite Boolean equalities are certificate inputs. The final
 concrete module must supply them; no capacity or membership converse is
 assumed at a global endpoint. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwelveFixedPointFreeWhitelistTemplate
 open CFSG.Certificates.Mathieu12 CFSGMathieuTwelvePresentationWords
@@ -39,9 +40,9 @@ private theorem separated_values (seed : Fin 3 → Fin 12)
     (hs : CycleSeparated originalC.val 2 seed) (i j : Fin 3) (hne : i ≠ j) :
     (seed j).val ≠ (seed i).val ∧ (seed j).val ≠ rawC (seed i).val := by
   have h0 : seed i ≠ seed j := by
-    simpa only [pow_zero,Equiv.Perm.one_apply] using hs.2.2 i j hne (0 : Fin 2)
+    simpa only [pow_zero,Equiv.Perm.one_apply] using! hs.2.2 i j hne (0 : Fin 2)
   have h1 : originalC.val (seed i) ≠ seed j := by
-    simpa only [pow_one] using hs.2.2 i j hne (1 : Fin 2)
+    simpa only [pow_one] using! hs.2.2 i j hne (1 : Fin 2)
   refine ⟨Fin.val_injective.ne (Ne.symm h0),?_⟩
   rw [rawC_eq]
   exact Fin.val_injective.ne (Ne.symm h1)
@@ -50,7 +51,7 @@ theorem mem_secondDomain (seed : Fin 3 → Fin 12)
     (hs : CycleSeparated originalC.val 2 seed) :
     (seed 1).val ∈ secondDomain (seed 0).val := by
   have h := separated_values seed hs 0 1 (by decide)
-  simpa only [secondDomain,List.mem_filter,List.mem_range,decide_eq_true_eq] using
+  simpa only [secondDomain,List.mem_filter,List.mem_range,decide_eq_true_eq] using!
     And.intro (seed 1).isLt h
 
 theorem mem_thirdDomain (seed : Fin 3 → Fin 12)
@@ -58,7 +59,7 @@ theorem mem_thirdDomain (seed : Fin 3 → Fin 12)
     (seed 2).val ∈ thirdDomain (seed 0).val (seed 1).val := by
   have h0 := separated_values seed hs 0 2 (by decide)
   have h1 := separated_values seed hs 1 2 (by decide)
-  simpa only [thirdDomain,List.mem_filter,List.mem_range,decide_eq_true_eq] using
+  simpa only [thirdDomain,List.mem_filter,List.mem_range,decide_eq_true_eq] using!
     And.intro (seed 2).isLt ⟨h0.1,h0.2,h1.1,h1.2⟩
 
 def codeCheck (failure : Selector) (whitelist : List RawTriple) (a b c : ℕ) : Bool :=
@@ -100,7 +101,7 @@ theorem actual_seed_images_mem (failure : Selector) (whitelist : List RawTriple)
       change Commute (chart (imageSeeds g) (imageSeeds_separated g)).val originalC.val
       rw [chart_eq_centralizer]
       change g.val.val * originalC.val = originalC.val * g.val.val
-      simpa only [Subgroup.coe_mul] using congrArg (fun z : M12 => z.val)
+      simpa only [Subgroup.coe_mul] using! congrArg (fun z : M12 => z.val)
         (Subgroup.mem_centralizer_singleton_iff.mp g.property)
     exact commuting_raw_point seed hs hc
       ⟨failure (seed 0).val (seed 1).val (seed 2).val % 12,Nat.mod_lt _ (by decide)⟩

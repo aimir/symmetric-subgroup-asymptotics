@@ -7,6 +7,7 @@ failed-half witness are preserved literally; only an independently proved
 non-exclusion field is appended. Seventeen tags remain unclaimed.
 No cardinality, finite-model, or generator callback is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalAffineBoundedSharpPrimeProductSporadicReduction
 open TraceySharpHalfDegreeNumerics EightPointHalfDegreeFiniteModelReduction
@@ -30,7 +31,7 @@ def refine_actual_top {G X : Type} [Group G] [Finite G] [Finite X]
 def refine_global {b : ℕ} (hb : b ≤ 10) (w : PrimitiveSporadicCounterexample b) :
     RefinedGlobalCounterexample b :=
   ⟨w,not_excluded_of_degree_le_ten w.socle w.sporadic w.equiv
-    (by simpa only [Nat.card_fin] using w.degree_le.trans hb)⟩
+    (by simpa only [Nat.card_fin] using! w.degree_le.trans hb)⟩
 
 variable {n : ℕ} (J : Subgroup (Equiv.Perm (Fin n)))
     [MulAction.IsPretransitive J (Fin n)] {x₀ : Fin n}

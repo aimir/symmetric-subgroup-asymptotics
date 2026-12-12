@@ -6,6 +6,7 @@ of the fixed canonical catalogue. The point relabelling and conjugator
 are retained; the seventeen exclusions are proved in the imported file. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 

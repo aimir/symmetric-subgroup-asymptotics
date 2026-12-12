@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PGroupProductClassBound
-import SymmetricSubgroupAsymptotics.ImprimitiveBlockEvaluation
+module
+
+public import SymmetricSubgroupAsymptotics.PGroupProductClassBound
+public import SymmetricSubgroupAsymptotics.ImprimitiveBlockEvaluation
+
+@[expose] public section
 
 /-! The original kernel of an equivariant block map embeds through its
 actions on all literal fibres. Class bounds for those actual coordinate
@@ -7,6 +11,7 @@ subgroups combine multiplicatively, preserving all kernel correlations.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

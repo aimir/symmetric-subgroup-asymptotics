@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7CharacterCertificateTemplate
-import SymmetricSubgroupAsymptotics.Non2PreE7NonPairPhysicalFrontier
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7CharacterCertificateTemplate
+public import SymmetricSubgroupAsymptotics.Non2PreE7NonPairPhysicalFrontier
+
+@[expose] public section
 
 /-!
 # Numerically valid empty cells in the pre-E7 catalogue
@@ -17,6 +21,7 @@ action has width at least three.  At such a width, degree one and margin
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -111,7 +116,7 @@ theorem preE7EmptyCell_entryParameters {w : ℕ} (hw : 3 ≤ w) :
       (fun _ _ => le_rfl) (fun _ _ => by norm_num)
       (by
         rintro w' ⟨_, rfl⟩
-        simpa using hmargin)
+        simpa using! hmargin)
     let j : idx w := ⟨(), rfl⟩
     have hp : PreE7CharacterEntryParameters preE7CharacterRho w
         (paddedComparatorDegree preE7CharacterRho 2 w) 0
@@ -140,7 +145,7 @@ theorem preE7EmptyCell_entryParameters {w : ℕ} (hw : 3 ≤ w) :
           linarith [hevenLower] }
     simpa [preE7EmptyCellDegree, h3, preE7EmptyCellDelta,
       preE7EmptyCellCutoff, preE7EmptyCellAlpha,
-      paddedComparatorDelta, preE7CharacterRho] using hp
+      paddedComparatorDelta, preE7CharacterRho] using! hp
 
 end Non2UnipotentPrefixFiniteMenu
 end SymmetricSubgroupAsymptotics

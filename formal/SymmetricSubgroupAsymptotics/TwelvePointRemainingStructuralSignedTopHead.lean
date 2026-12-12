@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.TwelvePointRemainingStructuralSymmetricTop
 extensions. The proper-image and full-image branches use different retained
 kernel information. Literal adapters must prove both kernel inputs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TwelvePointRemainingStructural
 local instance signedTopHead_binaryPrimeFact : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
@@ -24,9 +25,9 @@ theorem signed_symmetric_top_relative_head_le_two
   by_cases hfull : I = ⊤
   · have hsup : M ⊔ beta.ker = ⊤ := by
       have h := congrArg (Subgroup.comap beta) hfull
-      simpa only [I, Subgroup.comap_map_eq, Subgroup.comap_top] using h
+      simpa only [I, Subgroup.comap_map_eq, Subgroup.comap_top] using! h
     have hp := (relativeHead_pow_le_abelianization_card 2 beta.ker M
-      (by simpa only [sup_comm] using hsup) hK).trans hab
+      (by simpa only [sup_comm] using! hsup) hK).trans hab
     exact (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp hp
   · let e := QuotientGroup.quotientKerEquivOfSurjective beta hbeta
     have he : (normalChainQuotient beta.ker M).map e.toMonoidHom = I := by

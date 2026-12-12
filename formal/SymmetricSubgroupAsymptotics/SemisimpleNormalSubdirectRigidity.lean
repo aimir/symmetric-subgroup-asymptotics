@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.SemisimpleSubdirectChart
-import SymmetricSubgroupAsymptotics.CFSGNormalSubgroupSimpleProduct
+module
+
+public import SymmetricSubgroupAsymptotics.SemisimpleSubdirectChart
+public import SymmetricSubgroupAsymptotics.CFSGNormalSubgroupSimpleProduct
+
+@[expose] public section
 
 /-! Normal subdirect rigidity, retaining the original coordinate maps.
 A normal subgroup of a semisimple source cannot project onto every
@@ -8,6 +12,7 @@ Scott's chart is used only for this structural argument; the source is
 never replaced by the full original coordinate product. No ordinary
 two-generation or nonabelian minimal-normal '+1' bound is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SemisimpleNormalSubdirectRigidity
 
@@ -32,10 +37,10 @@ theorem normal_eq_top_of_trivial_centralizer
       apply hc
       intro m
       apply C.equiv.injective
-      simpa only [map_mul, C.equiv.apply_symm_apply] using
+      simpa only [map_mul, C.equiv.apply_symm_apply] using!
         hx (⟨C.equiv m.val, ⟨m.val, m.property, rfl⟩⟩ : P)
     have hh := congrArg C.equiv he
-    simpa only [C.equiv.apply_symm_apply, map_one] using hh
+    simpa only [C.equiv.apply_symm_apply, map_one] using! hh
   have hrange (i : C.ι) : P.map (Pi.evalMonoidHom C.factor i) = ⊤ := by
     have honto : Function.Surjective (Pi.evalMonoidHom C.factor i) := by
       intro a
@@ -59,7 +64,7 @@ theorem normal_eq_top_of_trivial_centralizer
           simp only [x, Pi.mul_apply, Pi.mulSingle_eq_same, hm, mul_one, one_mul]
         · simp only [x, Pi.mul_apply, Pi.mulSingle_eq_of_ne hj, one_mul, mul_one]
       have hh : a = 1 := by
-        simpa only [x, Pi.mulSingle_eq_same, Pi.one_apply] using congrFun hx i
+        simpa only [x, Pi.mulSingle_eq_same, Pi.one_apply] using! congrFun hx i
       exact (ha hh).elim
     · exact ht
   have hP : P = ⊤ := by
@@ -97,7 +102,7 @@ theorem centralizer_trivial_of_surjective_restrictions
   simp only [map_mul] at hh
   change f i x * ((f i).comp M.subtype) m =
     ((f i).comp M.subtype) m * f i x at hh
-  simpa only [hm] using hh
+  simpa only [hm] using! hh
 
 /-- The original normal-subdirect rigidity statement. Surjectivity of
 the larger source is derived from the smaller actual subgroup. -/

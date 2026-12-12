@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CyclicOrbitBinarySignNormalGenerators
-import SymmetricSubgroupAsymptotics.AffineIrreducibleQuotientSocles
-import SymmetricSubgroupAsymptotics.TernaryFourScalarDiagonalQuotient
+module
+
+public import SymmetricSubgroupAsymptotics.CyclicOrbitBinarySignNormalGenerators
+public import SymmetricSubgroupAsymptotics.AffineIrreducibleQuotientSocles
+public import SymmetricSubgroupAsymptotics.TernaryFourScalarDiagonalQuotient
+
+@[expose] public section
 
 /-! The actual ternary monomial representation of a binary sign module.
 Two overlapping even sign flips isolate one coordinate. A cyclic point
@@ -176,7 +180,7 @@ theorem irreducible (c : R) (hcycle : ∀ i : Fin 4, ∃ n : ℕ, c^n • 0 = i)
   have hw0 : w 0 ≠ 0 := by
     change (linearHom E (inr ((c^n)⁻¹)) v) 0 ≠ 0
     rw [linearHom_inr]
-    simpa only [inv_inv,hn] using hi
+    simpa only [inv_inv,hn] using! hi
   have hp : (Pi.single 0 (w 0) : Vector) ∈ S := by
     rw [← isolate_zero E h01 h02 w]
     have hfirst := S.sub_mem (hS _ ⟨inl (Multiplicative.ofAdd ⟨pair 0 1,h01⟩),rfl⟩ w hw) hw

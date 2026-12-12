@@ -1,10 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGYE6FirstThetaCommutation
-import SymmetricSubgroupAsymptotics.CFSGYE6SecondConjugationBraidPilot
-import SymmetricSubgroupAsymptotics.CFSGYE6ThirdConjugationBraidPilot
-import SymmetricSubgroupAsymptotics.CFSGYE6FourthConjugationBraidPilot
-import SymmetricSubgroupAsymptotics.CFSGYE6RotationCubeBraidCertificate
-import SymmetricSubgroupAsymptotics.CFSGYE6RotationSecondConjugationBraidCertificate
-import SymmetricSubgroupAsymptotics.CFSGYAdjacentDerivedNoncentral
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGYE6FirstThetaCommutation
+public import SymmetricSubgroupAsymptotics.CFSGYE6SecondConjugationBraidPilot
+public import SymmetricSubgroupAsymptotics.CFSGYE6ThirdConjugationBraidPilot
+public import SymmetricSubgroupAsymptotics.CFSGYE6FourthConjugationBraidPilot
+public import SymmetricSubgroupAsymptotics.CFSGYE6RotationCubeBraidCertificate
+public import SymmetricSubgroupAsymptotics.CFSGYE6RotationSecondConjugationBraidCertificate
+public import SymmetricSubgroupAsymptotics.CFSGYAdjacentDerivedNoncentral
+
+@[expose] public section
 
 /-! The ACTUAL selected E6 triple and cycler inside the original Y
 derived group and its FULL centre quotient. The third cube is theta-C,
@@ -12,6 +16,7 @@ not the simple second node on arm2. All displayed word identities come
 from the individually checked selected braid certificates. No order,
 recognition, independent coordinates or new model premise is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGYE6ActualTriple
@@ -160,27 +165,27 @@ theorem r_cube (arms : Arms) : r arms ^ 3=1 := by
 
 theorem a_commutes_b (arms : Arms) : Commute (a arms) (b arms) := by
   have h := congrArg (quotient arms) (derivedA_commutes_derivedB arms).eq
-  simpa only [map_mul] using h
+  simpa only [map_mul] using! h
 
 theorem a_commutes_c (arms : Arms) : Commute (a arms) (c arms) := by
   have h := congrArg (quotient arms) (derived_a_commutes_c arms).eq
-  simpa only [map_mul] using h
+  simpa only [map_mul] using! h
 
 theorem b_commutes_c (arms : Arms) : Commute (b arms) (c arms) := by
   have h := congrArg (quotient arms) (derived_b_commutes_c arms).eq
-  simpa only [map_mul] using h
+  simpa only [map_mul] using! h
 
 theorem rotation_a (arms : Arms) : r arms*a arms*(r arms)⁻¹=b arms := by
   have h := congrArg (quotient arms) (derived_rotation_a arms)
-  simpa only [map_mul,map_inv] using h
+  simpa only [map_mul,map_inv] using! h
 
 theorem rotation_b (arms : Arms) : r arms*b arms*(r arms)⁻¹=c arms := by
   have h := congrArg (quotient arms) (derived_rotation_b arms)
-  simpa only [map_mul,map_inv] using h
+  simpa only [map_mul,map_inv] using! h
 
 theorem rotation_c (arms : Arms) : r arms*c arms*(r arms)⁻¹=a arms := by
   have h := congrArg (quotient arms) (derived_rotation_c arms)
-  simpa only [map_mul,map_inv] using h
+  simpa only [map_mul,map_inv] using! h
 
 theorem a_ne_one (arms : Arms) (hn : ¬IsMulCommutative (SimpleSection arms)) : a arms≠1 := by
   have he : derivedA arms=CFSGYAdjacentDerivedNoncentral.armCube arms 0 := by
@@ -189,7 +194,7 @@ theorem a_ne_one (arms : Arms) (hn : ¬IsMulCommutative (SimpleSection arms)) : 
       CFSGYAdjacentDerivedNoncentral.generator arms (near arms 0 0)*
       CFSGYAdjacentDerivedNoncentral.generator arms (near arms 0 1)
     exact raw_a arms
-  simpa only [a,quotient,he] using
+  simpa only [a,quotient,he] using!
     CFSGYAdjacentDerivedNoncentral.sectionArmCube_ne_one arms 0 hn
 
 end SymmetricSubgroupAsymptotics.CFSGYE6ActualTriple

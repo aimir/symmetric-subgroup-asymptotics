@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalUpper
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUpperUnipotent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalUpper
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUpperUnipotent
+
+@[expose] public section
 
 /-! Actual radical elements in the literal defining-Frobenius upper
 subgroup, every rank s+2 and every prime power including2. All displayed
@@ -56,7 +60,15 @@ theorem naturalUpperUnit_fixed (q : CFSG.PrimePower) (s : ℕ)
   rw [blockForm_reindex] at hFin
   apply unit_fixed_of_signedForm (q.Extension 2) (s + 2)
     (definingFieldAutomorphism q 2).toRingHom
-  simpa only [naturalUpperUnit_val] using hFin
+  simp only [naturalUpperUnit_val]
+  change ((Matrix.reindex (splitEquiv s) (splitEquiv s)
+      (upperArray (firstRow q s v) v b)).map
+        (definingFieldAutomorphism q 2).toRingHom).transpose *
+      (signedReversalUnit (q.Extension 2) (s+2) : Mat (q.Extension 2) (s+2)) *
+      Matrix.reindex (splitEquiv s) (splitEquiv s)
+        (upperArray (firstRow q s v) v b) =
+      (signedReversalUnit (q.Extension 2) (s+2) : Mat (q.Extension 2) (s+2))
+  exact hFin
 
 def radicalElement (q : CFSG.PrimePower) (s : ℕ) (v : Fin (s + 1) → q.Extension 2)
     (b : q.Extension 2) (hb : Condition q s v b) : naturalUnipotent (s + 2) q :=

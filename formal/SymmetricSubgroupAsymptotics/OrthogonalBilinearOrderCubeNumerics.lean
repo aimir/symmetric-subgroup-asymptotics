@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.QuadraticRankOrderCubeNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.QuadraticRankOrderCubeNumerics
+
+@[expose] public section
 
 /-! One component exponent covers actual B/D/twisted-D bilinear order
 bounds at their unchanged root-star dimensions. All seeds are small
 scalar comparisons followed by the existing field/rank inductions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.OrthogonalBilinearOrderCubeNumerics
 open QuadraticRankOrderCubeNumerics
 

@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.MarkedC4BoundedOrbitImages
 maps. Their original bounded-orbit instance is constructed from the actual
 orbit-image product, independently of the number of original orbits. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

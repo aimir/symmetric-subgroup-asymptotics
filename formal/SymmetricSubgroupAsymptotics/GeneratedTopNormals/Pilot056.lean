@@ -1,16 +1,21 @@
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges056_000
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges056_001
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges056_002
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges056_003
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges056_004
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges056_005
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges056_006
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges056_007
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges056_008
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges056_009
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges056_010
+module
+
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges056_000
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges056_001
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges056_002
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges056_003
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges056_004
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges056_005
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges056_006
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges056_007
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges056_008
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges056_009
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges056_010
+
+@[expose] public section
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 set_option linter.unusedVariables false
@@ -18,7 +23,7 @@ noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryTopRegistry056
 local instance pilotAggregateGroup : Group Source := BinaryTopSource056.group
 
-private def child (i : Fin 11) : Source → Fin 11 :=
+def child (i : Fin 11) : Source → Fin 11 :=
   (if i.val < 5 then (if i.val < 2 then (if i.val < 1 then child0 else child1) else (if i.val < 3 then child2 else (if i.val < 4 then child3 else child4))) else (if i.val < 8 then (if i.val < 6 then child5 else (if i.val < 7 then child6 else child7)) else (if i.val < 9 then child8 else (if i.val < 10 then child9 else child10))))
 
 def registry : BinaryTopNormalRegistry generators states where

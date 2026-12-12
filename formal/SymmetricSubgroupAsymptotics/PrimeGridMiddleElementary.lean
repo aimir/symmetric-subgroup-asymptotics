@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.PrimeGridMiddleBound
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeGridMiddleBound
+
+@[expose] public section
 
 /-! Elementary size and positivity facts for the original prime-grid
 middle layer; these include the small and rank-zero cases. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -32,6 +37,6 @@ theorem primeGrid_binomial_mass_one_le (p r : ℕ) (hp : 0<p) :
   have hR : (2 : ℝ)^(r*(p-1))≤
       (p : ℝ)^r*((r*(p-1)).choose ((r*(p-1))/2) : ℝ) := by
     exact_mod_cast h
-  exact (le_div_iff₀ (by positivity : (0 : ℝ)<(2 : ℝ)^(r*(p-1)))).mpr (by simpa using hR)
+  exact (le_div_iff₀ (by positivity : (0 : ℝ)<(2 : ℝ)^(r*(p-1)))).mpr (by simpa using! hR)
 
 end SymmetricSubgroupAsymptotics

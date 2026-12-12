@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralStepEntries
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientCoefficientPilot
-import SymmetricSubgroupAsymptotics.CFSGFFourIntegralMatrices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralStepEntries
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientCoefficientPilot
+public import SymmetricSubgroupAsymptotics.CFSGFFourIntegralMatrices
+
+@[expose] public section
 
 /-! Identification of the pilot's simple-step and divided-square
 entries with the literal integral E6 Geck matrices. No field or
@@ -56,7 +60,9 @@ theorem e6EZ_entry (i:Fin 6) (r s:GeckIndex) :
       change CFSGGeckIntegralMatrices.E E6Base (E6Index i) (Sum.inr r) (Sum.inr s)=_
       simp only [CFSGNormTwoGeckIntegralStepEntries.E_inr_inr CartanMatrix.E₆
         CartanMatrix.E₆_transpose E6_positive_definite E6Base,E6Index_val,eraseGeck,stepEntry]
-      split_ifs <;> rfl
+      split_ifs with h
+      · exact if_pos h
+      · exact if_neg h
 
 theorem e6SecondZ_entry (i:Fin 6) (r s:GeckIndex) :
     e6SecondZ i r s=secondEntry i (eraseGeck r) (eraseGeck s) := by
@@ -66,7 +72,8 @@ theorem e6SecondZ_entry (i:Fin 6) (r s:GeckIndex) :
     have he:(k=negativeIndex CartanMatrix.E₆ CartanMatrix.E₆_transpose E6_positive_definite (E6Index i)) ↔
       k.val=(negativeIndex CartanMatrix.E₆ CartanMatrix.E₆_transpose E6_positive_definite (E6Index i)).val :=
         Subtype.ext_iff
-    simpa only [negative_val,E6Index_val] using he
+    simpa only [negative_val CartanMatrix.E₆ CartanMatrix.E₆_transpose
+      E6_positive_definite (E6Index i),E6Index_val] using he
   have hnsym (k:Roots CartanMatrix.E₆) :
       negativeIndex CartanMatrix.E₆ CartanMatrix.E₆_transpose E6_positive_definite (E6Index i)=k ↔
         k.val= -simpleVector i := by

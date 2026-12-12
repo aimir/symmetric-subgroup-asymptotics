@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierCanonicalOrbitAxisBridge
-import SymmetricSubgroupAsymptotics.FusionOrbitRepresentativeAxis
-import SymmetricSubgroupAsymptotics.BinaryCarrierCertifiedRetention
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierCanonicalOrbitAxisBridge
+public import SymmetricSubgroupAsymptotics.FusionOrbitRepresentativeAxis
+public import SymmetricSubgroupAsymptotics.BinaryCarrierCertifiedRetention
+
+@[expose] public section
 
 /-!
 # Transporting certified physical slots to the canonical orbit axis
@@ -21,6 +25,7 @@ Neither transport changes the underlying `PhysicalSlot`, hence neither changes
 open scoped Pointwise
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

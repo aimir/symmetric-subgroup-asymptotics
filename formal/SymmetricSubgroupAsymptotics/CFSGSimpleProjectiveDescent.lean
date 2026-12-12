@@ -1,6 +1,10 @@
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.GroupTheory.Subgroup.Center
-import Mathlib.GroupTheory.Subgroup.Simple
+module
+
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.GroupTheory.Subgroup.Center
+public import Mathlib.GroupTheory.Subgroup.Simple
+
+@[expose] public section
 
 /-! An onto homomorphism descends through the actual centres. If the
 source's actual central quotient is simple and the target's is nontrivial,

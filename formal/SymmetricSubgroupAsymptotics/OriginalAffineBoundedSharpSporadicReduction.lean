@@ -8,6 +8,7 @@ separate from a global minimal failed-half action of degree at most ten.
 The former is an actual point relabeling of the original top and need
 not fail the half-degree bound. No finite model bound is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalAffineBoundedSharpSporadicReduction
 open TraceySharpHalfDegreeNumerics EightPointHalfDegreeFiniteModelReduction

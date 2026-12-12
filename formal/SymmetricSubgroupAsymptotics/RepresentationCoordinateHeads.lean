@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.ModuleCoordinateHeads
-import SymmetricSubgroupAsymptotics.RepresentationGeneratorHead
-import Mathlib.RepresentationTheory.Subrepresentation
+module
+
+public import SymmetricSubgroupAsymptotics.ModuleCoordinateHeads
+public import SymmetricSubgroupAsymptotics.RepresentationGeneratorHead
+public import Mathlib.RepresentationTheory.Subrepresentation
+
+@[expose] public section
 
 /-! Finite coordinate-head bounds for the actual representations and
 their actual subrepresentations. Original equivariant coordinate maps

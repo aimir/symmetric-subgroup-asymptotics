@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.CFSGMathieuTwentyTwoOuterBudgetOfFixedCapaci
 /-! The finite fixed-generator capacity is proved internally. This module
 therefore discharges the actual M22 outer budget without a new premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyTwoOuterComplete

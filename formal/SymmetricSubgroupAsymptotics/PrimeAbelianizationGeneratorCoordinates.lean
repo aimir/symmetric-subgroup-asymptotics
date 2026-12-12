@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.PrimeFrattiniGenerators
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.LinearAlgebra.BilinearMap
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeFrattiniGenerators
+public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.LinearAlgebra.BilinearMap
+
+@[expose] public section
 
 /-! Coordinates from a finite tuple of original generators into the
 canonical prime evaluation space. Generation proves surjectivity, without
 an evaluation-kernel/derived-subgroup identity. A zero common radical of
 two actual pulled-back forms proves injectivity of that same map. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

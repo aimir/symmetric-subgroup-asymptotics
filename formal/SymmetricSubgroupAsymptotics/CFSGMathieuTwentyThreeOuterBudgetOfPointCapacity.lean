@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.CFSGMathieuPrimeTwentyThreeOuterNumerics
 Its capacity must be proved before a complete endpoint can use this file;
 it is not an additional T1 assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyThreeOuterBudgetOfPointCapacity
 open PrimitiveSocleRawStructure CFSG.Models.Presentations.M23

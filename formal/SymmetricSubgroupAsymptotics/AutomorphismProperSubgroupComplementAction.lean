@@ -7,6 +7,7 @@ forces agreement inside by multiplying by one fixed outside element.
 In particular, a complement with four points pays the proved S4 subgroup
 class bound without recognizing a matrix stabilizer or enumerating it. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.AutomorphismProperSubgroupComplementAction
@@ -30,7 +31,7 @@ theorem eq_of_eq_on_complement (K : Subgroup N) (hK : K ≠ ⊤)
       intro h
       apply ha
       have hh := K.mul_mem h (K.inv_mem hn)
-      simpa only [mul_inv_cancel_right] using hh
+      simpa only [mul_inv_cancel_right] using! hh
     have he := hfg (a*n) han
     rw [map_mul, map_mul, hfg a ha] at he
     exact mul_left_cancel he

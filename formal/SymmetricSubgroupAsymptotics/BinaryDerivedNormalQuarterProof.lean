@@ -11,6 +11,8 @@ An elementary top kills that image altogether, so the existing half-module
 bound on the original pair labels suffices for the same quarter budget. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -125,8 +127,8 @@ theorem publishedDerivedNormalQuarterBinary_proved :
   have hb := twoGroup_transitive_derived_normalGen_le_quarter G hG N hderived
   have hnat : 4 * MarkedC4.normalGen N ≤ n := by
     have hm := Nat.div_mul_le_self n 4
-    have hb' : MarkedC4.normalGen N ≤ n / 4 := by simpa only [Nat.card_fin] using hb
-    exact (Nat.mul_le_mul_left 4 hb').trans (by simpa only [mul_comm] using hm)
+    have hb' : MarkedC4.normalGen N ≤ n / 4 := by simpa only [Nat.card_fin] using! hb
+    exact (Nat.mul_le_mul_left 4 hb').trans (by simpa only [mul_comm] using! hm)
   have hreal : (4 : ℝ) * (MarkedC4.normalGen N : ℝ) ≤ (n : ℝ) := by exact_mod_cast hnat
   linarith
 

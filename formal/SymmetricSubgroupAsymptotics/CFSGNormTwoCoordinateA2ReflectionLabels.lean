@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalA2PairStabilizer
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSignedRootColumns
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalA2PairStabilizer
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSignedRootColumns
+
+@[expose] public section
 
 /-! The exact three root labels in a simple A2 reflection. These are
 literal integral-lattice equalities, independent of coefficient fields. -/

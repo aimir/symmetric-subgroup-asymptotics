@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCentre
-import Mathlib.GroupTheory.Commutator.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCentre
+public import Mathlib.GroupTheory.Commutator.Basic
+
+@[expose] public section
 
 /-! Literal first-coordinate quotient of the checked positive Ree group.
 Its kernel is the actual abelian two-coordinate subgroup a=0. The
 statements concern this U3 group, not the derived group of its ambient
 fixed group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveFirstQuotient

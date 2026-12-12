@@ -10,6 +10,7 @@ intrinsic binary induced-head theorem to the literal finite frames.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -33,7 +34,7 @@ theorem sylow_isPretransitive_of_card_eq_prime_pow
   have hle : Nat.card O ≤ 1 := by
     rw [Nat.card_eq_fintype_card]
     apply Nat.le_of_mul_le_mul_right
-    · simpa only [O, one_mul] using hcount
+    · simpa only [O, one_mul] using! hcount
     · exact hpowpos
   let x : X := Classical.choice inferInstance
   letI : Nonempty O := ⟨Quotient.mk'' x⟩
@@ -80,10 +81,10 @@ theorem exists_transitive_binarySubgroup_of_card_eight_or_sixteen
   rcases hcard with h8 | h16
   · apply exists_transitive_isPGroup_subgroup_of_card_eq_prime_pow
       (p := 2) (a := 3) K
-    simpa only [h8] using (show 8 = 2 ^ (3 : ℕ) by norm_num)
+    simpa only [h8] using! (show 8 = 2 ^ (3 : ℕ) by norm_num)
   · apply exists_transitive_isPGroup_subgroup_of_card_eq_prime_pow
       (p := 2) (a := 4) K
-    simpa only [h16] using (show 16 = 2 ^ (4 : ℕ) by norm_num)
+    simpa only [h16] using! (show 16 = 2 ^ (4 : ℕ) by norm_num)
 
 end SymmetricSubgroupAsymptotics
 

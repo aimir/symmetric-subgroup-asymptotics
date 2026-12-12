@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CentralizerClassBound
 has at most1015809 conjugacy classes. The estimate uses sparse
 centralizer evaluations, not a list of linear subgroups. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteBinaryFiveLinearClassBound
 

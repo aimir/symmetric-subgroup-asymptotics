@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryPlaneWreathIrreducible
-import SymmetricSubgroupAsymptotics.PermutationalWreathLinearRepresentation
-import SymmetricSubgroupAsymptotics.FunctionBlockOrbitUniform
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPlaneWreathIrreducible
+public import SymmetricSubgroupAsymptotics.PermutationalWreathLinearRepresentation
+public import SymmetricSubgroupAsymptotics.FunctionBlockOrbitUniform
+
+@[expose] public section
 
 /-! Two generators for every invariant translation subspace of an actual
 cyclic-block binary-plane wreath subgroup. Local holonomy is unrestricted. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

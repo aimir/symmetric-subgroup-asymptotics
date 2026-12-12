@@ -10,6 +10,7 @@ import Mathlib.Tactic.FinCases
 
 /-! Fixed Co2 positive products; every whole matrix entry checked. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix BigOperators

@@ -5,6 +5,7 @@ import Mathlib.Data.Nat.Log
 The bound is derived from actual generators; no published enumeration or
 project-owned density premise is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualNormalGeneratorDensity

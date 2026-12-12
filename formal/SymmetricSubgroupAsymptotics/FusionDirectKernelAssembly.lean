@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.FusionKernelAssembly
+module
+
+public import SymmetricSubgroupAsymptotics.FusionKernelAssembly
+
+@[expose] public section
 
 /-!
 # Direct first-moment original-weight fusion
@@ -10,6 +14,7 @@ in the physical sum. Forwardness is a separate numerical condition `v<2*h`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -83,6 +88,11 @@ theorem fusionPhysical_direct_bound {h : ℕ}
       (U : Set (Equiv.Perm (Fin (2*h))))))
   have hphysical := fusionPhysical_original_weight U P hP
   have hn := div_le_div_of_nonneg_right hphysical (exactBenchmark_pos (b+2*h)).le
+  have hfin : Fintype.ofFinite (Subgroup (Equiv.Perm (Fin b))) =
+      (inferInstance : Fintype (Subgroup (Equiv.Perm (Fin b)))) := Subsingleton.elim _ _
+  have haxes : Fintype.ofFinite (Subgroup U) =
+      (inferInstance : Fintype (Subgroup U)) := Subsingleton.elim _ _
+  rw [hfin, haxes] at hn
   have hnorm :
       (Nat.card (FusionOrbitFamily U (FusionAcceptedOrbitPredicate U P)) : ℝ) /
         exactBenchmark (b+2*h) ≤ fusionNormalizedPointing b h a *

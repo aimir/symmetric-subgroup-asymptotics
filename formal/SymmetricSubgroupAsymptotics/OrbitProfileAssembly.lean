@@ -1,4 +1,9 @@
-import SymmetricSubgroupAsymptotics.LabelledOrbitProfiles
+module
+
+public import SymmetricSubgroupAsymptotics.LabelledOrbitProfiles
+public import Mathlib.Data.SetLike.Fintype
+
+@[expose] public section
 
 /-!
 # Assembly of full orbit profiles on an actual labelled set
@@ -162,9 +167,9 @@ theorem OrbitProfileFullOn.matching_block {ι X : Type*} {Ω : ι → Type*}
     rw [← hh.orbit_eq_block htrans i j x0, ← hg.orbit_eq_block htrans l k y,hpoint]
   let eh := Equiv.ofInjective (fun x : Ω i ↦ h ⟨i,j,x⟩) (profileOn_chart_injective h i j)
   let eg := Equiv.ofInjective (fun y : Ω l ↦ g ⟨l,k,y⟩) (profileOn_chart_injective g l k)
-  let e : Ω i ≃ Ω l := (eh.trans (Equiv.setCongr hblocks)).trans eg.symm
+  let e : Ω i ≃ Ω l := (eh.trans (Equiv.subtypeEquivRight (Set.ext_iff.mp hblocks))).trans eg.symm
   have he (x : Ω i) : h ⟨i,j,x⟩ = g ⟨l,k,e x⟩ := by
-    exact (congrArg Subtype.val (eg.apply_symm_apply ((Equiv.setCongr hblocks) (eh x)))).symm
+    exact (congrArg Subtype.val (eg.apply_symm_apply ((Equiv.subtypeEquivRight (Set.ext_iff.mp hblocks)) (eh x)))).symm
   have he' (y : Ω l) : g ⟨l,k,y⟩ = h ⟨i,j,e.symm y⟩ := by
     simpa using (he (e.symm y)).symm
   have hil : i=l := hsep i l e (fullOn_transport_mem hg hh e he)
@@ -242,7 +247,7 @@ private theorem orbitProfileLabelMap_full {ι : Type*} {Ω : ι → Type*} {m : 
     (hfull : ∀ K, P K → OrbitProfileFull U 1 K)
     (p : Equiv.Perm (OrbitProfilePoints Ω m) × {K // P K}) :
     OrbitProfileFull U p.1 (orbitProfileLabelMap P p) := by
-  simpa only [mul_one] using (hfull p.2.val p.2.property).relabel p.1
+  simpa only [mul_one, orbitProfileLabelMap] using (hfull p.2.val p.2.property).relabel p.1
 
 /-- Equal physical subgroups have exactly the joint internal-symmetry
 ambiguity: a change of labels must conjugate the local subgroup back. -/
@@ -269,7 +274,7 @@ theorem orbitProfileLabelMap_eq_iff {ι : Type*} {Ω : ι → Type*}
     apply (relabelSubgroup q.1).injective
     change orbitProfileLabelMap P q = _
     rw [relabelSubgroup_mul]
-    simpa using he
+    simpa [orbitProfileLabelMap] using he
   · rintro ⟨w,hg,hK⟩
     change relabelSubgroup q.1 q.2.val = relabelSubgroup p.1 p.2.val
     rw [hg,hK,relabelSubgroup_mul]
@@ -516,7 +521,8 @@ def assembledFullOrbitProfileEquiv {ι X : Type*} {Ω : ι → Type*} {m : ι �
       refine ⟨e,relabelSubgroup e.symm H,?_,?_⟩
       · apply (orbitProfileFullOn_iff _ _ _).mp
         have hh := he.relabel e.symm
-        simpa only [Equiv.self_trans_symm] using hh
+        rw [Equiv.self_trans_symm] at hh
+        exact hh
       · exact relabelSubgroup_symm e.symm H
 
 /-- An unconditional profile-weight theorem for all full subgroups of the

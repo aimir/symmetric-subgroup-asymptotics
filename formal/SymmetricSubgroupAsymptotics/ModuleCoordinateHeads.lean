@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.SchurFiniteLength
-import Mathlib.LinearAlgebra.Isomorphisms
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import SymmetricSubgroupAsymptotics.SchurFiniteLength
+public import Mathlib.LinearAlgebra.Isomorphisms
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 /-! An actual submodule of a finite product inherits head bounds from
 actual submodules of its coordinates. The proof filters by the kernels

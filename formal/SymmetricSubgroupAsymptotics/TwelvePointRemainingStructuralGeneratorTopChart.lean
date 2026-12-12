@@ -8,6 +8,7 @@ S4 top chart. Finite descriptors give the physical labels, a faithful
 six-point S4 action, generator codes, and two source words. The original
 subgroup and its exact kernel are retained throughout. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TwelvePointRemainingStructural
 
@@ -26,7 +27,7 @@ private theorem symmetric_codes_generate {n : ℕ} (codes : Fin n → Equiv.Perm
   have hs : Equiv.swap (0 : Fin 4) 1 ∈ K := hswap ▸ word_mem swapWord
   have hgen : Subgroup.closure
       ({finRotate 4,Equiv.swap (0 : Fin 4) 1} : Set (Equiv.Perm (Fin 4)))=⊤ := by
-    simpa only [show finRotate 4 (0 : Fin 4)=1 from rfl] using
+    simpa only [show finRotate 4 (0 : Fin 4)=1 from rfl] using!
       Equiv.Perm.closure_cycle_adjacent_swap
         (isCycle_finRotate_of_le (by decide : 2 ≤ 4))
         (support_finRotate_of_le (by decide : 2 ≤ 4)) (0 : Fin 4)

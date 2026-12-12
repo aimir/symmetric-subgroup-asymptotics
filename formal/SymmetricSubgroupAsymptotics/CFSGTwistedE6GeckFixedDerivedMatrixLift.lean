@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckDerivedLiftMembership
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedPositiveSylow
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckDerivedLiftMembership
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedPositiveSylow
+
+@[expose] public section
 
 /-! Every ORIGINAL derived fixed action has a genuine fixed matrix lift.
 The checked central-kernel cocycle theorem supplies this lift; the matrix
 source representation is not assumed faithful or surjective on all fixes. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorus
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootTorusConjugation
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightFiltration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorus
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootTorusConjugation
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightFiltration
+
+@[expose] public section
 
 /-! The genuine raw E6 product torus scales every selected root parameter
 and preserves every positive height tail. These are matrix-group facts
 over every field; no original projective simplicity is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators

@@ -11,6 +11,7 @@ pairwise separation required by `FiniteLinearOrbitStabilizerCover`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -50,13 +51,13 @@ theorem separated (i j : Fin c)
   obtain ⟨g, hg⟩ := h
   apply C.representativeCode_injective
   apply le_antisymm
-  · simpa only [hg] using C.minimal i g
+  · simpa only [hg] using! C.minimal i g
   · have hginv : rho g⁻¹ (representative j) = representative i := by
       rw [← hg]
       change (rho g⁻¹ * rho g) (representative i) = representative i
       rw [← map_mul, inv_mul_cancel, map_one]
       rfl
-    simpa only [hginv] using C.minimal j g⁻¹
+    simpa only [hginv] using! C.minimal j g⁻¹
 
 /-- Forget the chosen code after deriving pairwise orbit separation. -/
 def toStabilizerCover :

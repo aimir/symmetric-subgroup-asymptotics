@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDominantSupport
-import SymmetricSubgroupAsymptotics.CFSGNormTwoPairingBounds
-import SymmetricSubgroupAsymptotics.CFSGIntegerPairingPositiveDescent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDominantSupport
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoPairingBounds
+public import SymmetricSubgroupAsymptotics.CFSGIntegerPairingPositiveDescent
+
+@[expose] public section
 
 /-! In rank at least two, the actual dominant root has a simple coroot
 pairing ONE. Thus its full field-unit character is available, including

@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CFSGAffineComponentIntegerMargin
 original chief-series order charge. The unbounded range needs neither a
 primitive composition-length assumption nor a finite catalogue. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer
@@ -33,7 +36,7 @@ def of_integer_order_charge (c : ℕ)
     letI : Nontrivial block.Fibre := Finite.one_lt_card_iff_nontrivial.mp block.degrees_ge_two.1
     let T := tower hHalf hLog hRefined hPerm block P
     have hv : T.envelope.v = Nat.card block.Points := by
-      simpa only [Fintype.card_eq_nat_card] using ActualWreathCompressionTower.envelope_v T
+      simpa only [Fintype.card_eq_nat_card] using! ActualWreathCompressionTower.envelope_v T
     change preE7CharacterRho*(w:ℝ) ≤ ((evenWidth w:ℝ)-(T.envelope.v:ℝ))/8-T.envelope.eta
     rw [hv]
     apply primitiveAffine_margin_of_integer_charge (Nat.card block.Fibre)
@@ -45,7 +48,7 @@ def of_integer_order_charge (c : ℕ)
         (by positivity)
     have hT' : T.envelope.eta ≤ fixedTargetCompositionGamma*
         ((Nat.card block.Points:ℝ)/2)*T.abelianLength := by
-      simpa only [Fintype.card_eq_nat_card] using hT
+      simpa only [Fintype.card_eq_nat_card] using! hT
     exact hT'.trans
       (mul_le_mul_of_nonneg_left (by exact_mod_cast hc) hfac)
 

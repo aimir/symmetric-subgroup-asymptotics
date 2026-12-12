@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSemilinearRayRigidity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSemilinearRayRigidity
+
+@[expose] public section
 
 /-! Coincident projective actions of two semilinear equivalences have
 the SAME field component in dimension at least two. This is the local
 uniqueness needed to glue field components on overlapping singular spaces. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSemilinearRayRigidity
 variable {K I : Type*} [Field K] [DecidableEq I]

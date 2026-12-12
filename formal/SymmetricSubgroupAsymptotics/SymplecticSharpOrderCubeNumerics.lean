@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.WeakClassicalOrderCubeNumerics
 parameter frontier. All seeds are scalar arithmetic; no group or action
 is enumerated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.SymplecticSharpOrderCubeNumerics
 open QuadraticRankOrderCubeNumerics
 

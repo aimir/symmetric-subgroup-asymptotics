@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeATransvectionGeometry
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeATransvectionGeometry
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! If a product of two nonidentity rank-one transvections is again a
 rank-one transvection, their centre lines or their fixed hyperplanes
 agree. This is the concrete linear-algebra step behind root-star and
 root-costar recognition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeATransvectionProductGeometry
@@ -28,7 +33,7 @@ theorem product_transvection_independent_centres_equal_axes
     (he : (LinearMap.transvection f v).comp (LinearMap.transvection g w)=LinearMap.transvection h u) :
     LinearMap.ker f=LinearMap.ker g := by
   by_contra hne
-  have hv : v≠0 := by simpa using hi.ne_zero (0 : Fin 2)
+  have hv : v≠0 := by simpa using! hi.ne_zero (0 : Fin 2)
   have hnot : ¬LinearMap.ker g≤LinearMap.ker f := by
     intro hle
     have hdf := Module.Dual.finrank_ker_add_one_of_ne_zero hf

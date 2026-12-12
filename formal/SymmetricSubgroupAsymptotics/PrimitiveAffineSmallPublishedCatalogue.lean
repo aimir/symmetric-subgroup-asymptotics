@@ -24,6 +24,7 @@ inequalities from those exact representative facts.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -218,7 +219,7 @@ structure SmallAffineCatalogueRepresentativeCertificate
     (r : SmallAffineCatalogueRow) where
   card_eq : Nat.card (L.representative r).Carrier = r.complementOrder
   solvable_iff :
-    IsSolvable (L.representative r).Carrier ↔ r.nonsoluble = false
+    Group.IsSolvable (L.representative r).Carrier ↔ r.nonsoluble = false
   nonsolubleCore : r.nonsoluble = true →
     SmallAffineChiefOrderSavingCertificate
       (L.representative r).Carrier r.nonsolubleAbelianCap

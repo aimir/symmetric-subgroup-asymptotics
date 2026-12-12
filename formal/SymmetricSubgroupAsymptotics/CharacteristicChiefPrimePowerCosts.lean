@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CharacteristicChiefFilteredDimensions
+module
+
+public import SymmetricSubgroupAsymptotics.CharacteristicChiefFilteredDimensions
+
+@[expose] public section
 
 /-! On a literal prime-power top degree q^e, only q-characteristic
 elementary dimensions receive the growing binomial charge. Every other
 characteristic costs at most its genuine dimension by the prime-to bound
 with the ENTIRE top degree. Actual simple-factor ranks remain additive. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CharacteristicChiefPrimePowerCosts
 open ActualWreathCharacteristicChiefProfile ActualWreathChiefOrderDivisibility
@@ -26,7 +31,7 @@ theorem capacity_sum_le_primePower {t : ℕ} (L : List (ElementaryCharge t))
       by_cases hc : c.p = q
       · have hh := add_le_add (c.primePower q e hq ht) ih
         simpa only [List.map_cons, List.sum_cons, Nat.cast_add,
-          dimensionAt, otherDimensionAt, if_pos hc, add_mul, add_div, add_assoc] using hh
+          dimensionAt, otherDimensionAt, if_pos hc, add_mul, add_div, add_assoc] using! hh
       · have hd : q ^ e ∣ t := by rw [ht]
         have hh := c.primeTo q e hq (Ne.symm hc) hd
         have hq0 : (q : ℝ) ≠ 0 := by exact_mod_cast hq.ne_zero
@@ -44,7 +49,7 @@ theorem profile_cost_le_primePower {t cost localOrder : ℕ}
         (2 : ℝ) ^ (e * (q - 1)) + otherDimensionAt q P.charges + P.simpleRank := by
   calc
     (cost : ℝ) = ((P.charges.map (·.capacity)).sum : ℝ) + P.simpleRank := by
-      simpa only [Nat.cast_add, Nat.cast_list_sum, List.map_map, Function.comp_apply] using
+      simpa only [Nat.cast_add, Nat.cast_list_sum, List.map_map, Function.comp_apply] using!
         congrArg (fun k : ℕ => (k : ℝ)) P.total
     _ ≤ _ := add_le_add (capacity_sum_le_primePower P.charges q e hq ht) le_rfl
 
@@ -66,7 +71,7 @@ theorem profile_cost_le_primePower_valuation {t cost localOrder : ℕ}
       (localOrder.factorization q : ℝ) * t *
         ((e * (q - 1)).choose ((e * (q - 1)) / 2) : ℝ) /
           (2 : ℝ) ^ (e * (q - 1)) := by
-    simpa only [mul_div_assoc, mul_assoc] using hh
+    simpa only [mul_div_assoc, mul_assoc] using! hh
   exact (profile_cost_le_primePower P.toProfile q e hq ht).trans
     (add_le_add (add_le_add hm le_rfl) le_rfl)
 

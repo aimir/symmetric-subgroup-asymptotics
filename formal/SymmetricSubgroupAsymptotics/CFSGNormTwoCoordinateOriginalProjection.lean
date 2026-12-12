@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveQuotientInjectivity
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOriginalGoodSylow
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveQuotientInjectivity
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOriginalGoodSylow
+
+@[expose] public section
 
 /-! The ACTUAL surjection from canonical matrices to the ORIGINAL simple
 projective Serre model, and its proved-candidate restriction injectivity
@@ -21,7 +25,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
     (K : Type) [Field K]
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
-private abbrev ActualImage := imageGroup A hs hp b₀ s₀ (rootSign_simple A hd hs hp ho) K
+abbrev ActualImage := imageGroup A hs hp b₀ s₀ (rootSign_simple A hd hs hp ho) K
 
 def originalImageProjectiveEquiv [IsSimpleGroup (Projective (cartan b₀ s₀) K)] (i : Fin r) :
     Projective (cartan b₀ s₀) K≃*ActualImage A hd hs hp ho K⧸Subgroup.center (ActualImage A hd hs hp ho K) := by

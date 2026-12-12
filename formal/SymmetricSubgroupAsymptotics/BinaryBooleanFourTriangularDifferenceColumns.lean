@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairPolynomialPermutationDifference
 columns as pure translations. The proof inducts on a monomial's highest
 variable; every higher-bit error remains in its actual lower prefix. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryBooleanFourPolynomialCoordinates
@@ -101,6 +104,6 @@ theorem triangular_permutation_difference_hasLeading
     derivative i (Pi.single b 1) c = 0 at he
   apply sub_eq_zero.mp
   simpa only [permutationDifference, LinearMap.sub_apply, LinearMap.comp_apply,
-    LinearMap.id_apply, evaluate_basis, evaluate_monomial, reindex, Equiv.symm_symm, map_sub] using he
+    LinearMap.id_apply, evaluate_basis, evaluate_monomial, reindex, Equiv.symm_symm, map_sub] using! he
 
 end SymmetricSubgroupAsymptotics.BinaryBooleanFourPolynomialCoordinates

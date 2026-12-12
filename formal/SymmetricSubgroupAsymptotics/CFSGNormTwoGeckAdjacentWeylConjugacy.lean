@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckAdjacentWeylNegativeSign
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylUnits
-import SymmetricSubgroupAsymptotics.CFSGQuadraticWeylParameterConjugacy
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckAdjacentWeylNegativeSign
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylUnits
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticWeylParameterConjugacy
+
+@[expose] public section
 
 /-! Actual adjacent-root torus-sign conjugacy over every coefficient ring,
 proved by the original integer Geck matrices and rational weight strings. -/

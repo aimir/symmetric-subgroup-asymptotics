@@ -48,6 +48,9 @@ import SymmetricSubgroupAsymptotics.T1FromActualPrimitiveAndTwelveConsumers
 correspondence. The actual12-point pair source uses its literal top as comparator;
 this endpoint retains exactly the other published inputs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
 open PrimitiveAffineImprimitiveBlockTransfer

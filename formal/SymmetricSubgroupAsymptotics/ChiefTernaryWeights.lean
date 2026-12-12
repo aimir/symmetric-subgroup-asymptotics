@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.NormalChiefSeries
-import Mathlib.FieldTheory.Finiteness
-import Mathlib.Data.Nat.Factorization.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.NormalChiefSeries
+public import Mathlib.FieldTheory.Finiteness
+public import Mathlib.Data.Nat.Factorization.Basic
+
+@[expose] public section
 
 /-! Explicit weights of actual chief factors: retain the ternary valuation
 only for abelian factors. Nonabelian factors have zero weight, regardless
 of their order. The weight equals the original elementary ternary fibre
 dimension. No group-order valuation is substituted for a composition count. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

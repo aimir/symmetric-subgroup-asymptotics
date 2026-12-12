@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalA2
-import SymmetricSubgroupAsymptotics.CFSGRootParameterAutomorphism
-import SymmetricSubgroupAsymptotics.CFSGCommutatorParameterRange
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalA2
+public import SymmetricSubgroupAsymptotics.CFSGRootParameterAutomorphism
+public import SymmetricSubgroupAsymptotics.CFSGCommutatorParameterRange
+
+@[expose] public section
 
 /-! Stabilizing the native positive simple charts forces one field
 automorphism on each actual end A2. The sum-root range is recovered from
 the actual coefficient-one commutator, not assumed invariant. The middle
 edge coupling of these two field maps remains a separate theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalEndFields

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSelfRootConjugation
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckComplementTorus
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSimpleRootCells
-import SymmetricSubgroupAsymptotics.CFSGRankOneBruhatClosure
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSelfRootConjugation
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckComplementTorus
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSimpleRootCells
+public import SymmetricSubgroupAsymptotics.CFSGRankOneBruhatClosure
+
+@[expose] public section
 
 /-! Actual rank-one cell multiplication for the WHOLE positive group.
 The proof retains the original Weyl square in the actual torus. -/

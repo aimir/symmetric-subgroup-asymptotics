@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualUniformCaseICost
 /-! Uniform Case-I estimate for actual quotients of an original bounded
 binary permutation word. The physical cost is independent of marking rank. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualUniformOriginalCaseI
@@ -35,7 +36,7 @@ theorem marked_word_card_le
       _≤∑ i : Fin t,degree i := Finset.sum_le_sum (fun i _ => hpositive i)
   have hn : Fintype.card (NonabelianLabels F)≤b := by
     have hh : Fintype.card (NonabelianLabels F)≤t := by
-      simpa only [Nat.card_eq_fintype_card,Fintype.card_fin] using
+      simpa only [Nat.card_eq_fintype_card,Fintype.card_fin] using!
         (Nat.card_le_card_of_injective
           (fun i : NonabelianLabels F => i.val) Subtype.val_injective)
     exact hh.trans ht

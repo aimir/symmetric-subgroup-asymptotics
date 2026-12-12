@@ -7,6 +7,7 @@ nonabelian actual normal quotient forces N=1 and has the displayed exact
 centralizer/commutator invariants. This is an unmarked structural input;
 there is no subgroup count, source rank, or project capacity assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.MarkedC4.RDTDegreeEightExceptional
 open RDTExcessStructure ActualNormalFMarkedPeel

@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.NormalFMixedCommutatorQuotientBounds
 original translation-axis denominator. The centralizer may be larger than
 the centre of the quotient, so it is bounded directly. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped commutatorElement
 namespace SymmetricSubgroupAsymptotics.LinearSemidirectCoprimeSocleBounds
@@ -55,7 +58,7 @@ theorem properNormalF_unit_packet
     · intro g hg
       exact ⟨hg.1, hAC hg.2⟩
     · exact hAN
-    · simpa only [translationSpace_card] using hCcard
+    · simpa only [translationSpace_card] using! hCcard
   have hcentermul := (properNormalF_quotient_centralizer_card_mul_le rho B A z hz N hNA).trans hcenter
   have hcentral : Nat.card (targetCentralizer W) ≤ 2 ^ 4 := by
     change Nat.card (Subgroup.centralizer (W : Set (Model rho ⧸ N))) ≤ _

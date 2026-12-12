@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7Sns2NumericalClosure
-import SymmetricSubgroupAsymptotics.Non2PreE7NumericalResidualJointTopData
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7Sns2NumericalClosure
+public import SymmetricSubgroupAsymptotics.Non2PreE7NumericalResidualJointTopData
+
+@[expose] public section
 
 /-!
 # Restrict numerical joint-top terminal cells after adding SNS2
@@ -10,6 +14,7 @@ apply unchanged, with their original action weights and numerical parameters.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -67,7 +72,7 @@ theorem preE7NumericalSns2_terminal_implies_numerical_terminal
         preE7NoPairNoC3EarlierNumericalFamilyAction) K).mpr
       hunownedNumerical
   refine ⟨⟨⟨hordinary, ?_⟩, hnoC3⟩, ?_⟩
-  · simpa only [K] using hfirstNumerical
+  · simpa only [K] using! hfirstNumerical
   · exact (preE7NoPairNoC3SelectedActionEligible_last _ U).2
       ((preE7NoPairNoC3SelectedActionEligible_last _ U).1 hselected)
 
@@ -115,7 +120,7 @@ noncomputable def
                   exact (fusionSurvivingEpiCount_mono
                     (preE7NumericalSns2_terminal_implies_numerical_terminal
                       w b U) N J).trans (by
-                        simpa only [mul_assoc] using D.axis_envelope b N J)) J
+                        simpa only [mul_assoc] using! D.axis_envelope b N J)) J
             _ = _ := by unfold Dmain; ring
         have h := fusionPhysical_growingQuotient_additiveTail_kernel_bound
           (preE7NonPairAction w U) P
@@ -126,7 +131,7 @@ noncomputable def
           (fusionAxisEnvelopeTotal_nonneg _ _ (D.coefficient_nonneg b))
           le_rfl hsource
         simpa [P, Dmain, D.alpha_eq, fusionWidthColdKernel,
-          ordinarySubgroupRatio] using h }
+          ordinarySubgroupRatio] using! h }
 
 /-- Assemble the restricted terminal choices for every literal action. -/
 noncomputable def preE7NumericalSns2_residualChoices

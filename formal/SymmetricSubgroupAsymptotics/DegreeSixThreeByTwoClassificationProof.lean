@@ -8,6 +8,9 @@ import SymmetricSubgroupAsymptotics.OriginalMinimalBlockProductFrame
 classification input. Nontrivial block-kernel signs supply four-divisibility;
 the structural upper-image alternatives supply the literal model charts. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical Pointwise
 attribute [local instance] Fintype.ofFinite
@@ -79,8 +82,8 @@ theorem publishedDegreeSixThreeByTwoAffineClassification :
     Nat.card_congr E.toEquiv ▸ four_dvd_of_nontrivial_signs D hPoints hSigns
   have h6A : 6 ∣ Nat.card A := by
     have hi : (MulAction.stabilizer A (0 : Fin 6)).index = 6 := by
-      simpa only [Nat.card_fin] using MulAction.index_stabilizer_of_transitive A (0 : Fin 6)
-    simpa only [hi] using (MulAction.stabilizer A (0 : Fin 6)).index_dvd_card
+      simpa only [Nat.card_fin] using! MulAction.index_stabilizer_of_transitive A (0 : Fin 6)
+    simpa only [hi] using! (MulAction.stabilizer A (0 : Fin 6)).index_dvd_card
   have h6 : 6 ∣ Nat.card P := Nat.card_congr E.toEquiv ▸ h6A
   let H := P.comap SixPairLocalWreathSocles.literalAction
   let Upper := TwoTripleFullUpperForcesFullWreath.Upper
@@ -132,7 +135,7 @@ theorem publishedDegreeSixThreeByTwoAffineClassification :
     · exact ⟨.threeSquaredC4 (DegreeSixThreeByTwoQuarterRecognition.source P E
         hquarterP q hqmem hq)⟩
     · have hqinv : SixPointTernaryQuarterTurnNormalGenerators.literalAction q⁻¹ ∈ P := by
-        simpa only [map_inv] using P.inv_mem hqmem
+        simpa only [map_inv] using! P.inv_mem hqmem
       change q.right = SixPointTernaryQuarterTurnNormalGenerators.gen⁻¹ at hq
       have hqinvR : (q⁻¹).right = SixPointTernaryQuarterTurnNormalGenerators.gen := by
         simp only [SemidirectProduct.inv_right,hq,inv_inv]

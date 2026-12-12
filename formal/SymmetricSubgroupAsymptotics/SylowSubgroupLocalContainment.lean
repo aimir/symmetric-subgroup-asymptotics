@@ -4,6 +4,7 @@ import Mathlib.GroupTheory.Sylow
 lies in an H-conjugate of that SAME global Sylow. The witness remains
 inside H; no order formula or Sylow lifting premise is added. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SylowSubgroupLocalContainment

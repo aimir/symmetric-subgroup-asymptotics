@@ -9,6 +9,9 @@ sectors. The sole geometric branch is triggered only above derived512;
 its large actual kernel bounds the SAME original second centre and hence
 all original order-two denominators. No normal-subgroup census is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 open MarkedC4.ActualNormalFMarkedPeel
@@ -25,7 +28,7 @@ theorem rank_nine_small_derived_all_normal_unit
     (N : Subgroup U) [N.Normal] (hnonab : ¬∀ a b : U ⧸ N,a*b=b*a) :
     ∃ V : Subgroup (U ⧸ N),V.Normal ∧
       commutatorLog V+centralLog V≤16 ∧ centralLog V≤8 := by
-  have hdegree : Nat.card X=32 := by simpa only [Nat.card_fin] using F.card_points
+  have hdegree : Nat.card X=32 := by simpa only [Nat.card_fin] using! F.card_points
   have hcenter : Nat.card (Subgroup.center U)≤32 := by
     have hc := Nat.card_le_card_of_injective
       (fun z : Subgroup.center U => (z : U) • F.frame (0,0))

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.MinimalNormalCompositionCharts
-import SymmetricSubgroupAsymptotics.NormalGeneratorTypeSharing
-import SymmetricSubgroupAsymptotics.OriginalKernelNormalSubrepresentation
-import SymmetricSubgroupAsymptotics.ActualWreathAffineCapacity
+module
+
+public import SymmetricSubgroupAsymptotics.MinimalNormalCompositionCharts
+public import SymmetricSubgroupAsymptotics.NormalGeneratorTypeSharing
+public import SymmetricSubgroupAsymptotics.OriginalKernelNormalSubrepresentation
+public import SymmetricSubgroupAsymptotics.ActualWreathAffineCapacity
+
+@[expose] public section
 
 /-!
 # Module generators give ambient normal generators
@@ -18,6 +22,7 @@ actual correlated translation subgroup by a coordinate product.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical MonoidAlgebra
 
@@ -78,7 +83,7 @@ theorem normalGen_le_of_elementaryNormalSubrepresentation_generated
         (chart_kernel H) k).1 hkSpace
     simpa only [k, e, u, q, chart, A,
       ElementaryMinimalNormalChart.quotientKernelEquiv_coe,
-      toAdd_ofAdd] using hkSub
+      toAdd_ofAdd] using! hkSub
   have hKH : K ≤ H := by
     exact Subgroup.normalClosure_le_normal (by
       rintro _ ⟨i, rfl⟩
@@ -139,7 +144,7 @@ theorem normalGen_le_of_elementaryNormalSubrepresentation_generated
       apply hspan_le
       rw [hv]
       exact Submodule.mem_top
-    simpa only [WK, m] using hm
+    simpa only [WK, m] using! hm
   have hsubrep : MK = MH := by
     apply Subrepresentation.toSubmodule_injective
     exact le_antisymm hMK_MH hMH_MK
@@ -149,7 +154,7 @@ theorem normalGen_le_of_elementaryNormalSubrepresentation_generated
   have hHK : H ≤ K := by
     intro g hg
     let k : q.ker := ⟨g, by
-      simpa only [q, QuotientGroup.ker_mk'] using hHE hg⟩
+      simpa only [q, QuotientGroup.ker_mk'] using! hHE hg⟩
     have hkH : k ∈ H.subgroupOf q.ker := hg
     rw [← hintersection] at hkH
     exact hkH
@@ -217,7 +222,7 @@ theorem normalGen_le_of_elementaryNormalSubrepresentation_comp_generated
         (chart_kernel H) k).1 hkSpace
     simpa only [k, e, u, q, chart, A,
       ElementaryMinimalNormalChart.quotientKernelEquiv_coe,
-      toAdd_ofAdd] using hkSub
+      toAdd_ofAdd] using! hkSub
   have hKH : K ≤ H := by
     exact Subgroup.normalClosure_le_normal (by
       rintro _ ⟨i, rfl⟩
@@ -280,7 +285,7 @@ theorem normalGen_le_of_elementaryNormalSubrepresentation_comp_generated
       apply hspan_le
       rw [hv]
       exact Submodule.mem_top
-    simpa only [WK, m] using hm
+    simpa only [WK, m] using! hm
   have hsubrep0 : MK0 = MH0 := by
     apply Subrepresentation.toSubmodule_injective
     exact le_antisymm hMK_MH hMH_MK
@@ -290,7 +295,7 @@ theorem normalGen_le_of_elementaryNormalSubrepresentation_comp_generated
   have hHK : H ≤ K := by
     intro g hg
     let k : q.ker := ⟨g, by
-      simpa only [q, QuotientGroup.ker_mk'] using hHE hg⟩
+      simpa only [q, QuotientGroup.ker_mk'] using! hHE hg⟩
     have hkH : k ∈ H.subgroupOf q.ker := hg
     rw [← hintersection] at hkH
     exact hkH

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPoleShearRelative
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeCenter
-import Mathlib.GroupTheory.QuotientGroup.Defs
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPoleShearRelative
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeCenter
+public import Mathlib.GroupTheory.QuotientGroup.Defs
+
+@[expose] public section
 
 /-! The full twisted-D point radical is an actual relative-root group
 hom. Original scalar-centre recognition and the literal opposite pole
 prove its injection into the actual central quotient in every rank. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -78,7 +83,7 @@ theorem parameter_zero_of_central (n : ℕ) (q : CFSG.PrimePower)
     congrArg (fun a : fixedField q => (a : q.Extension 2)) hn
   have hc1 : c = 1 := by
     have hh := congrArg (fun A : Mat (q.Extension 2) (n + 3) => (A *ᵥ v.val) (Sum.inr 0)) hc
-    dsimp only at hh
+    dsimp -failIfUnchanged only at hh
     rw [Matrix.smul_mulVec, Matrix.one_mulVec] at hh
     change (((radicalHom n q z).val : Mat (q.Extension 2) (n + 3)) *ᵥ v.val)
       (Sum.inr 0) = c * v.val (Sum.inr 0) at hh
@@ -87,7 +92,7 @@ theorem parameter_zero_of_central (n : ℕ) (q : CFSG.PrimePower)
   have hg : radicalHom n q z = 1 := by
     apply Subtype.ext
     apply Units.ext
-    simpa only [hc1, one_smul] using hc
+    simpa only [hc1, one_smul] using! hc
   have hp : parameterHom n q z = 1 := by
     rw [← radicalHom_linearHom, hg, map_one]
   have he := parameterHom_injective n q (hp.trans (parameterHom n q).map_one.symm)

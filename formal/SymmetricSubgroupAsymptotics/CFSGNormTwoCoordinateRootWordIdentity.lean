@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWordComparison
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRootWordMembership
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticWordRootComparison
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWordComparison
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRootWordMembership
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticWordRootComparison
+
+@[expose] public section
 
 /-! Same-root Weyl-word parametrizations agree up to an integral sign in
 EVERY coefficient characteristic. The degree comparison is on the actual
@@ -38,7 +42,8 @@ theorem same_degree_root_identity (w v : List (Fin r)) (i j : Fin r)
     apply CFSGSerreQuadraticWordRootComparison.rational_scaled_pair D
       (canonicalWord D ℚ w) (canonicalWord D ℚ v) true true i j (ε:ℚ) _ a
     simpa only [coefficient,CFSGAlgebraConjugationAction.action_apply,
-      word_eq_canonicalWord,CFSGNormTwoGeckRationalWeylCollecting.rational_F_eq] using hc
+      word_eq_canonicalWord,CFSGNormTwoGeckRationalWeylCollecting.rational_F_eq,
+      CFSGGeckSerreRepresentation.F] using hc
   intro K _ a
   exact CFSGSerreQuadraticWordRootComparison.word_pair_of_rational D K
     w v true true i j ε hr a
@@ -60,7 +65,7 @@ theorem same_degree_root_ranges (K : Type) [Field K] (w v : List (Fin r)) (i j :
     exact ⟨(ε:K)*a,(he K a).symm⟩
   · rintro ⟨a,rfl⟩
     obtain ⟨b,hb⟩ := hsurj a
-    dsimp only at hb
+    try dsimp only at hb
     exact ⟨b,by rw [he K b,hb]⟩
 
 end SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWordIdentity

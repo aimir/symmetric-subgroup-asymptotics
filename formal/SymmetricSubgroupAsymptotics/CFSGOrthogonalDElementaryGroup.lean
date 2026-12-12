@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreMatrices
-import SymmetricSubgroupAsymptotics.CFSGSquareZeroConjugation
-import SymmetricSubgroupAsymptotics.CFSGAlgebraConjugationAction
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreMatrices
+public import SymmetricSubgroupAsymptotics.CFSGSquareZeroConjugation
+public import SymmetricSubgroupAsymptotics.CFSGAlgebraConjugationAction
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+@[expose] public section
 
 /-! The independently defined natural D root-matrix group. It is not
 identified by name with any full classical matrix group. -/

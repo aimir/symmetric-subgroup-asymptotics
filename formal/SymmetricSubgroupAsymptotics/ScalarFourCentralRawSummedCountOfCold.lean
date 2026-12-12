@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.FiniteTopKernelRankHotTail
 /-! The complete source sum for an actual central-repeat target. The hot
 term keeps every epimorphism, and the cold term counts every finite top map. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.ScalarFourCentralTopCoordinates

@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankChainLift
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeProjectiveModel
-import SymmetricSubgroupAsymptotics.CFSGTwistedDProjectiveUnipotent
-import SymmetricSubgroupAsymptotics.CFSGTypeAIndexReindex
-import SymmetricSubgroupAsymptotics.CFSGTypeAProjectivePointRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankChainLift
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeProjectiveModel
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDProjectiveUnipotent
+public import SymmetricSubgroupAsymptotics.CFSGTypeAIndexReindex
+public import SymmetricSubgroupAsymptotics.CFSGTypeAProjectivePointRoots
+
+@[expose] public section
 
 /-! An actual retained-SL point-root star inside the original relative
 projective model. Faithfulness of the literal chain lift pulls a central
 image condition back to the SAME SL group; the star survives the quotient.
 Its dimension is r-2, not the unproved r-1 lower bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDIndexStarSubgroup

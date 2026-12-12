@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeEightCoordinateAction
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeEightCoordinateAction
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Actual invariant coordinate subspaces pull back to ambient normal
 translation subgroups. Primitivity forces each to be zero or the whole
 space, retaining the specified degree-eight chart and matrix map. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Matrix IsMulCommutative
 
@@ -37,7 +42,7 @@ private def degreeEight_invariantTranslations (_x : Ω)
     (a : P.V ≃* Multiplicative (Fin 3 → ZMod 2))
     (W : Submodule (ZMod 2) (Fin 3 → ZMod 2)) : Subgroup P.V where
   carrier := {v | (a v).toAdd ∈ W}
-  one_mem' := by simpa using W.zero_mem
+  one_mem' := by simpa using! W.zero_mem
   mul_mem' := by
     intro u v hu hv
     change (a (u * v)).toAdd ∈ W
@@ -75,7 +80,7 @@ theorem invariantCoordinateSubmodule_eq_bot_or_top
     · exact Or.inl ((K₀.map_eq_bot_iff_of_injective P.V.subtype_injective).mp hbot)
     · right
       apply Subgroup.map_injective P.V.subtype_injective
-      simpa only [K, ← MonoidHom.range_eq_map, Subgroup.range_subtype] using htop
+      simpa only [K, ← MonoidHom.range_eq_map, Subgroup.range_subtype] using! htop
   rcases hK₀ with hbot | htop
   · left
     apply eq_bot_iff.mpr
@@ -83,19 +88,19 @@ theorem invariantCoordinateSubmodule_eq_bot_or_top
     let t : P.V := a.symm (Multiplicative.ofAdd v)
     have ht : t ∈ K₀ := by
       change (a t).toAdd ∈ W
-      simpa [t] using hv
+      simpa [t] using! hv
     rw [hbot] at ht
     have ht1 : t = 1 := Subgroup.mem_bot.mp ht
     apply (Submodule.mem_bot (R := ZMod 2)).mpr
     have he := congrArg (fun t : P.V => (a t).toAdd) ht1
-    simpa [t] using he
+    simpa [t] using! he
   · right
     apply top_le_iff.mp
     intro v _
     let t : P.V := a.symm (Multiplicative.ofAdd v)
     have ht : t ∈ K₀ := by rw [htop]; exact Subgroup.mem_top t
     change (a t).toAdd ∈ W at ht
-    simpa [t] using ht
+    simpa [t] using! ht
 
 end SymmetricSubgroupAsymptotics.PrimitiveAffineProfile
 

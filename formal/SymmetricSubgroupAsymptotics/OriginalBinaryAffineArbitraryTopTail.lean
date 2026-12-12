@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineWeightedOrderCost
-import SymmetricSubgroupAsymptotics.BinaryAffineArbitraryTopRealTail
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineWeightedOrderCost
+public import SymmetricSubgroupAsymptotics.BinaryAffineArbitraryTopRealTail
+
+@[expose] public section
 
 /-! The ORIGINAL binary affine block step in every dimension at least7,
 for arbitrary actual top degree. Only the genuine smaller-top coarse
 ceiling is retained. No current-degree Tracey/MN, solvability, CFSG,
 simple-generation, or local-model classification premise is imposed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineArbitraryTopTail
 open OriginalAffineBlockCharacteristicHead OriginalBinaryAffineWeightedOrderCost
@@ -49,7 +54,7 @@ theorem genRank_le_ceiling_of_dimension_ge_seven (hp : P.p = 2)
   have hn : n = 2^d*t := by
     calc
       n = Nat.card block.Fibre * Nat.card block.Points := by
-        simpa only [Nat.card_fin] using block.degree_product.symm
+        simpa only [Nat.card_fin] using! block.degree_product.symm
       _ = 2^d*t := by rw [fibre_card_eq_prime_pow_dimension J block P,hp]
   have hnR : (n : ℝ) = (2 : ℝ)^d*(t : ℝ) := by exact_mod_cast hn
   have hlogn : Real.logb 2 (n : ℝ) = (d : ℝ)+Real.logb 2 (t : ℝ) := by

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeFixedGroup
-import SymmetricSubgroupAsymptotics.CFSGTwistedDForkClear
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorCoordinates
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDForkPairFixedAxis
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeFixedGroup
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDForkClear
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDForkPairFixedAxis
+
+@[expose] public section
 
 /-! A literal paired-root word clears the terminal conjugate pair and
 fixes the preceding positive pole in every actual relative rank. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -27,7 +32,7 @@ theorem exists_clear_fix_axis (n : ℕ) (q : CFSG.PrimePower)
         v (Sum.inr (pen n)) := by
   have hσ : Function.Involutive (definingFieldAutomorphism q 2) := by
     intro a
-    simpa only [definingFieldAutomorphism_apply] using
+    simpa only [definingFieldAutomorphism_apply] using!
       CFSGTwistedANaturalMatrices.extension_two_pow_twice q a
   obtain ⟨t, hp, hn⟩ := CFSGTwistedDForkClear.exists_clear_last_pair (q.Extension 2) n
     (definingFieldAutomorphism q 2) hσ v hb
@@ -41,8 +46,8 @@ theorem exists_clear_fix_axis (n : ℕ) (q : CFSG.PrimePower)
   refine ⟨u, ?_, ?_, ?_, ?_⟩
   · rw [he]
     exact CFSGOrthogonalDForkPairFixedAxis.fix_positive_pen _ _ _ _
-  · simpa only [he] using hp
-  · simpa only [he] using hn
+  · simpa only [he] using! hp
+  · simpa only [he] using! hn
   · rw [he]
     exact CFSGOrthogonalDForkPairFixedAxis.preserve_negative_pen _ _ _ _ _
 

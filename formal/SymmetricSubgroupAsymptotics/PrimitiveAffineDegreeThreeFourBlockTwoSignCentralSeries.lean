@@ -26,12 +26,13 @@ every actual normal quotient; no normal-subgroup catalogue is introduced.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
 namespace SymmetricSubgroupAsymptotics
 
-private abbrev C2 := Multiplicative (ZMod 2)
+private abbrev C2Local := Multiplicative (ZMod 2)
 
 /-- A central series of length at most two for a small normal subgroup of a
 finite 2-group.  The first factor has order two.  The remaining image may be
@@ -121,7 +122,7 @@ noncomputable def binaryNormalKernelCentralSeries_of_card_le_four
     constructor
     intro x hx g
     have hxc := hCcenter hx
-    simpa [Subgroup.mem_center_iff.mp hxc g, mul_assoc] using hx
+    simpa [Subgroup.mem_center_iff.mp hxc g, mul_assoc] using! hx
   letI : C.Normal := hCnormal
   letI : C.Normal := hCnormal
   exact binaryNormalKernelCentralSeries_of_central_order_two
@@ -140,7 +141,7 @@ structure CentralBinaryGlobalComparison
   kernel_card_le_two : Nat.card projection.ker ≤ 2
   baseQuotient : Q →* A
   baseQuotient_surjective : Function.Surjective baseQuotient
-  productQuotient : Q →* (A × C2)
+  productQuotient : Q →* (A × C2Local)
   productQuotient_surjective : Function.Surjective productQuotient
 
 namespace CentralBinaryGlobalComparison
@@ -183,7 +184,7 @@ noncomputable def toCompleteComparison :
           (QuotientGroup.mk'_surjective image.1).comp
             D.baseQuotient_surjective
         productQuotient :=
-          ((QuotientGroup.mk' image.1).prodMap (MonoidHom.id C2)).comp
+          ((QuotientGroup.mk' image.1).prodMap (MonoidHom.id C2Local)).comp
             D.productQuotient
         productQuotient_surjective :=
           ((QuotientGroup.mk'_surjective image.1).prodMap
@@ -219,29 +220,29 @@ noncomputable def centralD8GlobalComparison
   baseQuotient_surjective :=
     DegreeSixS3Wreath.projection_surjective.comp qStarToWreath_surjective
   productQuotient :=
-    (DegreeSixS3Wreath.projection.prodMap (MonoidHom.id C2)).comp
+    (DegreeSixS3Wreath.projection.prodMap (MonoidHom.id C2Local)).comp
       qStarToWreathC2
   productQuotient_surjective :=
     (DegreeSixS3Wreath.projection_surjective.prodMap
       Function.surjective_id).comp qStarToWreathC2_surjective
 
 /-- The second auxiliary binary factor in `QStar` supplies the analogous
-comparison for a central binary extension of `D8 × C2`.  This is the second
+comparison for a central binary extension of `D8 × C2Local`.  This is the second
 step used by a two-factor central series. -/
 noncomputable def centralD8C2GlobalComparison
     {R : Type*} [Group R] [Finite R]
-    (pi : R →* (DegreeSixS3Wreath.D8 × C2))
+    (pi : R →* (DegreeSixS3Wreath.D8 × C2Local))
     (hpi : Function.Surjective pi)
     (hcentral : ∀ z ∈ pi.ker, ∀ x : R, z * x = x * z)
     (hkernel : Nat.card pi.ker ≤ 2) :
     CentralBinaryGlobalComparison QStarGroup R
-      (DegreeSixS3Wreath.D8 × C2) where
+      (DegreeSixS3Wreath.D8 × C2Local) where
   projection := pi
   projection_surjective := hpi
   central_kernel := hcentral
   kernel_card_le_two := hkernel
   baseQuotient :=
-    (DegreeSixS3Wreath.projection.prodMap (MonoidHom.id C2)).comp
+    (DegreeSixS3Wreath.projection.prodMap (MonoidHom.id C2Local)).comp
       qStarToWreathC2
   baseQuotient_surjective :=
     (DegreeSixS3Wreath.projection_surjective.prodMap

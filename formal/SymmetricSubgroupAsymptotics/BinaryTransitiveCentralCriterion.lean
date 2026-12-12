@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FaithfulTransitiveCentralCard
-import SymmetricSubgroupAsymptotics.BinaryCharacterFusion
+module
+
+public import SymmetricSubgroupAsymptotics.FaithfulTransitiveCentralCard
+public import SymmetricSubgroupAsymptotics.BinaryCharacterFusion
+
+@[expose] public section
 
 /-!
 # Uniform original bottom-axis character criteria in degree sixteen

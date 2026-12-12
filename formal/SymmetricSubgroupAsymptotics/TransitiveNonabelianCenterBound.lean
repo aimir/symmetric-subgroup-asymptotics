@@ -5,6 +5,9 @@ import Mathlib.SetTheory.Cardinal.Finite
 /-! A faithful transitive nonabelian action has centre strictly smaller
 than its point set. The same evaluation map proves both assertions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 variable {G X : Type*} [Group G] [MulAction G X] [FaithfulSMul G X]

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSignedChainRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSignedChainRoots
+
+@[expose] public section
 
 /-! The two genuine signed Coxeter steps across the terminal pair
 carry the last positive-side short line to the first negative-side

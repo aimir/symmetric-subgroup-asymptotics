@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BooleanFourAntichainFourSingleton
 singleton/cubic-star shapes. This is an abstract antichain argument;
 neither invariant modules nor subset families are enumerated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -27,7 +30,7 @@ theorem boolean_four_antichain_four_alternatives
   · obtain ⟨s, hs, hsc⟩ := hthree
     let B := A.image (compl : Finset (Fin 4) → Finset (Fin 4))
     have hB : IsAntichain (· ⊆ ·) (B : Set (Finset (Fin 4))) := by
-      simpa only [B, Finset.coe_image] using hA.image_compl
+      simpa only [B, Finset.coe_image] using! hA.image_compl
     have hBc : 4 ≤ B.card := by
       change 4 ≤ (A.image (compl : Finset (Fin 4) → Finset (Fin 4))).card
       rw [Finset.card_image_of_injective A compl_injective]
@@ -54,13 +57,13 @@ theorem boolean_four_antichain_four_alternatives
       rcases h tᶜ (Finset.mem_image.mpr ⟨t, ht, rfl⟩) with he | ⟨hc, him⟩
       · left
         have he' := congrArg (compl : Finset (Fin 4) → Finset (Fin 4)) he
-        simpa only [compl_compl] using he'
+        simpa only [compl_compl] using! he'
       · right
         rw [Finset.card_compl, Fintype.card_fin] at hc
         have hbound := Finset.card_le_univ t
         rw [Fintype.card_fin] at hbound
         refine ⟨by omega, ?_⟩
-        simpa only [Finset.mem_compl, not_not] using him
+        simpa only [Finset.mem_compl, not_not] using! him
   · right; left
     intro s hs
     have hc : s.card ≤ 4 := (Finset.card_le_univ s).trans_eq (Fintype.card_fin 4)

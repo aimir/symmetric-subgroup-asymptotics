@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryCoordinateFixedFactor
-import SymmetricSubgroupAsymptotics.FiniteCayleyGroup
-import SymmetricSubgroupAsymptotics.FinitePermutationEncoding
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCoordinateFixedFactor
+public import SymmetricSubgroupAsymptotics.FiniteCayleyGroup
+public import SymmetricSubgroupAsymptotics.FinitePermutationEncoding
+
+@[expose] public section
 
 /-! Finite coordinate checks use literal numeric permutation rows. Their
 equality to the original group action follows from the checked encoding,
 without evaluating the well-founded words behind the row equivalence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

@@ -8,6 +8,8 @@ import SymmetricSubgroupAsymptotics.OrdinaryGeneratorQuotientLift
 part and a high part with a cheaply generated centralizer quotient. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical IsMulCommutative MonoidAlgebra
 namespace SymmetricSubgroupAsymptotics

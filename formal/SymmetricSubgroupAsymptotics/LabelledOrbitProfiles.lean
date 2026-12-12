@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Statements
+module
+
+public import SymmetricSubgroupAsymptotics.Statements
+
+@[expose] public section
 
 /-!
 # Labelled profiles of permutation actions
@@ -348,9 +352,9 @@ theorem OrbitProfileFull.atlas_unique {ι : Type*} {Ω : ι → Type*}
     rw [← hh.orbit_eq_block htrans i j x0, ← hg.orbit_eq_block htrans l k y,hpoint]
   let eh := Equiv.ofInjective (fun x : Ω i ↦ h ⟨i,j,x⟩) (profile_chart_injective h i j)
   let eg := Equiv.ofInjective (fun y : Ω l ↦ g ⟨l,k,y⟩) (profile_chart_injective g l k)
-  let e : Ω i ≃ Ω l := (eh.trans (Equiv.setCongr hblocks)).trans eg.symm
+  let e : Ω i ≃ Ω l := (eh.trans (Equiv.subtypeEquivRight (Set.ext_iff.mp hblocks))).trans eg.symm
   have he (x : Ω i) : h ⟨i,j,x⟩ = g ⟨l,k,e x⟩ := by
-    have hc := congrArg Subtype.val (eg.apply_symm_apply ((Equiv.setCongr hblocks) (eh x)))
+    have hc := congrArg Subtype.val (eg.apply_symm_apply ((Equiv.subtypeEquivRight (Set.ext_iff.mp hblocks)) (eh x)))
     exact hc.symm
   have he' (y : Ω l) : g ⟨l,k,y⟩ = h ⟨i,j,e.symm y⟩ := by
     simpa using (he (e.symm y)).symm
@@ -361,7 +365,9 @@ theorem OrbitProfileFull.atlas_unique {ι : Type*} {Ω : ι → Type*}
     apply Subgroup.mem_normalizer_fintype
     intro u hu
     have hmem := full_transport_mem hg hh e he u hu
-    convert hmem using 1
+    have heconj : e.permCongr u = e * u * e⁻¹ := by ext x; rfl
+    rw [heconj] at hmem
+    exact hmem
   refine ⟨k,⟨e,hen⟩,?_⟩
   intro x
   change g.symm (h ⟨i,j,x⟩) = _

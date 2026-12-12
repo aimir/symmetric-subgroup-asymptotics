@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalNegativeRootIntersection
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedOriginalCentralKernel
-import SymmetricSubgroupAsymptotics.CFSGCentralKernelPSubgroups
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalNegativeRootIntersection
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedOriginalCentralKernel
+public import SymmetricSubgroupAsymptotics.CFSGCentralKernelPSubgroups
+
+@[expose] public section
 
 /-! Exact orders of the intrinsic negative relative root groups in the
 SAME original model. The central quotient is injective on these genuine
@@ -74,9 +78,9 @@ theorem originalNegativeOrbitRoot_card_injective (q : CFSG.PrimePower)
   have hq : 1<q.order := lt_of_lt_of_le (by decide : 1<2)
     (q.prime_isPrime.two_le.trans (Nat.le_self_pow (Nat.ne_of_gt q.exponent_pos) q.prime))
   have hlt : q.order<q.order^3 := by
-    simpa only [pow_one] using pow_lt_pow_right₀ hq (by decide : (1:ℕ)<3)
+    simpa only [pow_one] using! pow_lt_pow_right₀ hq (by decide : (1:ℕ)<3)
   intro a b he
-  dsimp only at he
+  dsimp -failIfUnchanged only at he
   rw [originalNegativeOrbitRoot_card,originalNegativeOrbitRoot_card] at he
   cases a <;> cases b
   · rfl

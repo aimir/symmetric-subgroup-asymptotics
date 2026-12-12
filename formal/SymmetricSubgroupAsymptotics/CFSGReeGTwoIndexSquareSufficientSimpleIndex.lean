@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalIndexSquare
-import SymmetricSubgroupAsymptotics.CFSGGTwoIndexSquareSufficientSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalIndexSquare
+public import SymmetricSubgroupAsymptotics.CFSGGTwoIndexSquareSufficientSimpleIndex
+
+@[expose] public section
 
 /-! The original ReeG2 index square is an actual theorem. Its remaining
 simple-index payload therefore asks only for the outer-order budget. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoSingularPointAction
-import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalProjectiveModel
-import SymmetricSubgroupAsymptotics.CFSGQuotientOrbitIndex
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoSingularPointAction
+public import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalProjectiveModel
+public import SymmetricSubgroupAsymptotics.CFSGQuotientOrbitIndex
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+
+@[expose] public section
 
 /-! A moved singular ray gives a proper subgroup of the same original
 projective G2 model. Its actual orbit injects into the counted singular
 ray carrier, giving ell < 3q^5 without a group order formula. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoIndexPointUpper

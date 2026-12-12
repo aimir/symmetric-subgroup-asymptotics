@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryPairRankTwoTranslationChart
-import SymmetricSubgroupAsymptotics.OriginalKernelCenterInclusion
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairRankTwoTranslationChart
+public import SymmetricSubgroupAsymptotics.OriginalKernelCenterInclusion
+
+@[expose] public section
 
 /-! The nonzero-parity owner on the same original normal quotient.
 
@@ -10,6 +14,7 @@ complete central omega with the original two-dimensional fixed space.
 The zero-parity branch is not covered by this character entry.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame

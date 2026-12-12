@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelFactorization
-import SymmetricSubgroupAsymptotics.CFSGMatrixFlagPowerDiagonal
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelFactorization
+public import SymmetricSubgroupAsymptotics.CFSGMatrixFlagPowerDiagonal
+
+@[expose] public section
 
 /-! Every actual defining-characteristic power element of the soluble
 envelope belongs to the positive subgroup. Its diagonal factor is

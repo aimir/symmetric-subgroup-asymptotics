@@ -11,6 +11,7 @@ import SymmetricSubgroupAsymptotics.CFSGJankoOneLiteralRepresentation
 bound by original unit operations and49 checked natural dot products. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 
@@ -1285,7 +1286,7 @@ private theorem one_rotation_tenth : u_048=1 := by
   exact cache_048.trans (by decide +kernel : mat_048=(1 : M))
 
 theorem rotation_tenth : rotation^10=1 := by
-  simpa only [rotation,conjugator,mul_assoc] using pow_u_039_10.trans one_rotation_tenth
+  simpa only [rotation,conjugator,mul_assoc] using! pow_u_039_10.trans one_rotation_tenth
 
 private def raw_049 : Matrix (Fin 7) (Fin 7) ℕ := !![9,2,5,5,7,6,1;
   9,5,9,5,1,9,9;
@@ -1664,7 +1665,7 @@ private theorem recovered_eq : u_064=unitB := by
   exact cache_064.trans (by decide +kernel : mat_064=matrixB)
 
 theorem recovery_product : (recoveryIndices.map seeds).prod=unitB := by
-  simpa [recoveryIndices,seeds,rotation,conjugator,mul_assoc] using
+  simpa [recoveryIndices,seeds,rotation,conjugator,mul_assoc] using!
     alias_064.trans recovered_eq
 
 theorem relatorPacket : CFSGJankoOneLiteralRepresentation.RelatorPacket unitA unitB := by
@@ -1672,7 +1673,7 @@ theorem relatorPacket : CFSGJankoOneLiteralRepresentation.RelatorPacket unitA un
   · apply Units.ext; exact matrixA_square
   · apply Units.ext; exact matrixB_cube
   · exact product_seventh
-  · simpa only [CFSGJankoOneLiteralRepresentation.fourthWord,pow_one] using fourth_fifth
-  · simpa only [CFSGJankoOnePresentationGenerators.lastInvolutionWord,pow_one] using last_square
+  · simpa only [CFSGJankoOneLiteralRepresentation.fourthWord,pow_one] using! fourth_fifth
+  · simpa only [CFSGJankoOnePresentationGenerators.lastInvolutionWord,pow_one] using! last_square
 
 end SymmetricSubgroupAsymptotics.CFSGJankoOneSevenMatrices

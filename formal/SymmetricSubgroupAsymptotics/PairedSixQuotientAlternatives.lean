@@ -14,6 +14,7 @@ quotients to D8. All maps preserve the retained literal permutation tops.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
 noncomputable section
 open scoped Classical commutatorElement

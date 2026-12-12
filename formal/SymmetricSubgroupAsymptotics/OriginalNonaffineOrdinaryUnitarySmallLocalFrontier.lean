@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.OriginalNonaffineOrdinarySmallLocalFrontier
-import SymmetricSubgroupAsymptotics.OriginalNonaffineTwistedDBlockOrdinaryStep
-import SymmetricSubgroupAsymptotics.SimpleModelMinimumIndexDegreeTransport
-import SymmetricSubgroupAsymptotics.CFSGExceptionalThirtyTwoProperIndex
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryAdmissibleIndexLower
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalNonaffineOrdinarySmallLocalFrontier
+public import SymmetricSubgroupAsymptotics.OriginalNonaffineTwistedDBlockOrdinaryStep
+public import SymmetricSubgroupAsymptotics.SimpleModelMinimumIndexDegreeTransport
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalThirtyTwoProperIndex
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryAdmissibleIndexLower
+
+@[expose] public section
 
 /-! The original nonaffine ordinary frontier retains only literal
 Tits/sporadic tags or an actual unitary factor whose genuine q^rank index
@@ -10,6 +14,7 @@ bound lies below local32. Every other Lie/alternating tag is supplied by
 proved generation or actual minimum-index exclusion, on the SAME factor.
 This remains a reduction, not the global coarse permutation theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalNonaffineOrdinaryUnitarySmallLocalFrontier
 open PrimitiveSocleRawStructure TraceyStrictlySmallerTransitiveActions

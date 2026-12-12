@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedTailCardinality
-import SymmetricSubgroupAsymptotics.CFSGFiniteInvolutionCoordinatesCardinality
-import Mathlib.Data.Fintype.EquivFin
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedTailCardinality
+public import SymmetricSubgroupAsymptotics.CFSGFiniteInvolutionCoordinatesCardinality
+public import Mathlib.Data.Fintype.EquivFin
+
+@[expose] public section
 
 /-! An upper cardinal bound on actual fixed E6 exact-height coordinates.
 A singleton root transport may have a sign; injectivity alone suffices.
 No assertion identifies all singleton fixed parameters with K. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

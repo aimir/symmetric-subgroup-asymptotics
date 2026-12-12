@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryDerivedCover
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryLowerOpposite
-import SymmetricSubgroupAsymptotics.CFSGDiagonalRegularCentralizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryDerivedCover
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryLowerOpposite
+public import SymmetricSubgroupAsymptotics.CFSGDiagonalRegularCentralizer
+
+@[expose] public section
 
 /-! Natural lifts of the centre of the ORIGINAL derived fixed source
 are scalar. Upper-normalizer rigidity gives one triangular direction;

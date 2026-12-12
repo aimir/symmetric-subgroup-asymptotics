@@ -7,6 +7,7 @@ import Mathlib.GroupTheory.Index
 495-element class and original group order95040. No class-size/centralizer
 premise, new membership converse, or abstract model identification is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwelveSelectedInvolutionCentralizerCard
 open CFSG.Certificates.Mathieu12 CFSGMathieuTwelvePresentationWords

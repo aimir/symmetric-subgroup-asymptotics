@@ -7,6 +7,8 @@ orders two/four. These are the only small-derived-denominator obligations
 in the generic512-derived packet; the original outer action is retained. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
@@ -33,7 +35,7 @@ theorem fullconstant_normal_two_quotient_center_card_le_eight
   have hspace : F.kernelSpace.map E.originalCoordinateEquiv.toLinearMap=
       BinaryRegularFullConstantPlaneOne.K.space := by
     change (F.ambientAxis F.top.ker).map E.originalCoordinateEquiv.toLinearMap=_ at hS
-    simpa only [F.original_ambientAxis_kernel] using hS
+    simpa only [F.original_ambientAxis_kernel] using! hS
   have hZK := F.original_center_le_kernel_of_fullconstant_space E hU hspace
   have hLZ := NormalOrderTwo.le_center L hcard
   have hLK : L≤F.top.ker := hLZ.trans hZK
@@ -61,7 +63,7 @@ theorem fullconstant_normal_four_quotient_center_card_le_thirty_two
   have hspace : F.kernelSpace.map E.originalCoordinateEquiv.toLinearMap=
       BinaryRegularFullConstantPlaneOne.K.space := by
     change (F.ambientAxis F.top.ker).map E.originalCoordinateEquiv.toLinearMap=_ at hS
-    simpa only [F.original_ambientAxis_kernel] using hS
+    simpa only [F.original_ambientAxis_kernel] using! hS
   obtain ⟨hLK,i,hi⟩ := F.fullconstant_normal_four_original_coordinate_cover E hU hzero hH hK hspace L hcard
   have hp := BinaryRegularFullConstantSelectedCapacity.BinaryPairFrame.original_normal_quotient_center_capacity_le_selected
     F E hzero hH hK hS (BinaryRegularFullConstantSevenPlanes.plane i).space L hLK hi

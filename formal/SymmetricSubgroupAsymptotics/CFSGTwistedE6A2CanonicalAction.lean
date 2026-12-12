@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedA2
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedA2
+
+@[expose] public section
 
 /-! Fixed A2 root words intertwine with their literal canonical E6 matrix
 words on the SAME original E6 tensor image. This equality is a consequence

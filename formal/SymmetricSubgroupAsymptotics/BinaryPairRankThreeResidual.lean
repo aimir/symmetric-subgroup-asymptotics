@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.BinaryPairResidualTop
-import SymmetricSubgroupAsymptotics.PermutationBinaryRankThreeOrder
-import SymmetricSubgroupAsymptotics.RepresentationNestedQuotientAmbient
-import SymmetricSubgroupAsymptotics.RepresentationNestedQuotientImage
-import SymmetricSubgroupAsymptotics.DualGeneratorSchurCapacity
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairResidualTop
+public import SymmetricSubgroupAsymptotics.PermutationBinaryRankThreeOrder
+public import SymmetricSubgroupAsymptotics.RepresentationNestedQuotientAmbient
+public import SymmetricSubgroupAsymptotics.RepresentationNestedQuotientImage
+public import SymmetricSubgroupAsymptotics.DualGeneratorSchurCapacity
+
+@[expose] public section
 
 /-! The rank-three residual of an original eight-pair frame.
 The ambient denominator is the literal image of normalSpace in the
@@ -12,6 +16,7 @@ nonfaithful branch bounds the original source by 256 and the unchanged
 quotient U/N by 128; no assertion N=ker(top) intersect N is used.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -65,7 +70,6 @@ theorem sectionTopIntertwiner_ker_eq_nestedNormalTop :
       F.kernelSpace.subtype
   change (Submodule.Quotient.mk x : F.kernelSpace ⧸ F.normalSpace N) = 0 ↔ _
   rw [Submodule.Quotient.mk_eq_zero, F.normalTop_comap_eq N]
-  rfl
 
 /-- The image in an actual pair section of any retained coordinate state
 `B` is the literal nested quotient `B/A`, where `A` is the original normal
@@ -230,7 +234,7 @@ theorem eight_rank_three_nonfaithful_orders [Finite X] [Finite I]
       Nat.card F.top.ker = Nat.card F.kernelSpace :=
         (Nat.card_congr F.kernelChart.toEquiv).trans (Nat.card_congr Multiplicative.toAdd)
       _ = 2^Module.finrank (ZMod 2) F.kernelSpace := by
-        simpa only [Nat.card_zmod] using
+        simpa only [Nat.card_zmod] using!
           (Module.natCard_eq_pow_finrank (K := ZMod 2) (V := F.kernelSpace))
       _ = 32 := by rw [hM]; norm_num
   have hsource := F.top.ker.card_mul_index
@@ -244,7 +248,7 @@ theorem eight_rank_three_nonfaithful_orders [Finite X] [Finite I]
         (Nat.card_congr (F.sectionKernelEquiv N).symm.toEquiv).trans
           (Nat.card_congr Multiplicative.toAdd)
       _ = 2^Module.finrank (ZMod 2) (F.kernelSpace ⧸ F.normalSpace N) := by
-        simpa only [Nat.card_zmod] using
+        simpa only [Nat.card_zmod] using!
           (Module.natCard_eq_pow_finrank (K := ZMod 2)
             (V := F.kernelSpace ⧸ F.normalSpace N))
       _ = 16 := by rw [hd]; norm_num

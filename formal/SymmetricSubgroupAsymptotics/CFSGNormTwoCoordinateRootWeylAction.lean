@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootSubgroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootSubgroup
+
+@[expose] public section
 
 /-! Actual Weyl-word conjugation permutes the original lattice-indexed
 root subgroups by the SAME original reflection word. No arbitrary action

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.C1SplitCharacters
-import SymmetricSubgroupAsymptotics.FusionGoursat
+module
+
+public import SymmetricSubgroupAsymptotics.C1SplitCharacters
+public import SymmetricSubgroupAsymptotics.FusionGoursat
+
+@[expose] public section
 
 /-! # Exact c=1 surviving literal graphs
 The external oriented ternary character and the complete original source
@@ -7,6 +11,7 @@ inject into actual subgroups of C3 × G. Every survival predicate is evaluated
 on that full subgroup, before any upper bound on its character weight.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 namespace SymmetricSubgroupAsymptotics
@@ -27,7 +32,6 @@ theorem ternaryActualGraph_injective :
   rintro ⟨K,χ⟩ ⟨L,ψ⟩ h
   have hK := congrArg (fun H : Subgroup (TernaryCyclic×G) =>
     H.map (MonoidHom.snd TernaryCyclic G)) h
-  dsimp only at hK
   rw [ternaryActualGraph_complement,ternaryActualGraph_complement] at hK
   change K = L at hK
   subst L

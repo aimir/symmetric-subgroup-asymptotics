@@ -6,6 +6,9 @@ direction, whenever actual three-distinct-index commutators provide
 composition. The relation may describe full matrix root-line membership;
 no group identification or generation hypothesis is hidden in it. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexChainCompletion
 
 theorem complete_of_positive_and_last_zero (r : ℕ) (hr : 2 ≤ r)

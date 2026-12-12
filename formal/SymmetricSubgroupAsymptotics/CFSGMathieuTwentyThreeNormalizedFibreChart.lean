@@ -6,6 +6,9 @@ point-stabilizer chart by this word covers the actual represented images
 in the SAME pinned-M23 normalized automorphism fibre. No original-model
 recovery or surjectivity of the pinned representation is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -37,7 +40,7 @@ theorem decodeAtZero_injective : Function.Injective decodeAtZero := by
   intro c d he
   apply wordDecode_injective
   have hh := congrArg (fun g : M23 => conjugator⁻¹ * g * conjugator) he
-  simpa [decodeAtZero,mul_assoc] using hh
+  simpa [decodeAtZero,mul_assoc] using! hh
 
 theorem decodeAtZero_surjective (g : M23) (hg : g.val 0 = 0) :
     ∃ c : Code, decodeAtZero c = g := by

@@ -5,6 +5,7 @@ the number of inertia orbits on its actual contragredient dual.
 The equality retains every commuting complement pair. It uses only
 linear rank/nullity and the finite action counting identity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -93,7 +94,7 @@ theorem class_card_eq_dual_inertia [Finite G] [Finite K] [Module.Finite K V]
       Nat.card (MulAction.orbitRel.Quotient G (inertia G (Module.Dual K V))) *
         (Nat.card V * Nat.card G) := by
     simpa only [Nat.mul_assoc, Nat.mul_comm,
-      Nat.mul_left_comm] using hc
+      Nat.mul_left_comm] using! hc
   exact Nat.eq_of_mul_eq_mul_right (Nat.mul_pos (Nat.card_pos (α := V))
     (Nat.card_pos (α := G))) he
 

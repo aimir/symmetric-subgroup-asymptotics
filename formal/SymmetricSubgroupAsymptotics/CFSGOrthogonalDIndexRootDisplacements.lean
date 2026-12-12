@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexOperatorProduct
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularRootPlanes
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexOperatorProduct
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularRootPlanes
+
+@[expose] public section
 
 /-! Displacements of actual original D root elements have rank at most
 two and are skew for the SAME nondegenerate polar form. Both statements
 include characteristic two and refer to literal original conjugates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootDisplacements

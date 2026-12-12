@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.NormalPGroupOrbitTransversal
-import SymmetricSubgroupAsymptotics.MinimalNormalCompositionCharts
-import SymmetricSubgroupAsymptotics.BinaryBySymmetricThree
+module
+
+public import SymmetricSubgroupAsymptotics.NormalPGroupOrbitTransversal
+public import SymmetricSubgroupAsymptotics.MinimalNormalCompositionCharts
+public import SymmetricSubgroupAsymptotics.BinaryBySymmetricThree
+
+@[expose] public section
 
 /-! Every actual point stabilizer in a finite soluble group has a
 triangular prime-chain grid transversal. Normal-series composition, rather
 than a false subnormality assertion for the stabilizer, supplies the step. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -45,9 +50,9 @@ structure SolubleOrderedCosetChart {G : Type} [Group G] (H : Subgroup G) where
 /-- An actual ordered transversal for every subgroup of the original
 finite soluble group; its coordinate chains have prime lengths. -/
 theorem soluble_ordered_coset_chart
-    (G : Type) [Group G] [Finite G] [IsSolvable G] (H : Subgroup G) :
+    (G : Type) [Group G] [Finite G] [Group.IsSolvable G] (H : Subgroup G) :
     Nonempty (SolubleOrderedCosetChart H) := by
-  suffices hall : ∀ n : ℕ, ∀ (A : Type) [Group A] [Finite A] [IsSolvable A],
+  suffices hall : ∀ n : ℕ, ∀ (A : Type) [Group A] [Finite A] [Group.IsSolvable A],
       Nat.card A=n → ∀ H : Subgroup A, Nonempty (SolubleOrderedCosetChart H) by
     exact hall (Nat.card G) G rfl H
   intro n

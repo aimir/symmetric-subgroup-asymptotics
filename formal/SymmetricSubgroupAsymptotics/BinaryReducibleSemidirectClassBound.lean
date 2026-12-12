@@ -6,6 +6,7 @@ original nonidentity translation fixed spaces have at most four points,
 so the same-complement commuting-pair bound gives at most twenty-four
 classes. The trivial complement is handled by its actual group order. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -34,7 +35,7 @@ theorem class_card_le_twentyFour
     exact congrArg Additive.toMul hn
   have hA : Nat.card (Additive N) = 8 := hN
   have hd : Module.finrank K (Additive N) = 3 :=
-    FiniteBinarySmallCentralizerBounds.finrank_eq_of_card_pow hK 3 (by simpa using hA)
+    FiniteBinarySmallCentralizerBounds.finrank_eq_of_card_pow hK 3 (by simpa using! hA)
   have htop : Nat.card (ConjClasses G) ≤ 5 :=
     BinaryReducibleLinearClassBound.class_card_le_five hK hA ρ hρ W hWbot hWtop hstable
   have hfixed (g : G) (hg : g ≠ 1) : Nat.card {n : N // φ g n = n} ≤ 4 := by
@@ -48,7 +49,7 @@ theorem class_card_le_twentyFour
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
     have hh := FiniteBinarySmallCentralizerBounds.fixed_card_le hK (ρ g) he
-    exact (Nat.card_congr e).trans_le (by simpa only [hd] using hh)
+    exact (Nat.card_congr e).trans_le (by simpa only [hd] using! hh)
   by_cases hone : Nat.card G = 1
   · have hc := Nat.card_le_card_of_surjective
       (@ConjClasses.mk (N ⋊[φ] G) _) ConjClasses.mk_surjective
@@ -59,7 +60,7 @@ theorem class_card_le_twentyFour
       omega
     have hscale := AbelianActionClassBound.class_card_mul_complement_le φ 4 hfixed
     rw [hN] at hscale
-    have height : 8 ≤ 4 * Nat.card G := by simpa using Nat.mul_le_mul_left 4 htwo
+    have height : 8 ≤ 4 * Nat.card G := by simpa using! Nat.mul_le_mul_left 4 htwo
     have hbound : Nat.card G * Nat.card (ConjClasses (N ⋊[φ] G)) ≤ Nat.card G * 24 := by
       calc
         _ ≤ 8 + 4 * (Nat.card G * Nat.card (ConjClasses G)) := hscale

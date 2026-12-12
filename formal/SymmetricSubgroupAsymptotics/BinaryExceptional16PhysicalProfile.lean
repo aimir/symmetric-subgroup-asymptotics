@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryExceptional16CyclicOwner
-import SymmetricSubgroupAsymptotics.BinaryCarrierParameterProfiles
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryExceptional16CyclicOwner
+public import SymmetricSubgroupAsymptotics.BinaryCarrierParameterProfiles
+
+@[expose] public section
 
 /-!
 # The reversible 16T1086 carrier is an original physical profile
@@ -11,6 +15,7 @@ it is never replaced by the product of its restriction images.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 noncomputable section
 
@@ -305,7 +310,7 @@ def chartFun : ModelPoints → Fin 16
   | ⟨Sum.inr none,_,x⟩ => BinaryChart16T1086.block0.embedding (cyclicPointEquiv x)
   | ⟨Sum.inr (some _),j,_⟩ => Fin.elim0 j
 
-private def inverseTable : Array ModelPoints := #[
+def inverseTable : Array ModelPoints := #[
   cyclicModelPoint 0, cyclicModelPoint 3, cyclicModelPoint 2, cyclicModelPoint 1,
   dihedralModelPoint 0 0, dihedralModelPoint 0 3,
   dihedralModelPoint 0 1, dihedralModelPoint 0 2,
@@ -382,21 +387,21 @@ theorem carrier_full : OrbitProfileFullOn actionFamily chart
       · exact Fin.elim0 j
       · exact Fin.elim0 j
       · fin_cases j
-        · simpa only [chart_dihedral_zero] using
+        · simpa only [chart_dihedral_zero] using!
             block_maps BinaryChart16T1086.block1 (criticalActionSubgroup .d8)
               dihedralPointEquiv
               (dihedral_relabel_eq_block1.trans BinaryChart16T1086.block1_range.symm) h
-        · simpa only [chart_dihedral_one] using
+        · simpa only [chart_dihedral_one] using!
             block_maps BinaryChart16T1086.block2 (criticalActionSubgroup .d8)
               dihedralPointEquiv
               (dihedral_relabel_eq_block2.trans BinaryChart16T1086.block2_range.symm) h
-        · simpa only [chart_dihedral_two] using
+        · simpa only [chart_dihedral_two] using!
             block_maps BinaryChart16T1086.block3 (criticalActionSubgroup .d8)
               dihedralPointEquiv
               (dihedral_relabel_eq_block3.trans BinaryChart16T1086.block3_range.symm) h
       · exact Fin.elim0 j
     · rcases t with _|t
-      · simpa only [chart_cyclic] using
+      · simpa only [chart_cyclic] using!
           block_maps BinaryChart16T1086.block0 CyclicFourOriginal cyclicPointEquiv
             (cyclic_relabel_eq.trans BinaryChart16T1086.block0_range.symm) h
       · exact Fin.elim0 j
@@ -406,21 +411,21 @@ theorem carrier_full : OrbitProfileFullOn actionFamily chart
       · exact Fin.elim0 j
       · exact Fin.elim0 j
       · fin_cases j
-        · simpa only [chart_dihedral_zero] using
+        · simpa only [chart_dihedral_zero] using!
             block_full BinaryChart16T1086.block1 (criticalActionSubgroup .d8)
               dihedralPointEquiv
               (dihedral_relabel_eq_block1.trans BinaryChart16T1086.block1_range.symm) u
-        · simpa only [chart_dihedral_one] using
+        · simpa only [chart_dihedral_one] using!
             block_full BinaryChart16T1086.block2 (criticalActionSubgroup .d8)
               dihedralPointEquiv
               (dihedral_relabel_eq_block2.trans BinaryChart16T1086.block2_range.symm) u
-        · simpa only [chart_dihedral_two] using
+        · simpa only [chart_dihedral_two] using!
             block_full BinaryChart16T1086.block3 (criticalActionSubgroup .d8)
               dihedralPointEquiv
               (dihedral_relabel_eq_block3.trans BinaryChart16T1086.block3_range.symm) u
       · exact Fin.elim0 j
     · rcases t with _|t
-      · simpa only [chart_cyclic] using
+      · simpa only [chart_cyclic] using!
           block_full BinaryChart16T1086.block0 CyclicFourOriginal cyclicPointEquiv
             (cyclic_relabel_eq.trans BinaryChart16T1086.block0_range.symm) u
       · exact Fin.elim0 j
@@ -467,7 +472,7 @@ theorem _root_.SymmetricSubgroupAsymptotics.BinaryExceptional16CyclicOwner.AxisO
 
 /-- The proper carrier itself is already a literal member of the complete
 physical family in the `(R,C)=(6,2)` bin. -/
-private theorem assembledWitnessOfMultiplicityEq
+theorem assembledWitnessOfMultiplicityEq
     {m : CriticalActionKind ⊕ BinaryCarrierOriginalCyclicFourHall.Target → ℕ}
     (hm : m=multiplicity) :
     ∃ e : OrbitProfilePoints pointFamily m ≃ Fin 16, ∃ K,
@@ -477,14 +482,14 @@ private theorem assembledWitnessOfMultiplicityEq
   let K := relabelSubgroup chart.symm BinaryNormalTransport16T1086.chart.carrier
   refine ⟨chart,K,?_,?_⟩
   · apply (orbitProfileFullOn_iff actionFamily 1 K).mp
-    simpa only [Equiv.self_trans_symm] using carrier_full.relabel chart.symm
+    simpa only [Equiv.self_trans_symm] using! carrier_full.relabel chart.symm
   · exact relabelSubgroup_symm chart.symm _
 
 def carrierPhysicalFamily :
     BinaryCarrierSmallSupportPhysical.PhysicalFamily 6 2 (Fin 16) := by
   refine ⟨BinaryNormalTransport16T1086.chart.carrier,?_⟩
   refine ⟨index,?_⟩
-  simpa only [BinaryCarrierSmallSupportPhysical.profilePredicate] using
+  simpa only [BinaryCarrierSmallSupportPhysical.profilePredicate] using!
     assembledWitnessOfMultiplicityEq indexed_multiplicity
 
 /-- Parameter-bin form of the same membership, so the carrier enters the
@@ -493,7 +498,7 @@ def carrierParameterPhysicalFamily :
     BinaryCarrierParameterProfiles.PhysicalFamily 6 1 0 (Fin 16) := by
   refine ⟨BinaryNormalTransport16T1086.chart.carrier,?_⟩
   refine ⟨parameterIndex,?_⟩
-  simpa only [BinaryCarrierParameterProfiles.profilePredicate] using
+  simpa only [BinaryCarrierParameterProfiles.profilePredicate] using!
     assembledWitnessOfMultiplicityEq parameter_indexed_multiplicity
 
 end ExactProfile

@@ -1,11 +1,16 @@
-import Mathlib.Algebra.BigOperators.Group.List.Basic
-import Mathlib.Algebra.Group.TypeTags.Hom
-import Mathlib.Tactic.Group
+module
+
+public import Mathlib.Algebra.BigOperators.Group.List.Basic
+public import Mathlib.Algebra.Group.TypeTags.Hom
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Exact ordered-product collecting with a literal additive central
 parameter. These two elementary list inductions preserve every parameter
 and require no exponential, BCH identity or division. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGCentralProductCollecting

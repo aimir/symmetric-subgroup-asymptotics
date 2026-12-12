@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeElementaryGroup
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDTerminalRootCommutation
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalFieldTwist
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeElementaryGroup
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDTerminalRootCommutation
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalFieldTwist
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorAction
+
+@[expose] public section
 
 /-! The natural relative-root subgroup is genuinely fixed by the
 diagram--field involution, already in rank two. Fixedness of the paired
 word uses actual all-sign terminal commutation, not a presumed fixed
 group presentation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -42,7 +47,7 @@ theorem pairedRoot_fixed (s : ℕ) (q : CFSG.PrimePower) (neg : Bool) (a : q.Ext
     unitTwist (q.Extension 2) s (definingFieldAutomorphism q 2) (pairedRoot s q neg a) =
       pairedRoot s q neg a := by
   have hσ : definingFieldAutomorphism q 2 (definingFieldAutomorphism q 2 a) = a := by
-    simpa only [definingFieldAutomorphism_apply] using
+    simpa only [definingFieldAutomorphism_apply] using!
       CFSGTwistedANaturalMatrices.extension_two_pow_twice q a
   rw [pairedRoot, map_mul, unitTwist_root, unitTwist_root, twist_pen, twist_last, hσ]
   exact (CFSGOrthogonalDTerminalRootCommutation.rootTransvection_commute
