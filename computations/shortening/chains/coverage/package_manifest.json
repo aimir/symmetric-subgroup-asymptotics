@@ -1,0 +1,1105 @@
+{
+  "schema": "f2-transgrp-package-pin-v1",
+  "status": "PASS",
+  "created_utc": "2026-12-04T00:42:19.235531+00:00",
+  "package_path_supplied": "/private/var/tmp/sage-10.5-current/local/lib/gap/pkg/transgrp",
+  "package_path_resolved": "/Applications/SageMath-10-5.app/Contents/Frameworks/Sage.framework/Versions/10.5/local/lib/gap/pkg/transgrp",
+  "package": "TransGrp",
+  "version": "3.6.5",
+  "release_date": "15/12/2023",
+  "classification_degrees": [
+    6,
+    8,
+    9,
+    12,
+    16,
+    18,
+    24
+  ],
+  "catalog_sizes": {
+    "6": 16,
+    "8": 50,
+    "9": 34,
+    "12": 301,
+    "16": 1954,
+    "18": 983,
+    "24": 25000
+  },
+  "data_dependency_degrees": [
+    6,
+    8,
+    9,
+    12,
+    16,
+    18,
+    24
+  ],
+  "degree_data": {
+    "6": {
+      "embedded_in": "lib/trans.grp",
+      "files": []
+    },
+    "8": {
+      "files": [
+        "data/trans8.grp.gz"
+      ],
+      "referenced_degrees": []
+    },
+    "9": {
+      "files": [
+        "data/trans9.grp.gz"
+      ],
+      "referenced_degrees": []
+    },
+    "12": {
+      "files": [
+        "data/trans12.grp.gz"
+      ],
+      "referenced_degrees": []
+    },
+    "16": {
+      "files": [
+        "data/trans16.grp.gz",
+        "data/trans16a.grp.gz",
+        "data/trans16b.grp.gz",
+        "data/trans16c.grp.gz",
+        "data/trans16d.grp.gz",
+        "data/trans16e.grp.gz",
+        "data/trans16f.grp.gz",
+        "data/trans16g.grp.gz"
+      ],
+      "referenced_degrees": []
+    },
+    "18": {
+      "files": [
+        "data/trans18.grp.gz",
+        "data/trans18a.grp.gz",
+        "data/trans18b.grp.gz",
+        "data/trans18c.grp.gz",
+        "data/trans18d.grp.gz"
+      ],
+      "referenced_degrees": []
+    },
+    "24": {
+      "files": [
+        "data/trans24.grp.gz",
+        "data/trans24a.grp.gz",
+        "data/trans24aa.grp.gz",
+        "data/trans24ab.grp.gz",
+        "data/trans24ac.grp.gz",
+        "data/trans24ad.grp.gz",
+        "data/trans24ae.grp.gz",
+        "data/trans24af.grp.gz",
+        "data/trans24ag.grp.gz",
+        "data/trans24ah.grp.gz",
+        "data/trans24ai.grp.gz",
+        "data/trans24aj.grp.gz",
+        "data/trans24ak.grp.gz",
+        "data/trans24al.grp.gz",
+        "data/trans24am.grp.gz",
+        "data/trans24an.grp.gz",
+        "data/trans24ao.grp.gz",
+        "data/trans24ap.grp.gz",
+        "data/trans24aq.grp.gz",
+        "data/trans24ar.grp.gz",
+        "data/trans24as.grp.gz",
+        "data/trans24at.grp.gz",
+        "data/trans24au.grp.gz",
+        "data/trans24av.grp.gz",
+        "data/trans24aw.grp.gz",
+        "data/trans24ax.grp.gz",
+        "data/trans24ay.grp.gz",
+        "data/trans24az.grp.gz",
+        "data/trans24b.grp.gz",
+        "data/trans24ba.grp.gz",
+        "data/trans24bb.grp.gz",
+        "data/trans24bc.grp.gz",
+        "data/trans24bd.grp.gz",
+        "data/trans24be.grp.gz",
+        "data/trans24bf.grp.gz",
+        "data/trans24bg.grp.gz",
+        "data/trans24bh.grp.gz",
+        "data/trans24bi.grp.gz",
+        "data/trans24bj.grp.gz",
+        "data/trans24bk.grp.gz",
+        "data/trans24bl.grp.gz",
+        "data/trans24bm.grp.gz",
+        "data/trans24bn.grp.gz",
+        "data/trans24bo.grp.gz",
+        "data/trans24bp.grp.gz",
+        "data/trans24bq.grp.gz",
+        "data/trans24br.grp.gz",
+        "data/trans24bs.grp.gz",
+        "data/trans24bt.grp.gz",
+        "data/trans24bu.grp.gz",
+        "data/trans24bv.grp.gz",
+        "data/trans24bw.grp.gz",
+        "data/trans24bx.grp.gz",
+        "data/trans24by.grp.gz",
+        "data/trans24bz.grp.gz",
+        "data/trans24c.grp.gz",
+        "data/trans24ca.grp.gz",
+        "data/trans24cb.grp.gz",
+        "data/trans24cc.grp.gz",
+        "data/trans24cd.grp.gz",
+        "data/trans24ce.grp.gz",
+        "data/trans24cf.grp.gz",
+        "data/trans24d.grp.gz",
+        "data/trans24e.grp.gz",
+        "data/trans24f.grp.gz",
+        "data/trans24g.grp.gz",
+        "data/trans24h.grp.gz",
+        "data/trans24i.grp.gz",
+        "data/trans24j.grp.gz",
+        "data/trans24k.grp.gz",
+        "data/trans24l.grp.gz",
+        "data/trans24m.grp.gz",
+        "data/trans24n.grp.gz",
+        "data/trans24o.grp.gz",
+        "data/trans24p.grp.gz",
+        "data/trans24q.grp.gz",
+        "data/trans24r.grp.gz",
+        "data/trans24s.grp.gz",
+        "data/trans24t.grp.gz",
+        "data/trans24u.grp.gz",
+        "data/trans24v.grp.gz",
+        "data/trans24w.grp.gz",
+        "data/trans24x.grp.gz",
+        "data/trans24y.grp.gz",
+        "data/trans24z.grp.gz"
+      ],
+      "referenced_degrees": []
+    }
+  },
+  "file_count": 110,
+  "total_storage_bytes": 1996518,
+  "total_payload_bytes": 12694207,
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 974,
+      "sha256": "21059237a2b5ed3b4614935789ead3ef306cc7a70e6cefac804bdc1f2bd3c676",
+      "payload_bytes": 974,
+      "payload_sha256": "21059237a2b5ed3b4614935789ead3ef306cc7a70e6cefac804bdc1f2bd3c676",
+      "gzip": false
+    },
+    {
+      "path": "PackageInfo.g",
+      "bytes": 6632,
+      "sha256": "283b13cce0ce92ea8b4d3668ef6e8e5404a892c75b16b8c7406f98bbf79ef423",
+      "payload_bytes": 6632,
+      "payload_sha256": "283b13cce0ce92ea8b4d3668ef6e8e5404a892c75b16b8c7406f98bbf79ef423",
+      "gzip": false
+    },
+    {
+      "path": "README.md",
+      "bytes": 499,
+      "sha256": "b00950af96c1c148dc4885e1ac430b93b65946de4ba987a4d23cad2e500e13d2",
+      "payload_bytes": 499,
+      "payload_sha256": "b00950af96c1c148dc4885e1ac430b93b65946de4ba987a4d23cad2e500e13d2",
+      "gzip": false
+    },
+    {
+      "path": "data/trans12.grp.gz",
+      "bytes": 9938,
+      "sha256": "d9dd71cb94e55581837dc407281c64ade046813614cd8d2a1c092945a5b6f97f",
+      "payload_bytes": 64885,
+      "payload_sha256": "8661c218ff24ffe448ab4967d32bdb43a8d256b33ee86217e64cca7736ad17fa",
+      "gzip": true
+    },
+    {
+      "path": "data/trans16.grp.gz",
+      "bytes": 846,
+      "sha256": "15131aab99bb8f118d28c399e98a06e85bde6ff22d5c529859da66dc964b2c78",
+      "payload_bytes": 9361,
+      "payload_sha256": "29133d74fa65fba2500532ef4eb951a680bcd749d35c2250960b75400029ecce",
+      "gzip": true
+    },
+    {
+      "path": "data/trans16a.grp.gz",
+      "bytes": 12413,
+      "sha256": "d168e1c49cc9635e9b4ea7e46f038c1e2c8183aee92ab998e50998a0d054646d",
+      "payload_bytes": 74488,
+      "payload_sha256": "38fee5c17b87e9853bd0cfd3a9bc3ca7b1831f585c3edd793efb75188883a2e7",
+      "gzip": true
+    },
+    {
+      "path": "data/trans16b.grp.gz",
+      "bytes": 13937,
+      "sha256": "abac6408f33b339088b39069b57c7bb1da058ac217163853c62b48e24cd48504",
+      "payload_bytes": 86806,
+      "payload_sha256": "404ded1bbff4517c154afdaaa5463c832cea9f98ce4734a13d8ee1857888ca21",
+      "gzip": true
+    },
+    {
+      "path": "data/trans16c.grp.gz",
+      "bytes": 14901,
+      "sha256": "bef5af2e0d780dcb5b47f9372df5a6a21a6bcf062ffa44e19f5ec3c33a5e4b5e",
+      "payload_bytes": 92257,
+      "payload_sha256": "dd74495b3ea06beab53c61d35b3ec6b5dd04777c16bf8164f12afa4d830698b6",
+      "gzip": true
+    },
+    {
+      "path": "data/trans16d.grp.gz",
+      "bytes": 17213,
+      "sha256": "9c2b3c89010ae51f67235dbcb517bd1e24e1e5a01d99666f57babc50fa4e78c2",
+      "payload_bytes": 113623,
+      "payload_sha256": "eaa5d4e024a6b36bbb6340cae62fd00d94cb0f503d62cba02a12a84cc2bbb07b",
+      "gzip": true
+    },
+    {
+      "path": "data/trans16e.grp.gz",
+      "bytes": 19083,
+      "sha256": "b7d859d29b491c69975545f5ccb0cb21829ee2cdd3ee1f42b821f6378944aa15",
+      "payload_bytes": 132319,
+      "payload_sha256": "8918bb02d2e882be0750a3c2ec7157ee308ef57aa32d5c4f5bd5e763d299f091",
+      "gzip": true
+    },
+    {
+      "path": "data/trans16f.grp.gz",
+      "bytes": 20234,
+      "sha256": "2fe53821cd1aa6c6519d5748c2196f86724910e79aed7adaed3ba604c16b7307",
+      "payload_bytes": 138043,
+      "payload_sha256": "62380a9ce3cb118dd198502cf2ca5da381ee5fe8eac546c204a80dd061f53208",
+      "gzip": true
+    },
+    {
+      "path": "data/trans16g.grp.gz",
+      "bytes": 9502,
+      "sha256": "11d5a7c48864b0e45965aeb7daf555f700f5d80166cb5514149b68b25760245a",
+      "payload_bytes": 45150,
+      "payload_sha256": "5c1701cb2d5271f74392ef2f425b3958ec21fa421b459d1c401741b9c6dd545c",
+      "gzip": true
+    },
+    {
+      "path": "data/trans18.grp.gz",
+      "bytes": 1030,
+      "sha256": "a447f091c8775dd6af351407f3373e131baf0c9372c0e75084afddc647c5566e",
+      "payload_bytes": 5857,
+      "payload_sha256": "a73da6b1c3c9247d51c617c9d430c796c2e84b66b9c2c062636250275e1888f8",
+      "gzip": true
+    },
+    {
+      "path": "data/trans18a.grp.gz",
+      "bytes": 16365,
+      "sha256": "d91a7abc150be5652fc59a0d9006cee77b205a726bb28b1389ebdcf6261f715b",
+      "payload_bytes": 74920,
+      "payload_sha256": "264a65000bc5339c9c56687522bb0bd9a030a777c3ead9a820e0033f628c48a3",
+      "gzip": true
+    },
+    {
+      "path": "data/trans18b.grp.gz",
+      "bytes": 19475,
+      "sha256": "7c0f59dcc5849319a8eca6267415acf01a0bfd41074289ea5821084ba4041752",
+      "payload_bytes": 93421,
+      "payload_sha256": "97820ed75d3ecb6d59ae9b0da3d6a99cf94c9d1455db5443efe53108b0ce405b",
+      "gzip": true
+    },
+    {
+      "path": "data/trans18c.grp.gz",
+      "bytes": 20872,
+      "sha256": "43c74a4928e39d0c01e830841e99043e31c16c7264a89d1e8d46444369f35dd3",
+      "payload_bytes": 106312,
+      "payload_sha256": "d94bb4af06438d0ba332527af934bd6d328233007a77f143f4cc1c18b4f663a3",
+      "gzip": true
+    },
+    {
+      "path": "data/trans18d.grp.gz",
+      "bytes": 7534,
+      "sha256": "b4a904c05b6f139c944bdeba3fa0cf43cb3a3a0518fdf5691c8c18d38ad78d1c",
+      "payload_bytes": 28004,
+      "payload_sha256": "d8ab44f1cb15214821eb3b1b597096f09baf6384cd0d9f45df6a5e10fbc3121b",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24.grp.gz",
+      "bytes": 3761,
+      "sha256": "a6d4d6209caea15cf517596419829c6cd3a872ca2b61117129b5ed8765a04867",
+      "payload_bytes": 152548,
+      "payload_sha256": "ff8aa0cdc2aa1afeda5e4e1da9aacc919002aec77f3f0da2ecb55dd546dcecd9",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24a.grp.gz",
+      "bytes": 17196,
+      "sha256": "73d0a40db11e5e06c03967aeb4b19a423dca445417b564d99f51a84b126f7078",
+      "payload_bytes": 85618,
+      "payload_sha256": "473a54290042f1be8d5d39ab7ef61b46af5ef540059a005918edabc0350f8c34",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24aa.grp.gz",
+      "bytes": 18759,
+      "sha256": "880eaddf0ec4a494787717d175ac0b3470794435f49682caeccf697ce02a3ce6",
+      "payload_bytes": 143750,
+      "payload_sha256": "037c5ffad32e151268ca9b42051b47d9e79f306c3e762b58a7aff52abca68a22",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24ab.grp.gz",
+      "bytes": 22870,
+      "sha256": "a93c622155da8b68c1916b57e856b67b842b7c2084b96e51fbe8967f156ee5c3",
+      "payload_bytes": 315734,
+      "payload_sha256": "c3817cecccf85386c4881ae9b89e807c792e4696073e2adc5c6119830c6a046d",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24ac.grp.gz",
+      "bytes": 23923,
+      "sha256": "e9bfeac2516baf01b894050b338eff019331ab94ba36b5bd0b6fe9922bb9dd11",
+      "payload_bytes": 266421,
+      "payload_sha256": "0c23bc937c03d49b4a21dc39fe05acda474354bab0d9ee2f9329f288a7ea006e",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24ad.grp.gz",
+      "bytes": 21614,
+      "sha256": "ef198a98e8e01f938dcea0f171acc15e8b9fd898573fe5f2880e2f6087af1fa3",
+      "payload_bytes": 222011,
+      "payload_sha256": "49b0fca7b3aedd95f5ed20735e96eaafdb501ede316b8d911e05a39e19fbee69",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24ae.grp.gz",
+      "bytes": 20209,
+      "sha256": "ab4d2bc5aacefd87623fb3b14faf272f970e86337369d4fdae75ca492de546e3",
+      "payload_bytes": 164397,
+      "payload_sha256": "45f6a15a86e2602db6b2267aa1a342e2b8ccd05aa9dc3270c2d3457b0778eb30",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24af.grp.gz",
+      "bytes": 18431,
+      "sha256": "baeede87d6c5a29f374f76c8c15a778714135b1d9937d187d65d79010f64a085",
+      "payload_bytes": 110383,
+      "payload_sha256": "bddccc5702a6f2937a329c299cea58d5e997043b1e6358c5d01f067abed289fc",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24ag.grp.gz",
+      "bytes": 21005,
+      "sha256": "52f2240404d72af5bb66b1e537e9f2b039fd830f31940c4441e9880987211808",
+      "payload_bytes": 105441,
+      "payload_sha256": "d5088219be4775c9220846fe8612b429cf7d38f0fd727081f4146ca0b92b0371",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24ah.grp.gz",
+      "bytes": 21648,
+      "sha256": "36442ed49ba9d7a211594f55e1f26c185f95cd4c725d6cdc5e101201faf2ffd1",
+      "payload_bytes": 111560,
+      "payload_sha256": "c5d9c7fc39387fb9fc2e38a772b1a3a2f23b8dedef9015b06748fd7022f49b97",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24ai.grp.gz",
+      "bytes": 21932,
+      "sha256": "23f579c73041ee3a64f9992ccd94c099949abc60ac8aae0fc741fb9a06b22a22",
+      "payload_bytes": 181982,
+      "payload_sha256": "fa969dcfe42a46684675ba05c7cc75b7845201f59ea21dbc4e54cda01b2ffaa5",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24aj.grp.gz",
+      "bytes": 19078,
+      "sha256": "7c30b22a97668c353555ae475b7978c6c5524dc62535fb421a72f4d997bee358",
+      "payload_bytes": 120537,
+      "payload_sha256": "970cfde4472421a109ed910496348291a818865ffbf0a780348a7f2000519704",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24ak.grp.gz",
+      "bytes": 20801,
+      "sha256": "fee80166cc143bc22a2ad626763db0db21d37b5392b0e42ed15554e8ef37c7e0",
+      "payload_bytes": 146518,
+      "payload_sha256": "b6eddac66c5ef3482b0ae8b43b47283f68425432d5f69b6dfeff5b8128f39d1b",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24al.grp.gz",
+      "bytes": 23439,
+      "sha256": "dc43efe96758edf3cbbd6d9a2a81c6354a93abff4a0839486712bc2ab7555fd1",
+      "payload_bytes": 269958,
+      "payload_sha256": "a0209c6b6460b2ff3e3a21315a0f718c96c58c696091559470d8354f22a593ec",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24am.grp.gz",
+      "bytes": 22015,
+      "sha256": "f5f2c59f9c8ffd0e5792304ab8909b1f621f4c9d002a3482c1d487684180d61d",
+      "payload_bytes": 221736,
+      "payload_sha256": "98544812f270814fa0edaad5880b108ad48c7b69a910a97d345bd0e3f1d5cea8",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24an.grp.gz",
+      "bytes": 20750,
+      "sha256": "7d6a228ed1b71894cda21e1f0592c0a09f9607aa907c443527ce2b5e8dc6dde7",
+      "payload_bytes": 158269,
+      "payload_sha256": "5fafce50a50539cae9fa34f8fcc3aa20b5fa3e8c108ab2fc5c3e5b91aa4745ab",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24ao.grp.gz",
+      "bytes": 21246,
+      "sha256": "d1ae04a6813e70785d5d1c96c484b2887c1e3c3231be75447974ad0299778ac1",
+      "payload_bytes": 107280,
+      "payload_sha256": "057bccdfe09e39309c593fd95f37c0af5002260496cd827dffd265f3ad840c97",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24ap.grp.gz",
+      "bytes": 20906,
+      "sha256": "0346d3d9af889e0ac7d22dc958c4c1bbcdf2e4ba9873ae01d62d3c382eaf24cb",
+      "payload_bytes": 110406,
+      "payload_sha256": "954c2228a8ba1218b3810814bd24f68b20ca3463354ab2c5f0228ed49c51e9c1",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24aq.grp.gz",
+      "bytes": 20063,
+      "sha256": "9bdef29f4f5d217ba12aaa5979682776e39f28a6fffc6716f32a77b44f29c46b",
+      "payload_bytes": 109873,
+      "payload_sha256": "6ea7ee9e8f3f65bbe6138781edf0a3082ca8f0acf5e633294fe6790873538a33",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24ar.grp.gz",
+      "bytes": 19488,
+      "sha256": "72eb6d78a8de160d82b595a6d5e791bab764e82e81668da4c1585a891002b6cb",
+      "payload_bytes": 133991,
+      "payload_sha256": "65ff5ae0623f1d4045ebbe995e720e6d627e8b181bb1460025f16c303e82cfcd",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24as.grp.gz",
+      "bytes": 16796,
+      "sha256": "02115a0757f61dfabb7eb52721df0b55d1b1d877598d5148fb22f6722a734d9c",
+      "payload_bytes": 106055,
+      "payload_sha256": "1c664d36cf9f5b1e90a2e9b351b223b81333c4805b9bac6acc03f25912f109bb",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24at.grp.gz",
+      "bytes": 19257,
+      "sha256": "fff5b3f34af07f288c622d2468da858a2b5fedad28b4e862695017d7955f9005",
+      "payload_bytes": 157622,
+      "payload_sha256": "b56ea5cc4474878d51790d3a4726bda892f9faeb608afa64863afca164d0b468",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24au.grp.gz",
+      "bytes": 21337,
+      "sha256": "0ff68f5a11de2064937e6443cb97c72b01d6b81fdfcf9b7fb494cb4f8f7aa344",
+      "payload_bytes": 109898,
+      "payload_sha256": "d3f31bf68398578d67dab02e32fb3f19cc45f84232e9996e82b65eb7f72e4ae8",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24av.grp.gz",
+      "bytes": 19017,
+      "sha256": "f1c5bc2e689c58cca82cb6abe8faa27552825693c636a3ed42f4a556b120f516",
+      "payload_bytes": 105414,
+      "payload_sha256": "aecae6ae5ef8d0baded1acca444e6c3660185a5a570a376e1dac9399b43b3a10",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24aw.grp.gz",
+      "bytes": 21252,
+      "sha256": "330c15726ff4384383578b0cc1e3eaf8abb4bee08259d171e5cd4ea91f0e3e93",
+      "payload_bytes": 107368,
+      "payload_sha256": "12a6d2a2f7dce42c7224a3afb78c8594419085b0396266f4112c13d8c7691823",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24ax.grp.gz",
+      "bytes": 20225,
+      "sha256": "0d0e73bff0cb1b88256604623ca35d244a5b228303192e038c844506cc89cd90",
+      "payload_bytes": 107765,
+      "payload_sha256": "66df580f8cac8d99c24681c4043bdd57a7d299f3d78ac1e24bd9e9481ce42418",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24ay.grp.gz",
+      "bytes": 18840,
+      "sha256": "edd3710ba2ef5c0298cf2a690d79ced0440b19061200428e04741a904d10e8bb",
+      "payload_bytes": 114255,
+      "payload_sha256": "667c041e15096e3cd8008c69839ac1c19c8d0379ba52230ae24c32e4985f5db1",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24az.grp.gz",
+      "bytes": 19431,
+      "sha256": "281176b8a5f5526484091b09d345f6c23b2382920645f656ecddd48c091a8a34",
+      "payload_bytes": 122465,
+      "payload_sha256": "2503d39012ceac2403b039bfc34efdb4894d3ff6292d5f1a7c6e1abd86068a25",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24b.grp.gz",
+      "bytes": 17493,
+      "sha256": "72fbd1006c742683b028d203ff260bdc530eaa7d8c6405ebe0a40d6f596d5b96",
+      "payload_bytes": 87031,
+      "payload_sha256": "c952a17c35b9533170cd0f79794e8e8f15032a87e97124bacc956231ce16c96d",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24ba.grp.gz",
+      "bytes": 19815,
+      "sha256": "ae091d0d5d8e51d8150e896c5d191aa3c11de5a1635da2cc62dbbd547818244d",
+      "payload_bytes": 119443,
+      "payload_sha256": "eb3d8926e04b26a450e549b6f7dacf1b98b9a11642767d25944137997b966f70",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24bb.grp.gz",
+      "bytes": 21014,
+      "sha256": "b0a65157aefb77a34397462e8c2985196517aa8b8a21ad86f32f6a54e01cf922",
+      "payload_bytes": 104123,
+      "payload_sha256": "4c2abc6aa75430627f5c9f6d48a6c4484a02297655912d6eedba1dbcdac649a8",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24bc.grp.gz",
+      "bytes": 19601,
+      "sha256": "2c54733b8b11a0b6a0bf724e1a0804d036c01923157069e6d4c364242d6db3d7",
+      "payload_bytes": 113498,
+      "payload_sha256": "1cf12f03e411440d072a89e77ee8cb8706c62247d2468acdd1f15bda287de4fa",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24bd.grp.gz",
+      "bytes": 22805,
+      "sha256": "ec59356b165b639a38694d8b12cbfd0b10b08cc99a37d75a5a987f74e287d096",
+      "payload_bytes": 109642,
+      "payload_sha256": "8bf3882ecbbfa01a2eaee20f3eae65d9882b3adaa9503bf332f7b4bd922f0210",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24be.grp.gz",
+      "bytes": 19706,
+      "sha256": "f4cd6c65187eb0f5e5f1c6ea55d755dffb87c302a93ae642d9e5ea3234e7b2e3",
+      "payload_bytes": 111076,
+      "payload_sha256": "838c64173de27aff69cab483ad8b2c9533afebc8b940d7537e0fd9e1bfabd915",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24bf.grp.gz",
+      "bytes": 19695,
+      "sha256": "d3b203a33452998f762df6a39a572c24b7eac61e4277212d0a07af7bc7e9a0af",
+      "payload_bytes": 112435,
+      "payload_sha256": "eedf3a5befb0d5d9c6cbbbfc3896f12ce252def9974f5eb8d026cdfd73ae3962",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24bg.grp.gz",
+      "bytes": 20051,
+      "sha256": "54fa633ac98ff51de070d36d02321ad5929188316bdab466034f079edbd85dc3",
+      "payload_bytes": 111679,
+      "payload_sha256": "1b1179e71a679ebe10e1e9599fb7855e6e8e18a738eb40c80247424fd544e111",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24bh.grp.gz",
+      "bytes": 21222,
+      "sha256": "cc0cf81d91614f3680ca4849be61576eaa1fb043abe18b662cf25be683d91620",
+      "payload_bytes": 102554,
+      "payload_sha256": "5facf2befeff4bef5356b1e3b9b2dbc18fe61b0ea84069d1cadced667bb099c9",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24bi.grp.gz",
+      "bytes": 20474,
+      "sha256": "3cda38b45eb5bc2a0d232f0e5c037c992badeee9839bb5fc3b49d7e65914fffe",
+      "payload_bytes": 114530,
+      "payload_sha256": "7c8b3a751879433db23fd33b4c22e0b3e1e858726409e0ebebaed0b1db22d624",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24bj.grp.gz",
+      "bytes": 21614,
+      "sha256": "45a9ec0ddee8974f4c5bf02281c7880adecd1204e3d582e4dc647626ae70ace9",
+      "payload_bytes": 107613,
+      "payload_sha256": "3365f4ba97a2616adc2021e5e18ffd1980d655acc3b09b838f86a2494db26077",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24bk.grp.gz",
+      "bytes": 17646,
+      "sha256": "9fcdbd165e7bdd4769c9ca94178a89259e9e7950ee250d79995051bd9e3411af",
+      "payload_bytes": 112960,
+      "payload_sha256": "60cc789b8e57051d5f5ce5d8ebf3ed5ad12ab82bfa6d5a06b9bed7c2fcee49e1",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24bl.grp.gz",
+      "bytes": 21145,
+      "sha256": "e471ad742f2eda0f3883a66ea374f8d3d9cf93a1cd5a09e7fba559c784f93c39",
+      "payload_bytes": 121546,
+      "payload_sha256": "006f231572901644e115ae589ebd54ce04166f71dadfd03dcf5912e0f9883d68",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24bm.grp.gz",
+      "bytes": 23563,
+      "sha256": "47419fc84cd5666b4ad736409822b27bda9c7fd2f7d0a004fa7da28ad47c7a8a",
+      "payload_bytes": 115540,
+      "payload_sha256": "301e114de0c0eb9c83c4c64175cf75cc8faf893b921dcfe4ac537efcc459d47d",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24bn.grp.gz",
+      "bytes": 21313,
+      "sha256": "5b1341fdc71100f2c0163524566684b1a29f04f92aea632b77444917c4a4a64e",
+      "payload_bytes": 103219,
+      "payload_sha256": "4b18a4e74c174a6c701c83c1351473b4b26b4b4d01049d3528f6436ebabf6374",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24bo.grp.gz",
+      "bytes": 19902,
+      "sha256": "be3a3367249448556e3976c520eec00defab2ead807352cb2efdae336e95a401",
+      "payload_bytes": 111152,
+      "payload_sha256": "a400b8752d142ab2370b16cd897b1f35d3f161adc357675ed4e4a26ceb76cf2e",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24bp.grp.gz",
+      "bytes": 21307,
+      "sha256": "77d69bee4d4363725af4e448f008235843c5b0be4c6d551ce0d60c48d87ab1a8",
+      "payload_bytes": 131733,
+      "payload_sha256": "49f669ca5a8e2b298c786e37cae2b378539a32a542abcd3761018b7f96dfd737",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24bq.grp.gz",
+      "bytes": 22072,
+      "sha256": "18c161a1c0b93d069b60cd7e63c3392b724a76f3fe4b7e4be8d6d43ec5eb383b",
+      "payload_bytes": 109855,
+      "payload_sha256": "3acb7be2a18feb428aebfbe05f1a24a9b42539b8d82ffce32c8434e630b63dae",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24br.grp.gz",
+      "bytes": 20972,
+      "sha256": "8d8e553a0a4be9567da31b225189eaa3066f94512e5fa3c2f941a9e010dc72e0",
+      "payload_bytes": 110359,
+      "payload_sha256": "29ab3409e468066e9bbb9567b1545a0f70a17c14b7dc05b4cacf215a1bd713d7",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24bs.grp.gz",
+      "bytes": 21769,
+      "sha256": "c9e97324af89c45fae0a0d49419f9aed0295b30b645e1237c50bb5a4016b2f45",
+      "payload_bytes": 184556,
+      "payload_sha256": "698fd38c0742d70ca3dd9f8140c40f1ddf84d9251c4c236b0641113c249f07c8",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24bt.grp.gz",
+      "bytes": 22998,
+      "sha256": "a695656bda9030e204c577c05667159e31580f84c9cd52b06e9ff3e12eb32a60",
+      "payload_bytes": 105503,
+      "payload_sha256": "1238917ba949bab2c8ccef22dbda3f92cb1edf7d7a0c13db83bba6d9acf2dc76",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24bu.grp.gz",
+      "bytes": 20108,
+      "sha256": "26fc11fbc9209ebfd6274708c8c86f1d94defe10be885a7af75ae5e9271f5bdf",
+      "payload_bytes": 114147,
+      "payload_sha256": "44c443782432b988a6bc4b1d62af2c1b4bb7a5a8b72b78e0305f9eab00585651",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24bv.grp.gz",
+      "bytes": 20516,
+      "sha256": "697a541a216b9c8d15f0e5425f4cc0ea2b02bb81e2b291073c3266acdfe08654",
+      "payload_bytes": 160490,
+      "payload_sha256": "1c69dd4c309d95b05e26060fb694dfa96ac88fda8a994d37ea7b43f651bc499a",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24bw.grp.gz",
+      "bytes": 22477,
+      "sha256": "c81a944082f933d35e34662e2dfdea77a0b9a13f2138137287a1019cfb0e506d",
+      "payload_bytes": 118164,
+      "payload_sha256": "1f25e9f199c6141483af957871c7a8f7d9c071bc1207ba4c4b7c4c9183b8c897",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24bx.grp.gz",
+      "bytes": 23413,
+      "sha256": "e04618a46953f0b53b2dd78ba5ff084d1d703282bc1374e68b8a530b7a734310",
+      "payload_bytes": 117793,
+      "payload_sha256": "17429d678dad0ec376f7289c54ed500e8405e0ec3fe0b833504f44d4802b4602",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24by.grp.gz",
+      "bytes": 20378,
+      "sha256": "848773ac8a6ea8cffaf35c8e3dc8d6fd645dfd0bd96308c852e691d604a2ed56",
+      "payload_bytes": 136770,
+      "payload_sha256": "af9cdf907672164af865928aebd0637da13907d29d16ee9bb23f807b01ba79d4",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24bz.grp.gz",
+      "bytes": 24543,
+      "sha256": "0df0ad44db21b0c1a281ecd422ac88a551772d68163601430c3b1d75f2c4f4a3",
+      "payload_bytes": 121254,
+      "payload_sha256": "849401ed6b770629dbaf4a96e7769b4dfd1f0d2a01242605910194b9e6c5cb86",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24c.grp.gz",
+      "bytes": 18388,
+      "sha256": "faff476c6a06c47235f1ced63f87781fa6976dc89de303afd962f6dad56cfc17",
+      "payload_bytes": 110262,
+      "payload_sha256": "8e2e61fa17621025b57ed2a80e3e9b6f1d2801e1a25df590d916feb0a764945c",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24ca.grp.gz",
+      "bytes": 21334,
+      "sha256": "941916a5a5988ac7cda8b86cb92e5bcab6ac666972f6561ad3da5144db71e45e",
+      "payload_bytes": 116658,
+      "payload_sha256": "83f639aefbf4f21be7aca1232b3c354206e58cba5498303ec7e5c52e569cad65",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24cb.grp.gz",
+      "bytes": 24604,
+      "sha256": "4db6bf2fcfc3080f805e1a288cc333cb311caed3c1ceb3e00f9bf46a88060fa1",
+      "payload_bytes": 125277,
+      "payload_sha256": "d6aba07dc894b1f653951697cbaa9a6fbbaa0a82cbd859ce3019ca4963fcd922",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24cc.grp.gz",
+      "bytes": 25525,
+      "sha256": "e07053e1eef3a57a1a4134a11a426f81cd28dd97537aaffc0746a38dc1aa6c2f",
+      "payload_bytes": 118519,
+      "payload_sha256": "063633a2f43a7d1e8f6839e2839d249399d38cb072ba5afbcad9245bd3a61f9a",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24cd.grp.gz",
+      "bytes": 27871,
+      "sha256": "b7170e6eb07acbe49419ac7d7ae7fd151b82f9acf1bb12f484e4f081a6366fd2",
+      "payload_bytes": 119686,
+      "payload_sha256": "162179fa1730321f4edb01f7f52c76e1ecbab6abe0529c367856fc59c9876259",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24ce.grp.gz",
+      "bytes": 27642,
+      "sha256": "620ad369a1b904f4af9f967ba049b4d4b1bf042f1706e852214374053d3a87c9",
+      "payload_bytes": 120480,
+      "payload_sha256": "6b986a4e35bb912110bc44df78df10919d9b87b37a047ae7d60a3b5d41f88c19",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24cf.grp.gz",
+      "bytes": 12146,
+      "sha256": "3495a16e4e5417cca932fbcc470e68cd9e11c2b925a6ec12795b9c2e34e64d7e",
+      "payload_bytes": 47378,
+      "payload_sha256": "5a1d88838233a64e4c32145b138254ec699bfe2689d342ecd65ea234288bf2fb",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24d.grp.gz",
+      "bytes": 16464,
+      "sha256": "5616c60e0d83e93bab685540a4cf9714dee76d9e252fee50327b17370a795cd6",
+      "payload_bytes": 91005,
+      "payload_sha256": "05534c86b3abe7603259940ef348c0fe03277fff583586495938840411fd1aec",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24e.grp.gz",
+      "bytes": 19890,
+      "sha256": "22e09c25d36673207f953e10e1cddd75f98271dc132ae8da724f3e88dcacbe8c",
+      "payload_bytes": 96700,
+      "payload_sha256": "d4b58f1c6c21db6d2d37f79d070917d40ac8965fa51404d289871f78b4c44d82",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24f.grp.gz",
+      "bytes": 21138,
+      "sha256": "07cbd5601860c12c17a6b02eda54022bde9f3e1ab6da78df2f553ef0415496ed",
+      "payload_bytes": 155641,
+      "payload_sha256": "afcd9b7abb36b18bb704e010cf529fd51e0fea7aff48d377bfb36601ab289767",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24g.grp.gz",
+      "bytes": 19890,
+      "sha256": "89eb5e396e233992b5428eee9180cdd05594ce8f63c8c157a66c3e5d80af17b5",
+      "payload_bytes": 119871,
+      "payload_sha256": "58340917531e7b51a81fa2367eda4e14029d7aad2106f44d8ee3995ae8553455",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24h.grp.gz",
+      "bytes": 17161,
+      "sha256": "a52721edb862521c31ae936af91cb87a8768600e20172636f0aa67149f4789dd",
+      "payload_bytes": 91438,
+      "payload_sha256": "b19874a73d26923a4a70867a85a3e5a62e89722bc08644352acc53963ffc5296",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24i.grp.gz",
+      "bytes": 17069,
+      "sha256": "e2b7db3351050fd41381db8217b6bca65666e094bb43c620c54ed30e57e815e5",
+      "payload_bytes": 96435,
+      "payload_sha256": "e56c9f3166716c1ab86fec1131ffdf4fa7234da19becf2d2f329eec22ce8df2b",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24j.grp.gz",
+      "bytes": 20943,
+      "sha256": "7b7520a84e8588a89793844629a40372d3321af40dae45d94e47a5bb0aec4c9a",
+      "payload_bytes": 103662,
+      "payload_sha256": "e600feb6e073c3ad8a0916e687288398c4557388ff7624d2d19b1c796a5d301c",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24k.grp.gz",
+      "bytes": 26087,
+      "sha256": "ab2ef791fa578b35e7b366ff97d60625be328740e21b5f6bccf2641b0caaa152",
+      "payload_bytes": 356934,
+      "payload_sha256": "7bc7b7e0b1adf54ca3e47f81ffdc2f3c4ce5729e8231c12fe006a086d405f65f",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24l.grp.gz",
+      "bytes": 22866,
+      "sha256": "90e27ab4279cba2eb622521dea018ce90496d9a85d2367a8ed03ffae0a4494e1",
+      "payload_bytes": 190112,
+      "payload_sha256": "d611a36f94b58b906b1f9ccf115ea3d9f4af750a690625e866ebd0db955c311b",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24m.grp.gz",
+      "bytes": 22073,
+      "sha256": "0045824768f3a27b117c2d9b3e9108e4de5a407bdee41b89aa49aba6e1cfa1ff",
+      "payload_bytes": 178150,
+      "payload_sha256": "e787c94c3f3f57cae2fe7918ea434d0a8189502383a5149c70718ac4eabf4f94",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24n.grp.gz",
+      "bytes": 19606,
+      "sha256": "c5454a9ddc763b1637ba0f2f7600f51fc0808da92b485de8bc6abb9d76fab04d",
+      "payload_bytes": 127458,
+      "payload_sha256": "b3e72c4932d47bf169270699319dba67ec871cfb4d80eefdb3adf0e8f3826274",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24o.grp.gz",
+      "bytes": 17167,
+      "sha256": "27d2d5689f4f19c99120e13bfdb2b6442a58a93ac021e326a795f0a6de02f2b2",
+      "payload_bytes": 90307,
+      "payload_sha256": "1826f5f36691213165647591190f5cbedeec342f44e788119a7df2db1648ff0e",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24p.grp.gz",
+      "bytes": 16269,
+      "sha256": "998d8b64f64be92fc26f7b13a47ece9f52e8b581411f96e79a880c48657225aa",
+      "payload_bytes": 97012,
+      "payload_sha256": "74cf85e3dafef8844649c90c4233e60bba2e787908e312a9778637da46ad362e",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24q.grp.gz",
+      "bytes": 19101,
+      "sha256": "f9649be0de2a640d2e0c3c7d791d1ff63f736cdf5ec70fbd179f897fac077370",
+      "payload_bytes": 96979,
+      "payload_sha256": "90826e1e713fb265370f85aa1b552258a939a91d9061d7781728b17ab3eebd93",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24r.grp.gz",
+      "bytes": 21528,
+      "sha256": "49fa01c30054e1c2dd85b3eff499d2d4c3a1e49a4ac335b2661a069393d115f8",
+      "payload_bytes": 145118,
+      "payload_sha256": "3d62d6e7ef7fce0647b0edc1f73de7c2796c2efa5d5098bd9dfcef4b1846c4e8",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24s.grp.gz",
+      "bytes": 26119,
+      "sha256": "2e45485911f0af06f9de3320b4d7a922e9eb568bfffc7ec4e1ffde2cddbb6151",
+      "payload_bytes": 327454,
+      "payload_sha256": "c0875540e5cb48ecd79af369c5dbe6fe86e8d1d40e901149637965e5e027d756",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24t.grp.gz",
+      "bytes": 23257,
+      "sha256": "1ab9225aa48aa4f10440a8fee11320a4dc8564e3c9f638e48e220c920770b532",
+      "payload_bytes": 267694,
+      "payload_sha256": "30588dcc98e1aefc9c4e84d7bf76f3f7eab01db669c617a7532c29ec0a254e9a",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24u.grp.gz",
+      "bytes": 22586,
+      "sha256": "d6e19942084271da848a014f842a5f52deeb25adb23d62f2b4ee2f5c97fab317",
+      "payload_bytes": 207646,
+      "payload_sha256": "f22dd3bd0559b7a484a5f543f17a3aec5939f3e9af4757cfcea746e159d715c5",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24v.grp.gz",
+      "bytes": 23084,
+      "sha256": "8942164f31e2739405474b1b9414f9a8c25b91362cb2e3ec320c5dd65242c5f3",
+      "payload_bytes": 189916,
+      "payload_sha256": "12fbdaf314fbf0d478de3674b62b282fd2eb9663ab3d174c308e69205775ed72",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24w.grp.gz",
+      "bytes": 20464,
+      "sha256": "81939e248b723305551243f010c4a0de766f40f6589265045d1fa7481a734cba",
+      "payload_bytes": 121800,
+      "payload_sha256": "add66000c4b5c8c95064b968d24c1cebe7521fb20a5f1eff857a6406f3e837e1",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24x.grp.gz",
+      "bytes": 18414,
+      "sha256": "2acf25e8b80219d7ed70ae93bfccdb6bc5d296958091854e6eee4ed1a3f05921",
+      "payload_bytes": 102633,
+      "payload_sha256": "74c0a7fe6fa4ef55475372f751cdc040558405adada68d08010ad8f275f80ed5",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24y.grp.gz",
+      "bytes": 20387,
+      "sha256": "332474cd793faa7b0f0baa6ed39c4045bddb545b67f9ea70c4448c76ba9290ab",
+      "payload_bytes": 98846,
+      "payload_sha256": "ebc063e9984de989285c49f46f0b2bb410d56549a20369410eee44aaefd86d19",
+      "gzip": true
+    },
+    {
+      "path": "data/trans24z.grp.gz",
+      "bytes": 19225,
+      "sha256": "e585c6a829ea1293f8b47417f9a00065b7576432868c2247e52613dd464396da",
+      "payload_bytes": 108258,
+      "payload_sha256": "74868d9ee654ffae89f42efbb049e1a3146a465065d65ba28889a80ec3bfd481",
+      "gzip": true
+    },
+    {
+      "path": "data/trans8.grp.gz",
+      "bytes": 1684,
+      "sha256": "647cb267bb6f5866cb09b8133d4f3f98e7ec2614a5264bd0147a0b9dadb3edd2",
+      "payload_bytes": 7284,
+      "payload_sha256": "10e680dab894370ae8e9cb4a556f621779cbdee5b57740cf289c751d3caf8563",
+      "gzip": true
+    },
+    {
+      "path": "data/trans9.grp.gz",
+      "bytes": 1416,
+      "sha256": "140a39119bfd7ba67b0ff2ee0ff7a7249ace14ef9a584f99b43dd2253d54f662",
+      "payload_bytes": 5352,
+      "payload_sha256": "0d450443c125a9689c4836c82f450ead0c4b8a307da363279eddaa38ffaeb3bf",
+      "gzip": true
+    },
+    {
+      "path": "doc/transgrp.tex",
+      "bytes": 9271,
+      "sha256": "3df9c47f488e56c0717746818614220b28b4338a23681450637b5937b3f5c10c",
+      "payload_bytes": 9271,
+      "payload_sha256": "3df9c47f488e56c0717746818614220b28b4338a23681450637b5937b3f5c10c",
+      "gzip": false
+    },
+    {
+      "path": "init.g",
+      "bytes": 317,
+      "sha256": "57ed57b47cc4e3807d0ca7710417b3f7eeccd3c4185d7e5d7d8b3470f8809432",
+      "payload_bytes": 317,
+      "payload_sha256": "57ed57b47cc4e3807d0ca7710417b3f7eeccd3c4185d7e5d7d8b3470f8809432",
+      "gzip": false
+    },
+    {
+      "path": "lib/trans.gd",
+      "bytes": 3094,
+      "sha256": "dba1e1a9f7f880dbe7f9f6a3b5bfeb62265a47f3f2a9fcf7db153495b7748174",
+      "payload_bytes": 3094,
+      "payload_sha256": "dba1e1a9f7f880dbe7f9f6a3b5bfeb62265a47f3f2a9fcf7db153495b7748174",
+      "gzip": false
+    },
+    {
+      "path": "lib/trans.gi",
+      "bytes": 5332,
+      "sha256": "3c300ca372fc5177bf4db8861acae8eff2fb73110757be0c7f6222b674464fae",
+      "payload_bytes": 5332,
+      "payload_sha256": "3c300ca372fc5177bf4db8861acae8eff2fb73110757be0c7f6222b674464fae",
+      "gzip": false
+    },
+    {
+      "path": "lib/trans.grp",
+      "bytes": 32399,
+      "sha256": "60cb3d66eec034fad99ed1e6cd0ca0f4d90cda02ad297ceb1385b48dc2510116",
+      "payload_bytes": 32399,
+      "payload_sha256": "60cb3d66eec034fad99ed1e6cd0ca0f4d90cda02ad297ceb1385b48dc2510116",
+      "gzip": false
+    },
+    {
+      "path": "read.g",
+      "bytes": 358,
+      "sha256": "5fd29e27a0c0661aa7d492f56e72df14471c32a74c90f5287a254fb80a7580ac",
+      "payload_bytes": 358,
+      "payload_sha256": "5fd29e27a0c0661aa7d492f56e72df14471c32a74c90f5287a254fb80a7580ac",
+      "gzip": false
+    }
+  ],
+  "coverage_audit": {
+    "receipt": "coverage/full_coverage_receipt.json",
+    "receipt_sha256": "2c901c6a7ae8333a883cf166639cd77f02c06f926c4c8259236523735b0706a4",
+    "catalog_chunks": 31,
+    "catalog_bytes": 16148102,
+    "catalog_rows": 28338,
+    "selected_actions": 1136,
+    "selected_by_degree": {
+      "6": 3,
+      "8": 17,
+      "9": 16,
+      "12": 19,
+      "16": 104,
+      "18": 371,
+      "24": 606
+    },
+    "selected_by_key": {
+      "2,1,4": 10,
+      "3,2,2": 3,
+      "3,2,3": 16,
+      "3,2,6": 362,
+      "4,4,2": 3,
+      "4,5,2": 4,
+      "4,5,3": 19,
+      "4,5,4": 104,
+      "4,5,6": 606,
+      "9,26,2": 9
+    },
+    "canonical_legacy_selection_changes": [],
+    "selected_manifest": "coverage/selected_actions.json",
+    "selected_manifest_sha256": "2be1ac7f63c3b6d7cdca380bd0822eaf4b50a3419be7f68e311d4b40f930041b",
+    "checks": [
+      "all existing catalog/verifier hashes match",
+      "all seven complete index ranges, with no duplicate or missing row",
+      "all selected manifest generators and keys bound to catalog rows",
+      "all canonical and legacy target decisions agree"
+    ],
+    "not_rerun": "group-theoretic catalog-selection verification"
+  },
+  "trust_boundary": {
+    "retained_input": "classification completeness and representative/index binding of the pinned TransGrp catalog",
+    "independently_checked_elsewhere": "block selection, local target type, two-group exclusions, group/module/chain witnesses",
+    "not_claimed": "a new proof of the transitive-group classification, or historical proof that package files were immutable before this pin"
+  },
+  "official_documentation": "https://docs.gap-system.org/pkg/transgrp/htm/CHAP001.htm",
+  "pin_script_sha256": "ab9997a4fa3e30398798318eb5fb8182c211ae3f1d293bb599275c4afed41ba8"
+}
